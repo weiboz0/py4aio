@@ -1,0 +1,17 @@
+# Learning-website export settings (design 012; design 014 D7; plan aio-003). Read by tools.books.site_config.
+# classification: `proposed` until aio-004/005 confirm every item's check-* tag (design 014 §4).
+# fixture_budget_kb: the per-pair contest-fixture budget; read only by judge books, inert here.
+classification: proposed
+fixture_budget_kb: 130
+# slides: the reviewed exceptions (plan 103 D6). Every listed block is imported content that aio-003
+#   may not edit (design 014 D3 fidelity); the default limits apply to everything else.
+slides:
+  allow:
+    - key: aio-ml/07-C2-linear-models/03-regularization-and-sparsity/30f6ca51
+      reason: "A 161-word lesson paragraph imported verbatim from usaaio, over the unit-words limit; plan aio-003 changes no source text, and the slide scrolls."
+    - key: aio-ml/18-C11-competition-craft/03-notebook-and-writeup/03craft-c09
+      reason: "A 153-word lesson paragraph imported verbatim from usaaio, over the unit-words limit; plan aio-003 changes no source text, and the slide scrolls."
+    - key: aio-ml/16-C9-dimensionality-reduction/02-pca-covariance-and-numpy-class/c9s2-class-code
+      reason: "Read-only 60-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-ml/17-C10-cnn-transfer/04-cnn-training-and-fine-tuning/04-cnn-training-and-fine-tuning-03
+      reason: "Read-only 48-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."

@@ -1,0 +1,39 @@
+# Learning-website export settings (design 012; design 014 D7; plan aio-003). Read by tools.books.site_config.
+# classification: `proposed` until aio-004/005 confirm every item's check-* tag (design 014 §4).
+# fixture_budget_kb: the per-pair contest-fixture budget; read only by judge books, inert here.
+classification: proposed
+fixture_budget_kb: 130
+# slides: the reviewed exceptions (plan 103 D6). Every listed block is imported content that aio-003
+#   may not edit (design 014 D3 fidelity); the default limits apply to everything else.
+slides:
+  allow:
+    - key: aio-dl/B2-022-probabilistic-latent-models/01-multivariate-gaussians/339013db06ee6329
+      reason: "A 173-word lesson paragraph imported verbatim from usaaio, over the unit-words limit; plan aio-003 changes no source text, and the slide scrolls."
+    - key: aio-dl/B2-019-attention-transformers/04-attention-module-and-tiny-training/b2s4021
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-019-attention-transformers/04-attention-module-and-tiny-training/b2s4041
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-022-probabilistic-latent-models/05-training-and-using-vaes/e39092e48bdcd416
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-023-generative-models-diffusion/02-training-and-diagnosing-gans/fca2ccb85fb3bb67
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-023-generative-models-diffusion/02-training-and-diagnosing-gans/e83e1b2a1a6710ed
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-023-generative-models-diffusion/02-training-and-diagnosing-gans/f19233a897be3a22
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-023-generative-models-diffusion/04-denoising-and-sampling/41f6f18c1614a2b2
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-023-generative-models-diffusion/05-latent-and-conditional-diffusion/f00c34aed5e6131c
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-024-gpu-scientific-ml-capstone/01-gpu-workflow-on-colab-l4/c8541d29ca372943
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-024-gpu-scientific-ml-capstone/02-experiment-design-under-budget/f2bca0aacf8d3117
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-024-gpu-scientific-ml-capstone/03-evaluating-open-ended-models/1db259a46c4224a3
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-024-gpu-scientific-ml-capstone/04-semi-supervised-pseudo-labeling/19f4eb7f07b2ce2a
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-024-gpu-scientific-ml-capstone/05-scientific-inverse-problems/faae2672664f0637
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
+    - key: aio-dl/B2-024-gpu-scientific-ml-capstone/06-mixture-parameter-regression/b2e362313c3f751f
+      reason: "Read-only over-40-line lesson code listing imported verbatim from usaaio; a slide-break cannot split one block and plan aio-003 changes no source text. The code panel scrolls."
