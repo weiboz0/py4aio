@@ -657,6 +657,38 @@ class AioSiteExporter:
                 out.append(concept)
         return out
 
+    def _manifest_lists(self, unit: str) -> dict[str, list[str]]:
+        """A unit manifest's `concepts_taught` -> introduces and `concepts_used` -> practices, as
+        strings, duplicates dropped in order (schema 2.1.0; plan site-ux-001 C.3)."""
+        manifest = yaml.safe_load((unit_dir(self.root, unit) / "manifest.yaml")
+                                  .read_text(encoding="utf-8")) or {}
+        out: dict[str, list[str]] = {}
+        for field_name, source in (("introduces", "concepts_taught"), ("practices", "concepts_used")):
+            values = manifest.get(source) or []
+            out[field_name] = list(dict.fromkeys(str(v) for v in values)) if isinstance(values, list) else []
+        return out
+
+    def entry_concepts(self, entry_id: str, unit: str) -> dict[str, list[str]]:
+        """`entry.concepts` of a unit: each manifest id through `_concepts` (a syllabus id or a
+        qualified import, exported as is; any other id is a `concept_findings` FAIL)."""
+        return {field_name: self._concepts(f"{entry_id}/manifest.yaml:{field_name}", ids)
+                for field_name, ids in self._manifest_lists(unit).items()}
+
+    def entry_concepts_findings(self, entry_id: str, unit: str, document: dict) -> list[str]:
+        """The aio equality check (the `_concepts` path; aio bundles skip answer_model): a unit's
+        `entry.concepts` equals its manifest's lists exactly, and each id resolves."""
+        exported = (document.get("entry") or {}).get("concepts")
+        if exported != self._manifest_lists(unit):
+            return [(f"FAIL: entries/{entry_id}.json: entry.concepts is not the manifest's "
+                     "concepts_taught / concepts_used")]
+        out = []
+        for field_name, ids in exported.items():
+            for concept in ids:
+                if concept not in self.concept_ids and concept not in self.imported:
+                    out.append(f"FAIL: entries/{entry_id}.json: entry.concepts.{field_name} "
+                               f"{concept} is neither in the syllabus registry nor a qualified import")
+        return out
+
     # notebooks -> blocks (D.2) ------------------------------------------------------------
 
     def _outputs(self, path: Path, cells: list[dict]) -> list[list[dict]]:
@@ -899,7 +931,8 @@ class AioSiteExporter:
             title, blocks = self.notebook_blocks(entry_id, unit, path)
             parts.append({"title": title, "blocks": blocks})
         entry: dict = {
-            "entry": {"id": entry_id, "kind": "unit", "title": self.config.chapter(unit).title},
+            "entry": {"id": entry_id, "kind": "unit", "title": self.config.chapter(unit).title,
+                      "concepts": self.entry_concepts(entry_id, unit)},
             "lesson": {"parts": parts} if parts else None,
         }
         if review.is_file():
@@ -1044,9 +1077,11 @@ class AioSiteExporter:
         book_entries: list[dict] = []
         order: list[str] = []
         entry_docs: dict[str, dict] = {}
+        units: dict[str, str] = {}
         for number, unit in enumerate(self.config.units, 1):
             entry_id, entry = self.unit_entry(unit)
             entry_docs[entry_id] = entry
+            units[entry_id] = unit
             order.append(entry_id)
             book_entries.append({"id": entry_id, "kind": "unit", "title": entry["entry"]["title"],
                                  "number": number, "file": f"entries/{entry_id}.json"})
@@ -1095,6 +1130,9 @@ class AioSiteExporter:
                        for path in block.get("images", [])]
             document = {"schema_version": SCHEMA_VERSION, **entry, "files": sorted(set(listed))}
             documents[f"entries/{entry_id}.json"] = document
+            if entry_id in units:
+                self.report["concept_findings"] += self.entry_concepts_findings(
+                    entry_id, units[entry_id], document)
             keys += entry_keys(document)
             for item in entry["items"]:
                 kind = item["check"]["kind"]

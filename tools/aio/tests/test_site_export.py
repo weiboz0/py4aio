@@ -247,6 +247,56 @@ def test_unregistered_concept_fails(repo, tmp_path):
         export(repo, tmp_path)
 
 
+# --- entry.concepts (schema 2.1.0; plan site-ux-001 C.3) -------------------------------------------
+
+
+def _with_import(repo: Path) -> None:
+    """The fixture book imports `aio-base:zeta` and its unit uses it."""
+    syllabus = repo / BOOK / "syllabus.md"
+    syllabus.write_text(syllabus.read_text().replace(
+        "syllabus_version: 1\n", "imports:\n  book: aio-base\n  concepts:\n  - zeta\n"
+        "syllabus_version: 1\n"))
+    manifest = repo / BOOK / "units" / "01-F1-alpha" / "manifest.yaml"
+    manifest.write_text(manifest.read_text().replace("concepts_used: []",
+                                                     "concepts_used:\n- aio-base:zeta\n- alpha-idea"))
+
+
+def test_entry_concepts_are_the_unit_manifest(repo, tmp_path):
+    _with_import(repo)
+    out = export(repo, tmp_path)
+    unit = load(out, "entries/01-F1-alpha.json")
+    assert unit["entry"]["concepts"] == {"introduces": ["alpha-idea", "beta-idea"],
+                                         "practices": ["aio-base:zeta", "alpha-idea"]}
+    assert "concepts" not in load(out, "entries/r1-001.json")["entry"]  # a mock test has none
+
+
+def test_unresolvable_entry_concept_fails(repo, tmp_path):
+    manifest = repo / BOOK / "units" / "01-F1-alpha" / "manifest.yaml"
+    manifest.write_text(manifest.read_text().replace("concepts_used: []",
+                                                     "concepts_used:\n- aio-base:zeta"))
+    with pytest.raises(ExportError) as error:
+        export(repo, tmp_path)
+    assert ("FAIL: 01-F1-alpha/manifest.yaml:practices: concept aio-base:zeta is neither in the "
+            "syllabus registry nor a qualified import") in error.value.findings
+
+
+@pytest.mark.parametrize("field, wrong", [("introduces", ["alpha-idea", "alpha-idea"]),
+                                          ("practices", ["beta-idea"]),
+                                          ("practices", ["aio-other:zeta"])])
+def test_wrong_but_valid_entry_concept_fails(repo, tmp_path, monkeypatch, field, wrong):
+    """The aio equality check (its `_concepts` path): a substituted id fails the export."""
+    _with_import(repo)
+
+    def change(_self, concepts, *_args):
+        concepts[field] = list(wrong)
+
+    _inject(monkeypatch, "entry_concepts", change)
+    with pytest.raises(ExportError) as error:
+        export(repo, tmp_path)
+    assert ("FAIL: entries/01-F1-alpha.json: entry.concepts is not the manifest's concepts_taught "
+            "/ concepts_used") in error.value.findings
+
+
 # --- isolation (H.1, H.5) ---------------------------------------------------------------------------
 
 
@@ -255,7 +305,7 @@ def test_content_model_branch_skips_py4kids_readers(repo, tmp_path, monkeypatch)
         raise AssertionError("a py4kids-only reader was called for an aio book")
 
     for name in ("book_registry", "entries", "publication_config", "_settings", "TimingCache",
-                 "lesson_export", "entry_content"):
+                 "lesson_export", "entry_content", "entry_concepts"):
         monkeypatch.setattr(bundle, name, refuse)
     export(repo, tmp_path)
 
@@ -484,7 +534,7 @@ def test_shared_seed_cell_is_not_a_signature(repo, tmp_path):
 def test_numeric_key_inside_hashes_and_keys_is_not_a_leak():
     guard = LeakGuard("aio-ml")
     guard.hide("manifest answer_key", NUMERIC_KEY)
-    document = {"schema_version": "2.0.0", "items": [{
+    document = {"schema_version": "2.1.0", "items": [{
         "key": f"aio-ml/r1-001/p01/{NUMERIC_KEY}abc", "statement_md": f"See x{NUMERIC_KEY}9 and 3.{NUMERIC_KEY}.",
         "check": {"kind": "answer", "hash": "sha256:" + (NUMERIC_KEY * 13)[:64]}}]}
     book = {"release": {"content_hash": "sha256:" + ("0" + NUMERIC_KEY) * 10 + "0000"}}
@@ -711,3 +761,24 @@ def test_real_ledgers_match(real):
     for book in ("aio-ml", "aio-dl"):
         ledger = ROOT / "site" / "ids" / f"{book}.json"
         assert json.loads(ledger.read_text()) == sorted(set(real[book][0].keys))
+
+
+def test_real_entry_concepts_equal_the_manifests(real):
+    """Plan site-ux-001 C.3: every real unit's entry.concepts is its manifest's lists, aio-dl's
+    `aio-ml:` imports exported as they are."""
+    import yaml
+
+    qualified = 0
+    for book in ("aio-ml", "aio-dl"):
+        for entry in _entries(real[book][1]):
+            if entry["entry"]["kind"] != "unit":
+                assert "concepts" not in entry["entry"]
+                continue
+            units = load_book_catalog(ROOT).by_id(book).root / "units"
+            manifest = yaml.safe_load((units / entry["entry"]["id"] / "manifest.yaml")
+                                      .read_text(encoding="utf-8"))
+            assert entry["entry"]["concepts"] == {
+                "introduces": list(dict.fromkeys(manifest.get("concepts_taught") or [])),
+                "practices": list(dict.fromkeys(manifest.get("concepts_used") or []))}
+            qualified += sum(c.startswith("aio-ml:") for c in entry["entry"]["concepts"]["practices"])
+    assert qualified > 0
