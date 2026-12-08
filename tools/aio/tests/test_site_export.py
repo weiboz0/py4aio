@@ -534,7 +534,7 @@ def test_shared_seed_cell_is_not_a_signature(repo, tmp_path):
 def test_numeric_key_inside_hashes_and_keys_is_not_a_leak():
     guard = LeakGuard("aio-ml")
     guard.hide("manifest answer_key", NUMERIC_KEY)
-    document = {"schema_version": "2.1.0", "items": [{
+    document = {"schema_version": "2.2.0", "items": [{
         "key": f"aio-ml/r1-001/p01/{NUMERIC_KEY}abc", "statement_md": f"See x{NUMERIC_KEY}9 and 3.{NUMERIC_KEY}.",
         "check": {"kind": "answer", "hash": "sha256:" + (NUMERIC_KEY * 13)[:64]}}]}
     book = {"release": {"content_hash": "sha256:" + ("0" + NUMERIC_KEY) * 10 + "0000"}}
