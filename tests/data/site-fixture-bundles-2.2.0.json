@@ -1,0 +1,25 @@
+{
+ "cases": {
+  "book.json": "3cc7e1cc3e59909e9a09d516af1cabb06dfd682f63533133a07d35445f780572",
+  "entries/checkpoint-01-demo.json": "31579fcabed3b0f17459444fe0de7b6abbd65928ab0a816c4efe3821d505dcc6",
+  "entries/project-01-demo.json": "799fcbc4e16a96f2c9ab10a373f3991b0e1c4e88a31d43f390f7d68949babf19",
+  "entries/project-02-demo.json": "8b8c4be7732906176987c0c351fd256065e31d8efbc7da35e842e9ea4a1bce2c",
+  "entries/unit-01-demo.json": "13205cf53f549108a4e294d9ccaef8f87b8f1589506699472782be84e793c5bb",
+  "entries/unit-02-more.json": "158b74c47fddc2aa394b35b913f7e5a56dfbc7cd710c42427c50d45048a81c01",
+  "entries/unit-03-cases.json": "63ba91d7e58cc2cfe74de8853bb82f6dadf093806c6b301160001660c8c4b70a",
+  "files/unit-01-demo/assets/count_helper.py": "f09fb6d1de14e1f8f77bdce3c893c094eafd25be1852c6198853ecdadc6f3e28"
+ },
+ "demo": {
+  "book.json": "8dd415663a7699bffad2f1696573880cd7252806bb9ee4b839add2ed18f99c6b",
+  "entries/checkpoint-01-demo.json": "31579fcabed3b0f17459444fe0de7b6abbd65928ab0a816c4efe3821d505dcc6",
+  "entries/project-01-demo.json": "799fcbc4e16a96f2c9ab10a373f3991b0e1c4e88a31d43f390f7d68949babf19",
+  "entries/project-02-demo.json": "8b8c4be7732906176987c0c351fd256065e31d8efbc7da35e842e9ea4a1bce2c",
+  "entries/unit-01-demo.json": "9d2204dc06c90c5cefd642f434e76311d0d1bde6ba0b0909081221c0470e1bcb",
+  "entries/unit-02-more.json": "158b74c47fddc2aa394b35b913f7e5a56dfbc7cd710c42427c50d45048a81c01",
+  "files/unit-01-demo/assets/count_helper.py": "f09fb6d1de14e1f8f77bdce3c893c094eafd25be1852c6198853ecdadc6f3e28",
+  "files/unit-01-demo/fixtures/ex1/1.in": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+  "files/unit-01-demo/fixtures/ex1/1.out": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+  "files/unit-01-demo/fixtures/ex1/2.in": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469",
+  "files/unit-01-demo/fixtures/ex1/2.out": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3"
+ }
+}

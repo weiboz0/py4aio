@@ -43,6 +43,6 @@ def aio_suite_runs(module: str) -> bool:
     The routed command runs the whole `tools/aio/tests` directory, unfiltered, so a module is run
     exactly when it lives there.
     """
-    step2 = ci_step("2/7", "3/7")
+    step2 = ci_step("2/6", "3/6")
     routed = [line.strip() for line in step2.splitlines() if line.strip() == AIO_SUITE_COMMAND]
     return len(routed) == 1 and (AIO_SUITE / module).is_file()

@@ -1737,7 +1737,7 @@ AIO_EDITION_CALL = 'aio_edition_routes "${aio_publication_books[@]}"'
 
 
 def test_ci_routes_aio_editions_once_through_the_aio_ci_scope_after_the_book_loop() -> None:
-    step5 = ci_step("5/7", "6/7")
+    step5 = ci_step("5/6", "6/6")
     lines = [
         line.strip() for line in step5.splitlines()
         if line.strip() and not line.lstrip().startswith("#")
@@ -1756,9 +1756,8 @@ def test_ci_routes_aio_editions_once_through_the_aio_ci_scope_after_the_book_loo
     expected = ('if is_aio "$book" && has_flag publication "$flags"; then '
                 'aio_publication_books+=("$book"); fi')
     assert book_loop_end < lines.index(expected) < lines.index(AIO_EDITION_CALL)
-    # Inside the per-book loop an aio publication book skips the py4kids route; the stub is gone.
-    assert book_loop < lines.index('is_aio "$book" && continue') < lines.index(
-        'decision="$(uv run python -m tools.ci_scope --book "$book" "${scope_args[@]}")"')
+    # The split repository (design 016 D3) has no py4kids-model edition route; the stub is gone.
+    assert "tools.ci_scope --book" not in step5
     assert "aio editions are not routed yet" not in ci_text()
     # The four modes, the unknown-mode failure and the book-set check.
     function = _aio_edition_function()

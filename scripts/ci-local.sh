@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Authoritative local gate for py4kids.
+# Authoritative local gate for this repository (split from py4kids, design 016 D3).
+# It is py4kids' ci-local reduced to the steps the aio content model uses (design 014): the
+# py4kids-model checks, the site build, the runner and the py4kids publication editions stay in
+# py4kids. Step 1 rejects any book that is not content_model: aio and any registry flag this
+# reduced gate does not run.
 set -euo pipefail
 script_repo_root=$(cd "$(dirname "$0")/.." && pwd)
 export PY4KIDS_CI=1
 
-# --all-books renders every publication book's editions (required before a release); without it,
-# step 5 renders only the books the change touches and step 6 builds the site only when the change
-# touches it (design 010 D7). For the aio books it also runs the fail-closed overlap scan
+# --all-books renders every publication book's editions (required before a release) and executes
+# every aio notebook; without it, steps 3 and 5 run only what the change touches (design 014 D9).
+# It also runs the fail-closed overlap scan
 # (`overlap-scan --require-corpus`, design 014 D4).
 # The two probes are ported from usaaio's ci-local (plan aio-001 Phase E) and exit before step 1:
 # --registry-probe [--root REPO] prints the aio catalog adapter's records ("<id>\t<aio_round>\t<root>"),
@@ -88,7 +92,7 @@ fi
 
 step() { echo; echo "=== $1 ==="; }
 
-step "1/7 registry + lint"
+step "1/6 registry + lint"
 # The book list and each book's feature flags come from books.yaml (design 008); nothing here pins
 # a book id. One line per book: "<id> <flag> <flag> ...".
 books="$(uv run python - <<'PY'
@@ -97,45 +101,34 @@ from pathlib import Path
 
 import yaml
 
+# The flags this gate runs: `publication` (the aio editions, step 5) and `site` (the aio site-check,
+# step 4; the site itself is built in py4kids). Every other py4kids flag needs its steps restored
+# from py4kids first.
+SUPPORTED = ("publication", "site")
+UNSUPPORTED = ("judge", "patterns", "acsl", "labs", "teaching_markers", "test_cases",
+               "try_its_complete")
+
 catalog = yaml.safe_load(open("books.yaml", encoding="utf-8"))
 if catalog.get("books_version") != 2:
     sys.exit("FAIL: books.yaml books_version must be 2")
 for book in catalog["books"]:
     if book.get("root") != book["id"] or not Path(book["root"]).is_dir():
         sys.exit(f"FAIL: book {book['id']!r}: root must equal the id and exist")
-    # content_model / aio_round (design 014 D1): an `aio` book is an imported olympiad book.
-    model = book.get("content_model", "py4kids")
-    if model not in ("py4kids", "aio"):
-        sys.exit(f"FAIL: book {book['id']!r}: content_model must be 'py4kids' or 'aio', got {model!r}")
-    if model == "aio":
-        rnd = book.get("aio_round")
-        if not isinstance(rnd, int) or isinstance(rnd, bool) or rnd < 1:
-            sys.exit(f"FAIL: book {book['id']!r}: an aio book requires a positive integer aio_round")
-        forbidden = [flag for flag in ("judge", "patterns", "acsl", "labs", "teaching_markers", "test_cases", "try_its_complete") if flag in book]
-        if forbidden:
-            sys.exit(f"FAIL: book {book['id']!r}: flags not allowed on an aio book: {', '.join(forbidden)}")
-    elif "aio_round" in book:
-        sys.exit(f"FAIL: book {book['id']!r}: aio_round is allowed only on a content_model: aio book")
-    # try_its_complete (plan tryit-004 Phase 0.2): book-wide Try-it completeness, a boolean that
-    # needs both the test_cases and teaching_markers flags (a quoted "true" must not disable it).
-    if "try_its_complete" in book:
-        if not isinstance(book["try_its_complete"], bool):
-            sys.exit(f"FAIL: book {book['id']!r}: try_its_complete must be a boolean")
-        if book["try_its_complete"] and not (book.get("test_cases") is True
-                                             and book.get("teaching_markers") is True):
-            sys.exit(f"FAIL: book {book['id']!r}: try_its_complete requires test_cases and teaching_markers")
-    flags = [flag for flag in ("publication", "judge", "patterns", "acsl", "site", "labs", "teaching_markers", "test_cases", "try_its_complete") if book.get(flag) is True]
+    # content_model / aio_round (design 014 D1): only imported olympiad books are run here.
+    if book.get("content_model") != "aio":
+        sys.exit(f"FAIL: book {book['id']!r}: only content_model: aio books are supported here")
+    rnd = book.get("aio_round")
+    if not isinstance(rnd, int) or isinstance(rnd, bool) or rnd < 1:
+        sys.exit(f"FAIL: book {book['id']!r}: an aio book requires a positive integer aio_round")
+    unsupported = [flag for flag in UNSUPPORTED if flag in book]
+    if unsupported:
+        sys.exit(f"FAIL: book {book['id']!r}: flags this gate does not run: {', '.join(unsupported)}")
+    flags = [flag for flag in SUPPORTED if book.get(flag) is True]
     print(book["id"], *flags)
 PY
 )"
 echo "registry: $(cut -d' ' -f1 <<< "$books" | paste -sd' ')"
-uv run ruff check tools/ tests/ scripts/ runner/py recsys/projects/bookrec recsys/data \
-  roar/projects/racekit roar/data roar/tests
-
-# Committed GloVe subset (design 011 §6): a REAL, executed integrity check (never a skip) --
-# the tracked .npy must match its sidecar sha256 and stay under the 1 MB publish-safe cap.
-# (tools.glove_integrity discovers the artifact itself; no book id is pinned here.)
-uv run python -m tools.glove_integrity
+uv run ruff check tools/ tests/ scripts/ runner/py
 
 # `dependency_group` is a routing VALUE (design 011 §7), read as a SEPARATE line from the boolean
 # feature flags above: "<id> <group-or-empty>". A book with a group runs its heavy notebook/exec
@@ -153,7 +146,7 @@ while read -r gid ggrp; do GROUP["$gid"]="$ggrp"; done <<< "$groups"
 
 # `content_model` and `aio_round` (design 014 D1/D2) are likewise VALUES read on their own line:
 # "<id> <model> <aio_round-or-empty>" (py4kids when absent; validated in the registry check above).
-# Steps 2-5 route on MODEL: an aio book runs the aio commands and none of the py4kids-model ones.
+# Step 1 admits only aio books, so every registered book runs the aio commands below.
 models="$(uv run python - <<'PY'
 import yaml
 
@@ -237,41 +230,10 @@ book_run() {
   fi
 }
 
-step "2/7 unit tests"
+step "2/6 unit tests"
 # The global suite stays GROUP-FREE: it must not require any book's dependency group (design 011
-# §7). A routed book's own tests live OUTSIDE tests/ (under its <root>/**/tests/) precisely so this
-# run does not import that book's heavy stack.
+# §7), so it never imports the aio stack.
 uv run pytest -q
-
-# Routed per-book suites: a book with a dependency_group runs its own tests under that group. For a
-# book that ships a data/ generator substrate (design 011 §6/§9), CI first REGENERATES the seeded
-# catalog + interactions (nothing is committed — output is gitignored), then runs the invariant +
-# package tests against fresh output, so the substrate is verified every run without tracked data.
-# PYTHONHASHSEED pins hash-dependent iteration for the routed (heavy/ML) commands (design 011 §7
-# determinism contract); the seeded generators already thread one numpy rng and normalise gzip mtime.
-while read -r book grp <&3; do
-  [[ -n "$grp" ]] || continue
-  # aio books have no per-book suite: the aio content model's one suite runs below.
-  is_aio "$book" && continue
-  echo "routed suite: $book (uv run --group $grp)"
-  # A book with a single generator driver (design 013 §4.3) regenerates through it; the driver
-  # generates every output twice in-process and fails on a checksum mismatch. Otherwise the
-  # catalog + interactions generator pair runs, unchanged.
-  if [[ -f "$book/data/generate.py" ]]; then
-    PYTHONHASHSEED=0 uv run --group "$grp" python "$book/data/generate.py"
-  elif [[ -f "$book/data/gen_catalog.py" && -f "$book/data/gen_interactions.py" ]]; then
-    PYTHONHASHSEED=0 uv run --group "$grp" python "$book/data/gen_catalog.py"
-    PYTHONHASHSEED=0 uv run --group "$grp" python "$book/data/gen_interactions.py"
-  fi
-  # A book's seeded model cache (design 011 §9; the U14 plan): regenerated-only like the data and
-  # rebuilt from that fresh data every run, BEFORE the suite whose required check validates it.
-  for build_models in "$book"/projects/*/scripts/build_models.py; do
-    if [[ -f "$build_models" ]]; then
-      PYTHONHASHSEED=0 uv run --group "$grp" python "$build_models"
-    fi
-  done
-  PYTHONHASHSEED=0 uv run --group "$grp" pytest -q "$book"
-done 3<<< "$groups"
 
 # The aio content model's suite (design 014 D2/D4): one routed run, not per book, since it covers
 # both books; it lives outside tests/ so the group-free run above never imports the aio stack.
@@ -282,23 +244,7 @@ if ((${#AIO_IDS[@]})); then
   uv run --group aio pytest -q tools/aio/tests
 fi
 
-step "3/7 notebook structure + execution"
-while read -r book flags <&3; do
-  # aio books run none of the py4kids-model step-3 commands (their own exec + hygiene follow).
-  is_aio "$book" && continue
-  for check in hygiene-check structure-check noexec-check cell-lint milestone-check exec-solutions exec-lessons; do
-    book_run "$book" "$check"
-  done
-  if has_flag publication "$flags"; then
-    book_run "$book" lesson-outputs-check
-  fi
-  # Real-simulator labs (design 013 §7.2): static lab rules, then the analysis cells executed
-  # against the book's generated sample CSV, under the book's dependency group.
-  if has_flag labs "$flags"; then
-    book_run "$book" lab-check
-  fi
-done 3<<< "$books"
-
+step "3/6 notebook structure + execution"
 # aio books (design 014 D2; usaaio step 3 ported verbatim): problem-notebook hygiene, then every
 # solution, practice-solution and mock-test-solution notebook, then every lesson, executed
 # top to bottom from the book root (run_solution_notebook, above).
@@ -376,50 +322,10 @@ for index in "${!AIO_IDS[@]}"; do
 done
 unset PYTHONDONTWRITEBYTECODE
 
-step "4/7 curriculum + assets"
-# Per-entry checks iterate existing dirs, so they cover authored entries and are inert for
-# unauthored ones. Flag-gated checks follow each book's books.yaml flags (see the comments there);
-# books without `judge` run the turtle checks. Fastforward relaxation keys on prereq_policy.
+step "4/6 curriculum + assets"
+# The site export check (design 014 D7) keeps its meaning for an aio book; the site build that
+# consumes the export runs in py4kids.
 while read -r book flags <&3; do
-  if is_aio "$book"; then
-    # aio books run none of the py4kids-model curriculum checks above or below, turtle checks
-    # included (their own checks follow); only the site export check keeps its meaning (D2).
-    if has_flag site "$flags"; then
-      book_run "$book" site-check
-    fi
-    continue
-  fi
-  for check in manifest-check prereq-check coverage-check concept-scan; do
-    book_run "$book" "$check"
-  done
-  if has_flag patterns "$flags"; then
-    for check in technique-spiral pattern-marker patterns-doc-check; do
-      book_run "$book" "$check"
-    done
-  fi
-  book_run "$book" stretch-check
-  if has_flag judge "$flags"; then
-    book_run "$book" judge-check
-    book_run "$book" source-policy
-  else
-    book_run "$book" turtle-check
-    book_run "$book" turtle-real-check
-  fi
-  if has_flag acsl "$flags"; then
-    book_run "$book" acsl-check
-  fi
-  # Lesson teaching markers (design 015 D4): fails on FAIL:, prints its WARN: cross-checks.
-  if has_flag teaching_markers "$flags"; then
-    book_run "$book" teaching-check
-  fi
-  # Ten test cases per exercise (design 015 D1-D3): a unit's cases.yaml against its reference
-  # solution (the eight case rules and completeness); fails on FAIL:.
-  if has_flag test_cases "$flags"; then
-    book_run "$book" cases-check
-  fi
-  # The learning-website export (design 012; plan 101): prints its INFO:/WARN: lines and fails on
-  # FAIL:. Its findings are cached by committed tree hashes, so the unit-test run above (which
-  # checks the same books) is not repeated on a clean tree.
   if has_flag site "$flags"; then
     book_run "$book" site-check
   fi
@@ -449,7 +355,7 @@ if ((${#AIO_IDS[@]})); then
 fi
 
 if ((${#AIO_IDS[@]})); then
-  # Step 4b (a part of step 4, so the gate keeps its seven steps) is usaaio step 7: the generated material inventories and course-structure documents must be
+  # Step 4b (a part of step 4, as in py4kids' seven-step gate) is usaaio step 7: the generated material inventories and course-structure documents must be
   # current, and the three mutation verifiers must kill every planted mutant. Book roots resolve
   # from aio_round, never from an id; no command here tolerates a SKIP.
   aio_round1_root=$(aio_root_for_round 1) || { echo "FAIL: no registered aio_round 1 book" >&2; exit 1; }
@@ -466,12 +372,8 @@ if ((${#AIO_IDS[@]})); then
   uv run --group aio python -m tools.aio.verify_attention_mutations --repo-root "$repo_root"
 fi
 
-step "5/7 PDF build"
-# Handouts and the syllabus for every book, judge books included (design 010 D5); build-pdf.sh
-# fails on a missing glyph. A publication book's editions render only when the change touches the
-# book, or anything under tools/ or scripts/, or books.yaml (design 010 D7, tools/ci_scope.py), or
-# with --all-books. publish-audit needs the render, so it is skipped with it; never silently.
-# An aio publication book's editions (design 014 D6) are routed by tools/aio/ci_scope.py instead:
+step "5/6 PDF build"
+# An aio publication book's editions (design 014 D6) are routed by tools/aio/ci_scope.py:
 # full when the change touches tools/aio/ (not its tests), scripts/aio/, books.yaml, pyproject.toml,
 # uv.lock, scripts/ci-local.sh or .python-version, or with --all-books; scoped to the changed units
 # and mock tests, glossary-only, or none (printed as INFO) for a change under the book's own paths.
@@ -526,28 +428,10 @@ aio_edition_routes() {
   done 4<<< "$edition_routes"
 }
 while read -r book flags <&3; do
-  if ! is_aio "$book"; then
-    bash scripts/build-pdf.sh --book "$book"
-  else
-    # aio PDFs (design 014 D2; usaaio step 8): syllabus, unit practice handouts, mock-test papers
-    # and solutions, through the aio group. Exit 3 means the toolchain is absent: SKIP, as usaaio.
-    uv run --group aio bash scripts/aio/build-pdf.sh --book "$book" \
-      || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; echo "SKIP: $book: aio PDFs (lualatex or pandoc absent)"; }
-  fi
-  if has_flag publication "$flags"; then
-    # An aio book's editions are routed once for every aio book, after this loop.
-    is_aio "$book" && continue
-    decision="$(uv run python -m tools.ci_scope --book "$book" "${scope_args[@]}")"
-    echo "book editions: $book: $decision"
-    if [[ "$decision" == render:* ]]; then
-      bash scripts/build-book.sh --book "$book"
-      uv run py4kids-tools --book "$book" publish-audit
-      rendered+=("$book")
-    else
-      echo "SKIP: $book: book editions and publish-audit (${decision#skip: })"
-      skipped+=("$book")
-    fi
-  fi
+  # aio PDFs (design 014 D2; usaaio step 8): syllabus, unit practice handouts, mock-test papers
+  # and solutions, through the aio group. Exit 3 means the toolchain is absent: SKIP, as usaaio.
+  uv run --group aio bash scripts/aio/build-pdf.sh --book "$book" \
+    || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; echo "SKIP: $book: aio PDFs (lualatex or pandoc absent)"; }
 done 3<<< "$books"
 aio_publication_books=()
 while read -r book flags; do
@@ -556,46 +440,7 @@ done <<< "$books"
 aio_edition_routes "${aio_publication_books[@]}"
 echo "book editions rendered: ${rendered[*]:-none}; skipped: ${skipped[*]:-none}"
 
-step "6/7 site"
-# The learning website (design 012 part B; plan 103): build-site.sh exports every `site: true`
-# book and builds site/ with Astro, then the site's vitest suite and its browser tests run (plan 103
-# Phase F: `pnpm -C site e2e`, Playwright on Chromium). It needs Node >= 22.12
-# (.nvmrc; activated through nvm when the shell's default is older), pnpm and a Chromium. The
-# build is scoped like the editions (design 010 D7): it runs when the change touches site/, tools/,
-# runner/, scripts/, books.yaml, .nvmrc or a site book (tools/ci_scope.py --site), or with --all-books.
-# A site change with a missing tool fails; an out-of-scope change skips, printed, never silent.
-. scripts/site-env.sh
-# Scope is resolved first. A change in the site's scope MUST be verified: a missing tool then fails
-# the gate (plan 103 content review). Only an out-of-scope change skips, and the skip is printed.
-decision="$(uv run python -m tools.ci_scope --site "${scope_args[@]}")"
-echo "site: $decision"
-if [[ "$decision" == render:* ]]; then
-  if ! site_node_env; then
-    echo "FAIL: site in scope but node >= 22.12 is missing (.nvmrc; nvm install)" >&2; exit 1
-  elif ! site_pnpm; then
-    echo "FAIL: site in scope but pnpm is missing (corepack enable)" >&2; exit 1
-  elif ! site_chromium; then
-    echo "FAIL: site in scope but no Chromium was found" >&2; exit 1
-  fi
-  bash scripts/build-site.sh
-  "${SITE_PNPM[@]}" -C site test
-  # The Python runner's envelope tests (plan 104; its harness is tested by pytest in step 2).
-  "${SITE_PNPM[@]}" -C runner test
-  # Phase F: Playwright end-to-end, axe, the no-network and header proofs (again with the service
-  # workers active: project site-sw), then Lighthouse, against the built dist/ served by
-  # site/scripts/serve.mjs; then the installable, offline site (plan 105 Phase E,
-  # site/playwright.pwa.config.ts: every book offline with both servers stopped, the update path,
-  # installability, axe on the new UI) on dist/, and its hook tests on a PY4KIDS_TEST_HOOKS=1 build
-  # made into build/site-hooks/ (site/scripts/hooks-build.ts), never into the dists.
-  "${SITE_PNPM[@]}" -C site e2e
-  # Plan 104 Phase D (slow): every reference solver of every `judge: true` book runs in Pyodide through
-  # the runner against all its fixtures, and every verdict must equal tools/judge.py's.
-  "${SITE_PNPM[@]}" -C site e2e:solvers
-else
-  echo "SKIP: site (${decision#skip: })"
-fi
-
-step "7/7 pre-merge guard"
+step "6/6 pre-merge guard"
 bash scripts/pre-merge-guard.sh
 
 echo
