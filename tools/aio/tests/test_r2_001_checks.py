@@ -180,6 +180,6 @@ def test_open_ended_mutant_fails_the_answer_check(name):
 def test_suite_is_wired_into_ci_local_step_7():
     # usaaio wired this suite into its ci-local step 7; py4kids runs it in step 2's routed aio
     # suite, which no later step repeats.
-    step2 = ci_step("2/7", "3/7")
+    step2 = ci_step("2/6", "3/6")
     assert "uv run --group aio pytest -q tools/aio/tests" in step2
     assert aio_suite_runs("test_r2_001_checks.py")
