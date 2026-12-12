@@ -1,0 +1,725 @@
+[
+ {
+  "input": "5",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "5",
+  "item_key": "acsl/unit-01-computer-number-systems/exercises/ex1#1",
+  "hash": "sha256:d0c45f851739c1cd27ea550ac0bc5c7084a99772d090c7dd98f1db2d3811e925"
+ },
+ {
+  "input": "  5  ",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "5",
+  "item_key": "acsl/unit-01-computer-number-systems/exercises/ex2",
+  "hash": "sha256:2dde612825c947ba05f23befd6fd7ca7188026aba615e35ec6f464a36282d601"
+ },
+ {
+  "input": "a\r\nb\r\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a\nb",
+  "item_key": "book/unit-01-x/exercises/crlf",
+  "hash": "sha256:e57041862dc66e6b7837aab4d9ea716d7cb5f50a158be479da35298e7525784c"
+ },
+ {
+  "input": "a\rb",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a\nb",
+  "item_key": "book/unit-01-x/exercises/cr",
+  "hash": "sha256:5da6e27520a706c42f0491598efa6bc59647d2d749c89ea730ddaf94fc35122e"
+ },
+ {
+  "input": "x  \r\ny\t\r\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "x\ny",
+  "item_key": "book/unit-01-x/exercises/crlf-trailing",
+  "hash": "sha256:129a50366b964f1ff462bd1d96280bf5426555ecc1f609df7ca6e994f66c42f3"
+ },
+ {
+  "input": "a\t\tb",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/tabs",
+  "hash": "sha256:5e196f17967d09c49323eb1c902681e9c6fec1ccf52d67a71b355728d01fa3c4"
+ },
+ {
+  "input": "1 \t 0  1",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "1 0 1",
+  "item_key": "book/unit-01-x/exercises/mixed-ws",
+  "hash": "sha256:cfd6e61ac3f3bcf882e1c59723e6e1151d288cdf7fa431d3e679588e90e8467f"
+ },
+ {
+  "input": "a b",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/nbsp",
+  "hash": "sha256:95d7f78f5d51deea8d6ee038058fdee5752f0a6d9ffad4e4a71bc8fdf6d83799"
+ },
+ {
+  "input": " x ",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "x",
+  "item_key": "book/unit-01-x/exercises/nbsp-edges",
+  "hash": "sha256:017f9ea79b3fabfb6f8927d6a02e6632a3363d3c5089aa1fa3215cde22593c6e"
+ },
+ {
+  "input": "a b　c",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b c",
+  "item_key": "book/unit-01-x/exercises/em-ideographic",
+  "hash": "sha256:d5a62bfa19e0c6829e6bafc2ff25b49cf38ee83551e03066f41020f78057e47d"
+ },
+ {
+  "input": "a\u001fb",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/unit-separator",
+  "hash": "sha256:dc37bc6a918cdef0d9fce9a9bdc26efa6ac1eb70e2a2088f8b47fc5d92c965cc"
+ },
+ {
+  "input": "ab",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/nel",
+  "hash": "sha256:7d306ed488177ba1c6bba8fa9f6fd7cbc5c4db20701efeaa986d7ea9226ddc57"
+ },
+ {
+  "input": "a b",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/line-separator",
+  "hash": "sha256:56f3e1918a7d69f8a28092487d868db47d7049ce2912d9a2dac785589745f9cc"
+ },
+ {
+  "input": "a﻿b",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a﻿b",
+  "item_key": "book/unit-01-x/exercises/bom-kept",
+  "hash": "sha256:07588e5a6ab6c310943ca4fc3641250454da29ebe982fa0096b6b26b8fcabb4c"
+ },
+ {
+  "input": "\n\n  \nhello\n\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "hello",
+  "item_key": "book/unit-01-x/exercises/blank-edges",
+  "hash": "sha256:76b172c3ace9c4542be94c7e560a13edc26c749177d3853327a98c1a01aadded"
+ },
+ {
+  "input": "\r\n \t\r\nhello\r\n\r\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "hello",
+  "item_key": "book/unit-01-x/exercises/blank-crlf",
+  "hash": "sha256:488e3447b612ff8aae8aa505b79149ec8a99a0fb7bee2ced77e80b9c5be0332c"
+ },
+ {
+  "input": "a\n\nb",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a\n\nb",
+  "item_key": "book/unit-01-x/exercises/internal-blank",
+  "hash": "sha256:a4a5fd2b64bc3c04c2108ecb4ed58827ee5c528a07cb8e247a6915b09907ed28"
+ },
+ {
+  "input": "a  \n   \nb",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a\n\nb",
+  "item_key": "book/unit-01-x/exercises/ws-only-line",
+  "hash": "sha256:a9699f92b9db08b74936aa61c1af2a7e64da13fe277efdf67978e1e2b641a032"
+ },
+ {
+  "input": "",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "",
+  "item_key": "book/unit-01-x/exercises/empty",
+  "hash": "sha256:868c9ae01351418d0c9c6542b358670031bb6166da040e86342c1f45c114aafa"
+ },
+ {
+  "input": " \n\t\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "",
+  "item_key": "book/unit-01-x/exercises/blank-only",
+  "hash": "sha256:26712aa36313d29a629933265ad3a6c795e51624890f9025a8f3058a7184550a"
+ },
+ {
+  "input": "Straße",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "Straße",
+  "item_key": "book/unit-01-x/exercises/strasse-s",
+  "hash": "sha256:b6dd88c3e061cc411f747cdcf84ca7722b19ca5ee5783399d3728e0e707cbccb"
+ },
+ {
+  "input": "Straße",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "strasse",
+  "item_key": "book/unit-01-x/exercises/strasse-i",
+  "hash": "sha256:99c8255c6c657c5bf2144126b82549b25320459f5beddcabd4e4e42e5ada17bd"
+ },
+ {
+  "input": "Hello  World",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "Hello World",
+  "item_key": "book/unit-01-x/exercises/hello-s",
+  "hash": "sha256:f2f869388759c76eb04f828414bcb334e121b9c95147b02544adfc1cc9b516bc"
+ },
+ {
+  "input": "Hello  World",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "hello world",
+  "item_key": "book/unit-01-x/exercises/hello-i",
+  "hash": "sha256:eef89fdd4a29b9ae7be1047712039b438ff574adebb1cbbc8563dc51953cff91"
+ },
+ {
+  "input": "ﬁve",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "five",
+  "item_key": "book/unit-01-x/exercises/ligature",
+  "hash": "sha256:d584f32c67fc3e1c6d19ec72fce2c3950fc01d9e210d850a46d92fadfa2c4b96"
+ },
+ {
+  "input": "A + ~B",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "A + ~B",
+  "item_key": "acsl/unit-08-boolean-algebra/exercises/ex6",
+  "hash": "sha256:12c2f2c8f2b394f3991d951d238410d7aa613e8db427e1926b7fad30adff6fce"
+ },
+ {
+  "input": "5E",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "5e",
+  "item_key": "acsl/unit-01-computer-number-systems/exercises/ex4",
+  "hash": "sha256:983da01485276b17c20b7a88e677a4f9fa648b703689ad4360e90b6f6fe34a1e"
+ },
+ {
+  "input": "True\nFalse\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "True\nFalse",
+  "item_key": "book/unit-01-x/exercises/multi",
+  "hash": "sha256:3912ba9ac1392c83cecd148c69774c5aa1f518797485a5196f4cccbba77c8489"
+ },
+ {
+  "input": "^ A B",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {
+   "^": "↑"
+  },
+  "normalised": "↑ A B",
+  "item_key": "acsl/unit-04-x/exercises/alias",
+  "hash": "sha256:6db90bf79a5083f35cbe2e18356b6327ee294312cd474d9eefdff973ccba1737"
+ },
+ {
+  "input": "↑ A B",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {
+   "^": "↑"
+  },
+  "normalised": "↑ A B",
+  "item_key": "acsl/unit-04-x/exercises/alias",
+  "hash": "sha256:6db90bf79a5083f35cbe2e18356b6327ee294312cd474d9eefdff973ccba1737"
+ },
+ {
+  "input": "^ A B",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "^ A B",
+  "item_key": "acsl/unit-04-x/exercises/alias",
+  "hash": "sha256:67539320d17aed71b8d48a1b241952f409f70220d54e9c0fa82c7bbc5f2e70bd"
+ },
+ {
+  "input": "^  a\tb ",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {
+   "^": "↑",
+   "B": "b"
+  },
+  "normalised": "↑ a b",
+  "item_key": "acsl/unit-04-x/exercises/alias-i",
+  "hash": "sha256:02cf19104aa731c2cc08227c6468cf96ecec3b64faf030da85b5eee15798ad5b"
+ },
+ {
+  "input": "<=>",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {
+   "<": "‹",
+   "<=": "≤"
+  },
+  "normalised": "≤>",
+  "item_key": "acsl/unit-04-x/exercises/alias-longest",
+  "hash": "sha256:75b5f950f2c534e25fa0c6c3708c1c69857527f7d22d9800dfe0fbfa92d681a7"
+ },
+ {
+  "input": "a\tb",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "a\tb",
+  "item_key": "book/unit-01-x/exercises/exact-tab",
+  "hash": "sha256:5f6171de79db40cab43d356ce3fdd781791dc4d8413f6f929ab1744a22501e60"
+ },
+ {
+  "input": "a b",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/exact-tab",
+  "hash": "sha256:3c0679572dc950fe9093b2b8ed76c125c0113a2233a16f7b7b48e220f1a4ab9b"
+ },
+ {
+  "input": "a\tb",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/exact-tab",
+  "hash": "sha256:3c0679572dc950fe9093b2b8ed76c125c0113a2233a16f7b7b48e220f1a4ab9b"
+ },
+ {
+  "input": "a b",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "normalised": "a b",
+  "item_key": "book/unit-01-x/exercises/exact-tab",
+  "hash": "sha256:3c0679572dc950fe9093b2b8ed76c125c0113a2233a16f7b7b48e220f1a4ab9b"
+ },
+ {
+  "input": "  x\r\n\ty  \r\nz\t\r\n",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "  x\n\ty\nz",
+  "item_key": "book/unit-01-x/exercises/exact-crlf",
+  "hash": "sha256:32c25c03bbda08a614dd99be98f46701c1b7c71e79f5655033eb5b2d2ac61d7b"
+ },
+ {
+  "input": "\n \t\n  a  b\n\n\t\n",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "  a  b",
+  "item_key": "book/unit-01-x/exercises/exact-blank-edges",
+  "hash": "sha256:15f917eacd82391b11382b8db68ffc94b598028c685411488c4eaa24fef313ff"
+ },
+ {
+  "input": "a\n\n  b",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "a\n\n  b",
+  "item_key": "book/unit-01-x/exercises/exact-internal-blank",
+  "hash": "sha256:523535c49c0444ca90bcfd8ca30bd8a9e8804c42eb302dc8462c5ad412bfca52"
+ },
+ {
+  "input": "A\tB",
+  "case": "insensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "a\tb",
+  "item_key": "book/unit-01-x/exercises/exact-i",
+  "hash": "sha256:a3680086231ab22a9dc46212a5cf2f77770c97d3d6c7f7ad309404745ca3a03d"
+ },
+ {
+  "input": "Sun comes up\nBirds sing\n\\tThe end\n",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {
+   "\\t": "\t"
+  },
+  "normalised": "Sun comes up\nBirds sing\n\tThe end",
+  "item_key": "python-concepts/unit-01-output-and-variables/exercises/u01e14a",
+  "hash": "sha256:8f5da1c4e89ff981bc029f3de4d7ee9aba295de508f340cd143ca3f353938ae5"
+ },
+ {
+  "input": "Sun comes up\nBirds sing\n\tThe end\n",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {
+   "\\t": "\t"
+  },
+  "normalised": "Sun comes up\nBirds sing\n\tThe end",
+  "item_key": "python-concepts/unit-01-output-and-variables/exercises/u01e14a",
+  "hash": "sha256:8f5da1c4e89ff981bc029f3de4d7ee9aba295de508f340cd143ca3f353938ae5"
+ },
+ {
+  "input": "Sun comes up\nBirds sing\n\\tThe end\n",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "normalised": "Sun comes up\nBirds sing\n\\tThe end",
+  "item_key": "python-concepts/unit-01-output-and-variables/exercises/u01e14a",
+  "hash": "sha256:e9fd83ab6c6694766f00729f1c4c850b996023e0041564106fbb4e39e98c9fa8"
+ },
+ {
+  "input": "X",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {
+   "X": "Y"
+  },
+  "normalised": "y",
+  "item_key": "book/unit-01-x/exercises/alias-fold",
+  "hash": "sha256:8ea480461114e58dc43205474bcebb15146fcc7b56ad30e339de09c8df9a3ab8"
+ },
+ {
+  "input": "\n\nhello\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "\n\nhello",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:5383581038ae36c31f6b63c6bb474da30215e25719004d0c789e26129710d774"
+ },
+ {
+  "input": " \n\t\nhello",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "\n\nhello",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:5383581038ae36c31f6b63c6bb474da30215e25719004d0c789e26129710d774"
+ },
+ {
+  "input": "a  \nb\t\n\n\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a\nb",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:7cf425a6ea6de9967696613cec23bde2abfe0e6e9c18dd71d1723839220d719f"
+ },
+ {
+  "input": "  x\n    y  \n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "  x\n    y",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:4a43e2436531beec639fff7af18f22af1bd191bbccaf81f25fca7a1488b503a5"
+ },
+ {
+  "input": "a  b\t c\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a  b\t c",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:32af1da14b63882c79b05d00724010087f40833cc0bf785dca2d8bb6bca0362f"
+ },
+ {
+  "input": "a\n \nb\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a\n\nb",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:fcd7b609a4d0779d6559cb9418d887189ed2154936b9387f2510e182531972d0"
+ },
+ {
+  "input": "a\r\nb\rc\u000bd\fe\u001cf\u001dg\u001ehi j k",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:fac28a1d25daab2a5a23650a24dfe262da2acb49d402cb2f6f956d9446d318da"
+ },
+ {
+  "input": "x\u001fy\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "x\u001fy",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:1574f16b941ba2f7b941e9522ac2a01ccac7fc1e35e3c26c3d8575b8a0d2764a"
+ },
+ {
+  "input": "a\u001f\u001c",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:bce4861174fcd49b59c03c6ea6576a7c00029021d76004d98ef96be91fbe0e06"
+ },
+ {
+  "input": "a 　  ",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:bce4861174fcd49b59c03c6ea6576a7c00029021d76004d98ef96be91fbe0e06"
+ },
+ {
+  "input": "a﻿",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a﻿",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:bc9286b789cb63fd3a2636207f341aed62640b80ab702aff01f12b7cc18e70e8"
+ },
+ {
+  "input": "a​",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "a​",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:8a5b23c8de9cf266819fac647cddaa59b5de3cd2388d199b7c092085e325af67"
+ },
+ {
+  "input": "\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:a37f8d04d8af03f7d7279dd109d7c03b484b68b998736be9df65b8f7c17f415d"
+ },
+ {
+  "input": "",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:a37f8d04d8af03f7d7279dd109d7c03b484b68b998736be9df65b8f7c17f415d"
+ },
+ {
+  "input": "15 10 4\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "15 10 4",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:a83e02289554fcb8ef22adf9d00f8b21e46d038b40d5f4d71a28711d60905c5b"
+ },
+ {
+  "input": "Gold\nSILVER\n",
+  "case": "insensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "normalised": "gold\nsilver",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "hash": "sha256:fdeb61d8b046d48fab339d167c1138b8ae8ac05b3100ed1b390819129c8aea6b"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 1,
+  "stdout": "Gold\nSilver\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n11\nGold\nSilver\n0",
+  "hash": "sha256:cdeb2b3701f8a85b6c525ab945c2474695ee3e188aefc80a1124b2ba1f0bb9da"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 2,
+  "stdout": "\n  Go  \n\n\n",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n2\nGo\n0",
+  "hash": "sha256:400da962b57203e5da4bd284e9dcc189940d6808209caff70dd89514fa53d4b8"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 3,
+  "stdout": "",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": true,
+  "canonical": "None",
+  "framed": "o1\n0\n\n1\nNone",
+  "hash": "sha256:299a4c73a0eda6fe036345fd41bc87698e9a945b58827284cb541a3dac943738"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 3,
+  "stdout": "",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n0\n\n0",
+  "hash": "sha256:1f7acffab473d8bbce71cc5a4d6aa57497b78bdd5d269544324da951dff93878"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 4,
+  "stdout": "o1\n3\nabc\n0",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n10\no1\n3\nabc\n0\n0",
+  "hash": "sha256:b1760348df6db2b62b8ca7ea4d3bd72987650c5f84ceb5f40946b60173776142"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 5,
+  "stdout": "a",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": true,
+  "canonical": "0",
+  "framed": "o1\n1\na\n1\n0",
+  "hash": "sha256:bf5da9f07d6fb84132acf76f65a6833196a6d8b54f1fd1c9e6b813a39ad64700"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 5,
+  "stdout": "a\n1",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n3\na\n1\n0",
+  "hash": "sha256:9645cfb27a71a98e55ca717b14919f45085e5a4600e08e3d727a8fb93ba2f330"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 6,
+  "stdout": "GOLD ^",
+  "case": "insensitive",
+  "whitespace": "collapse",
+  "aliases": {
+   "^": "↑"
+  },
+  "observed": true,
+  "canonical": "'Gold ^'",
+  "framed": "o1\n6\ngold ↑\n1\n'Gold ^'",
+  "hash": "sha256:198389cc4b3e17c0c1292d5122ee623321f5e19ffc6d047b58de8271acc8d843"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 7,
+  "stdout": "🎉 Gold",
+  "case": "sensitive",
+  "whitespace": "collapse",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n6\n🎉 Gold\n0",
+  "hash": "sha256:51c379113273022c849d1310d232d09b212609a2f7859415638bbd9bee913e30"
+ },
+ {
+  "kind": "case",
+  "item_key": "python-concepts/unit-03-decisions/exercises/u03e05",
+  "n": 8,
+  "stdout": "\ta  b\n",
+  "case": "sensitive",
+  "whitespace": "exact",
+  "aliases": {},
+  "observed": true,
+  "canonical": "[(0.0, 0.0, 100.0, 0.0, 'black', 1)]",
+  "framed": "o1\n5\n\ta  b\n1\n[(0.0, 0.0, 100.0, 0.0, 'black', 1)]",
+  "hash": "sha256:ab481ac206232da24b072569cf8a2f43547b5c51f6f385ba78fa8abb1962bacd"
+ },
+ {
+  "kind": "case",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "n": 9,
+  "stdout": "\n  12\n3  \n\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n7\n\n  12\n3\n0",
+  "hash": "sha256:46fd44d716bb839fb3205f08189d8cd0f7e3c97f0be2e2f7f009fe416e7e0aa6"
+ },
+ {
+  "kind": "case",
+  "item_key": "acsl/unit-00-acsl-foundations/exercises/lines",
+  "n": 10,
+  "stdout": "a\u000bb c\u001f\n",
+  "case": "sensitive",
+  "whitespace": "lines",
+  "aliases": {},
+  "observed": false,
+  "canonical": null,
+  "framed": "o1\n5\na\nb\nc\n0",
+  "hash": "sha256:10fb0a92ed86ef9e21476d5a0ea6122370bcf1c3e6d2d44fb0771253a6933b05"
+ }
+]

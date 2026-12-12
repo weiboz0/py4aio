@@ -1,0 +1,2084 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "py4kids/bundle/3.1.0",
+ "title": "py4kids site content bundle",
+ "description": "A file of a site bundle (design 012 D3; plan 101): book.json or an entry file. Validate one kind with $defs/book_file or $defs/entry_file.",
+ "oneOf": [
+  {
+   "$ref": "#/$defs/book_file"
+  },
+  {
+   "$ref": "#/$defs/entry_file"
+  }
+ ],
+ "$defs": {
+  "sha256": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "key": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[^/#\\s]+/[^/#\\s]+/[^/#\\s]+(#\\S+)?$",
+   "description": "A global key `book/entry/notebook/cell_id`, plus `#<part>` for a part split out of one cell (`#2`, `#asset:<name>`, `#predict`, a Try-it panel's `#panel`)."
+  },
+  "book_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "concept_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "A concept id from the book's registry (D11)."
+  },
+  "concept_ref": {
+   "type": "string",
+   "pattern": "^([a-z0-9]+(-[a-z0-9]+)*:)?[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "A concept id of the book's registry, or a qualified `<book>:<id>` naming another book's registry entry (schema 2.1.0: a contest book's foreign id, an aio import)."
+  },
+  "division_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "An ACSL division (design 009), e.g. junior."
+  },
+  "entry_id": {
+   "type": "string",
+   "anyOf": [
+    {
+     "pattern": "^(unit|checkpoint|project)-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    {
+     "pattern": "^[0-9]{2}-[A-Z][0-9]+(-[a-z0-9]+)+$"
+    },
+    {
+     "pattern": "^B2-0[0-9]{2}(-[a-z0-9]+)+$"
+    },
+    {
+     "pattern": "^r[0-9]+-[0-9]{3}$"
+    }
+   ],
+   "description": "A py4kids entry (`unit-01-…`), an aio-ml unit folder (`06-C1-…`), an aio-dl unit folder (`B2-019-…`) or an aio mock test (`r1-001`; design 014 D7)."
+  },
+  "entry_kind": {
+   "enum": [
+    "unit",
+    "checkpoint",
+    "project",
+    "mocktest"
+   ]
+  },
+  "bundle_path": {
+   "type": "string",
+   "pattern": "^files/[^/\\s]+/([^/\\s][^/]*/)*[^/\\s][^/]*$",
+   "not": {
+    "pattern": "(^|/)\\.\\.(/|$)"
+   },
+   "description": "A file in the bundle, `files/<entry-id>/<path relative to the entry dir>`. The runner mounts it at the path after `files/<entry-id>/`."
+  },
+  "answer_format": {
+   "type": "object",
+   "description": "How the student's input is normalised and what to type (D5).",
+   "properties": {
+    "case": {
+     "enum": [
+      "sensitive",
+      "insensitive"
+     ]
+    },
+    "hint": {
+     "type": "string",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "object",
+     "description": "Typed form -> canonical form, applied after whitespace and case before hashing (plan 102 Phase 0), e.g. {\"^\": \"↑\"}.",
+     "propertyNames": {
+      "minLength": 1
+     },
+     "additionalProperties": {
+      "type": "string"
+     },
+     "minProperties": 1
+    },
+    "whitespace": {
+     "enum": [
+      "collapse",
+      "exact",
+      "lines"
+     ],
+     "description": "`collapse` (the default when absent) turns whitespace runs into one space; `exact` keeps tabs, indentation and inner runs, stripping only trailing whitespace per line and blank edge lines. `lines` (schema 3.1.0; plan acsl-cases-001) is the contest judge's line rule (`tools/judge.py` `_output_lines`): Python `splitlines`, trailing whitespace stripped per line, trailing blank lines dropped, leading blank lines and indentation kept."
+    }
+   },
+   "required": [
+    "case",
+    "hint"
+   ],
+   "additionalProperties": false
+  },
+  "segment": {
+   "type": "object",
+   "description": "One pen-down turtle move (turtle_segments).",
+   "properties": {
+    "x1": {
+     "type": "number"
+    },
+    "y1": {
+     "type": "number"
+    },
+    "x2": {
+     "type": "number"
+    },
+    "y2": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string",
+     "minLength": 1
+    },
+    "width": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "x1",
+    "y1",
+    "x2",
+    "y2",
+    "color",
+    "width"
+   ],
+   "additionalProperties": false
+  },
+  "answer_figure": {
+   "type": "object",
+   "description": "One turtle drawing of an odd answer (turtle_segments of the answer's program), drawn in place of answer_md's TikZ.",
+   "properties": {
+    "caption": {
+     "type": "string",
+     "minLength": 1
+    },
+    "segments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/segment"
+     }
+    }
+   },
+   "required": [
+    "caption",
+    "segments"
+   ],
+   "additionalProperties": false
+  },
+  "block": {
+   "type": "object",
+   "description": "A lesson or entry block. A `tryit-panel` (schema 3.0.0; design 015 D4) is an in-class Try-it in the lesson: `md` its statement cell, `code` its starter; its key is the statement cell's key plus `#panel`, and exactly one `try-it` item of the entry names it in `block`.",
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/key"
+    },
+    "type": {
+     "enum": [
+      "prose",
+      "opener",
+      "notice",
+      "goals",
+      "recap",
+      "code",
+      "tryit",
+      "error-demo",
+      "hang-demo",
+      "turtle-figure",
+      "program",
+      "starter",
+      "answer-reveal",
+      "tryit-panel"
+     ]
+    },
+    "md": {
+     "type": "string",
+     "description": "Markdown (prose-like blocks)."
+    },
+    "code": {
+     "type": "string",
+     "description": "Python source (code-like blocks)."
+    },
+    "output": {
+     "type": "string",
+     "description": "The text outputs (stream and text/plain)."
+    },
+    "route": {
+     "type": "string",
+     "description": "The publisher's route_code value the block came from."
+    },
+    "stdin": {
+     "type": "boolean",
+     "description": "The cell reads input() (tryit-stdin)."
+    },
+    "sample_input": {
+     "type": "string"
+    },
+    "figure": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/segment"
+     },
+     "description": "The turtle drawing as segments."
+    },
+    "needs_prelude": {
+     "type": "boolean"
+    },
+    "prelude": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/key"
+     },
+     "description": "Keys of the earlier blocks to run first, in order."
+    },
+    "files": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/bundle_path"
+     },
+     "uniqueItems": true
+    },
+    "concepts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/concept_id"
+     },
+     "uniqueItems": true
+    },
+    "teaches": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/concept_id"
+     },
+     "minItems": 1,
+     "uniqueItems": true,
+     "description": "The concepts whose teaching this block begins: its source cell's `metadata.teaches` (design 015 D4), on the cell's first block only (schema 2.1.0)."
+    },
+    "probe": {
+     "enum": [
+      "standalone",
+      "prelude",
+      "mismatch",
+      null
+     ],
+     "description": "The standalone-cell probe status; null when not probed. A probe error or timeout is a site-check FAIL, never bundle data."
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The cell's tags (e.g. slide-break, slide-skip).",
+     "uniqueItems": true
+    },
+    "runnable": {
+     "type": "boolean",
+     "description": "False: the site shows no Run (every aio block until aio-003b)."
+    },
+    "images": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/bundle_path"
+     },
+     "uniqueItems": true,
+     "description": "Export-time PNG outputs, `files/<entry>/_outputs/<sha256>.png`."
+    },
+    "summary": {
+     "type": "string",
+     "minLength": 1,
+     "description": "An answer-reveal block's collapsed label."
+    }
+   },
+   "required": [
+    "key",
+    "type",
+    "needs_prelude",
+    "prelude",
+    "files",
+    "concepts",
+    "probe",
+    "tags"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "enum": [
+         "prose",
+         "opener",
+         "notice",
+         "goals",
+         "recap"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "md"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "enum": [
+         "code",
+         "tryit",
+         "error-demo",
+         "hang-demo",
+         "turtle-figure",
+         "program",
+         "starter"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "code"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "enum": [
+         "turtle-figure"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "figure"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "answer-reveal"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "md",
+       "summary"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "tryit-panel"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "md",
+       "code"
+      ]
+     }
+    }
+   ]
+  },
+  "side_block": {
+   "description": "An intro, outro or item `before` block: prose, notice, goals, recap or starter.",
+   "allOf": [
+    {
+     "$ref": "#/$defs/block"
+    },
+    {
+     "properties": {
+      "type": {
+       "enum": [
+        "prose",
+        "notice",
+        "goals",
+        "recap",
+        "starter"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "fixture_case": {
+   "type": "object",
+   "description": "One test case; its text ships once, as files, never inline.",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "in_file": {
+     "type": "string",
+     "pattern": "^files/[^/\\s]+/fixtures/[^/\\s]+/[0-9]+\\.in$"
+    },
+    "out_file": {
+     "type": "string",
+     "pattern": "^files/[^/\\s]+/fixtures/[^/\\s]+/[0-9]+\\.out$"
+    },
+    "sample": {
+     "type": "boolean",
+     "description": "The statement's Sample Input; only its input and output are shown."
+    }
+   },
+   "required": [
+    "n",
+    "in_file",
+    "out_file",
+    "sample"
+   ],
+   "additionalProperties": false
+  },
+  "check_fixtures": {
+   "type": "object",
+   "description": "A contest program judged on its fixtures (D4, D7).",
+   "properties": {
+    "kind": {
+     "const": "fixtures"
+    },
+    "cases": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/fixture_case"
+     },
+     "minItems": 1
+    },
+    "match": {
+     "enum": [
+      "line",
+      "token"
+     ]
+    },
+    "over_budget": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "description": "Case numbers over the fixture budget; the site lists them.",
+     "uniqueItems": true
+    },
+    "cpu_ms": {
+     "type": "integer",
+     "minimum": 100,
+     "maximum": 10000,
+     "multipleOf": 100,
+     "description": "The reference solver's maximum CPython CPU time across the cases, in ms, rounded up to 100 ms (the committed timing cache); the site's per-case budget is max(1 s, 10 x cpu_ms), capped at 10 s."
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    }
+   },
+   "required": [
+    "kind",
+    "cases",
+    "match",
+    "over_budget",
+    "cpu_ms",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "check_answer": {
+   "type": "object",
+   "description": "A short answer, compared by salted hash (D5).",
+   "properties": {
+    "kind": {
+     "const": "answer"
+    },
+    "hash": {
+     "$ref": "#/$defs/sha256"
+    },
+    "answer_format": {
+     "$ref": "#/$defs/answer_format"
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    }
+   },
+   "required": [
+    "kind",
+    "hash",
+    "answer_format",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "check_asserts": {
+   "type": "object",
+   "description": "Portable asserts; no function body ships.",
+   "properties": {
+    "kind": {
+     "const": "asserts"
+    },
+    "source": {
+     "type": "string",
+     "description": "Only the top-level assert statements."
+    },
+    "functions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "The names the asserts call.",
+     "uniqueItems": true
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    }
+   },
+   "required": [
+    "kind",
+    "source",
+    "functions",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "check_expected_output": {
+   "type": "object",
+   "description": "Fixed inputs; the output is compared by salted hash.",
+   "properties": {
+    "kind": {
+     "const": "expected-output"
+    },
+    "hash": {
+     "$ref": "#/$defs/sha256"
+    },
+    "answer_format": {
+     "$ref": "#/$defs/answer_format"
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    }
+   },
+   "required": [
+    "kind",
+    "hash",
+    "answer_format",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "check_predict": {
+   "type": "object",
+   "description": "A trace item: the predicted output is compared by salted hash.",
+   "properties": {
+    "kind": {
+     "const": "predict"
+    },
+    "hash": {
+     "$ref": "#/$defs/sha256"
+    },
+    "answer_format": {
+     "$ref": "#/$defs/answer_format"
+    },
+    "program": {
+     "type": "string",
+     "description": "The code to trace."
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    }
+   },
+   "required": [
+    "kind",
+    "hash",
+    "answer_format",
+    "program",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "check_self": {
+   "type": "object",
+   "description": "An open-ended item the site cannot check; the student ticks the checklist.",
+   "properties": {
+    "kind": {
+     "const": "self-check"
+    },
+    "requirements": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "The checklist, from the statement.",
+     "minItems": 1
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    },
+    "unlock": {
+     "enum": [
+      "checklist"
+     ],
+     "description": "`checklist`: the answer unlocks on the checklist alone, with no run (aio self-check items)."
+    }
+   },
+   "required": [
+    "kind",
+    "requirements",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  },
+  "check": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/check_fixtures"
+    },
+    {
+     "$ref": "#/$defs/check_stdin_cases"
+    },
+    {
+     "$ref": "#/$defs/check_answer"
+    },
+    {
+     "$ref": "#/$defs/check_asserts"
+    },
+    {
+     "$ref": "#/$defs/check_expected_output"
+    },
+    {
+     "$ref": "#/$defs/check_predict"
+    },
+    {
+     "$ref": "#/$defs/check_self"
+    }
+   ]
+  },
+  "given": {
+   "type": "object",
+   "description": "An item's declared givens (design 015 D2; schema 2.2.0): the starter's leading assignments to `names`, shown as a locked Given panel (`block`, case 1's values) above an editor holding `body`.",
+   "properties": {
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "block": {
+     "type": "string",
+     "minLength": 1
+    },
+    "body": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "names",
+    "block",
+    "body"
+   ],
+   "additionalProperties": false
+  },
+  "case": {
+   "type": "object",
+   "description": "One of an item's 10 test cases (design 015 D3; schema 2.2.0): the inputs of its form and the hash of the reference observation, never an expected text. Exactly one form: `given` (given-values), `expr` with an optional `setup` (expression), or `stdin`.",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "given": {
+     "type": "object",
+     "description": "Each declared given's value as Python literal source text (its repr).",
+     "propertyNames": {
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+     },
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minProperties": 1
+    },
+    "setup": {
+     "type": "string",
+     "minLength": 1
+    },
+    "expr": {
+     "type": "string",
+     "minLength": 1
+    },
+    "stdin": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]*$"
+     }
+    },
+    "files": {
+     "type": "object",
+     "description": "Files (relative path -> text) the case's working directory starts with.",
+     "propertyNames": {
+      "pattern": "^(?!/)(?!.*(^|/)\\.)(?!.*//)[^\\\\]+$"
+     },
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "observe": {
+     "type": "string",
+     "minLength": 1
+    },
+    "hash": {
+     "$ref": "#/$defs/sha256"
+    }
+   },
+   "required": [
+    "n",
+    "hash"
+   ],
+   "additionalProperties": false,
+   "oneOf": [
+    {
+     "required": [
+      "given"
+     ],
+     "not": {
+      "anyOf": [
+       {
+        "required": [
+         "setup"
+        ]
+       },
+       {
+        "required": [
+         "expr"
+        ]
+       },
+       {
+        "required": [
+         "stdin"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "required": [
+      "expr"
+     ],
+     "not": {
+      "anyOf": [
+       {
+        "required": [
+         "given"
+        ]
+       },
+       {
+        "required": [
+         "stdin"
+        ]
+       },
+       {
+        "required": [
+         "observe"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "required": [
+      "stdin"
+     ],
+     "not": {
+      "anyOf": [
+       {
+        "required": [
+         "given"
+        ]
+       },
+       {
+        "required": [
+         "setup"
+        ]
+       },
+       {
+        "required": [
+         "expr"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "item": {
+   "type": "object",
+   "description": "An exercise, challenge, checkpoint question, project problem/milestone, or (schema 3.0.0) an in-class Try-it of a unit's lesson.",
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/key"
+    },
+    "kind": {
+     "enum": [
+      "unit",
+      "challenge",
+      "checkpoint",
+      "project",
+      "practice",
+      "mocktest",
+      "try-it"
+     ]
+    },
+    "number": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "title": {
+     "type": "string"
+    },
+    "division": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/division_id"
+     },
+     "uniqueItems": true
+    },
+    "stretch": {
+     "type": "boolean"
+    },
+    "concepts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/concept_id"
+     },
+     "uniqueItems": true
+    },
+    "statement_md": {
+     "type": "string"
+    },
+    "starter": {
+     "type": "string"
+    },
+    "files": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/bundle_path"
+     },
+     "uniqueItems": true
+    },
+    "check": {
+     "$ref": "#/$defs/check"
+    },
+    "also_check": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1,
+     "description": "Requirements the automatic check cannot see, from the statement; shown as a self-check list beside the check (plan 102 Phase 0). Never on a self-check item."
+    },
+    "answer_visibility": {
+     "enum": [
+      "after-attempt",
+      "none"
+     ]
+    },
+    "answer_md": {
+     "type": "string",
+     "description": "The Student Book appendix text: odd unit exercises, or an aio Set A practice item's selected solution."
+    },
+    "answer_figures": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/answer_figure"
+     },
+     "minItems": 1,
+     "description": "The answer's turtle drawings; odd unit exercises whose answer draws with turtle only."
+    },
+    "before": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/side_block"
+     },
+     "description": "Interlude blocks shown before the item."
+    },
+    "set": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "description": "An aio practice item's set."
+    },
+    "type": {
+     "type": "string",
+     "minLength": 1,
+     "description": "An aio practice item's manifest type."
+    },
+    "difficulty": {
+     "enum": [
+      "intro",
+      "core",
+      "advanced"
+     ],
+     "description": "An aio practice item's difficulty."
+    },
+    "points": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "A mock-test problem's points."
+    },
+    "day": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "A two-day mock test's day."
+    },
+    "runnable": {
+     "type": "boolean",
+     "description": "False: the site shows no Run."
+    },
+    "given": {
+     "$ref": "#/$defs/given",
+     "description": "The declared givens (schema 2.2.0): only on a given-values item with cases."
+    },
+    "cases": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/case"
+     },
+     "minItems": 10,
+     "maxItems": 10,
+     "description": "The item's 10 test cases (design 015 D1-D3; schema 2.2.0). When present they are the item's check; `check` stays as the export-time guard."
+    },
+    "block": {
+     "$ref": "#/$defs/key",
+     "description": "A Try-it's lesson panel block (schema 3.0.0): its own key plus `#panel`. Only on a `try-it` item, which requires it."
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "number",
+    "label",
+    "title",
+    "division",
+    "stretch",
+    "concepts",
+    "statement_md",
+    "starter",
+    "files",
+    "check",
+    "answer_visibility",
+    "before"
+   ],
+   "additionalProperties": false,
+   "dependentSchemas": {
+    "also_check": {
+     "properties": {
+      "check": {
+       "not": {
+        "properties": {
+         "kind": {
+          "const": "self-check"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "answer_visibility": {
+        "const": "after-attempt"
+       }
+      },
+      "required": [
+       "answer_visibility"
+      ]
+     },
+     "then": {
+      "required": [
+       "answer_md"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "unit",
+         "practice"
+        ]
+       }
+      },
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "kind": {
+           "enum": [
+            "unit"
+           ]
+          }
+         },
+         "required": [
+          "kind"
+         ]
+        },
+        "then": {
+         "properties": {
+          "number": {
+           "type": "integer",
+           "not": {
+            "multipleOf": 2
+           }
+          }
+         }
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "kind": {
+           "enum": [
+            "practice"
+           ]
+          }
+         },
+         "required": [
+          "kind"
+         ]
+        },
+        "then": {
+         "required": [
+          "set"
+         ],
+         "properties": {
+          "set": {
+           "const": "A"
+          }
+         }
+        }
+       }
+      ]
+     },
+     "else": {
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "answer_md"
+         ]
+        },
+        {
+         "required": [
+          "answer_figures"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "practice"
+       },
+       "check": {
+        "properties": {
+         "kind": {
+          "const": "answer"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       }
+      },
+      "required": [
+       "kind",
+       "check"
+      ]
+     },
+     "then": {
+      "required": [
+       "set"
+      ],
+      "properties": {
+       "set": {
+        "const": "A"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "practice"
+        ]
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "set",
+       "type",
+       "difficulty"
+      ]
+     },
+     "else": {
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "set"
+         ]
+        },
+        {
+         "required": [
+          "type"
+         ]
+        },
+        {
+         "required": [
+          "difficulty"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "mocktest"
+        ]
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "points"
+      ],
+      "not": {
+       "required": [
+        "check"
+       ],
+       "properties": {
+        "check": {
+         "required": [
+          "kind"
+         ],
+         "properties": {
+          "kind": {
+           "const": "answer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "else": {
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "points"
+         ]
+        },
+        {
+         "required": [
+          "day"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "check": {
+        "properties": {
+         "kind": {
+          "const": "stdin-cases"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       }
+      },
+      "required": [
+       "check"
+      ]
+     },
+     "then": {
+      "required": [
+       "cases"
+      ],
+      "properties": {
+       "cases": {
+        "items": {
+         "required": [
+          "stdin"
+         ]
+        }
+       }
+      },
+      "not": {
+       "required": [
+        "given"
+       ]
+      }
+     },
+     "description": "A stdin-cases item (schema 3.1.0) carries its ten cases, each in the stdin form, and no givens."
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "try-it"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "block"
+      ],
+      "properties": {
+       "answer_visibility": {
+        "const": "none"
+       },
+       "number": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "before": {
+        "maxItems": 0
+       },
+       "block": {
+        "pattern": "#panel$"
+       }
+      }
+     },
+     "else": {
+      "not": {
+       "required": [
+        "block"
+       ]
+      }
+     }
+    }
+   ],
+   "dependentRequired": {
+    "given": [
+     "cases"
+    ]
+   }
+  },
+  "predict_card": {
+   "type": "object",
+   "description": "Predict the output of a lesson code block.",
+   "properties": {
+    "key": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/key"
+      },
+      {
+       "pattern": "#predict$"
+      }
+     ]
+    },
+    "kind": {
+     "const": "predict"
+    },
+    "block": {
+     "$ref": "#/$defs/key"
+    },
+    "mode": {
+     "enum": [
+      "typed",
+      "flip"
+     ]
+    },
+    "prelude": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/key"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "block",
+    "mode",
+    "prelude"
+   ],
+   "additionalProperties": false
+  },
+  "concept_card": {
+   "type": "object",
+   "description": "A glossary concept card: multiple choice, or a flip card with no category peers.",
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/back-matter/glossary/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "kind": {
+     "const": "concept"
+    },
+    "concept": {
+     "$ref": "#/$defs/concept_id"
+    },
+    "term": {
+     "type": "string",
+     "minLength": 1
+    },
+    "definition_md": {
+     "type": "string",
+     "minLength": 1
+    },
+    "mode": {
+     "enum": [
+      "choice",
+      "flip"
+     ]
+    },
+    "distractors": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "Other terms of the same category (D8).",
+     "maxItems": 3,
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "concept",
+    "term",
+    "definition_md",
+    "mode",
+    "distractors"
+   ],
+   "additionalProperties": false,
+   "if": {
+    "properties": {
+     "mode": {
+      "const": "flip"
+     }
+    },
+    "required": [
+     "mode"
+    ]
+   },
+   "then": {
+    "properties": {
+     "distractors": {
+      "maxItems": 0
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "distractors": {
+      "minItems": 1
+     }
+    }
+   }
+  },
+  "card": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/predict_card"
+    },
+    {
+     "$ref": "#/$defs/concept_card"
+    }
+   ]
+  },
+  "book_file": {
+   "type": "object",
+   "description": "book.json: the book manifest.",
+   "properties": {
+    "schema_version": {
+     "const": "3.1.0"
+    },
+    "book": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/book_id"
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1
+      },
+      "subtitle": {
+       "type": "string"
+      },
+      "flags": {
+       "type": "object",
+       "properties": {
+        "acsl": {
+         "type": "boolean"
+        },
+        "judge": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "acsl",
+        "judge"
+       ],
+       "additionalProperties": false
+      },
+      "content_model": {
+       "enum": [
+        "py4kids",
+        "aio"
+       ],
+       "description": "The book's content model (design 014 D1); absent means py4kids. Emitted only for aio books."
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "subtitle",
+      "flags"
+     ],
+     "additionalProperties": false
+    },
+    "release": {
+     "type": "object",
+     "properties": {
+      "tag": {
+       "type": "string",
+       "minLength": 1
+      },
+      "content_hash": {
+       "$ref": "#/$defs/sha256"
+      }
+     },
+     "required": [
+      "tag",
+      "content_hash"
+     ],
+     "additionalProperties": false
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/entry_id"
+       },
+       "kind": {
+        "$ref": "#/$defs/entry_kind"
+       },
+       "title": {
+        "type": "string"
+       },
+       "number": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "file": {
+        "type": "string",
+        "pattern": "^entries/(?:(unit|checkpoint|project)-[a-z0-9]+(-[a-z0-9]+)*|[0-9]{2}-[A-Z][0-9]+(-[a-z0-9]+)+|B2-0[0-9]{2}(-[a-z0-9]+)+|r[0-9]+-[0-9]{3})\\.json$"
+       }
+      },
+      "required": [
+       "id",
+       "kind",
+       "title",
+       "number",
+       "file"
+      ],
+      "additionalProperties": false
+     },
+     "description": "In syllabus order."
+    },
+    "concepts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/concept_id"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "category": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "category"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "glossary": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "term": {
+        "type": "string",
+        "minLength": 1
+       },
+       "definition_md": {
+        "type": "string",
+        "minLength": 1
+       },
+       "concept": {
+        "$ref": "#/$defs/concept_id"
+       },
+       "units": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        }
+       },
+       "entries": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/entry_id"
+        },
+        "minItems": 1,
+        "uniqueItems": true,
+        "description": "The entries teaching the term (aio books, whose `units` is empty)."
+       }
+      },
+      "required": [
+       "term",
+       "definition_md",
+       "concept",
+       "units"
+      ],
+      "additionalProperties": false,
+      "if": {
+       "not": {
+        "required": [
+         "entries"
+        ]
+       }
+      },
+      "then": {
+       "properties": {
+        "units": {
+         "minItems": 1
+        }
+       }
+      }
+     }
+    },
+    "reference_md": {
+     "type": "string",
+     "description": "The book's back-matter/quick-reference.md."
+    },
+    "settings": {
+     "type": "object",
+     "properties": {
+      "lesson_heading": {
+       "type": "string"
+      },
+      "acsl_divisions": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/division_id"
+       },
+       "description": "The division ladder."
+      }
+     },
+     "required": [
+      "lesson_heading"
+     ],
+     "additionalProperties": false
+    },
+    "pdfs": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "propertyNames": {
+        "enum": [
+         "student-print",
+         "student",
+         "answer-key",
+         "teacher"
+        ]
+       },
+       "additionalProperties": {
+        "type": "string",
+        "pattern": "^https://\\S+\\.pdf$"
+       },
+       "required": [
+        "student-print",
+        "student",
+        "answer-key",
+        "teacher"
+       ]
+      }
+     ],
+     "description": "Release PDF links by edition; null when unreleased."
+    },
+    "notation_md": {
+     "type": "string",
+     "description": "An aio book's back-matter/notation.md."
+    }
+   },
+   "required": [
+    "schema_version",
+    "book",
+    "release",
+    "entries",
+    "concepts",
+    "glossary",
+    "reference_md",
+    "settings",
+    "pdfs"
+   ],
+   "additionalProperties": false
+  },
+  "entry_file": {
+   "type": "object",
+   "description": "entries/<entry-id>.json: one unit, checkpoint or project.",
+   "properties": {
+    "schema_version": {
+     "const": "3.1.0"
+    },
+    "entry": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "$ref": "#/$defs/entry_id"
+      },
+      "kind": {
+       "$ref": "#/$defs/entry_kind"
+      },
+      "title": {
+       "type": "string"
+      },
+      "concepts": {
+       "type": "object",
+       "description": "The entry manifest's concept lists (schema 2.1.0): a unit's `introduces` and `practices`; a checkpoint's or project's `practices` (its `introduces` is empty); an aio unit's `concepts_taught` and `concepts_used`. A foreign id is qualified.",
+       "properties": {
+        "introduces": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/concept_ref"
+         },
+         "uniqueItems": true
+        },
+        "practices": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/concept_ref"
+         },
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "introduces",
+        "practices"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "id",
+      "kind",
+      "title"
+     ],
+     "additionalProperties": false
+    },
+    "lesson": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "blocks": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/block"
+         }
+        }
+       },
+       "required": [
+        "blocks"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "parts": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/lesson_part"
+         },
+         "minItems": 1
+        }
+       },
+       "required": [
+        "parts"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "intro": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/side_block"
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/item"
+     }
+    },
+    "outro": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/side_block"
+     }
+    },
+    "cards": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/card"
+     }
+    },
+    "files": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/bundle_path"
+     },
+     "uniqueItems": true
+    },
+    "review": {
+     "type": "object",
+     "description": "A unit's review notebook (aio books).",
+     "properties": {
+      "title": {
+       "type": "string",
+       "minLength": 1
+      },
+      "blocks": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/block"
+       }
+      }
+     },
+     "required": [
+      "title",
+      "blocks"
+     ],
+     "additionalProperties": false
+    },
+    "mocktest": {
+     "type": "object",
+     "description": "A mock test's front matter (aio books): no section names, no answers.",
+     "properties": {
+      "total_points": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "instructions": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "days": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "properties": {
+         "day": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "duration_minutes": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "day",
+         "duration_minutes"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "total_points",
+      "instructions",
+      "days"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "schema_version",
+    "entry",
+    "lesson",
+    "intro",
+    "items",
+    "outro",
+    "cards",
+    "files"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "review"
+      ]
+     },
+     "then": {
+      "properties": {
+       "entry": {
+        "properties": {
+         "kind": {
+          "const": "unit"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       }
+      },
+      "required": [
+       "entry"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "entry": {
+        "properties": {
+         "kind": {
+          "const": "mocktest"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       }
+      },
+      "required": [
+       "entry"
+      ]
+     },
+     "then": {
+      "required": [
+       "mocktest"
+      ]
+     },
+     "else": {
+      "not": {
+       "required": [
+        "mocktest"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "lesson_part": {
+   "type": "object",
+   "description": "One titled part of an aio lesson (the overview, then each lessons/NN-*.ipynb).",
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "blocks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/block"
+     }
+    }
+   },
+   "required": [
+    "title",
+    "blocks"
+   ],
+   "additionalProperties": false
+  },
+  "check_stdin_cases": {
+   "type": "object",
+   "description": "A converted contest program (schema 3.1.0; plan acsl-cases-001): a unit listed in the book's fixture-cases.yaml, judged on its ten fixture cases as design 015 hashed cases. The cases are the item's top-level `cases` (stdin form); no expected output, fixture file or file path ships, so the check holds only how the output is compared and the case budget.",
+   "properties": {
+    "kind": {
+     "const": "stdin-cases"
+    },
+    "match": {
+     "const": "line"
+    },
+    "cpu_ms": {
+     "type": "integer",
+     "minimum": 100,
+     "maximum": 10000,
+     "multipleOf": 100,
+     "description": "The reference solver's maximum CPython CPU time across the cases, in ms, rounded up to 100 ms (the committed timing cache); the site's per-case budget is max(1 s, 10 x cpu_ms), capped at 10 s."
+    },
+    "answer_format": {
+     "type": "object",
+     "description": "Exactly the `lines` format: case-sensitive, the judge's line rule, and its hint.",
+     "properties": {
+      "case": {
+       "const": "sensitive"
+      },
+      "whitespace": {
+       "const": "lines"
+      },
+      "hint": {
+       "const": "Print exactly the lines the statement asks for."
+      }
+     },
+     "required": [
+      "case",
+      "whitespace",
+      "hint"
+     ],
+     "additionalProperties": false
+    },
+    "turtle": {
+     "type": "boolean"
+    },
+    "confirmed": {
+     "type": "boolean",
+     "description": "A check-* heading tag is present."
+    }
+   },
+   "required": [
+    "kind",
+    "match",
+    "cpu_ms",
+    "answer_format",
+    "turtle",
+    "confirmed"
+   ],
+   "additionalProperties": false
+  }
+ }
+}
