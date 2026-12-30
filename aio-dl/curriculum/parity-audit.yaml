@@ -4,21 +4,27 @@
 parity_audit_version: 1
 book: aio-dl
 shipping_inventory:
-- mocktests/r2-001/data/gen_r2_001.py
 - mocktests/r2-001/data/p01_corpus.json
 - mocktests/r2-001/data/p03_vae.json
 - mocktests/r2-001/data/r2_001_data.py
 - mocktests/r2-001/data/r2_001_datasets.json
-- units/B2-020-language-transformers/data/language_fixture.py
-- units/B2-020-language-transformers/data/tiny_encoder_checkpoint.py
-- units/B2-020-language-transformers/data/tiny_encoder_state.py
-- units/B2-021-cross-modal-transformers-vision/data/vision_fixture.py
 - units/B2-022-probabilistic-latent-models/data/latent_data.py
 - units/B2-022-probabilistic-latent-models/data/latent_datasets.json
 - units/B2-023-generative-models-diffusion/data/generative_data.py
 - units/B2-023-generative-models-diffusion/data/generative_datasets.json
 - units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py
 - units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json
+shipping_excluded:
+- file: mocktests/r2-001/data/gen_r2_001.py
+  reason: it can regenerate a hidden or held-out set
+- file: units/B2-020-language-transformers/data/language_fixture.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
+- file: units/B2-020-language-transformers/data/tiny_encoder_checkpoint.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
+- file: units/B2-020-language-transformers/data/tiny_encoder_state.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
+- file: units/B2-021-cross-modal-transformers-vision/data/vision_fixture.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
 units:
 - unit: B2-019-attention-transformers
   concepts:
@@ -151,6 +157,9 @@ units:
     inputs: {SEED: given, X: given, positions: given, rates: given, POSITIONAL: given, INITIAL_PARAMETERS: later}
     names: [inputs, allowed, targets, logits_before, losses, logits_after, probe_logits, predictions]
     functions: [CausalPredictor]
+    notes: ['`inputs` is given, but the solution writes it differently: it counts as a slot, not an input', '`targets`
+        is given, but the solution writes it differently: it counts as a slot, not an input', '`allowed` is given,
+        but the solution writes it differently: it counts as a slot, not an input']
   - id: B2-019-p18
     fingerprint: 58778c23d62dad9b
     kind: prose
@@ -299,16 +308,16 @@ units:
     fingerprint: ae7730989ddf5c5c
     kind: package-bound
     unsupported: [torch]
+    not_runnable: ['reads units/B2-020-language-transformers/data/language_fixture.py, which does not ship']
     packages: [numpy, torch]
-    files: [units/B2-020-language-transformers/data/language_fixture.py]
     slots:
     - {cell: 1, style: marker}
   - id: B2-020-p18
     fingerprint: 1fe24b211cc2aaf3
     kind: package-bound
     unsupported: [torch]
+    not_runnable: ['reads units/B2-020-language-transformers/data/language_fixture.py, which does not ship']
     packages: [torch]
-    files: [units/B2-020-language-transformers/data/language_fixture.py]
     slots:
     - {cell: 1, style: marker}
     functions: [shift_targets]
@@ -316,8 +325,8 @@ units:
     fingerprint: 13bdac8cbcb3d13d
     kind: package-bound
     unsupported: [torch]
+    not_runnable: [the solution reads a file that does not ship]
     packages: [torch]
-    files: [units/B2-020-language-transformers/data/language_fixture.py]
     slots:
     - {cell: 1, style: marker}
     names: [fixture, encoder, head, phase_trace]
@@ -326,16 +335,18 @@ units:
     fingerprint: 6de08fba194b2086
     kind: package-bound
     unsupported: [torch]
+    not_runnable: ['reads units/B2-020-language-transformers/data/language_fixture.py, which does not ship', 'reads
+        units/B2-020-language-transformers/data/tiny_encoder_state.py, which does not ship']
     packages: [torch]
-    files: [units/B2-020-language-transformers/data/language_fixture.py, units/B2-020-language-transformers/data/tiny_encoder_state.py]
     slots:
     - {cell: 1, style: marker}
   - id: B2-020-p21
     fingerprint: 0a5ce333262cf2ec
     kind: package-bound
     unsupported: [torch]
+    not_runnable: ['reads units/B2-020-language-transformers/data/language_fixture.py, which does not ship', 'reads
+        units/B2-020-language-transformers/data/tiny_encoder_state.py, which does not ship']
     packages: [torch]
-    files: [units/B2-020-language-transformers/data/language_fixture.py, units/B2-020-language-transformers/data/tiny_encoder_state.py]
     slots:
     - {cell: 1, style: marker}
     names: [encoder, classifier]
@@ -357,8 +368,8 @@ units:
     fingerprint: 07fc828aac21225c
     kind: package-bound
     unsupported: [torch]
+    not_runnable: [the solution reads a file that does not ship]
     packages: [torch]
-    files: [units/B2-020-language-transformers/data/language_fixture.py]
     slots:
     - {cell: 1, style: marker}
     names: [train_indices]

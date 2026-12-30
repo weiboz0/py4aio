@@ -5,15 +5,21 @@ parity_audit_version: 1
 book: aio-ml
 shipping_inventory:
 - mocktests/r1-001/data/corpus.txt
-- mocktests/r1-001/data/gen_corpus.py
-- mocktests/r1-001/data/gen_p09.py
 - mocktests/r1-001/data/p09_train.csv
 - units/09-C4-classical-ml-practice/practice/data/beans.csv
-- units/09-C4-classical-ml-practice/practice/data/make_beans.py
-- units/09-C4-classical-ml-practice/practice/data/make_sensors.py
 - units/09-C4-classical-ml-practice/practice/data/sensors.csv
-- units/18-C11-competition-craft/data/make_dataset.py
 - units/18-C11-competition-craft/data/train.csv
+shipping_excluded:
+- file: mocktests/r1-001/data/gen_corpus.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
+- file: mocktests/r1-001/data/gen_p09.py
+  reason: it can regenerate a hidden or held-out set
+- file: units/09-C4-classical-ml-practice/practice/data/make_beans.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
+- file: units/09-C4-classical-ml-practice/practice/data/make_sensors.py
+  reason: no lesson, statement notebook or shipped helper module imports or runs it
+- file: units/18-C11-competition-craft/data/make_dataset.py
+  reason: it can regenerate a hidden or held-out set
 units:
 - unit: F1-scientific-python
   concepts:
@@ -2726,6 +2732,8 @@ units:
     - {cell: 1, style: ellipsis, name: frac_in}
     inputs: {SEED: given, test_points: given, rng: given, pts: given}
     names: [w_vec, b_val, test_labels, frac_in]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
+        the solution''s copy of it differs']
   - id: C6-p10
     fingerprint: f19a152be214b269
     kind: code
@@ -2752,6 +2760,7 @@ units:
     - {cell: 2, style: ellipsis, name: anchor_gap}
     inputs: {W1: given, b1: given, W2: given, b2: given, SEED: given, rng: given, X: given}
     names: [W_eff_hand, b_eff_hand, anchor_gap]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs']
   - id: C6-p12
     fingerprint: 470d6238c6223cd6
     kind: proof
@@ -2773,6 +2782,8 @@ units:
     - {cell: 1, style: ellipsis, name: frac_in}
     inputs: {SEED: given, hand_pts: given, rng: given, pts: given}
     names: [inside_by_hand, W1, b1, labels_hand_pts, frac_in]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
+        the solution''s copy of it differs']
   - id: C6-p14
     fingerprint: 23fdccc244c9f205
     kind: code
@@ -2789,6 +2800,8 @@ units:
     - {cell: 1, style: ellipsis, name: frac_in}
     inputs: {SEED: given, probes: given, rng: given, pts: given}
     names: [W1, b1, W2, b2, W3, b3, probe_by_hand, probe_labels, frac_in]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
+        the solution''s copy of it differs']
   - id: C6-p15
     fingerprint: 36655b91a8b28365
     kind: code
@@ -2825,6 +2838,8 @@ units:
     inputs: {SEED: given, verts: given, rng: given, pts: given}
     names: [W_hull, b_hull, centroid_label, vertex_labels, frac_in]
     functions: [region_indicator]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
+        the solution''s copy of it differs']
   - id: C6-p18
     fingerprint: 64922293cb1f00be
     kind: code
@@ -2844,6 +2859,8 @@ units:
     inputs: {grid: given, target1: given, target2: given}
     names: [W1_f1, b1_f1, w2_f1, b2_f1, W1_f2, b1_f2, w2_f2, b2_f2, gap1, gap2]
     functions: [mlp_relu]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`relu` is given, but the solution''s
+        copy of it differs']
   - id: C6-p19
     fingerprint: db54b9e2e060524c
     kind: code
@@ -2869,6 +2886,8 @@ units:
     - {cell: 1, style: ellipsis, name: outputs_by_hand}
     - {cell: 1, style: ellipsis, name: outputs}
     names: [outputs_by_hand, W, b, X, outputs]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
+        the solution''s copy of it differs']
   - id: C6-p21
     fingerprint: dcb8113ce07460e1
     kind: code
@@ -3320,6 +3339,8 @@ units:
     - {cell: 1, style: ellipsis, name: gap_b}
     inputs: {P: given}
     names: [W_a, b_a, layer_a, y_a, gap_a, detector, y_b, gap_b]
+    notes: ['`target_a` is given, but the solution''s copy of it differs', '`target_b` is given, but the solution''s
+        copy of it differs']
   - id: C7-p10
     fingerprint: 4521d9b83422cd8b
     kind: package-bound
@@ -3378,6 +3399,8 @@ units:
     inputs: {W1: given, b1: given, W2: given, b2: given, X_np: given}
     names: [H_np, out_np, net, out_t, X_t, gap, param_names, n_tensors]
     functions: [TinyNet]
+    notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
+        the solution''s copy of it differs']
   - id: C7-p14
     fingerprint: 70f1cf664a66bd7a
     kind: package-bound
@@ -3987,6 +4010,8 @@ units:
     - {cell: 1, style: ellipsis, name: route_gap}
     inputs: {SEED: given, rng: given, B: given}
     names: [X, mu, Xc, col_gap, var_cols, total_var, total_var_svd, route_gap, M]
+    notes: ['`M` is given, but the solution writes it differently: it counts as a slot, not an input', '`X` is given,
+        but the solution writes it differently: it counts as a slot, not an input']
   - id: C9-p06
     fingerprint: 791895def69545ef
     kind: code
@@ -4002,6 +4027,7 @@ units:
     - {cell: 1, style: ellipsis, name: fro_gap}
     inputs: {SEED: given, rng: given}
     names: [A, U, s, Vt, shapes_ok, desc_ok, recon_gap, fro_gap]
+    notes: ['`A` is given, but the solution writes it differently: it counts as a slot, not an input']
   - id: C9-p07
     fingerprint: 466a8f0b9acaab6e
     kind: package-bound
@@ -4141,6 +4167,7 @@ units:
     - {cell: 1, style: ellipsis, name: claim_a_holds}
     inputs: {SEGMENTS: given}
     names: [D_cent, verdicts, true_nearest, claim_a_holds]
+    notes: ['`D_cent` is given, but the solution writes it differently: it counts as a slot, not an input']
   - id: C9-p16
     fingerprint: 9c480e99a8d69842
     kind: code
@@ -4151,6 +4178,7 @@ units:
     - {cell: 1, style: ellipsis, name: kept2}
     - {cell: 1, style: ellipsis, name: lost2}
     names: [choices, kept2, lost2, evr_top6]
+    notes: ['`evr_top6` is given, but the solution writes it differently: it counts as a slot, not an input']
   - id: C9-p17
     fingerprint: 050f1398a31eb7a4
     kind: code
@@ -4465,6 +4493,7 @@ units:
     - {cell: 2, style: ellipsis, name: anchor_gap}
     inputs: {SEED: given, stack: given, N: given, base: given, center: given}
     names: [rf_formula, rf_measured, anchor_gap]
+    notes: ['`ones_conv1d` is given, but the solution''s copy of it differs']
   - id: C10-p14
     fingerprint: 041666746bc1e8b9
     kind: proof
@@ -4715,6 +4744,7 @@ units:
       optimizer_ownership_audit, gradient_names, frozen_parameters_unchanged, allowed_parameter_movement, training_buffers_moved,
       loss_audit, evaluation_mode_audit, evaluation_has_no_graph, evaluation_logits_repeat, evaluation_parameters_unchanged,
       evaluation_buffers_unchanged]
+    notes: ['`settings` is given, but the solution writes it differently: it counts as a slot, not an input']
 - unit: C11-competition-craft
   concepts:
   - concept: notebook-discipline
@@ -4898,8 +4928,7 @@ units:
     functions: [predict_labels, run_submission]
   - id: C11-p15
     fingerprint: 0e26d9dd5a7a9b27
-    kind: not-runnable
-    not_runnable: ['reads units/18-C11-competition-craft/practice/p15_contract.csv, which does not ship']
+    kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
     slots:
@@ -4926,9 +4955,7 @@ units:
     names: [fail_1, fail_2, passes_on_head]
   - id: C11-p17
     fingerprint: 315cf74bc18c40eb
-    kind: not-runnable
-    not_runnable: ['reads units/18-C11-competition-craft/practice/p17_log.csv, which does not ship', 'reads units/18-C11-competition-craft/practice/p17_predictions.csv,
-        which does not ship']
+    kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
     slots:
@@ -4955,9 +4982,7 @@ units:
     functions: [predict_labels, run_submission]
   - id: C11-p18
     fingerprint: 84facdc4c298a4b2
-    kind: not-runnable
-    not_runnable: ['reads units/18-C11-competition-craft/practice/p18_audit.csv, which does not ship', 'reads units/18-C11-competition-craft/practice/p18_predictions.csv,
-        which does not ship']
+    kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
     slots:
@@ -4985,6 +5010,8 @@ units:
     names: [final_model, cell_audit, cell_plan, k, raw_selected_model, raw_selected_k, claimed_score, raw_selected_macro_f1,
       selection_log, val_f1, selected_k, corrected_val_f1]
     functions: [predict_labels]
+    notes: ['`claimed_score` is given, but the solution writes it differently: it counts as a slot, not an input',
+      '`raw_selected_macro_f1` is given, but the solution writes it differently: it counts as a slot, not an input']
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
