@@ -335,7 +335,7 @@ if ((${#AIO_IDS[@]})); then
   # aio per-book checks (usaaio step 5; hygiene-check ran in step 3). Exit 3 is the printed SKIP,
   # tolerated here exactly as usaaio does; --all-books then runs the fail-closed overlap scan.
   for book in "${AIO_IDS[@]}"; do
-    for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check; do
+    for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check parity-audit; do
       echo "running [$book]: $c"
       aio_tools --book "$book" "$c" || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
     done

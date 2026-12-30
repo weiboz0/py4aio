@@ -244,6 +244,8 @@ EXEC_GLOBAL_EXACT = frozenset({
     "scripts/ci-local.sh", "books.yaml", "pyproject.toml", "uv.lock", ".python-version",
 })
 EXEC_GLOBAL_PREFIXES = ("tools/aio/", "scripts/aio/")
+# Book files that no notebook reads: a review table, checked by `parity-audit` alone.
+EXEC_IGNORED = frozenset({"curriculum/parity-audit.yaml"})
 
 
 def is_exec_global_input(path: str) -> bool:
@@ -257,7 +259,8 @@ def route_exec(books: Iterable[tuple[str, str]], changed: Iterable[str], *,
     - `full`: every solution, practice-solution, mock-test-solution and lesson notebook; for
       `--all-books`, a missing merge-base (fail-safe), a global input (`is_exec_global_input`),
       or any change under the book root outside `units/<unit folder>/` and
-      `mocktests/<test id>/` (curriculum, data, reference, syllabus, front/back matter, …);
+      `mocktests/<test id>/` (curriculum, data, reference, syllabus, front/back matter, …), except
+      `curriculum/parity-audit.yaml`, which no notebook reads (plan aio-004);
     - `scoped`: only the notebooks under the changed unit folders (`Route.units` holds folder
       names, e.g. `10-C5-embeddings`) and mock-test folders (`Route.mocktests`);
     - `none`: nothing under the book or any global input changed.
@@ -282,6 +285,8 @@ def route_exec(books: Iterable[tuple[str, str]], changed: Iterable[str], *,
         prefix = root.rstrip("/") + "/"
         for path in paths:
             if not path.startswith(prefix):
+                continue
+            if path[len(prefix):] in EXEC_IGNORED:
                 continue
             parts = path[len(prefix):].split("/")
             if parts[0] == "units" and len(parts) > 2:
