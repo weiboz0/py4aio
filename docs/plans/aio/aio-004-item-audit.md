@@ -1,7 +1,7 @@
 # Plan aio-004 — The parity audit: how every practice item and concept will be checked
 
-**Status:** draft v3, for the plan gate. v2 folded round 1 (both REJECT); v3 folds round 2.
-**Spec:** design 019 (feature parity; py4kids `docs/designs/019-aio-feature-parity.md`), §3 row aio-004.
+**Status:** draft v4, for the plan gate. v2 folded round 1 (both REJECT), v3 and v4 round 2 and its confirmation.
+**Spec:** design 019 v6 (feature parity; py4kids `docs/designs/019-aio-feature-parity.md`), §3 row aio-004.
 **Autopilot** per AGENTS.md (author, 2026-12-30: end-to-end, no stops for trivial confirmations).
 
 ## Goal
@@ -27,21 +27,23 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
   1. `mc`: the type is in `site_export.MC_TYPES`; `answer: true` only in Set A and when `mc_key` finds a letter, as the exporter decides today;
   2. `proof`;
   3. `package-bound`: either notebook imports a package outside the standard library, the unit's own tracked modules and design 019 D1's five (the ones outside are listed);
-  4. `not-runnable`: launches a process, or reads a file that is not both tracked and shippable; hidden and local-only files (the guard's list) never are (reason listed);
+  4. `not-runnable`: launches a process, or reads a file outside the computed shipping inventory (reason listed);
   5. `prose`: the statement has no code cell;
   6. `code`.
-- `packages` and `files` (resolved against the unit's tracked tree).
-- `slots`, by one detector: a comment token matching `YOUR CODE` or "write your implementation"; an `...` assignment or body; a body that is only `raise NotImplementedError`; or a statement assignment whose right-hand side differs in the solution (which catches `0`, `""` and `"?"` placeholders).
+- `packages` and `files`.
+- **Shipping inventory**, computed once per book and written at the head of the table: the tracked files under a unit's or mock test's `data/`, less the guard's hidden and local-only list and any file a solution alone reads. aio-005 mounts exactly this list, so a tracked file outside it makes its reader `not-runnable`.
+- `slots`, by one detector: a comment token matching `YOUR CODE` or "write (your|the required) implementation", in any case; an `...` assignment or body; a body that is only `raise NotImplementedError`; or a statement assignment whose right-hand side differs in the solution (which catches `0`, `""` and `"?"` placeholders).
 - `inputs`: top-level assignments (tuple targets included) made once, with an equal syntax tree in both notebooks, each with its region (`given` or `later`), and whose right-hand side does not read, transitively, a name bound in a slot or a student-defined function.
   Assignments that do read one are listed as `derived`.
 - `names`: identifiers in backticks or bold in the statement, or assigned in its code cells, that the solution binds at top level and the statement does not give.
 - `functions`: those with a slot body, and those the statement names in a call form (`sinusoidal_table(length, width)`) that only the solution defines.
 
-**Reviewed per item**, kept by `--write`:
+**Reviewed per `code` item**, kept by `--write` (every other kind is decided by `kind` and has no reviewed fields):
 
 - `reviewed`: the fingerprint it was reviewed at. When it differs from `fingerprint`, the check fails until the row is reviewed again.
-- `form`: `expression`, `program` or `self`; `fallback: <reason>` is required for `self` on a `code` item, and for a `code` item with no slot.
-- `vary` (a subset of `inputs`) and `sets`; or `single_set: <reason>`, never both.
+- `form`: `expression`, `program` or `self`; `fallback: <reason>` is required for `self`; a `code` item with no slot instead needs `note: <why it is still checkable>`.
+- `program` form: `vary` (a subset of `inputs`) and `sets`; or `single_set: <reason>`, never both. `expression` form: `sets` counts the argument sets, and `vary` is absent.
+  Cases are counted as printed parts once plus substituted parts × `sets`.
 - `answers`: one row per answer the statement asks for: `what` (the statement's own words or name), and `place`: `part`, `checklist` or `self`.
   `self` is only for an item whose `form` is `self`.
   A `part` row also has `observe` (an expression), `under` (`printed` or `substituted`), and where they apply `predicate: true`, `enumerable: true`, `invariant: true`, `scalar: true`, `strict: <type>`, `raises: <class>`.
@@ -53,12 +55,15 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
 **The check fails on:**
 
 - a missing or extra item or concept, or a computed field that differs;
-- a `code` item with no form; an `answers` row with no place, or a `part` with no `observe`; an item with no `answers`;
-- parts × sets below ten without `single_set`; `vary` naming something that is not an input;
+- a `code` item with no form; an `answers` row with no place, or a `part` with no `observe`; a `code` item with no `answers`;
+- fewer than ten cases without `single_set`; `vary` naming something that is not an input;
 - a stale `answers_digest`; `place: self` on a scored item; a part `under: substituted` in a `single_set` item;
 - in Sets B and C: an `enumerable` part in a `program` item, or `under: printed` in any form; a `scalar` part `under: printed` that is not a `predicate`.
   `scalar` is a reviewed judgment. Whether it is right, whether an array is long enough, and whether a predicate is really `True`, need values, so aio-006 checks them;
-- **a leak**, in any reviewed text: a literal, or a normalised statement or expression, that is in the solution (its asserts included) and not in the statement. aio-006 reuses this function for `cases.yaml`;
+- **a leak**, in any reviewed text of a Set B or C item, or in a concept's `task` (compared with its unit's Set B and C solutions): a literal, or a normalised statement or expression, that is in the solution (its asserts included) and not in the statement.
+  Exempt: tolerances used as a comparison bound or as `atol`/`rtol`, the literals 0 and 1, and bare `names` and `functions`.
+  A `predicate` or `invariant` may match a solution assert if it holds no other solution-only literal (design 019 D4 asks for `abs(r) < 1e-9`).
+  aio-006 reuses this function for `cases.yaml`, so passing fixtures for each exemption sit beside the failing ones;
 - a concept row whose notebook is not in its unit's ordered lesson, whose cell id is missing or not unique, whose cell does not open with the recorded heading, or which disagrees with a manifest's `concept_sessions`.
   Order between concepts is a reviewer duty: the books declare prerequisites per unit, not per concept;
 - `tryit: program` for a concept whose teaching unit has only package-bound code for it.
@@ -68,7 +73,7 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
 **Wiring.** `ci-local.sh` runs the check beside the other per-book checks. That file is not shared, so each repository has its own edit, and any test that pins it stays in the three unshared test files.
 `ci_scope.route_exec` treats a change to `parity-audit.yaml` alone as touching no notebook, with a test.
 
-**Tests** (`tools/aio/tests/test_parity_audit.py`): each kind and its precedence; each slot style; a slot inside a cell with data; tuple targets; a derived line; a solution-only function; a stale fingerprint; the real command line; and every failure above, with a planted Set B and Set C leak in each free-text field and a deleted `answers` row.
+**Tests** (`tools/aio/tests/test_parity_audit.py`): each kind and its precedence; each slot style; a slot inside a cell with data; tuple targets; a derived line; a solution-only function; a stale fingerprint; an unsupported fifth package, and a tracked, permitted CSV left out of the shipping inventory; the real command line; and every failure above, with a planted Set B and Set C leak in each free-text field and a deleted `answers` row.
 
 ## Phase B — the reviewed fields
 
@@ -100,6 +105,12 @@ Their brief is design 019 D3, D4, D5 and D8 and the leak rule. Each batch is one
 1. `[FIXED]` MUST: a deleted answer went unnoticed. → `answers_digest`, `place: self` rule.
 2. `[FIXED]` MUST: D5 checks incomplete. → `scalar`, printed enumerable and `single_set` rules; values deferred to aio-006.
 3. `[FIXED]` MUST: runnable by denylist. → an allowlist, tracked and shippable files, negative fixtures.
+
+**[opus] Opus 5.6: APPROVE WITH NITS.** All five notes `[FIXED]`: leak exemptions; expression and `single_set` counting; slot wording and `note`; reviewed fields for `code` only; spec version.
+
+### Round 3 (808a3d2, v3)
+**[codex] gpt-6.3-astra: REJECT.** Items 1 and 2 closed.
+3. `[FIXED]` MUST: shippable is not shipped. → the computed shipping inventory and its negative fixture.
 
 ## Content Review
 
