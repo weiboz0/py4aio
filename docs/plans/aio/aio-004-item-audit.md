@@ -80,6 +80,16 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
 Fresh Opus subagents fill the reviewed fields in named batches: `aio-ml` 01–05, 06–08, 09–11, 12–14, 15–17, 18–19, and `aio-dl` in two.
 Their brief is design 019 D3, D4, D5 and D8 and the leak rule. Each batch is one commit, so a rejected one is redone alone.
 
+### Rulings made during the reviews
+
+Two rules settle what the rows cannot say one by one. aio-006 implements both for every scored item.
+
+- **Rules line.** Every scored item carries one standard checklist line, "I kept to this problem's rules: its allowed and banned tools, and the methods it asks for", unless its statement has no such rule.
+  So a restriction that `forbid` cannot express is never silently unchecked. A row adds its own line only when a rule needs naming.
+- **"Loops" includes comprehensions.** These problems teach array operations, and a comprehension is a Python-level loop. The page shows an item's `forbid` list in words beside the editor, before any Check, so no student meets a ban for the first time in a zero.
+- A slice stands for an array over the size limit. A gap whose true value is roundoff keeps its bound plus a checklist line.
+- An integer array under printed inputs may be observed when its joint values cannot be enumerated (at least 1e9 combinations). aio-006 proposes this as an amendment to design 019 D5, whose text says "non-integer".
+
 ## Phase C — verification (named)
 
 - The check passes for both books, and counts by kind, form, package set, `single_set` and Try-it form are recorded below and in design 019 §1.
