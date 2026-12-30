@@ -790,16 +790,42 @@ SECOND = {"what": "share", "place": "part", "observe": "share", "under": "substi
     ("F1-p03", {"drop": ("fallback",)}, "needs `fallback"),
     ("F1-p01", {"fallback": "why"}, "`fallback` is only for `form: self`"),
     ("F1-p01", {"forbid": ["for"]}, "`forbid`"),
-    ("F1-p01", {"forbid": [{"banned": ["for loops"], "scope": "editor"}]}, "`forbid.banned`"),
-    ("F1-p01", {"forbid": [{"banned": ["for"], "scope": "all"}]}, "`forbid.scope`"),
+    ("F1-p01", {"forbid": [{"banned": ["for loops"], "scope": "editor"}]}, "does not know the word 'for loops'"),
+    ("F1-p01", {"forbid": [{"banned": ["np.if"], "scope": "editor"}]}, "does not know the word"),
+    ("F1-p01", {"forbid": [{"banned": ["np.linalg"], "scope": "editor", "allow": ["np.dot"]}]},
+     "not under a banned package"),
+    ("F1-p01", {"forbid": [{"banned": ["for"], "scope": "all"}]}, "`forbid` scope"),
     ("F1-p01", {"varry": ["a"]}, "unknown field 'varry'"),
     ("F1-p01", {"answer": 0, "obseve": "gaps"}, "unknown field 'obseve'"),
+    ("F1-p01", {"answer": 0, "strict": "decimal"}, "`strict` does not know the type 'decimal'"),
+    ("F1-p01", {"answer": 0, "container": "list"}, "`container` is `array` or absent"),
+    ("F1-p01", {"answer": 0, "combinations": "1e9"}, "`combinations` must be a number"),
+    ("F1-p01", {"answer": 0, "survives": {"twos": "why"}}, "`survives` maps"),
+    ("F1-p01", {"answer": 0, "survives": {"zeros": ""}}, "`survives` maps"),
+    ("F1-p01", {"answer": 0, "presence": {"name": "gaps", "kind": "array"}}, "only for a `checklist`"),
+    ("F1-p01", {"answer": 2, "presence": {"name": "close", "kind": "float"}}, "`presence` is {name, kind}"),
+    ("F1-p01", {"answer": 2, "presence": {"name": "near", "kind": "number"}},
+     "`presence` names 'near', which the student's code does not bind"),
+    ("F1-p01", {"answer": 0, "survives": {"zeros": "Because scaled_rows is zero."}},
+     "leak in answers.survives: name `scaled_rows`"),
     ("F1-p04", {"form": "self"}, "a `mc` item has no reviewed fields"),
 ])
 def test_each_reviewed_field_failure(table: Table, name, change, fragment) -> None:
     errors = table.broken(name, **change)
     assert any(error.startswith(f"{name}: ") and fragment in error for error in errors), errors
     assert all(error.startswith(f"{name}: ") for error in errors), errors
+
+
+def test_the_fields_of_plan_006_are_accepted(table: Table) -> None:
+    assert table.broken("F1-p01", answer=0, container="array", combinations=1000000000,
+                        survives={"zeros": "Any gap may be nothing."}) == []
+    assert table.broken("F1-p01", answer=2, presence={"name": "close", "kind": "number"}) == []
+    assert table.broken("F1-p01", forbid=[
+        {"banned": ["matmul", "transpose", "method:sort", "np.linalg"], "scope": "editor",
+         "allow": ["np.linalg.eigh"]}]) == []
+    accepted = table.item("F1-p01")["review_digest"]
+    del table.item("F1-p01")["answers"][2]["presence"]
+    assert pa.review_digest(table.item("F1-p01")) != accepted
 
 
 def test_single_set_counts_its_printed_parts(table: Table) -> None:

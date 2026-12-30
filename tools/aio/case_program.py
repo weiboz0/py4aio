@@ -167,6 +167,7 @@ import decimal
 import importlib
 import io
 import json
+import keyword
 import linecache
 import math
 import numbers
@@ -1221,7 +1222,7 @@ def forbid_errors(forbid: object) -> list[str]:
 
 
 def _dotted_name(word: str) -> bool:
-    return all(part.isidentifier() for part in word.split("."))
+    return all(part.isidentifier() and not keyword.iskeyword(part) for part in word.split("."))
 
 
 def _known_word(word: str) -> bool:

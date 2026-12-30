@@ -101,10 +101,23 @@ The computed `notes` of a row warn about given code that the solution writes dif
     the container or truth type, its entries still compared by value. Demand a plain Python `float`
     only where the statement says so, with a predicate.
   - `raises`: the exception class that the statement demands, for example `ValueError`.
-- `forbid`: a list of `{banned: [...], scope: ...}`, where each banned entry is `for`, `while`,
-  `comprehension` or a dotted call (`np.histogram`), and `scope` is `editor` or
-  `{functions: [names]}`.
-  `functions` lists the row's functions, or others that the statement names and the solution defines.
+  - `container: array`: only a NumPy array passes. Give it only where the statement asks for an array, a
+    shape or a dtype. Without it a list must pass too, and `cases-check` tries one: write `np.asarray`
+    in `observe` where the expression needs an array.
+  - `combinations`: your estimate of how many values an answer of whole numbers could plausibly have,
+    all entries together, as a plain number (`1000000000`). Sets B and C need 1e9 or more to observe
+    such an array under the printed data, or one of fewer than eight numbers under other data.
+  - `survives`: `{mutant: reason}` for a wrong value that the part cannot reject. The mutants are
+    `zeros`, `ones`, `shifted`, `reversed` and `first-argument`; `cases-check` says which survive.
+  - A `checklist` answer that the student writes in code has `presence: {name: preds, kind: array}`.
+    It is not scored, but the item is not finished while the name is unset or of another kind: `array`,
+    `number`, `bool`, `text`, `list`, `tuple` or `dict`.
+- `forbid`: a list of `{banned: [...], scope: ..., allow: [...]}`. A banned word is `for`, `while`,
+  `comprehension`, a dotted call or package (`np.histogram`, `np.linalg`), `matmul` (`@`), `transpose`
+  (`.T`), `method:<name>` (`method:sort`) or `keyword:<name>=<value>` (`keyword:probability=True`).
+  `allow`, which may be absent, lists the only calls permitted under a banned package.
+  `scope` is `editor` or `{functions: [names]}`: the row's functions, or others that the statement
+  names and the solution defines. The full rules are in `case_program.py`.
   A `self` item has no `forbid`.
 - `reviewed` and `review_digest` are written by `--accept`, and cover every field above. Never write
   them by hand: a later edit or deletion of any field fails until the item is accepted again.
@@ -176,7 +189,6 @@ import ast
 import builtins
 import contextlib
 import json
-import keyword
 import os
 import re
 import shutil
@@ -228,7 +240,6 @@ FORMS = ("expression", "program", "self")
 PLACES = ("part", "checklist", "self")
 UNDER = ("printed", "substituted")
 TRYITS = ("program", "answer")
-CONSTRUCTS = frozenset({"for", "while", "comprehension"})
 PART_FLAGS = ("predicate", "enumerable", "invariant", "scalar")
 
 COMPUTED_ITEM = ("id", "fingerprint", "kind", "answer", "unsupported", "not_runnable", "packages",
@@ -239,7 +250,9 @@ TABLE_KEYS = ("parity_audit_version", "book", "shipping_inventory", "shipping_ex
 UNIT_KEYS = ("unit", "concepts", "items")
 ACCEPTANCE = ("reviewed", "review_digest")  # what `--accept` writes
 REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
-ANSWER_KEYS = ("what", "place", "observe", "under", *PART_FLAGS, "strict", "raises")
+PART_KEYS = ("observe", "under", *PART_FLAGS, "strict", "raises", "container", "combinations", "survives")
+ANSWER_KEYS = ("what", "place", *PART_KEYS, "presence")
+MUTANTS = ("zeros", "ones", "shifted", "reversed", "first-argument")
 HEADER = """\
 # The parity audit (plan aio-004, design 019). Reviewer's guide: tools/aio/parity_audit.py.
 # Computed fields are rewritten by `py4kids-tools aio --book <id> parity-audit --write`.
@@ -1764,10 +1777,14 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
     if place == "part" and form == "self":
         errors.append(f"{label}: a `self` item has no scored part")
     if place != "part":
-        extra = [key for key in ANSWER_KEYS[2:] if key in answer]
+        extra = [key for key in PART_KEYS if key in answer]
         if extra:
             errors.append(f"{label}: {', '.join(extra)} only belong(s) to a `part`")
+        if "presence" in answer:
+            errors += [f"{label}: {error}" for error in _presence_errors(answer["presence"], place)]
         return errors
+    if "presence" in answer:
+        errors.append(f"{label}: `presence` is only for a `checklist` answer")
     observe = answer.get("observe")
     if not _text(observe):
         errors.append(f"{label}: a `part` needs `observe`")
@@ -1780,34 +1797,43 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
         errors.append(f"{label}: `under` must be {' or '.join(UNDER)}")
     errors += [f"{label}: `{flag}` must be true or absent" for flag in PART_FLAGS
                if flag in answer and answer[flag] is not True]
-    errors += [f"{label}: `{key}` must be text" for key in ("strict", "raises")
-               if key in answer and not _text(answer[key])]
+    if "strict" in answer:
+        try:
+            case_program.check_strict(answer["strict"])
+        except case_program.CaseError as exc:
+            errors.append(f"{label}: {exc}")
+    if "raises" in answer and not _text(answer["raises"]):
+        errors.append(f"{label}: `raises` must be text")
+    if answer.get("container", "array") != "array":
+        errors.append(f"{label}: `container` is `array` or absent")
+    estimate = answer.get("combinations", 1)
+    if isinstance(estimate, bool) or not isinstance(estimate, (int, float)) or not estimate >= 1:
+        errors.append(f"{label}: `combinations` must be a number from 1 (write 1000000000, not 1e9)")
+    survives = answer.get("survives", {MUTANTS[0]: "none"})
+    if not isinstance(survives, dict) or not survives or not all(
+            name in MUTANTS and _text(reason) for name, reason in survives.items()):
+        errors.append(f"{label}: `survives` maps {', '.join(MUTANTS)} to a reason")
     return errors
+
+
+def _presence_errors(value: object, place: str) -> list[str]:
+    if place != "checklist":
+        return ["`presence` is only for a `checklist` answer"]
+    if (not isinstance(value, dict) or set(value) != {"name", "kind"}
+            or not str(value["name"]).isidentifier() or value["kind"] not in case_program.KINDS):
+        return [f"`presence` is {{name, kind}}, the kind one of {', '.join(case_program.KINDS)}"]
+    return []
 
 
 def _forbid_errors(item: Item, value: object) -> list[str]:
     if not isinstance(value, list) or not value:
-        return ["`forbid` must be a list of {banned, scope}"]
-    errors = []
-    for entry in value:
-        if not isinstance(entry, dict) or set(entry) != {"banned", "scope"}:
-            errors.append("each `forbid` entry needs exactly `banned` and `scope`")
-            continue
-        banned, scope = entry["banned"], entry["scope"]
-        if not isinstance(banned, list) or not banned or not all(
-                isinstance(name, str) and (name in CONSTRUCTS or all(
-                    part.isidentifier() and not keyword.iskeyword(part)
-                    for part in name.split("."))) for name in banned):
-            errors.append("`forbid.banned` must list `for`, `while`, `comprehension` or dotted names")
-        functions = scope.get("functions") if isinstance(scope, dict) and len(scope) == 1 else None
-        if scope != "editor" and not (isinstance(functions, list) and functions
-                                      and all(_text(name) for name in functions)):
-            errors.append("`forbid.scope` must be `editor` or `{functions: [names]}`")
-        elif functions:
-            known = {*item.row.get("functions", []), *item.evidence.named_functions}
-            errors += [f"`forbid.scope` names {name!r}, which is not a function of the item"
-                       for name in functions if name not in known]
-    return errors
+        return ["`forbid` must be a list of {banned, scope, allow}"]
+    if errors := case_program.forbid_errors(value):
+        return errors
+    known = {*item.row.get("functions", []), *item.evidence.named_functions}
+    return [f"`forbid.scope` names {name!r}, which is not a function of the item"
+            for entry in value if entry["scope"] != "editor"
+            for name in entry["scope"]["functions"] if name not in known]
 
 
 def _parts(row: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1860,9 +1886,13 @@ def _part_errors(item: Item, row: dict[str, Any]) -> list[str]:
     if not parts:
         return ["no scored part: an item whose answers are all `checklist` lines is `form: self`"]
     known = _student_names(item)
-    return [f"answer {part.get('what')!r}: `observe` reads no name that the student's code binds"
-            for part in parts if (tree := _expression(part.get("observe"))) is not None
-            and not _reads(tree) & known]
+    missing = [answer["presence"]["name"] for answer in row["answers"]
+               if isinstance(answer, dict) and isinstance(answer.get("presence"), dict)
+               and answer["presence"].get("name") not in known]
+    return [f"`presence` names {name!r}, which the student's code does not bind" for name in missing] + [
+        f"answer {part.get('what')!r}: `observe` reads no name that the student's code binds"
+        for part in parts if (tree := _expression(part.get("observe"))) is not None
+        and not _reads(tree) & known]
 
 
 def unflagged_parts(row: dict[str, Any]) -> list[str]:
@@ -1979,11 +2009,16 @@ def _item_texts(row: dict[str, Any]) -> Iterator[tuple[str, str, bool]]:
             for key in ("what", "observe", "strict", "raises"):
                 if _text(answer.get(key)):
                     yield f"answers.{key}", answer[key], test and key == "observe"
+            for reason in dict(answer.get("survives") or {}).values():
+                yield "answers.survives", str(reason), False
+            if isinstance(answer.get("presence"), dict):
+                yield "answers.presence", str(answer["presence"].get("name")), False
     for entry in row.get("forbid") if isinstance(row.get("forbid"), list) else []:
         if isinstance(entry, dict):
             scope = entry.get("scope")
             functions = scope.get("functions") if isinstance(scope, dict) else None
-            for key, names in (("banned", entry.get("banned")), ("scope", functions)):
+            for key, names in (("banned", entry.get("banned")), ("scope", functions),
+                               ("allow", entry.get("allow"))):
                 for name in names if isinstance(names, list) else []:
                     yield f"forbid.{key}", str(name), False
 
@@ -2384,12 +2419,12 @@ _parity_observe(%r)
 '''
 
 
-def _disposable_copy(root: Path, item: Item, target: Path) -> Path:
-    """Copy the item's unit under `target/<book>`; the copy of the solution notebook.
+def disposable_copy(root: Path, solution: str, target: Path) -> Path:
+    """Copy the unit of a solution notebook under `target/<book>`; the copy of the solution notebook.
 
     Files the guard keeps local-only or hidden stay behind.
     """
-    unit = Path(*Path(item.solution).parts[:2])
+    unit = Path(*Path(solution).parts[:2])
     book = target / root.name
 
     def ignored(folder: str, names: list[str]) -> set[str]:
@@ -2398,7 +2433,7 @@ def _disposable_copy(root: Path, item: Item, target: Path) -> Path:
                 or aio_tracked_path_failures([f"{root.name}/{inside}/{name}"], [root.name])}
 
     shutil.copytree(root / unit, book / unit, ignore=ignored)
-    return book / item.solution
+    return book / solution
 
 
 def observe_item(root: Path, item: Item, expressions: list[str],
@@ -2409,7 +2444,7 @@ def observe_item(root: Path, item: Item, expressions: list[str],
     from nbclient.exceptions import CellExecutionError, CellTimeoutError, DeadKernelError
 
     with tempfile.TemporaryDirectory(prefix="parity-audit-", ignore_cleanup_errors=True) as folder:
-        path = _disposable_copy(root, item, Path(folder).resolve())
+        path = disposable_copy(root, item.solution, Path(folder).resolve())
         notebook = nbformat.read(path, as_version=4)
         notebook.cells.insert(0, nbformat.v4.new_code_cell(_OFFLINE))
         notebook.cells.append(nbformat.v4.new_code_cell(_PROBE % (_SENTINEL, expressions)))
