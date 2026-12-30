@@ -9583,9 +9583,9 @@ units:
     vary: [y_true, y_pred]
     sets: 3
     answers:
-    - {what: C, place: part, observe: 'np.issubdtype(np.asarray(C).dtype, np.integer) and np.shape(C) == (2, 2)
-        and np.sum(C) == len(y_true) and C[0][0] + C[0][1] == np.sum(y_true == "struggles") and C[0][0] + C[1][0]
-        == np.sum(y_pred == "struggles") and np.trace(C) == 0.75 * len(y_true)', under: substituted, predicate: true}
+    - {what: C, place: part, observe: 'isinstance(C, np.ndarray) and np.issubdtype(C.dtype, np.integer) and np.shape(C)
+        == (2, 2) and np.sum(C) == len(y_true) and C[0][0] + C[0][1] == np.sum(y_true == "struggles") and C[0][0]
+        + C[1][0] == np.sum(y_pred == "struggles") and np.trace(C) == 0.75 * len(y_true)', under: substituted, predicate: true}
     - {what: 'prec, from C', place: part, observe: 'np.shape(prec) == (2,) and np.allclose([prec[0] * (C[0][0] +
         C[1][0]), prec[1] * (C[0][1] + C[1][1])], [C[0][0], C[1][1]])', under: substituted, predicate: true}
     - {what: 'rec, from C', place: part, observe: 'np.shape(rec) == (2,) and np.allclose([rec[0] * (C[0][0] + C[0][1]),
@@ -9602,7 +9602,7 @@ units:
     forbid:
     - {banned: [sklearn, for, while], scope: editor}
     reviewed: 3e8c704057916e70
-    review_digest: 9e292db261bc9013
+    review_digest: 001079ed50cd92e5
   - id: C11-p08
     fingerprint: 4f680e282343edb7
     kind: code
