@@ -1644,7 +1644,7 @@ def test_ci_executes_book2_schedule_check() -> None:
 
 def test_ci_executes_the_parity_audit_for_each_book() -> None:
     checks = next(line for line in ci_noncomment_lines() if line.startswith("for c in prereq-check"))
-    assert "parity-audit" in checks.removesuffix("; do").split()
+    assert {"parity-audit", "cases-check"} <= set(checks.removesuffix("; do").split())
 
 
 def test_ci_executes_attention_mutations() -> None:

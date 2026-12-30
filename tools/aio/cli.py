@@ -6,6 +6,7 @@ from collections.abc import Callable
 
 import tools.aio
 from tools.aio.books import load_book_catalog, validate_book_root
+from tools.aio.cases import check_cases
 from tools.aio.checks.answerkey import check_answerkey
 from tools.aio.checks.api_comments import check_api_comments
 from tools.aio.checks.blueprint import check_blueprint
@@ -52,6 +53,10 @@ SUBCOMMANDS: dict[str, tuple[str, CheckFn | None]] = {
     "parity-audit": (
         "check how every practice item and concept will be checked (curriculum/parity-audit.yaml)",
         check_parity_audit,
+    ),
+    "cases-check": (
+        "run every unit's cases.yaml against its rules (plan aio-006)",
+        check_cases,
     ),
     "new-mocktest": ("scaffold a mock test from the blueprint", None),
 }
@@ -119,6 +124,9 @@ def main(argv: list[str] | None = None) -> int:
                 "--import", metavar="FILE", nargs="+", dest="import_files",
                 help="merge fragments into the table; accept every item that has no error",
             )
+        if name == "cases-check":
+            command_parser.add_argument("--unit", metavar="UNIT", help="check one unit (`F1`)")
+            command_parser.add_argument("--item", metavar="ITEM", help="check one item (`F1-p03`)")
         if name == "overlap-scan":
             # py4kids aio-001 Phase D: the overlap gates' fail-closed modes.
             command_parser.add_argument(
@@ -213,6 +221,8 @@ def main(argv: list[str] | None = None) -> int:
                     book.root, write=args.write, observe=args.observe, accept_item=args.accept,
                     fragment=args.check_fragment, import_files=args.import_files,
                 )
+            elif args.command == "cases-check":
+                report = check(book.root, unit=args.unit, item=args.item)
             elif args.command == "answerkey-check":
                 report = check(book.root, book_number=book.number)
             elif args.command in {"schedule-check", "unit-order-check"}:

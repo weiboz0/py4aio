@@ -1,0 +1,1208 @@
+"""`cases.yaml`: the inputs that Check grades a student's program on, and the rules they must pass.
+
+Plan aio-006 Phase B; design 019 D3 to D5 and D11. A unit's `cases.yaml` stands beside `practice/`. It
+holds only what the audit table (`curriculum/parity-audit.yaml`) does not. Forms, parts, flags, bans,
+checklists, presence checks and surviving mutants are read from the table, so nothing is written twice.
+How a program is run and a value compared is in `case_program.py`.
+
+    py4kids-tools aio --book aio-ml cases-check                 every unit that has a cases.yaml
+    py4kids-tools aio --book aio-ml cases-check --unit F1       one unit
+    py4kids-tools aio --book aio-ml cases-check --item F1-p03   one item
+    AIO_CASES_JOBS=1 py4kids-tools aio ...                      one item at a time (default: up to 4)
+
+The file
+========
+
+    cases_version: 1
+    unit: F1-scientific-python    # as in the unit's manifest.yaml
+    complete: true                # every scored item of the unit is here; absent until it is so
+    items:
+      F1-p03:
+        sets:
+        - {a: 'np.array([1.0, 6.0])', b: 'np.array([0.5, 4.0])', weights: 'np.array([2.5])'}
+        - ...
+        rounding: {decimals: 4}
+        require: ['abs(gap) > 0.05']
+        unreachable:
+        - {at: '7:3', reason: The branch guards against an input that the statement excludes.}
+
+- `sets`: one mapping for each of the row's `sets`, from a target to the source of its new value. In a
+  `program` item the targets are the row's `vary`. In an `expression` item they are the names that
+  `observe` reads as arguments. The printed data is set 1 and is not written; these are sets 2, 3, ...
+  A `single_set` item has no `sets`; its entry may be `{}`.
+- `rounding`: `{decimals: 0 to 12}` or `{digits: 1 to 12}` for the item, or a mapping from a part's
+  `what` to one of these. The default is six decimals.
+- `setup`: `expression` items only. Statements run after the arguments of a set, for what one
+  expression cannot build.
+- `require`: the conditions that the row's `note` puts on the inputs, as expressions that must be true
+  on the reference in every substituted set (and in the printed set of a `program` item). In Sets B
+  and C one may not say which way a comparison of the student's results goes: `abs(a - b) > 0.05`, not
+  `a < b`.
+- `unreachable`: statements of the solution that no case can run, `cell:line` or `cell:line-line` in
+  the solution notebook (cells counted from 0, lines from 1), each with a reason.
+
+`cases.yaml` is public like the table. Phase C keeps `require`, `unreachable`, `combinations` and
+`survives` out of the bundle.
+
+The checks
+==========
+
+Every item: the reference runs without an error; every part has a value, with no complaint about its
+type and `True` for a predicate; no number at a rounding boundary, lost under half a unit, or too large
+for its decimals; every set unlike every other; every varied input read; every part but a predicate or
+a `raises` not the same in all its sets; every line run or listed as `unreachable`; the same outcomes
+forwards, in reverse and each set alone.
+
+- **Bans** may hit neither the reference's own editor region nor the untouched starter's.
+- **Lists:** the parts are graded again with each array that the student makes, or a function returns,
+  turned into nested lists. A part must still pass unless it has `container: array` (allowed only where
+  the statement speaks of an array, a shape or a dtype) or demands a dtype such as `float64`.
+- **Mutants:** each part is graded with a wrong value for each result it reads: `zeros`, `ones`,
+  `shifted` (one more), `reversed`, and for a function `first-argument`. A mutant that equals the right
+  value or has another type is not tried. One that no set rejects must be in the row's `survives`, and
+  nothing else may be.
+- **Mistakes:** `tools/aio/tests/mistakes/<unit>.py` holds `MISTAKES`, from an item to a list of
+  `(what is wrong, text in the reference, its replacement)`. Each must change the value of some part.
+  The file is read, never run, and the exporter never opens it.
+
+Sets B and C also:
+
+- under the printed data a part is a predicate, a `raises`, or an array of at least eight numbers, of
+  which eight are not whole or whose row estimates `combinations` of 1e9 or more;
+- under other data a single number is flagged `scalar`, and a label, a truth value or fewer than eight
+  whole numbers `enumerable`, unless `combinations` says otherwise;
+- in every set each varied input, name by name, differs from its printed value, and each argument from
+  every array, table or list that the statement gives. Values are compared, so a copy counts. An item
+  whose substituted parts are all predicates is exempt;
+- no field holds anything that is in the solution and not in the statement (`find_leaks`). A whole
+  number under 100 in `sets` is data, or a seed, and is let through.
+
+Three WARNINGs never fail: two results of an item, or two entries of a returned tuple or dict, that are
+equal in some set, because a program that swaps them would pass there; and a `checklist` answer that
+opens with a result's name and has no `presence`. A third says that the book's `test_cases` flag is off.
+"""
+
+from __future__ import annotations
+
+import ast
+import contextlib
+import copy
+import itertools
+import math
+import multiprocessing
+import os
+import re
+import signal
+import sys
+import tempfile
+import time
+import types
+import warnings
+from collections.abc import Callable, Iterable, Iterator, Mapping
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from tools.aio import case_program as cp
+from tools.aio import parity_audit as audit
+from tools.aio.model import Report
+from tools.books import book_flag
+
+NAME = "cases-check"
+FILE = "cases.yaml"
+VERSION = 1
+MISTAKES = Path("tools/aio/tests/mistakes")
+FILE_KEYS = {"cases_version", "unit", "complete", "items"}
+ENTRY_KEYS = {"sets", "rounding", "setup", "require", "unreachable"}
+MINIMUM_NUMBERS = 8
+MINIMUM_COMBINATIONS = 1e9
+JOBS_VARIABLE = "AIO_CASES_JOBS"
+MAXIMUM_JOBS = 4
+TIMEOUT = 120  # seconds for one item, all its checks together
+_ARRAY_WORDS = re.compile(r"\b(?:array|ndarray|shape|dtype)s?\b", re.IGNORECASE)
+
+
+class CasesError(ValueError):
+    """A `cases.yaml` that cannot be read."""
+
+
+# --- the file --------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class UnitCases:
+    unit: str
+    folder: Path
+    complete: bool
+    items: dict[str, dict[str, Any]]
+
+
+def load_cases(path: Path) -> UnitCases:
+    """A unit's `cases.yaml`, checked for its shape; raises `CasesError`."""
+    try:
+        raw = yaml.load(path.read_text(encoding="utf-8"), Loader=audit._StrictLoader)
+    except (OSError, yaml.YAMLError) as exc:
+        raise CasesError(f"cannot read the file: {exc}") from exc
+    if not isinstance(raw, dict) or not {"cases_version", "unit", "items"} <= set(raw) <= FILE_KEYS:
+        raise CasesError(f"the file has exactly {', '.join(sorted(FILE_KEYS))} (`complete` is optional)")
+    if raw["cases_version"] != VERSION:
+        raise CasesError(f"cases_version must be {VERSION}")
+    if raw.get("complete", True) is not True:
+        raise CasesError("`complete` is true or absent")
+    items = raw["items"]
+    if not isinstance(items, dict) or not all(
+            isinstance(entry, dict) or entry is None for entry in items.values()):
+        raise CasesError("`items` maps an item's id to its cases")
+    return UnitCases(str(raw["unit"]), path.parent, bool(raw.get("complete")),
+                     {str(name): entry or {} for name, entry in items.items()})
+
+
+def entry_errors(entry: dict[str, Any], row: dict[str, Any]) -> list[str]:
+    """What is wrong with the shape of one item's entry, compared with its audit row."""
+    errors = [f"unknown field {key!r}" for key in entry if key not in ENTRY_KEYS]
+    sets = entry.get("sets", [])
+    wanted = 0 if "single_set" in row else row.get("sets", 0)
+    if not isinstance(sets, list) or not all(isinstance(values, dict) and values and all(
+            isinstance(name, str) and isinstance(source, str) and source.strip()
+            for name, source in values.items()) for values in sets):
+        return [*errors, "`sets` is a list of mappings from a name to Python source, both text"]
+    if len(sets) != wanted:
+        errors.append(f"{len(sets)} sets, but the audit table says {wanted}")
+    targets = row.get("vary", []) if row["form"] == "program" else sorted(sets[0]) if sets else []
+    for number, values in enumerate(sets, 2):
+        if set(values) != set(targets):
+            errors.append(f"set {number} gives {', '.join(sorted(values))}, not {', '.join(targets)}")
+        for name, source in values.items():
+            try:
+                cp._names(name)
+                cp._expression(source, f"set {number}: `{name}`")
+            except cp.CaseError as exc:
+                errors.append(str(exc))
+    whats = {part["what"] for part in audit._parts(row)}
+    rounding = entry.get("rounding")
+    if isinstance(rounding, dict) and not set(rounding) & {"decimals", "digits"}:
+        errors += [f"`rounding` names {name!r}, which is no part" for name in rounding
+                   if name not in whats]
+        roundings = list(rounding.values())
+    else:
+        roundings = [rounding]
+    for value in roundings:
+        try:
+            cp.Rounding.read(value)
+        except cp.CaseError as exc:
+            errors.append(str(exc))
+    if "setup" in entry:
+        if row["form"] != "expression":
+            errors.append("`setup` is only for an `expression` item")
+        elif not isinstance(entry["setup"], str) or audit._parsed(entry["setup"]) is None:
+            errors.append("`setup` is not Python")
+    require = entry.get("require", [])
+    if not isinstance(require, list) or any(audit._expression(text) is None for text in require):
+        errors.append("`require` is a list of Python expressions")
+    unreachable = entry.get("unreachable", [])
+    if not isinstance(unreachable, list) or not all(
+            isinstance(item, dict) and set(item) == {"at", "reason"} and audit._text(item["reason"])
+            and re.fullmatch(r"\d+:\d+(?:-\d+)?", str(item["at"])) for item in unreachable):
+        errors.append("`unreachable` is a list of {at: 'cell:line', reason: text}")
+    return errors
+
+
+def entry_texts(entry: dict[str, Any]) -> Iterator[tuple[str, str]]:
+    """(field, text) for everything in an entry that a leak could stand in."""
+    for number, values in enumerate(entry.get("sets", []), 2):
+        for name, source in values.items():
+            yield f"set {number}, {name}", source
+            yield f"set {number}, a name", name
+    if "setup" in entry:
+        yield "setup", entry["setup"]
+    for text in entry.get("require", []):
+        yield "require", text
+    for item in entry.get("unreachable", []):
+        yield "unreachable", item["reason"]
+
+
+_EVEN = frozenset({"abs", "absolute", "fabs", "max", "min", "amax", "amin", "ptp", "sort", "sorted", "len",
+                   "ndim", "shape", "size", "isclose", "allclose"})
+
+
+def direction_errors(entry: dict[str, Any], results: set[str]) -> list[str]:
+    """The `require` conditions that say which of the student's results is the larger.
+
+    An ordered comparison may name two results only inside `abs`, `max`, `sort` and the like.
+    """
+    def bare(node: ast.AST) -> Iterator[str]:
+        if isinstance(node, ast.Call) and cp._last_name(node.func) in _EVEN:
+            return
+        if isinstance(node, (ast.Name, ast.Attribute, ast.Subscript)):
+            root = node
+            while isinstance(root, (ast.Attribute, ast.Subscript)):
+                root = root.value
+            if isinstance(root, ast.Name) and root.id in results:
+                yield ast.unparse(node)
+                return
+        for child in ast.iter_child_nodes(node):
+            yield from bare(child)
+
+    ordered = (ast.Lt, ast.LtE, ast.Gt, ast.GtE)
+    words = ("less", "less_equal", "greater", "greater_equal", "lt", "le", "gt", "ge")
+    return [f"`require` says which result is the larger: `{text}`; use `abs(a - b) > …`"
+            for text in entry.get("require", []) for node in ast.walk(ast.parse(text.strip()))
+            if (isinstance(node, ast.Compare) and any(isinstance(op, ordered) for op in node.ops)
+                or isinstance(node, ast.Call) and cp._last_name(node.func) in words)
+            and len(set(bare(node))) > 1]
+
+
+# --- cases from an entry and its row -----------------------------------------------------------------
+
+
+def build_cases(row: dict[str, Any], entry: dict[str, Any], split: cp.Split) -> list[cp.Case]:
+    """An item's cases: the printed set if a part observes it, then each substituted set.
+
+    A part's index is its place among the row's `part` answers.
+    """
+    rounding = entry.get("rounding")
+    by_part = isinstance(rounding, dict) and not set(rounding) & {"decimals", "digits"}
+    chosen: dict[str, list[dict[str, Any]]] = {under: [] for under in audit.UNDER}
+    for index, part in enumerate(audit._parts(row)):
+        chosen[part["under"]].append({
+            "index": index, "observe": part["observe"],
+            "rounding": rounding.get(part["what"]) if by_part else rounding,
+            **{key: part[key] for key in ("strict", "container", "raises") if key in part}})
+    raw: list[dict[str, Any]] = []
+    if chosen["printed"]:
+        raw.append({"set": cp.PRINTED_SET, "parts": chosen["printed"]})
+    program = row["form"] == "program"
+    printed = cp.input_sources(split.given, split.editor, row.get("vary", [])) if program else {}
+    for number, values in enumerate(entry.get("sets", []), 2):
+        given = ({"replace": [{"target": name, "expected": printed[name], "source": values[name]}
+                              for name in row["vary"]]} if program else
+                 {"arguments": [{"target": name, "source": source} for name, source in values.items()],
+                  "setup": entry.get("setup", "")})
+        raw.append({"set": number, "parts": chosen["substituted"], **given})
+    return [cp.Case.read(case) for case in raw]
+
+
+# --- comparing values --------------------------------------------------------------------------------
+
+
+def same_value(one: Any, two: Any) -> bool:
+    """Whether two values are equal in content, whatever object holds them and but for roundoff."""
+    import numpy as np
+    import pandas as pd
+
+    if one is two:
+        return True
+    if isinstance(one, (pd.DataFrame, pd.Series, pd.Index)):
+        return type(one) is type(two) and one.equals(two)
+    if isinstance(one, np.random.Generator):
+        return isinstance(two, np.random.Generator) and same_value(
+            one.bit_generator.state, two.bit_generator.state)
+    if isinstance(one, np.random.RandomState):
+        return isinstance(two, np.random.RandomState) and same_value(one.get_state(), two.get_state())
+    if isinstance(one, dict):
+        return isinstance(two, dict) and one.keys() == two.keys() and all(
+            same_value(one[key], two[key]) for key in one)
+    listed = (np.ndarray, list, tuple, range)
+    if isinstance(one, listed) and isinstance(two, listed):
+        first, second = _as_array(one), _as_array(two)
+        if first is not None and second is not None:
+            numeric = first.dtype.kind in "iufc" and second.dtype.kind in "iufc"
+            return first.shape == second.shape and bool(np.array_equal(first, second) or (
+                numeric and "f" in first.dtype.kind + second.dtype.kind
+                and np.allclose(first, second, rtol=1e-12, atol=1e-12, equal_nan=True)))
+        return len(one) == len(two) and all(map(same_value, one, two))
+    if isinstance(one, types.FunctionType) and isinstance(two, types.FunctionType):
+        return (one.__code__.co_code, one.__code__.co_consts, one.__code__.co_names) == (
+            two.__code__.co_code, two.__code__.co_consts, two.__code__.co_names)
+    try:
+        if isinstance(one, (float, np.floating)) and isinstance(two, (float, np.floating)):
+            return math.isclose(one, two, rel_tol=1e-12) or (math.isnan(one) and math.isnan(two))
+        return bool(one == two)
+    except Exception:  # noqa: BLE001 - objects that do not compare are not the same
+        return False
+
+
+def _as_array(value: Any) -> Any:
+    import numpy as np
+
+    try:
+        array = np.asarray(value)
+    except (ValueError, TypeError):
+        return None
+    return None if array.dtype == object else array
+
+
+def _kind(value: Any) -> str:
+    """The type of a value, as far as a mutant must keep it."""
+    import numpy as np
+
+    if isinstance(value, (list, tuple, np.ndarray)) and np.ndim(value):
+        return "array"
+    scalar = cp._scalar(value)
+    return scalar[0] if scalar is not None and value is not None else type(value).__name__
+
+
+# --- the list variant and the mutants ----------------------------------------------------------------
+
+
+def as_lists(value: Any) -> Any:
+    """`value` with every array in it, but not a 0-d one, as a nested list."""
+    import numpy as np
+
+    if isinstance(value, np.ndarray) and value.ndim and value.dtype.names is None:
+        return value.tolist()
+    if type(value) in (list, tuple):
+        return type(value)(as_lists(item) for item in value)
+    if type(value) is dict:
+        return {key: as_lists(item) for key, item in value.items()}
+    return value
+
+
+class _NoMutant(Exception):
+    """This wrong value does not apply to the type."""
+
+
+def mutate(value: Any, mutant: str) -> Any:
+    """The wrong value `mutant` for a right one, of the same type; raises `_NoMutant`."""
+    import numpy as np
+    import pandas as pd
+
+    if type(value) is dict and value:
+        return {key: _tried(item, mutant) for key, item in value.items()}
+    if isinstance(value, (pd.Series, pd.DataFrame)):
+        if mutant == "reversed":
+            changed = value.iloc[::-1].copy()
+            changed.index = value.index
+            return changed
+        if mutant == "shifted":
+            return value + 1
+        return value * 0 + (mutant == "ones")
+    if type(value) in (list, tuple) and value:
+        if mutant == "reversed":
+            return type(value)(value[::-1])
+        return type(value)(_tried(item, mutant) for item in value)
+    if isinstance(value, np.ndarray) and value.ndim:
+        if mutant == "reversed":
+            return value[::-1].copy()
+        if value.dtype.kind not in "biufc":
+            raise _NoMutant
+        if mutant == "shifted":
+            return ~value if value.dtype.kind == "b" else value + np.ones((), value.dtype)
+        return np.zeros_like(value) if mutant == "zeros" else np.ones_like(value)
+    if isinstance(value, (bool, np.bool_)) and mutant != "reversed":
+        return type(value)({"zeros": False, "ones": True, "shifted": not value}[mutant])
+    if isinstance(value, (int, float, complex, np.number)) and mutant != "reversed":
+        return type(value)({"zeros": 0, "ones": 1}.get(mutant, value + 1))
+    raise _NoMutant
+
+
+def _tried(value: Any, mutant: str) -> Any:
+    try:
+        return mutate(value, mutant)
+    except _NoMutant:
+        return value
+
+
+class _Outermost:
+    """Replaces a student's functions, but only when a part calls them, not when they call each other."""
+
+    def __init__(self, namespace: dict[str, Any], names: Iterable[str],
+                 change: Callable[[str, Any, tuple], Any]) -> None:
+        self.depth = 0
+        self.wrapped = {name: self.wrap(name, namespace[name], change) for name in names}
+
+    def wrap(self, name: str, function: Any, change: Callable[[str, Any, tuple], Any]) -> Any:
+        def call(*args: Any, **kwargs: Any) -> Any:
+            if self.depth:
+                return function(*args, **kwargs)
+            self.depth += 1
+            first = ()
+            with contextlib.suppress(Exception):  # an argument without a copy is no mutant
+                first = copy.deepcopy(args[:1])
+            try:
+                return change(name, function(*args, **kwargs), first)
+            finally:
+                self.depth -= 1
+
+        return call
+
+
+@contextlib.contextmanager
+def _changed(namespace: dict[str, Any], values: Mapping[str, Any]) -> Iterator[None]:
+    before = {name: namespace[name] for name in values}
+    namespace.update(values)
+    try:
+        yield
+    finally:
+        namespace.update(before)
+
+
+# --- one item ----------------------------------------------------------------------------------------
+
+
+@dataclass
+class Task:
+    """Everything a worker needs to check one item."""
+
+    item: str
+    set_: str
+    row: dict[str, Any]
+    entry: dict[str, Any]
+    statement: str  # absolute paths
+    solution: str
+    book: str
+    mistakes: list[tuple[str, str, str]]
+
+
+@dataclass
+class Result:
+    item: str
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    parts: int = 0
+    seconds: float = 0.0
+
+
+class _Timeout(BaseException):
+    pass
+
+
+class _Watch(cp.Hooks):
+    """The exporter's side of a run: errors, lines and values are kept."""
+
+    stops = (KeyboardInterrupt, _Timeout)
+
+    def __init__(self) -> None:
+        self.failed: list[str] = []
+        self.values: dict[tuple[int, int], Any] = {}
+        self.inputs: dict[str, Any] = {}
+
+    def module(self) -> types.ModuleType:
+        module = super().module()
+        module.__dict__["__aio_input__"] = self.keep
+        return module
+
+    def keep(self, name: str, value: Any) -> Any:
+        self.inputs[name] = copy.deepcopy(value)
+        return value
+
+    def guard(self, stage: str, module: types.ModuleType, action: Callable[[], Any]) -> Any:
+        try:
+            return super().guard(stage, module, action)
+        except self.stops:
+            raise
+        except BaseException as exc:
+            if stage == "run" and not (isinstance(exc, SystemExit) and exc.code in (None, 0)):
+                self.failed.append(cp._describe(exc))
+            raise
+        finally:
+            if "matplotlib.pyplot" in sys.modules:
+                sys.modules["matplotlib.pyplot"].close("all")
+
+    def observed(self, case_set: int, part: cp.Part, value: object) -> None:
+        self.values.setdefault((case_set, part.index), value)
+
+
+@contextlib.contextmanager
+def _lines_run(found: set[int]) -> Iterator[None]:
+    """Collects the lines of the editor's code that run."""
+    watch = sys.monitoring
+    tool = next(number for number in (watch.COVERAGE_ID, 3, 4) if watch.get_tool(number) is None)
+    watch.use_tool_id(tool, NAME)
+
+    def line(code: types.CodeType, number: int) -> Any:
+        if code.co_filename == cp.EDITOR_FILE:
+            found.add(number)
+        return watch.DISABLE
+
+    watch.register_callback(tool, watch.events.LINE, line)
+    watch.set_events(tool, watch.events.LINE)
+    try:
+        yield
+    finally:
+        watch.set_events(tool, 0)
+        watch.register_callback(tool, watch.events.LINE, None)
+        watch.free_tool_id(tool)
+
+
+_UNTRACED = (ast.Pass, ast.Break, ast.Continue, ast.Global, ast.Nonlocal)
+
+
+def _statements(body: Iterable[ast.stmt]) -> Iterator[tuple[int, int]]:
+    """The first and last line of what each statement itself runs, less its nested statements."""
+    for node in body:
+        nested = [child for child in ast.walk(node) if child is not node and isinstance(child, ast.stmt)]
+        plain = isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+        bare = isinstance(node, ast.AnnAssign) and node.value is None
+        if not (isinstance(node, _UNTRACED) or plain or bare or isinstance(node, (ast.Try, ast.TryStar))):
+            last = min((cp.start_line(child) for child in nested), default=node.end_lineno + 1) - 1
+            yield cp.start_line(node), max(last, node.lineno)
+        for name in ("body", "orelse", "finalbody"):
+            yield from _statements(getattr(node, name, None) or [])
+        for part in (*getattr(node, "handlers", []), *getattr(node, "cases", [])):
+            yield from _statements(part.body)
+
+
+class ItemCheck:
+    """All the checks of one item, on its reference program."""
+
+    def __init__(self, task: Task) -> None:
+        self.task, self.row, self.entry = task, task.row, task.entry
+        self.hidden = task.set_ in ("B", "C")
+        self.parts = audit._parts(task.row)
+        self.statement = audit.read_cells(Path(task.statement))
+        self.solution = audit.read_cells(Path(task.solution))
+        self.result = Result(task.item, parts=len(self.parts))
+        self.outcomes: dict[tuple[int, int], cp.Outcome] = {}
+
+    def fail(self, text: str) -> None:
+        if text not in self.result.errors:
+            self.result.errors.append(text)
+
+    def label(self, index: int) -> str:
+        return f"part {self.parts[index]['what']!r}"
+
+    def run(self) -> Result:
+        for error in entry_errors(self.entry, self.row):
+            self.fail(error)
+        if self.result.errors:
+            return self.result
+        code = audit._code(self.solution)
+        try:
+            self.split = cp.split_statement(audit._code(self.statement), code)
+            self.reference = cp.reference_program(code)
+            self.editor = cp.reference_editor(self.split.given, code)
+            self.cases = build_cases(self.row, self.entry, self.split)
+            replace = [item for case in self.cases for item in case.replace]
+            for where, given, editor in (("statement", self.split.given, self.split.editor),
+                                         ("solution", "", self.reference)):
+                for problem in cp.input_problems(given, editor, replace):
+                    self.fail(f"the {where} does not assign an input exactly once: {problem.message}")
+        except cp.CaseError as exc:
+            self.fail(str(exc))
+        if not self.result.errors:
+            self.static()
+            self.forward()
+        if not self.result.errors:  # the rest needs a sound reference
+            self.values()
+            self.again()
+            self.inputs()
+            self.coverage()
+            self.lists()
+            self.mutants()
+            self.mistakes()
+        return self.result
+
+    # what the text shows
+
+    def static(self) -> None:
+        names, functions = self.row.get("names", []), self.row.get("functions", [])
+        if self.hidden:
+            evidence = audit.Evidence(self.statement, self.solution, names, functions)
+            for where, text in entry_texts(self.entry):
+                for found in audit.find_leaks(text, evidence):
+                    if where.startswith("set ") and _is_small_datum(found):
+                        continue
+                    self.fail(f"leak in {where}: {found} is in the solution and not in the statement")
+            for error in direction_errors(self.entry, set(self.results())):
+                self.fail(error)
+        for who, editor in (("the reference solution", self.editor), ("the starter", self.split.editor)):
+            for problem in cp.forbidden(self.split.given, editor, self.row.get("forbid", [])):
+                self.fail(f"`forbid` hits {who}: {problem.message}")
+        shown = "\n".join(cell.source for cell in self.statement)
+        for index, part in enumerate(self.parts):
+            if "container" in part and not _ARRAY_WORDS.search(shown):
+                self.fail(f"{self.label(index)}: `container: array`, but the statement asks for no array, "
+                          "shape or dtype")
+        body = ast.parse(self.reference).body
+        loads = {name for node in body for name in cp.loaded_names(node)}
+        observed = {name for part in self.parts for name in cp._free_names(
+            cp._expression(part["observe"], "`observe`"))}
+        if self.row["form"] == "program":
+            unread = [name for name in self.row.get("vary", []) if not set(cp._names(name)) & (
+                loads | observed)]
+        else:
+            sources = [ast.parse(self.entry.get("setup", "")), *(
+                cp._expression(source, "a set") for values in self.entry.get("sets", [])
+                for source in values.values())]
+            observed |= {name for node in sources for name in cp.loaded_names(node)}
+            unread = [name for name in (self.entry.get("sets") or [{}])[0]
+                      if not set(cp._names(name)) <= observed]
+        for name in unread:
+            self.fail(f"nothing reads the input `{name}`")
+        for answer in self.row["answers"]:
+            named = re.match(r"`?([^\W\d]\w*)`?(?:$|[\s,(])", answer["what"])
+            if (answer["place"] == "checklist" and named and named[1] in names
+                    and "presence" not in answer):
+                self.result.warnings.append(f"the checklist answer `{named[1]}` has no `presence`")
+
+    def results(self, *, derived: bool = True) -> list[str]:
+        """The names that the student's code binds, less its functions; or those computed from them too."""
+        slots = [slot.get("name", "") for slot in self.row.get("slots", [])]
+        listed = [*self.row.get("names", []), *slots, *(self.row.get("derived", []) if derived else [])]
+        functions = {name.split(".")[0] for name in self.row.get("functions", [])}
+        return [name for name in dict.fromkeys(
+            part for entry in listed for part in entry.split(", ")) if name.isidentifier()
+            and name not in functions]
+
+    # the reference, forwards
+
+    def session(self) -> tuple[cp.Session, _Watch]:
+        hooks = _Watch()
+        return cp.Session(cp.Submission("", self.reference), hooks), hooks
+
+    def forward(self) -> None:
+        self.main, hooks = self.session()
+        self.runs: dict[int, cp.Run] = {}
+        self.shared: dict[int, dict[str, tuple[str, Any]]] = {}
+        self.ran: set[int] = set()
+        with _lines_run(self.ran):
+            for case in self.cases:
+                self.runs[case.set] = self.main.start(case)
+                shared = self.shared.setdefault(case.set, {})
+                for outcome in self.main.grade(self.runs[case.set], case, shared):
+                    self.outcomes[case.set, outcome.index] = outcome
+        for text in dict.fromkeys(hooks.failed):
+            self.fail(f"the reference program stops: {text}")
+        self.observed = hooks.values
+        for (number, index), outcome in self.outcomes.items():
+            where = f"{self.label(index)}, set {number}"
+            if outcome.status != "value" or outcome.detail:
+                self.fail(f"{where}: the reference gives no sound value: {outcome.status} "
+                          f"{outcome.detail}".rstrip())
+            elif self.parts[index].get("predicate") and outcome.text != "True":
+                self.fail(f"{where}: a predicate must be True on the reference")
+        for case in self.cases:
+            for text in self.entry.get("require", []):
+                if case.set == cp.PRINTED_SET and self.row["form"] == "expression":
+                    continue
+                try:
+                    holds = bool(eval(text.strip(), self.main.scope(self.runs[case.set], case)))
+                except Exception as exc:  # noqa: BLE001 - an author's expression may raise anything
+                    self.fail(f"set {case.set}: `require` raises {cp._plain_message(exc)}: {text}")
+                    continue
+                if not holds:
+                    self.fail(f"set {case.set} breaks a `require`: {text}")
+
+    # values
+
+    def values(self) -> None:
+        for case in self.cases:
+            for part in case.parts:
+                if part.raises is not None:
+                    continue
+                value = self.observed[case.set, part.index]
+                where = f"{self.label(part.index)}, set {case.set}"
+                kinds = {risk.kind for risk in cp.rounding_risks(value, part.rounding)} - {"noise"}
+                advice = {"boundary": "a number lies at a rounding boundary: choose another input",
+                          "small": "a number is rounded to zero: use `digits`, or a predicate",
+                          "precision": "a number is too large for its decimals: use `digits`"}
+                for kind in sorted(kinds):
+                    self.fail(f"{where}: {advice[kind]}")
+                if self.hidden:
+                    self.plausible(part.index, case.set, value)
+        by_part: dict[int, list[str]] = {}
+        for (_number, index), outcome in self.outcomes.items():
+            by_part.setdefault(index, []).append(outcome.text)
+        for index, texts in by_part.items():
+            free = self.parts[index].get("predicate") or "raises" in self.parts[index]
+            if len(texts) > 1 and len(set(texts)) == 1 and not free:
+                self.fail(f"{self.label(index)}: the same value in every set")
+        self.equal_results()
+
+    def plausible(self, index: int, number: int, value: Any) -> None:
+        """Design 019 D5: a value that few guesses would find must not be hashed as if many would."""
+        part = self.parts[index]
+        if part.get("predicate"):
+            return
+        rounding = next(item.rounding for case in self.cases for item in case.parts if item.index == index)
+        writer = cp._Writer(rounding)
+        numbers = _numbers(value)
+        with contextlib.suppress(cp.Unreadable):
+            writer.write(value)
+        fractions = writer.fractions
+        many = part.get("combinations", 0) >= MINIMUM_COMBINATIONS
+        where = f"{self.label(index)}, set {number}"
+        scalar = cp._scalar(value)
+        if number == cp.PRINTED_SET:
+            if numbers < MINIMUM_NUMBERS or not (fractions >= MINIMUM_NUMBERS or many):
+                self.fail(f"{where}: Set {self.task.set_}: under the printed data only a predicate may be "
+                          f"observed, or an array of {MINIMUM_NUMBERS} numbers that are not whole or have "
+                          "`combinations` of at least 1e9")
+        elif part.get("enumerable"):
+            return
+        elif scalar is not None and scalar[0] in ("number", "complex", "missing"):
+            if not part.get("scalar"):
+                self.fail(f"{where}: the value is one number, but the part is not flagged `scalar`")
+        elif scalar is not None or not numbers or (numbers < MINIMUM_NUMBERS and not fractions
+                                                   and not many):
+            self.fail(f"{where}: the value is a label or a few whole numbers, but the part is not flagged "
+                      "`enumerable`")
+
+    def equal_results(self) -> None:
+        pairs: dict[str, list[int]] = {}
+        for case in self.cases:
+            told = [(self.label(part.index), self.outcomes[case.set, part.index].text)
+                    for part in case.parts if part.raises is None
+                    and not self.parts[part.index].get("predicate")]
+            for (one, text), (two, other) in itertools.combinations(told, 2):
+                if text == other and one != two:
+                    pairs.setdefault(f"{one} and {two}", []).append(case.set)
+            for part in case.parts:
+                value = self.observed.get((case.set, part.index))
+                entries = (list(value.items()) if isinstance(value, dict) else
+                           list(enumerate(value)) if isinstance(value, tuple) else [])
+                texts = []
+                for name, item in entries[:20]:
+                    with contextlib.suppress(cp.Unreadable):
+                        texts.append((name, cp.n1(item, part.rounding)))
+                for (one, text), (two, other) in itertools.combinations(texts, 2):
+                    if text == other:
+                        pairs.setdefault(f"entries {one!r} and {two!r} of {self.label(part.index)}",
+                                         []).append(case.set)
+        for pair, sets in pairs.items():
+            self.result.warnings.append(
+                f"{pair} are equal in {'set' if len(sets) == 1 else 'sets'} "
+                f"{', '.join(map(str, dict.fromkeys(sets)))}: a program that swaps them passes there")
+
+    # the runs again: reverse, and each set alone with its inputs kept
+
+    def again(self) -> None:
+        backward, _hooks = self.session()
+        for case in reversed(self.cases):
+            self.agree("in reverse order", case, backward.case(case))
+        self.given: dict[int, dict[str, Any]] = {}
+        printed = {item.target: item.expected for case in self.cases for item in case.replace}
+        cases = list(self.cases)
+        if printed and cases[0].set != cp.PRINTED_SET:
+            cases.insert(0, cp.Case(cp.PRINTED_SET, ()))
+        for case in cases:
+            alone, hooks = self.session()
+            replace = case.replace or [cp.Replace(name, text, text) for name, text in printed.items()]
+            kept = tuple(cp.Replace(item.target, item.expected,
+                                    f"__aio_input__({item.target!r}, ({item.source}\n))")
+                         for item in replace)
+            self.agree("alone", case, alone.case(cp.Case(case.set, case.parts, kept, case.arguments,
+                                                         case.setup)))
+            self.given[case.set] = {}
+            for target, value in hooks.inputs.items():
+                names = cp._names(target)
+                self.given[case.set] |= dict(zip(names, value, strict=True)) if len(names) > 1 else {
+                    names[0]: value}
+            if case.arguments:
+                scope = self.main.scope(self.runs[case.set], cp.Case(case.set, (), (), case.arguments))
+                self.given[case.set] = {name: scope[name] for item in case.arguments
+                                        for name in cp._names(item.target)}
+
+    def agree(self, how: str, case: cp.Case, outcomes: Iterable[cp.Outcome]) -> None:
+        for outcome in outcomes:
+            if outcome != self.outcomes[case.set, outcome.index]:
+                self.fail(f"{self.label(outcome.index)}, set {case.set}: another value {how}; the runs "
+                          "are not independent")
+
+    def inputs(self) -> None:
+        numbers = [case.set for case in self.cases if case.set != cp.PRINTED_SET]
+        printed = self.given.get(cp.PRINTED_SET, {})
+        compared = [cp.PRINTED_SET, *numbers] if printed else numbers
+        for one, two in itertools.combinations(compared, 2):
+            if all(same_value(value, self.given[two][name]) for name, value in self.given[one].items()):
+                self.fail(f"sets {one} and {two} have the same inputs")
+        substituted = [part for part in self.parts if part["under"] == "substituted"]
+        if not self.hidden or all(part.get("predicate") for part in substituted):
+            return
+        if printed:
+            for number in numbers:
+                for name, value in self.given[number].items():
+                    if same_value(value, printed[name]):
+                        self.fail(f"set {number}: `{name}` equals its printed value")
+            return
+        run = self.main.start(cp.Case(cp.PRINTED_SET, ()))
+        holes = {name for item in self.split.placeholders for name in cp._names(item.target)}
+        names = {name for source in (self.split.given, self.split.editor)
+                 for node in ast.parse(source).body for name in cp.bindings(node)} - holes
+        shown = {name: run.namespace[name] for name in sorted(names) if name in run.namespace}
+        for number in numbers:
+            for name, value in self.given[number].items():
+                for other, data in shown.items():
+                    single = cp._scalar(value) is not None or callable(value)
+                    if (other == name or not single) and same_value(value, data):
+                        self.fail(f"set {number}: `{name}` equals the statement's `{other}`")
+
+    # lines
+
+    def coverage(self) -> None:
+        places = self.places()
+        allowed: dict[str, set[int]] = {}
+        for item in self.entry.get("unreachable", []):
+            cell, _colon, lines = str(item["at"]).partition(":")
+            first, _dash, last = lines.partition("-")
+            allowed[item["at"]] = {number for number, place in places.items() if place[0] == int(cell)
+                                   and int(first) <= place[1] <= int(last or first)}
+        missed = [span for span in _statements(ast.parse(self.reference).body)
+                  if not self.ran & set(range(span[0], span[1] + 1))]
+        used = set()
+        for first, _last in missed:
+            covers = [at for at, lines in allowed.items() if first in lines]
+            used |= set(covers)
+            if not covers:
+                cell, line = places[first]
+                self.fail(f"no case runs line {cell}:{line} of the solution: "
+                          f"`{self.reference.splitlines()[first - 1].strip()}`")
+        for at in allowed:
+            if at not in used:
+                self.fail(f"`unreachable` lists {at}, but a case runs it or it is no statement")
+
+    def places(self) -> dict[int, tuple[int, int]]:
+        """For each line of the reference program: (notebook cell, line in the cell)."""
+        found, line = {}, 1
+        for number, cell in enumerate(self.solution):
+            if cell.kind != "code":
+                continue
+            text = cp._clean([cell.source])[0]
+            if not text.strip():
+                continue
+            skipped = len(text) - len(text.lstrip("\n"))
+            rows = text.strip("\n").rstrip().split("\n")
+            for at in range(len(rows)):
+                found[line + at] = (number, skipped + at + 1)
+            line += len(rows) + 1
+        return found
+
+    # variants of the reference's values
+
+    def reads(self, index: int) -> set[str]:
+        return cp._free_names(cp._expression(self.parts[index]["observe"], "`observe`"))
+
+    def functions(self, run: cp.Run) -> list[str]:
+        """The student's functions that a part may call, less the ones the statement defines."""
+        given = {node.name for node in ast.parse(self.split.given).body
+                 if isinstance(node, cp.DEFINITIONS)}
+        return sorted(name for name in run.own - given if isinstance(run.namespace.get(name),
+                                                                    types.FunctionType))
+
+    def chosen_sets(self) -> list[cp.Case]:
+        """The printed set and the first substituted one."""
+        numbers = [case.set for case in self.cases]
+        return [case for case in self.cases if case.set in (cp.PRINTED_SET, *[
+            number for number in numbers if number != cp.PRINTED_SET][:1])]
+
+    def lists(self) -> None:
+        exact = {index for index, part in enumerate(self.parts)
+                 if "container" in part or cp._DTYPE.fullmatch(part.get("strict", ""))}
+        kept = {name for index in exact for name in self.reads(index)}
+        for case in self.chosen_sets():
+            run = self.runs[case.set]
+            space = run.namespace
+            values = {name: as_lists(space[name]) for name in self.results(derived=False)
+                      if name in space and name not in kept}
+            functions = [name for name in self.functions(run) if name not in kept]
+            values |= _Outermost(space, functions, lambda _name, value, _first: as_lists(value)).wrapped
+            shared = self.changed_calls(case, functions, lambda _name, value: as_lists(value))
+            parts = tuple(part for part in case.parts if part.index not in exact)
+            with _changed(space, values):
+                for outcome in self.main.grade(run, _with_parts(case, parts), shared):
+                    right = self.outcomes[case.set, outcome.index]
+                    if outcome != right:
+                        self.fail(f"{self.label(outcome.index)}, set {case.set}: a list in place of an "
+                                  "array does not pass; use `np.asarray` in `observe`, or `container: "
+                                  f"array`. {outcome.detail}".rstrip())
+
+    def changed_calls(self, case: cp.Case, names: Iterable[str], change: Callable[[str, Any], Any]
+                      ) -> dict[str, tuple[str, Any]]:
+        """The calls already made for a set, with their results changed: no function runs again."""
+        found = {}
+        for name in names:
+            start = ast.dump(ast.Call(ast.Name(name, ast.Load()), [], [])).partition(", args=")[0]
+            found |= {key: (state, change(name, copy.deepcopy(value)))
+                      for key, (state, value) in self.shared[case.set].items()
+                      if state == "value" and key.startswith(start)}
+        return found
+
+    def mutants(self) -> None:
+        for index, part in enumerate(self.parts):
+            if "raises" in part:
+                continue
+            cases = [case for case in self.cases if any(item.index == index for item in case.parts)]
+            survivors: dict[str, str] = {}
+            for mutant in audit.MUTANTS:
+                for name in self.own_reads(index, cases[0]):
+                    tried = []
+                    for case in cases:
+                        if (passed := self.passes_mutant(index, name, mutant, case)) is not None:
+                            tried.append(passed)
+                            if not passed:
+                                break
+                    if tried and tried[-1]:
+                        survivors.setdefault(mutant, name)
+            listed = part.get("survives", {})
+            for mutant, name in survivors.items():
+                if mutant not in listed:
+                    self.fail(f"{self.label(index)}: the wrong value `{mutant}` for `{name}` passes; "
+                              "observe more, or give the reason under `survives` in the audit table")
+            for mutant in listed:
+                if mutant not in survivors:
+                    self.fail(f"{self.label(index)}: `survives` lists `{mutant}`, which the part rejects")
+
+    def own_reads(self, index: int, case: cp.Case) -> list[str]:
+        """The student's results and functions that a part observes: those its `what` names, else all."""
+        known = {*self.results(), *self.functions(self.runs[case.set])}
+        reads = self.reads(index) & known
+        named = reads & set(audit._IDENTIFIER.findall(self.parts[index]["what"]))
+        return sorted(named or reads)
+
+    def passes_mutant(self, index: int, name: str, mutant: str, case: cp.Case) -> bool | None:
+        """Whether a set accepts the wrong value; None when it is no mutant there."""
+        run = self.runs[case.set]
+        space = run.namespace
+        if name not in space:
+            return None
+        differs = False
+        if name in self.functions(run):
+            def change(_name: str, value: Any, first: tuple) -> Any:
+                nonlocal differs
+                wrong = _wrong(value, mutant, first)
+                differs = differs or wrong is not value
+                return wrong
+
+            # A call that several parts share is already made: only its result is changed.
+            shared = {} if mutant == "first-argument" else self.changed_calls(
+                case, [name], lambda _name, value: change(_name, value, ()))
+            changed = _Outermost(space, [name], change).wrapped
+        else:
+            if mutant == "first-argument":
+                return None
+            wrong = _wrong(space[name], mutant, ())
+            differs, shared, changed = wrong is not space[name], {}, {name: wrong}
+            if not differs:
+                return None
+        part = next(item for item in case.parts if item.index == index)
+        with _changed(space, changed):
+            outcome, = self.main.grade(run, _with_parts(case, (part,)), shared)
+        return outcome == self.outcomes[case.set, index] if differs else None
+
+    def mistakes(self) -> None:
+        if not self.task.mistakes:
+            self.fail(f"no authored mistake in {MISTAKES}/")
+        for what, old, new in self.task.mistakes:
+            if self.reference.count(old) != 1:
+                self.fail(f"mistake {what!r}: its text is in the reference {self.reference.count(old)} "
+                          "times, not once")
+                continue
+            wrong = cp.Session(cp.Submission("", self.reference.replace(old, new)), _Watch())
+            caught = False
+            try:
+                for case in self.cases:
+                    for outcome in wrong.case(case):
+                        caught = caught or (outcome.status == "value" and not outcome.text.startswith("!")
+                                            and outcome != self.outcomes[case.set, outcome.index])
+                    if caught:
+                        break
+            except cp.InputError as exc:
+                self.fail(f"mistake {what!r} changes an input: {exc}")
+                continue
+            if not caught:
+                self.fail(f"mistake {what!r}: every part still has its right value")
+
+
+def _is_small_datum(found: str) -> bool:
+    """Whether a leak finding is a whole number under 100: ordinary input data, which tells nothing."""
+    number = re.fullmatch(r"literal (\d+)(?:\.0*)?", found)
+    return number is not None and int(number[1]) < 100
+
+
+def _numbers(value: Any) -> int:
+    """How many numbers a value holds."""
+    import numpy as np
+    import pandas as pd
+
+    if isinstance(value, pd.DataFrame):
+        return sum(_numbers(value.iloc[:, at]) for at in range(value.shape[1]))
+    if isinstance(value, np.ndarray) and value.dtype != object:
+        return value.size if value.dtype.kind in "iufc" else 0
+    if isinstance(value, Mapping):
+        return sum(map(_numbers, value.values()))
+    if isinstance(value, (list, tuple, np.ndarray, pd.Series, pd.Index, set, frozenset)) and np.ndim(
+            value) != 0 or isinstance(value, (set, frozenset)):
+        return sum(map(_numbers, value))
+    scalar = cp._scalar(value)
+    return int(scalar is not None and scalar[0] in ("number", "complex"))
+
+
+def _wrong(value: Any, mutant: str, first: tuple) -> Any:
+    """The wrong value, or `value` itself when the mutant does not apply."""
+    if mutant == "first-argument":
+        fits = bool(first) and _kind(first[0]) == _kind(value) and not same_value(first[0], value)
+        return first[0] if fits else value
+    try:
+        wrong = mutate(value, mutant)
+    except (_NoMutant, TypeError, ValueError, OverflowError):
+        return value
+    return value if same_value(wrong, value) else wrong
+
+
+def _with_parts(case: cp.Case, parts: tuple[cp.Part, ...]) -> cp.Case:
+    return cp.Case(case.set, parts, case.replace, case.arguments, case.setup)
+
+
+# --- running the items -------------------------------------------------------------------------------
+
+
+def _alarm(_number: int, _frame: Any) -> None:
+    raise _Timeout
+
+
+def check_item(task: Task, timeout: int = TIMEOUT) -> Result:
+    """One item's checks, in a disposable copy of its unit, with the process put back afterwards."""
+    started = time.monotonic()
+    before, environment, filters = os.getcwd(), dict(os.environ), warnings.filters[:]
+    previous = signal.signal(signal.SIGALRM, _alarm)
+    check = None
+    with tempfile.TemporaryDirectory(prefix="aio-cases-") as folder:
+        try:
+            signal.alarm(timeout)
+            book = Path(task.book)
+            relative = Path(task.solution).relative_to(book).as_posix()
+            solution = audit.disposable_copy(book, relative, Path(folder).resolve())
+            os.chdir(solution.parent)
+            os.environ.update({"AIO_BOOK_ROOT": str(Path(folder).resolve() / book.name),
+                               "MPLBACKEND": "Agg"})
+            warnings.simplefilter("ignore")
+            check = ItemCheck(task)
+            result = check.run()
+        except _Timeout:
+            result = check.result if check else Result(task.item)
+            result.errors.append(f"the checks take longer than {timeout} s")
+        except (cp.CaseError, audit.AuditError, OSError) as exc:
+            result = Result(task.item, [str(exc)])
+        except Exception as exc:  # noqa: BLE001 - one item must not hide the others
+            result = Result(task.item, [f"the check itself failed: {cp._plain_message(exc)}"])
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, previous)
+            os.chdir(before)
+            os.environ.clear()
+            os.environ.update(environment)
+            warnings.filters[:] = filters
+    result.seconds = time.monotonic() - started
+    return result
+
+
+def read_mistakes(path: Path) -> dict[str, list[tuple[str, str, str]]]:
+    """`MISTAKES` of a unit's file, read as a literal: the file is never run."""
+    if not path.is_file():
+        return {}
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        value = next(node.value for node in tree.body if cp.target_names(node) == ["MISTAKES"])
+        found = ast.literal_eval(value)
+        if not isinstance(found, dict) or not all(
+                isinstance(rows, list) and all(isinstance(row, tuple) and len(row) == 3 and all(
+                    isinstance(text, str) for text in row) for row in rows) for rows in found.values()):
+            raise ValueError("not a dict of lists of three texts")
+    except (SyntaxError, ValueError, StopIteration) as exc:
+        raise CasesError(f"{path.name}: `MISTAKES` must be a literal: {{item: [(what, old, new)]}} ({exc})"
+                         ) from exc
+    return found
+
+
+def mistakes_file(folder: Path, unit: str) -> Path:
+    return folder / f"{unit.replace('-', '_')}.py"
+
+
+def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Path,
+               only: str | None = None) -> tuple[list[Task], list[str]]:
+    """A unit's items to check, and what is wrong before any of them is run."""
+    manifest = yaml.safe_load((cases.folder / "manifest.yaml").read_text(encoding="utf-8"))
+    errors = []
+    if manifest.get("unit") != cases.unit:
+        errors.append(f"`unit` is {cases.unit!r}, but the manifest says {manifest.get('unit')!r}")
+    rows = {name: row for unit, name, row in audit._rows(table, "items", "id")
+            if unit == manifest.get("unit")}
+    scored = [name for name, row in rows.items() if row.get("form") in ("program", "expression")]
+    written = read_mistakes(mistakes_file(mistakes, str(manifest.get("unit"))))
+    errors += [f"{name}: not a scored item of the unit" for name in cases.items if name not in scored]
+    errors += [f"{name}: `mistakes` has no such item with cases" for name in written
+               if name not in cases.items]
+    if cases.complete:
+        errors += [f"{name}: `complete: true`, but the item has no cases" for name in scored
+                   if name not in cases.items]
+    tasks = []
+    for raw in manifest.get("practice") or []:
+        name = str(raw["id"])
+        if name in cases.items and name in scored and only in (None, name):
+            tasks.append(Task(name, str(raw.get("set", "")), rows[name], cases.items[name],
+                              str(cases.folder / raw["path"]), str(cases.folder / raw["solution_path"]),
+                              str(book), written.get(name, [])))
+    return tasks, errors
+
+
+def default_jobs() -> int:
+    try:
+        return max(1, int(os.environ[JOBS_VARIABLE]))
+    except (KeyError, ValueError):
+        return min(MAXIMUM_JOBS, max(1, (os.cpu_count() or 2) // 2))
+
+
+def run_tasks(tasks: list[Task], jobs: int) -> list[Result]:
+    """Each item in a process of its own, `jobs` at a time; in this process when `jobs` is 0."""
+    if not jobs or not tasks:
+        return [check_item(task) for task in tasks]
+    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        os.environ.setdefault(name, "1")
+    context = multiprocessing.get_context("forkserver")
+    context.set_forkserver_preload(["numpy", "pandas", "tools.aio.cases"])
+    with ProcessPoolExecutor(jobs, mp_context=context, max_tasks_per_child=1) as pool:
+        return list(pool.map(check_item, tasks))
+
+
+def check_cases(root: str | Path, *, unit: str | None = None, item: str | None = None,
+                jobs: int | None = None, mistakes: str | Path | None = None) -> Report:
+    """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`."""
+    book = Path(root).resolve()
+    report = Report(NAME, ok=True)
+    folder = Path(mistakes) if mistakes is not None else book.parent / MISTAKES
+    paths = sorted(book.glob(f"units/*/{FILE}"))
+    table = audit.load_table(book)
+    if paths and table is None:
+        report.errors.append(f"{audit.AUDIT_PATH} is missing")
+        return report
+    tasks: list[Task] = []
+    complete = []
+    chosen = 0
+    for path in paths:
+        where = f"{path.parent.name}/{FILE}"
+        try:
+            cases = load_cases(path)
+            if (unit is not None and not (cases.unit == unit or cases.unit.startswith(f"{unit}-"))) or (
+                    item is not None and item not in cases.items):
+                continue
+            chosen += 1
+            found, errors = unit_tasks(book, cases, table, folder, item)
+        except (CasesError, OSError, yaml.YAMLError) as exc:
+            report.errors.append(f"{where}: {exc}")
+            continue
+        tasks += found
+        complete += [cases.unit] * cases.complete
+        report.errors += [f"{where}: {error}" for error in errors]
+    if (unit is not None or item is not None) and not chosen and not report.errors:
+        report.errors.append(f"no {FILE} has {item or unit}")
+    started = time.monotonic()
+    results = run_tasks(tasks, default_jobs() if jobs is None else jobs)
+    for result in results:
+        report.errors += [f"{result.item}: {error}" for error in result.errors]
+        report.warnings += [f"{result.item}: {warning}" for warning in result.warnings]
+    if paths and not book_flag(book.parent, book.name, "test_cases"):
+        report.warnings.append("the book has cases, but no `test_cases: true` in books.yaml")
+    units = len(list(book.glob("units/*/manifest.yaml")))
+    note = (f"{len(paths)} of {units} units have cases ({len(complete)} complete); "
+            f"{len(tasks)} items checked")
+    if results:
+        slowest = max(results, key=lambda result: result.seconds)
+        note += (f" in {time.monotonic() - started:.0f} s, the slowest {slowest.item} in "
+                 f"{math.ceil(slowest.seconds)} s")
+    report.notes.append(note)
+    report.ok = not report.errors
+    return report
