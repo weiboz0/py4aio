@@ -1,8 +1,8 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** draft v1, for the plan gate.
+**Status:** draft v2, for the plan gate. v2 folds [codex] round 1 and the full diagnosis.
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
-**Diagnosis (AGENTS.md, 2-way):** Claude inline on items 1 to 3; [codex] gpt-6.3-astra on items 1 to 8 (all CONFIRMED, 2026-12-30). Items 9 on are diagnosed in Phase A.
+**Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every item that changes an answer, a contract, a check or what is taught: 1 to 5, 9, 11 (B2-019 p09, C12 p13) and 12 (C8 p09); the two agree. The rest are prose and navigation, which need no diagnosis ("Typos skip diagnosis"), and Codex checked them anyway.
 **Repository:** py4aio, stacked on aio-004; mirrored to py4kids afterwards.
 **Autopilot** per AGENTS.md.
 
@@ -21,25 +21,29 @@
 
 `\( \)` and `\[ \]` maths is **not** edited here: the PDFs render it, and aio-005 converts it at export for the site.
 
-## Phase A — diagnose the rest, 2-way, before any edit
+| 9 | C9 p22, p23, p24, against C9 lessons/02 §5's `NumpyPCA` | the problems demand an atomic refit, finite intermediate results and max-scaled ratios; the lesson's class sets `self.mean_` before it has validated the rest, checks only its input, and sums raw eigenvalues | **teach them**: the lesson's class computes locally and commits last, checks the covariance and both `eigh` results, and divides by the largest eigenvalue before summing, with the zero-spectrum branch; prose and a short demonstration of a failed refit and of an overflow |
+| 10 | C9 p08, p10, p18; C9 lessons/01 §5; C10 lessons/03; C11 overview and p06; C11 lessons/03 §4 | ribbon references name Session 3 (it is Session 4 §§1, 3); prose inside display maths; "training is beyond this course"; p06 assigned before Session 3; "three accepted changes" are a baseline and two | per the diagnosis |
+| 11a | B2-019 p09 | the statement returns `(table, positioned)`, the solution only the table | the function returns the table; `positioned = X + table` is a separate top-level result; `np.empty` is allowed |
+| 11b | C12 p13, p30 | the trace at the stopping pass is unstated | "append the objective once after every repaired update, the last one included"; `n_iter` counts it |
+| 11c | C12 p09, p11, p12, p13, p30; B2-019 p06 | validation demanded, no exception named | `ValueError` for the listed invalid inputs; B2-019 p06: `TypeError` for a nonnumeric dtype, `ValueError` for the rest |
+| 11d | B2-020 p22 | a code cell asks for an implementation, the task for a written comparison | a markdown prompt; the audit row becomes `prose` |
+| 12a | C8 p09 solution | a comprehension, which its statement bans | five explicit conversions |
+| 12b | C9 p16; F3 p14; C4 p19 (c); C12 p12 | `evr_top6` written two ways; `grad` checked but never asked for; "visibly above" for a small margin; a tie rule that cannot apply with 25 members | write it alike; ask for it; "slightly above"; drop the parenthesis |
 
-9. C9 p22 to p24 require atomic refits, non-finite checks and max-scaled ratios: are they taught before they are assessed?
-10. C9 p08, p10, p18 cite the wrong session; C9 lessons/01 §5 has prose inside display maths; C10 session 3's scope note; C11's overview order for p06; C11 lessons/03 §4 "three accepted changes".
-11. B2-019 p09's return contract against its solution; C12 p13 and p30's trace rule; C12 p12's unreachable tie rule; C12 p09, p11, p12, p13, p30 and B2-019 p06 demand validation without naming the exception; B2-020 p22's code cell against its task.
-12. C8 p09's reference uses a comprehension that its statement bans; C9 p16 writes `evr_top6` differently in statement and solution; C4 p19 (c) "visibly above"; F3 p14 never asks for `grad`.
+Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results.
 
-Each verdict (error or not, who is affected, smallest fix) is added to the table above. Item 9, if confirmed, is fixed by teaching: a short passage in the C9 lesson, never by weakening the problems.
-
-## Phase B — fixes
+## Phase A — fixes
 
 - Statements and lesson prose: one fresh Opus subagent. Solutions: a separate fresh one, from the corrected statements.
-- An `ERRATA.md` entry in every affected unit for each wrong answer, broken exercise or exposed answer (1 to 5, and the confirmed ones of 9, 11, 12). Typos need none.
+- An `ERRATA.md` entry in every affected unit for each wrong answer, broken exercise or exposed answer (1 to 5, 9, 11 and 12a). Typos need none.
 - The audit rows whose fingerprints change are re-read and accepted again, and improved where the fix allows: F3 p18, C9 p16 (vary its data), B2-019 p09 (vary the width), F7's six.
 
-## Phase C — verification (named)
+## Phase B — verification (named)
 
 - Every changed solution notebook runs clean; statements stay hygienic; the mutation verifiers, `parity-audit`, prereq, coverage and `overlap-scan --require-corpus` pass.
-- For item 4: a test that no F7 statement check contains an expression of its solution that the statement's text does not state, using `parity_audit.py`'s leak function; run over **all** Set B and C statements of both books as a report, and each hit judged.
+- **Item 4, failing first:** a test compares each statement *check cell* with evidence built from the solution and from the statement **without its check cells** (the leak function otherwise exempts what the statement shows, checks included). Before the fix it must find all six leaks; afterwards none.
+  It then runs over every Set B and C statement of both books as a report, and each hit is judged and recorded here. A hit that exposes an answer joins item 4.
+- **Item 9:** the lesson's class passes the behavioural checks of p22, p23 and p24 (failed refit keeps the old state, a covariance that overflows raises, ratios stay finite for huge spectra), and lesson 02's stored outputs and minutes are updated.
 - Both reviewers solve every changed problem blind.
 - `ci-local.sh --all-books`, together with aio-004's if the two are ready at the same time.
 
@@ -48,6 +52,12 @@ Each verdict (error or not, who is affected, smallest fix) is added to the table
 - New problems, renumbering, or any change of difficulty.
 
 ## Plan Review
+
+### Round 1 (9cb0d8e, v1)
+**[codex] gpt-6.3-astra: REJECT.**
+1. `[FIXED]` P1: the leak test exempts the leaks. → Phase B, evidence without check cells, failing first.
+2. `[FIXED]` P1: the 2-way diagnosis was incomplete. → done for every substantive item.
+3. `[FIXED]` P2: the lesson's worked PCA is itself unsafe. → item 9 changes the class and the prose.
 
 ## Content Review
 
