@@ -1172,7 +1172,7 @@ class _Ban:
         if self.dotted is None:
             return False
         if used.kind == "variable":
-            return "." in self.word and _under(used.text, self.word)
+            return "." in self.word and self.dotted == self.word and _under(used.text, self.word)
         if not _under(used.text, self.dotted):
             return False
         return not any(_under(used.text, full) or _under(full, used.text) and full != self.dotted
@@ -1275,7 +1275,7 @@ class _Scan:
     def use(self, chain: _Chain, node: ast.AST, written: str) -> None:
         for ban in self.bans:
             if ban.hits(chain):
-                self.hit(ban.word, node, written)
+                self.hit(ban.word, node, ban.word if chain.text == ban.dotted else written)
 
     def visit(self, node: ast.AST, scope: _Scope) -> None:
         if isinstance(node, (ast.For, ast.AsyncFor)):

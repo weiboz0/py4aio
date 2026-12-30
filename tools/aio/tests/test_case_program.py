@@ -310,6 +310,7 @@ def banned(editor: str, *words: str, scope: Any = "editor", given: str = NP, **m
     ("rng.choice", "a = rng.choice(b)", "a = rng.random(3)"),
     ("np.dot", "a = np.dot(b, c)", "a = np.dott(b, c)"),
     ("np.dot", "f = np.dot", "a = b.dot(c)"),
+    ("np.dot", "from numpy import dot", "a = [np.dot for np in b]"),  # another `np`
     ("np.dot", "import numpy as other\na = other.dot(b, c)", "import numpy as other\na = other.add(b, c)"),
     ("np.dot", "from numpy import dot as d\na = d(b, c)", "from numpy import add as d\na = d(b, c)"),
     ("np.dot", "from numpy import *\na = dot(b, c)", "from numpy import *\na = add(b, c)"),
