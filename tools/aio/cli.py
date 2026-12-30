@@ -20,6 +20,7 @@ from tools.aio.checks.scope import check_scope
 from tools.aio.checks.tolerance import check_tolerance
 from tools.aio.checks.unit_order import check_unit_order
 from tools.aio.model import Report
+from tools.aio.parity_audit import check_parity_audit
 
 CheckFn = Callable[..., Report]
 
@@ -47,6 +48,10 @@ SUBCOMMANDS: dict[str, tuple[str, CheckFn | None]] = {
     "api-comments-check": (
         "verify library calls are explained where students first meet them",
         check_api_comments,
+    ),
+    "parity-audit": (
+        "check how every practice item and concept will be checked (curriculum/parity-audit.yaml)",
+        check_parity_audit,
     ),
     "new-mocktest": ("scaffold a mock test from the blueprint", None),
 }
@@ -93,6 +98,19 @@ def main(argv: list[str] | None = None) -> int:
         if fn is None:
             command_parser.add_argument("test_id")
             command_parser.add_argument("--date", required=True)
+        if name == "parity-audit":
+            action = command_parser.add_mutually_exclusive_group()
+            action.add_argument(
+                "--write", action="store_true",
+                help="recompute the table; the reviewed fields are kept",
+            )
+            action.add_argument(
+                "--observe", action="store_true",
+                help="run the `code` solutions; write a private report under build/parity-audit/",
+            )
+            action.add_argument(
+                "--accept", metavar="ITEM", help="record that the review of one item is finished",
+            )
         if name == "overlap-scan":
             # py4kids aio-001 Phase D: the overlap gates' fail-closed modes.
             command_parser.add_argument(
@@ -131,6 +149,9 @@ def main(argv: list[str] | None = None) -> int:
         except KeyError as exc:
             print(f"ERROR book-selection: {exc}", file=sys.stderr)
             return 1
+    if args.command == "parity-audit" and args.accept and args.all_books:
+        print("ERROR parity-audit: --accept needs --book", file=sys.stderr)
+        return 1
     if args.command == "new-mocktest":
         if args.all_books:
             print("ERROR new-mocktest: --all is not supported", file=sys.stderr)
@@ -176,6 +197,10 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "overlap-scan":
                 report = check(
                     book.root, book_number=book.number, require_corpus=args.require_corpus
+                )
+            elif args.command == "parity-audit":
+                report = check(
+                    book.root, write=args.write, observe=args.observe, accept_item=args.accept
                 )
             elif args.command == "answerkey-check":
                 report = check(book.root, book_number=book.number)
