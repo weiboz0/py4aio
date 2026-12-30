@@ -69,7 +69,9 @@ Values: `n1`
 
 `rounding_risks(value, rounding)` lists the numbers a reference value should not have:
 `boundary` (within 0.1% of a unit of a rounding boundary, or, with `digits`, of the 1e-9 floor) and
-`small` (not under the floor, but rounded to zero by `decimals`) fail a case (D4).
+`small` (not under the floor, but rounded to zero by `decimals`) fail a case (D4), and so does
+`precision`: with `decimals`, a number so large that 1e-12 of it exceeds 0.1% of a unit, where two right
+programs may round apart. It needs `digits`. Integer types are exact and never at risk of it.
 `noise` (under the floor and not zero) is for the author's information.
 
 **`strict`** is the type that the statement demands. It has one meaning (plan aio-004):
@@ -110,7 +112,9 @@ follows the student's own functions, classes and lambdas that the named ones use
 A run
 =====
 
-`Session(submission, hooks)` grades one submission. `case` yields one `Outcome` per part, in order:
+`Session(submission, hooks)` grades one submission. `case` yields one `Outcome` per part, in order.
+It is `start`, which runs the program, and then `grade`; a caller may keep the `Run`, change its
+globals and grade it again. `scope` gives the names that a part of a case sees. A case is
 
     {set, replace: [...], arguments: [{target, source}], setup, parts: [{index, observe, rounding,
      strict, container, raises, fresh}]}
@@ -649,6 +653,7 @@ MAXIMUM_DEPTH = 10
 FLOOR = decimal.Decimal("1e-9")
 _EXACT = decimal.Context(prec=1500, rounding=decimal.ROUND_HALF_EVEN)
 _MARGIN = decimal.Decimal("0.001")
+_ROUNDOFF = decimal.Decimal("1e-12")
 
 
 class Unreadable(ValueError):
@@ -676,7 +681,7 @@ class Rounding:
 
 @dataclass(frozen=True)
 class Risk:
-    kind: str  # boundary | small | noise
+    kind: str  # boundary | small | precision | noise
     value: float
 
 
@@ -857,6 +862,8 @@ class _Writer:
             self.risks.append(Risk("boundary", float(value)))
         elif digits is None and size < unit / 2:
             self.risks.append(Risk("small", float(value)))
+        if digits is None and isinstance(value, float) and size * _ROUNDOFF > unit * _MARGIN:
+            self.risks.append(Risk("precision", value))
         rounded = exact.quantize(unit, context=_EXACT)
         if not rounded:
             return "0"
@@ -1590,13 +1597,16 @@ class _Unbuilt(Exception):
 
 
 @dataclass
-class _Run:
+class Run:
+    """One finished run of a program: its globals, and why it stopped early if it did."""
+
     module: types.ModuleType
     editor: str
     tree: ast.Module | None
     unset: dict[str, str]  # a name with no answer yet: the open name that it waits for
     error: BaseException | None = None
     detail: str = ""
+    own: frozenset[str] = frozenset()  # the student's own functions and classes, when the run ended
 
     @property
     def namespace(self) -> dict[str, Any]:
@@ -1754,7 +1764,7 @@ class Session:
     def __init__(self, submission: Submission, hooks: Hooks | None = None) -> None:
         self.submission = submission
         self.hooks = hooks or Hooks()
-        self._printed: _Run | None = None
+        self._printed: Run | None = None
 
     def problems(self, cases: Iterable[Case], forbid: Iterable[Mapping[str, Any]] = ()) -> list[Problem]:
         """Why a Check does not start: every set's inputs first, then the bans."""
@@ -1764,10 +1774,27 @@ class Session:
 
     def case(self, case: Case) -> Iterator[Outcome]:
         """The outcome of each part, in order; raises `InputError` when an input was changed."""
-        run = self._run(case.set, case.replace) if case.replace else self._printed_run()
-        shared: dict[str, tuple[str, Any]] = {}
+        yield from self.grade(self.start(case), case)
+
+    def start(self, case: Case) -> Run:
+        """The case's run: its own when it replaces inputs, else the one on the printed data."""
+        return self._run(case.set, case.replace) if case.replace else self._printed_run()
+
+    def grade(self, run: Run, case: Case, shared: dict[str, tuple[str, Any]] | None = None
+              ) -> Iterator[Outcome]:
+        """The outcomes of a case on a finished run. `shared` holds the calls made for it so far."""
+        shared = {} if shared is None else shared
         for part in case.parts:
             yield self._part(run, case, part, shared)
+
+    def scope(self, run: Run, case: Case) -> dict[str, Any]:
+        """The globals of a run with a case's arguments and `setup`: what `observe` sees."""
+        scope = dict(run.namespace)
+        build = "".join(f"{', '.join(_names(item.target))} = ({item.source.strip()}\n)\n"
+                        for item in case.arguments)
+        for name, source in (("<arguments>", build), ("<setup>", case.setup)):
+            exec(compile(source, name, "exec", dont_inherit=True), scope)  # noqa: S102
+        return scope
 
     def presence(self, checks: Iterable[Mapping[str, str]]) -> list[Outcome]:
         """One outcome for each required answer that is not scored: is it set, and of its kind?"""
@@ -1788,16 +1815,16 @@ class Session:
 
     # the program
 
-    def _printed_run(self) -> _Run:
+    def _printed_run(self) -> Run:
         if self._printed is None:
             self._printed = self._run(PRINTED_SET, ())
         return self._printed
 
-    def _run(self, case_set: int, replace: tuple[Replace, ...]) -> _Run:
+    def _run(self, case_set: int, replace: tuple[Replace, ...]) -> Run:
         given, editor = replace_inputs(self.submission.given, self.submission.editor, replace)
         module = self.hooks.module()
         tree = _tree(editor)
-        run = _Run(module, editor, tree, _untouched(tree, self.submission.placeholders))
+        run = Run(module, editor, tree, _untouched(tree, self.submission.placeholders))
         self.hooks.register(GIVEN_FILE, given)
         self.hooks.register(EDITOR_FILE, editor)
 
@@ -1818,11 +1845,12 @@ class Session:
             run.error = exc
         if run.error is not None:
             run.detail = self._stopped(run)
+        run.own = _own_names(run.namespace)
         self.hooks.ran(case_set, run.namespace)
         return run
 
     @staticmethod
-    def _stopped(run: _Run) -> str:
+    def _stopped(run: Run) -> str:
         """Why the program ended early; an open line is named instead of its error."""
         if isinstance(run.error, NotImplementedError) and (last := _place(run.error)):
             return f"Your program stopped at line {last[1]}: this function is not written yet."
@@ -1842,7 +1870,7 @@ class Session:
 
     # one part
 
-    def _readiness(self, run: _Run, index: int, names: Iterable[str], bound: Iterable[str] = ()
+    def _readiness(self, run: Run, index: int, names: Iterable[str], bound: Iterable[str] = ()
                    ) -> Outcome | None:
         """The outcome of a part that reads a name with no value yet, or None."""
         names = [name for name in names if name not in bound]
@@ -1856,7 +1884,7 @@ class Session:
                 return Outcome(index, "not-set", "", f"`{name}` is not set yet.")
         return None
 
-    def _part(self, run: _Run, case: Case, part: Part, shared: dict[str, tuple[str, Any]]) -> Outcome:
+    def _part(self, run: Run, case: Case, part: Part, shared: dict[str, tuple[str, Any]]) -> Outcome:
         tree = _expression(part.observe, "`observe`")
         bound = {name for item in case.arguments for name in _names(item.target)}
         setup = ast.parse(case.setup)
@@ -1870,17 +1898,13 @@ class Session:
             return early
 
         def observe() -> object:
-            scope = dict(run.namespace)
-            build = "".join(f"{', '.join(_names(item.target))} = ({item.source.strip()}\n)\n"
-                            for item in case.arguments)
             try:
-                for name, source in (("<arguments>", build), ("<setup>", case.setup)):
-                    exec(compile(source, name, "exec", dont_inherit=True), scope)  # noqa: S102
+                scope = self.scope(run, case)
             except (*self.hooks.stops, NotImplementedError):
                 raise
             except BaseException as exc:
                 raise _Unbuilt from exc
-            calls = _Calls(tree, scope, _own_names(run, scope, bound), part.fresh)
+            calls = _Calls(tree, scope, set(run.own - bound), part.fresh)
             body = calls.visit(copy.deepcopy(tree))
             if calls.found:
                 memo: dict[int, Any] = {}
@@ -1934,18 +1958,13 @@ class Session:
         return Outcome(part.index, "value", text)
 
 
-def _own_names(run: _Run, scope: Mapping[str, Any], bound: set[str]) -> set[str]:
+def _own_names(namespace: Mapping[str, Any]) -> frozenset[str]:
     """The student's own functions and classes, by name."""
-    found = set()
-    for name, value in run.namespace.items():
-        if name in bound or scope.get(name) is not value:
-            continue
-        if isinstance(value, types.FunctionType):
-            if value.__code__.co_filename in (EDITOR_FILE, GIVEN_FILE):
-                found.add(name)
-        elif isinstance(value, type) and value.__module__ == run.namespace.get("__name__"):
-            found.add(name)
-    return found
+    return frozenset(
+        name for name, value in namespace.items()
+        if (isinstance(value, types.FunctionType)
+            and value.__code__.co_filename in (EDITOR_FILE, GIVEN_FILE))
+        or (isinstance(value, type) and value.__module__ == namespace.get("__name__")))
 
 
 def _copied(value: object, memo: dict[int, Any]) -> object:

@@ -128,7 +128,15 @@
     {"value": "{'a': [4e-7, 1]}", "kinds": ["small"]},
     {"value": "pd.Series([1.0], index=[4e-7])", "kinds": ["small"]},
     {"value": "[True, 'a', None]", "kinds": []},
-    {"value": "float('inf')", "kinds": []}
+    {"value": "float('inf')", "kinds": []},
+    {"value": "1000.25", "kinds": ["precision"]},
+    {"value": "999.25", "kinds": []},
+    {"value": "[1.0, -5e6]", "kinds": ["precision"]},
+    {"value": "5000000", "kinds": []},
+    {"value": "np.array([20260804])", "kinds": []},
+    {"value": "1000.25", "kinds": [], "rounding": {"digits": 6}},
+    {"value": "20000.5", "kinds": [], "rounding": {"decimals": 2}},
+    {"value": "2e8", "kinds": ["precision"], "rounding": {"decimals": 1}}
   ],
   "types": [
     {"value": "0.5", "strict": "float", "passes": true},

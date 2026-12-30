@@ -42,6 +42,17 @@ aio-005 runs `RunCase`s, which have one expression each, share one code text, an
 - **Seeds:** `random` and `numpy.random` are seeded by the **set** number, in the exporter and the runner alike. The part's own case number is used only in its hash.
 - Tests: a correct early part before an exception; a timeout and a Stop midway through a set; version 4 against 5 both ways.
 
+### Rulings from building Phase A (2026-12-30)
+
+- A program case also carries `arguments: [{target, source}]`, `setup` and `fresh`; the run carries `placeholders` (target and starter text), without which the worker cannot tell an untouched `0` from an answer.
+- Set 1 is the printed data, and the run that argument sets share is seeded with 1. Seeds are reset before each part.
+- A part calls the student's function itself when it repeats the call or also reads one of its arguments, so a mutation cannot hide behind a shared result.
+- A wrong type keeps status `value`; its text starts with `!` and `detail` explains. A **reference** outcome with a `detail` fails `cases-check`.
+- `strict: float64` and the like reject plain floats and lists; presence kind `array` means a NumPy array; `transpose` is `.T` and `.mT`, and `x.dot(y)` needs `method:dot`.
+- Nesting over ten deep and texts over 20,000 characters are refused.
+- **Precision:** with `decimals`, a value whose magnitude times 1e-12 exceeds 0.1% of the rounding unit is an authoring error; use `digits`. Six decimals on values above a million are finer than float roundoff.
+- Authors choose sets on which an item's answers differ from each other: with precision equal to recall, swapped answers passed C1-p10.
+
 ## Phase B — `cases.yaml` and its checks
 
 - One file per unit beside `practice/`, keyed by item id. It holds only what the audit table does not: the substituted input sets or argument sets, rounding (`decimals` or `digits`), `setup`, `require`, `unreachable` lines. Forms, parts, flags, bans and checklists are read from `curriculum/parity-audit.yaml`, so nothing is written twice.
