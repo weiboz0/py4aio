@@ -1,6 +1,6 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** draft v5, for the plan gate. [codex] approved v4; v5 folds [opus] round 1.
+**Status:** plan gate CLOSED on v5 (2026-12-30: [codex] gpt-6.3-astra APPROVE, [opus] Opus 5.6 APPROVE WITH NITS); v6 folds the last finding.
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13 and p30: both solutions append the objective, then test for stopping, so the last pass counts; neither statement says so), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
 Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by Codex.
@@ -14,7 +14,7 @@ Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by C
 | 1 | F2 p20 solution | the pair (0.5, 4.24) is not Euclidean-equal to (3, 3) | $(0.5, \sqrt{17.75}) \approx (0.5, 4.21)$ |
 | 2 | F1 p11 solution and its check | `bins=26` spans the observed totals, 6 to 29, not 5 to 30 | `bins=np.arange(4.5, 31.5)`, and assert the edges |
 | 3 | F3 p18 statement and check | "the" flat point: x = −3 and x = 3 tie | ask for *a* point in (b), reword (c) to match, explain both, accept both |
-| 4 | F7 p13 to p18 and p20, C9 p20 and p21 statements (Sets B, C) | the given check cell states what the student must derive (p16: both derivatives; C9: the whole covariance, `eigh`, SVD and projector computation) | the check-cell rule below; full checks stay in the solutions |
+| 4 | F7 p11 to p18 and p20, C9 p20 and p21 statements (Sets B, C) | the given check cell states what the student must derive (p16: both derivatives; C9: the whole covariance, `eigh`, SVD and projector computation) | the check-cell rule below; full checks stay in the solutions |
 | 5 | F6 p25 scaffold | `lam_asc, Q_asc = ...` raises TypeError | `..., ...` |
 | 6 | C7 lessons/02 | quotes an output the code does not print; says the course never trains | quote the real output; "We defer gradients and training to C8" |
 | 7 | C2 | escaped backticks show literally | remove the escapes |
@@ -39,7 +39,7 @@ Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results
 - **May not:** a derived closed form or derivative, an answer literal, or a finished computation of a requested array.
 - **No hollow checks.** Where a formula goes, a test that reveals nothing takes its place: F7 p14 and p18 check that `x_star` is feasible and that no sampled feasible point has a lower objective; p20 keeps shapes, dtypes and zero residuals and loses `[True, False]` and both reference formulas.
 - Labels such as "against reference values" change with the cell.
-- F7 p11 (`Phi @ Phi.T`, the student's own array) and p12 (its formula is printed in the statement) stay.
+- F7 p11 (`Phi_p11` is given, `K_p11` is asked for): `K_p11` is symmetric, and `v @ K_p11 @ v` equals `np.linalg.norm(Phi_p11.T @ v) ** 2` for fixed vectors, the identity its claim 2 prints. p12: `gradient_p12` against central differences of the given `f_p12`, with a tolerance suited to differences.
 
 ### Item 9: how it fits
 
@@ -53,7 +53,7 @@ Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results
 - Statements and lesson prose: one fresh Opus subagent. Solutions: a separate fresh one, from the corrected statements.
 - A solution notebook repeats its statement, so every changed statement text changes there too.
 - An `ERRATA.md` entry in every affected unit for each wrong answer, broken exercise or exposed answer (1 to 5, 9, 11 and 12a). Typos need none.
-- The audit rows whose fingerprints change are re-read and accepted again, and improved where the fix allows: F3 p18, C9 p16 (vary its data), B2-019 p09 (vary the width), F7's six.
+- The audit rows whose fingerprints change are re-read and accepted again, and improved where the fix allows: F3 p18, C9 p16 (vary its data), B2-019 p09 (vary the width), every problem of item 4.
 
 ## Phase B — verification (named)
 
@@ -86,6 +86,9 @@ Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results
 ### Round 1 — [opus] Opus 5.6 (2026-12-30, on v2)
 **REJECT:** "The diagnoses are sound." Twelve findings, all `[FIXED]`: 1 the leak test could not pass; 2 a written check-cell rule, and F7 p16, C9 p20 and p21; 3 no room in C9 session 2; 4 the cells around the class; 5 p30's conditions; 6 pinned strings; 7 the second cell of B2-020 p22; 8 solution copies; 9 to 12 details.
 C4 p18's `s^\*` is not an error: the PDFs handle it, and aio-005 owns the site's maths.
+
+### Round 5 (adc0e1e, v5): CONSENSUS
+**[codex]: APPROVE.** **[opus]: APPROVE WITH NITS:** F7 p11 and p12 broke the plan's own rule `[FIXED]` in v6.
 
 ## Content Review
 
