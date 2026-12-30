@@ -1,6 +1,6 @@
 # Plan aio-004 — The parity audit: how every practice item and concept will be checked
 
-**Status:** draft v4, for the plan gate. v2 folded round 1 (both REJECT), v3 and v4 round 2 and its confirmation.
+**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run pending.
 **Spec:** design 019 v6 (feature parity; py4kids `docs/designs/019-aio-feature-parity.md`), §3 row aio-004.
 **Autopilot** per AGENTS.md (author, 2026-12-30: end-to-end, no stops for trivial confirmations).
 
@@ -125,5 +125,23 @@ Two rules settle what the rows cannot say one by one. aio-006 implements both fo
 3. `[FIXED]` MUST: shippable is not shipped. → the computed shipping inventory and its negative fixture.
 
 ## Content Review
+
+Samples are drawn with recorded seeds (20261230, 20261231, 20270101) and never repeat an item.
+
+### Round 1 (28f223f; 37 items, 15 concepts of aio-ml, and the tool)
+- **[opus] Opus 5.6: APPROVE WITH NITS.** 0 of 37 items and 1 of 15 concepts wrong; eight tool findings, all `[FIXED]` (66cf1c6).
+- **[codex] gpt-6.1-terra: REJECT.** 14 of 37 items wrong: hard-coded values that pass, ban scopes, conditions on varied data, return contracts.
+  → `[FIXED]` for the whole table, not the sample: all 228 scored rows were re-read; 110 rows and 3 concepts changed (1e682e5).
+
+### Round 2 (1e682e5; 38 new items, 20 concepts, both books)
+- **[opus]: APPROVE WITH NITS.** 1 of 38 wrong (C4-p19) `[FIXED]`, and the pattern searched across both books.
+- **[codex]: REJECT.** 13 of 38 items and 2 of 20 concepts. Findings on required methods and on "loops" → settled by the rulings above; the rest `[FIXED]` (31 rows, 8 concepts, 5e1f944).
+
+### Round 3 (5e1f944 to 7358a17; 12 new items of batches ml-4 and ml-5, rechecks, the tool's code)
+- **[codex]: APPROVE** on the rows after rechecks, and **APPROVE WITH NITS** on the tool. Its eight code findings: six `[FIXED]` (1d49576), one of them an import that saved rows failing the leak check.
+  Two `[WONTFIX]` in part: no full sandbox for `--observe`, because it runs this repository's own reviewed solutions, as `ci-local.sh` does; it now uses a disposable copy and refuses a failing table.
+  Nits left open: constants inside a nested format field, and a write in a branch that never runs.
+  Missing type demands were then searched for in every row (88 rows, c3d8653).
+- **[opus]: APPROVE WITH NITS.** A correct list failed in C3-p17 `[FIXED]`; `strict` undefined `[FIXED]`; script magics `[FIXED]`; C9-p22 differs from p23 and p24 because its statement also says "using NumPy only" `[WONTFIX]`.
 
 ## Post-Execution Report
