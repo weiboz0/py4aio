@@ -1,8 +1,9 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** draft v2, for the plan gate. v2 folds [codex] round 1 and the full diagnosis.
+**Status:** draft v3, for the plan gate. v3 completes the 2-way diagnosis ([codex] round 2).
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
-**Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every item that changes an answer, a contract, a check or what is taught: 1 to 5, 9, 11 (B2-019 p09, C12 p13) and 12 (C8 p09); the two agree. The rest are prose and navigation, which need no diagnosis ("Typos skip diagnosis"), and Codex checked them anyway.
+**Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
+Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by Codex.
 **Repository:** py4aio, stacked on aio-004; mirrored to py4kids afterwards.
 **Autopilot** per AGENTS.md.
 
@@ -58,6 +59,9 @@ Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results
 1. `[FIXED]` P1: the leak test exempts the leaks. → Phase B, evidence without check cells, failing first.
 2. `[FIXED]` P1: the 2-way diagnosis was incomplete. → done for every substantive item.
 3. `[FIXED]` P2: the lesson's worked PCA is itself unsafe. → item 9 changes the class and the prose.
+
+### Round 2 (49607be, v2)
+**[codex] gpt-6.3-astra: REJECT.** Items 1 and 3 closed. Item 2 `[FIXED]`: Claude's diagnosis now covers 11c, 11d and the rest.
 
 ## Content Review
 
