@@ -4,10 +4,6 @@
 parity_audit_version: 1
 book: aio-dl
 shipping_inventory:
-- mocktests/r2-001/data/p01_corpus.json
-- mocktests/r2-001/data/p03_vae.json
-- mocktests/r2-001/data/r2_001_data.py
-- mocktests/r2-001/data/r2_001_datasets.json
 - units/B2-022-probabilistic-latent-models/data/latent_data.py
 - units/B2-022-probabilistic-latent-models/data/latent_datasets.json
 - units/B2-023-generative-models-diffusion/data/generative_data.py
@@ -15,8 +11,6 @@ shipping_inventory:
 - units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py
 - units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json
 shipping_excluded:
-- file: mocktests/r2-001/data/gen_r2_001.py
-  reason: it can regenerate a hidden or held-out set
 - file: units/B2-020-language-transformers/data/language_fixture.py
   reason: no lesson, statement notebook or shipped helper module imports or runs it
 - file: units/B2-020-language-transformers/data/tiny_encoder_checkpoint.py

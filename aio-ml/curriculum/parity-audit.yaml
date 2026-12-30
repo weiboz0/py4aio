@@ -4,16 +4,10 @@
 parity_audit_version: 1
 book: aio-ml
 shipping_inventory:
-- mocktests/r1-001/data/corpus.txt
-- mocktests/r1-001/data/p09_train.csv
 - units/09-C4-classical-ml-practice/practice/data/beans.csv
 - units/09-C4-classical-ml-practice/practice/data/sensors.csv
 - units/18-C11-competition-craft/data/train.csv
 shipping_excluded:
-- file: mocktests/r1-001/data/gen_corpus.py
-  reason: no lesson, statement notebook or shipped helper module imports or runs it
-- file: mocktests/r1-001/data/gen_p09.py
-  reason: it can regenerate a hidden or held-out set
 - file: units/09-C4-classical-ml-practice/practice/data/make_beans.py
   reason: no lesson, statement notebook or shipped helper module imports or runs it
 - file: units/09-C4-classical-ml-practice/practice/data/make_sensors.py

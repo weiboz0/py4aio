@@ -641,14 +641,15 @@ def regenerates_hidden_set(root: Path, relative: str) -> bool:
 def shipping_inventory(tree: Tree) -> tuple[list[str], list[dict[str, str]]]:
     """The data files the site mounts (aio-005), relative to the book, and the scripts it does not.
 
-    The tracked files under a unit's or mock test's `data/`, less those the guard keeps local-only
-    or hidden, those that only a solution reads, and those a notebook writes itself. A student
+    The tracked files under a unit's `data/`, less those the guard keeps local-only or hidden, those that only a solution reads, and those a notebook writes itself. A student
     notebook reads a file when its code does, or when its text names it. A Python file ships only
-    when student code imports or runs it, and never when it can regenerate a hidden set.
+    when student code imports or runs it, and never when it can regenerate a hidden set. A mock
+    test's data never ships: mock tests stay read-only on the site (design 019 D5), and some of
+    it holds locked test rows.
     """
     book = tree.root.name
     data = {path for path in tree.tracked
-            if path.startswith(("units/", "mocktests/")) and "data" in path.split("/")[2:-1]
+            if path.startswith("units/") and "data" in path.split("/")[2:-1]
             and not aio_tracked_path_failures([f"{book}/{path}"], [book])}
     held_out = {path for path in data if regenerates_hidden_set(tree.root, path)}
     by_home: dict[str, list[str]] = {}

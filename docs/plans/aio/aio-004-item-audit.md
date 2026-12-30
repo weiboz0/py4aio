@@ -31,7 +31,7 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
   5. `prose`: the statement has no code cell;
   6. `code`.
 - `packages` and `files`.
-- **Shipping inventory**, computed once per book and written at the head of the table: the tracked files under a unit's or mock test's `data/`, less the guard's hidden and local-only list and any file a solution alone reads. aio-005 mounts exactly this list, so a tracked file outside it makes its reader `not-runnable`.
+- **Shipping inventory**, computed once per book and written at the head of the table: the tracked files under a unit's `data/` (mock tests stay read-only, so theirs never ship), less the guard's hidden and local-only list and any file a solution alone reads. aio-005 mounts exactly this list, so a tracked file outside it makes its reader `not-runnable`.
 - `slots`, by one detector: a comment token matching `YOUR CODE` or "write (your|the required) implementation", in any case; an `...` assignment or body; a body that is only `raise NotImplementedError`; or a statement assignment whose right-hand side differs in the solution (which catches `0`, `""` and `"?"` placeholders).
 - `inputs`: top-level assignments (tuple targets included) made once, with an equal syntax tree in both notebooks, each with its region (`given` or `later`), and whose right-hand side does not read, transitively, a name bound in a slot or a student-defined function.
   Assignments that do read one are listed as `derived`.

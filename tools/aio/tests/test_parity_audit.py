@@ -382,10 +382,21 @@ def test_what_can_regenerate_a_hidden_set(tmp_path, text, never) -> None:
     assert pa.regenerates_hidden_set(tmp_path, "make.py") is never
 
 
+def test_no_mock_test_data_ships() -> None:
+    for book in ("aio-ml", "aio-dl"):
+        assert not [path for path in pa.compute(ROOT / book).inventory if "mocktests" in path]
+
+
+@pytest.mark.parametrize("script", ["aio-ml/mocktests/r1-001/data/gen_p09.py",
+                                    "aio-dl/mocktests/r2-001/data/gen_r2_001.py"])
+def test_mock_test_generators_are_recognised(script) -> None:
+    assert pa.regenerates_hidden_set(ROOT, script)
+
+
 def test_the_books_grading_generators_are_listed_as_never_shipped() -> None:
     held = {row["file"].rsplit("/", 1)[-1] for book in ("aio-ml", "aio-dl")
             for row in pa.compute(ROOT / book).excluded if row["reason"] == pa.HELD_OUT}
-    assert held == {"gen_p09.py", "make_dataset.py", "gen_r2_001.py"}
+    assert held == {"make_dataset.py"}
 
 
 @pytest.mark.parametrize("text", [HELD_OUT, WRITES_SPLIT])
@@ -435,8 +446,7 @@ def test_the_inventory_leaves_out_hidden_untracked_and_other_files(tmp_path) -> 
              "units/01-F1-alpha/data/local.csv": "1\n", "units/01-F1-alpha/scripts/make.py": "",
              "units/01-F1-alpha/practice/data/beans.csv": "1\n", "reference/data/x.csv": "1\n"}
     book = make_book(tmp_path, {}, files, untracked=("units/01-F1-alpha/data/local.csv",))
-    assert pa.compute(book).inventory == ["mocktests/r1-001/data/p09_train.csv",
-                                          "units/01-F1-alpha/practice/data/beans.csv"]
+    assert pa.compute(book).inventory == ["units/01-F1-alpha/practice/data/beans.csv"]
 
 
 def test_a_shipped_module_ships_the_data_it_reads(tmp_path) -> None:
