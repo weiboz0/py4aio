@@ -1,6 +1,6 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** draft v4, for the plan gate. The 2-way diagnosis is complete.
+**Status:** draft v5, for the plan gate. [codex] approved v4; v5 folds [opus] round 1.
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13 and p30: both solutions append the objective, then test for stopping, so the last pass counts; neither statement says so), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
 Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by Codex.
@@ -13,38 +13,55 @@ Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by C
 |---|---|---|---|
 | 1 | F2 p20 solution | the pair (0.5, 4.24) is not Euclidean-equal to (3, 3) | $(0.5, \sqrt{17.75}) \approx (0.5, 4.21)$ |
 | 2 | F1 p11 solution and its check | `bins=26` spans the observed totals, 6 to 29, not 5 to 30 | `bins=np.arange(4.5, 31.5)`, and assert the edges |
-| 3 | F3 p18 statement and check | "the" flat point: x = −3 and x = 3 tie | ask for *a* point, explain both, accept both |
-| 4 | F7 p13, p14, p15, p17, p18, p20 statements (Sets B, C) | the given check cell states what the student must derive | keep shape, type, finiteness and consistency checks; move answer-bearing checks to the solution |
+| 3 | F3 p18 statement and check | "the" flat point: x = −3 and x = 3 tie | ask for *a* point in (b), reword (c) to match, explain both, accept both |
+| 4 | F7 p13 to p18 and p20, C9 p20 and p21 statements (Sets B, C) | the given check cell states what the student must derive (p16: both derivatives; C9: the whole covariance, `eigh`, SVD and projector computation) | the check-cell rule below; full checks stay in the solutions |
 | 5 | F6 p25 scaffold | `lam_asc, Q_asc = ...` raises TypeError | `..., ...` |
 | 6 | C7 lessons/02 | quotes an output the code does not print; says the course never trains | quote the real output; "We defer gradients and training to C8" |
 | 7 | C2 | escaped backticks show literally | remove the escapes |
-| 8 | overviews of C1, C4, C5, C6, C7, F6; C2 lessons/01; C3 lessons/02; C4 lessons/03; C5 lessons/01; F7 p07 | practice counts and tables, a wrong cross-reference, broken sentences, a wrong file name | per the diagnosis |
+| 8 | overviews of C1, C4, C5, C6, C7, F6; C2 lessons/01; C3 lessons/02; C4 lessons/03; C5 lessons/01; F7 p07 | practice counts and tables, a wrong cross-reference, broken sentences, a wrong file name; `aio-ml/docs/mocktest-generation.md` says "3-way" gate | per the diagnosis; "2-way" |
 
 `\( \)` and `\[ \]` maths is **not** edited here: the PDFs render it, and aio-005 converts it at export for the site.
 
-| 9 | C9 p22, p23, p24, against C9 lessons/02 §5's `NumpyPCA` | the problems demand an atomic refit, finite intermediate results and max-scaled ratios; the lesson's class sets `self.mean_` before it has validated the rest, checks only its input, and sums raw eigenvalues | **teach them**: the lesson's class computes locally and commits last, checks the covariance and both `eigh` results, and divides by the largest eigenvalue before summing, with the zero-spectrum branch; prose and a short demonstration of a failed refit and of an overflow |
-| 10 | C9 p08, p10, p18; C9 lessons/01 §5; C10 lessons/03; C11 overview and p06; C11 lessons/03 §4 | ribbon references name Session 3 (it is Session 4 §§1, 3); prose inside display maths; "training is beyond this course"; p06 assigned before Session 3; "three accepted changes" are a baseline and two | per the diagnosis |
-| 11a | B2-019 p09 | the statement returns `(table, positioned)`, the solution only the table | the function returns the table; `positioned = X + table` is a separate top-level result; `np.empty` is allowed |
+| 9 | C9 p22, p23, p24, against C9 lessons/02 §5's `NumpyPCA` | the problems demand an atomic refit, finite intermediate results and max-scaled ratios; the lesson's class sets `self.mean_` before it has validated the rest, checks only its input, and sums raw eigenvalues | **teach them**: the lesson's class computes locally and commits last, checks the covariance and both `eigh` results, and divides by the largest eigenvalue before summing, with the zero-spectrum branch; prose and a short demonstration of a failed refit and of an overflow. Details below |
+| 10 | C9 p08, p10, p18; C9 lessons/01 §5; C10 lessons/03; C11 overview and p06; C11 lessons/03 §4 | ribbon references name Session 3 (it is Session 4 §§1, 3); prose inside display maths; "training is beyond this course"; p06 assigned before Session 3; "three accepted changes" (`03craft-c09`, `03craft-c19`, and `03craft-c19`'s "THREE selection decisions") are a baseline and two | per the diagnosis; two, in all three places |
+| 11a | B2-019 p09 | the statement returns `(table, positioned)`, the solution only the table | the function returns the table; `positioned = X + table` is a separate top-level result; `np.empty` is allowed; "length and width are positive integers, width even; anything else raises" with the solution's two exceptions named. The solution keeps the literal texts that `test_b2_019_statements.py` mutates (`np.log(10000.0)`, `    return table`), and the statement keeps `10000` and `2i/width` |
 | 11b | C12 p13, p30 | the trace at the stopping pass is unstated | "append the objective once after every repaired update, the last one included"; `n_iter` counts it |
-| 11c | C12 p09, p11, p12, p13, p30; B2-019 p06 | validation demanded, no exception named | `ValueError` for the listed invalid inputs; B2-019 p06: `TypeError` for a nonnumeric dtype, `ValueError` for the rest |
-| 11d | B2-020 p22 | a code cell asks for an implementation, the task for a written comparison | a markdown prompt; the audit row becomes `prose` |
+| 11c | C12 p09, p11, p12, p13, p30; B2-019 p06 | validation demanded, no exception named | `ValueError` for the listed invalid inputs; p30, which lists none, gets p13's conditions written out; B2-019 p06: `TypeError` for a nonnumeric dtype, `ValueError` for the rest |
+| 11d | B2-020 p22 | a code cell asks for an implementation, the task for a written comparison | a markdown prompt in place of both the code cell and cell `ede28204`, which asks for a "training certificate"; the solution still ends with its asserting code cell (`test_b2_020_statements.py`); the audit row becomes `prose` |
 | 12a | C8 p09 solution | a comprehension, which its statement bans | five explicit conversions |
-| 12b | C9 p16; F3 p14; C4 p19 (c); C12 p12 | `evr_top6` written two ways; `grad` checked but never asked for; "visibly above" for a small margin; a tie rule that cannot apply with 25 members | write it alike; ask for it; "slightly above"; drop the parenthesis |
+| 12b | C9 p16; F3 p14; C4 p19 (c); C12 p12 | `evr_top6` written two ways; `grad` checked but never asked for; "visibly above" for a small margin; a tie rule that cannot apply with 25 members | remove the `dtype` from the solution; ask for it; "slightly above"; drop the parenthesis |
 
 Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results.
+
+### Item 4: what a Set B or C check cell may hold
+
+- **May:** shape, type and finiteness; relations among the student's own names that the statement or scaffold spells out (`feature_gap`, `a @ K_bad @ a`); outcomes the statement announces (a zero gap, a negative energy); tests that sample the *given* problem.
+- **May not:** a derived closed form or derivative, an answer literal, or a finished computation of a requested array.
+- **No hollow checks.** Where a formula goes, a test that reveals nothing takes its place: F7 p14 and p18 check that `x_star` is feasible and that no sampled feasible point has a lower objective; p20 keeps shapes, dtypes and zero residuals and loses `[True, False]` and both reference formulas.
+- Labels such as "against reference values" change with the cell.
+- F7 p11 (`Phi @ Phi.T`, the student's own array) and p12 (its formula is printed in the statement) stay.
+
+### Item 9: how it fits
+
+- C9 session 2 stays at 90 minutes and the unit at 340 (`unit-standards.md`: 60 to 90 per session). To make room, §7 (`c9s2-worked-code`), which mostly repeats §6's reconstruction and projector checks, is cut to what §6 does not show.
+- The cells that must agree with the new class: `c9s2-class-contract` (the ratio, the atomic-fit rule), `c9s2-class-notes` (its "three details" and Checkpoint 4), `c9s2-pitfalls` (Pitfall 5 divides by the trace), the answers cell, `review.ipynb`'s fit-state row, the overview's session 2 row.
+- The ratio is computed in the order p22 prescribes and checks exactly: `scaled = eigenvalues / scale`, then `scaled[:k] / scaled.sum()`.
+- The overflow demonstration explains `np.errstate` at its first use.
 
 ## Phase A — fixes
 
 - Statements and lesson prose: one fresh Opus subagent. Solutions: a separate fresh one, from the corrected statements.
+- A solution notebook repeats its statement, so every changed statement text changes there too.
 - An `ERRATA.md` entry in every affected unit for each wrong answer, broken exercise or exposed answer (1 to 5, 9, 11 and 12a). Typos need none.
 - The audit rows whose fingerprints change are re-read and accepted again, and improved where the fix allows: F3 p18, C9 p16 (vary its data), B2-019 p09 (vary the width), F7's six.
 
 ## Phase B — verification (named)
 
 - Every changed solution notebook runs clean; statements stay hygienic; the mutation verifiers, `parity-audit`, prereq, coverage and `overlap-scan --require-corpus` pass.
-- **Item 4, failing first:** a test compares each statement *check cell* with evidence built from the solution and from the statement **without its check cells** (the leak function otherwise exempts what the statement shows, checks included). Before the fix it must find all six leaks; afterwards none.
+- **Item 4, failing first:** a test compares each statement *check cell* with evidence built from the solution and from the statement **without its check cells** (the leak function otherwise exempts what the statement shows, checks included). The solution's own answer-check cell is left out of the evidence as well, because the solutions repeat the asserts.
+  Before the fix the test must flag every problem of item 4. Afterwards the named answer-bearing expressions are gone, and what still matches is a short reviewed list in the test, each entry with its reason under the rule above.
   It then runs over every Set B and C statement of both books as a report, and each hit is judged and recorded here. A hit that exposes an answer joins item 4.
-- **Item 9:** the lesson's class passes the behavioural checks of p22, p23 and p24 (failed refit keeps the old state, a covariance that overflows raises, ratios stay finite for huge spectra), and lesson 02's stored outputs and minutes are updated.
+- **Item 9:** the lesson's class passes the behavioural checks of p22, p23 and p24 (failed refit keeps the old state, a covariance that overflows raises, ratios stay finite for huge spectra), and lesson 02's stored outputs are updated.
 - Both reviewers solve every changed problem blind.
 - `ci-local.sh --all-books`, together with aio-004's if the two are ready at the same time.
 
@@ -62,6 +79,13 @@ Not errors, on Codex's reading and mine: C4 p19's numbers, and C12 p12's results
 
 ### Round 2 (49607be, v2)
 **[codex] gpt-6.3-astra: REJECT.** Items 1 and 3 closed. Item 2 `[FIXED]`: Claude's diagnosis now covers 11c, 11d and the rest.
+
+### Rounds 3 and 4 (v3, v4)
+**[codex]: APPROVE** on v4, once C12 p30 was diagnosed.
+
+### Round 1 — [opus] Opus 5.6 (2026-12-30, on v2)
+**REJECT:** "The diagnoses are sound." Twelve findings, all `[FIXED]`: 1 the leak test could not pass; 2 a written check-cell rule, and F7 p16, C9 p20 and p21; 3 no room in C9 session 2; 4 the cells around the class; 5 p30's conditions; 6 pinned strings; 7 the second cell of B2-020 p22; 8 solution copies; 9 to 12 details.
+C4 p18's `s^\*` is not an error: the PDFs handle it, and aio-005 owns the site's maths.
 
 ## Content Review
 
