@@ -825,6 +825,45 @@ def test_unflagged_parts_are_listed_but_do_not_fail(tmp_path) -> None:
         {"what": "gaps", "place": "part", "observe": "gaps", "enumerable": True},
         {"what": "gaps again", "place": "checklist"}]}
     assert pa.unflagged_parts(row) == []
+    # A predicate shows only True.
+    row["answers"][0] = {"what": "gaps", "place": "part", "observe": "min(gaps) > 0", "predicate": True}
+    assert pa.unflagged_parts(row) == []
+    del row["answers"][0]["predicate"]
+    assert pa.unflagged_parts(row) == ["gaps"]
+
+
+@pytest.mark.parametrize(("item", "observed", "warned"), [
+    ("F1-p01", ["np.isclose(share, share)", "min(gaps) > 0"], True),
+    ("F1-p01", ["share > 0.1", "all(x > 0 for x in gaps)"], True),
+    ("F1-p01", ["share > 0", "max(gaps) <= max(a) + max(b)"], False),  # given data
+    ("F1-p01", ["share > 0", None], False),  # one part is a value
+    ("F1-p02", ["rescale(data, 1).max() == 1"], False),  # a call on the case's arguments
+])
+def test_items_that_check_only_themselves_are_a_warning(tmp_path, item, observed, warned) -> None:
+    book = make_book(tmp_path)
+    path = fragment(tmp_path / "1.yaml", tuple(REVIEWS), tuple(CONCEPTS))
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    row = next(row for row in raw["items"] if row["id"] == item)
+    for part, text in zip(row["answers"], observed, strict=False):
+        if text is not None:
+            part.update(observe=text, predicate=True)
+    write_yaml(path, raw)
+    assert pa.check_parity_audit(book, import_files=[path]).ok
+    report = pa.check_parity_audit(book)
+    assert report.ok
+    text = f"every part is a predicate over the student's own names, tied to no data: {item}"
+    assert report.warnings == ([text] if warned else [])
+
+
+def test_given_code_that_the_solution_writes_differently_is_still_given(tmp_path) -> None:
+    item = {"type": "drill", "set": "A",
+            "statement": [(MD, "# p01"), (CODE, "v = [1, 2]\n# YOUR CODE HERE\nkept = ...")],
+            "solution": [(CODE, "v = [1.0, 2.0]\nkept = v[0]")]}
+    audit = pa.compute(make_book(tmp_path, {"F1-p01": item}))
+    part = {"what": "kept", "place": "part", "under": "printed", "predicate": True}
+    tied, loose = ({"answers": [{**part, "observe": text}]} for text in ("kept in v", "kept > 0"))
+    assert not pa.only_self_consistent(audit.items["F1-p01"], tied)
+    assert pa.only_self_consistent(audit.items["F1-p01"], loose)
 
 
 def test_an_item_that_was_never_accepted(table: Table) -> None:

@@ -107,8 +107,11 @@ score the statement's own data.
 Cases are the printed parts once, plus the substituted parts times `sets`. Parts with the same
 `observe` and `under` count once. There must be ten, unless the item has a `single_set` reason.
 
-The check prints an INFO line for a part without `enumerable` whose name an `enumerable` or `checklist`
-answer of the same item also has: look at it again, but it does not fail.
+Two lines ask for a second look and never fail the check. INFO lists a part with neither `enumerable`
+nor `predicate` whose name an `enumerable` or `checklist` answer of the same item also has. WARNING lists
+an item whose parts are all predicates over the student's own names: with no given data and no call of the
+student's function, wrong values that agree with each other may pass. Such an item is sound only when the
+tests hold the statement's own numbers; otherwise tie a part to the data or make the item `self`.
 
 **In Sets B and C** an `enumerable` answer is a `checklist` line in a `program` item, and is never
 observed under the printed data; a `scalar` part is observed only under substituted data unless it is
@@ -1656,9 +1659,9 @@ def _part_errors(item: Item, row: dict[str, Any]) -> list[str]:
 
 
 def unflagged_parts(row: dict[str, Any]) -> list[str]:
-    """The parts without `enumerable` whose name an `enumerable` or `checklist` answer also has.
+    """The parts whose name an `enumerable` or `checklist` answer also has.
 
-    A part's name is each of the row's `names` that its `what` holds, else that its `observe` reads.
+    An `enumerable` part is flagged already, and a `predicate` shows only True. A part's name is each of the row's `names` that its `what` holds, else that its `observe` reads.
     """
     known = set(row.get("names", []))
 
@@ -1669,11 +1672,28 @@ def unflagged_parts(row: dict[str, Any]) -> list[str]:
     found = []
     for part in _parts(row):
         own = words(part.get("what")) or words(part.get("observe"))
-        if not part.get("enumerable") and any(
+        if not part.get("enumerable") and not part.get("predicate") and any(
                 own & words(other.get("what")) for other in answers if other is not part
                 and (other.get("enumerable") or other.get("place") == "checklist")):
             found.append(str(part.get("what")))
     return list(dict.fromkeys(found))
+
+
+def only_self_consistent(item: Item, row: dict[str, Any]) -> bool:
+    """Whether every part is a predicate that reads nothing but the student's own names.
+
+    A call of the student's function reads the arguments that a case gives it, and given code that the
+    solution writes differently is still given.
+    """
+    functions = {name.split(".")[0] for name in item.row.get("functions", [])}
+    # The notes name the given assignments that count as slots, without the placeholders.
+    given = {name for note in item.row.get("notes", []) if note.endswith("not an input")
+             for name in note.split("`")[1].split(", ")}
+    own = (_student_names(item) - functions - given) | item.evidence.library | set(dir(builtins))
+    parts = _parts(row)
+    return bool(parts) and all(
+        part.get("predicate") and (tree := _expression(part.get("observe"))) is not None
+        and _reads(tree) <= own for part in parts)
 
 
 def _form_errors(item: Item, row: dict[str, Any]) -> list[str]:
@@ -1935,6 +1955,14 @@ def unflagged_note(table: dict[str, Any] | None) -> list[str]:
     return [text] if found else []
 
 
+def self_consistent_warning(audit: Audit, table: dict[str, Any] | None) -> list[str]:
+    """One WARNING line that lists the items whose tests read only the student's own names."""
+    found = [name for _unit, name, row in _rows(table, "items", "id")
+             if name in audit.items and only_self_consistent(audit.items[name], row)]
+    text = "every part is a predicate over the student's own names, tied to no data: "
+    return [text + ", ".join(found)] if found else []
+
+
 def accept(audit: Audit, table: dict[str, Any] | None, item_id: str) -> list[str]:
     """Record that an item's review is finished; its errors, and no change, when it is not."""
     item = audit.items.get(item_id)
@@ -2092,7 +2120,8 @@ def check_parity_audit(root: str | Path, *, write: bool = False, observe: bool =
         errors = audit_errors(audit, table)
     except (AuditError, InventoryError) as exc:
         return Report(NAME, False, [str(exc)])
-    return Report(NAME, not errors, errors, notes=[summary(audit), *unflagged_note(table)])
+    return Report(NAME, not errors, errors, self_consistent_warning(audit, table),
+                  notes=[summary(audit), *unflagged_note(table)])
 
 
 # --- the private run report ---------------------------------------------------------------------

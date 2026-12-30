@@ -34,8 +34,8 @@ units:
     cell: b2s1020
     heading: 2. Query, key, and value roles
     tryit: answer
-    task: For query, key and value tables of given shapes, one of which does not fit, name the entry that breaks
-      the rule, correct it, and give the output shape after the correction.
+    task: For query, key and value tables of given shapes, name the rule that the numbers of key rows and value
+      rows break, correct the value table only, and give the output shape after the correction.
   - concept: scaled-dot-product-attention
     notebook: lessons/01-query-key-value-and-scaled-dot-product.ipynb
     cell: b2s1030
@@ -226,10 +226,11 @@ units:
     names: [table, X, positioned]
     functions: [sinusoidal_table]
     form: expression
-    sets: 5
     note: The statement can be read as a function that returns the table or one that returns both arrays, so either
-      is accepted. The width stays at the pinned value, because `X` has that width, and the lengths are larger.
-      Only the rows after the pinned ones are observed, so that no printed row is given away.
+      is accepted. The width stays at the pinned value, because a function that also returns the sum with `X` can
+      work for no other width; other widths are a ticked line, and the lengths are larger. Only the rows after the
+      pinned ones are observed, so that no printed row is given away.
+    sets: 5
     answers:
     - {what: 'sinusoidal_table: the rows after the first four, float64', place: part, observe: '(lambda result:
         result[0] if isinstance(result, tuple) else result)(sinusoidal_table(length_new, 6))[4:]', under: substituted,
@@ -242,10 +243,11 @@ units:
     - {what: '`positioned`, float64: the first four rows added to `X`', place: checklist}
     - {what: the requested derivation or justification, place: checklist}
     - {what: 'no learned lookup, no pretrained vectors, and no file or network access', place: checklist}
+    - {what: '`sinusoidal_table` works for other even widths too, not only for the pinned one', place: checklist}
     forbid:
     - {banned: [torch], scope: editor}
     reviewed: 47243f96814430a4
-    review_digest: 6c4d8677f29ecbf6
+    review_digest: 1be613a79b27dc6c
   - id: B2-019-p10
     fingerprint: ba412384989fb8bb
     kind: code
@@ -418,8 +420,9 @@ units:
     cell: ba63b70b
     heading: 2. Attach a task head
     tryit: answer
-    task: A new task head joins an encoder whose trained tensors were loaded; from the head width and the parameter
-      count of the encoder, count the values that start trained and the values that start random.
+    task: A new linear head with a bias joins an encoder whose trained tensors were loaded; from the input width
+      of the head, the number of classes and the parameter count of the encoder, count the values that start trained
+      and the values that start random.
   - concept: transformer-nlp-task-design
     notebook: lessons/05-language-task-design-and-audit.ipynb
     cell: 327fb415
