@@ -1,6 +1,6 @@
 # Plan 001 — Make the process docs describe this repository
 
-**Status:** plan gate closed (consensus); implemented as v2, which folds both reviews.
+**Status:** SHIPPED. Both gates reached consensus.
 **Authorization:** the author approved these governance edits on 2026-12-30 ("yes, update the docs for this repo"),
 naming `AGENTS.md`, `docs/development-workflow.md`, `docs/content-review-gate.md` and `docs/architecture/decisions.md`,
 the 2026-12-22 reviewer models, and the mirroring rule.
@@ -98,9 +98,13 @@ All Phase C checks pass, and both gates reach consensus.
 7. `[FIXED]` Garbled guard sentence. Priority: Nice to Have.
 8. `[FIXED]` Follow-ups section missing. Priority: Nice to Have. → below.
 
+### Review 2 — [codex] gpt-6.1-terra (2026-12-30)
+- **Verdict**: APPROVE. Both round-1 findings closed.
+
 ## Post-Execution Report
 
 Shipped as planned.
+`scripts/ci-local.sh` on `a0ed2ff` plus the [opus] fold: ALL GREEN. Only this plan file changed after that run.
 Deviation: the inherited workflow step that told every plan to edit `decisions.md` is now conditional on the author's approval.
 
 **Follow-ups**
