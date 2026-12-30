@@ -62,7 +62,7 @@ def test_ci_local_step1_accepts_the_real_registry():
     assert result.returncode == 0, result.stderr
     expected = []
     for book in _registry():
-        flags = [flag for flag in ("publication", "site") if book.get(flag) is True]
+        flags = [flag for flag in ("publication", "site", "test_cases") if book.get(flag) is True]
         expected.append(" ".join([book["id"], *flags]))
     assert result.stdout.splitlines() == expected
 
@@ -82,7 +82,6 @@ AIO = {"content_model": "aio", "aio_round": 1}
         ({**AIO, "acsl": True}, "flags this gate does not run: acsl"),
         ({**AIO, "labs": True}, "flags this gate does not run: labs"),
         ({**AIO, "teaching_markers": True}, "flags this gate does not run: teaching_markers"),
-        ({**AIO, "test_cases": False}, "flags this gate does not run: test_cases"),
         ({**AIO, "try_its_complete": True}, "flags this gate does not run: try_its_complete"),
     ],
 )
@@ -93,7 +92,14 @@ def test_ci_local_step1_rejects_what_the_reduced_gate_does_not_run(tmp_path, ent
 
 
 def test_ci_local_step1_prints_the_flags_it_runs(tmp_path):
-    result = _run_step1(tmp_path, [{"id": "a", **AIO, "publication": True, "site": True},
-                                   {"id": "b", **AIO, "site": False}])
+    result = _run_step1(tmp_path, [{"id": "a", **AIO, "publication": True, "site": True,
+                                    "test_cases": True}, {"id": "b", **AIO, "site": False}])
     assert result.returncode == 0, result.stderr
-    assert result.stdout.splitlines() == ["a publication site", "b"]
+    assert result.stdout.splitlines() == ["a publication site test_cases", "b"]
+
+
+def test_an_aio_books_cases_go_to_the_aio_check():
+    from tools.cases import cases_findings
+
+    finding, = cases_findings(REPO, "aio-ml")
+    assert "py4kids-tools aio --book aio-ml cases-check" in finding

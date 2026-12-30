@@ -101,12 +101,11 @@ from pathlib import Path
 
 import yaml
 
-# The flags this gate runs: `publication` (the aio editions, step 5) and `site` (the aio site-check,
-# step 4; the site itself is built in py4kids). Every other py4kids flag needs its steps restored
+# The flags this gate runs: `publication` (the aio editions, step 5), `site` (the aio site-check,
+# step 4; the site itself is built in py4kids) and `test_cases` (the aio cases-check, step 4). Every other py4kids flag needs its steps restored
 # from py4kids first.
-SUPPORTED = ("publication", "site")
-UNSUPPORTED = ("judge", "patterns", "acsl", "labs", "teaching_markers", "test_cases",
-               "try_its_complete")
+SUPPORTED = ("publication", "site", "test_cases")
+UNSUPPORTED = ("judge", "patterns", "acsl", "labs", "teaching_markers", "try_its_complete")
 
 catalog = yaml.safe_load(open("books.yaml", encoding="utf-8"))
 if catalog.get("books_version") != 2:
@@ -335,7 +334,7 @@ if ((${#AIO_IDS[@]})); then
   # aio per-book checks (usaaio step 5; hygiene-check ran in step 3). Exit 3 is the printed SKIP,
   # tolerated here exactly as usaaio does; --all-books then runs the fail-closed overlap scan.
   for book in "${AIO_IDS[@]}"; do
-    for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check parity-audit; do
+    for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check parity-audit cases-check; do
       echo "running [$book]: $c"
       aio_tools --book "$book" "$c" || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
     done

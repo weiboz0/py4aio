@@ -25,7 +25,8 @@ books_version: 2
 #                each `introduces:` id is marked once on its teaching section's heading cell,
 #                enforced by teaching-check. Not allowed on an `aio` book.
 #   test_cases:  ten test cases per exercise (design 015 D1-D3), enforced by cases-check.
-#                Not allowed on an `aio` book. In a book without `judge`, a unit's cases.yaml
+#                An `aio` book's cases follow design 019 D3-D5 and are checked by
+#                `py4kids-tools aio cases-check` (tools/aio/cases.py). In a py4kids book without `judge`, a unit's cases.yaml
 #                holds them: the reference solution must pass the eight case rules and
 #                completeness. In a `judge` book, the judge fixtures are the only case store
 #                (a cases.yaml fails): a unit listed in curriculum/fixture-cases.yaml has
