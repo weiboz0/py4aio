@@ -1,0 +1,1231 @@
+# The parity audit (plan aio-004, design 019). Reviewer's guide: tools/aio/parity_audit.py.
+# Computed fields are rewritten by `py4kids-tools aio --book <id> parity-audit --write`.
+# This file is public: nothing in it may come from running a solution.
+parity_audit_version: 1
+book: aio-dl
+shipping_inventory:
+- mocktests/r2-001/data/gen_r2_001.py
+- mocktests/r2-001/data/p01_corpus.json
+- mocktests/r2-001/data/p03_vae.json
+- mocktests/r2-001/data/r2_001_data.py
+- mocktests/r2-001/data/r2_001_datasets.json
+- units/B2-020-language-transformers/data/language_fixture.py
+- units/B2-020-language-transformers/data/tiny_encoder_checkpoint.py
+- units/B2-020-language-transformers/data/tiny_encoder_state.py
+- units/B2-021-cross-modal-transformers-vision/data/vision_fixture.py
+- units/B2-022-probabilistic-latent-models/data/latent_data.py
+- units/B2-022-probabilistic-latent-models/data/latent_datasets.json
+- units/B2-023-generative-models-diffusion/data/generative_data.py
+- units/B2-023-generative-models-diffusion/data/generative_datasets.json
+- units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py
+- units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json
+units:
+- unit: B2-019-attention-transformers
+  concepts:
+  - concept: matrix-transpose
+  - concept: query-key-value-attention
+  - concept: scaled-dot-product-attention
+  - concept: attention-mask
+  - concept: causal-self-attention
+  - concept: multi-head-attention
+  - concept: sinusoidal-positional-encoding
+  - concept: attention-complexity
+  - concept: transformer-residual-layernorm
+  - concept: position-wise-feed-forward
+  - concept: transformer-block
+  items:
+  - id: B2-019-p01
+    fingerprint: 0ecede479e119efb
+    kind: mc
+    answer: true
+    packages: [numpy]
+  - id: B2-019-p02
+    fingerprint: 42a7a8f52a3d09a7
+    kind: mc
+    answer: true
+    packages: [numpy]
+    names: [q, k, d_k, scaled_score]
+  - id: B2-019-p03
+    fingerprint: 2e1866b6ad274358
+    kind: mc
+    answer: true
+    packages: [numpy]
+    names: [X]
+  - id: B2-019-p04
+    fingerprint: acaf7fe1a51bd4dc
+    kind: mc
+    answer: true
+    packages: [numpy]
+  - id: B2-019-p05
+    fingerprint: aa82ddf207156ced
+    kind: mc
+    answer: true
+    packages: [numpy]
+  - id: B2-019-p06
+    fingerprint: 7ebe93ab5377e42b
+    kind: code
+    packages: [numpy]
+    slots:
+    - {cell: 1, style: marker}
+    names: [q, k, v, weights, output]
+    functions: [scaled_dot_product_attention_np]
+  - id: B2-019-p07
+    fingerprint: 707eeffdc155cc66
+    kind: code
+    packages: [numpy]
+    slots:
+    - {cell: 1, style: marker}
+    names: [x, scores, weights, output]
+    functions: [batched_self_attention_np]
+  - id: B2-019-p08
+    fingerprint: 8998deb4daf7ae1d
+    kind: code
+    packages: [numpy]
+    slots:
+    - {cell: 1, style: marker}
+    names: [q, k, v, mask, weights, output]
+    functions: [causal_attention_np]
+  - id: B2-019-p09
+    fingerprint: 47243f96814430a4
+    kind: code
+    packages: [numpy]
+    slots:
+    - {cell: 1, style: marker}
+    names: [table, X, positioned]
+    functions: [sinusoidal_table]
+  - id: B2-019-p10
+    fingerprint: ba412384989fb8bb
+    kind: code
+    packages: [numpy]
+    slots:
+    - {cell: 1, style: marker}
+    names: [x, heads]
+    functions: [split_heads, concat_heads]
+  - id: B2-019-p11
+    fingerprint: 002783dce66e2f7f
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {q: given, k: given, v: given, allowed: given, reject_allowed: given, 'q_np, k_np, v_np': given, allowed_np: given,
+      scores_np: given, masked_np: given, shifted_np: given, exp_np: given, expected_weights: given, expected_output: given}
+    names: [weights, output]
+    functions: [ScaledMaskedAttention]
+  - id: B2-019-p12
+    fingerprint: a6f2afe2300dfff8
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    inputs: {x: given, allowed: given, ATTENTION_WEIGHT: given, FFN_WEIGHT_1: given, FFN_BIAS_1: given, FFN_WEIGHT_2: given,
+      FFN_BIAS_2: given}
+    names: [z, block, nonzero_z]
+    functions: [PreNormBlock]
+  - id: B2-019-p13
+    fingerprint: 98d7c15cad47d894
+    kind: proof
+    packages: [numpy]
+    names: [d_k, q, k]
+  - id: B2-019-p14
+    fingerprint: c31f7e366d68ddea
+    kind: proof
+    packages: [numpy]
+  - id: B2-019-p15
+    fingerprint: 9c9f5ab3862427de
+    kind: proof
+    packages: [numpy]
+    names: [X, B, N, D, h]
+  - id: B2-019-p16
+    fingerprint: b70264a1d99a52f0
+    kind: proof
+    names: [B, N, D, h]
+  - id: B2-019-p17
+    fingerprint: 2e2357daa0ec8879
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    slots:
+    - {cell: 1, style: differs, name: inputs}
+    - {cell: 1, style: differs, name: targets}
+    - {cell: 1, style: differs, name: allowed}
+    inputs: {SEED: given, X: given, positions: given, rates: given, POSITIONAL: given, INITIAL_PARAMETERS: later}
+    names: [inputs, allowed, targets, logits_before, losses, logits_after, probe_logits, predictions]
+    functions: [CausalPredictor]
+  - id: B2-019-p18
+    fingerprint: 58778c23d62dad9b
+    kind: prose
+    packages: [numpy]
+  - id: B2-019-p19
+    fingerprint: 7fc9edc769fe035a
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    names: [x, y, B, N, D]
+  - id: B2-019-p20
+    fingerprint: 7b98bdb1605760f6
+    kind: prose
+  - id: B2-019-p21
+    fingerprint: 0a103c30328b39e7
+    kind: prose
+  - id: B2-019-p22
+    fingerprint: b544071808755a9d
+    kind: prose
+    packages: [numpy]
+  - id: B2-019-p23
+    fingerprint: 6c497815edb1683c
+    kind: code
+    packages: [numpy]
+    inputs: {H0: given, H1: given, heads: given, 'B, N, D, h': given, BUDGET: given}
+    names: [concatenated, n, d, head]
+  - id: B2-019-p24
+    fingerprint: 6e3237d6d66b09a1
+    kind: prose
+    packages: [numpy]
+    names: [z, x, a, y, f]
+- unit: B2-020-language-transformers
+  concepts:
+  - concept: embedding-model-training
+  - concept: learned-token-embedding
+  - concept: language-transformer
+  - concept: causal-language-modeling
+  - concept: masked-language-modeling
+  - concept: nlp-pretraining-objectives
+  - concept: nlp-fine-tuning-protocol
+  - concept: transformer-nlp-task-design
+  items:
+  - id: B2-020-p01
+    fingerprint: 2d8d6f5c35cf8822
+    kind: mc
+    answer: true
+  - id: B2-020-p02
+    fingerprint: 5ee305586131a6c5
+    kind: mc
+    names: [a, b]
+  - id: B2-020-p03
+    fingerprint: 5e701c64f37f3b9e
+    kind: mc
+    answer: true
+  - id: B2-020-p04
+    fingerprint: 7785de832ff812be
+    kind: mc
+    answer: true
+  - id: B2-020-p05
+    fingerprint: 5d888ed6a656addc
+    kind: mc
+    answer: true
+  - id: B2-020-p06
+    fingerprint: e1ec4ff466f6697b
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [token_ids, table, one_hot, vectors, ATOL, RTOL]
+    functions: [one_hot_embedding_lookup]
+  - id: B2-020-p07
+    fingerprint: 06dff8c420b5b653
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [table, head, context_ids, target_ids, fresh_loss, updated_table, ATOL, RTOL]
+    functions: [update_embedding_table]
+  - id: B2-020-p08
+    fingerprint: dfcfd242b38c92a0
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [tokens, model, inputs, ATOL, RTOL]
+    functions: [build_causal_batch]
+  - id: B2-020-p09
+    fingerprint: 8f509aeca8395cd7
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [token_embedding, sinusoidal_table, block, vocab_head, ATOL, RTOL]
+    functions: [tiny_causal_lm_forward]
+  - id: B2-020-p10
+    fingerprint: 5386049f91a7a67a
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [logits, targets, valid_mask, ATOL, RTOL]
+    functions: [masked_token_cross_entropy]
+  - id: B2-020-p11
+    fingerprint: f466e51919afdac8
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [token_ids, selected, corrupted, labels, ATOL, RTOL]
+    functions: [apply_mlm_mask]
+  - id: B2-020-p12
+    fingerprint: 5fcab2b08db267c4
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [encoder, head, trainable_names]
+    functions: [attach_classification_head]
+  - id: B2-020-p13
+    fingerprint: e9ef1bb66e26beec
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+    names: [X]
+  - id: B2-020-p14
+    fingerprint: a722445e1e18d376
+    kind: proof
+  - id: B2-020-p15
+    fingerprint: bbd42c2f9e2784ae
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-020-p16
+    fingerprint: 89d3b83db442a037
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-020-p17
+    fingerprint: ae7730989ddf5c5c
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-020-language-transformers/data/language_fixture.py]
+    slots:
+    - {cell: 1, style: marker}
+  - id: B2-020-p18
+    fingerprint: 1fe24b211cc2aaf3
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    files: [units/B2-020-language-transformers/data/language_fixture.py]
+    slots:
+    - {cell: 1, style: marker}
+    functions: [shift_targets]
+  - id: B2-020-p19
+    fingerprint: 13bdac8cbcb3d13d
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    files: [units/B2-020-language-transformers/data/language_fixture.py]
+    slots:
+    - {cell: 1, style: marker}
+    names: [fixture, encoder, head, phase_trace]
+    functions: [run_pretraining_protocol]
+  - id: B2-020-p20
+    fingerprint: 6de08fba194b2086
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    files: [units/B2-020-language-transformers/data/language_fixture.py, units/B2-020-language-transformers/data/tiny_encoder_state.py]
+    slots:
+    - {cell: 1, style: marker}
+  - id: B2-020-p21
+    fingerprint: 0a5ce333262cf2ec
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    files: [units/B2-020-language-transformers/data/language_fixture.py, units/B2-020-language-transformers/data/tiny_encoder_state.py]
+    slots:
+    - {cell: 1, style: marker}
+    names: [encoder, classifier]
+    functions: [configure_frozen_stage_optimizer]
+  - id: B2-020-p22
+    fingerprint: 795a24e551b34207
+    kind: code
+    slots:
+    - {cell: 1, style: marker}
+  - id: B2-020-p23
+    fingerprint: eea93b5591789193
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [tokens]
+  - id: B2-020-p24
+    fingerprint: 07fc828aac21225c
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    files: [units/B2-020-language-transformers/data/language_fixture.py]
+    slots:
+    - {cell: 1, style: marker}
+    names: [train_indices]
+    functions: [evaluation_indices]
+- unit: B2-021-cross-modal-transformers-vision
+  concepts:
+  - concept: vision-transformers
+  - concept: object-detection
+  - concept: unet
+  - concept: graph-neural-network-transformer-applications
+  items:
+  - id: B2-021-p01
+    fingerprint: 5f7b0234807a1255
+    kind: mc
+    names: [a, b]
+  - id: B2-021-p02
+    fingerprint: e98e8b32ff9e5196
+    kind: mc
+    answer: true
+  - id: B2-021-p03
+    fingerprint: 8e17c55e548262f0
+    kind: mc
+    answer: true
+    names: [B]
+  - id: B2-021-p04
+    fingerprint: 9fdaf8546e8f8a86
+    kind: mc
+    names: [intersection, union]
+  - id: B2-021-p05
+    fingerprint: c20e19f3b7d87884
+    kind: mc
+    answer: true
+    names: [B]
+  - id: B2-021-p06
+    fingerprint: f76baa82b4986a69
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {images: given, patch_side: given, ATOL: given, RTOL: given}
+    functions: [patchify]
+  - id: B2-021-p07
+    fingerprint: 3ec89f533fd60a3d
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {patch_tokens: given, projection: given, cls_token: given, positions: given, ATOL: given, RTOL: given}
+    names: [vit_input, expanded_cls]
+    functions: [make_vit_input]
+  - id: B2-021-p08
+    fingerprint: d40ab776e18af53a
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {boxes_a: given, boxes_b: given, target_box: given, target_class_id: given, image_height: given, image_width: given,
+      grid_size: given, ATOL: given, RTOL: given}
+    functions: [pairwise_iou, encode_grid_target]
+  - id: B2-021-p09
+    fingerprint: 13dbaeec65ceccd5
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {boxes: given, scores: given, labels: given, score_threshold: given, iou_threshold: given, ATOL: given,
+      RTOL: given}
+    functions: [class_aware_nms]
+  - id: B2-021-p10
+    fingerprint: 454bc1a499ad6892
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {bottleneck: given, skip: given, up: given, fuse: given, head: given, ATOL: given, RTOL: given}
+    functions: [decode_with_skip]
+  - id: B2-021-p11
+    fingerprint: 394e874537919f32
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {logits: given, target: given, valid: given, eps: given, ATOL: given, RTOL: given}
+    functions: [masked_pixel_ce_and_dice]
+  - id: B2-021-p12
+    fingerprint: ac1750cf3d114c29
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {node_features: given, adjacency: given, ATOL: given, RTOL: given}
+    functions: [mean_neighbor_aggregate]
+  - id: B2-021-p13
+    fingerprint: 47697a9654d16b54
+    kind: proof
+    names: [B, C, H, W, D]
+  - id: B2-021-p14
+    fingerprint: 235243d60edfca9f
+    kind: proof
+    names: [s]
+  - id: B2-021-p15
+    fingerprint: 41d2091dea693d1c
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-021-p16
+    fingerprint: 5e31d36a7e046031
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+    names: [X, A, P]
+  - id: B2-021-p17
+    fingerprint: d16e521fd895a85e
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: [reads a file whose path the audit cannot resolve]
+    packages: [numpy, torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [vision_fixture, model, optimizer, ATOL, RTOL]
+    functions: [build_train_batch, build_heldout_batch, compute_loss, train_vit_classifier]
+  - id: B2-021-p18
+    fingerprint: 170007d617fa8cb5
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: [reads a file whose path the audit cannot resolve]
+    packages: [numpy, torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [model, optimizer, ATOL, RTOL]
+    functions: [build_train_batch, build_heldout_batch, compute_loss, train_grid_detector]
+  - id: B2-021-p19
+    fingerprint: 617137c6ca9c6566
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: [reads a file whose path the audit cannot resolve]
+    packages: [numpy, torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [model, optimizer, ATOL, RTOL]
+    functions: [build_train_batch, build_heldout_batch, compute_loss, train_unet_segmenter]
+  - id: B2-021-p20
+    fingerprint: 8a070a7af1f1eef5
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: [reads a file whose path the audit cannot resolve]
+    packages: [numpy, torch]
+    slots:
+    - {cell: 1, style: marker}
+    names: [model, optimizer, ATOL, RTOL]
+    functions: [build_train_batch, build_heldout_batch, compute_loss, train_graph_token_classifier]
+  - id: B2-021-p21
+    fingerprint: 3c305e1cd418d152
+    kind: prose
+  - id: B2-021-p22
+    fingerprint: f8607704029803f5
+    kind: prose
+  - id: B2-021-p23
+    fingerprint: 183b55d0c75ad019
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    names: [eps]
+  - id: B2-021-p24
+    fingerprint: 6f1ea386c21e4979
+    kind: code
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {trace: given}
+    functions: [audit_cross_modal_sources]
+- unit: B2-022-probabilistic-latent-models
+  concepts:
+  - concept: multivariate-gaussian
+  - concept: kl-divergence
+  - concept: autoencoder
+  - concept: gaussian-reparameterization
+  - concept: variational-autoencoder
+  items:
+  - id: B2-022-p01
+    fingerprint: 328c3ab8833a774e
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-022-p02
+    fingerprint: a561be82310bf5f2
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-022-p03
+    fingerprint: 0d23441d1a644f86
+    kind: mc
+    answer: true
+  - id: B2-022-p04
+    fingerprint: 680106988c607f29
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+    names: [x]
+  - id: B2-022-p05
+    fingerprint: d6fb21020a458f0d
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+    names: [mu, logvar, z]
+  - id: B2-022-p06
+    fingerprint: 2a4a338ba7ca2891
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {mu: given, sigma: given, x: given, expected: given, sigma_bad: given, sigma_asym: given, ATOL: given,
+      RTOL: given}
+    functions: [gaussian_log_density]
+  - id: B2-022-p07
+    fingerprint: 9dfce3051111fed7
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, mu: given, sigma: given, sigma_not_spd: given, N_SAMPLES: given, MEAN_ATOL: given, COV_ATOL: given}
+    names: [L, z, S]
+    functions: [sample_gaussian, spectral_factor]
+  - id: B2-022-p08
+    fingerprint: 04d67bd8d923ca52
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, ATOL: given, RTOL: given, P1: given, Q1: given, P2: given, Q2: given, P3: given, Q3: given,
+      P4: given}
+    names: [g, U]
+    functions: [discrete_kl]
+  - id: B2-022-p09
+    fingerprint: 98382071c510a85b
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, mu: given, logvar: given, expected: given, N_MC: given, MC_ATOL: given}
+    names: [generator]
+    functions: [kl_to_standard_normal, monte_carlo_kl]
+  - id: B2-022-p10
+    fingerprint: 4d1e0079f8ea5d95
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, x: given}
+    names: [model]
+    functions: [MLPAutoencoder, shape_ledger]
+  - id: B2-022-p11
+    fingerprint: fab6a947e61e2367
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, mu: given, logvar: given, eps: given, w: given, mu_row: given, logvar_row: given, ATOL: given,
+      RTOL: given}
+    names: [z, g, big_eps]
+    functions: [reparameterize]
+  - id: B2-022-p12
+    fingerprint: 675b520beadff5d1
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {x: given, x_hat: given, mu: given, logvar: given, ATOL: given, RTOL: given}
+    names: [recon, kl]
+    functions: [negative_elbo_terms, negative_elbo]
+  - id: B2-022-p13
+    fingerprint: d504cf45650bd615
+    kind: proof
+    packages: [numpy]
+  - id: B2-022-p14
+    fingerprint: 463af7710beea83c
+    kind: proof
+    packages: [numpy]
+  - id: B2-022-p15
+    fingerprint: ece292350fbe52da
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-022-p16
+    fingerprint: 2e278ed6689cc7a4
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-022-p17
+    fingerprint: 6b450b3c1f5f95e5
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-022-probabilistic-latent-models/data/latent_data.py, units/B2-022-probabilistic-latent-models/data/latent_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, latent_data: given}
+    names: [model, optimizer, trace, heldout_before, H, heldout_after]
+    functions: [train_rows, heldout_rows, TinyAutoencoder, train_autoencoder]
+  - id: B2-022-p18
+    fingerprint: 30f7083a4aa27dd9
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-022-probabilistic-latent-models/data/latent_data.py, units/B2-022-probabilistic-latent-models/data/latent_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, latent_data: given}
+    names: [model, optimizer, trace, T, centered, _, Vh, W_pca, W_ae, distance_before, distance_after]
+    functions: [train_rows, heldout_rows, LinearAutoencoder, train_linear_autoencoder, projector]
+  - id: B2-022-p19
+    fingerprint: 4a7b2841a300641d
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-022-probabilistic-latent-models/data/latent_data.py, units/B2-022-probabilistic-latent-models/data/latent_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, latent_data: given,
+      P12_X: given, P12_X_HAT: given, P12_MU: given, P12_LOGVAR: given}
+    names: [model, optimizer, trace, eval_eps]
+    functions: [train_rows, heldout_rows, negative_elbo_terms, negative_elbo, TinyVAE, train_vae]
+  - id: B2-022-p20
+    fingerprint: d7501798037c3c19
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-022-probabilistic-latent-models/data/latent_data.py, units/B2-022-probabilistic-latent-models/data/latent_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, latent_data: given,
+      COMPONENT_MEANS: given, N_PRIOR_SAMPLES: given, INTERPOLATION_STEPS: given, ATOL: given, RTOL: given}
+    names: [optimizer, model, trace, T, x_a, x_b, mu_a, _, mu_b, z_path]
+    functions: [train_rows, heldout_rows, TinyVAE, train_vae_for_sampling, sample_prior, interpolate_latents]
+  - id: B2-022-p21
+    fingerprint: 867b7d733170596e
+    kind: prose
+  - id: B2-022-p22
+    fingerprint: 52b0bf507880686a
+    kind: prose
+  - id: B2-022-p23
+    fingerprint: 36f88fdcba3a1393
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {x: given, x_hat: given, mu: given, logvar: given, ATOL: given, RTOL: given}
+    functions: [negative_elbo]
+  - id: B2-022-p24
+    fingerprint: 1ab900139a3ff482
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-022-probabilistic-latent-models/data/latent_data.py, units/B2-022-probabilistic-latent-models/data/latent_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, latent_data: given,
+      mu: given, logvar: given, eps: given, ATOL: given, RTOL: given}
+    names: [models, z, best_beta]
+    functions: [TinyVAE, negative_elbo, blocked_sample, reparameterize]
+- unit: B2-023-generative-models-diffusion
+  concepts:
+  - concept: generative-adversarial-network
+  - concept: denoising-diffusion-probabilistic-models
+  - concept: stable-diffusion
+  items:
+  - id: B2-023-p01
+    fingerprint: 5996bfe49b88339e
+    kind: mc
+    answer: true
+  - id: B2-023-p02
+    fingerprint: 121a119b9b77870e
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-023-p03
+    fingerprint: 60c3e09d144d31bb
+    kind: mc
+    answer: true
+  - id: B2-023-p04
+    fingerprint: c39a22bf7f9dfa6c
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-023-p05
+    fingerprint: 135fa897d0eb7ca3
+    kind: mc
+    answer: true
+  - id: B2-023-p06
+    fingerprint: 278eaee0e9499cec
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {REAL: given, FAKE: given, ATOL: given, RTOL: given}
+    names: [ell]
+    functions: [discriminator_loss, generator_loss, saturating_generator_loss]
+  - id: B2-023-p07
+    fingerprint: ddc1940332368c11
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, REAL: given}
+    names: [G, D, opt_d, opt_g, Z, D_before, G_before, G1, D1, opt_g1, opt_d1]
+    functions: [discriminator_loss, generator_loss, d_step, g_step, gan_step, make_generator, make_discriminator]
+  - id: B2-023-p08
+    fingerprint: a98fc5a6df84f008
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, CENTERS: given, S: given, S3: given}
+    names: [counts, covered]
+    functions: [mode_coverage]
+  - id: B2-023-p09
+    fingerprint: 478e3f0e7cdef335
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, X0: given, T_IDX: given, EPS: given, ATOL: given, RTOL: given}
+    functions: [make_schedule, q_sample]
+  - id: B2-023-p10
+    fingerprint: eaa34f67773de443
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, X0: given, T_IDX: given, EPS: given, ATOL: given, RTOL: given}
+    names: [model, schedule]
+    functions: [ddpm_loss, q_sample, make_schedule, Denoiser]
+  - id: B2-023-p11
+    fingerprint: 0778cb54f5d7b64d
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {XT2: given, Z2: given, X_T: given, NOISES: given, ATOL: given, RTOL: given}
+    names: [schedule]
+    functions: [p_sample, sample_loop, make_schedule]
+  - id: B2-023-p12
+    fingerprint: fca05f122141d5bd
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, U: given, C: given, LABELS5: given, KEEP5: given, QF: given, LABELS: given, KEEP: given,
+      ATOL: given, RTOL: given}
+    names: [block, QF5, lit]
+    functions: [cfg_combine, CrossAttentionConditioner, attention_shape_ledger]
+  - id: B2-023-p13
+    fingerprint: 7df21ce278bf603e
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-023-p14
+    fingerprint: c8cf217868d16a30
+    kind: proof
+  - id: B2-023-p15
+    fingerprint: 1cf516e4414e2a5e
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-023-p16
+    fingerprint: e1f5425e8a3799ec
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-023-p17
+    fingerprint: a544553654154cae
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-023-generative-models-diffusion/data/generative_data.py, units/B2-023-generative-models-diffusion/data/generative_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, generative_data: given}
+    names: [G, D, opt_d, opt_g, samples, trace, counts, covered, p_train, p_held]
+    functions: [train_rows, heldout_rows, make_generator, make_discriminator, discriminator_loss, generator_loss,
+      d_step, g_step, gan_step, mode_coverage, train_gan]
+  - id: B2-023-p18
+    fingerprint: 7414cedb73ed851d
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-023-generative-models-diffusion/data/generative_data.py, units/B2-023-generative-models-diffusion/data/generative_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, generative_data: given}
+    names: [T, SCHEDULE, model, optimizer, trace, eval_generator, t_eval, eps_eval, heldout_before, heldout_after,
+      baseline]
+    functions: [train_rows, heldout_rows, make_schedule, q_sample, ddpm_loss, Denoiser, train_ddpm]
+  - id: B2-023-p19
+    fingerprint: b0a1ff231257334b
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-023-generative-models-diffusion/data/generative_data.py, units/B2-023-generative-models-diffusion/data/generative_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, generative_data: given}
+    names: [SCHEDULE, model, optimizer, T, x_T, noises, sample_generator, samples, H]
+    functions: [train_rows, heldout_rows, make_schedule, Denoiser, train_ddpm, p_sample, sample_loop, inside_fraction,
+      mode_coverage]
+  - id: B2-023-p20
+    fingerprint: 05917ea635451acc
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-023-generative-models-diffusion/data/generative_data.py, units/B2-023-generative-models-diffusion/data/generative_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, generative_data: given}
+    names: [E, LATENT_SCALE, x, T, z, SCHEDULE, model, optimizer, trace, w, x_T, noises, targets, sample_generator,
+      centers, dist, hit, eval_generator, t_eval, eps_eval]
+    functions: [train_rows, heldout_rows, train_labels, heldout_labels, encode, decode, make_schedule, CrossAttentionConditioner,
+      LatentDenoiser, train_latent_diffusion, q_sample, cfg_combine, sample_latents]
+  - id: B2-023-p21
+    fingerprint: f7c659bc48588bef
+    kind: prose
+  - id: B2-023-p22
+    fingerprint: b5b55837f13960e8
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-023-p23
+    fingerprint: 2428caf0eb086a91
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {X0: given, T_IDX: given, EPS: given, X_T: given, NOISES: given, ATOL: given, RTOL: given}
+    names: [schedule]
+    functions: [q_sample, p_sample, sample_loop, make_schedule, buggy_q_sample, buggy_sample_loop]
+  - id: B2-023-p24
+    fingerprint: e165f85b9fb9e104
+    kind: package-bound
+    unsupported: [torch]
+    packages: [numpy, torch]
+    files: [units/B2-023-generative-models-diffusion/data/generative_data.py, units/B2-023-generative-models-diffusion/data/generative_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, generative_data: given,
+      U: given, C: given, ATOL: given, RTOL: given}
+    names: [LATENT_SCALE, c, R, C3]
+    functions: [hit_rate, encode, decode, flipped_guidance]
+- unit: B2-024-gpu-scientific-ml-capstone
+  concepts:
+  - concept: gpu-colab-l4-workflow
+  - concept: open-ended-experiment-design
+  - concept: open-ended-model-evaluation
+  - concept: semi-supervised-pseudo-labeling
+  - concept: scientific-ml-inverse-problems
+  - concept: mixture-parameter-regression
+  items:
+  - id: B2-024-p01
+    fingerprint: 8c92293b84f2496d
+    kind: mc
+    answer: true
+  - id: B2-024-p02
+    fingerprint: 4487fc684709f571
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+    names: [model, images, labels]
+  - id: B2-024-p03
+    fingerprint: f23a000a4895d77b
+    kind: mc
+    answer: true
+  - id: B2-024-p04
+    fingerprint: a5452ec10bb3ec4a
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-024-p05
+    fingerprint: 0e859492c155ca7d
+    kind: mc
+    answer: true
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-024-p06
+    fingerprint: c7607358057be3fb
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      NESTED: given, CPU_CONFIG: given}
+    names: [device, model, optimizer, images, labels]
+    functions: [get_device, move_batch, train_step, run]
+  - id: B2-024-p07
+    fingerprint: 03bbb13e7a8550ce
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, CPU_CONFIG: given}
+    derived: [loader_path, loader_spec, capstone_data]
+    names: [path, model, optimizer, x, y, N, tmp, L21]
+    functions: [save_checkpoint, load_checkpoint, train_steps]
+  - id: B2-024-p08
+    fingerprint: 6dc745bca72b1787
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {y_true: given, pred_a: given, pred_b: given, N_BOOT: given, ALPHA: given, ABS_TOL: given}
+    names: [accuracy]
+    functions: [bootstrap_ci, paired_bootstrap_diff]
+  - id: B2-024-p09
+    fingerprint: a4223c5521d14805
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {PROBS: given}
+    functions: [select_pseudo_labels]
+  - id: B2-024-p10
+    fingerprint: a2785b5395c0fc2b
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      SRC: given, Q: given, EXPECTED_FIELD: given, A_SMALL: given, Y_SMALL: given, EXPECTED_TIK: given, ATOL: given,
+      RTOL: given}
+    names: [A, Y]
+    functions: [forward_field, grid_operator, tikhonov_solve]
+  - id: B2-024-p11
+    fingerprint: 911dd5dd3ea01e64
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      X5: given, W: given, C: given, S: given, EXPECTED_F: given, RAW: given, CANON: given, ATOL: given, RTOL: given}
+    names: [F1, theta, values, theta_v]
+    functions: [mixture_function, canonicalize]
+  - id: B2-024-p12
+    fingerprint: 6edb7ea66aeb82d7
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      TOY_CONFIGS: given}
+    names: [scores, mean, std]
+    functions: [run_ablation, toy_train_fn]
+  - id: B2-024-p13
+    fingerprint: 67d1cf81772c4226
+    kind: proof
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    names: [capstone_data]
+  - id: B2-024-p14
+    fingerprint: 1c01c7a88b0e7f53
+    kind: proof
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    names: [capstone_data]
+  - id: B2-024-p15
+    fingerprint: 56251b104a0ad8c8
+    kind: proof
+    unsupported: [torch]
+    packages: [torch]
+  - id: B2-024-p16
+    fingerprint: 6dddfe3109968a46
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, CPU_CONFIG: given}
+    derived: [loader_path, loader_spec, capstone_data]
+    names: [x, y, model, optimizer, fitting, losses, path, k, model2, optimizer2, resumed, other_path, test]
+    functions: [ShapeCNN, train, train_step, save_checkpoint, load_checkpoint]
+  - id: B2-024-p17
+    fingerprint: 7c0a8a66cfadec9f
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      MARGIN: given, CPU_CONFIG: given}
+    names: [xl, yl, xv, yv, pool, idx, tau, teacher, probs, labels, cap]
+    functions: [NoisyStudent, train_student, select_pseudo_labels]
+  - id: B2-024-p18
+    fingerprint: c98006c1dcad86b5
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      K: given, LLOYD_ITERATIONS: given, COMPARISON_THRESHOLD: given, COMPARISON_CAP: given, MARGIN: given}
+    names: [xl, yl, xv, yv, pool, model, optimizer, fitting, Z, j]
+    functions: [features]
+  - id: B2-024-p19
+    fingerprint: 9cc03134450a8a54
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      CPU_CONFIG: given, RESIDUAL_BOUND: given, ERROR_BOUND: given}
+    names: [x, y, x_fit, y_fit, model, device, optimizer, losses, test]
+    functions: [LearnedInverse, train_inverse]
+  - id: B2-024-p20
+    fingerprint: aac9cbfcfd11d649
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      CPU_CONFIG: given}
+    names: [f, theta, f_fit, theta_fit, model, device, optimizer, e, losses]
+    functions: [Regressor, train_regressor, ls_refine, mixture_function, predict, canonicalize]
+  - id: B2-024-p21
+    fingerprint: f6eca3133544b3ca
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      FAMILIES: given, SEEDS: given, ABLATION_SEEDS: given, STEPS_PER_RUN: given, TOTAL_BUDGET: given}
+    names: [family, use_log, seed, budget, train_x, train_y, eps, err_deep, err_shallow]
+    functions: [InverseRegressor, paired_bootstrap_diff]
+  - id: B2-024-p22
+    fingerprint: 64edb8f270b2d36d
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      TOTAL_BUDGET: given, MAX_WIDTH: given}
+    names: [HYPOTHESIS, DECISION_RULE, train_x, train_y, budget, config, seed, val_error, LOG]
+    functions: [decide]
+  - id: B2-024-p23
+    fingerprint: 2e3f8f2f02adba9b
+    kind: prose
+  - id: B2-024-p24
+    fingerprint: f60e6fbecb48fb51
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {TABLE: given}
+  - id: B2-024-p25
+    fingerprint: 7ac85427604ce7be
+    kind: prose
+  - id: B2-024-p26
+    fingerprint: 69fa6385c1e5debb
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      MAX_STEPS: given, MAX_SECONDS: given}
+    names: [budget, elapsed, train_x, train_y, test]
+  - id: B2-024-p27
+    fingerprint: 63163179a9b3828c
+    kind: package-bound
+    unsupported: [torch]
+    not_runnable: ['reads units/B2-024-gpu-scientific-ml-capstone/scripts/generate_capstone_data.py, which does
+        not ship']
+    packages: [numpy, torch]
+    files: [units/B2-024-gpu-scientific-ml-capstone/data/capstone_data.py, units/B2-024-gpu-scientific-ml-capstone/data/capstone_datasets.json]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED: given, LOADER_CANDIDATES: given, loader_path: given, loader_spec: given, capstone_data: given,
+      MAX_STEPS: given, MAX_SECONDS: given}
+    names: [budget, elapsed, train_x, train_y, test]
+  - id: B2-024-p28
+    fingerprint: 5ec61f928f537752
+    kind: package-bound
+    unsupported: [torch]
+    packages: [torch]
+    slots:
+    - {cell: 2, style: marker}
+    inputs: {SEED_SCORES: given, N_TEST: given}
