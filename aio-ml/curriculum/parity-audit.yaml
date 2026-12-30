@@ -9922,7 +9922,8 @@ units:
         and int(selected_k) == _grader_current_k, under: substituted, predicate: true}
     - {what: 'final_model, fitted on all 600 scaled rows of the selected features and on their labels', place: part,
       observe: 'int(final_scaler.n_samples_seen_) == len(X) and final_knn.n_neighbors == int(selected_k) and np.allclose(final_scaler.mean_,
-        X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) and np.allclose(final_knn._fit_X, (X.loc[:, list(selected_features)].to_numpy()
+        X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) and np.allclose(final_scaler.scale_, X.loc[:,
+        list(selected_features)].to_numpy().std(axis=0)) and np.allclose(final_knn._fit_X, (X.loc[:, list(selected_features)].to_numpy()
         - X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) / X.loc[:, list(selected_features)].to_numpy().std(axis=0))
         and np.array_equal(final_knn.classes_[final_knn._y], y)', under: substituted, predicate: true}
     - {what: predict_labels, place: part, observe: 'predict_labels(probe).index.equals(probe.index) and np.array_equal(predict_labels(probe).to_numpy(),
@@ -9953,7 +9954,7 @@ units:
     - {what: 'the bans that Check cannot see: no supervised model but kNN, only the three pinned moves, the held-back
         split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
     reviewed: 315cf74bc18c40eb
-    review_digest: f6118b4a16debbe5
+    review_digest: 5529932a10ccc5c9
   - id: C11-p18
     fingerprint: 84facdc4c298a4b2
     kind: code
