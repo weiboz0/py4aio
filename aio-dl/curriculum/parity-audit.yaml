@@ -154,7 +154,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     reviewed: 7ebe93ab5377e42b
-    answers_digest: 90abb007787780bf
+    review_digest: 9688e4454b99098a
   - id: B2-019-p07
     fingerprint: 707eeffdc155cc66
     kind: code
@@ -182,7 +182,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     reviewed: 707eeffdc155cc66
-    answers_digest: 40c6cd55c3e4908e
+    review_digest: b83bde36a5de3d2b
   - id: B2-019-p08
     fingerprint: 8998deb4daf7ae1d
     kind: code
@@ -210,7 +210,7 @@ units:
     forbid:
     - {banned: [torch], scope: editor}
     reviewed: 8998deb4daf7ae1d
-    answers_digest: 13945c9d0acc411e
+    review_digest: 99b3b48619e4abf6
   - id: B2-019-p09
     fingerprint: 47243f96814430a4
     kind: code
@@ -239,7 +239,7 @@ units:
     forbid:
     - {banned: [torch], scope: editor}
     reviewed: 47243f96814430a4
-    answers_digest: 751a12b58f8e1b5c
+    review_digest: 6c4d8677f29ecbf6
   - id: B2-019-p10
     fingerprint: ba412384989fb8bb
     kind: code
@@ -263,7 +263,7 @@ units:
     forbid:
     - {banned: [np.split, np.array_split, np.concatenate, torch], scope: editor}
     reviewed: ba412384989fb8bb
-    answers_digest: 7c1b3b4260223584
+    review_digest: 355d54a1f9e8e2a0
   - id: B2-019-p11
     fingerprint: 002783dce66e2f7f
     kind: package-bound
@@ -357,7 +357,7 @@ units:
     - {what: 'the score count for `B=1,h=4,N=3,D=4`', place: checklist}
     - {what: why D changes the head width but not this score count when h and N are fixed, place: checklist}
     reviewed: 6c497815edb1683c
-    answers_digest: 0a124933d504b0d2
+    review_digest: ab1b4acb59fb2d2c
   - id: B2-019-p24
     fingerprint: 6e3237d6d66b09a1
     kind: prose
@@ -613,7 +613,7 @@ units:
     - {what: 'query-document retrieval: the padding treatment', place: self}
     - {what: 'query-document retrieval: why the metric matches the deployment cost', place: self}
     reviewed: 795a24e551b34207
-    answers_digest: 1658ca2d213d3ee4
+    review_digest: c4e8b74377c4c98d
   - id: B2-020-p23
     fingerprint: eea93b5591789193
     kind: package-bound
@@ -861,7 +861,7 @@ units:
     - {what: 'reversed-qkv: the affected semantics', place: checklist}
     - {what: 'reversed-qkv: the exact repair', place: checklist}
     reviewed: 6f1ea386c21e4979
-    answers_digest: 4fa90a3b63234300
+    review_digest: 40145484d37d65ed
 - unit: B2-022-probabilistic-latent-models
   concepts:
   - concept: multivariate-gaussian

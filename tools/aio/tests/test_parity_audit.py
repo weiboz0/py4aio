@@ -180,7 +180,7 @@ class Table:
             del target[key]
         target.update(changes)
         if row.get("answers"):
-            row["answers_digest"] = pa.answers_digest(row["answers"])
+            row["review_digest"] = pa.review_digest(row)
         return self.errors()
 
 
@@ -320,6 +320,8 @@ def test_a_file_the_program_writes_first_is_runnable(tmp_path, write) -> None:
     read = "import pandas as pd\nsaved = pd.read_csv('out.csv')"
     row = one(tmp_path, [(CODE, "# YOUR CODE HERE"), (CODE, read)], [(CODE, write), (CODE, read)])
     assert row["kind"] == "code" and "not_runnable" not in row and "files" not in row
+    # What the given code reads back is the student's output, not an input to vary.
+    assert row["derived"] == ["saved"] and "inputs" not in row
 
 
 @pytest.mark.parametrize("cells", [
@@ -548,6 +550,12 @@ def test_given_code_that_the_solution_writes_differently_is_noted(tmp_path) -> N
     assert "notes" not in code_row(tmp_path / "b", given + "x = ...", given + "x = 1")
 
 
+def test_a_name_in_a_code_span_that_crosses_a_line(tmp_path) -> None:
+    row = code_row(tmp_path, "# YOUR CODE HERE", "left, right = 1, 2\nstray = 3",
+                   prose="Take `left, right = split(X,\n   size=2)`.\n\nA lone ` mark.\n\nstray `x`.")
+    assert row["names"] == ["left", "right"]
+
+
 def test_a_solution_only_function_is_found_by_its_call_form(tmp_path) -> None:
     row = code_row(tmp_path, "# Write your implementation here.",
                    "def table(length, width):\n    return _inner(length)\ndef _inner(n):\n    return n",
@@ -698,15 +706,129 @@ def test_a_code_item_without_a_slot_needs_a_note(tmp_path) -> None:
 
 def test_a_deleted_or_edited_answer_is_noticed(table: Table) -> None:
     removed = table.item("F1-p01")["answers"].pop()
-    only(table.errors(), "F1-p01: `answers` changed after it was accepted")
+    only(table.errors(), "F1-p01: a reviewed field changed after the review was accepted")
     table.item("F1-p01")["answers"].append({**removed, "what": "the verdict"})
-    only(table.errors(), "F1-p01: `answers` changed after it was accepted")
+    only(table.errors(), "F1-p01: a reviewed field changed after the review was accepted")
     table.item("F1-p01")["answers"][-1] = removed
     assert table.errors() == []
 
 
+@pytest.mark.parametrize(("name", "change"), [
+    ("F1-p01", {"form": "expression"}), ("F1-p01", {"vary": ["a"]}), ("F1-p01", {"sets": 6}),
+    ("F1-p01", {"note": "added"}), ("F1-p01", {"forbid": [{"banned": ["for"], "scope": "editor"}]}),
+    ("F1-p01", {"single_set": "added"}), ("F1-p01", {"answers": []}),
+    ("F1-p03", {"fallback": "another reason"}),
+])
+def test_the_acceptance_covers_every_reviewed_field(table: Table, name, change) -> None:
+    item, row = table.audit.items[name], table.item(name)
+    before = row["review_digest"]
+    row.update(change)
+    assert pa.review_digest(row) != before
+    if row["answers"]:
+        only(pa._acceptance_errors(item, row), "a reviewed field changed after the review")
+
+
+def test_the_acceptance_ignores_key_order_and_notices_a_deleted_field(table: Table) -> None:
+    row = table.item("F1-p01")
+    row["vary"] = row.pop("vary")
+    assert table.errors() == []
+    del row["forbid"]
+    only(table.errors(), "F1-p01: a reviewed field changed after the review was accepted")
+
+
+def test_a_scored_form_needs_a_scored_part(table: Table) -> None:
+    ticked = [{"what": "gaps", "place": "checklist"}]
+    only(table.broken("F1-p02", answers=ticked), "F1-p02: no scored part")
+    assert table.broken("F1-p02", answers=copy.deepcopy(REVIEWS["F1-p02"]["answers"])) == []
+    only(table.broken("F1-p01", drop=("vary", "sets"), single_set="fixed", answers=ticked),
+         "F1-p01: no scored part")
+
+
+@pytest.mark.parametrize(("functions", "ok"), [
+    (["rescale"], True), (["shown"], True), (["hidden"], False), (["absent"], False),
+])
+def test_forbid_scope_names_a_function_of_the_item(tmp_path, functions, ok) -> None:
+    extra = "\n\ndef shown(v):\n    return v\n\ndef hidden(v):\n    return v"
+    item = {**EXPRESSION, "set": "A", "solution": [(CODE, EXPRESSION["solution"][0][1] + extra)],
+            "statement": [*EXPRESSION["statement"], (MD, "You may write a helper named shown.")]}
+    found = pa.compute(make_book(tmp_path, {"F1-p02": item})).items["F1-p02"]
+    assert found.row["functions"] == ["rescale"]
+    row = {**REVIEWS["F1-p02"], "forbid": [{"banned": ["for"], "scope": {"functions": functions}}]}
+    errors = pa.item_errors(found, row)
+    if ok:
+        assert errors == []
+    else:
+        only(errors, f"`forbid.scope` names {functions[0]!r}, which is not a function of the item")
+
+
+def test_identical_parts_count_once(table: Table) -> None:
+    row = table.item("F1-p01")
+    row["answers"][1].update(observe="( gaps )")
+    del row["answers"][1]["scalar"]
+    assert pa.case_count(row) == 5
+    only(table.broken("F1-p01"), "5 cases, fewer than 10")
+    row["answers"][1]["under"] = "printed"  # the same expression on other data is another case
+    assert pa.case_count(row) == 6
+
+
+def test_vary_may_not_repeat_a_name(table: Table) -> None:
+    only(table.broken("F1-p01", vary=["a", "limit", "a"]), "`vary` repeats 'a'")
+
+
+@pytest.mark.parametrize("observe", ["limit", "a + b", "np.ones(3)", "[gaps for gaps in a]"])
+def test_an_observe_that_reads_nothing_of_the_students_fails(table: Table, observe) -> None:
+    only(table.broken("F1-p01", answer=0, observe=observe),
+         "answer 'gaps': `observe` reads no name that the student's code binds")
+
+
+STUDENT = {  # one item with a method, a slot in a tuple, a derived line and a list changed in place
+    "type": "drill", "set": "A",
+    "statement": [(MD, "Set `total`."), (CODE, (
+        "trace = ['a']\nfixed = ['b']\nclass Model:\n    def fit(self):\n        ...\n"
+        "low, high = ..., ...\n# YOUR CODE HERE\nafter = low + 1\nfixed.append('c')"))],
+    "solution": [(CODE, (
+        "trace = ['a']\nfixed = ['b']\nclass Model:\n    def fit(self):\n        return self\n"
+        "low, high = 1, 2\ntotal = 3\ntrace.append('d')\nafter = low + 1\nfixed.append('c')"))],
+}
+
+
+@pytest.mark.parametrize(("observe", "ok"), [
+    ("total", True), ("Model().fit()", True), ("high", True), ("after", True), ("trace", True),
+    ("fixed", False),  # only given lines change it
+])
+def test_what_counts_as_the_students_name(tmp_path, observe, ok) -> None:
+    item = pa.compute(make_book(tmp_path, {"F1-p01": STUDENT})).items["F1-p01"]
+    row = {"form": "program", "single_set": "fixed", "answers": [
+        {"what": "it", "place": "part", "observe": observe, "under": "printed"}]}
+    assert (pa.item_errors(item, row) == []) is ok
+
+
+def test_a_self_item_has_no_forbid(table: Table) -> None:
+    only(table.broken("F1-p03", forbid=[{"banned": ["for"], "scope": "editor"}]),
+         "a `self` item has no `forbid`")
+
+
+def test_unflagged_parts_are_listed_but_do_not_fail(tmp_path) -> None:
+    book = make_book(tmp_path)
+    paths = [fragment(tmp_path / "1.yaml", tuple(REVIEWS), tuple(CONCEPTS))]
+    quiet = pa.check_parity_audit(book, import_files=paths)
+    assert quiet.ok and len(pa.check_parity_audit(book).notes) == 1
+    raw = yaml.safe_load(paths[0].read_text(encoding="utf-8"))
+    raw["items"][0]["answers"].append({"what": "why `gaps` is small", "place": "checklist"})
+    write_yaml(paths[0], raw)
+    assert pa.check_parity_audit(book, import_files=paths).ok
+    report = pa.check_parity_audit(book)
+    assert report.ok
+    assert report.notes[1].endswith("also has: F1-p01 (gaps)")
+    # A flagged part has been looked at.
+    row = {"names": ["gaps"], "answers": [
+        {"what": "gaps", "place": "part", "observe": "gaps", "enumerable": True},
+        {"what": "gaps again", "place": "checklist"}]}
+    assert pa.unflagged_parts(row) == []
+
+
 def test_an_item_that_was_never_accepted(table: Table) -> None:
-    del table.item("F1-p02")["answers_digest"]
+    del table.item("F1-p02")["review_digest"]
     only(table.errors(), "F1-p02: not accepted yet: run --accept F1-p02")
 
 
@@ -774,7 +896,8 @@ def test_a_planted_leak_in_forbid_and_vary(table: Table) -> None:
     banned = [{"banned": ["scaled_rows"], "scope": "editor"}]
     only(table.broken("F1-p01", forbid=banned), "leak in forbid.banned: name `scaled_rows`")
     scoped = [{"banned": ["for"], "scope": {"functions": ["scaled_rows"]}}]
-    only(table.broken("F1-p01", forbid=scoped), "leak in forbid.scope: name `scaled_rows`")
+    errors = table.broken("F1-p01", forbid=scoped)
+    assert any("leak in forbid.scope: name `scaled_rows`" in error for error in errors), errors
     errors = table.broken("F1-p01", drop=("forbid",), vary=["a", "scaled_rows"])
     assert any("leak in vary: name `scaled_rows`" in error for error in errors), errors
 
@@ -962,8 +1085,8 @@ def test_import_accepts_only_items_without_errors(tmp_path) -> None:
     imported = pa.check_parity_audit(book, import_files=[path])
     assert not imported.ok and imported.errors == checked.errors
     rows = {row["id"]: row for row in pa.load_table(book)["units"][0]["items"]}
-    assert "answers_digest" not in rows["F1-p01"] and rows["F1-p01"]["sets"] == 1
-    assert "answers_digest" in rows["F1-p02"]
+    assert "review_digest" not in rows["F1-p01"] and rows["F1-p01"]["sets"] == 1
+    assert "review_digest" in rows["F1-p02"]
 
 
 def test_an_import_replaces_a_row_and_keeps_the_others(tmp_path) -> None:
@@ -976,7 +1099,7 @@ def test_an_import_replaces_a_row_and_keeps_the_others(tmp_path) -> None:
     assert pa.check_parity_audit(book, import_files=[path]).ok
     rows = {row["id"]: row for row in pa.load_table(book)["units"][0]["items"]}
     assert rows["F1-p01"]["sets"] == 7 and "forbid" not in rows["F1-p01"]
-    assert rows["F1-p02"]["sets"] == 10 and "answers_digest" in rows["F1-p02"]
+    assert rows["F1-p02"]["sets"] == 10 and "review_digest" in rows["F1-p02"]
 
 
 @pytest.mark.parametrize(("text", "expected"), [
@@ -988,8 +1111,8 @@ def test_an_import_replaces_a_row_and_keeps_the_others(tmp_path) -> None:
     ("items: [{id: F1-p03, form: self, form: program}]", "repeated key 'form'"),
     ("items: [{id: F1-p04, form: self}]", "a `mc` item takes no review"),
     ("items: [{id: F1-p03, kind: code}]", "not a reviewed field: kind"),
-    ("items: [{id: F1-p03, answers_digest: x, reviewed: y}]",
-     "not a reviewed field: answers_digest, reviewed"),
+    ("items: [{id: F1-p03, review_digest: x, reviewed: y}]",
+     "not a reviewed field: review_digest, reviewed"),
     ("rows: []", "`items` and `concepts`, and nothing else"),
     ("items: {F1-p03: {form: self}}", "`items` must be a list of rows"),
     ("items: [", "cannot read fragment"),

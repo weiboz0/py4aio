@@ -4,9 +4,21 @@ Plan aio-004, design 019 (feature parity). `<book>/curriculum/parity-audit.yaml`
 practice item and one per taught concept. Some fields are computed from the notebooks' text; the
 rest are a reviewer's judgment. Later plans read the table instead of deciding again.
 
-**The table is public.** Nothing in it comes from running a solution. A solution contributes only
-its imports, whether it is runnable, and names that its statement already prints. Private run output
-goes to the git-ignored `build/parity-audit/<book>.yaml`.
+**The table is public.** Nothing in it comes from running a solution. Private run output goes to the
+git-ignored `build/parity-audit/<book>.yaml`. Reading a solution's text contributes exactly this:
+
+- `fingerprint`: a digest of both notebooks' cells.
+- `kind`, `packages`, `unsupported`, `not_runnable` and `files`: what it imports, whether it launches a
+  process, and which files it reads. A file that does not ship is named only if the statement names it.
+- `answer`: that a Set A multiple-choice solution holds a letter key, not which letter.
+- `slots` of style `differs`, and `notes`: which assignments or functions of the statement the
+  solution writes differently, by their name in the statement, never how.
+- `inputs` and `derived`: which assignments of the statement the solution repeats unchanged, once, and
+  which of those depend on the student's code (a name that only the solution binds counts as such).
+- `names` and `functions`: which names that the statement prints the solution binds or defines.
+- The shipping lists: which data files only solutions read, or notebooks write. They are left out.
+
+Reviewed text is a person's, and in Sets B and C the leak rule compares it with the solution.
 
     py4kids-tools aio --book aio-ml parity-audit                 check (the default; ci-local runs it)
     py4kids-tools aio --book aio-ml parity-audit --write         recompute; reviewed fields are kept
@@ -28,7 +40,7 @@ and then run `--accept <item>`.
 
 **A fragment** is a YAML file of one batch's rows: `items` and `concepts`, either of which may be
 absent. A row has the item's `id` or the concept's id under `concept`, and reviewed fields only: no
-computed field, `reviewed` or `answers_digest`. Keep it in the git-ignored `build/parity-audit/`.
+computed field, `reviewed` or `review_digest`. Keep it in the git-ignored `build/parity-audit/`.
 Quote a cell id that looks like a number (`"66348183"`).
 
     items:
@@ -82,10 +94,21 @@ The computed `notes` of a row warn about given code that the solution writes dif
 - `forbid`: a list of `{banned: [...], scope: ...}`, where each banned entry is `for`, `while`,
   `comprehension` or a dotted call (`np.histogram`), and `scope` is `editor` or
   `{functions: [names]}`.
-- `reviewed` and `answers_digest` are written by `--accept`. Never write them by hand.
+  `functions` lists the row's functions, or others that the statement names and the solution defines.
+  A `self` item has no `forbid`.
+- `reviewed` and `review_digest` are written by `--accept`, and cover every field above. Never write
+  them by hand: a later edit or deletion of any field fails until the item is accepted again.
 
-Cases are the printed parts once, plus the substituted parts times `sets`. There must be ten, unless
-the item has a `single_set` reason.
+A checked item (`expression` or `program`) needs a scored part, and each `observe` reads a name that
+the student's code binds: one of the row's `names`, `functions`, `derived` or slot names, or an
+input that the solution's own code changes in place. An expression over untouched `inputs` alone would
+score the statement's own data.
+
+Cases are the printed parts once, plus the substituted parts times `sets`. Parts with the same
+`observe` and `under` count once. There must be ten, unless the item has a `single_set` reason.
+
+The check prints an INFO line for a part without `enumerable` whose name an `enumerable` or `checklist`
+answer of the same item also has: look at it again, but it does not fail.
 
 **In Sets B and C** an `enumerable` answer is a `checklist` line in a `program` item, and is never
 observed under the printed data; a `scalar` part is observed only under substituted data unless it is
@@ -186,7 +209,8 @@ PART_FLAGS = ("predicate", "enumerable", "invariant", "scalar")
 COMPUTED_ITEM = ("id", "fingerprint", "kind", "answer", "unsupported", "not_runnable", "packages",
                  "files", "slots", "inputs", "derived", "names", "functions", "notes")
 REVIEWED_ITEM = ("reviewed", "form", "fallback", "note", "vary", "sets", "single_set", "answers",
-                 "answers_digest", "forbid")
+                 "forbid", "review_digest")
+ACCEPTANCE = ("reviewed", "review_digest")  # what `--accept` writes
 REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
 ANSWER_KEYS = ("what", "place", "observe", "under", *PART_FLAGS, "strict", "raises")
 HEADER = """\
@@ -691,7 +715,7 @@ def _names_file(text: str, relative: str) -> bool:
 _MARKER = re.compile(r"YOUR CODE|write (?:your|the required) implementation", re.IGNORECASE)
 _DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
 _FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
-_SPAN = re.compile(r"```.*?```|``.+?``|`[^`\n]+`", re.DOTALL)
+_SPAN = re.compile(r"```.*?```|``.+?``|`[^`\n]+(?:\n(?!\s*\n)[^`\n]+)*`", re.DOTALL)
 _BOLD = re.compile(r"\*\*([^*\n]+)\*\*")
 _IDENTIFIER = re.compile(r"[^\W\d]\w*")
 _CALL_FORM = re.compile(r"(?<![\w.])([^\W\d]\w*)\(")
@@ -838,8 +862,12 @@ def _slots_of(index: int, source: str, body: list[ast.stmt],
     return sorted(unique.values(), key=lambda slot: (slot.line, slot.name))
 
 
-def shape(statement: list[Cell], solution: list[Cell]) -> Shape:
-    """The computed `slots`, `inputs`, `derived`, `names` and `functions` of an item."""
+def shape(statement: list[Cell], solution: list[Cell], written: Iterable[str] = ()) -> Shape:
+    """The computed `slots`, `inputs`, `derived`, `names`, `functions` and `notes` of an item.
+
+    `written` are the files that the student's code writes: a line that reads one is derived from it.
+    """
+    outputs = {path.rsplit("/", 1)[-1] for path in written}
     blocks = [(index, cell.source, parse_code(cell.source).body)
               for index, cell in enumerate(statement) if cell.kind == "code"]
     given = [(index, node) for index, _source, body in blocks for node in body]
@@ -877,6 +905,8 @@ def shape(statement: list[Cell], solution: list[Cell]) -> Shape:
             imported |= set(bound)
     tainted |= {name for name in in_solution
                 if name not in imported and name not in in_statement}
+    tainted |= {name for _index, node in given if _targets(node) and _names_output(node.value, outputs)
+                for name in _targets(node)}
     changed = True
     while changed:
         changed = False
@@ -896,7 +926,7 @@ def shape(statement: list[Cell], solution: list[Cell]) -> Shape:
             continue
         if (names, ast.dump(node.value)) not in assigned.get(names[0], []):
             continue
-        if _loads(node.value) & tainted:
+        if _loads(node.value) & tainted or _names_output(node.value, outputs):
             derived.append(", ".join(names))
         else:
             before = first is None or (index, _start(node)) < first
@@ -933,6 +963,11 @@ def shape(statement: list[Cell], solution: list[Cell]) -> Shape:
               and solved_definitions.get(node.name, ast.dump(node)) != ast.dump(node)]
     return Shape(slots, inputs, derived, list(dict.fromkeys(names_found)),
                  list(dict.fromkeys(functions)), notes)
+
+
+def _names_output(node: ast.AST, outputs: set[str]) -> bool:
+    return any(isinstance(part, ast.Constant) and isinstance(part.value, str)
+               and part.value.rsplit("/", 1)[-1] in outputs for part in ast.walk(node))
 
 
 def _stub_names(bodies: list[list[ast.stmt]]) -> set[str]:
@@ -1090,6 +1125,38 @@ class Evidence:
     def _hidden_fragment(self, tokens: str) -> bool:
         shown, fragments, _text = self._shown
         return tokens not in fragments and tokens not in shown
+
+    @cached_property
+    def named_functions(self) -> set[str]:
+        """The functions the solution defines at top level and the statement names."""
+        shown = set(self._shown[0].split(_SEPARATOR))
+        return {node.name for tree in self._trees for node in tree.body
+                if isinstance(node, _DEFS) and node.name in shown}
+
+    @cached_property
+    def changed_in_place(self) -> set[str]:
+        """The names whose value a solution-only statement changes: `trace.append(…)`, `a[0] = …`."""
+        shown = {ast.dump(node) for source in _code(self.statement) for node in parse_code(source).body}
+        found: set[str] = set()
+        for top in (node for tree in self._trees for node in tree.body):
+            if ast.dump(top) in shown:
+                continue
+            for node in ast.walk(top):
+                if isinstance(node, ast.Assign):
+                    changed = [part for part in node.targets if not isinstance(part, ast.Name)]
+                elif isinstance(node, ast.AugAssign):
+                    changed = [node.target]
+                elif (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+                      and isinstance(node.value.func, ast.Attribute)):
+                    changed = [node.value.func]
+                else:
+                    continue
+                for part in changed:
+                    while isinstance(part, (ast.Attribute, ast.Subscript)):
+                        part = part.value
+                    if isinstance(part, ast.Name):
+                        found.add(part.id)
+        return found - self.library
 
     @cached_property
     def fragments(self) -> dict[str, bool]:
@@ -1290,8 +1357,10 @@ def _fingerprint(root: Path, statement: str, solution: str) -> str:
     return _sha256(_canonical_json(records))[:16]
 
 
-def answers_digest(answers: object) -> str:
-    return _sha256(_canonical_json(answers))[:16]
+def review_digest(row: dict[str, Any]) -> str:
+    """A digest of every reviewed field of an item, so that no edit or deletion goes unnoticed."""
+    fields = {key: row[key] for key in REVIEWED_ITEM if key in row and key not in ACCEPTANCE}
+    return _sha256(_canonical_json(fields))[:16]
 
 
 def _compute_item(tree: Tree, unit: str, raw: dict[str, Any], shipped: set[str]) -> Item:
@@ -1335,7 +1404,7 @@ def _compute_item(tree: Tree, unit: str, raw: dict[str, Any], shipped: set[str])
     if reasons:
         row["not_runnable"] = list(dict.fromkeys(reasons))
     try:
-        found = shape(cells, solved)
+        found = shape(cells, solved, tree.facts(solution).written)
     except AuditError as exc:
         raise AuditError(f"{raw['id']}: {exc}") from exc
     computed = {
@@ -1506,7 +1575,7 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
     return errors
 
 
-def _forbid_errors(value: object) -> list[str]:
+def _forbid_errors(item: Item, value: object) -> list[str]:
     if not isinstance(value, list) or not value:
         return ["`forbid` must be a list of {banned, scope}"]
     errors = []
@@ -1524,6 +1593,10 @@ def _forbid_errors(value: object) -> list[str]:
         if scope != "editor" and not (isinstance(functions, list) and functions
                                       and all(_text(name) for name in functions)):
             errors.append("`forbid.scope` must be `editor` or `{functions: [names]}`")
+        elif functions:
+            known = {*item.row.get("functions", []), *item.evidence.named_functions}
+            errors += [f"`forbid.scope` names {name!r}, which is not a function of the item"
+                       for name in functions if name not in known]
     return errors
 
 
@@ -1533,12 +1606,74 @@ def _parts(row: dict[str, Any]) -> list[dict[str, Any]]:
             if isinstance(answer, dict) and answer.get("place") == "part"]
 
 
+def _expression(text: object) -> ast.expr | None:
+    if not _text(text):
+        return None
+    try:
+        return ast.parse(text.strip(), mode="eval").body
+    except (SyntaxError, ValueError):
+        return None
+
+
 def case_count(row: dict[str, Any]) -> int:
-    """Printed parts once, plus substituted parts times `sets`."""
-    parts = _parts(row)
+    """Printed parts once, plus substituted parts times `sets`; identical parts count once."""
+    distinct = set()
+    for part in _parts(row):
+        tree = _expression(part.get("observe"))
+        distinct.add((ast.dump(tree) if tree else str(part.get("observe")), str(part.get("under"))))
     sets = row["sets"] if _count(row.get("sets")) else 0
-    substituted = sum(part.get("under") == "substituted" for part in parts)
-    return len(parts) - substituted + substituted * sets
+    substituted = sum(under == "substituted" for _observe, under in distinct)
+    return len(distinct) - substituted + substituted * sets
+
+
+def _student_names(item: Item) -> set[str]:
+    """The names that the student's code binds or changes, or that the statement computes from them."""
+    row = item.row
+    listed = [*row.get("names", []), *row.get("functions", []), *row.get("derived", []),
+              *(slot.get("name", "") for slot in row.get("slots", []))]
+    # `X, y` is two names, and `Model.fit` belongs to `Model`.
+    bound = {name.split(".")[0] for entry in listed for name in entry.split(", ")} - {""}
+    return bound | (item.evidence.changed_in_place & {
+        name for entry in row.get("inputs", {}) for name in entry.split(", ")})
+
+
+def _reads(node: ast.expr) -> set[str]:
+    """The names an expression reads, less those its own comprehensions and lambdas bind."""
+    local = {part.arg if isinstance(part, ast.arg) else part.id for part in ast.walk(node)
+             if isinstance(part, ast.arg)
+             or (isinstance(part, ast.Name) and isinstance(part.ctx, ast.Store))}
+    return _loads(node) - local
+
+
+def _part_errors(item: Item, row: dict[str, Any]) -> list[str]:
+    parts = _parts(row)
+    if not parts:
+        return ["no scored part: an item whose answers are all `checklist` lines is `form: self`"]
+    known = _student_names(item)
+    return [f"answer {part.get('what')!r}: `observe` reads no name that the student's code binds"
+            for part in parts if (tree := _expression(part.get("observe"))) is not None
+            and not _reads(tree) & known]
+
+
+def unflagged_parts(row: dict[str, Any]) -> list[str]:
+    """The parts without `enumerable` whose name an `enumerable` or `checklist` answer also has.
+
+    A part's name is each of the row's `names` that its `what` holds, else that its `observe` reads.
+    """
+    known = set(row.get("names", []))
+
+    def words(text: object) -> set[str]:
+        return set(_IDENTIFIER.findall(str(text or ""))) & known
+
+    answers = [answer for answer in row.get("answers") or [] if isinstance(answer, dict)]
+    found = []
+    for part in _parts(row):
+        own = words(part.get("what")) or words(part.get("observe"))
+        if not part.get("enumerable") and any(
+                own & words(other.get("what")) for other in answers if other is not part
+                and (other.get("enumerable") or other.get("place") == "checklist")):
+            found.append(str(part.get("what")))
+    return list(dict.fromkeys(found))
 
 
 def _form_errors(item: Item, row: dict[str, Any]) -> list[str]:
@@ -1547,11 +1682,13 @@ def _form_errors(item: Item, row: dict[str, Any]) -> list[str]:
     if form == "self":
         if not _text(row.get("fallback")):
             errors.append("`form: self` needs `fallback: <reason>`")
-        errors += [f"a `self` item has no `{key}`" for key in ("vary", "sets", "single_set")
+        errors += [f"a `self` item has no `{key}`" for key in ("vary", "sets", "single_set", "forbid")
                    if key in row]
         return errors
     if "fallback" in row:
         errors.append("`fallback` is only for `form: self`")
+    if row.get("answers"):
+        errors += _part_errors(item, row)
     if not item.row.get("slots") and not _text(row.get("note")):
         errors.append("no slot was found: `note` must say why the item is still checkable")
     if form == "program" and "single_set" in row:
@@ -1575,8 +1712,10 @@ def _form_errors(item: Item, row: dict[str, Any]) -> list[str]:
         else:
             errors += [f"`vary` names {name!r}, which is not an input" for name in vary
                        if name not in item.row.get("inputs", {})]
+            errors += [f"`vary` repeats {name!r}" for name, count in Counter(map(str, vary)).items()
+                       if count > 1]
     cases = case_count(row)
-    if cases < MINIMUM_CASES:
+    if _parts(row) and cases < MINIMUM_CASES:
         errors.append(f"{cases} cases, fewer than {MINIMUM_CASES}"
                       + (", without `single_set`" if form == "program" else ""))
     return errors
@@ -1644,7 +1783,7 @@ def item_errors(item: Item, row: dict[str, Any]) -> list[str]:
         for number, answer in enumerate(answers):
             errors += _answer_errors(number, answer, form)
     if "forbid" in row:
-        errors += _forbid_errors(row["forbid"])
+        errors += _forbid_errors(item, row["forbid"])
     if item.set_ in ("B", "C"):
         errors += _hidden_set_errors(item, row)
         for key, text, test in _item_texts(row):
@@ -1656,15 +1795,15 @@ def item_errors(item: Item, row: dict[str, Any]) -> list[str]:
 def _acceptance_errors(item: Item, row: dict[str, Any]) -> list[str]:
     if item.row["kind"] != "code" or row.get("form") not in FORMS or not row.get("answers"):
         return []
-    if "reviewed" not in row or "answers_digest" not in row:
+    if any(key not in row for key in ACCEPTANCE):
         return [f"not accepted yet: run --accept {item.id}"]
     errors = []
     if row["reviewed"] != item.row["fingerprint"]:
         errors.append("the notebooks changed after the review: review the item again, "
                       f"then run --accept {item.id}")
-    if row["answers_digest"] != answers_digest(row["answers"]):
-        errors.append("`answers` changed after it was accepted: check that no answer was lost, "
-                      f"then run --accept {item.id}")
+    if row["review_digest"] != review_digest(row):
+        errors.append("a reviewed field changed after the review was accepted: check that nothing was "
+                      f"lost, then run --accept {item.id}")
     return errors
 
 
@@ -1787,6 +1926,15 @@ def summary(audit: Audit) -> str:
             f"{len(audit.inventory)} shipped files")
 
 
+def unflagged_note(table: dict[str, Any] | None) -> list[str]:
+    """One INFO line that lists the parts worth a second look; empty when there is none."""
+    found = [f"{name} ({', '.join(parts)})" for _unit, name, row in _rows(table, "items", "id")
+             if (parts := unflagged_parts(row))]
+    text = ("parts without `enumerable` whose name an `enumerable` or `checklist` answer of the item "
+            f"also has: {'; '.join(found)}")
+    return [text] if found else []
+
+
 def accept(audit: Audit, table: dict[str, Any] | None, item_id: str) -> list[str]:
     """Record that an item's review is finished; its errors, and no change, when it is not."""
     item = audit.items.get(item_id)
@@ -1800,7 +1948,7 @@ def accept(audit: Audit, table: dict[str, Any] | None, item_id: str) -> list[str
     if errors := item_errors(item, row):
         return [f"{item_id}: {error}" for error in errors]
     row["reviewed"] = item.row["fingerprint"]
-    row["answers_digest"] = answers_digest(row["answers"])
+    row["review_digest"] = review_digest(row)
     return []
 
 
@@ -1836,7 +1984,7 @@ def _fragment_rows(audit: Audit, paths: Iterable[str | Path]
             continue
         for section, key, found, known, allowed in (
                 ("items", "id", items, set(known_items),
-                 set(REVIEWED_ITEM) - {"reviewed", "answers_digest"}),
+                 set(REVIEWED_ITEM) - set(ACCEPTANCE)),
                 ("concepts", "concept", concepts, known_concepts, set(REVIEWED_CONCEPT))):
             rows = raw.get(section) or []
             if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
@@ -1944,7 +2092,7 @@ def check_parity_audit(root: str | Path, *, write: bool = False, observe: bool =
         errors = audit_errors(audit, table)
     except (AuditError, InventoryError) as exc:
         return Report(NAME, False, [str(exc)])
-    return Report(NAME, not errors, errors, notes=[summary(audit)])
+    return Report(NAME, not errors, errors, notes=[summary(audit), *unflagged_note(table)])
 
 
 # --- the private run report ---------------------------------------------------------------------
