@@ -130,7 +130,7 @@ units:
     answer: true
     packages: [numpy]
   - id: B2-019-p06
-    fingerprint: 7ebe93ab5377e42b
+    fingerprint: f01f3ac16b7bbb33
     kind: code
     packages: [numpy]
     slots:
@@ -218,12 +218,12 @@ units:
     reviewed: 8998deb4daf7ae1d
     review_digest: c3b14162c61b7661
   - id: B2-019-p09
-    fingerprint: 47243f96814430a4
+    fingerprint: 426d343ed75be7b1
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: marker}
-    names: [table, X, positioned]
+    names: [table, positioned, X]
     functions: [sinusoidal_table]
     form: expression
     note: The statement can be read as a function that returns the table or one that returns both arrays, so either
@@ -581,10 +581,8 @@ units:
     names: [encoder, classifier]
     functions: [configure_frozen_stage_optimizer]
   - id: B2-020-p22
-    fingerprint: 795a24e551b34207
-    kind: code
-    slots:
-    - {cell: 1, style: marker}
+    fingerprint: 6dd20627f54d6b56
+    kind: prose
     form: self
     fallback: Every answer is a design choice from a few plausible ones, or a written justification, and no named
       value or function is asked for.

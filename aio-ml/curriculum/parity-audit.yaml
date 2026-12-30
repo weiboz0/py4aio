@@ -429,7 +429,7 @@ units:
     reviewed: 4815adf8b1e57719
     review_digest: 44930110aa0df37b
   - id: F1-p11
-    fingerprint: 2e9c0b0bd8fc00a3
+    fingerprint: 86fe6faebe5c5933
     kind: code
     packages: [matplotlib, numpy]
     slots:
@@ -1063,7 +1063,7 @@ units:
     reviewed: 781e6a9b78680387
     review_digest: d4d2ee0ec358aecc
   - id: F2-p20
-    fingerprint: e9f66a599061f807
+    fingerprint: d86c89918997a103
     kind: code
     packages: [numpy]
     slots:
@@ -1396,7 +1396,7 @@ units:
     reviewed: 5364aa955b9539c2
     review_digest: 98acde4646b3c34a
   - id: F3-p14
-    fingerprint: 33661ea59ade24c3
+    fingerprint: 4c0b18d80179a246
     kind: code
     packages: [numpy]
     slots:
@@ -1404,7 +1404,7 @@ units:
     - {cell: 2, style: ellipsis, name: grad}
     - {cell: 2, style: ellipsis, name: check_gap}
     inputs: {SEED: given, rng: given, X: given, y: given, w: later}
-    names: [check_gap, grad]
+    names: [grad, check_gap]
     functions: [l_gradient]
     form: expression
     sets: 10
@@ -1487,7 +1487,7 @@ units:
     reviewed: f4069c3dcb18a89c
     review_digest: f6c04cc25fd52f93
   - id: F3-p18
-    fingerprint: e4d257097f72f491
+    fingerprint: 009686bc116e7624
     kind: code
     packages: [numpy]
     slots:
@@ -3660,7 +3660,7 @@ units:
     reviewed: bc1e0e36bafffea3
     review_digest: 981bc8b8a1c88fe4
   - id: C2-p19
-    fingerprint: 437a2020486493c3
+    fingerprint: f709015834673337
     kind: proof
     packages: [numpy]
     slots:
@@ -3673,7 +3673,7 @@ units:
     inputs: {ATOL: given, RTOL: given, X: given, y: given}
     names: [gram_p19, rhs_p19, beta_p19, resid_p19, orthogonality_gap_p19, normal_check_p19]
   - id: C2-p20
-    fingerprint: 41691a2f35c4f346
+    fingerprint: e789e0e0529c5a45
     kind: code
     packages: [numpy]
     slots:
@@ -3715,7 +3715,7 @@ units:
     reviewed: 41691a2f35c4f346
     review_digest: 4a7d2e70eae76183
   - id: C2-p21
-    fingerprint: b432cfcce1e99618
+    fingerprint: 369038e0b88880a6
     kind: code
     packages: [numpy]
     slots:
@@ -3782,7 +3782,7 @@ units:
     reviewed: b432cfcce1e99618
     review_digest: 14b6d8862065d985
   - id: C2-p22
-    fingerprint: 254385ed32b44c29
+    fingerprint: 1946a0426e9deb2e
     kind: proof
     packages: [numpy]
     slots:
@@ -3801,7 +3801,7 @@ units:
     names: [X_counter_p22, v_counter_p22, gram_counter_p22, rank_counter_p22, null_image_p22, quadratic_form_p22,
       smallest_singular_p22, shape_check_p22, nonzero_columns_check_p22, null_check_p22, quadratic_check_p22]
   - id: C2-p23
-    fingerprint: 78b4c24d7f4c17d4
+    fingerprint: 1f6220a8ee543aa5
     kind: code
     packages: [numpy]
     slots:
@@ -3836,7 +3836,7 @@ units:
     reviewed: 78b4c24d7f4c17d4
     review_digest: 45cf74e665244dd6
   - id: C2-p24
-    fingerprint: ebb8c0dac246562e
+    fingerprint: bd379070e07b7c2d
     kind: code
     packages: [numpy]
     slots:
@@ -4903,7 +4903,7 @@ units:
     reviewed: 6867b49971958e9c
     review_digest: 71110aa16ea2be83
   - id: C4-p19
-    fingerprint: b469a110ecbadd85
+    fingerprint: 2c9a8d0ae8721d37
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -6639,7 +6639,7 @@ units:
     reviewed: 63cdc6b5210db248
     review_digest: 2088ec76a397d0e9
   - id: F6-p25
-    fingerprint: d783f6503d91b889
+    fingerprint: 7c0f945d98a8f1ba
     kind: code
     packages: [numpy]
     slots:
@@ -7252,7 +7252,7 @@ units:
     reviewed: 710d4c6b109fa70d
     review_digest: ca6d68397abcdd8a
   - id: F7-p07
-    fingerprint: 663803fc4758efcd
+    fingerprint: c79e6eff4e0d3bf0
     kind: code
     packages: [numpy]
     slots:
@@ -7398,16 +7398,16 @@ units:
     reviewed: 513f59541c4710a1
     review_digest: 437966e3f91cdac7
   - id: F7-p11
-    fingerprint: 4efe4f0b9cb35954
+    fingerprint: da5a887766c9d991
     kind: proof
     packages: [numpy]
     slots:
     - {cell: 2, style: ellipsis, name: K_p11}
     - {cell: 2, style: ellipsis, name: energy_p11}
-    inputs: {ATOL: given, RTOL: given, Phi_p11: given, a_p11: given, _K_ref_p11: later, _energy_ref_p11: later}
+    inputs: {ATOL: given, RTOL: given, Phi_p11: given, a_p11: given}
     names: [K_p11, energy_p11]
   - id: F7-p12
-    fingerprint: b8b07d43f7c51073
+    fingerprint: abdb70b620a23cf4
     kind: proof
     packages: [numpy]
     slots:
@@ -7415,10 +7415,10 @@ units:
     - {cell: 2, style: ellipsis, name: jensen_gap_p12}
     - {cell: 2, style: ellipsis, name: support_gap_p12}
     inputs: {ATOL: given, RTOL: given, B_p12: given, c_p12: given, x_p12: given, y_p12: given, theta_p12: given,
-      _gradient_ref_p12: later, _jensen_ref_p12: later, _support_ref_p12: later}
+      _h_p12: later, _slope_p12: later, _jensen_ref_p12: later, _support_ref_p12: later}
     names: [gradient_p12, jensen_gap_p12, support_gap_p12]
   - id: F7-p13
-    fingerprint: 7343bd0f960706ce
+    fingerprint: 2bfe33c250273672
     kind: code
     packages: [numpy]
     slots:
@@ -7427,7 +7427,7 @@ units:
     - {cell: 2, style: ellipsis, name: feature_gap_p13}
     - {cell: 2, style: ellipsis, name: K_bad_p13}
     - {cell: 2, style: ellipsis, name: bad_energy_p13}
-    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: later, _K_ref_p13: later, _Phi_ref_p13: later, _K_bad_ref_p13: later}
+    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: later}
     names: [K_p13, Phi_p13, feature_gap_p13, K_bad_p13, bad_energy_p13]
     form: program
     single_set: The text fixes the three inputs and the coefficient vector, and the refutation depends on them.
@@ -7455,7 +7455,7 @@ units:
     reviewed: 7343bd0f960706ce
     review_digest: 35884b7db424c534
   - id: F7-p14
-    fingerprint: 134dc60fb3851f81
+    fingerprint: 5d6b3b023f3bff5d
     kind: code
     packages: [numpy]
     slots:
@@ -7465,8 +7465,8 @@ units:
     - {cell: 2, style: ellipsis, name: residuals_p14}
     - {cell: 2, style: ellipsis, name: dual_value_p14}
     - {cell: 2, style: ellipsis, name: slater_x_p14}
-    inputs: {ATOL: given, RTOL: given}
-    derived: [_g_value_p14, _kkt_audit_p14, _q_value_p14]
+    inputs: {ATOL: given, RTOL: given, _grid_p14: later, _feasible_p14: later}
+    derived: [_lagrangian_p14]
     names: [x_star_p14, lambda_star_p14, primal_value_p14, dual_value_p14, residuals_p14, slater_x_p14]
     form: program
     single_set: The statement fixes one minimization problem, and the code has no other data.
@@ -7494,7 +7494,7 @@ units:
     reviewed: 134dc60fb3851f81
     review_digest: 5f718efa628d179f
   - id: F7-p15
-    fingerprint: 8180380d63f5f3ee
+    fingerprint: c37d7da5df3cfc82
     kind: code
     packages: [numpy]
     slots:
@@ -7503,7 +7503,7 @@ units:
     - {cell: 2, style: ellipsis, name: skew_energy_p15}
     - {cell: 2, style: ellipsis, name: K_C_p15}
     - {cell: 2, style: ellipsis, name: bad_energy_p15}
-    inputs: {ATOL: given, RTOL: given, x_p15: given, a_skew_p15: given, a_bad_p15: given, _K_B_ref_p15: later, _K_C_ref_p15: later}
+    inputs: {ATOL: given, RTOL: given, x_p15: given, a_skew_p15: given, a_bad_p15: given, '_first_p15, _second_p15': later}
     names: [K_B_p15, symmetry_gap_p15, skew_energy_p15, K_C_p15, bad_energy_p15]
     form: program
     note: Any two different points keep the third candidate's energy negative, because `a_bad_p15` stays as given.
@@ -7526,7 +7526,7 @@ units:
     reviewed: 8180380d63f5f3ee
     review_digest: daf4d758c12c1f7f
   - id: F7-p16
-    fingerprint: 64337001828c15fd
+    fingerprint: c13ed23ef9e76c76
     kind: code
     packages: [numpy]
     slots:
@@ -7534,9 +7534,8 @@ units:
     - {cell: 2, style: ellipsis, name: grad_f_p16}
     - {cell: 2, style: ellipsis, name: nearby_drop_p16}
     - {cell: 2, style: ellipsis, name: support_gap_p16}
-    inputs: {ATOL: given, RTOL: given, t_star_p16: given, s_stationary_p16: given, s_nearby_p16: given, probe_p16: given,
-      _grad_g_ref_p16: later, _grad_f_ref_p16: later, _drop_ref_p16: later}
-    derived: [_support_ref_p16]
+    inputs: {ATOL: given, RTOL: given, t_star_p16: given, s_stationary_p16: given, s_nearby_p16: given, probe_p16: given}
+    derived: [_support_line_p16]
     names: [grad_g_p16, grad_f_p16, nearby_drop_p16, support_gap_p16]
     form: program
     note: The text fixes the two stationary points, so only the nearby point and the probe vary. The nearby point
@@ -7559,14 +7558,14 @@ units:
     reviewed: 64337001828c15fd
     review_digest: f6247a9110f3550b
   - id: F7-p17
-    fingerprint: 04f400e488ebac5c
+    fingerprint: 815352ea9be0e850
     kind: code
     packages: [numpy]
     slots:
     - {cell: 2, style: ellipsis, name: K_p17}
     - {cell: 2, style: ellipsis, name: Phi_p17}
     - {cell: 2, style: ellipsis, name: feature_gap_p17}
-    inputs: {ATOL: given, RTOL: given, X_p17: given, _dot_p17: later, _diff_p17: later, _K_ref_p17: later}
+    inputs: {ATOL: given, RTOL: given, X_p17: given}
     names: [K_p17, Phi_p17, feature_gap_p17]
     form: program
     vary: [X_p17]
@@ -7588,7 +7587,7 @@ units:
     reviewed: 04f400e488ebac5c
     review_digest: fe5b18d4857cd825
   - id: F7-p18
-    fingerprint: a58f234c45a54fee
+    fingerprint: f2e8e147fcd97c95
     kind: code
     packages: [numpy]
     slots:
@@ -7598,8 +7597,7 @@ units:
     - {cell: 2, style: ellipsis, name: dual_value_p18}
     - {cell: 2, style: ellipsis, name: kkt_residuals_p18}
     - {cell: 2, style: ellipsis, name: slater_point_p18}
-    inputs: {ATOL: given, RTOL: given}
-    derived: [_g_value_p18, _q_value_p18, _kkt_audit_p18, _slater_g_p18]
+    inputs: {ATOL: given, RTOL: given, _axis_p18: later, '_xs_p18, _ys_p18': later, _values_p18: later, _slacks_p18: later}
     names: [x_star_p18, lambda_star_p18, primal_value_p18, dual_value_p18, kkt_residuals_p18, slater_point_p18]
     form: program
     single_set: The statement fixes one minimization problem, and the code has no other data.
@@ -7651,7 +7649,7 @@ units:
     reviewed: d811720df482b84b
     review_digest: a8c9b5819fab3165
   - id: F7-p20
-    fingerprint: b0b1949419982e31
+    fingerprint: 56535ebf477a2cbb
     kind: code
     packages: [numpy]
     slots:
@@ -7659,8 +7657,7 @@ units:
     - {cell: 2, style: ellipsis, name: active_p20}
     - {cell: 2, style: ellipsis, name: stationarity_p20}
     - {cell: 2, style: ellipsis, name: complementarity_p20}
-    inputs: {ATOL: given, RTOL: given, x_star_p20: given, lambda_star_p20: given, _g_ref_p20: later, _active_ref_p20: later,
-      _stationarity_ref_p20: later}
+    inputs: {ATOL: given, RTOL: given, x_star_p20: given, lambda_star_p20: given}
     names: [g_values_p20, active_p20, stationarity_p20, complementarity_p20]
     form: program
     single_set: The text fixes the problem, the point and the multipliers, and the checks hold only for them.
@@ -7863,7 +7860,7 @@ units:
     derived: [result_p08]
     functions: [autograd_and_optimizer_step]
   - id: C8-p09
-    fingerprint: bb54f5906dc13ea1
+    fingerprint: a334a138f4e29b37
     kind: code
     packages: [numpy]
     slots:
@@ -8229,7 +8226,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, fro2, s, W4, U, Vt, err_direct, err_tail, id_gap, rel_err2]
   - id: C9-p08
-    fingerprint: 6906594a0ba3818b
+    fingerprint: a711698e3388e462
     kind: code
     packages: [numpy]
     slots:
@@ -8274,7 +8271,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given, BUDGETS: given}
     names: [W, s, rel_err2, r_star]
   - id: C9-p10
-    fingerprint: 458ab32ba8c1632c
+    fingerprint: 5f7b1d57f958cc09
     kind: code
     packages: [numpy]
     slots:
@@ -8438,16 +8435,15 @@ units:
     reviewed: 714853a575a80f91
     review_digest: 756949028fc38860
   - id: C9-p16
-    fingerprint: 9c480e99a8d69842
+    fingerprint: a5d39a2c3c737a44
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: evr_top6}
     - {cell: 1, style: ellipsis, name: choices}
     - {cell: 1, style: ellipsis, name: kept2}
     - {cell: 1, style: ellipsis, name: lost2}
-    names: [choices, kept2, lost2, evr_top6]
-    notes: ['`evr_top6` is given, but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {evr_top6: given}
+    names: [choices, kept2, lost2]
     form: program
     single_set: '`evr_top6` is given data, but the statement and the reference program write its line differently,
       so a case cannot replace it in both. When the two lines agree, the ratios can vary.'
@@ -8508,7 +8504,7 @@ units:
     reviewed: 050f1398a31eb7a4
     review_digest: b7bdfc3c2a5d075c
   - id: C9-p18
-    fingerprint: 3a818c6d6da276c6
+    fingerprint: 595986c9e1299826
     kind: code
     packages: [numpy]
     slots:
@@ -8575,7 +8571,7 @@ units:
     reviewed: cdab50e7ba60c08c
     review_digest: b143f0c95c97b92a
   - id: C9-p20
-    fingerprint: 709847c1042e52a4
+    fingerprint: d97c6a859e1f2905
     kind: proof
     packages: [numpy]
     slots:
@@ -8584,11 +8580,10 @@ units:
     - {cell: 2, style: ellipsis, name: direction_p20}
     - {cell: 2, style: ellipsis, name: variance_p20}
     - {cell: 2, style: ellipsis, name: projector_p20}
-    inputs: {ATOL: given, RTOL: given, X_p20: given, _mu_ref_p20: later, _Xc_ref_p20: later, _C_ref_p20: later,
-      '_evals_ref_p20, _evecs_ref_p20': later, _lambda_ref_p20: later, _v_ref_p20: later, _P_ref_p20: later}
+    inputs: {ATOL: given, RTOL: given, X_p20: given}
     names: [mu_p20, covariance_p20, direction_p20, variance_p20, projector_p20]
   - id: C9-p21
-    fingerprint: bf1e5969851ca225
+    fingerprint: a2f341dda51ac18a
     kind: proof
     packages: [numpy]
     slots:
@@ -8597,8 +8592,7 @@ units:
     - {cell: 2, style: ellipsis, name: eigh_variances_p21}
     - {cell: 2, style: ellipsis, name: svd_projector_p21}
     - {cell: 2, style: ellipsis, name: eigh_projector_p21}
-    inputs: {ATOL: given, RTOL: given, Xc_p21: given, _n_p21: later, _C_ref_p21: later, _order_ref_p21: later, _Qe_ref_p21: later,
-      _Ps_ref_p21: later, _Pe_ref_p21: later}
+    inputs: {ATOL: given, RTOL: given, Xc_p21: given}
     names: [covariance_p21, svd_variances_p21, eigh_variances_p21, svd_projector_p21, eigh_projector_p21]
   - id: C9-p22
     fingerprint: dfd5a4c83f1b05c1
@@ -9174,7 +9168,7 @@ units:
     reviewed: 07088e6613fa2a92
     review_digest: 3f88a57d9b42002a
   - id: C10-p19
-    fingerprint: 136e58650c8bf5ef
+    fingerprint: e272746e20f33ba8
     kind: package-bound
     unsupported: [torch, torchvision]
     packages: [torch, torchvision]
@@ -9530,7 +9524,7 @@ units:
     reviewed: 4b7b9e7def007952
     review_digest: 30a5cb084ea17691
   - id: C11-p06
-    fingerprint: b0579881ffcf6749
+    fingerprint: 8e234ee4d9c45c5b
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10384,7 +10378,7 @@ units:
     reviewed: b250614f5d3e6f25
     review_digest: ad3483afd5cc1b71
   - id: C12-p09
-    fingerprint: 90faefb7fbbda442
+    fingerprint: e95b2b0365036367
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -10457,7 +10451,7 @@ units:
     reviewed: 17a8c59aad065038
     review_digest: cec353c21e652597
   - id: C12-p11
-    fingerprint: 55c85e6e5fbfe375
+    fingerprint: 7882870e6ca3c84f
     kind: code
     packages: [numpy]
     slots:
@@ -10489,7 +10483,7 @@ units:
     reviewed: 55c85e6e5fbfe375
     review_digest: 2f0c0446d5584c04
   - id: C12-p12
-    fingerprint: 0bfb75f9038a0a50
+    fingerprint: 15b470f172c15a37
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -10525,7 +10519,7 @@ units:
     reviewed: 0bfb75f9038a0a50
     review_digest: 6c858bb89162eceb
   - id: C12-p13
-    fingerprint: 912264868c6c37bb
+    fingerprint: 4494a2cc7b93e8c9
     kind: code
     packages: [numpy]
     slots:
@@ -10976,7 +10970,7 @@ units:
     reviewed: 36cde6e14e489ba3
     review_digest: f2a0290141c9ecd0
   - id: C12-p30
-    fingerprint: bed85526d2bf998c
+    fingerprint: 32647e63db793193
     kind: code
     packages: [numpy, sklearn]
     slots:
