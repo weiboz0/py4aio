@@ -24,6 +24,9 @@ persistent opencode-companion invocation-layer failure. Both gates are now **3-w
 `gpt-6.1-terra` for the content-review gate) and `[opus]` (a fresh, read-only Opus 5.5 subagent).
 Self-review is no longer a gate verdict (the author still self-reviews before dispatch); Fable is dropped.
 The model is always passed explicitly.
+**Models updated 2026-12-22 (user directive):** `[codex]` uses `gpt-6.3-astra` for plan/design review, audits
+and errata diagnosis, and stays on `gpt-6.1-terra` for the content-review gate. `[opus]` is Opus 5.6.
+The gates stay 2-way with full-blocking consensus.
 
 ## D-004 (2026-09-05) — Fresh minimal tooling, usaaio shape
 Gate scripts and tools are written fresh for py4kids rather than ported verbatim;
@@ -47,3 +50,13 @@ follows the aio model instead, and for those books this decision **supersedes D-
 they keep mock tests and the usaaio checks, including the mutation verifiers, isolated in `tools/aio/`.
 Rationale: their audience (Calculus AB + Python), contest-shaped A/B/C practice and blueprinted mock
 tests fit poorly into the beginner unit laws (design 014 §1). User-approved 2026-10-31.
+
+## D-007 (2026-12-30) — This repository after the split from py4kids
+`aio-ml` and `aio-dl` were split out of `weiboz0/py4kids` on 2026-12-11 at the author's direction
+(py4kids `docs/plans/split/split-001-move-recsys-roar-aio.md`; its design 016 is an unmerged draft).
+- **Which decisions apply.** D-003 (gate roster) and D-006 (the aio content model) are in force.
+  D-001, D-002, D-004 and D-005 are inherited history: they govern py4kids-model books, and none is registered here.
+- **Mirroring.** On 2026-12-12 the author chose to leave the aio books in py4kids, because the live site is built from that copy.
+  On 2026-12-30 the author approved recording the consequence as a rule: a change to a shared path is made in both repositories.
+  `AGENTS.md` lists the shared paths.
+  The rule ends when py4kids imports these books from here, or removes its copy.

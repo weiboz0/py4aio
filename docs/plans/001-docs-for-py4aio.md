@@ -1,6 +1,6 @@
 # Plan 001 — Make the process docs describe this repository
 
-**Status:** in plan review.
+**Status:** plan gate closed (consensus); implemented as v2, which folds both reviews.
 **Authorization:** the author approved these governance edits on 2026-12-30 ("yes, update the docs for this repo"),
 naming `AGENTS.md`, `docs/development-workflow.md`, `docs/content-review-gate.md` and `docs/architecture/decisions.md`,
 the 2026-12-22 reviewer models, and the mirroring rule.
@@ -30,6 +30,9 @@ No rule is relaxed. Every hard safeguard, both 2-way gates, and the aio laws of 
    errata diagnosis; `gpt-6.1-terra` stays for the content gate; the Opus reviewer is 5.6.
 6. **Mirroring rule (author decision 2026-12-12):** py4kids keeps a copy of the books because the live site builds from it,
    so a change to a shared path is made in both repositories.
+   `AGENTS.md` lists the shared paths and the exceptions, and D-007 the end condition.
+7. **Existing rules stated where they were missing or wrong:** `overlap-scan --require-corpus` (the command's real name),
+   and design 014 D9's `ci-local.sh --all-books` before any content merge.
 
 ### Phase B — the other docs
 
@@ -43,7 +46,8 @@ No rule is relaxed. Every hard safeguard, both 2-way gates, and the aio laws of 
 
 - Every repository path named in the four docs exists, or is a stated placeholder.
 - `grep` finds no `gpt-6.2-sol` or `Opus 5.5` outside dated history, and no `py4kids.git` remote.
-- The hard-safeguard list is compared item by item with the version on `main`.
+- The hard safeguards, the D5 laws, both gates' rules and the standing-skip rule are compared item by item with `main` and design 014.
+- Every remaining mention of a py4kids book, design 000/011, stretch, checkpoint, teacher-notes, project-first or `TODO.md` is history or a "does not apply" statement.
 - `scripts/ci-local.sh` is green.
 
 ## Acceptance criteria
@@ -57,6 +61,21 @@ All Phase C checks pass, and both gates reach consensus.
 - Any book content, tool or script; the dormant py4kids-model tools; design 014 (a historical record); the public `README.md`.
 
 ## Plan Review
+
+### Round 1 — [codex] gpt-6.3-astra (2026-12-30): APPROVE WITH NITS
+1. `[FIXED]` Correct `overlap` to `overlap-scan --require-corpus`; keep it mandatory for content changes. → A7.
+2. `[FIXED]` Define the mirrored paths and each repository's own review. → A6.
+3. `[FIXED]` Compare D5 and both gates item by item, not only the safeguards. → Phase C.
+
+### Round 1 — [opus] Opus 5.6 (2026-12-30): APPROVE WITH NITS
+1. `[FIXED]` Mirroring rule undefined. → A6: shared paths, exceptions, own PR per repository.
+2. `[FIXED]` Record it as temporary, with a source. → D-007.
+3. `[FIXED]` The law list omitted provenance, manifests, seeded data, asserts, qualified imports and hygiene scope. → all are in `AGENTS.md`.
+4. `[FIXED]` Name the overlap rule and `--all-books` before a content merge. → A7, workflow Step 2.
+5. `[FIXED]` Verification missed the laws and leftover text. → Phase C.
+6. `[FIXED]` Say that D-003 and D-006 stay in force. → D-007.
+7. `[WONTFIX]` Stale references outside the four docs. → Follow-ups: shared or out-of-scope files.
+8. `[FIXED]` Guard wording. → `AGENTS.md ## Git`.
 
 ## Content Review
 
