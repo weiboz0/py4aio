@@ -1,6 +1,6 @@
 # Plan aio-004 — The parity audit: how every practice item and concept will be checked
 
-**Status:** draft v2, for the plan gate. v2 folds round 1 (both REJECT).
+**Status:** draft v3, for the plan gate. v2 folded round 1 (both REJECT); v3 folds round 2.
 **Spec:** design 019 (feature parity; py4kids `docs/designs/019-aio-feature-parity.md`), §3 row aio-004.
 **Autopilot** per AGENTS.md (author, 2026-12-30: end-to-end, no stops for trivial confirmations).
 
@@ -26,8 +26,8 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
 - `kind`, first match wins:
   1. `mc`: the type is in `site_export.MC_TYPES`; `answer: true` only in Set A and when `mc_key` finds a letter, as the exporter decides today;
   2. `proof`;
-  3. `package-bound`: either notebook imports torch, torchvision, gensim or seaborn (listed);
-  4. `not-runnable`: launches a process, or reads a file that is not tracked (reason listed);
+  3. `package-bound`: either notebook imports a package outside the standard library, the unit's own tracked modules and design 019 D1's five (the ones outside are listed);
+  4. `not-runnable`: launches a process, or reads a file that is not both tracked and shippable; hidden and local-only files (the guard's list) never are (reason listed);
   5. `prose`: the statement has no code cell;
   6. `code`.
 - `packages` and `files` (resolved against the unit's tracked tree).
@@ -43,7 +43,9 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
 - `form`: `expression`, `program` or `self`; `fallback: <reason>` is required for `self` on a `code` item, and for a `code` item with no slot.
 - `vary` (a subset of `inputs`) and `sets`; or `single_set: <reason>`, never both.
 - `answers`: one row per answer the statement asks for: `what` (the statement's own words or name), and `place`: `part`, `checklist` or `self`.
-  A `part` row also has `observe` (an expression), `under` (`printed` or `substituted`), and where they apply `predicate: true`, `enumerable: true`, `invariant: true`, `strict: <type>`, `raises: <class>`.
+  `self` is only for an item whose `form` is `self`.
+  A `part` row also has `observe` (an expression), `under` (`printed` or `substituted`), and where they apply `predicate: true`, `enumerable: true`, `invariant: true`, `scalar: true`, `strict: <type>`, `raises: <class>`.
+- `answers_digest`: a digest of the `answers` list, written by `--accept <item>` when a review is finished. Any later edit or deletion fails until it is accepted again, so an answer cannot drop out unnoticed.
 - `forbid`, with its scope.
 
 **Reviewed per concept:** `concept`, `notebook`, `cell`, `heading`, `shares_cell_with` (when one section teaches two concepts), `tryit` (`program` or `answer`), `task` (one line).
@@ -53,8 +55,9 @@ Any private run output (value classes, for the reviewers) goes to the git-ignore
 - a missing or extra item or concept, or a computed field that differs;
 - a `code` item with no form; an `answers` row with no place, or a `part` with no `observe`; an item with no `answers`;
 - parts × sets below ten without `single_set`; `vary` naming something that is not an input;
-- in Sets B and C: an `enumerable` part in a `program` item; a scalar part `under: printed` that is not a `predicate`.
-  Whether an array is long enough, and whether a predicate is really `True`, need values, so aio-006 checks them;
+- a stale `answers_digest`; `place: self` on a scored item; a part `under: substituted` in a `single_set` item;
+- in Sets B and C: an `enumerable` part in a `program` item, or `under: printed` in any form; a `scalar` part `under: printed` that is not a `predicate`.
+  `scalar` is a reviewed judgment. Whether it is right, whether an array is long enough, and whether a predicate is really `True`, need values, so aio-006 checks them;
 - **a leak**, in any reviewed text: a literal, or a normalised statement or expression, that is in the solution (its asserts included) and not in the statement. aio-006 reuses this function for `cases.yaml`;
 - a concept row whose notebook is not in its unit's ordered lesson, whose cell id is missing or not unique, whose cell does not open with the recorded heading, or which disagrees with a manifest's `concept_sessions`.
   Order between concepts is a reviewer duty: the books declare prerequisites per unit, not per concept;
@@ -91,6 +94,12 @@ Their brief is design 019 D3, D4, D5 and D8 and the leak rule. Each batch is one
 ### Round 1 (ff5f781, v1)
 **[codex] gpt-6.3-astra: REJECT.** All seven `[FIXED]`: published value classes disclose answers → nothing run-derived is public; command form; `under`, `predicate` and value checks deferred to aio-006; runnable classification; fingerprints; concept ordering narrowed; repository-specific wiring and `--all-books`.
 **[opus] Opus 5.6: REJECT.** All seventeen `[FIXED]`: `derived`; `vary` and `sets`; slot detector; `kind` precedence and `mc_key`; name matching; the leak check; static check against `--observe`; concept order; shared cells; command form; `ci_scope`; verification scope; mirroring; `forbid`, `raises`, `invariant`; stratified sample; named batches; one fallback key.
+
+### Round 2 (ab493ed, v2)
+**[codex] gpt-6.3-astra: REJECT.** Round-1 items closed except as below.
+1. `[FIXED]` MUST: a deleted answer went unnoticed. → `answers_digest`, `place: self` rule.
+2. `[FIXED]` MUST: D5 checks incomplete. → `scalar`, printed enumerable and `single_set` rules; values deferred to aio-006.
+3. `[FIXED]` MUST: runnable by denylist. → an allowlist, tracked and shippable files, negative fixtures.
 
 ## Content Review
 
