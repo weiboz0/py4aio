@@ -1,8 +1,8 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** draft v3, for the plan gate. v3 completes the 2-way diagnosis ([codex] round 2).
+**Status:** draft v4, for the plan gate. The 2-way diagnosis is complete.
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
-**Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
+**Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13 and p30: both solutions append the objective, then test for stopping, so the last pass counts; neither statement says so), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
 Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by Codex.
 **Repository:** py4aio, stacked on aio-004; mirrored to py4kids afterwards.
 **Autopilot** per AGENTS.md.
