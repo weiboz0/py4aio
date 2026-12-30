@@ -147,6 +147,8 @@ units:
       under: substituted, strict: float64}
     - {what: 'output, float64', place: part, observe: 'scaled_dot_product_attention_np(q_new, k_new, v_new)[1]',
       under: substituted, strict: float64}
+    - {what: exactly the two arrays, place: part, observe: '(lambda result: type(result) is tuple and len(result)
+        == 2)(scaled_dot_product_attention_np(q_new, k_new, v_new))', under: substituted, predicate: true}
     - {what: 'the validation of rank, dimensions, nonempty axes, numeric dtype and finite values', place: checklist}
     - {what: the fixed probe, place: checklist}
     - {what: the requested derivation or justification, place: checklist}
@@ -154,7 +156,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     reviewed: 7ebe93ab5377e42b
-    review_digest: 9688e4454b99098a
+    review_digest: 5d7515dc231d4f29
   - id: B2-019-p07
     fingerprint: 707eeffdc155cc66
     kind: code
@@ -174,6 +176,8 @@ units:
       strict: float64}
     - {what: 'output, float64', place: part, observe: 'batched_self_attention_np(x_new)[2]', under: substituted,
       strict: float64}
+    - {what: exactly the three arrays, place: part, observe: '(lambda result: type(result) is tuple and len(result)
+        == 3)(batched_self_attention_np(x_new))', under: substituted, predicate: true}
     - {what: the fixed probe, place: checklist}
     - {what: the asserts of the dtype and of every shape, place: checklist}
     - {what: the requested derivation or justification, place: checklist}
@@ -182,7 +186,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     reviewed: 707eeffdc155cc66
-    review_digest: b83bde36a5de3d2b
+    review_digest: f9993bcb947a702c
   - id: B2-019-p08
     fingerprint: 8998deb4daf7ae1d
     kind: code
@@ -204,13 +208,15 @@ units:
         dtype=bool)].any())(causal_attention_np(q_new, k_new, v_new)[1])', under: substituted, predicate: true}
     - {what: 'output, float64', place: part, observe: 'causal_attention_np(q_new, k_new, v_new)[2]', under: substituted,
       strict: float64}
+    - {what: exactly the three arrays, place: part, observe: '(lambda result: type(result) is tuple and len(result)
+        == 3)(causal_attention_np(q_new, k_new, v_new))', under: substituted, predicate: true}
     - {what: the fixed probe, place: checklist}
     - {what: the requested derivation or justification, place: checklist}
     - {what: 'the mask is applied before the softmax, with no masking or renormalization after it', place: checklist}
     forbid:
     - {banned: [torch], scope: editor}
     reviewed: 8998deb4daf7ae1d
-    review_digest: 99b3b48619e4abf6
+    review_digest: c3b14162c61b7661
   - id: B2-019-p09
     fingerprint: 47243f96814430a4
     kind: code
