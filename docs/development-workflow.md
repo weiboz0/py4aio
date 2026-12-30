@@ -47,7 +47,8 @@ Evaluate findings rigorously — push back with reasoning rather than agreeing p
 ## Step 6 — Ship
 
 1. Post-execution report in the plan file (deviations, limitations, follow-ups).
-2. Update `decisions.md`; follow-ups stay in the post-execution report.
+2. If the plan made an architecture decision, append it to `decisions.md`: that file is governance,
+   so this needs the author's explicit approval (`AGENTS.md`, hard safeguards). Follow-ups stay in the post-execution report.
 3. Final `scripts/ci-local.sh` run — must be green.
 4. Push; `GH_TOKEN=$(cat .gh-token) gh pr create`; `bash scripts/pre-merge-guard.sh --pr`;
    squash-merge.

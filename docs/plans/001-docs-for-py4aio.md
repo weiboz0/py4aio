@@ -79,4 +79,11 @@ All Phase C checks pass, and both gates reach consensus.
 
 ## Content Review
 
+### Review 1 — [codex] gpt-6.1-terra (2026-12-30)
+- **Verdict**: REJECT
+1. `[FIXED]` Workflow Step 6 told every shipment to edit `decisions.md`, which the hard safeguards forbid without approval. Priority: Must Fix.
+   → Response: inherited contradiction; the step is now conditional on a decision and the author's approval.
+2. `[FIXED]` The general rule on `SKIP (plan NNN)` was dropped. Priority: Should Fix.
+   → Response: restored in `AGENTS.md ## Verification`.
+
 ## Post-Execution Report

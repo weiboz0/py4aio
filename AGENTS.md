@@ -90,6 +90,7 @@ notebook hygiene + execution, curriculum and asset checks (including the mutatio
 pre-merge guard.
 A plain run executes only the notebooks and editions the branch changed.
 **A plan that changes book content must pass `ci-local.sh --all-books` before merge** (design 014 D9).
+A check whose tool does not exist yet prints `SKIP (plan NNN)`; that skip is acceptable only while the named plan is unshipped.
 One declared standing skip (design 014 D4): the aio past-paper overlap scan without a local corpus.
 It is fail-closed (`overlap-scan --require-corpus`) for `ci-local.sh --all-books` and for any plan
 that changes aio content; a skip in such a plan is gate-blocking.
