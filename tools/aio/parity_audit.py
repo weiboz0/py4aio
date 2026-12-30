@@ -95,7 +95,11 @@ The computed `notes` of a row warn about given code that the solution writes dif
   - Flags, each `true` or absent: `predicate` (`observe` is a test whose reference value is True),
     `enumerable` (few plausible values: a choice, label, verdict, name or count, alone or in an
     array), `invariant` (observes a property because the answer is not unique), `scalar` (one number).
-  - `strict`: the type that the statement demands, for example `float64`.
+  - `strict`: the type that the statement demands. `float`: `isinstance(x, float)`, so `np.float64`
+    passes, or a floating dtype for an array. `integer`: any Python or NumPy integer. `int`: a
+    Python `int` only. `float64`, `int64` and the like: that exact dtype. `list`, `tuple`, `bool`:
+    the container or truth type, its entries still compared by value. Demand a plain Python `float`
+    only where the statement says so, with a predicate.
   - `raises`: the exception class that the statement demands, for example `ValueError`.
 - `forbid`: a list of `{banned: [...], scope: ...}`, where each banned entry is `for`, `while`,
   `comprehension` or a dotted call (`np.histogram`), and `scope` is `editor` or
@@ -261,7 +265,7 @@ def read_cells(path: Path) -> list[Cell]:
 _MAGIC = re.compile(r"^\s*[%!]")
 _CAPTURE = re.compile(r"^(\s*[\w, ]+=\s*)([!%].*)$")  # `files = !ls`
 _RUN = re.compile(r"^\s*(?:%run|!\s*python3?)\s+(\S+\.py)\b")
-_SHELL = re.compile(r"^\s*(?:!|%%?(?:bash|sh|script|system|sx)\b)")
+_SHELL = re.compile(r"^\s*(?:!|%%?(?:bash|sh|script|system|sx|python\d?|pypy|perl|ruby|writefile)\b)")
 _SHELL_CELL = re.compile(r"^\s*%%(?!time\b|timeit\b|capture\b|prun\b)")
 
 

@@ -423,7 +423,7 @@ def test_a_write_that_does_not_happen_first_does_not_count(tmp_path, solution) -
     "importlib.import_module(name)", "__import__(name)", "getattr(importlib, name)",
     "getattr(importlib, 'import_module')('subprocess')", "from importlib import import_module as load\nload(name)",
     "from os import system", "vars(os)", "from os import *", "import sys\nsys.modules['subprocess']",
-    "exec('import subprocess')", "eval(name)", "files = !ls", "%%bash\nfor f in *; do echo $f; done",
+    "exec('import subprocess')", "eval(name)", "files = !ls", "%%bash\nfor f in *; do echo $f; done", "%%python3\nimport torch",
     "%%sh\nls", "get_ipython().system('ls')", "get_ipython().run_line_magic('sx', 'ls')",
 ])
 def test_a_dynamic_or_unresolved_launch_is_not_runnable(tmp_path, line) -> None:

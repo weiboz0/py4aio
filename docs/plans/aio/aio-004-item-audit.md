@@ -87,6 +87,8 @@ Two rules settle what the rows cannot say one by one. aio-006 implements both fo
 - **Rules line.** Every scored item carries one standard checklist line, "I kept to this problem's rules: its allowed and banned tools, and the methods it asks for", unless its statement has no such rule.
   So a restriction that `forbid` cannot express is never silently unchecked. A row adds its own line only when a rule needs naming.
 - **"Loops" includes comprehensions.** These problems teach array operations, and a comprehension is a Python-level loop. The page shows an item's `forbid` list in words beside the editor, before any Check, so no student meets a ban for the first time in a zero.
+- **`strict` has one meaning,** defined in the tool's docstring: `float` accepts `np.float64`, `integer` any integer, `int` a Python `int` only.
+- **A container the statement does not name is free:** a part must accept a list where an array would do. aio-006 checks this by re-running each array-valued answer as a list.
 - A slice stands for an array over the size limit. A gap whose true value is roundoff keeps its bound plus a checklist line.
 - An integer array under printed inputs may be observed when its joint values cannot be enumerated (at least 1e9 combinations). aio-006 proposes this as an amendment to design 019 D5, whose text says "non-integer".
 
