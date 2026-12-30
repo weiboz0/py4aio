@@ -24,7 +24,8 @@ Skip when the task is well-defined (e.g. "add unit NN per the syllabus").
    Exempt (docs-only, tooling-only, plan-design plans) must say so in `## Out of scope`.
 4. Self-review, then run the 2-way plan-review gate (`AGENTS.md ## Plan-review gate`).
    A passing gate IS approval to implement.
-5. Save as `docs/plans/NNN-name.md` (next free number) and commit before any implementation.
+5. Save as `docs/plans/aio/aio-NNN-name.md` when the plan touches a shared path (`AGENTS.md`, D-007),
+   else as `docs/plans/NNN-name.md`; take the next free number, and commit before any implementation.
 
 ## Step 3 — Build
 

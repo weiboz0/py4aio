@@ -86,4 +86,25 @@ All Phase C checks pass, and both gates reach consensus.
 2. `[FIXED]` The general rule on `SKIP (plan NNN)` was dropped. Priority: Should Fix.
    → Response: restored in `AGENTS.md ## Verification`.
 
+
+### Review 1 — [opus] Opus 5.6 (2026-12-30)
+- **Verdict**: APPROVE WITH NITS
+1. `[FIXED]` General skip rule lost. Priority: Should Fix. → restored; any other SKIP is gate-blocking.
+2. `[FIXED]` The verdict-citing clause reads as a gate waiver and was never approved. Priority: Should Fix. → removed.
+3. `[FIXED]` Plan location ambiguous. Priority: Should Fix. → workflow Step 2.5 names both folders.
+4. `[FIXED]` Plain-run description too narrow. Priority: Nice to Have.
+5. `[FIXED]` Dependency group and `books.yaml` entries are mirrored too. Priority: Nice to Have.
+6. `[FIXED]` `site-check` here does not replace py4kids'. Priority: Nice to Have.
+7. `[FIXED]` Garbled guard sentence. Priority: Nice to Have.
+8. `[FIXED]` Follow-ups section missing. Priority: Nice to Have. → below.
+
 ## Post-Execution Report
+
+Shipped as planned.
+Deviation: the inherited workflow step that told every plan to edit `decisions.md` is now conditional on the author's approval.
+
+**Follow-ups**
+- `aio-ml/docs/mocktest-generation.md` still says "3-way" gate (shared path; fold into the next content plan).
+- `aio-ml/IMPORTED.md` and `aio-dl/IMPORTED.md` cite `docs/history/aio-import/`, which stayed in py4kids.
+- `output/README.md` still describes the Python books.
+- Port py4kids' trusted-base merge guard (split-002).

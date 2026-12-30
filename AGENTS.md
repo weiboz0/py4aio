@@ -54,8 +54,9 @@ Design and PR numbers in commits and records from before the split refer to py4k
   These are CI checks; reviewers enforce the judgment calls.
 - **Shared paths are mirrored to py4kids (D-007).** The live site is built in `weiboz0/py4kids` from its own copy of these books.
   Until that copy is replaced by an import or removed, a change to a shared path is finished only when both repositories have it.
-  Each repository merges its own PR through its own gates; a mirror PR may cite the other's review verdicts for the identical files.
+  Each repository merges its own PR through its own gates, `ci-local.sh` and guard.
   - **Shared:** `aio-ml/`, `aio-dl/`, `tools/aio/`, `scripts/aio/`, `docs/plans/aio/`, `docs/designs/014-aio-books.md`.
+  - **Also mirrored:** a change to the `aio` dependency group, or to one of these books' `books.yaml` entries.
   - **Not shared:** everything else, and the three files that pin this repository's own `ci-local.sh`:
     `tools/aio/tests/ci_local_text.py`, `test_integration.py` and `test_r2_001_checks.py`.
 - **Always run `scripts/ci-local.sh` before merge — local is the gate.**
@@ -70,7 +71,8 @@ A unit holds `lesson.ipynb` (the overview), `lessons/`, `practice/`, `review.ipy
 The writing standards for both books are in `aio-ml/docs/` (`unit-standards.md`, `mocktest-generation.md`, `curriculum-architecture.md`).
 `tools/` (Python verification package; the aio checks, publisher and site export are in `tools/aio/`), `scripts/` (ci-local, pre-merge-guard),
 and top-level `docs/` (shared lifecycle, design, plan, and review records).
-The website itself is built and deployed from py4kids; this repository checks its export (`site-check`).
+The website itself is built and deployed from py4kids; this repository checks its export (`site-check`)
+with its own copy of `tools/export/`, so a pass here does not replace py4kids' check.
 
 ## Content Conventions
 
@@ -88,9 +90,10 @@ The website itself is built and deployed from py4kids; this repository checks it
 `scripts/ci-local.sh` is authoritative: registry + lint, unit tests,
 notebook hygiene + execution, curriculum and asset checks (including the mutation verifiers), PDF build,
 pre-merge guard.
-A plain run executes only the notebooks and editions the branch changed.
+A plain run executes only the notebooks and editions the branch changed, or everything when shared tooling or the environment changed.
 **A plan that changes book content must pass `ci-local.sh --all-books` before merge** (design 014 D9).
 A check whose tool does not exist yet prints `SKIP (plan NNN)`; that skip is acceptable only while the named plan is unshipped.
+Any other SKIP is gate-blocking, except the change-routed execution and edition skips of a plain run and the one below.
 One declared standing skip (design 014 D4): the aio past-paper overlap scan without a local corpus.
 It is fail-closed (`overlap-scan --require-corpus`) for `ci-local.sh --all-books` and for any plan
 that changes aio content; a skip in such a plan is gate-blocking.
@@ -105,7 +108,7 @@ The corpus and the hidden sets are local-only and git-ignored; `scripts/aio/aio-
 - Git identity: Weibo Zhou <weibo.zhou6fe@gmail.com>.
 - Never commit directly to `main`; feature branch + PR via `gh pr create`.
 - Before any merge: `bash scripts/pre-merge-guard.sh --pr` — catches plan-number and
-  unit/mock-test-ID collisions, and tracked local-only files, from parallel sessions.
+  unit/mock-test-ID collisions from parallel sessions, and tracked secret, student-data or local-only files.
 - Commit messages: what changed and why. Batch related small fixes into one logical commit.
 
 ## Plan-review gate (mandatory — 2-way)
