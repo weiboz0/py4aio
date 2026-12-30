@@ -872,6 +872,13 @@ def test_concept_sessions_must_agree(tmp_path) -> None:
     only(table.errors(), "concept alpha-idea", "concept_sessions", "lessons/02-second.ipynb")
 
 
+def test_a_bridge_notebook_does_not_shift_the_sessions(tmp_path) -> None:
+    sessions = {"alpha-idea": 1, "beta-idea": 1, "gamma-idea": 1}
+    book = make_book(tmp_path, manifest={"concept_sessions": sessions})
+    write_notebook(book / "units/01-F1-alpha/lessons/00-bridge.ipynb", "bridge", [(MD, "# Bridge")])
+    assert not Table(book).errors()
+
+
 def test_a_program_tryit_needs_portable_code(table: Table) -> None:
     table.concept("gamma-idea")["tryit"] = "program"
     only(table.errors(), "concept gamma-idea", "package-bound")

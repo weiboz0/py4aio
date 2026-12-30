@@ -1701,7 +1701,9 @@ def _concept_errors(audit: Audit, unit: Unit, name: str, row: dict[str, Any],
         elif _opening_heading(cells[0].source) != row["heading"].lstrip("#").strip():
             errors.append(f"cell {row['cell']!r} does not open with the heading {row['heading']!r}")
         if name in unit.sessions:
-            expected = lesson[unit.sessions[name]] if unit.sessions[name] < len(lesson) else None
+            # Session N is the notebook numbered N; an unnumbered count would shift past a bridge (00-).
+            prefix = f"lessons/{unit.sessions[name]:02d}-"
+            expected = next((path for path in lesson if path.startswith(prefix)), None)
             if notebook != expected:
                 errors.append(f"the manifest's concept_sessions puts it in session "
                               f"{unit.sessions[name]} ({expected}), not {notebook}")
