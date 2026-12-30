@@ -175,7 +175,6 @@ from __future__ import annotations
 import ast
 import builtins
 import contextlib
-import io
 import json
 import keyword
 import os
@@ -185,7 +184,6 @@ import signal
 import subprocess
 import sys
 import tempfile
-import tokenize
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -196,6 +194,7 @@ from typing import Any
 
 import yaml
 
+from tools.aio import case_program
 from tools.aio.audit_curriculum import (
     InventoryError,
     _canonical_json,
@@ -205,6 +204,15 @@ from tools.aio.audit_curriculum import (
     _sha256,
     notebook_record,
 )
+from tools.aio.case_program import DEFINITIONS as _DEFS
+from tools.aio.case_program import FUNCTIONS as _FUNCTIONS
+from tools.aio.case_program import Slot, assigned_values, slots_of
+from tools.aio.case_program import bindings as _bindings
+from tools.aio.case_program import is_placeholder as _is_placeholder
+from tools.aio.case_program import loaded_names as _loads
+from tools.aio.case_program import start_line as _start
+from tools.aio.case_program import target_names as _targets
+from tools.aio.case_program import without_magics as _without_magics
 from tools.aio.model import Report
 from tools.aio.site_export import COMMENT_LINE, MC_TYPES, mc_key
 from tools.guard import _AIO_IGNORED_FILES, aio_tracked_path_failures
@@ -262,41 +270,16 @@ def read_cells(path: Path) -> list[Cell]:
         raise AuditError(f"{path}: cannot read notebook: {exc}") from exc
 
 
-_MAGIC = re.compile(r"^\s*[%!]")
-_CAPTURE = re.compile(r"^(\s*[\w, ]+=\s*)([!%].*)$")  # `files = !ls`
 _RUN = re.compile(r"^\s*(?:%run|!\s*python3?)\s+(\S+\.py)\b")
 _SHELL = re.compile(r"^\s*(?:!|%%?(?:bash|sh|script|system|sx|python\d?|pypy|perl|ruby|writefile)\b)")
-_SHELL_CELL = re.compile(r"^\s*%%(?!time\b|timeit\b|capture\b|prun\b)")
-
-
-def _without_magics(source: str) -> tuple[str, list[str]]:
-    """A cell's Python with its IPython magics blanked, and the magic lines."""
-    try:
-        ast.parse(source)
-        return source, []  # `!ls` inside a string is no magic
-    except SyntaxError:
-        pass
-    lines = source.splitlines()
-    first = next((line for line in lines if line.strip()), "")
-    if _SHELL_CELL.match(first):
-        return "", [first]  # the rest of the cell is not Python
-    magics = []
-    for number, line in enumerate(lines):
-        if _MAGIC.match(line):
-            magics.append(line)
-            lines[number] = ""
-        elif captured := _CAPTURE.match(line):
-            magics.append(captured[2])
-            lines[number] = captured[1] + "None"
-    return "\n".join(lines), magics
 
 
 def parse_code(source: str) -> ast.Module:
     """A code cell's tree; IPython magic lines read as blank."""
     try:
-        return ast.parse(_without_magics(source)[0])
-    except SyntaxError as exc:
-        raise AuditError(f"code cell does not parse: {exc}") from exc
+        return case_program.parse_code(source)
+    except case_program.CaseError as exc:
+        raise AuditError(str(exc)) from exc
 
 
 def _code(cells: Iterable[Cell]) -> list[str]:
@@ -1044,88 +1027,10 @@ def _names_file(text: str, relative: str) -> bool:
 
 # --- slots, inputs, names and functions ---------------------------------------------------------
 
-_MARKER = re.compile(r"YOUR CODE|write (?:your|the required) implementation", re.IGNORECASE)
-_DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
-_FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 _SPAN = re.compile(r"```.*?```|``.+?``|`[^`\n]+(?:\n(?!\s*\n)[^`\n]+)*`", re.DOTALL)
 _BOLD = re.compile(r"\*\*([^*\n]+)\*\*")
 _IDENTIFIER = re.compile(r"[^\W\d]\w*")
 _CALL_FORM = re.compile(r"(?<![\w.])([^\W\d]\w*)\(")
-
-
-@dataclass(frozen=True)
-class Slot:
-    cell: int
-    line: int  # where the enclosing top-level statement starts
-    style: str  # marker | ellipsis | not-implemented | differs
-    name: str  # the slot's target names or function; "" for a comment alone
-
-
-def _is_ellipsis(node: ast.expr | None) -> bool:
-    if isinstance(node, (ast.Tuple, ast.List)):
-        return bool(node.elts) and all(_is_ellipsis(item) for item in node.elts)
-    return isinstance(node, ast.Constant) and node.value is ...
-
-
-def _stub_style(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str | None:
-    body = node.body[1:] if ast.get_docstring(node) is not None else node.body
-    if len(body) != 1:
-        return None
-    if isinstance(body[0], ast.Expr) and _is_ellipsis(body[0].value):
-        return "ellipsis"
-    if isinstance(body[0], ast.Raise) and body[0].exc is not None:
-        raised = body[0].exc.func if isinstance(body[0].exc, ast.Call) else body[0].exc
-        if isinstance(raised, ast.Name) and raised.id == "NotImplementedError":
-            return "not-implemented"
-    return None
-
-
-def _targets(node: ast.stmt) -> list[str] | None:
-    """The names a simple assignment binds (`X, y = …` binds two), or None."""
-    if isinstance(node, ast.Assign) and len(node.targets) == 1:
-        target = node.targets[0]
-    elif isinstance(node, ast.AnnAssign) and node.value is not None:
-        target = node.target
-    else:
-        return None
-    parts = target.elts if isinstance(target, (ast.Tuple, ast.List)) else [target]
-    return [part.id for part in parts] if all(isinstance(p, ast.Name) for p in parts) else None
-
-
-def _start(node: ast.stmt) -> int:
-    return min([node.lineno, *(item.lineno for item in getattr(node, "decorator_list", []))])
-
-
-def _qualified(node: ast.stmt, line: int, prefix: str = "") -> str:
-    """The innermost function (else class) of a definition that holds `line`: `Model.fit`."""
-    name = prefix + node.name
-    for child in node.body:
-        if isinstance(child, _DEFS) and _start(child) <= line <= child.end_lineno:
-            return _qualified(child, line, name + ".")
-    return name
-
-
-def _bindings(node: ast.AST) -> Counter[str]:
-    """The names a statement binds in its own scope, with their counts."""
-    found: Counter[str] = Counter()
-    if isinstance(node, _DEFS):
-        return Counter([node.name])
-    if isinstance(node, (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
-        return found
-    if isinstance(node, (ast.Import, ast.ImportFrom)):
-        return Counter(alias.asname or alias.name.split(".")[0] for alias in node.names)
-    if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-        found[node.id] += 1
-    if isinstance(node, ast.ExceptHandler) and node.name:
-        found[node.name] += 1
-    for child in ast.iter_child_nodes(node):
-        found += _bindings(child)
-    return found
-
-
-def _loads(node: ast.AST) -> set[str]:
-    return {item.id for item in ast.walk(node)
-            if isinstance(item, ast.Name) and isinstance(item.ctx, ast.Load)}
 
 
 @dataclass
@@ -1140,60 +1045,6 @@ class Shape:
     notes: list[str]
 
 
-def _is_placeholder(node: ast.expr) -> bool:
-    """A lone constant, or a value that holds a blank (`...`, `None`, `"?"`, `""`)."""
-    return isinstance(node, ast.Constant) or any(
-        isinstance(part, ast.Constant) and (part.value is None or part.value in (..., "?", ""))
-        for part in ast.walk(node))
-
-
-def _markers(source: str) -> Iterator[int]:
-    try:
-        for token in tokenize.generate_tokens(io.StringIO(source).readline):
-            if token.type == tokenize.COMMENT and _MARKER.search(token.string):
-                yield token.start[0]
-    except (tokenize.TokenError, IndentationError, SyntaxError):
-        for number, line in enumerate(source.splitlines(), 1):
-            if "#" in line and _MARKER.search(line.split("#", 1)[1]):
-                yield number
-
-
-def _slots_of(index: int, source: str, body: list[ast.stmt],
-              solution: dict[str, list[tuple[list[str], str]]]) -> list[Slot]:
-    found: list[Slot] = []
-
-    def add(line: int, style: str) -> None:
-        owner = next((node for node in body if _start(node) <= line <= node.end_lineno), None)
-        name = ""
-        if isinstance(owner, _DEFS):
-            name = _qualified(owner, line)
-        elif owner is not None:
-            name = ", ".join(_targets(owner) or [])
-        found.append(Slot(index, _start(owner) if owner else line, style, name))
-
-    for top in body:
-        for node in ast.walk(top):
-            if isinstance(node, _FUNCTIONS) and (style := _stub_style(node)):
-                add(node.lineno, style)
-            elif isinstance(node, (ast.Assign, ast.AnnAssign)) and _is_ellipsis(node.value):
-                add(node.lineno, "ellipsis")
-        if isinstance(top, ast.Expr) and _is_ellipsis(top.value):
-            add(top.lineno, "ellipsis")
-        names = _targets(top)
-        if names and not _is_ellipsis(top.value):
-            entry = (names, ast.dump(top.value))
-            bound = [item for name in names for item in solution.get(name, [])]
-            if bound and entry not in bound:
-                add(top.lineno, "differs")
-    for line in _markers(source):
-        add(line, "marker")
-    unique: dict[tuple, Slot] = {}
-    for slot in found:
-        # A named slot counts once; comments alone are one slot per line.
-        unique.setdefault((slot.name,) if slot.name else ("", slot.line), slot)
-    return sorted(unique.values(), key=lambda slot: (slot.line, slot.name))
-
-
 def shape(statement: list[Cell], solution: list[Cell], written: Iterable[str] = ()) -> Shape:
     """The computed `slots`, `inputs`, `derived`, `names`, `functions` and `notes` of an item.
 
@@ -1205,13 +1056,9 @@ def shape(statement: list[Cell], solution: list[Cell], written: Iterable[str] = 
     given = [(index, node) for index, _source, body in blocks for node in body]
     solved = [node for source in _code(solution) for node in parse_code(source).body]
 
-    assigned: dict[str, list[tuple[list[str], str]]] = {}
-    for node in solved:
-        names = _targets(node)
-        for name in names or []:
-            assigned.setdefault(name, []).append((names, ast.dump(node.value)))
+    assigned = assigned_values(solved)
     slots = [slot for index, source, body in blocks
-             for slot in _slots_of(index, source, body, assigned)]
+             for slot in slots_of(index, source, body, assigned)]
     first = min(((slot.cell, slot.line) for slot in slots), default=None)
     open_at = {(slot.cell, slot.line) for slot in slots}
 
