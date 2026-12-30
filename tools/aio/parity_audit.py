@@ -13,14 +13,51 @@ goes to the git-ignored `build/parity-audit/<book>.yaml`.
     py4kids-tools aio --book aio-ml parity-audit --accept F1-p03 finish the review of an item
     py4kids-tools aio --book aio-ml parity-audit --observe       run the `code` solutions; private report
 
-`--write` and `--accept` rewrite the whole file, so YAML comments are lost and two sessions must not
-edit one working copy at the same time.
+    py4kids-tools aio --book aio-ml parity-audit --check-fragment FILE    check one batch's rows
+    py4kids-tools aio --book aio-ml parity-audit --import FILE [FILE...]  merge and accept batches
+
+`--write`, `--accept` and `--import` rewrite the whole file, so YAML comments are lost and two
+sessions must not edit one working copy at the same time. Reviews done in parallel use fragments.
 
 Reviewer's guide
 ================
 
 Only `code` items and concepts have reviewed fields. An item's set (A, B or C) is in its unit's
-`manifest.yaml`. Fill the fields below the computed ones, then run `--accept <item>`.
+`manifest.yaml`. Write the reviewed fields in a fragment, or in the table below the computed fields
+and then run `--accept <item>`.
+
+**A fragment** is a YAML file of one batch's rows: `items` and `concepts`, either of which may be
+absent. A row has the item's `id` or the concept's id under `concept`, and reviewed fields only: no
+computed field, `reviewed` or `answers_digest`. Keep it in the git-ignored `build/parity-audit/`.
+Quote a cell id that looks like a number (`"66348183"`).
+
+    items:
+    - id: F1-p03
+      form: program
+      vary: [a, b]
+      sets: 10
+      answers:
+      - {what: gaps, place: part, observe: gaps, under: substituted}
+      - {what: close_count, place: checklist}
+    - id: C1-p21
+      form: self
+      fallback: The answers are labels.
+      answers:
+      - {what: project_types, place: self}
+    concepts:
+    - concept: broadcasting
+      notebook: lessons/02-broadcasting-and-vectorization.ipynb
+      cell: "3f0c11d2"
+      heading: 1. Broadcasting
+      tryit: program
+      task: Centre each column of a table with one subtraction.
+
+`--check-fragment` applies the table's rules to those rows alone and writes nothing. `--import`
+refuses every file, and writes nothing, when a row is unknown, repeated (in one file or two) or of a
+kind that takes no review. Otherwise each row replaces the reviewed fields of the table's row; an
+item without errors is accepted, and the errors of the others are listed and fail the command.
+
+The computed `notes` of a row warn about given code that the solution writes differently.
 
 **Item fields**
 
@@ -130,7 +167,7 @@ from tools.aio.audit_curriculum import (
 )
 from tools.aio.model import Report
 from tools.aio.site_export import COMMENT_LINE, MC_TYPES, mc_key
-from tools.guard import aio_tracked_path_failures
+from tools.guard import _AIO_IGNORED_FILES, aio_tracked_path_failures
 
 NAME = "parity-audit"
 AUDIT_PATH = Path("curriculum/parity-audit.yaml")
@@ -147,7 +184,7 @@ CONSTRUCTS = frozenset({"for", "while", "comprehension"})
 PART_FLAGS = ("predicate", "enumerable", "invariant", "scalar")
 
 COMPUTED_ITEM = ("id", "fingerprint", "kind", "answer", "unsupported", "not_runnable", "packages",
-                 "files", "slots", "inputs", "derived", "names", "functions")
+                 "files", "slots", "inputs", "derived", "names", "functions", "notes")
 REVIEWED_ITEM = ("reviewed", "form", "fallback", "note", "vary", "sets", "single_set", "answers",
                  "answers_digest", "forbid")
 REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
@@ -183,6 +220,7 @@ def read_cells(path: Path) -> list[Cell]:
 
 
 _MAGIC = re.compile(r"^\s*[%!]")
+_RUN = re.compile(r"^\s*(?:%run|!\s*python3?)\s+(\S+\.py)\b")
 _SHELL = re.compile(r"^\s*(?:!|%%?(?:bash|sh|script|system|sx)\b)")
 
 
@@ -217,6 +255,7 @@ class Facts:
     files: set[str] = field(default_factory=set)  # tracked files, relative to the book
     missing: set[str] = field(default_factory=set)  # reads that name no tracked file
     launches: set[str] = field(default_factory=set)
+    written: set[str] = field(default_factory=set)  # files this program itself writes before any read
 
     def merge(self, other: Facts) -> None:
         for name in ("packages", "files", "missing", "launches"):
@@ -238,7 +277,12 @@ _DOWNLOAD = re.compile(
     r"^(?:sklearn\.datasets\.fetch_\w+|urllib\.request\.\w+|requests\.\w+|http\.client\.\w+"
     r"|socket\.\w+)$")
 _LOCATION = "importlib.util.spec_from_file_location"
+_SOMEWHERE = "<unresolved>"  # a folder the audit cannot resolve, before a name that it can
 _UNNAMED = "a file whose path the audit cannot resolve"
+
+
+_WRITE_ARGUMENT = re.compile(r"^numpy\.(?:save|savetxt|savez|savez_compressed)$")
+Position = tuple[int, int, int]  # program part (cell), line, column
 
 
 class _Program:
@@ -248,6 +292,8 @@ class _Program:
         self.base = base
         self.file = file
         self.nodes = [node for tree in trees for node in ast.walk(tree)]
+        self.trees = trees
+        self.part = {id(node): number for number, tree in enumerate(trees) for node in ast.walk(tree)}
         self.aliases: dict[str, str] = {}
         self.imports: set[str] = set()
         self.values: dict[str, list[ast.expr]] = {}
@@ -339,7 +385,8 @@ class _Program:
         if isinstance(node, (ast.GeneratorExp, ast.ListComp)):
             return each(node.elt)
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-            return {os.path.join(a, b) for a in each(node.left) for b in each(node.right)}
+            return {os.path.join(a, b) for a in each(node.left) or {_SOMEWHERE}
+                    for b in each(node.right)}
         if isinstance(node, ast.Attribute) and node.attr == "parent":
             return {os.path.dirname(path) for path in each(node.value)}
         if (isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute)
@@ -355,7 +402,10 @@ class _Program:
         if name in ("pathlib.Path", "pathlib.PurePath", "os.path.join"):
             found = {""}
             for argument in node.args:
-                found = {os.path.join(a, b) for a in found for b in each(argument)}
+                found = {os.path.join(a, b) for a in found
+                         for b in each(argument) or {_SOMEWHERE}}
+            if any(path.endswith(_SOMEWHERE) for path in found):
+                return set()
             return found if node.args else {"."}
         if name == "os.path.dirname" and node.args:
             return {os.path.dirname(path) for path in each(node.args[0])}
@@ -387,8 +437,36 @@ class _Program:
             isinstance(item, ast.Call)
             and self.callee(item.func) in ("io.StringIO", "io.BytesIO") for item in candidates)
 
-    def reads(self) -> Iterator[set[str]]:
-        """Each file read's possible paths; an empty set is a path the audit cannot resolve."""
+    def _at(self, node: ast.expr) -> Position:
+        return self.part[id(node)], node.lineno, node.col_offset
+
+    def writes(self, *, functions: bool = False) -> Iterator[tuple[Position, set[str]]]:
+        """Each file the program writes. Not in `functions` by default: they may never be called."""
+        inside = set() if functions else {
+            id(part) for node in self.nodes if isinstance(node, (*_FUNCTIONS, ast.Lambda))
+            for part in ast.walk(node)}
+        for node in self.nodes:
+            if not isinstance(node, ast.Call) or id(node) in inside:
+                continue
+            name = self.callee(node.func)
+            method = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+            keywords = {kw.arg: kw.value for kw in node.keywords}
+            first = node.args[0] if node.args else next(
+                (keywords[key] for key in ("file", "path_or_buf", "path", "fname") if key in keywords),
+                None)
+            if name in _OPENERS:
+                target = first if _writes(node.args[1:2], keywords) else None
+            elif _WRITE_ARGUMENT.match(name) or (name.startswith("?") and method.startswith("to_")):
+                target = first
+            elif method in ("write_text", "write_bytes") or (
+                    name.startswith("?") and method == "open" and _writes(node.args[:1], keywords)):
+                target = node.func.value
+            else:
+                continue
+            yield self._at(node), self.paths(target)
+
+    def reads(self) -> Iterator[tuple[Position, set[str]]]:
+        """Each file read's place and possible paths; no path is one the audit cannot resolve."""
         for node in self.nodes:
             if not isinstance(node, ast.Call):
                 continue
@@ -400,17 +478,17 @@ class _Program:
                  if key in keywords), None)
             if name in _OPENERS:
                 if not _writes(node.args[1:2], keywords):
-                    yield self.paths(first)
+                    yield self._at(node), self.paths(first)
             elif _FILE_ARGUMENT.match(name):
                 if not self._in_memory(first):
-                    yield self.paths(first)
+                    yield self._at(node), self.paths(first)
             elif name == _LOCATION:
-                yield self.paths(node.args[1] if len(node.args) > 1 else keywords.get("location"))
+                yield self._at(node), self.paths(node.args[1] if len(node.args) > 1 else keywords.get("location"))
             elif name.startswith("?") and (method in _READ_METHODS or (
                     method == "open" and not _writes(node.args[:1], keywords))):
-                yield self.paths(node.func.value)
+                yield self._at(node), self.paths(node.func.value)
             elif _DOWNLOAD.match(name):
-                yield {name}
+                yield self._at(node), {name}
 
     def facts(self) -> Facts:
         result = Facts()
@@ -486,20 +564,43 @@ class Tree:
             elif module := self._module(name, self.home(relative)):
                 own.packages.discard(name)
                 modules.add(module)
-        for candidates in program.reads():
-            located = {self._relative(path.parent, item) for item in candidates}
+        reads = [(place, {self._relative(path.parent, item) for item in candidates})
+                 for place, candidates in program.reads()]
+        first_write: dict[str, Position] = {}
+        for place, candidates in program.writes():
+            # A path the audit cannot narrow to one is not known to be written.
+            if len(candidates) == 1:
+                name = self._relative(path.parent, *candidates)
+                first_write[name] = min(place, first_write.get(name, place))
+        own.written = {name for name, written in first_write.items()
+                       if all(written < place for place, located in reads if name in located)}
+        for _place, located in reads:
+            if located and located <= own.written:
+                continue
             known = located & self.tracked
             own.files |= known
             if not known:
                 own.missing |= located or {_UNNAMED}
+        ran = {self._relative(path.parent, name) for source in sources
+               for line in source.splitlines() for name in _RUN.findall(line)}
+        own.files |= ran & self.tracked
+        own.missing |= ran - self.tracked
         modules |= {name for name in own.files if name.endswith(".py")}
         result.merge(own)
+        result.written |= own.written
         result.files |= modules
         for module in sorted(modules):
             result.merge(self.facts(module))
         return result
 
     def _relative(self, base: Path, item: str) -> str:
+        if _SOMEWHERE in item:
+            # The name is known and the folder is not: the unit's one tracked file of that name.
+            home = self.home(base.relative_to(self.root).as_posix() + "/")
+            tail = "/" + item.rsplit(_SOMEWHERE + "/", 1)[-1]
+            named = [path for path in self.tracked if path.startswith(home + "/")
+                     and path.endswith(tail)]
+            return named[0] if len(named) == 1 else _UNNAMED
         located = os.path.normpath(os.path.join(base, item))
         prefix = str(self.root) + os.sep
         return Path(located[len(prefix):]).as_posix() if located.startswith(prefix) else item
@@ -513,26 +614,55 @@ def _is_solution(relative: str) -> bool:
     return "/solutions/" in relative or "solution" in name or name == "rubric.md"
 
 
-def shipping_inventory(tree: Tree) -> list[str]:
-    """The data files the site mounts (aio-005), relative to the book.
+_HIDDEN_DATA = tuple(sorted(name for name in _AIO_IGNORED_FILES if "data" in name.split("/")))
+HELD_OUT = "it can regenerate a hidden or held-out set"
+UNUSED = "no lesson, statement notebook or shipped helper module imports or runs it"
+
+
+_HELD_OUT_WORDS = re.compile(r"held[-_ ]?(?:out|back)|hidden", re.IGNORECASE)
+
+
+def regenerates_hidden_set(root: Path, relative: str) -> bool:
+    """Whether a script can write a hidden or held-out set.
+
+    It names a hidden data file of the guard's list, or it writes files and speaks of held-out rows.
+    A helper that only reads its unit's stored split writes nothing, so it may ship.
+    """
+    path = root / relative
+    if path.suffix != ".py" or not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8")
+    if any(_names_file(text, name) for name in _HIDDEN_DATA):
+        return True
+    program = _Program([parse_code(text)], path.parent, path)
+    return bool(_HELD_OUT_WORDS.search(text)) and any(True for _ in program.writes(functions=True))
+
+
+def shipping_inventory(tree: Tree) -> tuple[list[str], list[dict[str, str]]]:
+    """The data files the site mounts (aio-005), relative to the book, and the scripts it does not.
 
     The tracked files under a unit's or mock test's `data/`, less those the guard keeps local-only
-    or hidden, less those that only a solution reads. A student notebook reads a file when its code
-    does, or when its text names it.
+    or hidden, those that only a solution reads, and those a notebook writes itself. A student
+    notebook reads a file when its code does, or when its text names it. A Python file ships only
+    when student code imports or runs it, and never when it can regenerate a hidden set.
     """
     book = tree.root.name
     data = {path for path in tree.tracked
             if path.startswith(("units/", "mocktests/")) and "data" in path.split("/")[2:-1]
             and not aio_tracked_path_failures([f"{book}/{path}"], [book])}
+    held_out = {path for path in data if regenerates_hidden_set(tree.root, path)}
     by_home: dict[str, list[str]] = {}
     for path in tree.tracked:
         by_home.setdefault(tree.home(path), []).append(path)
     solution_reads: set[str] = set()
     student_reads: set[str] = set()
+    written: set[str] = set()
     for home in sorted({tree.home(path) for path in data}):
         for path in sorted(by_home[home]):
             if not path.endswith((".ipynb", ".md")) or path.endswith("/ERRATA.md"):
                 continue
+            if path.endswith(".ipynb"):
+                written |= tree.facts(path).written
             if _is_solution(path):
                 if path.endswith(".ipynb"):
                     solution_reads |= tree.facts(path).files
@@ -542,12 +672,13 @@ def shipping_inventory(tree: Tree) -> list[str]:
                 text = "\n".join(cell.source for cell in read_cells(tree.root / path))
             else:
                 text = (tree.root / path).read_text(encoding="utf-8")
-            for item in data:
-                if tree.home(item) == home and _names_file(text, item):
-                    student_reads.add(item)
-                    if item.endswith(".py"):
-                        student_reads |= tree.facts(item).files
-    return sorted(data - (solution_reads - student_reads))
+            student_reads |= {item for item in data if not item.endswith(".py")
+                              and tree.home(item) == home and _names_file(text, item)}
+    scripts = {path for path in data if path.endswith(".py")}
+    excluded = [{"file": path, "reason": HELD_OUT if path in held_out else UNUSED}
+                for path in sorted(scripts) if path in held_out or path not in student_reads]
+    dropped = {row["file"] for row in excluded} | (solution_reads - student_reads) | written
+    return sorted(data - dropped), excluded
 
 
 def _names_file(text: str, relative: str) -> bool:
@@ -649,6 +780,14 @@ class Shape:
     derived: list[str]
     names: list[str]
     functions: list[str]
+    notes: list[str]
+
+
+def _is_placeholder(node: ast.expr) -> bool:
+    """A lone constant, or a value that holds a blank (`...`, `None`, `"?"`, `""`)."""
+    return isinstance(node, ast.Constant) or any(
+        isinstance(part, ast.Constant) and (part.value is None or part.value in (..., "?", ""))
+        for part in ast.walk(node))
 
 
 def _markers(source: str) -> Iterator[int]:
@@ -782,8 +921,17 @@ def shape(statement: list[Cell], solution: list[Cell]) -> Shape:
             continue
         names_found += [name for name in candidates
                         if name in in_solution and name not in fixed | imported | definitions]
+    differing = {(slot.cell, slot.name) for slot in slots if slot.style == "differs"}
+    notes = [f"`{', '.join(names)}` is given, but the solution writes it differently: it counts as "
+             "a slot, not an input" for index, node in given
+             if (names := _targets(node)) and (index, ", ".join(names)) in differing
+             and not _is_placeholder(node.value)]
+    solved_definitions = {node.name: ast.dump(node) for node in solved if isinstance(node, _DEFS)}
+    notes += [f"`{node.name}` is given, but the solution's copy of it differs"
+              for index, node in given if isinstance(node, _DEFS) and not is_open(index, node)
+              and solved_definitions.get(node.name, ast.dump(node)) != ast.dump(node)]
     return Shape(slots, inputs, derived, list(dict.fromkeys(names_found)),
-                 list(dict.fromkeys(functions)))
+                 list(dict.fromkeys(functions)), notes)
 
 
 def _stub_names(bodies: list[list[ast.stmt]]) -> set[str]:
@@ -1127,6 +1275,7 @@ class Audit:
     book: str
     root: Path
     inventory: list[str]
+    excluded: list[dict[str, str]]
     units: list[Unit]
 
     @property
@@ -1150,6 +1299,9 @@ def _compute_item(tree: Tree, unit: str, raw: dict[str, Any], shipped: set[str])
     facts = Facts()
     facts.merge(tree.facts(statement))
     facts.merge(tree.facts(solution))
+    # The statement may read what the student's own code writes first, as the solution shows.
+    facts.files -= tree.facts(solution).written
+    facts.missing -= tree.facts(solution).written
     unsupported = sorted(facts.packages - SUPPORTED)
     reasons = [f"launches {name}" for name in sorted(facts.launches)]
     shown = "\n".join(cell.source for cell in cells)
@@ -1194,6 +1346,7 @@ def _compute_item(tree: Tree, unit: str, raw: dict[str, Any], shipped: set[str])
         "derived": found.derived,
         "names": found.names,
         "functions": found.functions,
+        "notes": found.notes,
     }
     row.update({key: value for key, value in computed.items() if value})
     return Item(row["id"], set_, [str(name) for name in raw.get("concepts") or []], statement,
@@ -1203,7 +1356,7 @@ def _compute_item(tree: Tree, unit: str, raw: dict[str, Any], shipped: set[str])
 def compute(root: Path) -> Audit:
     """The computed half of a book's table, from its tracked files alone."""
     tree = Tree(root)
-    inventory = shipping_inventory(tree)
+    inventory, excluded = shipping_inventory(tree)
     units = []
     for path in sorted(tree.root.glob("units/*/manifest.yaml")):
         relative = path.relative_to(tree.root).as_posix()
@@ -1214,7 +1367,7 @@ def compute(root: Path) -> Audit:
         units.append(Unit(str(manifest["unit"]), folder,
                           [str(name) for name in manifest.get("concepts_taught") or []],
                           dict(manifest.get("concept_sessions") or {}), items))
-    return Audit(tree.root.name, tree.root, inventory, units)
+    return Audit(tree.root.name, tree.root, inventory, excluded, units)
 
 
 # --- the file -----------------------------------------------------------------------------------
@@ -1260,6 +1413,11 @@ def render(table: dict[str, Any]) -> str:
     return HEADER + yaml.dump(styled, Dumper=_Dumper, allow_unicode=True, sort_keys=False, width=110)
 
 
+def save_table(root: Path, table: dict[str, Any]) -> None:
+    (root / AUDIT_PATH).parent.mkdir(parents=True, exist_ok=True)
+    (root / AUDIT_PATH).write_text(render(table), encoding="utf-8")
+
+
 def load_table(root: Path) -> dict[str, Any] | None:
     path = root / AUDIT_PATH
     if not path.is_file():
@@ -1288,7 +1446,7 @@ def merged(audit: Audit, old: dict[str, Any] | None) -> tuple[dict[str, Any], li
     items = {name: row for _unit, name, row in _rows(old, "items", "id")}
     concepts = {name: row for _unit, name, row in _rows(old, "concepts", "concept")}
     table = {"parity_audit_version": VERSION, "book": audit.book,
-             "shipping_inventory": audit.inventory, "units": []}
+             "shipping_inventory": audit.inventory, "shipping_excluded": audit.excluded, "units": []}
     for unit in audit.units:
         kept_concepts = [{"concept": name, **{key: value for key, value
                                               in concepts.pop(name, {}).items() if key != "concept"}}
@@ -1526,7 +1684,8 @@ def _concept_errors(audit: Audit, unit: Unit, name: str, row: dict[str, Any],
     if len(absent) == len(required):
         return [*errors, f"not reviewed: add {', '.join(required)}"]
     if absent:
-        return [*errors, f"missing or not text: {', '.join(absent)}"]
+        return [*errors, f"missing or not text: {', '.join(absent)}"
+                + (" (quote a cell id that looks like a number)" if "cell" in absent else "")]
 
     lesson = ordered_lesson(audit.root / unit.folder)
     notebook = row["notebook"]
@@ -1579,6 +1738,12 @@ def audit_errors(audit: Audit, table: dict[str, Any] | None) -> list[str]:
         errors.append(f"the head must say parity_audit_version: {VERSION} and book: {audit.book}")
     if table.get("shipping_inventory") != audit.inventory:
         errors.append("shipping_inventory differs from the tracked data files: run --write")
+    if table.get("shipping_excluded") != audit.excluded:
+        errors.append("shipping_excluded differs from the tracked data files: run --write")
+    listed = table.get("shipping_inventory")
+    errors += [f"shipping_inventory lists {path}, which must never ship: {HELD_OUT}"
+               for path in dict.fromkeys([*audit.inventory, *(listed if isinstance(listed, list) else [])])
+               if regenerates_hidden_set(audit.root, str(path))]
     for key, name, expected in (
             ("items", "id", [(unit.id, item.id) for unit in audit.units for item in unit.items]),
             ("concepts", "concept",
@@ -1636,23 +1801,139 @@ def accept(audit: Audit, table: dict[str, Any] | None, item_id: str) -> list[str
     return []
 
 
+# --- fragments: the reviewed fields of one batch ------------------------------------------------
+
+
+class _StrictLoader(yaml.SafeLoader):
+    """A loader that refuses a repeated key instead of keeping the last one."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict:
+        keys = [self.construct_object(key, deep=True) for key, _value in node.value]
+        if repeated := [key for key, count in Counter(map(str, keys)).items() if count > 1]:
+            raise yaml.YAMLError(f"line {node.start_mark.line + 1}: repeated key {repeated[0]!r}")
+        return super().construct_mapping(node, deep)
+
+
+def _fragment_rows(audit: Audit, paths: Iterable[str | Path]
+                   ) -> tuple[dict[str, dict], dict[str, dict], list[str]]:
+    """The item rows and concept rows of some fragments, and what makes them unusable."""
+    items: dict[str, dict] = {}
+    concepts: dict[str, dict] = {}
+    errors: list[str] = []
+    known_items = audit.items
+    known_concepts = {name for unit in audit.units for name in unit.concepts}
+    for path in paths:
+        try:
+            raw = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_StrictLoader)
+        except (OSError, UnicodeError, yaml.YAMLError) as exc:
+            errors.append(f"{path}: cannot read fragment: {exc}")
+            continue
+        if not isinstance(raw, dict) or not raw or not set(raw) <= {"items", "concepts"}:
+            errors.append(f"{path}: a fragment has `items` and `concepts`, and nothing else")
+            continue
+        for section, key, found, known, allowed in (
+                ("items", "id", items, set(known_items),
+                 set(REVIEWED_ITEM) - {"reviewed", "answers_digest"}),
+                ("concepts", "concept", concepts, known_concepts, set(REVIEWED_CONCEPT))):
+            rows = raw.get(section) or []
+            if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+                errors.append(f"{path}: `{section}` must be a list of rows")
+                continue
+            for row in rows:
+                name = row.get(key)
+                if not isinstance(name, str) or name not in known:
+                    errors.append(f"{path}: unknown {key} {name!r} in `{section}`")
+                    continue
+                if name in found:
+                    errors.append(f"{path}: duplicate {key} {name!r} in `{section}`")
+                    continue
+                fields = {field: value for field, value in row.items() if field != key}
+                found[name] = fields
+                if extra := sorted(str(field) for field in set(fields) - allowed):
+                    errors.append(f"{path}: {name}: not a reviewed field: {', '.join(extra)}")
+                if section == "items" and known_items[name].row["kind"] != "code":
+                    errors.append(f"{path}: {name}: a `{known_items[name].row['kind']}` item takes "
+                                  "no review")
+    return items, concepts, errors
+
+
+def _overlay(audit: Audit, table: dict[str, Any] | None, items: dict[str, dict],
+             concepts: dict[str, dict]) -> dict[str, Any]:
+    """The table with a fragment's rows in place of their reviewed fields."""
+    result, _notes = merged(audit, table)
+    for unit in result["units"]:
+        unit["concepts"] = [{"concept": row["concept"], **concepts[row["concept"]]}
+                            if row["concept"] in concepts else row for row in unit["concepts"]]
+        unit["items"] = [{**audit.items[row["id"]].row, **items[row["id"]]}
+                         if row["id"] in items else row for row in unit["items"]]
+    return result
+
+
+def _fragment_errors(audit: Audit, table: dict[str, Any], items: Iterable[str],
+                     concepts: Iterable[str]) -> dict[str, list[str]]:
+    """The errors of the named rows of an overlaid table, by row."""
+    rows = {name: row for _unit, name, row in _rows(table, "items", "id")}
+    found = {name: [f"{name}: {error}" for error in item_errors(audit.items[name], rows[name])]
+             for name in items}
+    wanted = set(concepts)
+    for unit, written in zip(audit.units, table["units"], strict=True):
+        taught = {row["concept"]: row for row in written["concepts"]}
+        for name in unit.concepts:
+            if name in wanted:
+                found[f"concept {name}"] = [
+                    f"concept {name} ({unit.id}): {error}"
+                    for error in _concept_errors(audit, unit, name, taught[name], taught)]
+    return found
+
+
+def check_fragment(audit: Audit, table: dict[str, Any] | None, path: str | Path) -> Report:
+    """`--check-fragment`: the table's rules for one fragment's rows; writes nothing."""
+    items, concepts, errors = _fragment_rows(audit, [path])
+    if not errors:
+        found = _fragment_errors(audit, _overlay(audit, table, items, concepts), items, concepts)
+        errors = [error for rows in found.values() for error in rows]
+    return Report(NAME, not errors, errors,
+                  notes=[f"{path}: {len(items)} items, {len(concepts)} concepts"])
+
+
+def import_fragments(audit: Audit, table: dict[str, Any] | None, paths: list[str | Path]
+                     ) -> tuple[dict[str, Any] | None, Report]:
+    """`--import`: the merged table (None when a fragment is unusable), and the report."""
+    items, concepts, errors = _fragment_rows(audit, paths)
+    if errors:
+        return None, Report(NAME, False, errors, notes=["nothing was imported"])
+    result = _overlay(audit, table, items, concepts)
+    found = _fragment_errors(audit, result, items, concepts)
+    accepted = [name for name in items if not found[name] and not accept(audit, result, name)]
+    errors = [error for rows in found.values() for error in rows]
+    return result, Report(NAME, not errors, errors, notes=[
+        f"imported {len(items)} items and {len(concepts)} concepts; accepted {len(accepted)} items"])
+
+
 def check_parity_audit(root: str | Path, *, write: bool = False, observe: bool = False,
-                       accept_item: str | None = None) -> Report:
-    """The command: check by default, or `--write`, `--observe` or `--accept <item>`."""
+                       accept_item: str | None = None, fragment: str | Path | None = None,
+                       import_files: list[str | Path] | None = None) -> Report:
+    """The command: check by default, or one of its options (see the module's docstring)."""
     root = Path(root).resolve()
     try:
         audit = compute(root)
         table = load_table(root)
         if write:
             table, notes = merged(audit, table)
-            (root / AUDIT_PATH).parent.mkdir(parents=True, exist_ok=True)
-            (root / AUDIT_PATH).write_text(render(table), encoding="utf-8")
+            save_table(root, table)
             return Report(NAME, True, notes=[*notes, f"wrote {AUDIT_PATH}", summary(audit)])
+        if fragment is not None:
+            return check_fragment(audit, table, fragment)
+        if import_files:
+            table, report = import_fragments(audit, table, import_files)
+            if table is not None:
+                save_table(root, table)
+            return report
         if accept_item is not None:
             errors = accept(audit, table, accept_item)
             if not errors:
                 table, _notes = merged(audit, table)
-                (root / AUDIT_PATH).write_text(render(table), encoding="utf-8")
+                save_table(root, table)
             return Report(NAME, not errors, errors, notes=[] if errors else [f"accepted {accept_item}"])
         if observe:
             path = write_observations(audit, table)

@@ -111,6 +111,14 @@ def main(argv: list[str] | None = None) -> int:
             action.add_argument(
                 "--accept", metavar="ITEM", help="record that the review of one item is finished",
             )
+            action.add_argument(
+                "--check-fragment", metavar="FILE",
+                help="check the reviewed rows in one fragment; writes nothing",
+            )
+            action.add_argument(
+                "--import", metavar="FILE", nargs="+", dest="import_files",
+                help="merge fragments into the table; accept every item that has no error",
+            )
         if name == "overlap-scan":
             # py4kids aio-001 Phase D: the overlap gates' fail-closed modes.
             command_parser.add_argument(
@@ -149,8 +157,10 @@ def main(argv: list[str] | None = None) -> int:
         except KeyError as exc:
             print(f"ERROR book-selection: {exc}", file=sys.stderr)
             return 1
-    if args.command == "parity-audit" and args.accept and args.all_books:
-        print("ERROR parity-audit: --accept needs --book", file=sys.stderr)
+    if args.command == "parity-audit" and args.all_books and (
+            args.accept or args.check_fragment or args.import_files):
+        print("ERROR parity-audit: --accept, --check-fragment and --import need --book",
+              file=sys.stderr)
         return 1
     if args.command == "new-mocktest":
         if args.all_books:
@@ -200,7 +210,8 @@ def main(argv: list[str] | None = None) -> int:
                 )
             elif args.command == "parity-audit":
                 report = check(
-                    book.root, write=args.write, observe=args.observe, accept_item=args.accept
+                    book.root, write=args.write, observe=args.observe, accept_item=args.accept,
+                    fragment=args.check_fragment, import_files=args.import_files,
                 )
             elif args.command == "answerkey-check":
                 report = check(book.root, book_number=book.number)

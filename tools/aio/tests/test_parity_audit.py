@@ -282,6 +282,9 @@ CSV = "units/01-F1-alpha/data/train.csv"
     "import numpy as np\ndef load(path):\n    return np.loadtxt(path)\nd = load('../data/train.csv')",
     ("from pathlib import Path\np = next(q for q in (Path('data/train.csv'), "
      "Path('../data/train.csv')) if q.exists())\nd = p.read_text()"),
+    # The mock tests' search for their data folder: the folder is unknown, the file name is not.
+    ("from pathlib import Path\ndef find():\n    for p in Path.cwd().parents:\n        return p\n"
+     "DATA_DIR = find()\nd = (DATA_DIR / 'train.csv').read_text()"),
 ])
 def test_a_shipped_file_is_found_however_its_path_is_built(tmp_path, read) -> None:
     row = one(tmp_path, [(CODE, f"{read}\nx = ...")], [(CODE, f"{read}\nx = 1")], files={CSV: "a\n1\n"})
@@ -289,6 +292,7 @@ def test_a_shipped_file_is_found_however_its_path_is_built(tmp_path, read) -> No
 
 
 @pytest.mark.parametrize("read", [
+    "from pathlib import Path\nd = (Path(input()) / 'missing.csv').read_text()",
     "d = open('missing.csv')", "d = open(input())", "d = open('/etc/hosts')",
     "from sklearn.datasets import fetch_openml\nd = fetch_openml('mnist')",
 ])
@@ -300,6 +304,108 @@ def test_writing_and_in_memory_text_are_not_file_reads(tmp_path) -> None:
     source = ("import io\nimport pandas as pd\nt = pd.read_csv(io.StringIO('a'))\n"
               "open('out.txt', 'w').write('x')\nx = {}")
     assert code_row(tmp_path, source.format("..."), source.format("1"))["kind"] == "code"
+
+
+WRITES = {
+    "to_csv": "import pandas as pd\npd.DataFrame({'a': [1]}).to_csv('out.csv', index=False)",
+    "open": "with open('out.csv', 'w') as handle:\n    handle.write('a')",
+    "path": "from pathlib import Path\nPath('out.csv').write_text('a')",
+    "numpy": "import numpy as np\nnp.savetxt('out.csv', np.ones(2))",
+}
+
+
+@pytest.mark.parametrize("write", WRITES.values(), ids=WRITES)
+def test_a_file_the_program_writes_first_is_runnable(tmp_path, write) -> None:
+    """C11 p15: the student's code writes the file that the given code then reads."""
+    read = "import pandas as pd\nsaved = pd.read_csv('out.csv')"
+    row = one(tmp_path, [(CODE, "# YOUR CODE HERE"), (CODE, read)], [(CODE, write), (CODE, read)])
+    assert row["kind"] == "code" and "not_runnable" not in row and "files" not in row
+
+
+@pytest.mark.parametrize("cells", [
+    ["d = open('out.csv').read()", WRITES["open"]],  # read first
+    ["def save():\n    " + WRITES["open"].replace("\n", "\n    "), "d = open('out.csv').read()"],
+    [WRITES["open"].replace("out", "other"), "d = open('out.csv').read()"],
+])
+def test_a_write_that_does_not_come_first_does_not_count(tmp_path, cells) -> None:
+    row = one(tmp_path, [(CODE, "x = ...")], [(CODE, cell) for cell in cells])
+    assert row["kind"] == "not-runnable"
+
+
+def test_a_file_a_program_writes_never_ships(tmp_path) -> None:
+    write = "open('../data/train.csv', 'w').write('a')\n"
+    read = "d = open('../data/train.csv').read()\n"
+    item = {"type": "drill", "set": "A", "statement": [(CODE, "# YOUR CODE HERE\n" + read)],
+            "solution": [(CODE, write + read)]}
+    audit = pa.compute(make_book(tmp_path, {"F1-p01": item}, {CSV: "a\n"}))
+    assert audit.inventory == []
+    assert audit.items["F1-p01"].row["kind"] == "code"
+    assert "files" not in audit.items["F1-p01"].row
+
+
+GENERATOR = "units/01-F1-alpha/data/make_train.py"
+HELD_OUT = "import sys\nif '--with-test' in sys.argv:\n    open('heldout.csv', 'w').write('1')\n"
+
+
+def test_a_generator_ships_only_when_student_code_imports_or_runs_it(tmp_path) -> None:
+    def audit(name: str, statement: str, prose: str = "Data.", solution: str = "x = 1") -> pa.Audit:
+        item = {"type": "drill", "set": "A", "statement": [(MD, prose), (CODE, statement)],
+                "solution": [(CODE, solution)]}
+        return pa.compute(make_book(tmp_path / name, {"F1-p01": item}, {
+            GENERATOR: "ROWS = 3\n", CSV: "a\n",
+            "units/01-F1-alpha/data/helper.py": "import make_train\n"}))
+
+    load = ("import importlib.util\n"
+            "s = importlib.util.spec_from_file_location('m', '../data/make_train.py')\n")
+    for name, statement in (("import", "import make_train\nx = ..."), ("load", load + "x = ..."),
+                            ("run", "%run ../data/make_train.py\nx = ..."),
+                            ("helper", "import helper\nx = ...")):
+        assert GENERATOR in audit(name, statement).inventory, name
+    unused = {"file": GENERATOR, "reason": pa.UNUSED}
+    for name, found in (("named", audit("named", "x = ...", "`make_train.py` wrote the data.")),
+                        ("solved", audit("solved", "x = ...", solution="import make_train\nx = 1"))):
+        assert found.inventory == [CSV], name
+        assert unused in found.excluded, name
+
+
+WRITES_SPLIT = ("def main(path):\n    rows = {'heldout': [1]}\n    path.write_text(str(rows))\n")
+READS_SPLIT = "HELDOUT_IDS = (1, 2)  # the stored held-out rows\n"
+
+
+@pytest.mark.parametrize(("text", "never"), [
+    (HELD_OUT, True), (WRITES_SPLIT, True), (READS_SPLIT, False),
+    ("open('../data/x.csv', 'w').write('1')\n", False),
+])
+def test_what_can_regenerate_a_hidden_set(tmp_path, text, never) -> None:
+    path = tmp_path / "make.py"
+    path.write_text(text, encoding="utf-8")
+    assert pa.regenerates_hidden_set(tmp_path, "make.py") is never
+
+
+def test_the_books_grading_generators_are_listed_as_never_shipped() -> None:
+    held = {row["file"].rsplit("/", 1)[-1] for book in ("aio-ml", "aio-dl")
+            for row in pa.compute(ROOT / book).excluded if row["reason"] == pa.HELD_OUT}
+    assert held == {"gen_p09.py", "make_dataset.py", "gen_r2_001.py"}
+
+
+@pytest.mark.parametrize("text", [HELD_OUT, WRITES_SPLIT])
+def test_a_generator_of_a_hidden_set_never_ships(tmp_path, text) -> None:
+    item = {**SELF, "statement": [(CODE, "import make_train\n# YOUR CODE HERE")]}
+    book = make_book(tmp_path, {**ITEMS, "F1-p03": item}, {GENERATOR: text})
+    audit = pa.compute(book)
+    assert audit.inventory == []
+    assert audit.excluded == [{"file": GENERATOR, "reason": pa.HELD_OUT}]
+    assert audit.items["F1-p03"].row["kind"] == "not-runnable"
+
+
+def test_the_check_fails_when_a_generator_of_a_hidden_set_is_listed(tmp_path) -> None:
+    table = Table(make_book(tmp_path, files={GENERATOR: HELD_OUT}))
+    assert table.errors() == []
+    table.table["shipping_inventory"] = [GENERATOR]
+    assert any("must never ship" in error for error in table.errors())
+    # Even if the computed inventory agreed with it.
+    table.audit.inventory = [GENERATOR]
+    only(table.errors(), f"shipping_inventory lists {GENERATOR}, which must never ship")
 
 
 def test_a_tracked_permitted_csv_that_only_a_solution_reads_does_not_ship(tmp_path) -> None:
@@ -419,6 +525,17 @@ def test_names_are_what_the_statement_prints_and_leaves_open(tmp_path) -> None:
                    prose="Set `shown`, **bold** and **`b1, b2`** from `a`. The hidden helper is yours.")
     assert row["names"] == ["shown", "b1", "b2", "bold", "x"]
     assert "hidden_helper" not in str(row)
+
+
+def test_given_code_that_the_solution_writes_differently_is_noted(tmp_path) -> None:
+    given = "import numpy as np\nM = np.array([1.0, 2.0])\ndef helper(v):\n    return v\n"
+    solved = ("import numpy as np\nM = np.array([1.0, 2.0], dtype=float)\n"
+              "def helper(v):\n    return v + 0\n")
+    row = code_row(tmp_path / "a", given + "x = ...\nk = {1: '?'}", solved + "x = 1\nk = {1: 'a'}")
+    assert len(row["notes"]) == 2
+    assert "`M` is given" in row["notes"][0] and "`helper` is given" in row["notes"][1]
+    assert "dtype" not in str(row["notes"])
+    assert "notes" not in code_row(tmp_path / "b", given + "x = ...", given + "x = 1")
 
 
 def test_a_solution_only_function_is_found_by_its_call_form(tmp_path) -> None:
@@ -785,6 +902,115 @@ def test_a_dropped_row_is_reported(table: Table) -> None:
     assert "F1-p99" not in pa.render(fresh)
 
 
+# --- fragments ----------------------------------------------------------------------------------
+
+
+def fragment(path: Path, items: tuple[str, ...] = (), concepts: tuple[str, ...] = (), **extra) -> Path:
+    write_yaml(path, {"items": [{"id": name, **copy.deepcopy(REVIEWS[name])} for name in items],
+                      "concepts": [{"concept": name, **CONCEPTS[name]} for name in concepts], **extra})
+    return path
+
+
+def edit(path: Path, section: str, row: int, **changes) -> Path:
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    raw[section][row].update(changes)
+    write_yaml(path, raw)
+    return path
+
+
+def test_fragments_are_checked_alone_then_merged_and_accepted(tmp_path) -> None:
+    book = make_book(tmp_path)
+    pa.check_parity_audit(book, write=True)
+    before = (book / pa.AUDIT_PATH).read_bytes()
+    one_ = fragment(tmp_path / "1.yaml", ("F1-p01",), ("alpha-idea",))
+    two = fragment(tmp_path / "2.yaml", ("F1-p02", "F1-p03"), ("beta-idea", "gamma-idea"))
+    for path in (one_, two):
+        report = pa.check_parity_audit(book, fragment=path)
+        assert report.ok, report.errors
+    assert (book / pa.AUDIT_PATH).read_bytes() == before  # a check writes nothing
+
+    report = pa.check_parity_audit(book, import_files=[one_, two])
+    assert report.ok, report.errors
+    assert report.notes == ["imported 3 items and 3 concepts; accepted 3 items"]
+    assert pa.check_parity_audit(book).ok
+
+
+def test_import_accepts_only_items_without_errors(tmp_path) -> None:
+    book = make_book(tmp_path)
+    path = fragment(tmp_path / "1.yaml", ("F1-p01", "F1-p02"), ("alpha-idea",))
+    edit(path, "items", 0, sets=1)
+    edit(path, "concepts", 0, cell="nope")
+    checked = pa.check_parity_audit(book, fragment=path)
+    assert len(checked.errors) == 2
+    imported = pa.check_parity_audit(book, import_files=[path])
+    assert not imported.ok and imported.errors == checked.errors
+    rows = {row["id"]: row for row in pa.load_table(book)["units"][0]["items"]}
+    assert "answers_digest" not in rows["F1-p01"] and rows["F1-p01"]["sets"] == 1
+    assert "answers_digest" in rows["F1-p02"]
+
+
+def test_an_import_replaces_a_row_and_keeps_the_others(tmp_path) -> None:
+    book = make_book(tmp_path)
+    pa.check_parity_audit(book, import_files=[fragment(tmp_path / "1.yaml", ("F1-p01", "F1-p02"))])
+    path = edit(fragment(tmp_path / "2.yaml", ("F1-p01",)), "items", 0, sets=7)
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    del raw["items"][0]["forbid"]
+    write_yaml(path, raw)
+    assert pa.check_parity_audit(book, import_files=[path]).ok
+    rows = {row["id"]: row for row in pa.load_table(book)["units"][0]["items"]}
+    assert rows["F1-p01"]["sets"] == 7 and "forbid" not in rows["F1-p01"]
+    assert rows["F1-p02"]["sets"] == 10 and "answers_digest" in rows["F1-p02"]
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("items: [{id: F1-p99, form: self}]", "unknown id 'F1-p99'"),
+    ("concepts: [{concept: delta, tryit: answer}]", "unknown concept 'delta'"),
+    ("items: [{form: self}]", "unknown id None"),
+    ("items: [{id: F1-p03, form: self}, {id: F1-p03, form: self}]", "duplicate id 'F1-p03'"),
+    ("concepts: [{concept: beta-idea}, {concept: beta-idea}]", "duplicate concept 'beta-idea'"),
+    ("items: [{id: F1-p03, form: self, form: program}]", "repeated key 'form'"),
+    ("items: [{id: F1-p04, form: self}]", "a `mc` item takes no review"),
+    ("items: [{id: F1-p03, kind: code}]", "not a reviewed field: kind"),
+    ("items: [{id: F1-p03, answers_digest: x, reviewed: y}]",
+     "not a reviewed field: answers_digest, reviewed"),
+    ("rows: []", "`items` and `concepts`, and nothing else"),
+    ("items: {F1-p03: {form: self}}", "`items` must be a list of rows"),
+    ("items: [", "cannot read fragment"),
+])
+def test_an_unusable_fragment_imports_nothing(tmp_path, text, expected) -> None:
+    book = make_book(tmp_path)
+    good = fragment(tmp_path / "good.yaml", ("F1-p01",))
+    bad = tmp_path / "bad.yaml"
+    bad.write_text(text, encoding="utf-8")
+    only(pa.check_parity_audit(book, fragment=bad).errors, expected)
+    only(pa.check_parity_audit(book, import_files=[good, bad]).errors, expected)
+    assert not (book / pa.AUDIT_PATH).exists()
+
+
+def test_one_id_in_two_fragments_fails(tmp_path) -> None:
+    book = make_book(tmp_path)
+    paths = [fragment(tmp_path / f"{n}.yaml", ("F1-p01",), ("alpha-idea",)) for n in (1, 2)]
+    errors = pa.check_parity_audit(book, import_files=paths).errors
+    assert len(errors) == 2 and all("duplicate" in error and "2.yaml" in error for error in errors)
+    assert not (book / pa.AUDIT_PATH).exists()
+
+
+def test_a_leak_in_a_fragment_is_found(tmp_path) -> None:
+    path = edit(fragment(tmp_path / "1.yaml", ("F1-p01",)), "items", 0, note="it is 0.10345")
+    only(pa.check_parity_audit(make_book(tmp_path), fragment=path).errors, "leak in note")
+
+
+def test_the_documented_fragment_has_the_right_shape(tmp_path) -> None:
+    lines = pa.__doc__.split("\n    items:\n", 1)[1].split("\n\n", 1)[0].splitlines()
+    raw = yaml.safe_load("items:\n" + "\n".join(line[4:] for line in lines))
+    assert set(raw) == {"items", "concepts"}
+    for row in raw["items"]:
+        assert set(row) <= {"id", *pa.REVIEWED_ITEM}
+        for number, answer in enumerate(row["answers"]):
+            assert pa._answer_errors(number, answer, row["form"]) == []
+    assert all(set(row) <= {"concept", *pa.REVIEWED_CONCEPT} for row in raw["concepts"])
+
+
 def _registered(book: Path) -> Path:
     """The structure `py4kids-tools aio` requires of a registered book."""
     write_yaml(book.parent / "books.yaml", {"books_version": 2, "books": [
@@ -817,6 +1043,11 @@ def test_the_real_command_line(tmp_path) -> None:
     assert checked.stderr.count("not reviewed") == 6 and "FAIL parity-audit" in checked.stderr
     assert run("--accept", "F1-p01").returncode == 1
     assert run("--write", "--observe").returncode == 2  # one action at a time
+    path = str(fragment(tmp_path / "1.yaml", tuple(REVIEWS), tuple(CONCEPTS)))
+    assert run("--check-fragment", path).returncode == 0
+    imported = run("--import", path)
+    assert imported.returncode == 0, imported.stderr
+    assert run().returncode == 0
     assert "parity-audit" in SUBCOMMANDS
 
 
