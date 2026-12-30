@@ -9925,7 +9925,9 @@ units:
         X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) and np.allclose(final_scaler.scale_, X.loc[:,
         list(selected_features)].to_numpy().std(axis=0)) and np.allclose(final_knn._fit_X, (X.loc[:, list(selected_features)].to_numpy()
         - X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) / X.loc[:, list(selected_features)].to_numpy().std(axis=0))
-        and np.array_equal(final_knn.classes_[final_knn._y], y)', under: substituted, predicate: true}
+        and np.array_equal(final_knn.classes_[final_knn._y], y) and [final_knn.weights, final_knn.metric, final_knn.p]
+        == [KNeighborsClassifier().weights, KNeighborsClassifier().metric, KNeighborsClassifier().p]', under: substituted,
+      predicate: true}
     - {what: predict_labels, place: part, observe: 'predict_labels(probe).index.equals(probe.index) and np.array_equal(predict_labels(probe).to_numpy(),
         direct_probe_predictions)', under: substituted, predicate: true}
     - {what: 'run_submission, two equal runs that match the notebook', place: part, observe: 'run_a[0].equals(run_b[0])
@@ -9954,7 +9956,7 @@ units:
     - {what: 'the bans that Check cannot see: no supervised model but kNN, only the three pinned moves, the held-back
         split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
     reviewed: 315cf74bc18c40eb
-    review_digest: 5529932a10ccc5c9
+    review_digest: 3a1c47ae78b012d7
   - id: C11-p18
     fingerprint: 84facdc4c298a4b2
     kind: code
@@ -10011,7 +10013,9 @@ units:
     - {what: 'final_model, fitted on all 600 scaled rows and on their labels', place: part, observe: 'int(final_scaler.n_samples_seen_)
         == len(X) and final_knn.n_neighbors == _grader_selected_k and np.allclose(final_scaler.mean_, X.to_numpy().mean(axis=0))
         and np.allclose(final_knn._fit_X, (X.to_numpy() - X.to_numpy().mean(axis=0)) / X.to_numpy().std(axis=0))
-        and np.array_equal(final_knn.classes_[final_knn._y], y)', under: printed, predicate: true}
+        and np.array_equal(final_knn.classes_[final_knn._y], y) and [final_knn.weights, final_knn.metric, final_knn.p]
+        == [KNeighborsClassifier().weights, KNeighborsClassifier().metric, KNeighborsClassifier().p] and np.allclose(final_scaler.scale_,
+        X.to_numpy().std(axis=0))', under: printed, predicate: true}
     - {what: predict_labels, place: part, observe: 'predict_labels(probe).index.equals(probe.index) and np.array_equal(predict_labels(probe).to_numpy(),
         direct_probe_predictions)', under: printed, predicate: true}
     - {what: 'p18_audit.csv, its schema, row order and submitted types', place: part, observe: 'list(saved_audit.columns)
@@ -10038,7 +10042,7 @@ units:
     - {what: 'the bans that Check cannot see: no supervised model but kNN, no undeclared or unbounded search, the
         held-back split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
     reviewed: 84facdc4c298a4b2
-    review_digest: cd8c5591bb1ae2f5
+    review_digest: 2c54fae76f1dc705
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
