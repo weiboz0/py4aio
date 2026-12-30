@@ -31,6 +31,11 @@ Reviewed text is a person's, and in Sets B and C the leak rule compares it with 
 `--write`, `--accept` and `--import` rewrite the whole file, so YAML comments are lost and two
 sessions must not edit one working copy at the same time. Reviews done in parallel use fragments.
 
+`--observe` refuses a table that does not pass its check. It runs each notebook in a disposable copy of
+its unit's folder, never in the working tree, and kills the run's whole process group at the end. It is
+not a sandbox, and needs none: the solutions are this repository's own reviewed code, which
+`ci-local.sh` already executes.
+
 Reviewer's guide
 ================
 
@@ -64,10 +69,11 @@ Quote a cell id that looks like a number (`"66348183"`).
       tryit: program
       task: Centre each column of a table with one subtraction.
 
-`--check-fragment` applies the table's rules to those rows alone and writes nothing. `--import`
-refuses every file, and writes nothing, when a row is unknown, repeated (in one file or two) or of a
-kind that takes no review. Otherwise each row replaces the reviewed fields of the table's row; an
-item without errors is accepted, and the errors of the others are listed and fail the command.
+`--check-fragment` applies the table's rules to those rows alone and writes nothing. `--import` applies
+the same rules to every row of every file first. If any row fails (a leak, an unknown or repeated row,
+a kind that takes no review, or any other rule), it lists the errors, writes nothing and exits 1: a bad
+row never reaches the public table. Otherwise each row replaces the reviewed fields of the table's row,
+and every item is accepted.
 
 The computed `notes` of a row warn about given code that the solution writes differently.
 
@@ -164,13 +170,17 @@ from __future__ import annotations
 
 import ast
 import builtins
+import contextlib
 import io
 import json
 import keyword
 import os
 import re
+import shutil
+import signal
 import subprocess
 import sys
+import tempfile
 import tokenize
 from collections import Counter
 from collections.abc import Iterable, Iterator
@@ -213,6 +223,8 @@ COMPUTED_ITEM = ("id", "fingerprint", "kind", "answer", "unsupported", "not_runn
                  "files", "slots", "inputs", "derived", "names", "functions", "notes")
 REVIEWED_ITEM = ("reviewed", "form", "fallback", "note", "vary", "sets", "single_set", "answers",
                  "forbid", "review_digest")
+TABLE_KEYS = ("parity_audit_version", "book", "shipping_inventory", "shipping_excluded", "units")
+UNIT_KEYS = ("unit", "concepts", "items")
 ACCEPTANCE = ("reviewed", "review_digest")  # what `--accept` writes
 REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
 ANSWER_KEYS = ("what", "place", "observe", "under", *PART_FLAGS, "strict", "raises")
@@ -247,20 +259,40 @@ def read_cells(path: Path) -> list[Cell]:
 
 
 _MAGIC = re.compile(r"^\s*[%!]")
+_CAPTURE = re.compile(r"^(\s*[\w, ]+=\s*)([!%].*)$")  # `files = !ls`
 _RUN = re.compile(r"^\s*(?:%run|!\s*python3?)\s+(\S+\.py)\b")
 _SHELL = re.compile(r"^\s*(?:!|%%?(?:bash|sh|script|system|sx)\b)")
+_SHELL_CELL = re.compile(r"^\s*%%(?!time\b|timeit\b|capture\b|prun\b)")
+
+
+def _without_magics(source: str) -> tuple[str, list[str]]:
+    """A cell's Python with its IPython magics blanked, and the magic lines."""
+    try:
+        ast.parse(source)
+        return source, []  # `!ls` inside a string is no magic
+    except SyntaxError:
+        pass
+    lines = source.splitlines()
+    first = next((line for line in lines if line.strip()), "")
+    if _SHELL_CELL.match(first):
+        return "", [first]  # the rest of the cell is not Python
+    magics = []
+    for number, line in enumerate(lines):
+        if _MAGIC.match(line):
+            magics.append(line)
+            lines[number] = ""
+        elif captured := _CAPTURE.match(line):
+            magics.append(captured[2])
+            lines[number] = captured[1] + "None"
+    return "\n".join(lines), magics
 
 
 def parse_code(source: str) -> ast.Module:
     """A code cell's tree; IPython magic lines read as blank."""
     try:
-        return ast.parse(source)
-    except SyntaxError as first:
-        lines = ["" if _MAGIC.match(line) else line for line in source.splitlines()]
-        try:
-            return ast.parse("\n".join(lines))
-        except SyntaxError:
-            raise AuditError(f"code cell does not parse: {first}") from first
+        return ast.parse(_without_magics(source)[0])
+    except SyntaxError as exc:
+        raise AuditError(f"code cell does not parse: {exc}") from exc
 
 
 def _code(cells: Iterable[Cell]) -> list[str]:
@@ -290,9 +322,20 @@ class Facts:
 
 
 _PROCESS_MODULES = frozenset({"subprocess", "multiprocessing", "pty"})
-_PROCESS_CALL = re.compile(
+_PROCESS_NAME = re.compile(
     r"^(?:os\.(?:system|popen|fork|forkpty|exec\w+|spawn\w+|posix_spawnp?)"
-    r"|asyncio\.create_subprocess_\w+|concurrent\.futures\.(?:process\.)?ProcessPoolExecutor)$")
+    r"|asyncio\.create_subprocess_\w+|concurrent\.futures\.(?:process\.)?ProcessPoolExecutor"
+    r"|(?:get_ipython|IPython\.get_ipython)\(\)\.(?:system|getoutput)\w*)$")
+_IMPORTERS = frozenset({"importlib.import_module", "__import__", "builtins.__import__"})
+_GETATTR = frozenset({"getattr", "builtins.getattr"})
+_EVALUATORS = frozenset({"eval", "exec", "builtins.eval", "builtins.exec"})
+_MAGIC_CALL = re.compile(r"^(?:get_ipython|IPython\.get_ipython)\(\)\.run_(?:line|cell)_magic$")
+_SHELL_MAGICS = frozenset({"bash", "sh", "script", "system", "sx", "!", "!!"})
+# Modules whose use the audit must be able to name, and the parts of `importlib` it understands.
+_GUARDED = ("os", "importlib", *sorted(_PROCESS_MODULES))
+_IMPORTLIB_PART = re.compile(
+    r"^importlib\.(?:import_module|reload|invalidate_caches|metadata\b.*|resources\b.*"
+    r"|util(?:\.(?:spec_from_file_location|module_from_spec|find_spec))?)$")
 _FILE_ARGUMENT = re.compile(  # calls whose first argument is a file to read
     r"^(?:pandas\.read_\w+|numpy\.(?:load|loadtxt|genfromtxt|fromfile|memmap)|joblib\.load"
     r"|matplotlib\.(?:pyplot|image)\.imread|runpy\.run_path|os\.(?:listdir|scandir|walk|open)"
@@ -309,7 +352,8 @@ _UNNAMED = "a file whose path the audit cannot resolve"
 
 
 _WRITE_ARGUMENT = re.compile(r"^numpy\.(?:save|savetxt|savez|savez_compressed)$")
-Position = tuple[int, int, int]  # program part (cell), line, column
+_WRITE_METHOD = re.compile(r"^to_(?:csv|json|parquet|pickle|excel|feather|hdf|html|latex|markdown"
+                           r"|orc|stata|xml|string)$")
 
 
 class _Program:
@@ -320,7 +364,19 @@ class _Program:
         self.file = file
         self.nodes = [node for tree in trees for node in ast.walk(tree)]
         self.trees = trees
-        self.part = {id(node): number for number, tree in enumerate(trees) for node in ast.walk(tree)}
+        self.frames: list[dict[str, set[str]]] = []  # the paths of a traced call's arguments
+        self.functions: dict[str, ast.AST] = {}  # top-level functions and classes
+        self.methods: dict[str, list[ast.AST]] = {}
+        for tree in trees:
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ClassDef):
+                    for child in node.body:
+                        if isinstance(child, _FUNCTIONS):
+                            self.methods.setdefault(child.name, []).append(child)
+        methods = {id(node) for found in self.methods.values() for node in found}
+        for node in self.nodes:
+            if isinstance(node, _DEFS) and id(node) not in methods:
+                self.functions[node.name] = node
         self.aliases: dict[str, str] = {}
         self.imports: set[str] = set()
         self.values: dict[str, list[ast.expr]] = {}
@@ -369,19 +425,43 @@ class _Program:
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             self.calls.setdefault(node.func.id, []).append(node)
 
-    def callee(self, node: ast.expr) -> str:
-        """The dotted name a call names, import aliases resolved; `?` for an unnamed receiver."""
+    def callee(self, node: ast.expr, seen: frozenset[str] = frozenset()) -> str:
+        """The dotted name of an expression, aliases and constant dynamic access resolved.
+
+        `?` starts the name of an object the audit does not know.
+        """
         parts: list[str] = []
         while isinstance(node, ast.Attribute):
             parts.append(node.attr)
             node = node.value
-        if not isinstance(node, ast.Name):
+        if isinstance(node, ast.Call):
+            root = self._dynamic(node, seen)
+        elif not isinstance(node, ast.Name):
             root = "?"
         elif node.id in self.aliases:
             root = self.aliases[node.id]
         else:
             root = f"?{node.id}" if parts else node.id
+            values = self.values.get(node.id, [])
+            if len(values) == 1 and node.id not in seen and node.id not in self.functions and (
+                    isinstance(values[0], (ast.Call, ast.Attribute, ast.Name))):
+                known = self.callee(values[0], seen | {node.id})
+                if known.split(".")[0] in (*_GUARDED, "sys", "get_ipython()"):
+                    root = known
         return ".".join([root, *reversed(parts)])
+
+    def _dynamic(self, node: ast.Call, seen: frozenset[str] = frozenset()) -> str:
+        """What a call gives, when it is a constant import or attribute access; else `?`."""
+        name = self.callee(node.func, seen)
+        constants = [part.value if isinstance(part, ast.Constant) else None for part in node.args]
+        if name in _IMPORTERS and node.args and isinstance(constants[0], str):
+            # `__import__("os.path")` gives `os`.
+            return constants[0] if name.startswith("importlib") else constants[0].split(".")[0]
+        if name in _GETATTR and len(node.args) > 1 and isinstance(constants[1], str):
+            return f"{self.callee(node.args[0], seen)}.{constants[1]}"
+        if name in ("get_ipython", "IPython.get_ipython"):
+            return "get_ipython()"
+        return "?"
 
     def paths(self, node: ast.expr | None, seen: frozenset[str] = frozenset()) -> set[str]:
         """Every path string `node` may be; empty when the audit cannot tell."""
@@ -395,6 +475,8 @@ class _Program:
                 return {str(self.file)}
             if node.id in seen:
                 return set()
+            if self.frames and node.id in self.frames[-1]:
+                return self.frames[-1][node.id]
             seen = seen | {node.id}
             found = each(*self.values.get(node.id, []))
             for function, number in self.parameters.get(node.id, []):
@@ -464,75 +546,144 @@ class _Program:
             isinstance(item, ast.Call)
             and self.callee(item.func) in ("io.StringIO", "io.BytesIO") for item in candidates)
 
-    def _at(self, node: ast.expr) -> Position:
-        return self.part[id(node)], node.lineno, node.col_offset
+    def _arguments(self, node: ast.Call, *names: str) -> ast.expr | None:
+        """A call's first argument, given by position or by one of these keywords."""
+        if node.args:
+            return node.args[0]
+        return next((kw.value for name in names for kw in node.keywords if kw.arg == name), None)
 
-    def writes(self, *, functions: bool = False) -> Iterator[tuple[Position, set[str]]]:
-        """Each file the program writes. Not in `functions` by default: they may never be called."""
-        inside = set() if functions else {
-            id(part) for node in self.nodes if isinstance(node, (*_FUNCTIONS, ast.Lambda))
-            for part in ast.walk(node)}
+    def write_target(self, node: ast.Call) -> ast.expr | None:
+        """The path a call writes to, or None when it writes no file."""
+        name = self.callee(node.func)
+        method = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+        keywords = {kw.arg: kw.value for kw in node.keywords}
+        first = self._arguments(node, "file", "path_or_buf", "path", "fname")
+        if name in _OPENERS:
+            return first if _writes(node.args[1:2], keywords) else None
+        if _WRITE_ARGUMENT.match(name) or (name.startswith("?") and _WRITE_METHOD.match(method)):
+            return first
+        if method in ("write_text", "write_bytes") or (
+                name.startswith("?") and method == "open" and _writes(node.args[:1], keywords)):
+            return node.func.value
+        return None
+
+    def reads_of(self, node: ast.Call) -> set[str] | None:
+        """The paths a call may read (empty: one the audit cannot resolve); None: it reads no file."""
+        name = self.callee(node.func)
+        method = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+        keywords = {kw.arg: kw.value for kw in node.keywords}
+        first = self._arguments(node, "file", "filepath_or_buffer", "fname", "path", "io")
+        if name in _OPENERS:
+            return None if _writes(node.args[1:2], keywords) else self.paths(first)
+        if _FILE_ARGUMENT.match(name):
+            return None if self._in_memory(first) else self.paths(first)
+        if name == _LOCATION:
+            return self.paths(node.args[1] if len(node.args) > 1 else keywords.get("location"))
+        if name.startswith("?") and (method in _READ_METHODS or (
+                method == "open" and not _writes(node.args[:1], keywords))):
+            return self.paths(node.func.value)
+        if _DOWNLOAD.match(name):
+            return {name}
+        return None
+
+    def reads(self) -> Iterator[set[str]]:
+        """The possible paths of every file read in the text, called or not."""
         for node in self.nodes:
-            if not isinstance(node, ast.Call) or id(node) in inside:
+            if isinstance(node, ast.Call) and (found := self.reads_of(node)) is not None:
+                yield found
+
+    @cached_property
+    def writes(self) -> bool:
+        """Whether any call in the text, called or not, writes a file."""
+        return any(isinstance(node, ast.Call) and self.write_target(node) is not None
+                   for node in self.nodes)
+
+    def loaded_file(self, name: str) -> set[str]:
+        """The file behind `m = module_from_spec(spec_from_file_location(…, file))`."""
+        for value in self.values.get(name, []):
+            if isinstance(value, ast.Call) and value.args and (
+                    self.callee(value.func) == "importlib.util.module_from_spec"):
+                spec = value.args[0]
+                calls = self.values.get(spec.id, []) if isinstance(spec, ast.Name) else [spec]
+                return {path for call in calls if isinstance(call, ast.Call)
+                        and self.callee(call.func) == _LOCATION for path in self.reads_of(call) or ()}
+        return set()
+
+    def _launches(self) -> Iterator[str]:
+        """The ways the program starts a process, or may start one that the audit cannot see."""
+        named: set[int] = set()  # module names whose use is spelled out: `os.path`, `getattr(os, "x")`
+        for node in self.nodes:
+            if isinstance(node, ast.Attribute):
+                named.add(id(node.value))
+            elif isinstance(node, ast.Call) and self.callee(node.func) in {*_GETATTR, "hasattr"} and (
+                    len(node.args) > 1 and isinstance(node.args[1], ast.Constant)):
+                named.add(id(node.args[0]))
+        for module in sorted(self.imports):
+            if module.split(".")[0] in _PROCESS_MODULES:
+                yield module.split(".")[0]
+        for name, target in sorted(self.aliases.items()):
+            if _PROCESS_NAME.match(target):
+                yield target
+            elif name == "*" and target.split(".")[0] in _GUARDED:
+                yield f"a process, perhaps: `from {target.removesuffix('.*')} import *`"
+        for node in self.nodes:
+            if isinstance(node, ast.Call):
+                yield from self._called_launch(node)
+            elif not isinstance(node, (ast.Attribute, ast.Name)) or not isinstance(node.ctx, ast.Load):
+                if isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Load) and (
+                        self.callee(node.value) == "sys.modules"):
+                    key = node.slice.value if isinstance(node.slice, ast.Constant) else None
+                    if key is None or str(key).split(".")[0] in _GUARDED:
+                        yield "a process, perhaps: a module taken from `sys.modules`"
                 continue
-            name = self.callee(node.func)
-            method = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            keywords = {kw.arg: kw.value for kw in node.keywords}
-            first = node.args[0] if node.args else next(
-                (keywords[key] for key in ("file", "path_or_buf", "path", "fname") if key in keywords),
-                None)
-            if name in _OPENERS:
-                target = first if _writes(node.args[1:2], keywords) else None
-            elif _WRITE_ARGUMENT.match(name) or (name.startswith("?") and method.startswith("to_")):
-                target = first
-            elif method in ("write_text", "write_bytes") or (
-                    name.startswith("?") and method == "open" and _writes(node.args[:1], keywords)):
-                target = node.func.value
+            name = self.callee(node)
+            if _PROCESS_NAME.match(name):
+                yield name
+            elif name in _GUARDED and id(node) not in named and not isinstance(node, ast.Call):
+                yield f"a process, perhaps: `{name}` used in a way the audit cannot follow"
+            elif name.startswith(tuple(f"{module}.__" for module in _GUARDED)) or (
+                    name.startswith("importlib.") and not _IMPORTLIB_PART.match(name)
+                    and id(node) not in named):
+                yield f"a process, perhaps: `{name}`, which the audit cannot follow"
+
+    def _called_launch(self, node: ast.Call) -> Iterator[str]:
+        name = self.callee(node.func)
+        first = self._arguments(node, "name", "source")
+        constant = first.value if isinstance(first, ast.Constant) else None
+        if name in _IMPORTERS:
+            if not isinstance(constant, str):
+                yield "a process, perhaps: an import whose module the audit cannot resolve"
+            elif constant.split(".")[0] in _PROCESS_MODULES:
+                yield constant.split(".")[0]
+        elif name in _GETATTR and len(node.args) > 1 and not isinstance(node.args[1], ast.Constant):
+            if (owner := self.callee(node.args[0])).split(".")[0] in _GUARDED:
+                yield f"a process, perhaps: an attribute of `{owner}` the audit cannot resolve"
+        elif name in _EVALUATORS:
+            tree = _parsed(constant) if isinstance(constant, str) else None
+            if tree is None:
+                yield f"a process, perhaps: `{name}` of code the audit cannot read"
             else:
-                continue
-            yield self._at(node), self.paths(target)
-
-    def reads(self) -> Iterator[tuple[Position, set[str]]]:
-        """Each file read's place and possible paths; no path is one the audit cannot resolve."""
-        for node in self.nodes:
-            if not isinstance(node, ast.Call):
-                continue
-            name = self.callee(node.func)
-            method = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            keywords = {kw.arg: kw.value for kw in node.keywords}
-            first = node.args[0] if node.args else next(
-                (keywords[key] for key in ("file", "filepath_or_buffer", "fname", "path", "io")
-                 if key in keywords), None)
-            if name in _OPENERS:
-                if not _writes(node.args[1:2], keywords):
-                    yield self._at(node), self.paths(first)
-            elif _FILE_ARGUMENT.match(name):
-                if not self._in_memory(first):
-                    yield self._at(node), self.paths(first)
-            elif name == _LOCATION:
-                yield self._at(node), self.paths(node.args[1] if len(node.args) > 1 else keywords.get("location"))
-            elif name.startswith("?") and (method in _READ_METHODS or (
-                    method == "open" and not _writes(node.args[:1], keywords))):
-                yield self._at(node), self.paths(node.func.value)
-            elif _DOWNLOAD.match(name):
-                yield self._at(node), {name}
+                yield from _Program([tree], self.base, self.file).facts().launches
+        elif _MAGIC_CALL.match(name) and (constant is None or constant in _SHELL_MAGICS):
+            yield "a shell command"
 
     def facts(self) -> Facts:
-        result = Facts()
-        for module in sorted(self.imports):
-            root = module.split(".")[0]
-            if root in _PROCESS_MODULES:
-                result.launches.add(root)
-            result.packages.add("matplotlib" if root == "mpl_toolkits" else root)
+        """What the text imports and launches; `Tree` adds the files."""
+        result = Facts(launches=set(self._launches()))
+        modules = set(self.imports)
         for node in self.nodes:
             if isinstance(node, ast.Call):
                 name = self.callee(node.func)
-                if _PROCESS_CALL.match(name):
-                    result.launches.add(name)
-                if name in ("importlib.import_module", "__import__") and node.args:
-                    target = node.args[0]
-                    dynamic = target.value if isinstance(target, ast.Constant) else "?"
-                    result.packages.add(str(dynamic).split(".")[0])
+                target = self._arguments(node, "name", "source")
+                if not isinstance(target, ast.Constant) or not isinstance(target.value, str):
+                    continue
+                if name in _IMPORTERS:
+                    modules.add(target.value)
+                elif name in _EVALUATORS and (tree := _parsed(target.value)) is not None:
+                    result.packages |= _Program([tree], self.base, self.file).facts().packages
+        for module in modules:
+            root = module.split(".")[0]
+            result.packages.add("matplotlib" if root == "mpl_toolkits" else root)
         return result
 
 
@@ -553,6 +704,8 @@ class Tree:
             raise AuditError(f"git ls-files failed in {self.root}: {listing.stderr.strip()}")
         self.tracked = {path for path in listing.stdout.split("\0") if path}
         self._facts: dict[str, Facts] = {}
+        self._programs: dict[str, _Program] = {}
+        self._own: dict[str, tuple[Facts, set[str]]] = {}
 
     def home(self, relative: str) -> str:
         """The unit or mock-test folder that owns a path: `units/01-F1-…`."""
@@ -565,25 +718,26 @@ class Tree:
                                                                       f"/{name}/__init__.py"))),
                     None)
 
-    def facts(self, relative: str) -> Facts:
-        """What a notebook or module (book-relative) imports, reads and launches, transitively."""
-        if relative in self._facts:
-            return self._facts[relative]
-        path = self.root / relative
-        # Registered first: two modules that read each other must not recurse for ever.
-        result = self._facts[relative] = Facts()
-        if path.suffix == ".py":
-            program = _Program([parse_code(path.read_text(encoding="utf-8"))], path.parent, path)
-            sources: list[str] = []
-        else:
-            sources = _code(read_cells(path))
+    def program(self, relative: str) -> _Program:
+        if relative not in self._programs:
+            path = self.root / relative
             try:
-                program = _Program([parse_code(source) for source in sources], path.parent)
+                sources = ([path.read_text(encoding="utf-8")] if path.suffix == ".py"
+                           else _code(read_cells(path)))
+                self._programs[relative] = _Program(
+                    [parse_code(source) for source in sources], path.parent,
+                    path if path.suffix == ".py" else None)
             except AuditError as exc:
                 raise AuditError(f"{relative}: {exc}") from exc
+        return self._programs[relative]
+
+    def _own_facts(self, relative: str) -> tuple[Facts, set[str]]:
+        """What one file's own text imports, reads and launches, and the unit's modules it uses."""
+        if relative in self._own:
+            return self._own[relative]
+        path = self.root / relative
+        program = self.program(relative)
         own = program.facts()
-        if any(_SHELL.match(line) for source in sources for line in source.splitlines()):
-            own.launches.add("a shell command")
         modules: set[str] = set()
         for name in sorted(own.packages):
             if name in sys.stdlib_module_names:
@@ -591,33 +745,44 @@ class Tree:
             elif module := self._module(name, self.home(relative)):
                 own.packages.discard(name)
                 modules.add(module)
-        reads = [(place, {self._relative(path.parent, item) for item in candidates})
-                 for place, candidates in program.reads()]
-        first_write: dict[str, Position] = {}
-        for place, candidates in program.writes():
-            # A path the audit cannot narrow to one is not known to be written.
-            if len(candidates) == 1:
-                name = self._relative(path.parent, *candidates)
-                first_write[name] = min(place, first_write.get(name, place))
-        own.written = {name for name, written in first_write.items()
-                       if all(written < place for place, located in reads if name in located)}
-        for _place, located in reads:
-            if located and located <= own.written:
-                continue
+        for candidates in program.reads():
+            located = {self._relative(path.parent, item) for item in candidates}
             known = located & self.tracked
             own.files |= known
             if not known:
                 own.missing |= located or {_UNNAMED}
-        ran = {self._relative(path.parent, name) for source in sources
-               for line in source.splitlines() for name in _RUN.findall(line)}
-        own.files |= ran & self.tracked
-        own.missing |= ran - self.tracked
+        if path.suffix != ".py":
+            magics = [line for source in _code(read_cells(path)) for line in _without_magics(source)[1]]
+            if any(_SHELL.match(line) for line in magics):
+                own.launches.add("a shell command")
+            ran = {self._relative(path.parent, name) for line in magics for name in _RUN.findall(line)}
+            own.files |= ran & self.tracked
+            own.missing |= ran - self.tracked
         modules |= {name for name in own.files if name.endswith(".py")}
-        result.merge(own)
-        result.written |= own.written
-        result.files |= modules
-        for module in sorted(modules):
-            result.merge(self.facts(module))
+        own.files |= modules
+        self._own[relative] = own, modules
+        return self._own[relative]
+
+    def facts(self, relative: str) -> Facts:
+        """What a notebook or module (book-relative) imports, reads and launches, transitively.
+
+        The union over every module it can reach, so modules that import each other are complete.
+        """
+        if relative in self._facts:
+            return self._facts[relative]
+        reached, pending = {relative}, [relative]
+        while pending:
+            for module in self._own_facts(pending.pop())[1] - reached:
+                reached.add(module)
+                pending.append(module)
+        result = Facts()
+        for name in sorted(reached):
+            result.merge(self._own_facts(name)[0])
+        if any(self.program(name).writes for name in reached):
+            result.written = _Trace(self, relative).written()
+            result.files -= result.written
+            result.missing -= result.written
+        self._facts[relative] = result
         return result
 
     def _relative(self, base: Path, item: str) -> str:
@@ -631,6 +796,165 @@ class Tree:
         located = os.path.normpath(os.path.join(base, item))
         prefix = str(self.root) + os.sep
         return Path(located[len(prefix):]).as_posix() if located.startswith(prefix) else item
+
+
+class _Trace:
+    """The file reads and writes of a program that runs, in order.
+
+    It follows each call of the program's own functions and methods, and of its unit's modules, with
+    the paths given as arguments. A function that is only passed on may run at any time, so its reads
+    count where it is named and its writes do not count.
+    """
+
+    def __init__(self, tree: Tree, relative: str):
+        self.tree = tree
+        self.relative = relative
+        self.home = tree.home(relative)
+        self.base = (tree.root / relative).parent
+        self.events: list[tuple[str, set[str]]] = []
+        self.running: list[int] = []
+        self.imported: set[str] = {relative}
+
+    def written(self) -> set[str]:
+        """The files the program writes before it reads them."""
+        program = self.tree.program(self.relative)
+        for tree in program.trees:
+            for statement in tree.body:
+                self._visit(program, statement, writes=True)
+        first: dict[str, int] = {}
+        read: dict[str, int] = {}
+        for number, (kind, paths) in enumerate(self.events):
+            # A write whose path the audit cannot narrow to one is not known to happen.
+            if kind == "read" or len(paths) == 1:
+                for path in paths:
+                    (read if kind == "read" else first).setdefault(path, number)
+        return {path for path, number in first.items() if number < read.get(path, number + 1)}
+
+    def _record(self, kind: str, paths: set[str]) -> None:
+        self.events.append((kind, {self.tree._relative(self.base, path) for path in paths}))
+
+    def _visit(self, program: _Program, node: ast.AST, *, writes: bool) -> None:
+        """Follow one node in execution order: operands before the call that uses them."""
+        if isinstance(node, _FUNCTIONS):
+            for part in [*node.decorator_list, *node.args.defaults, *node.args.kw_defaults]:
+                if part is not None:
+                    self._visit(program, part, writes=writes)
+            return
+        if isinstance(node, ast.Lambda):
+            self._visit(program, node.body, writes=False)
+            return
+        if isinstance(node, ast.If) and program.file is not None and any(
+                isinstance(part, ast.Name) and part.id == "__name__" for part in ast.walk(node.test)):
+            for part in node.orelse:  # an imported module is not `__main__`
+                self._visit(program, part, writes=writes)
+            return
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
+                     else [node.module or ""])
+            for name in names:
+                if module := self.tree._module(name.split(".")[0], self.home):
+                    self._import(module, writes=writes)
+            return
+        if isinstance(node, ast.Call):
+            self._call(program, node, writes=writes)
+            return
+        for child in ast.iter_child_nodes(node):
+            self._visit(program, child, writes=writes)
+        if isinstance(node, (ast.Name, ast.Attribute)) and isinstance(node.ctx, ast.Load):
+            for owner, function in self._functions(program, node):
+                self._run(owner, function, None, writes=False)
+
+    def _call(self, program: _Program, node: ast.Call, *, writes: bool) -> None:
+        if isinstance(node.func, ast.Attribute):
+            self._visit(program, node.func.value, writes=writes)
+        elif not isinstance(node.func, ast.Name):
+            self._visit(program, node.func, writes=writes)
+        for part in [*node.args, *(kw.value for kw in node.keywords)]:
+            self._visit(program, part, writes=writes)
+        if (found := program.reads_of(node)) is not None:
+            self._record("read", found)
+        if writes and (target := program.write_target(node)) is not None:
+            self._record("write", program.paths(target))
+        if isinstance(node.func, ast.Attribute) and node.func.attr == "exec_module" and node.args and (
+                isinstance(node.args[0], ast.Name)):
+            for path in program.loaded_file(node.args[0].id):
+                if (module := self.tree._relative(self.base, path)) in self.tree.tracked:
+                    self._import(module, writes=writes)
+        found_functions = self._functions(program, node.func)
+        for owner, function in found_functions:
+            # A method name that several classes share is not known to be any one of them.
+            self._run(owner, function, (program, node), writes=writes and len(found_functions) == 1)
+
+    def _import(self, module: str, *, writes: bool) -> None:
+        if module in self.imported:
+            return
+        self.imported.add(module)
+        program = self.tree.program(module)
+        program.frames.append({})
+        for tree in program.trees:
+            for statement in tree.body:
+                self._visit(program, statement, writes=writes)
+        program.frames.pop()
+
+    def _functions(self, program: _Program, node: ast.expr) -> list[tuple[_Program, ast.AST]]:
+        """The functions an expression names: the program's own, or those of its unit's modules."""
+        name = program.callee(node)
+        if isinstance(node, ast.Name) and node.id not in program.aliases:
+            values = program.values.get(node.id, [])
+            if node.id not in program.functions and len(values) == 1 and (
+                    isinstance(values[0], ast.Name) and values[0].id in program.functions):
+                name = values[0].id  # `put = save`
+            return [(program, program.functions[name])] if name in program.functions else []
+        root, _, rest = name.partition(".")
+        module = self.tree._module(root, self.home) if not root.startswith("?") else None
+        if module is None and root.startswith("?") and rest:
+            located = {self.tree._relative(self.base, path) for path in program.loaded_file(root[1:])}
+            module = next(iter(located & self.tree.tracked), None)
+        if module is not None:
+            other, last = self.tree.program(module), rest.rsplit(".", 1)[-1]
+            return [(other, other.functions[last])] if last in other.functions else []
+        if isinstance(node, ast.Attribute):
+            return [(program, found) for found in program.methods.get(node.attr, [])]
+        return []
+
+    def _run(self, program: _Program, function: ast.AST, call: tuple[_Program, ast.Call] | None, *,
+             writes: bool) -> None:
+        offset = 0
+        if isinstance(function, ast.ClassDef):
+            if call is None:
+                return
+            offset = 1
+            function = next((node for node in function.body if isinstance(node, _FUNCTIONS)
+                             and node.name == "__init__"), None)
+            if function is None:
+                return
+        elif any(function is node for node in program.methods.get(function.name, [])):
+            static = any(isinstance(node, ast.Name) and node.id == "staticmethod"
+                         for node in function.decorator_list)
+            offset = 0 if static else 1
+        if id(function) in self.running:
+            return
+        frame: dict[str, set[str]] = {}
+        if call is not None:
+            caller, node = call
+            positional = [*function.args.posonlyargs, *function.args.args]
+            defaults = dict(zip([part.arg for part in positional][::-1], function.args.defaults[::-1],
+                                strict=False))
+            defaults |= {part.arg: value for part, value in
+                         zip(function.args.kwonlyargs, function.args.kw_defaults, strict=True) if value}
+            frame = {part.arg: set() for part in [*positional, *function.args.kwonlyargs]}
+            frame |= {name: program.paths(value) for name, value in defaults.items()}
+            starred = any(isinstance(part, ast.Starred) for part in node.args)
+            if not starred:
+                frame |= {part.arg: caller.paths(value)
+                          for part, value in zip(positional[offset:], node.args, strict=False)}
+            frame |= {kw.arg: caller.paths(kw.value) for kw in node.keywords if kw.arg in frame}
+        self.running.append(id(function))
+        program.frames.append(frame)
+        for statement in function.body:
+            self._visit(program, statement, writes=writes)
+        program.frames.pop()
+        self.running.pop()
 
 
 # --- the shipping inventory ---------------------------------------------------------------------
@@ -662,14 +986,15 @@ def regenerates_hidden_set(root: Path, relative: str) -> bool:
     if any(_names_file(text, name) for name in _HIDDEN_DATA):
         return True
     program = _Program([parse_code(text)], path.parent, path)
-    return bool(_HELD_OUT_WORDS.search(text)) and any(True for _ in program.writes(functions=True))
+    return bool(_HELD_OUT_WORDS.search(text)) and program.writes
 
 
 def shipping_inventory(tree: Tree) -> tuple[list[str], list[dict[str, str]]]:
     """The data files the site mounts (aio-005), relative to the book, and the scripts it does not.
 
-    The tracked files under a unit's `data/`, less those the guard keeps local-only or hidden, those that only a solution reads, and those a notebook writes itself. A student
-    notebook reads a file when its code does, or when its text names it. A Python file ships only
+    The tracked files under a unit's `data/`, less those the guard keeps local-only or hidden, those
+    that only a solution reads, and those a notebook writes itself, in its own cells or in a function
+    that it calls. A student notebook reads a file when its code does, or when its text names it. A Python file ships only
     when student code imports or runs it, and never when it can regenerate a hidden set. A mock
     test's data never ships: mock tests stay read-only on the site (design 019 D5), and some of
     it holds locked test rows.
@@ -1067,11 +1392,24 @@ def _fragments(tree: ast.AST, library: set[str]) -> Iterator[tuple[ast.AST, str]
 
 
 def _constants(tree: ast.AST) -> Iterator[ast.Constant]:
-    skipped = {id(part) for node in ast.walk(tree) if isinstance(node, ast.JoinedStr)
-               for part in node.values}
+    """Every literal; of an f-string, the text between its fields but not their format codes."""
+    skipped = {id(part) for node in ast.walk(tree) if isinstance(node, ast.FormattedValue)
+               and node.format_spec is not None for part in ast.walk(node.format_spec)
+               if isinstance(part, ast.Constant)}
+    skipped |= {id(part) for node in ast.walk(tree) if isinstance(node, ast.JoinedStr)
+                for part in node.values if isinstance(part, ast.Constant)
+                and not re.search(r"\w", str(part.value))}
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and id(node) not in skipped:
             yield node
+
+
+def _word_stems(node: ast.JoinedStr) -> Iterator[ast.Constant]:
+    """The one-word parts of an f-string that a field continues: `layer` in `f"layer{i}"`."""
+    for number, part in enumerate(node.values):
+        if isinstance(part, ast.Constant) and re.fullmatch(r"\w+", str(part.value)) and (
+                len(node.values) > 1) and (number or isinstance(node.values[1], ast.FormattedValue)):
+            yield part
 
 
 def _is_tolerance(value: object) -> bool:
@@ -1193,8 +1531,9 @@ class Evidence:
     def strings(self) -> dict[str, bool]:
         """Solution-only strings, lower case; True when one stands as a value.
 
-        A dictionary key, an index, a keyword argument or a printed label is often an ordinary word
-        (`"loss"`, `reduction="mean"`), so it counts in code or quotes but not as a word of prose.
+        A dictionary key, an index, a keyword argument, an attribute's name or a printed label is often
+        an ordinary word (`"loss"`, `reduction="mean"`), and so is the stem of a name that an f-string
+        builds (`f"layer{i}"`). These count in code or quotes, but not as a word of prose.
         """
         text = self._shown[2]
         found: dict[str, bool] = {}
@@ -1210,6 +1549,13 @@ class Evidence:
                 elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
                       and node.func.id == "print"):
                     labels |= {id(part) for part in node.args}
+                elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                      and node.func.id in ("getattr", "hasattr", "setattr")):
+                    labels |= {id(part) for part in node.args[1:2]}
+            labels |= {id(part) for node in ast.walk(tree)
+                       if isinstance(node, ast.JoinedStr) and id(node) in labels for part in node.values}
+            labels |= {id(part) for node in ast.walk(tree) if isinstance(node, ast.JoinedStr)
+                       for part in _word_stems(node)}
             for node in _constants(tree):
                 if isinstance(node.value, str) and re.search(r"\w", node.value):
                     value = node.value.strip().lower()
@@ -1486,6 +1832,16 @@ def render(table: dict[str, Any]) -> str:
     return HEADER + yaml.dump(styled, Dumper=_Dumper, allow_unicode=True, sort_keys=False, width=110)
 
 
+class _StrictLoader(yaml.SafeLoader):
+    """A loader that refuses a repeated key instead of keeping the last one."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict:
+        keys = [self.construct_object(key, deep=True) for key, _value in node.value]
+        if repeated := [key for key, count in Counter(map(str, keys)).items() if count > 1]:
+            raise yaml.YAMLError(f"line {node.start_mark.line + 1}: repeated key {repeated[0]!r}")
+        return super().construct_mapping(node, deep)
+
+
 def save_table(root: Path, table: dict[str, Any]) -> None:
     (root / AUDIT_PATH).parent.mkdir(parents=True, exist_ok=True)
     (root / AUDIT_PATH).write_text(render(table), encoding="utf-8")
@@ -1496,7 +1852,7 @@ def load_table(root: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
     try:
-        table = yaml.safe_load(path.read_text(encoding="utf-8"))
+        table = yaml.load(path.read_text(encoding="utf-8"), Loader=_StrictLoader)
     except yaml.YAMLError as exc:
         raise AuditError(f"{AUDIT_PATH}: invalid YAML: {exc}") from exc
     if (not isinstance(table, dict) or not isinstance(table.get("units"), list)
@@ -1661,7 +2017,8 @@ def _part_errors(item: Item, row: dict[str, Any]) -> list[str]:
 def unflagged_parts(row: dict[str, Any]) -> list[str]:
     """The parts whose name an `enumerable` or `checklist` answer also has.
 
-    An `enumerable` part is flagged already, and a `predicate` shows only True. A part's name is each of the row's `names` that its `what` holds, else that its `observe` reads.
+    An `enumerable` part is flagged already, and a `predicate` shows only True. A part's name is each
+    of the row's `names` that its `what` holds, else that its `observe` reads.
     """
     known = set(row.get("names", []))
 
@@ -1902,6 +2259,11 @@ def audit_errors(audit: Audit, table: dict[str, Any] | None) -> list[str]:
         errors.append("shipping_inventory differs from the tracked data files: run --write")
     if table.get("shipping_excluded") != audit.excluded:
         errors.append("shipping_excluded differs from the tracked data files: run --write")
+    errors += [f"unknown top-level key {key!r}" for key in table if key not in TABLE_KEYS]
+    errors += [f"unknown key {key!r} in unit {unit.get('unit')}" for unit in table["units"]
+               for key in unit if key not in UNIT_KEYS]
+    if [unit.get("unit") for unit in table["units"]] != [unit.id for unit in audit.units]:
+        errors.append("the units differ from the book's, in this order: run --write")
     listed = table.get("shipping_inventory")
     errors += [f"shipping_inventory lists {path}, which must never ship: {HELD_OUT}"
                for path in dict.fromkeys([*audit.inventory, *(listed if isinstance(listed, list) else [])])
@@ -1981,16 +2343,6 @@ def accept(audit: Audit, table: dict[str, Any] | None, item_id: str) -> list[str
 
 
 # --- fragments: the reviewed fields of one batch ------------------------------------------------
-
-
-class _StrictLoader(yaml.SafeLoader):
-    """A loader that refuses a repeated key instead of keeping the last one."""
-
-    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict:
-        keys = [self.construct_object(key, deep=True) for key, _value in node.value]
-        if repeated := [key for key, count in Counter(map(str, keys)).items() if count > 1]:
-            raise yaml.YAMLError(f"line {node.start_mark.line + 1}: repeated key {repeated[0]!r}")
-        return super().construct_mapping(node, deep)
 
 
 def _fragment_rows(audit: Audit, paths: Iterable[str | Path]
@@ -2077,16 +2429,19 @@ def check_fragment(audit: Audit, table: dict[str, Any] | None, path: str | Path)
 
 def import_fragments(audit: Audit, table: dict[str, Any] | None, paths: list[str | Path]
                      ) -> tuple[dict[str, Any] | None, Report]:
-    """`--import`: the merged table (None when a fragment is unusable), and the report."""
+    """`--import`: the merged table and the report; no table when any row has an error."""
     items, concepts, errors = _fragment_rows(audit, paths)
     if errors:
         return None, Report(NAME, False, errors, notes=["nothing was imported"])
     result = _overlay(audit, table, items, concepts)
     found = _fragment_errors(audit, result, items, concepts)
-    accepted = [name for name in items if not found[name] and not accept(audit, result, name)]
-    errors = [error for rows in found.values() for error in rows]
-    return result, Report(NAME, not errors, errors, notes=[
-        f"imported {len(items)} items and {len(concepts)} concepts; accepted {len(accepted)} items"])
+    if errors := [error for rows in found.values() for error in rows]:
+        # The table is public: a row that leaks, or fails any other rule, is never written to it.
+        return None, Report(NAME, False, errors, notes=["nothing was imported"])
+    for name in items:
+        accept(audit, result, name)
+    return result, Report(NAME, True, notes=[
+        f"imported and accepted {len(items)} items, imported {len(concepts)} concepts"])
 
 
 def check_parity_audit(root: str | Path, *, write: bool = False, observe: bool = False,
@@ -2115,6 +2470,10 @@ def check_parity_audit(root: str | Path, *, write: bool = False, observe: bool =
                 save_table(root, table)
             return Report(NAME, not errors, errors, notes=[] if errors else [f"accepted {accept_item}"])
         if observe:
+            if errors := audit_errors(audit, table):
+                text = (f"--observe needs a table that passes its check: {len(errors)} error(s), "
+                        f"such as {errors[0]}")
+                return Report(NAME, False, [text])
             path = write_observations(audit, table)
             return Report(NAME, True, notes=[f"wrote the private report {path}"])
         errors = audit_errors(audit, table)
@@ -2174,31 +2533,58 @@ _parity_observe(%r)
 '''
 
 
+def _disposable_copy(root: Path, item: Item, target: Path) -> Path:
+    """Copy the item's unit under `target/<book>`; the copy of the solution notebook.
+
+    Files the guard keeps local-only or hidden stay behind.
+    """
+    unit = Path(*Path(item.solution).parts[:2])
+    book = target / root.name
+
+    def ignored(folder: str, names: list[str]) -> set[str]:
+        inside = Path(folder).relative_to(root).as_posix()
+        return {name for name in names if name in ("__pycache__", ".ipynb_checkpoints")
+                or aio_tracked_path_failures([f"{root.name}/{inside}/{name}"], [root.name])}
+
+    shutil.copytree(root / unit, book / unit, ignore=ignored)
+    return book / item.solution
+
+
 def observe_item(root: Path, item: Item, expressions: list[str],
                  timeout: int = OBSERVE_TIMEOUT) -> dict[str, Any]:
-    """Run one solution from its own directory; the type and size of each expression, no value."""
+    """Run one solution in a disposable copy of its unit; each expression's type and size, no value."""
     import nbformat
     from nbclient import NotebookClient
     from nbclient.exceptions import CellExecutionError, CellTimeoutError, DeadKernelError
 
-    path = root / item.solution
-    notebook = nbformat.read(path, as_version=4)
-    notebook.cells.insert(0, nbformat.v4.new_code_cell(_OFFLINE))
-    notebook.cells.append(nbformat.v4.new_code_cell(_PROBE % (_SENTINEL, expressions)))
-    client = NotebookClient(notebook, timeout=timeout, kernel_name="python3",
-                            resources={"metadata": {"path": str(path.parent)}})
-    environment = {**os.environ, "AIO_BOOK_ROOT": str(root), "MPLBACKEND": "Agg",
-                   "PYTHONDONTWRITEBYTECODE": "1"}
-    try:
-        client.execute(env=environment)
-    except CellTimeoutError:
-        return {"outcome": f"timeout after {timeout} s"}
-    except CellExecutionError as error:
-        return {"outcome": f"raised {error.ename}"}
-    except DeadKernelError:
-        return {"outcome": "the kernel died"}
-    text = "".join(output.get("text", "") for output in notebook.cells[-1].outputs)
-    return {"outcome": "ran", "observed": json.loads(text.split(_SENTINEL, 1)[1])}
+    with tempfile.TemporaryDirectory(prefix="parity-audit-", ignore_cleanup_errors=True) as folder:
+        path = _disposable_copy(root, item, Path(folder).resolve())
+        notebook = nbformat.read(path, as_version=4)
+        notebook.cells.insert(0, nbformat.v4.new_code_cell(_OFFLINE))
+        notebook.cells.append(nbformat.v4.new_code_cell(_PROBE % (_SENTINEL, expressions)))
+        groups: list[int] = []
+        client = NotebookClient(notebook, timeout=timeout, kernel_name="python3",
+                                resources={"metadata": {"path": str(path.parent)}})
+        # The kernel leads its own process group; the hook runs once it is up.
+        client.on_notebook_start = lambda **_: groups.append(client.km.provisioner.pgid)
+        environment = {**os.environ, "AIO_BOOK_ROOT": str(Path(folder).resolve() / root.name),
+                       "MPLBACKEND": "Agg", "PYTHONDONTWRITEBYTECODE": "1"}
+        try:
+            client.execute(env=environment)
+        except CellTimeoutError:
+            return {"outcome": f"timeout after {timeout} s"}
+        except CellExecutionError as error:
+            return {"outcome": f"raised {error.ename}"}
+        except DeadKernelError:
+            return {"outcome": "the kernel died"}
+        finally:
+            for group in groups:
+                # nbclient stops a live kernel, but not what a dead one left behind.
+                if group and group != os.getpgrp():
+                    with contextlib.suppress(ProcessLookupError):
+                        os.killpg(group, signal.SIGKILL)
+        text = "".join(output.get("text", "") for output in notebook.cells[-1].outputs)
+        return {"outcome": "ran", "observed": json.loads(text.split(_SENTINEL, 1)[1])}
 
 
 def write_observations(audit: Audit, table: dict[str, Any] | None) -> Path:

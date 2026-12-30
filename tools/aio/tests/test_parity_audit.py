@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import copy
+import os
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -345,6 +348,103 @@ def test_a_file_a_program_writes_never_ships(tmp_path) -> None:
     assert "files" not in audit.items["F1-p01"].row
 
 
+DATA = "units/01-F1-alpha/data"
+
+
+@pytest.mark.parametrize("entry", ["one", "two", "three"])
+def test_facts_are_complete_whichever_module_of_a_cycle_is_read_first(tmp_path, entry) -> None:
+    files = {f"{DATA}/one.py": "import two\nimport numpy\nopen(__file__)\n",
+             f"{DATA}/two.py": "import three\nimport pandas\n",
+             f"{DATA}/three.py": "import one\nimport torch\nimport subprocess\n"}
+    tree = pa.Tree(make_book(tmp_path, {}, files))
+    tree.facts(f"{DATA}/{entry}.py")  # fills the cache from inside the cycle
+    for name in ("one", "two", "three"):
+        facts = tree.facts(f"{DATA}/{name}.py")
+        assert facts.packages == {"numpy", "pandas", "torch"}, name
+        assert facts.launches == {"subprocess"} and facts.files == set(files), name
+
+
+READ_CSV = "d = open('../data/train.csv').read()"
+SAVE = "def save(path):\n    with open(path, 'w') as handle:\n        handle.write('a')\n"
+SAVER = "from pathlib import Path\ndef save(path):\n    _put(path)\ndef _put(name):\n    Path(name).write_text('a')\n"
+CALLED = {
+    "direct": SAVE + "save('../data/train.csv')",
+    "nested": SAVE + "def main():\n    save(path='../data/train.csv')\nmain()",
+    "two files": SAVE + "save('other.csv')\nsave('../data/train.csv')",
+    "method": ("class Log:\n    def put(self, name):\n        open(name, 'w').write('a')\n"
+               "log = Log()\nlog.put('../data/train.csv')"),
+    "constructor": ("class Log:\n    def __init__(self, name):\n        open(name, 'w').write('a')\n"
+                    "Log('../data/train.csv')"),
+    "module": "import helper\nhelper.save('../data/train.csv')",
+    "from module": "from helper import save as put\nput('../data/train.csv')",
+    "loaded module": ("import importlib.util\n"
+                      "spec = importlib.util.spec_from_file_location('h', '../data/helper.py')\n"
+                      "h = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(h)\n"
+                      "h.save('../data/train.csv')"),
+}
+NOT_CALLED = {
+    "never": SAVE + "x = 1",
+    "in a function that is never called": SAVE + "def main():\n    save('../data/train.csv')",
+    "after the read": SAVE + READ_CSV + "\nsave('../data/train.csv')",
+    "a read of itself first": ("def bump(p):\n    old = open(p).read()\n    open(p, 'w').write(old)\n"
+                               "bump('../data/train.csv')"),
+    "another file": SAVE + "save('../data/other.csv')",
+    "module, never": "import helper",
+    "main guard of a module": "import guarded",
+}
+
+
+def _written(tmp_path: Path, solution: str) -> pa.Audit:
+    item = {"type": "drill", "set": "A", "statement": [
+                (CODE, "import guarded\nimport helper"), (CODE, "# YOUR CODE HERE\n" + READ_CSV)],
+            "solution": [(CODE, solution), (CODE, READ_CSV)]}
+    return pa.compute(make_book(tmp_path, {"F1-p01": item}, {
+        CSV: "a\n", f"{DATA}/helper.py": SAVER, f"{DATA}/guarded.py": (
+            SAVE + "if __name__ == '__main__':\n    save('../data/train.csv')\n")}))
+
+
+@pytest.mark.parametrize("solution", CALLED.values(), ids=CALLED)
+def test_a_write_in_a_function_that_is_called_counts(tmp_path, solution) -> None:
+    audit = _written(tmp_path, solution)
+    assert CSV not in audit.inventory
+    assert audit.items["F1-p01"].row["kind"] == "code"
+
+
+@pytest.mark.parametrize("solution", NOT_CALLED.values(), ids=NOT_CALLED)
+def test_a_write_that_does_not_happen_first_does_not_count(tmp_path, solution) -> None:
+    assert CSV in _written(tmp_path, solution).inventory
+
+
+@pytest.mark.parametrize("line", [
+    "getattr(os, 'system')('ls')", "run = getattr(os, 'popen')", "run = os.system",
+    "getattr(os, name)('ls')", "tool = os\ntool.system('ls')", "os.__dict__['system']('ls')",
+    "importlib.import_module('subprocess').run(['ls'])", "importlib.import_module('os').system('ls')",
+    "__import__('subprocess')", "__import__('os').system('ls')", "m = __import__('os')\nm.system('ls')",
+    "importlib.import_module(name)", "__import__(name)", "getattr(importlib, name)",
+    "getattr(importlib, 'import_module')('subprocess')", "from importlib import import_module as load\nload(name)",
+    "from os import system", "vars(os)", "from os import *", "import sys\nsys.modules['subprocess']",
+    "exec('import subprocess')", "eval(name)", "files = !ls", "%%bash\nfor f in *; do echo $f; done",
+    "%%sh\nls", "get_ipython().system('ls')", "get_ipython().run_line_magic('sx', 'ls')",
+])
+def test_a_dynamic_or_unresolved_launch_is_not_runnable(tmp_path, line) -> None:
+    imports = "import importlib\nimport os\nname = input()\n"
+    cells = [line] if line.startswith("%%") else [imports + line]
+    row = one(tmp_path, [(CODE, "x = ...")], [(CODE, cell) for cell in [*cells, "x = 1"]])
+    assert row["kind"] == "not-runnable", row
+    assert row["not_runnable"][0].startswith("launches ")
+
+
+@pytest.mark.parametrize("line", [
+    "import os\np = os.path.join('a', 'b')\ne = os.environ.get('HOME')\ngetattr(os, 'getcwd')()",
+    "import importlib\nm = importlib.import_module('math')\nm.sqrt(4)", "getattr(x, name)",
+    "import importlib.util\nimportlib.util.find_spec('math')", 'text = """\n!ls\n%%bash\n"""',
+    "%matplotlib inline\nimport numpy", "%%time\nx = 2",
+])
+def test_ordinary_dynamic_code_stays_runnable(tmp_path, line) -> None:
+    row = code_row(tmp_path, "x = ...", f"{line}\nx = 1" if line[0] != "%" else line)
+    assert row["kind"] == "code", row
+
+
 GENERATOR = "units/01-F1-alpha/data/make_train.py"
 HELD_OUT = "import sys\nif '--with-test' in sys.argv:\n    open('heldout.csv', 'w').write('1')\n"
 
@@ -377,6 +477,7 @@ READS_SPLIT = "HELDOUT_IDS = (1, 2)  # the stored held-out rows\n"
 @pytest.mark.parametrize(("text", "never"), [
     (HELD_OUT, True), (WRITES_SPLIT, True), (READS_SPLIT, False),
     ("open('../data/x.csv', 'w').write('1')\n", False),
+    ("rows = open('x.json').read()  # the held-out rows\n", False),
 ])
 def test_what_can_regenerate_a_hidden_set(tmp_path, text, never) -> None:
     path = tmp_path / "make.py"
@@ -605,6 +706,33 @@ def test_an_unreviewed_table_has_one_error_for_each_code_item_and_concept(tmp_pa
         "concept gamma-idea (F1-alpha)", "F1-p01", "F1-p02", "F1-p03"]
     assert all("not reviewed" in error for error in errors)
     only(pa.audit_errors(audit, None), "is missing: run --write")
+
+
+def test_unknown_keys_of_the_table_fail(table: Table) -> None:
+    table.table["reviewer"] = "someone"
+    only(table.errors(), "unknown top-level key 'reviewer'")
+    del table.table["reviewer"]
+    table.table["units"][0]["answer_key"] = {"F1-p04": "B"}
+    only(table.errors(), "unknown key 'answer_key' in unit F1-alpha")
+    del table.table["units"][0]["answer_key"]
+    table.table["units"].append({"unit": "F9-none", "concepts": [], "items": []})
+    only(table.errors(), "units differ")
+
+
+@pytest.mark.parametrize(("old", "new", "key"), [
+    ("book: aio-ml\n", "book: aio-ml\nbook: aio-ml\n", "book"),
+    ("- unit: F1-alpha\n", "- unit: F1-alpha\n  unit: F1-alpha\n", "unit"),
+    ("  - id: F1-p01\n", "  - id: F1-p01\n    kind: mc\n", "kind"),
+])
+def test_a_repeated_key_in_the_table_fails(tmp_path, old, new, key) -> None:
+    book = make_book(tmp_path)
+    pa.check_parity_audit(book, write=True)
+    path = book / pa.AUDIT_PATH
+    text = path.read_text(encoding="utf-8")
+    assert text.count(old) == 1
+    path.write_text(text.replace(old, new), encoding="utf-8")
+    only(pa.check_parity_audit(book).errors, f"repeated key '{key}'")
+    only(pa.check_parity_audit(book, write=True).errors, f"repeated key '{key}'")
 
 
 def test_missing_extra_and_repeated_rows(table: Table) -> None:
@@ -953,6 +1081,24 @@ def test_a_planted_leak_in_a_concept_task(table: Table, text, source) -> None:
                           and f"the solution of {source} " in error for error in errors), errors
 
 
+def test_the_literal_parts_of_an_f_string_are_evidence() -> None:
+    evidence = pa.Evidence([pa.Cell(CODE, "x = ...")], [pa.Cell(CODE, (
+        "x = 2\nverdict = f'overfits after {x} epochs: {x:.4f}'\nprint(f'gap widens {x}')\n"
+        "bare = f' - {x}, {x}'"))])
+    assert set(evidence.strings) == {"overfits after", "epochs:", "gap widens"}
+    assert pa.find_leaks("The model overfits after a while.", evidence)
+    assert pa.find_leaks("It prints `'gap widens'`.", evidence)
+    assert pa.find_leaks("x == 1", evidence) == []
+
+
+def test_the_stem_of_a_built_name_is_no_word_of_prose() -> None:
+    evidence = pa.Evidence([pa.Cell(CODE, "x = ...")],
+                           [pa.Cell(CODE, "x = [f'layer{i}' for i in 'ab']\ny = f'layer norm {x}'")])
+    assert pa.find_leaks("Trace one layer.", evidence) == []
+    assert pa.find_leaks("It is `'layer'`.", evidence) == ["literal 'layer'"]
+    assert pa.find_leaks("Use layer norm here.", evidence)
+
+
 def test_a_leak_ignores_layout_quotes_and_number_format(table: Table) -> None:
     evidence = table.audit.items["F1-p01"].evidence
     for text in ("gaps.sum()/29.0", "(gaps.sum()) / 29", '"diverges"', "x = 'diverges'", "1.0345e-1"):
@@ -1110,22 +1256,26 @@ def test_fragments_are_checked_alone_then_merged_and_accepted(tmp_path) -> None:
 
     report = pa.check_parity_audit(book, import_files=[one_, two])
     assert report.ok, report.errors
-    assert report.notes == ["imported 3 items and 3 concepts; accepted 3 items"]
+    assert report.notes == ["imported and accepted 3 items, imported 3 concepts"]
     assert pa.check_parity_audit(book).ok
 
 
-def test_import_accepts_only_items_without_errors(tmp_path) -> None:
+@pytest.mark.parametrize(("section", "row", "change", "error"), [
+    ("items", 0, {"note": "it is 0.10345"}, "leak in note"), ("items", 0, {"sets": 1}, "2 cases"),
+    ("concepts", 0, {"cell": "nope"}, "is missing"),
+    ("concepts", 0, {"task": "Divide by 29."}, "leak in task"),
+])
+def test_an_import_with_any_erroneous_row_writes_nothing(tmp_path, section, row, change, error) -> None:
     book = make_book(tmp_path)
-    path = fragment(tmp_path / "1.yaml", ("F1-p01", "F1-p02"), ("alpha-idea",))
-    edit(path, "items", 0, sets=1)
-    edit(path, "concepts", 0, cell="nope")
-    checked = pa.check_parity_audit(book, fragment=path)
-    assert len(checked.errors) == 2
-    imported = pa.check_parity_audit(book, import_files=[path])
-    assert not imported.ok and imported.errors == checked.errors
-    rows = {row["id"]: row for row in pa.load_table(book)["units"][0]["items"]}
-    assert "review_digest" not in rows["F1-p01"] and rows["F1-p01"]["sets"] == 1
-    assert "review_digest" in rows["F1-p02"]
+    pa.check_parity_audit(book, write=True)
+    before = (book / pa.AUDIT_PATH).read_bytes()
+    good = fragment(tmp_path / "1.yaml", ("F1-p02",))
+    bad = edit(fragment(tmp_path / "2.yaml", ("F1-p01",), ("alpha-idea",)), section, row, **change)
+    only(pa.check_parity_audit(book, fragment=bad).errors, error)
+    report = pa.check_parity_audit(book, import_files=[good, bad])
+    assert not report.ok and report.notes == ["nothing was imported"]
+    only(report.errors, error)
+    assert (book / pa.AUDIT_PATH).read_bytes() == before
 
 
 def test_an_import_replaces_a_row_and_keeps_the_others(tmp_path) -> None:
@@ -1230,22 +1380,77 @@ def test_the_real_command_line(tmp_path) -> None:
     assert "parity-audit" in SUBCOMMANDS
 
 
+def _reviewed(tmp_path: Path, *solution: str) -> Path:
+    """A book whose table passes, with the given code as the solution of the self-checked item."""
+    cells = [(CODE, "plan = 'B'"), *((CODE, source) for source in solution)]
+    book = make_book(tmp_path, {**ITEMS, "F1-p03": {**SELF, "solution": cells}})
+    path = fragment(tmp_path / "all.yaml", tuple(REVIEWS), tuple(CONCEPTS))
+    report = pa.check_parity_audit(book, import_files=[path])
+    assert report.ok, report.errors
+    return book
+
+
+def _report(book: Path) -> dict:
+    return yaml.safe_load((book.parent / "build/parity-audit/aio-ml.yaml").read_text(encoding="utf-8"))
+
+
 def test_observe_writes_a_private_report_without_values(tmp_path) -> None:
-    items = {"F1-p01": PROGRAM, "F1-p03": {**SELF, "solution": [
-        (CODE, "import inspect\n\ndef plan():\n    return 7135\n\nsource = inspect.getsource(plan)"),
-        (CODE, "raise LookupError('7135')")]}}
-    book = make_book(tmp_path, items)
-    pa.check_parity_audit(book, write=True)
+    book = _reviewed(tmp_path, "import inspect\n\ndef f():\n    return 7135\n\ns = inspect.getsource(f)",
+                     "raise LookupError('7135')")
     public = (book / pa.AUDIT_PATH).read_bytes()
     report = pa.check_parity_audit(book, observe=True)
     assert report.ok, report.errors
-    path = book.parent / "build/parity-audit/aio-ml.yaml"
-    found = yaml.safe_load(path.read_text(encoding="utf-8"))
+    found = _report(book)
     assert found["F1-p01"]["outcome"] == "ran"
     assert found["F1-p01"]["observed"]["gaps"]["shape"] == [2]
     assert found["F1-p03"] == {"outcome": "raised LookupError"}  # past inspect.getsource
-    assert "7135" not in path.read_text(encoding="utf-8")
+    assert "7135" not in str(found)
     assert (book / pa.AUDIT_PATH).read_bytes() == public
+
+
+def test_observe_refuses_a_table_that_does_not_pass(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(pa, "observe_item", lambda *_args, **_kwargs: pytest.fail("a solution ran"))
+    book = make_book(tmp_path)
+    for prepare in (lambda: None, lambda: pa.check_parity_audit(book, write=True)):
+        prepare()
+        report = pa.check_parity_audit(book, observe=True)
+        assert not report.ok and "--observe needs a table that passes" in report.errors[0]
+    assert not (book.parent / "build").exists()
+
+
+def test_observe_runs_in_a_disposable_copy(tmp_path) -> None:
+    book = _reviewed(tmp_path, "import os, pathlib\npathlib.Path('scratch.txt').write_text('x')",
+                     "pathlib.Path('p03.ipynb').unlink()\nhere = os.getcwd()\n"
+                     "assert here.endswith('units/01-F1-alpha/practice')\n"
+                     f"assert not here.startswith({str(tmp_path / 'repo')!r})\n"
+                     f"assert not os.environ['AIO_BOOK_ROOT'].startswith({str(tmp_path / 'repo')!r})")
+    before = {path: path.read_bytes() for path in book.rglob("*") if path.is_file()}
+    assert pa.check_parity_audit(book, observe=True).ok
+    assert _report(book)["F1-p03"]["outcome"] == "ran"
+    assert {path: path.read_bytes() for path in book.rglob("*") if path.is_file()} == before
+
+
+@pytest.mark.parametrize(("end", "outcome"), [
+    ("time.sleep(300)", "timeout after 5 s"), ("os._exit(1)", "the kernel died"),
+])
+def test_no_process_of_a_run_survives_it(tmp_path, end, outcome) -> None:
+    """The child ignores a polite stop, and a kernel that dies by itself leaves it behind."""
+    mark = tmp_path / "child.pid"
+    book = make_book(tmp_path, {**ITEMS, "F1-p03": {**SELF, "solution": [(CODE, (
+        "import os, signal, subprocess, time\nchild = subprocess.Popen(['sleep', '300'], preexec_fn="
+        "lambda: signal.signal(signal.SIGTERM, signal.SIG_IGN))\n"
+        f"with open({str(mark)!r}, 'w') as handle:\n    handle.write(str(child.pid))\n{end}"))]}})
+    item = pa.compute(book).items["F1-p03"]
+    assert pa.observe_item(book, item, ["plan"], timeout=5) == {"outcome": outcome}
+    child = int(mark.read_text(encoding="utf-8"))
+    stat = Path(f"/proc/{child}/stat")
+    for _ in range(50):
+        # A killed child that nobody has reaped yet is a zombie.
+        if not stat.exists() or stat.read_text(encoding="utf-8").rsplit(")", 1)[1].split()[0] == "Z":
+            return
+        time.sleep(0.1)
+    os.kill(child, signal.SIGKILL)
+    pytest.fail("the child process survived the run")
 
 
 def test_the_private_report_is_git_ignored() -> None:
