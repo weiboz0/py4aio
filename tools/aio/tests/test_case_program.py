@@ -929,6 +929,16 @@ def test_free_names_are_lexical(text: str, names: set[str]) -> None:
     assert cp.free_names(ast.parse(text, mode="eval").body) == names
 
 
+def test_the_first_open_name_of_the_expression_is_told_in_every_process() -> None:
+    script = ("import sys\nsys.path.insert(0, sys.argv[1])\nimport case_program as cp\n"
+              "case = {'set': 1, 'parts': [{'index': 0, 'observe': 'max(S_long, S, b, a)'}]}\n"
+              "print(list(cp.evaluate(cp.Submission('', ''), [case]))[0][1].detail)\n")
+    told = {subprocess.run([sys.executable, "-c", script, str(Path(cp.__file__).parent)], text=True,
+                           capture_output=True, check=True, env={"PYTHONHASHSEED": str(seed)}).stdout
+            for seed in range(6)}
+    assert told == {"`S_long` is not set yet.\n"}
+
+
 def test_a_missing_name_beside_a_comprehension_is_not_set() -> None:
     assert one("values = [1]", "(x, [x for x in values])").status == "not-set"
     assert one("values = [1]\n1 / 0\nx = 1", "(x, [x for x in values])").status == "not-reached"

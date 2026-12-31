@@ -2026,7 +2026,10 @@ class Session:
         if reads & bound:  # what builds them may read the student's names as well
             sources = [_expression(item.source, "an argument") for item in case.arguments]
             reads |= {name for node in (*sources, setup) for name in free_names(node)}
-        ordered = sorted(reads, key=lambda name: (part.observe.find(name) < 0, part.observe.find(name)))
+        shown = [node.id for node in sorted(
+            (node for node in ast.walk(tree) if isinstance(node, ast.Name)),
+            key=lambda node: (node.lineno, node.col_offset)) if node.id in reads]
+        ordered = list(dict.fromkeys([*shown, *sorted(reads)]))  # the same in every process
         if (early := self._readiness(run, part.index, ordered, bound)) is not None:
             return early
 
