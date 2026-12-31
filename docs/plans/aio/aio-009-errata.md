@@ -121,6 +121,7 @@ Both reviewers solved the changed problems **blind** (statements only) before op
   `[WONTFIX]`, each accepted by [codex] in round 2: rules a statement takes from a named session or problem (C12 p11 and p30, C9 p23 and p24); the prescribed draw in F5 p25 (it pins the stream); C9 p22's order of operations (its text prescribes it); booleans and step sizes.
 
 ### Round 2 (d703b9a, b11691f)
+- **The audit rows** changed by this plan (20 re-reviewed by [codex], 6 of them marked wrong at first): three `[FIXED]` (F1 p11 and p05 no longer observe a draw whose call the statement leaves open; C12 p30 pairs whole centres and exercises `max_iter` and `tol`; B2-019 p09 checks more rows), three `[WONTFIX]` with reasons it accepted. **APPROVE** (1a4307c).
 - **[codex]: APPROVE** after seven contracts say exactly which inputs they cover (C12 p09, p13, p30; C8 p09; F7 p06, p10; B2-019 p06; C9 p22).
 
 ## Post-Execution Report
