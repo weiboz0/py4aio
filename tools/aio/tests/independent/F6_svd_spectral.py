@@ -114,6 +114,7 @@ frac = lam_desc / np.sum(lam_desc)
 frac_top = frac[0]
 
 # (d)
+assert frac.sum() >= 0.90
 running = 0.0
 k90 = 0
 while running < 0.90:
