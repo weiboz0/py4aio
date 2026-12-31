@@ -3060,20 +3060,24 @@ units:
     names: [C, overall_accuracy, f1_per_class, macro_f1]
     form: program
     note: Each substituted pair keeps 60 photos and the same number of photos of each class, and every class has
-      a correct prediction.
+      a correct prediction. The predicted classes have other totals than the actual ones, so a table with its rows
+      and columns exchanged is seen.
     vary: [y_true, y_pred]
     sets: 5
     answers:
+    - {what: the rows of C count the actual classes and its columns the predicted ones, place: part, observe: 'np.array_equal(np.sum(C,
+        axis=1), np.bincount(y_true)) and np.array_equal(np.sum(C, axis=0), np.bincount(y_pred))', under: substituted,
+      predicate: true}
     - {what: f1_per_class, place: part, observe: f1_per_class, under: substituted}
     - {what: macro_f1, place: part, observe: macro_f1, under: substituted, scalar: true}
-    - {what: 'the confusion table C, an integer array', place: checklist}
-    - {what: 'overall_accuracy, a `float`', place: checklist}
+    - {what: 'the confusion table C, an integer array', place: checklist, presence: {name: C, kind: array}}
+    - {what: 'overall_accuracy, a `float`', place: checklist, presence: {name: overall_accuracy, kind: number}}
     - {what: the three printed results of part (b), place: checklist}
     - {what: (c) which class the classifier is failing, place: checklist}
     - {what: (c) what macro_f1 reveals that overall_accuracy hides, place: checklist}
     - {what: (c) whether the classifier should be deployed for lynx monitoring as-is, place: checklist}
     reviewed: e99903e68fbd3db5
-    review_digest: 085df14d13b772bb
+    review_digest: 944a429a5ec81f6b
   - id: C1-p14
     fingerprint: 172113a2bc9a1b40
     kind: code
@@ -3086,6 +3090,7 @@ units:
       'X_test, y_test': given}
     names: [thresholds, precisions, recalls, f1s, best_t, test_precision, test_recall, test_f1]
     form: program
+    note: Each array is over the size limit, so a slice of it is observed, at a different offset for each array.
     vary: [data_rng]
     sets: 2
     answers:
@@ -3093,19 +3098,19 @@ units:
     - {what: precisions, place: part, observe: 'precisions[3::10]', under: substituted}
     - {what: recalls, place: part, observe: 'recalls[6::10]', under: substituted}
     - {what: f1s, place: part, observe: 'f1s[9::10]', under: substituted}
-    - {what: 'best_t, a threshold with the highest training F1', place: part, observe: 'np.isclose(np.max(f1s[np.isclose(thresholds,
-        best_t)]), np.max(f1s))', under: substituted, predicate: true, scalar: true}
-    - {what: test_precision, place: checklist}
-    - {what: test_recall, place: checklist}
-    - {what: test_f1, place: checklist}
+    - {what: 'best_t, a threshold with the highest training F1', place: part, observe: 'np.allclose([np.max(np.asarray(f1s)[np.isclose(thresholds,
+        best_t)], initial=0), np.sum(y_train[X_train >= best_t]) / np.mean([np.sum(X_train >= best_t), np.sum(y_train)])],
+        np.max(f1s))', under: substituted, predicate: true, scalar: true}
+    - {what: test_precision, place: checklist, presence: {name: test_precision, kind: number}}
+    - {what: test_recall, place: checklist, presence: {name: test_recall, kind: number}}
+    - {what: test_f1, place: checklist, presence: {name: test_f1, kind: number}}
     - {what: 'the plot: precisions and recalls against thresholds, with a legend, axis labels and a vertical line
         at best_t', place: checklist}
     - {what: the sentence on what the two curves do as the threshold rises, place: checklist}
     - {what: 'part (b) uses no for loop, while loop or list comprehension (they are banned in that part only)',
       place: checklist}
-    note: Each array is over the size limit, so a slice of it is observed, at a different offset for each array.
     reviewed: 172113a2bc9a1b40
-    review_digest: b2c51fde27c51cda
+    review_digest: f673e3034a4847bd
   - id: C1-p20
     fingerprint: 23659fd76cd05877
     kind: code
@@ -3124,19 +3129,19 @@ units:
     - {what: X_train, place: part, observe: 'X_train[::3]', under: substituted}
     - {what: X_test, place: part, observe: X_test, under: substituted}
     - {what: the cutoff t, place: part, observe: t, under: substituted, scalar: true}
-    - {what: y_train, place: checklist}
-    - {what: y_test, place: checklist}
-    - {what: train_acc, place: checklist}
-    - {what: test_acc, place: checklist}
+    - {what: y_train, place: checklist, presence: {name: y_train, kind: array}}
+    - {what: y_test, place: checklist, presence: {name: y_test, kind: array}}
+    - {what: train_acc, place: checklist, presence: {name: train_acc, kind: number}}
+    - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
     - {what: the comment on whether the train-test gap looks like overfitting, place: checklist}
-    - {what: test_precision, place: checklist}
-    - {what: test_recall, place: checklist}
-    - {what: test_f1, place: checklist}
+    - {what: test_precision, place: checklist, presence: {name: test_precision, kind: number}}
+    - {what: test_recall, place: checklist, presence: {name: test_recall, kind: number}}
+    - {what: test_f1, place: checklist, presence: {name: test_f1, kind: number}}
     - {what: (d) which single metric answers the manager's concern, place: checklist}
     - {what: (d) what value that metric took, place: checklist}
     - {what: (d) whether the gap in (b) is evidence of overfitting, place: checklist}
     reviewed: 23659fd76cd05877
-    review_digest: 6d06e2d71b193ec7
+    review_digest: fadf9cc33b5366dc
   - id: C1-p21
     fingerprint: 66147bf4e8210fe5
     kind: code
