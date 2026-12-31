@@ -1,6 +1,6 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run pending.
+**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run ALL GREEN; see the report.
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13 and p30: both solutions append the objective, then test for stopping, so the last pass counts; neither statement says so), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
 Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by Codex.
@@ -125,3 +125,11 @@ Both reviewers solved the changed problems **blind** (statements only) before op
 - **[codex]: APPROVE** after seven contracts say exactly which inputs they cover (C12 p09, p13, p30; C8 p09; F7 p06, p10; B2-019 p06; C9 p22).
 
 ## Post-Execution Report
+
+**2026-12-30.** Shipped with aio-004 in one pull request.
+
+- **Shipped:** every item of the table above, the twelve further check cells of item 4, `ERRATA.md` entries in the affected units, and `tools/aio/tests/test_check_cells.py`, which keeps answers out of the Set B and C check cells.
+- **Verification:** `ci-local.sh --all-books` on 895a05b: ALL GREEN, no skip. Both reviewers solved the changed problems blind, and their answers agree with the solutions.
+- **Went wrong on the way:** the first full run failed because the new test opened a book by its path instead of through the registry. A merge of `main` left conflict marks in plan 001 for one commit (4a9dbf7); 895a05b restores the file.
+- **Not in this plan:** smaller errors found later, while the scoring and Try-it pilots were written, are collected for a second errata batch.
+- **Follow-up:** until the py4kids mirror merges and deploys, the live site still shows the old text.
