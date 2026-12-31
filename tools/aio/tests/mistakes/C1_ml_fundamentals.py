@@ -55,6 +55,9 @@ MISTAKES = {
         ("precision divides by the row sums", "diag / C.sum(axis=0)", "diag / C.sum(axis=1)"),
         ("macro-F1 weights each class by its size", "float(f1_per_class.mean())",
          "float(np.sum(f1_per_class * C.sum(axis=1)) / C.sum())"),
+        ("overall accuracy divides by the number of classes", "np.trace(C) / C.sum()", "np.trace(C) / len(C)"),
+        ("overall accuracy is the mean of the class accuracies", "np.trace(C) / C.sum()",
+         "np.mean(np.diag(C) / C.sum(axis=1))"),
     ],
     "C1-p14": [
         ("the readings are not sorted", "s = np.sort(X_train)", "s = X_train"),
@@ -65,6 +68,16 @@ MISTAKES = {
         ("F1 is the plain mean of precision and recall",
          "2 * precisions * recalls / np.maximum(pr_sum, 1e-12)", "pr_sum / 2"),
         ("the best cutoff is the one with the highest precision", "np.argmax(f1s)", "np.argmax(precisions)"),
+        ("the test metrics are measured on the training rows",
+         ("test_flag = X_test >= best_t\nTP = np.sum(test_flag & (y_test == 1))\n"
+         "FP = np.sum(test_flag & (y_test == 0))\nFN = np.sum(~test_flag & (y_test == 1))"),
+         ("test_flag = X_train >= best_t\nTP = np.sum(test_flag & (y_train == 1))\n"
+         "FP = np.sum(test_flag & (y_train == 0))\nFN = np.sum(~test_flag & (y_train == 1))")),
+        ("test precision and test recall change places",
+         "test_precision = TP / (TP + FP)\ntest_recall    = TP / (TP + FN)",
+         "test_precision = TP / (TP + FN)\ntest_recall    = TP / (TP + FP)"),
+        ("test F1 is the plain mean", "2 * test_precision * test_recall / (test_precision + test_recall)",
+         "(test_precision + test_recall) / 2"),
     ],
     "C1-p16": [
         ("the labels are not shuffled", "X[order], y[order]", "X[order], y"),
@@ -93,6 +106,22 @@ MISTAKES = {
         ("the last candidate is kept, not the best", "t = best_t", "t = float(candidates[-1])"),
         ("the candidates are the readings, not the midpoints", "candidates = (s[:-1] + s[1:]) / 2",
          "candidates = s"),
+        ("the test labels are cut from the wrong place", "X[60:], y[60:]", "X[60:], y[:30]"),
+        ("the test accuracy is measured on the training rows", "(X_test  >= t).astype(int) == y_test",
+         "(X_train >= t).astype(int) == y_train"),
+        ("the training accuracy is measured on the test rows",
+         "train_acc = float(np.mean((X_train >= t).astype(int) == y_train))",
+         "train_acc = float(np.mean((X_test >= t).astype(int) == y_test))"),
+        ("the test metrics are measured on the training rows",
+         ("flag = X_test >= t\nTP = np.sum(flag & (y_test == 1))\n"
+         "FP = np.sum(flag & (y_test == 0))\nFN = np.sum(~flag & (y_test == 1))"),
+         ("flag = X_train >= t\nTP = np.sum(flag & (y_train == 1))\n"
+         "FP = np.sum(flag & (y_train == 0))\nFN = np.sum(~flag & (y_train == 1))")),
+        ("test precision and test recall change places",
+         "test_precision = TP / (TP + FP)\ntest_recall    = TP / (TP + FN)",
+         "test_precision = TP / (TP + FN)\ntest_recall    = TP / (TP + FP)"),
+        ("test F1 is the plain mean", "2 * test_precision * test_recall / (test_precision + test_recall)",
+         "(test_precision + test_recall) / 2"),
     ],
     "C1-p22": [
         ("the biggest gap decides the cut", "return s[:best_k], s[best_k:], best_cost",
