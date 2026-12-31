@@ -107,8 +107,9 @@ The computed `notes` of a row warn about given code that the solution writes dif
   - `combinations`: your estimate of how many values an answer of whole numbers could plausibly have,
     all entries together, as a plain number (`1000000000`). Sets B and C need 1e9 or more to observe
     such an array under the printed data, or one of fewer than eight numbers under other data.
-  - `survives`: `{mutant: reason}` for a wrong value that the part cannot reject. The mutants are
-    `zeros`, `ones`, `shifted`, `reversed` and `first-argument`; `cases-check` says which survive.
+  - `survives`: `{<name>.<mutant>: reason}` for a wrong value of a result or function that the part cannot
+    reject, for example `resid_max.zeros`. The mutants are `zeros`, `ones`, `shifted`, `reversed` and
+    `first-argument`; `cases-check` says which survive.
   - A `checklist` answer that the student writes in code has `presence: {name: preds, kind: array}`.
     It is not scored, but the item is not finished while the name is unset or of another kind: `array`,
     `number`, `bool`, `text`, `list`, `tuple` or `dict`.
@@ -1809,10 +1810,12 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
     estimate = answer.get("combinations", 1)
     if isinstance(estimate, bool) or not isinstance(estimate, (int, float)) or not estimate >= 1:
         errors.append(f"{label}: `combinations` must be a number from 1 (write 1000000000, not 1e9)")
-    survives = answer.get("survives", {MUTANTS[0]: "none"})
+    survives = answer.get("survives", {f"x.{MUTANTS[0]}": "none"})
     if not isinstance(survives, dict) or not survives or not all(
-            name in MUTANTS and _text(reason) for name, reason in survives.items()):
-        errors.append(f"{label}: `survives` maps {', '.join(MUTANTS)} to a reason")
+            str(key).partition(".")[0].isidentifier() and str(key).partition(".")[2] in MUTANTS
+            and _text(reason) for key, reason in survives.items()):
+        errors.append(f"{label}: `survives` maps <name>.<mutant> to a reason; the mutants are "
+                      f"{', '.join(MUTANTS)}")
     return errors
 
 
@@ -2009,7 +2012,9 @@ def _item_texts(row: dict[str, Any]) -> Iterator[tuple[str, str, bool]]:
             for key in ("what", "observe", "strict", "raises"):
                 if _text(answer.get(key)):
                     yield f"answers.{key}", answer[key], test and key == "observe"
-            for reason in dict(answer.get("survives") or {}).values():
+            survives = answer.get("survives")
+            for name, reason in survives.items() if isinstance(survives, dict) else []:
+                yield "answers.survives", str(name).partition(".")[0], False
                 yield "answers.survives", str(reason), False
             if isinstance(answer.get("presence"), dict):
                 yield "answers.presence", str(answer["presence"].get("name")), False

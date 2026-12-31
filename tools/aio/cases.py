@@ -5,6 +5,10 @@ holds only what the audit table (`curriculum/parity-audit.yaml`) does not. Forms
 checklists, presence checks and surviving mutants are read from the table, so nothing is written twice.
 How a program is run and a value compared is in `case_program.py`.
 
+Each item is checked in a process of its own, which leads its own process group. When it takes longer
+than its deadline, or ends, the whole group is killed, so nothing that a program starts or catches can
+hold up the check.
+
     py4kids-tools aio --book aio-ml cases-check                 every unit that has a cases.yaml
     py4kids-tools aio --book aio-ml cases-check --unit F1       one unit
     py4kids-tools aio --book aio-ml cases-check --item F1-p03   one item
@@ -36,10 +40,11 @@ The file
   expression cannot build.
 - `require`: the conditions that the row's `note` puts on the inputs, as expressions that must be true
   on the reference in every substituted set (and in the printed set of a `program` item). In Sets B
-  and C one may not say which way a comparison of the student's results goes: `abs(a - b) > 0.05`, not
-  `a < b`.
+  and C they may not say which of two results is the larger: `abs(a - b) > 0.05`, not `a < b`, nor
+  `a > 0` beside `b < 0`, nor `max(a, b) == a`. The check knows these forms only; a reviewer reads each.
 - `unreachable`: statements of the solution that no case can run, `cell:line` or `cell:line-line` in
-  the solution notebook (cells counted from 0, lines from 1), each with a reason.
+  the solution notebook (cells counted from 0, lines from 1), each with a reason. A range may hold no
+  statement that runs.
 
 `cases.yaml` is public like the table. Phase C keeps `require`, `unreachable`, `combinations` and
 `survives` out of the bundle.
@@ -55,12 +60,12 @@ forwards, in reverse and each set alone.
 
 - **Bans** may hit neither the reference's own editor region nor the untouched starter's.
 - **Lists:** the parts are graded again with each array that the student makes, or a function returns,
-  turned into nested lists. A part must still pass unless it has `container: array` (allowed only where
+  turned into nested lists, in every set. A part must still pass unless it has `container: array` (allowed only where
   the statement speaks of an array, a shape or a dtype) or demands a dtype such as `float64`.
-- **Mutants:** each part is graded with a wrong value for each result it reads: `zeros`, `ones`,
-  `shifted` (one more), `reversed`, and for a function `first-argument`. A mutant that equals the right
-  value or has another type is not tried. One that no set rejects must be in the row's `survives`, and
-  nothing else may be.
+- **Mutants:** each part is graded with a wrong value for each result and function it reads, one at a
+  time: `zeros`, `ones`, `shifted` (one more), `reversed`, and for a function `first-argument`. A mutant
+  that equals the right value or has another type is not tried. One that no set rejects must be in the
+  row's `survives`, as `<name>.<mutant>`, and nothing else may be.
 - **Mistakes:** `tools/aio/tests/mistakes/<unit>.py` holds `MISTAKES`, from an item to a list of
   `(what is wrong, text in the reference, its replacement)`. Each must change the value of some part.
   The file is read, never run, and the exporter never opens it.
@@ -70,7 +75,8 @@ Sets B and C also:
 - under the printed data a part is a predicate, a `raises`, or an array of at least eight numbers, of
   which eight are not whole or whose row estimates `combinations` of 1e9 or more;
 - under other data a single number is flagged `scalar`, and a label, a truth value or fewer than eight
-  whole numbers `enumerable`, unless `combinations` says otherwise;
+  numbers `enumerable` when at most one of these is not whole, unless `combinations` says otherwise (a
+  number that is not whole stands for about a million guesses, so two pass 1e9);
 - in every set each varied input, name by name, differs from its printed value, and each argument from
   every array, table or list that the statement gives. Values are compared, so a copy counts. An item
   whose substituted parts are all predicates is exempt;
@@ -92,15 +98,17 @@ import math
 import multiprocessing
 import os
 import re
+import shutil
 import signal
 import sys
 import tempfile
 import time
 import types
 import warnings
+from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
+from multiprocessing.connection import Connection, wait
 from pathlib import Path
 from typing import Any
 
@@ -113,6 +121,7 @@ from tools.books import book_flag
 
 NAME = "cases-check"
 FILE = "cases.yaml"
+FOLDER_PREFIX = "aio-cases-"
 VERSION = 1
 MISTAKES = Path("tools/aio/tests/mistakes")
 FILE_KEYS = {"cases_version", "unit", "complete", "items"}
@@ -144,11 +153,11 @@ def load_cases(path: Path) -> UnitCases:
     """A unit's `cases.yaml`, checked for its shape; raises `CasesError`."""
     try:
         raw = yaml.load(path.read_text(encoding="utf-8"), Loader=audit._StrictLoader)
-    except (OSError, yaml.YAMLError) as exc:
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
         raise CasesError(f"cannot read the file: {exc}") from exc
     if not isinstance(raw, dict) or not {"cases_version", "unit", "items"} <= set(raw) <= FILE_KEYS:
         raise CasesError(f"the file has exactly {', '.join(sorted(FILE_KEYS))} (`complete` is optional)")
-    if raw["cases_version"] != VERSION:
+    if type(raw["cases_version"]) is not int or raw["cases_version"] != VERSION:
         raise CasesError(f"cases_version must be {VERSION}")
     if raw.get("complete", True) is not True:
         raise CasesError("`complete` is true or absent")
@@ -224,35 +233,61 @@ def entry_texts(entry: dict[str, Any]) -> Iterator[tuple[str, str]]:
         yield "unreachable", item["reason"]
 
 
-_EVEN = frozenset({"abs", "absolute", "fabs", "max", "min", "amax", "amin", "ptp", "sort", "sorted", "len",
-                   "ndim", "shape", "size", "isclose", "allclose"})
+_EVEN = frozenset({"abs", "absolute", "fabs", "ptp", "sort", "sorted", "len", "isclose", "allclose"})
+_EXTREMES = frozenset({"max", "min", "amax", "amin", "nanmax", "nanmin", "maximum", "minimum",
+                       "argmax", "argmin", "argsort"})
+_ORDERED = (ast.Lt, ast.LtE, ast.Gt, ast.GtE)
+_ORDER_CALLS = frozenset({"less", "less_equal", "greater", "greater_equal", "lt", "le", "gt", "ge"})
 
 
 def direction_errors(entry: dict[str, Any], results: set[str]) -> list[str]:
-    """The `require` conditions that say which of the student's results is the larger.
+    """Where `require` says which of two of the student's results is the larger.
 
-    An ordered comparison may name two results only inside `abs`, `max`, `sort` and the like.
+    Flagged: two results in ordered comparisons, together or each with something else, anywhere in the
+    list; and an extreme (`max`, `argmin`) of two results, or compared with another one. Results inside
+    `abs`, `sort` and the like give no direction.
     """
     def bare(node: ast.AST) -> Iterator[str]:
+        """The results that `node` reads outside the even functions."""
         if isinstance(node, ast.Call) and cp._last_name(node.func) in _EVEN:
             return
-        if isinstance(node, (ast.Name, ast.Attribute, ast.Subscript)):
-            root = node
-            while isinstance(root, (ast.Attribute, ast.Subscript)):
-                root = root.value
-            if isinstance(root, ast.Name) and root.id in results:
-                yield ast.unparse(node)
-                return
+        root = node
+        while isinstance(root, (ast.Attribute, ast.Subscript)):
+            root = root.value
+        if isinstance(root, ast.Name) and root.id in results:
+            yield ast.unparse(node)
+            return
+        if isinstance(node, ast.Call) and cp._last_name(node.func) in _EXTREMES:
+            inside = list(extreme(node))  # `gaps.max()` is one result, and `max(a, b)` two
+            yield from {text.split(".")[0].split("[")[0] for text in inside} if len(inside) == 1 else inside
+            return
         for child in ast.iter_child_nodes(node):
             yield from bare(child)
 
-    ordered = (ast.Lt, ast.LtE, ast.Gt, ast.GtE)
-    words = ("less", "less_equal", "greater", "greater_equal", "lt", "le", "gt", "ge")
-    return [f"`require` says which result is the larger: `{text}`; use `abs(a - b) > …`"
-            for text in entry.get("require", []) for node in ast.walk(ast.parse(text.strip()))
-            if (isinstance(node, ast.Compare) and any(isinstance(op, ordered) for op in node.ops)
-                or isinstance(node, ast.Call) and cp._last_name(node.func) in words)
-            and len(set(bare(node))) > 1]
+    def extreme(call: ast.Call) -> Iterator[str]:
+        owner = [call.func.value] if isinstance(call.func, ast.Attribute) else []
+        yield from dict.fromkeys(text for part in (*owner, *call.args) for text in bare(part))
+
+    errors = []
+    ordered: set[str] = set()
+    for text in entry.get("require", []):
+        for node in ast.walk(ast.parse(text.strip())):
+            is_call = isinstance(node, ast.Call)
+            if (isinstance(node, ast.Compare) and any(isinstance(op, _ORDERED) for op in node.ops)
+                    or is_call and cp._last_name(node.func) in _ORDER_CALLS):
+                ordered |= set(bare(node))
+            two = is_call and cp._last_name(node.func) in _EXTREMES and len(set(extreme(node))) > 1
+            if isinstance(node, ast.Compare) and any(isinstance(part, ast.Call) and cp._last_name(
+                    part.func) in _EXTREMES for part in ast.walk(node)):
+                two = len(set(bare(node))) > 1
+            if two:
+                errors.append(f"`require` may say which result is the larger: `{text}`; use "
+                              "`abs(a - b) > …`")
+    if len(ordered) > 1:
+        errors.append("`require` orders more than one result ("
+                      f"{', '.join(sorted(ordered))}), which may say which is the larger; use "
+                      "`abs(a - b) > …`")
+    return list(dict.fromkeys(errors))
 
 
 # --- cases from an entry and its row -----------------------------------------------------------------
@@ -343,6 +378,27 @@ def _kind(value: Any) -> str:
         return "array"
     scalar = cp._scalar(value)
     return scalar[0] if scalar is not None and value is not None else type(value).__name__
+
+
+def _signature(value: Any) -> Any:
+    """The type of a value and of everything in it, without its size or its order."""
+    import numpy as np
+    import pandas as pd
+
+    if isinstance(value, pd.DataFrame):
+        return "frame", tuple(_signature(value.iloc[:, at]) for at in range(value.shape[1]))
+    if isinstance(value, (np.ndarray, pd.Series, pd.Index)):
+        inside = frozenset(map(_signature, value)) if value.dtype == object else None
+        return type(value), str(value.dtype), inside
+    if isinstance(value, dict):
+        return type(value), frozenset((key, _signature(item)) for key, item in value.items())
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return type(value), frozenset(map(_signature, value))
+    return type(value)
+
+
+def same_type(one: Any, two: Any) -> bool:
+    return _signature(one) == _signature(two)
 
 
 # --- the list variant and the mutants ----------------------------------------------------------------
@@ -466,14 +522,8 @@ class Result:
     seconds: float = 0.0
 
 
-class _Timeout(BaseException):
-    pass
-
-
 class _Watch(cp.Hooks):
     """The exporter's side of a run: errors, lines and values are kept."""
-
-    stops = (KeyboardInterrupt, _Timeout)
 
     def __init__(self) -> None:
         self.failed: list[str] = []
@@ -737,7 +787,7 @@ class ItemCheck:
         elif scalar is not None and scalar[0] in ("number", "complex", "missing"):
             if not part.get("scalar"):
                 self.fail(f"{where}: the value is one number, but the part is not flagged `scalar`")
-        elif scalar is not None or not numbers or (numbers < MINIMUM_NUMBERS and not fractions
+        elif scalar is not None or not numbers or (numbers < MINIMUM_NUMBERS and fractions < 2
                                                    and not many):
             self.fail(f"{where}: the value is a label or a few whole numbers, but the part is not flagged "
                       "`enumerable`")
@@ -841,19 +891,21 @@ class ItemCheck:
             first, _dash, last = lines.partition("-")
             allowed[item["at"]] = {number for number, place in places.items() if place[0] == int(cell)
                                    and int(first) <= place[1] <= int(last or first)}
-        missed = [span for span in _statements(ast.parse(self.reference).body)
-                  if not self.ran & set(range(span[0], span[1] + 1))]
-        used = set()
-        for first, _last in missed:
-            covers = [at for at, lines in allowed.items() if first in lines]
-            used |= set(covers)
-            if not covers:
+        spans = {first: bool(self.ran & set(range(first, last + 1)))
+                 for first, last in _statements(ast.parse(self.reference).body)}
+        for first, ran in spans.items():
+            if not ran and not any(first in lines for lines in allowed.values()):
                 cell, line = places[first]
                 self.fail(f"no case runs line {cell}:{line} of the solution: "
                           f"`{self.reference.splitlines()[first - 1].strip()}`")
-        for at in allowed:
-            if at not in used:
-                self.fail(f"`unreachable` lists {at}, but a case runs it or it is no statement")
+        for at, lines in allowed.items():
+            listed = [first for first in spans if first in lines]
+            if not listed:
+                self.fail(f"`unreachable`: {at} is no statement of the solution")
+            for first in listed:
+                if spans[first]:
+                    cell, line = places[first]
+                    self.fail(f"`unreachable` lists {at}, but a case runs line {cell}:{line}")
 
     def places(self) -> dict[int, tuple[int, int]]:
         """For each line of the reference program: (notebook cell, line in the cell)."""
@@ -883,17 +935,11 @@ class ItemCheck:
         return sorted(name for name in run.own - given if isinstance(run.namespace.get(name),
                                                                     types.FunctionType))
 
-    def chosen_sets(self) -> list[cp.Case]:
-        """The printed set and the first substituted one."""
-        numbers = [case.set for case in self.cases]
-        return [case for case in self.cases if case.set in (cp.PRINTED_SET, *[
-            number for number in numbers if number != cp.PRINTED_SET][:1])]
-
     def lists(self) -> None:
         exact = {index for index, part in enumerate(self.parts)
                  if "container" in part or cp._DTYPE.fullmatch(part.get("strict", ""))}
         kept = {name for index in exact for name in self.reads(index)}
-        for case in self.chosen_sets():
+        for case in self.cases:
             run = self.runs[case.set]
             space = run.namespace
             values = {name: as_lists(space[name]) for name in self.results(derived=False)
@@ -926,7 +972,7 @@ class ItemCheck:
             if "raises" in part:
                 continue
             cases = [case for case in self.cases if any(item.index == index for item in case.parts)]
-            survivors: dict[str, str] = {}
+            survivors: list[str] = []
             for mutant in audit.MUTANTS:
                 for name in self.own_reads(index, cases[0]):
                     tried = []
@@ -936,22 +982,19 @@ class ItemCheck:
                             if not passed:
                                 break
                     if tried and tried[-1]:
-                        survivors.setdefault(mutant, name)
+                        survivors.append(f"{name}.{mutant}")
             listed = part.get("survives", {})
-            for mutant, name in survivors.items():
+            for mutant in survivors:
                 if mutant not in listed:
-                    self.fail(f"{self.label(index)}: the wrong value `{mutant}` for `{name}` passes; "
+                    self.fail(f"{self.label(index)}: the wrong value `{mutant}` passes; "
                               "observe more, or give the reason under `survives` in the audit table")
             for mutant in listed:
                 if mutant not in survivors:
                     self.fail(f"{self.label(index)}: `survives` lists `{mutant}`, which the part rejects")
 
     def own_reads(self, index: int, case: cp.Case) -> list[str]:
-        """The student's results and functions that a part observes: those its `what` names, else all."""
-        known = {*self.results(), *self.functions(self.runs[case.set])}
-        reads = self.reads(index) & known
-        named = reads & set(audit._IDENTIFIER.findall(self.parts[index]["what"]))
-        return sorted(named or reads)
+        """The student's results and functions that a part reads."""
+        return sorted(self.reads(index) & {*self.results(), *self.functions(self.runs[case.set])})
 
     def passes_mutant(self, index: int, name: str, mutant: str, case: cp.Case) -> bool | None:
         """Whether a set accepts the wrong value; None when it is no mutant there."""
@@ -1040,7 +1083,7 @@ def _wrong(value: Any, mutant: str, first: tuple) -> Any:
         wrong = mutate(value, mutant)
     except (_NoMutant, TypeError, ValueError, OverflowError):
         return value
-    return value if same_value(wrong, value) else wrong
+    return value if same_value(wrong, value) or not same_type(wrong, value) else wrong
 
 
 def _with_parts(case: cp.Case, parts: tuple[cp.Part, ...]) -> cp.Case:
@@ -1050,44 +1093,61 @@ def _with_parts(case: cp.Case, parts: tuple[cp.Part, ...]) -> cp.Case:
 # --- running the items -------------------------------------------------------------------------------
 
 
-def _alarm(_number: int, _frame: Any) -> None:
-    raise _Timeout
-
-
-def check_item(task: Task, timeout: int = TIMEOUT) -> Result:
-    """One item's checks, in a disposable copy of its unit, with the process put back afterwards."""
+def check_item(task: Task, folder: str | Path) -> Result:
+    """One item's checks, in a disposable copy of its unit under `folder`; the process is put back."""
     started = time.monotonic()
     before, environment, filters = os.getcwd(), dict(os.environ), warnings.filters[:]
-    previous = signal.signal(signal.SIGALRM, _alarm)
-    check = None
-    with tempfile.TemporaryDirectory(prefix="aio-cases-") as folder:
-        try:
-            signal.alarm(timeout)
-            book = Path(task.book)
-            relative = Path(task.solution).relative_to(book).as_posix()
-            solution = audit.disposable_copy(book, relative, Path(folder).resolve())
-            os.chdir(solution.parent)
-            os.environ.update({"AIO_BOOK_ROOT": str(Path(folder).resolve() / book.name),
-                               "MPLBACKEND": "Agg"})
-            warnings.simplefilter("ignore")
-            check = ItemCheck(task)
-            result = check.run()
-        except _Timeout:
-            result = check.result if check else Result(task.item)
-            result.errors.append(f"the checks take longer than {timeout} s")
-        except (cp.CaseError, audit.AuditError, OSError) as exc:
-            result = Result(task.item, [str(exc)])
-        except Exception as exc:  # noqa: BLE001 - one item must not hide the others
-            result = Result(task.item, [f"the check itself failed: {cp._plain_message(exc)}"])
-        finally:
-            signal.alarm(0)
-            signal.signal(signal.SIGALRM, previous)
-            os.chdir(before)
-            os.environ.clear()
-            os.environ.update(environment)
-            warnings.filters[:] = filters
+    try:
+        book, target = Path(task.book), Path(folder).resolve()
+        solution = audit.disposable_copy(book, Path(task.solution).relative_to(book).as_posix(), target)
+        os.chdir(solution.parent)
+        os.environ.update({"AIO_BOOK_ROOT": str(target / book.name), "MPLBACKEND": "Agg"})
+        warnings.simplefilter("ignore")
+        result = ItemCheck(task).run()
+    except (cp.CaseError, audit.AuditError, OSError) as exc:
+        result = Result(task.item, [str(exc)])
+    except Exception as exc:  # noqa: BLE001 - one item must not hide the others
+        result = Result(task.item, [f"the check itself failed: {cp._plain_message(exc)}"])
+    finally:
+        os.chdir(before)
+        os.environ.clear()
+        os.environ.update(environment)
+        warnings.filters[:] = filters
     result.seconds = time.monotonic() - started
     return result
+
+
+def _work(task: Task, folder: str, answer: Connection) -> None:
+    """A worker's whole life: it leads a process group, so that all it starts can be ended with it."""
+    os.setsid()
+    answer.send(check_item(task, folder))
+    answer.close()
+
+
+@dataclass
+class _Worker:
+    """One item in a process of its own, supervised from outside."""
+
+    task: Task
+    process: Any
+    answer: Connection
+    folder: str
+    deadline: float
+
+    def finish(self, late: bool) -> Result:
+        """The item's result; afterwards its process group and its folder are gone."""
+        result = None
+        with contextlib.suppress(EOFError, OSError):
+            result = None if late else self.answer.recv()
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(self.process.pid, signal.SIGKILL)  # whatever the item left running
+        if late:
+            self.process.kill()  # in case it had not yet become a group's leader
+        self.process.join()
+        self.answer.close()
+        shutil.rmtree(self.folder, ignore_errors=True)
+        died = f"the check's process died (exit status {self.process.exitcode})"
+        return result or Result(self.task.item, [died])
 
 
 def read_mistakes(path: Path) -> dict[str, list[tuple[str, str, str]]]:
@@ -1121,6 +1181,11 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
         errors.append(f"`unit` is {cases.unit!r}, but the manifest says {manifest.get('unit')!r}")
     rows = {name: row for unit, name, row in audit._rows(table, "items", "id")
             if unit == manifest.get("unit")}
+    listed = Counter(str(raw["id"]) for raw in manifest.get("practice") or [])
+    errors += [f"{name}: the manifest does not list it" for name in {**rows, **cases.items}
+               if not listed[name]]
+    errors += [f"{name}: the manifest lists it {count} times" for name, count in listed.items()
+               if count > 1]
     scored = [name for name, row in rows.items() if row.get("form") in ("program", "expression")]
     written = read_mistakes(mistakes_file(mistakes, str(manifest.get("unit"))))
     errors += [f"{name}: not a scored item of the unit" for name in cases.items if name not in scored]
@@ -1132,7 +1197,7 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
     tasks = []
     for raw in manifest.get("practice") or []:
         name = str(raw["id"])
-        if name in cases.items and name in scored and only in (None, name):
+        if listed[name] == 1 and name in cases.items and name in scored and only in (None, name):
             tasks.append(Task(name, str(raw.get("set", "")), rows[name], cases.items[name],
                               str(cases.folder / raw["path"]), str(cases.folder / raw["solution_path"]),
                               str(book), written.get(name, [])))
@@ -1146,20 +1211,55 @@ def default_jobs() -> int:
         return min(MAXIMUM_JOBS, max(1, (os.cpu_count() or 2) // 2))
 
 
-def run_tasks(tasks: list[Task], jobs: int) -> list[Result]:
-    """Each item in a process of its own, `jobs` at a time; in this process when `jobs` is 0."""
-    if not jobs or not tasks:
-        return [check_item(task) for task in tasks]
+def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT) -> list[Result]:
+    """Each item in a process of its own, `jobs` at a time, each with `timeout` seconds.
+
+    With `jobs` 0 they run in this process, one by one and without a deadline: for tests.
+    """
+    if not jobs:
+        results = []
+        for task in tasks:
+            with tempfile.TemporaryDirectory(prefix=f"{FOLDER_PREFIX}{os.getpid()}-") as folder:
+                results.append(check_item(task, folder))
+        return results
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     context = multiprocessing.get_context("forkserver")
     context.set_forkserver_preload(["numpy", "pandas", "tools.aio.cases"])
-    with ProcessPoolExecutor(jobs, mp_context=context, max_tasks_per_child=1) as pool:
-        return list(pool.map(check_item, tasks))
+    waiting, running, found = list(tasks), [], {}
+    try:
+        while waiting or running:
+            while waiting and len(running) < jobs:
+                running.append(_start(context, waiting.pop(0), timeout))
+            left = min(worker.deadline for worker in running) - time.monotonic()
+            ready = wait([worker.answer for worker in running], max(0.0, left))
+            for worker in list(running):
+                late = worker.deadline <= time.monotonic() and worker.answer not in ready
+                if late or worker.answer in ready:
+                    running.remove(worker)
+                    result = worker.finish(late)
+                    if late:
+                        result = Result(worker.task.item, [f"the checks take longer than {timeout:g} s"],
+                                        seconds=timeout)
+                    found[worker.task.item] = result
+    finally:
+        for worker in running:  # after an interrupt
+            worker.finish(late=True)
+    return [found[task.item] for task in tasks]
+
+
+def _start(context: Any, task: Task, timeout: float) -> _Worker:
+    folder = tempfile.mkdtemp(prefix=f"{FOLDER_PREFIX}{os.getpid()}-")
+    receive, send = context.Pipe(duplex=False)
+    process = context.Process(target=_work, args=(task, folder, send), daemon=False)
+    process.start()
+    send.close()  # so that a dead worker ends the pipe
+    return _Worker(task, process, receive, folder, time.monotonic() + timeout)
 
 
 def check_cases(root: str | Path, *, unit: str | None = None, item: str | None = None,
-                jobs: int | None = None, mistakes: str | Path | None = None) -> Report:
+                jobs: int | None = None, mistakes: str | Path | None = None,
+                timeout: float = TIMEOUT) -> Report:
     """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`."""
     book = Path(root).resolve()
     report = Report(NAME, ok=True)
@@ -1168,6 +1268,7 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
     table = audit.load_table(book)
     if paths and table is None:
         report.errors.append(f"{audit.AUDIT_PATH} is missing")
+        report.ok = False
         return report
     tasks: list[Task] = []
     complete = []
@@ -1190,7 +1291,7 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
     if (unit is not None or item is not None) and not chosen and not report.errors:
         report.errors.append(f"no {FILE} has {item or unit}")
     started = time.monotonic()
-    results = run_tasks(tasks, default_jobs() if jobs is None else jobs)
+    results = run_tasks(tasks, default_jobs() if jobs is None else jobs, timeout)
     for result in results:
         report.errors += [f"{result.item}: {error}" for error in result.errors]
         report.warnings += [f"{result.item}: {warning}" for warning in result.warnings]

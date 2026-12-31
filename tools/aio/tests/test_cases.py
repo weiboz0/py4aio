@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import copy
+import os
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -79,7 +82,7 @@ EXPRESSION = {
              "under": "substituted", "strict": "float"},
             {"what": "the ValueError", "place": "part", "observe": "spread(np.asarray(data), scale[1:])",
              "under": "substituted", "raises": "ValueError"}]},
-    "entry": {"sets": [{"data": f"np.array([{one}, 3.75, {one} + 1.5])", "scale": f"[1.0, {two}, 0.5]"}
+    "entry": {"sets": [{"data": f"np.array([{one}, 3.6, {one} + 1.5])", "scale": f"[1.0, {two}, 0.5]"}
                        for one, two in ((8.25, 3.0), (6.5, 4.5), (0.75, 2.5), (9.25, 1.5), (3.5, 0.25))]},
     "mistakes": [("not divided by the weights", " / w.sum()", " / len(w)")],
 }
@@ -258,7 +261,7 @@ def test_setup_runs_after_the_arguments(book: Book) -> None:
     item = book.items["F1-p02"]
     for values in item["entry"]["sets"]:
         values["raw"] = values.pop("data")
-    item["entry"]["setup"] = "data = raw * 1.25"
+    item["entry"]["setup"] = "data = raw * 1.24"
     assert book.errors("F1-p02") == []
     item["entry"]["setup"] = "data ="
     only(book.errors("F1-p02"), "`setup` is not Python")
@@ -318,10 +321,16 @@ def test_require_must_hold_in_every_set(book: Book) -> None:
 @pytest.mark.parametrize(("text", "ok"), [
     ("abs(gaps[0] - gaps[1]) > 0", True), ("np.sort(gaps)[1] > 2 * np.sort(gaps)[0]", True),
     ("share > 0", True), ("gaps[0] > limit", True), ("gaps[0] < gaps[1]", False),
-    ("gaps[0] - share > 0", False), ("share < gaps.max()", True), ("np.less(share, gaps).all()", False),
+    ("gaps[0] - share > 0", False), ("share < gaps.max()", False), ("np.less(share, gaps).all()", False),
+    ("share > 0 and gaps[0] < 0", False), ("share > 0; gaps[0] < 0", False), ("max(share, gaps[0]) == share", False),
+    ("np.argmax([share, gaps[0]]) == 0", False), ("abs(share) > 1 and abs(gaps[0]) > 1", True),
+    ("gaps.max() > 2 * gaps.min()", True), ("share != gaps[0]", True), ("np.max(gaps) > 0", True),
+    ("np.sort([share, gaps[0]])[0] > 0", True), ("0 < share < 1", True), ("max(gaps) == share", False),
 ])
 def test_require_names_no_direction(text: str, ok: bool) -> None:
-    assert (cc.direction_errors({"require": [text]}, {"gaps", "share"}) == []) == ok
+    """Two results may be compared with each other, or each with a constant, only without a direction."""
+    entry = {"require": text.split("; ")}
+    assert (cc.direction_errors(entry, {"gaps", "share"}) == []) == ok
 
 
 def test_a_direction_fails_in_set_c_and_not_in_set_a(book: Book) -> None:
@@ -331,7 +340,7 @@ def test_a_direction_fails_in_set_c_and_not_in_set_a(book: Book) -> None:
     assert book.errors("F1-p01") == []
     item["set"] = "C"
     item["entry"]["require"] = ["share < gaps[0] + 1000"]
-    assert any("which result is the larger" in error for error in book.errors("F1-p01"))
+    assert any("orders more than one result" in error for error in book.errors("F1-p01"))
 
 
 # --- values ------------------------------------------------------------------------------------------
@@ -471,9 +480,12 @@ def test_every_line_runs_or_is_listed(book: Book) -> None:
     listed = entry.pop("unreachable")
     only(book.errors("F1-p01"), "no case runs line 3:4 of the solution: `verdict = 'odd'`")
     entry["unreachable"] = [*listed, {"at": "3:6", "reason": "It never happens."}]
-    only(book.errors("F1-p01"), "`unreachable` lists 3:6, but a case runs it")
-    entry["unreachable"] = [{"at": "3:1-6", "reason": "One range may cover it."}]
-    assert book.errors("F1-p01") == []
+    only(book.errors("F1-p01"), "`unreachable` lists 3:6, but a case runs line 3:6")
+    entry["unreachable"] = [{"at": "3:3-6", "reason": "One range may not cover it."}]
+    assert book.errors("F1-p01") == [
+        f"`unreachable` lists 3:3-6, but a case runs line 3:{line}" for line in (3, 6)]
+    entry["unreachable"] = [{"at": "3:5", "reason": "An `else` is no statement."}]
+    assert any("3:5 is no statement" in error for error in book.errors("F1-p01"))
 
 
 def test_a_branch_that_only_an_error_reaches_counts_when_demanded(book: Book) -> None:
@@ -534,19 +546,20 @@ def test_a_function_that_returns_a_list_must_pass(book: Book) -> None:
     solve(item, 0, "v.max() - v.min()", "(v * w)")
     item["row"]["answers"][0] |= {"observe": "spread(np.asarray(data), scale)[1].sum()", "scalar": True}
     item["mistakes"] = [("squared", "(v * w)\n", "(v * w * w)\n"), ("added", ", (v * w)", ", (v + w)")][1:]
-    only(book.errors("F1-p02"), "a list in place of an array does not pass")
+    errors = book.errors("F1-p02")
+    assert len(errors) == 5 and all("a list in place of an array does not pass" in error for error in errors)
 
 
 def test_a_surviving_mutant_needs_its_reason(book: Book) -> None:
     flag(book, "F1-p01", 2, observe="0 <= share < 9000", predicate=True)
     errors = book.errors("F1-p01")
     assert {error.split("`")[1] for error in errors if "the wrong value" in error} == {
-        "zeros", "ones", "shifted"}
-    reasons = dict.fromkeys(("zeros", "ones", "shifted"), "The part only bounds the number.")
+        "share.zeros", "share.ones", "share.shifted"}
+    reasons = dict.fromkeys(("share.zeros", "share.ones", "share.shifted"), "The part only bounds it.")
     flag(book, "F1-p01", 2, survives=reasons)
     assert book.errors("F1-p01") == []
-    flag(book, "F1-p01", 0, survives={"reversed": "It does not matter."})
-    only(book.errors("F1-p01"), "`survives` lists `reversed`, which the part rejects")
+    flag(book, "F1-p01", 0, survives={"gaps.reversed": "It does not matter."})
+    only(book.errors("F1-p01"), "`survives` lists `gaps.reversed`, which the part rejects")
 
 
 def test_a_function_may_not_return_its_argument(book: Book) -> None:
@@ -554,7 +567,7 @@ def test_a_function_may_not_return_its_argument(book: Book) -> None:
     solve(item, 0, "return (v * w).sum() / w.sum(), v.max() - v.min()", "return v * w.sum()")
     item["row"]["answers"][0] |= {"observe": "len(spread(np.asarray(data), scale)) == 3", "predicate": True}
     del item["row"]["answers"][0]["strict"]
-    assert any("`first-argument` for `spread` passes" in error for error in book.errors("F1-p02"))
+    assert any("`spread.first-argument` passes" in error for error in book.errors("F1-p02"))
 
 
 @pytest.mark.parametrize(("value", "mutant", "wrong"), [
@@ -639,7 +652,7 @@ def test_small_whole_numbers_are_data(book: Book) -> None:
 # --- a real item --------------------------------------------------------------------------------------
 
 
-def test_a_real_item_through_the_whole_check() -> None:
+def test_a_real_item_through_the_whole_check(tmp_path: Path) -> None:
     """F1-p01 with trial inputs: the published cases are a later plan's."""
     root = ROOT / "aio-ml"
     item = pilot.ITEMS["F1-p01"]
@@ -647,7 +660,7 @@ def test_a_real_item_through_the_whole_check() -> None:
     path = root / item.path
     result = cc.check_item(cc.Task(
         "F1-p01", "A", row, {"sets": item.sets}, str(path), str(path.with_name("p01_solution.ipynb")),
-        str(root), [(what, old, new) for what, old, new, _parts in item.wrong]))
+        str(root), [(what, old, new) for what, old, new, _parts in item.wrong]), tmp_path)
     assert result.errors == []
 
 
@@ -658,4 +671,117 @@ def test_a_check_that_takes_too_long_is_stopped(book: Book) -> None:
     cases = cc.load_cases(book.unit / cc.FILE)
     (task,), _errors = cc.unit_tasks(book.root, cases, yaml.safe_load(
         (book.root / pa.AUDIT_PATH).read_text()), book.mistakes)
-    assert cc.check_item(task, timeout=1).errors == ["the checks take longer than 1 s"]
+    result, = cc.run_tasks([task], jobs=1, timeout=4)
+    assert result.errors == ["the checks take longer than 4 s"]
+
+
+# --- the first code review (codex, gate 7) -------------------------------------------------------------
+
+
+def test_a_program_cannot_outlive_its_deadline(book: Book, tmp_path: Path) -> None:
+    """It catches everything, and starts a child that would go on; the next item is still checked."""
+    flag_file = tmp_path / "child"
+    book.items = {name: book.items[name] for name in ("F1-p01", "F1-p03")}
+    solve(book.items["F1-p03"], 0, "marks = ", (
+        f"import subprocess\nchild = subprocess.Popen(['sleep', '60'])\n"
+        f"open({str(flag_file)!r}, 'w').write(str(child.pid))\n"
+        "while True:\n    try:\n        while True:\n            pass\n    except BaseException:\n        pass\n"
+        "marks = "))
+    started = time.monotonic()
+    report = book.check(jobs=1, timeout=6)
+    assert time.monotonic() - started < 40
+    assert report.errors == ["F1-p03: the checks take longer than 6 s"]
+    child = int(flag_file.read_text())
+    for _ in range(50):
+        if not Path(f"/proc/{child}").exists() or " Z " in Path(f"/proc/{child}/stat").read_text():
+            break
+        time.sleep(0.1)
+    else:
+        pytest.fail("the item's own child still runs")
+    assert not list(Path(tempfile.gettempdir()).glob(f"{cc.FOLDER_PREFIX}{os.getpid()}-*"))
+
+
+def test_a_worker_that_dies_is_an_error(book: Book) -> None:
+    solve(book.items["F1-p03"], 0, "marks = ", "import os\nos._exit(3)\nmarks = ")
+    book.items = {"F1-p03": book.items["F1-p03"]}
+    assert book.check(jobs=1).errors == ["F1-p03: the check's process died (exit status 3)"]
+
+
+def test_the_manifest_the_table_and_the_cases_agree(book: Book) -> None:
+    book.write()
+    path = book.unit / "manifest.yaml"
+    manifest = yaml.safe_load(path.read_text())
+    rows = manifest["practice"]
+    write_yaml(path, {**manifest, "practice": rows[1:]})
+    report = cc.check_cases(book.root, jobs=0, mistakes=book.mistakes)
+    only(report.errors, "F1-p01: the manifest does not list it")
+    write_yaml(path, {**manifest, "practice": [*rows, rows[2]]})
+    report = cc.check_cases(book.root, jobs=0, mistakes=book.mistakes)
+    only(report.errors, "F1-p03: the manifest lists it 2 times")
+
+
+def test_a_list_must_pass_in_every_set(book: Book) -> None:
+    item = book.items["F1-p01"]
+    flag(book, "F1-p01", 1, observe="gaps if len(gaps) != 6 else gaps.ravel()")
+    only(book.errors("F1-p01"), "set 4: a list in place of an array does not pass")
+    assert item["entry"]["sets"][2]["a"].endswith("6)")
+
+
+@pytest.mark.parametrize(("value", "needs"), [
+    ("[1, 2, 3, 4, 5, 6, 7.5]", True), ("[1.5, 2, 3, 4, 5, 6.5]", False), ("[0.5, 0.25]", False),
+    ("[1.5]", True), ("[1, 2, 3, 4, 5, 6, 7, 8]", False), ("['a', 0.5]", True),
+])
+def test_a_mostly_whole_short_array_needs_its_flag(book: Book, value: str, needs: bool) -> None:
+    check = cc.ItemCheck.__new__(cc.ItemCheck)
+    check.task = cc.Task("F1-p01", "C", {}, {}, "", "", "", [])
+    check.parts, check.result = [{"what": "gaps"}], cc.Result("F1-p01")
+    check.cases = [cc.cp.Case(2, (cc.cp.Part(0, "gaps"),))]
+    check.plausible(0, 2, eval(value))
+    assert bool(check.result.errors) == needs
+
+
+def test_every_result_that_a_part_reads_is_mutated(book: Book) -> None:
+    flag(book, "F1-p01", 1, observe="gaps + 0 * share")
+    errors = book.errors("F1-p01")
+    assert {error.split("`")[1] for error in errors} == {"share.zeros", "share.ones", "share.shifted"}
+
+
+@pytest.mark.parametrize(("value", "mutant"), [
+    ("pd.Series([True, False])", "zeros"), ("pd.Series(['a', 'b'])", "zeros"),
+    ("pd.Series([1, None], dtype=object)", "shifted"), ("np.array(['a', 'b'])", "ones"),
+])
+def test_a_mutant_of_another_type_is_not_tried(value: str, mutant: str) -> None:
+    right = eval(value, {"np": np, "pd": pd})
+    wrong = cc._wrong(right, mutant, ())
+    assert wrong is right or cc.same_type(wrong, right)
+
+
+@pytest.mark.parametrize(("one", "two", "same"), [
+    ("np.ones(2)", "np.ones(2, int)", False), ("np.ones(2)", "np.zeros(3)", True), ("1", "1.0", False),
+    ("pd.Series([1])", "pd.Series([1.0])", False), ("[1, 2.0]", "[3, 4.0]", True), ("[1, 2.0]", "[3.0, 4.0]", False),
+    ("pd.DataFrame({'a': [1]})", "pd.DataFrame({'a': [2]})", True), ("(1,)", "[1]", False),
+    ("pd.Series([1, None], dtype=object)", "pd.Series([2.0, np.nan], dtype=object)", False),
+])
+def test_same_type(one: str, two: str, same: bool) -> None:
+    names = {"np": np, "pd": pd}
+    assert cc.same_type(eval(one, names), eval(two, names)) is same
+
+
+def test_a_missing_table_is_a_failure(book: Book) -> None:
+    book.write()
+    (book.root / pa.AUDIT_PATH).unlink()
+    report = cc.check_cases(book.root, jobs=0, mistakes=book.mistakes)
+    assert (report.ok, len(report.errors)) == (False, 1)
+
+
+def test_odd_files_are_reported(book: Book) -> None:
+    book.write()
+    path = book.unit / cc.FILE
+    text = path.read_text()
+    path.write_text(text.replace("cases_version: 1", "cases_version: true"))
+    with pytest.raises(cc.CasesError, match="cases_version must be 1"):
+        cc.load_cases(path)
+    path.write_bytes(b"unit: \xff\xfe")
+    with pytest.raises(cc.CasesError, match="cannot read the file"):
+        cc.load_cases(path)
+    assert "cannot read the file" in cc.check_cases(book.root, jobs=0).errors[0]

@@ -800,13 +800,14 @@ SECOND = {"what": "share", "place": "part", "observe": "share", "under": "substi
     ("F1-p01", {"answer": 0, "strict": "decimal"}, "`strict` does not know the type 'decimal'"),
     ("F1-p01", {"answer": 0, "container": "list"}, "`container` is `array` or absent"),
     ("F1-p01", {"answer": 0, "combinations": "1e9"}, "`combinations` must be a number"),
-    ("F1-p01", {"answer": 0, "survives": {"twos": "why"}}, "`survives` maps"),
-    ("F1-p01", {"answer": 0, "survives": {"zeros": ""}}, "`survives` maps"),
+    ("F1-p01", {"answer": 0, "survives": {"gaps.twos": "why"}}, "`survives` maps"),
+    ("F1-p01", {"answer": 0, "survives": {"zeros": "why"}}, "`survives` maps"),
+    ("F1-p01", {"answer": 0, "survives": {"gaps.zeros": ""}}, "`survives` maps"),
     ("F1-p01", {"answer": 0, "presence": {"name": "gaps", "kind": "array"}}, "only for a `checklist`"),
     ("F1-p01", {"answer": 2, "presence": {"name": "close", "kind": "float"}}, "`presence` is {name, kind}"),
     ("F1-p01", {"answer": 2, "presence": {"name": "near", "kind": "number"}},
      "`presence` names 'near', which the student's code does not bind"),
-    ("F1-p01", {"answer": 0, "survives": {"zeros": "Because scaled_rows is zero."}},
+    ("F1-p01", {"answer": 0, "survives": {"gaps.zeros": "Because scaled_rows is zero."}},
      "leak in answers.survives: name `scaled_rows`"),
     ("F1-p04", {"form": "self"}, "a `mc` item has no reviewed fields"),
 ])
@@ -818,7 +819,7 @@ def test_each_reviewed_field_failure(table: Table, name, change, fragment) -> No
 
 def test_the_fields_of_plan_006_are_accepted(table: Table) -> None:
     assert table.broken("F1-p01", answer=0, container="array", combinations=1000000000,
-                        survives={"zeros": "Any gap may be nothing."}) == []
+                        survives={"gaps.zeros": "Any gap may be nothing."}) == []
     assert table.broken("F1-p01", answer=2, presence={"name": "close", "kind": "number"}) == []
     assert table.broken("F1-p01", forbid=[
         {"banned": ["matmul", "transpose", "method:sort", "np.linalg"], "scope": "editor",
