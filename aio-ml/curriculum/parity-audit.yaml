@@ -2380,6 +2380,7 @@ units:
       invariant: true, property: 'The part tests the shape, the range, the center and the spread that 40 fair flips
         must have. The 100,000 sums cannot be guessed, and any fair sample passes.', survives: {sums.reversed: The
           order of these draws is free.}}
+    - {what: the flips are drawn with `rng.integers` and summed for each row, place: checklist}
     - {what: z, place: part, observe: 'abs(np.multiply(z, np.std(sums)) + np.mean(sums) - sums).max() < 1e-6', under: printed,
       predicate: true, invariant: true, property: 'The statement prints the formula that ties `z` to `sums`, and
         the 100,000 sums are the student''s own.', survives: {sums.ones: The part on `sums` rejects it., sums.shifted: The
@@ -2390,7 +2391,7 @@ units:
     - {what: one sentence comparing both fractions with the Gaussian facts, place: checklist}
     - {what: 'no loop to create `sums` (the ban covers one step only, so it has no scope to scan)', place: checklist}
     reviewed: 152dc719df27f488
-    review_digest: 670efa57fd093301
+    review_digest: 3675371021f24919
   - id: F5-p10
     fingerprint: afc2dcf918f0af30
     kind: code
@@ -2614,14 +2615,15 @@ units:
     answers:
     - {what: a, place: part, observe: 'a[::1250]', under: printed, combinations: 10000000000000000000000000000000000000000}
     - {what: b, place: part, observe: 'b[::1250]', under: printed}
-    - {what: cov_ab, place: part, observe: 'abs(cov_ab - np.mean(np.subtract(a, np.mean(a)) * np.subtract(b, np.mean(b))))
-        < 0.01', under: printed, predicate: true, scalar: true, survives: {a.shifted: The part on `a` rejects it.,
+    - {what: cov_ab, place: part, observe: 'abs(4 * cov_ab - np.std(np.add(a, b))**2 + np.std(np.subtract(a, b))**2)
+        < 0.04', under: printed, predicate: true, scalar: true, survives: {a.shifted: The part on `a` rejects it.,
         b.shifted: The part on `b` rejects it.}}
-    - {what: b_shuffled, place: part, observe: 'np.array_equal(np.sort(b_shuffled), np.sort(b)) and not np.array_equal(b_shuffled,
-        b)', under: printed, predicate: true, invariant: true, survives: {b.reversed: The part on `b` rejects it.,
-        b_shuffled.reversed: The order of these draws is free.}}
-    - {what: cov_ab_shuffled, place: part, observe: 'abs(cov_ab_shuffled - np.mean(np.subtract(a, np.mean(a)) *
-        np.subtract(b_shuffled, np.mean(b_shuffled)))) < 0.01', under: printed, predicate: true, scalar: true, survives: {
+    - {what: b_shuffled, place: part, observe: 'np.array_equal(np.sort(b_shuffled), np.sort(b)) and abs(np.corrcoef([b_shuffled,
+        b, b[::-1], np.roll(b, 1), np.arange(50_000)])[0, 1:]).max() < 0.03', under: printed, predicate: true, invariant: true,
+      survives: {b.reversed: The part on `b` rejects it., b_shuffled.reversed: The order of these draws is free.}}
+    - {what: '`b_shuffled` is made with `rng.permutation`', place: checklist}
+    - {what: cov_ab_shuffled, place: part, observe: 'abs(4 * cov_ab_shuffled - np.std(np.add(a, b_shuffled))**2
+        + np.std(np.subtract(a, b_shuffled))**2) < 0.04', under: printed, predicate: true, scalar: true, survives: {
         a.shifted: The part on `a` rejects it., b_shuffled.shifted: The part on `b_shuffled` rejects it.}}
     - {what: var_b, place: part, observe: 'abs(var_b - np.mean(np.subtract(b, np.mean(b))**2)) < 0.01', under: printed,
       predicate: true, scalar: true, survives: {b.reversed: The part on `b` rejects it., b.shifted: The part on
@@ -2636,7 +2638,7 @@ units:
     - {what: 'a definition-based covariance, with no `np.cov` and no loop (the ban covers (a) only, so it has no
         scope to scan)', place: checklist}
     reviewed: 26787b870b8e38e7
-    review_digest: e55cf240c3be406a
+    review_digest: a1beed937a7faedd
   - id: F5-p19
     fingerprint: 6ec8779a398f2ba1
     kind: proof
@@ -2682,40 +2684,49 @@ units:
     derived: [bayes_p_rain_given_alert]
     names: [empirical_p_rain_given_alert]
     functions: [conditional_rate, bayes_binary]
-    form: expression
-    note: '`prior` lies strictly between zero and one, and the valid masks have a positive conditioning count. The
-      two masks have different counts, so a reversed direction gives another value.'
-    sets: 3
+    form: program
+    note: The arrays are names in the given cell, so a case may replace them. Every substituted pair keeps twelve
+      days, as the given checks need, with some rain and some alerts. The three rates are numbers in the text, so
+      `bayes_p_rain_given_alert` is ticked, and `bayes_binary` is scored on other rates.
+    sets: 4
     answers:
-    - {what: conditional_rate, place: part, observe: 'conditional_rate(late, wet)', under: substituted, scalar: true}
-    - {what: 'conditional_rate: inputs that are not Boolean are coerced', place: part, observe: 'conditional_rate([3,
-        0, 0, 7], counts)', under: substituted, scalar: true}
-    - {what: 'conditional_rate: masks of different lengths', place: part, observe: 'conditional_rate(late[1:], wet)',
-      under: substituted, raises: ValueError}
-    - {what: 'conditional_rate: masks that are not one-dimensional', place: part, observe: 'conditional_rate(late[None],
-        wet[None])', under: substituted, raises: ValueError}
-    - {what: 'conditional_rate: zero conditioning count', place: part, observe: 'conditional_rate(late, wet & ~wet)',
-      under: substituted, raises: ValueError}
-    - {what: bayes_binary, place: part, observe: 'bayes_binary(hit, prior, false_alarm)', under: substituted, scalar: true}
-    - {what: 'bayes_binary: a rate above one', place: part, observe: 'bayes_binary(hit, prior, false_alarm + 1)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: a rate below zero', place: part, observe: 'bayes_binary(hit - 1, prior, false_alarm)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: a prior above one', place: part, observe: 'bayes_binary(hit, prior + 1, false_alarm)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: a prior below zero', place: part, observe: 'bayes_binary(hit, prior - 1, false_alarm)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: evidence that has probability zero', place: part, observe: 'bayes_binary(0, prior, 0)',
-      under: substituted, raises: ValueError}
-    - {what: empirical_p_rain_given_alert, place: part, observe: 'abs(empirical_p_rain_given_alert + conditional_rate(~rain,
-        alert) - 1) < 1e-12', under: printed, predicate: true, scalar: true}
-    - {what: bayes_p_rain_given_alert, place: part, observe: 'abs(bayes_p_rain_given_alert - bayes_binary(0.80,
-        0.25, 0.10)) < 1e-12', under: printed, predicate: true, scalar: true}
+    - {what: conditional_rate, place: part, observe: 'conditional_rate(alert[::-1], rain)', under: substituted,
+      scalar: true}
+    - {what: 'conditional_rate: inputs that are not Boolean are coerced', place: part, observe: 'conditional_rate((-7
+        * rain[::-1]).tolist(), np.where(alert, -0.5, 0))', under: substituted, scalar: true}
+    - {what: 'conditional_rate: masks of different lengths', place: part, observe: 'conditional_rate(rain[1:], alert)',
+      under: printed, raises: ValueError}
+    - {what: 'conditional_rate: masks that are not one-dimensional', place: part, observe: 'conditional_rate(rain[None],
+        alert[None])', under: printed, raises: ValueError}
+    - {what: 'conditional_rate: zero conditioning count', place: part, observe: 'conditional_rate(rain, alert &
+        ~alert)', under: printed, raises: ValueError}
+    - {what: bayes_binary, place: part, observe: 'bayes_binary(0.9, np.dot(alert, np.arange(12)) / 67, 0.15)', under: substituted,
+      scalar: true}
+    - {what: 'bayes_binary: evidence that is likelier without the hypothesis', place: part, observe: 'bayes_binary(0.35,
+        np.dot(rain, np.arange(12)) / 67, 0.65)', under: substituted, scalar: true}
+    - {what: 'bayes_binary: a hit rate above one', place: part, observe: 'bayes_binary(1.2, 0.6, 0.15)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a hit rate below zero', place: part, observe: 'bayes_binary(-0.2, 0.15, 0.9)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a prior above one', place: part, observe: 'bayes_binary(0.9, 1.2, 0.15)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a prior below zero', place: part, observe: 'bayes_binary(0.15, -0.2, 0.9)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a false-alarm rate above one', place: part, observe: 'bayes_binary(0.9, 0.6, 1.2)',
+      under: printed, raises: ValueError}
+    - {what: 'bayes_binary: a false-alarm rate below zero', place: part, observe: 'bayes_binary(0.9, 0.6, -0.2)',
+      under: printed, raises: ValueError}
+    - {what: 'bayes_binary: evidence that has probability zero', place: part, observe: 'bayes_binary(0, 0.6, 0)',
+      under: printed, raises: ValueError}
+    - {what: empirical_p_rain_given_alert, place: part, observe: empirical_p_rain_given_alert, under: substituted,
+      scalar: true}
+    - {what: bayes_p_rain_given_alert, place: checklist, presence: {name: bayes_p_rain_given_alert, kind: number}}
     - {what: no division by the full sample size, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.mean, np.average, pandas], scope: editor}
     reviewed: 2fbba2a0cb9144e4
-    review_digest: 9d2b73a2e0b388b1
+    review_digest: 3316948242ce6d93
+    vary: [rain, alert]
   - id: F5-p22
     fingerprint: 20ec9d52ec2d385e
     kind: proof
@@ -2740,7 +2751,7 @@ units:
     inputs: {_options: later}
     names: [choice, squared_width_sum, exponent_num, exponent_den, raw_bound]
   - id: F5-p24
-    fingerprint: 8c3281f951f8b190
+    fingerprint: 06812290c156d2a0
     kind: code
     packages: [numpy]
     slots:
@@ -2777,7 +2788,7 @@ units:
     note: The statement asks for code that uses the names, so a case may replace the seed, the size, the mean and
       the threshold in the given lines. The number of trials stays. One set has a raw bound above one, so the cap
       acts. Every seed is one for which the reference passes the notebook's given checks.
-    reviewed: 8c3281f951f8b190
+    reviewed: 06812290c156d2a0
     review_digest: c097965b46503261
   - id: F5-p25
     fingerprint: 6cf5a10661b8c88d
