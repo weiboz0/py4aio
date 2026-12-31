@@ -2,7 +2,7 @@
 
 **Status:** plan gate CLOSED on v2 (2026-12-30: [codex] gpt-6.3-astra APPROVE, [opus] Opus 5.6 APPROVE WITH NITS); v3 folds the nits.
 **Spec:** design 019 v6 D7, D8, D11; design 015 D4; the concept rows of plan aio-004's audit (`concept`, `notebook`, `cell`, `shares_cell_with`, `tryit`, `task`).
-**Repositories:** `tools/aio/` and the books start in py4aio and are mirrored; export and site are py4kids only.
+**Repositories:** `tools/aio/` (the aio exporter `site_export.py` and the ledgers' keys included) and the books start in py4aio and are mirrored; the page, the runner and the deployment are py4kids only.
 **Needs first:** aio-006 (cases), aio-009 (errata), and the mirrors of both.
 **Autopilot** per AGENTS.md.
 
@@ -110,6 +110,7 @@ Fresh Opus subagents write statements from the audit's `task` lines and the less
 4. Try-its follow Set A's rules in `cases-check`: their answers may be shown.
 5. `vary` and the number of sets are read from `sets`.
 6. `try_its_complete` requires `teaching_markers` and `test_cases`.
-7. **Keys.** As in design 015 D4, a Try-it has two keys: its item `<book>/<unit>/<part>/<id>` (the `try-it` cell's id, in its lesson part) and its panel block, the same with `#panel`. Its starter has no key.
+7. **Keys.** As in design 015 D4 and `tools/export/ids.py` (`item_key`, `panel_key`), a Try-it has exactly two keys: its item `<book>/<unit>/<part>/<id>` and its panel block, the same with `#panel`.
+   `<part>` is the lesson notebook's file stem, such as `01-arrays-and-indexing` (`lesson` for the overview), and `<id>` is the `try-it` cell's id. Its starter and its answer cell have no key.
    The ledgers in `site/ids/` are rebuilt only with the site export of Try-its, never before: a ledger written now would give the starters keys that must be retired later.
    So this branch merges after that export exists; until then `test_real_ledgers_match` fails by design.
