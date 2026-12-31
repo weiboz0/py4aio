@@ -10706,6 +10706,8 @@ units:
     answers:
     - {what: 'labels, int64', place: part, observe: 'lloyd_kmeans(X_new, start)[0]', under: substituted, enumerable: true,
       strict: int64}
+    - {what: 'lloyd_kmeans: stops at `max_iter`', place: part, observe: 'len(lloyd_kmeans(X_new, start, max_iter=1)[2])
+        == 1', under: substituted, predicate: true}
     - {what: 'centroids, float64', place: part, observe: 'lloyd_kmeans(X_new, start)[1]', under: substituted, strict: float64}
     - {what: 'objective_trace, one entry after every repaired update', place: part, observe: 'lloyd_kmeans(X_new,
         start)[-1]', under: substituted, strict: float64}
@@ -10735,7 +10737,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy], scope: editor}
     reviewed: 0902ce811362a2d7
-    review_digest: a9fc1c0fda6f2627
+    review_digest: 16ac7c28365a7727
   - id: C12-p14
     fingerprint: ffbd82e5b58fe285
     kind: proof
@@ -11194,6 +11196,10 @@ units:
       predicate: true}
     - {what: 'runs_p30: each trace is nonincreasing', place: part, observe: 'all((np.diff(result["objective_trace"])
         <= 1e-8).all() for result in runs_p30)', under: substituted, predicate: true}
+    - {what: 'robust_lloyd: stops at `max_iter`', place: part, observe: '[robust_lloyd(X_p30, start, max_iter=1)["n_iter"]
+        for start in initializations_p30] == [1, 1, 1]', under: substituted, predicate: true}
+    - {what: 'robust_lloyd: stops when no centroid moves more than `tol`', place: part, observe: '[robust_lloyd(X_p30,
+        start, tol=60)["n_iter"] for start in initializations_p30] == [1, 1, 1]', under: substituted, predicate: true}
     - {what: 'co_clustering_p30: bool, the stated shape, and consistent with the labels', place: part, observe: 'co_clustering_p30.dtype
         == bool and co_clustering_p30.shape == (3, 10, 10) and all(np.array_equal(pairs, np.equal.outer(result["labels"],
         result["labels"])) for pairs, result in zip(co_clustering_p30, runs_p30))', under: substituted, predicate: true}
@@ -11233,4 +11239,4 @@ units:
     - {what: 'no dropped cluster, no random repair, no update that is not a mean, and no raw cluster id compared
         across runs', place: checklist}
     reviewed: d222f1d4a86adb98
-    review_digest: 0784e1c6703f47de
+    review_digest: 3df790b87d15411b
