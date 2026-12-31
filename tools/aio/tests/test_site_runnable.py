@@ -6,13 +6,15 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import traceback
 from pathlib import Path
 
 import pytest
 import yaml
 from conftest import ROOT
-from site_fixture import empty_outputs, runner_files, site_book, write_notebook, write_yaml
+from site_fixture import empty_outputs, site_book, write_notebook, write_yaml
 
 from tools.aio import site_outputs, site_runnable
 from tools.aio.site_export import (
@@ -33,6 +35,15 @@ pytestmark = pytest.mark.skipif(not (ROOT / "runner" / "packages.json").is_file(
 BOOK = "aio-ml"
 UNIT = "units/01-F1-alpha"
 LESSON = f"{UNIT}/lessons/01-first.ipynb"
+
+
+def runner_files(repo: Path) -> None:
+    """The runner's package list and pin, and a git index: what decides which code runs."""
+    (repo / "runner").mkdir(exist_ok=True)
+    for name in ("packages.json", "package.json"):
+        shutil.copy(ROOT / "runner" / name, repo / "runner" / name)
+    for command in (["init", "-q"], ["add", "-A"]):
+        subprocess.run(["git", "-C", str(repo), *command], check=True)
 
 
 @pytest.fixture

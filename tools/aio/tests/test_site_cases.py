@@ -13,7 +13,8 @@ import pytest
 import yaml
 from conftest import ROOT
 from jsonschema import Draft202012Validator
-from site_fixture import empty_outputs, runner_files, site_book, write_notebook, write_yaml
+from site_fixture import empty_outputs, site_book, write_notebook, write_yaml
+from test_site_runnable import runner_files
 
 from tools.aio import case_program as cp
 from tools.aio import parity_audit as pa
