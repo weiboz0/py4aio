@@ -2486,7 +2486,7 @@ notebooks:
   - y.value_counts
 - path: units/01-F1-scientific-python/lesson-solutions.ipynb
   kind: notebook
-  semantic_sha256: 9b4034fded19f9ef9c99ea77d8be1ea7a0a328cf8844cb2b4c0ceba7500918a3
+  semantic_sha256: d4ffb9981ad58343e3e7622f99bb24cdc222e49d02f78854c481cf8e47b1ae0a
   anchors:
   - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions :: cell 1'
     heading_path:
@@ -2697,7 +2697,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb
   kind: notebook
-  semantic_sha256: 9c99c3a0356debbdea1637dbb2904fb7ce942d5acaefdb79d6f88a1697d53296
+  semantic_sha256: de87e2eb0a355f25a8e990d48ee04320fcfa6173ef7c23252f555047a8847927
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
       and Indexing :: cell 1'
@@ -3645,7 +3645,7 @@ notebooks:
   - wrong.mean
 - path: units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb
   kind: notebook
-  semantic_sha256: f56831649a6b46ab562ca6185b123320b6a80bd8f8da3d07b4829f254a1a43e2
+  semantic_sha256: 1db0ab1343e6d1866fe861f605b5865f1ba29c2a60a822c8913de90cbc94fded
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
       Random Numbers and Plotting :: cell 1'
@@ -35818,7 +35818,7 @@ notebooks:
   api_tokens: []
 - path: units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb
   kind: notebook
-  semantic_sha256: c4dd151f7baa58a7000a6de645c54099b62b9f5a2ce0496c3859d09ba42f9368
+  semantic_sha256: 85eb3cb413567127a13f4bf32b22ddf289a601a3ad1b6d53d7dbc86c7d50e9b6
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance :: cell 1'
