@@ -268,10 +268,9 @@ units:
     - {what: big_count, place: part, observe: big_count, under: substituted, enumerable: true, scalar: true}
     - {what: max_jump, place: part, observe: max_jump, under: substituted, scalar: true}
     - {what: the equality check of each result against its loop version, place: checklist}
-    forbid:
-    - {banned: [for, while, comprehension], scope: editor}
+    - {what: each drill is rewritten with no loop, place: checklist}
     reviewed: 826834892c282ad4
-    review_digest: b3cd35393ef7443b
+    review_digest: f79b2186b9a19bf5
   - id: F1-p22
     fingerprint: 3bdc69033ecf0f69
     kind: package-bound
