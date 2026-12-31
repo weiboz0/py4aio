@@ -272,6 +272,13 @@ def test_a_program_that_does_not_run_in_the_browser_is_a_finding(book: TryItBook
     assert "FAIL: t-centre: this Try-it does not run in the browser" in found
 
 
+def test_a_program_needs_the_browser_run_of_its_cases(book: TryItBook) -> None:
+    book.document()
+    asked = [line for line in book.made.report["browser_runs"] if "its test cases" in line]
+    assert {line.split(":")[1].strip() for line in asked} >= {KEYS["t-rank"], KEYS["t-centre"]}
+    assert not [line for line in asked if "t-spread" in line]
+
+
 @pytest.mark.parametrize("break_", ["no item", "no panel", "two items", "wrong block"])
 def test_a_panel_and_its_item_match_across_the_parts(book: TryItBook, break_: str) -> None:
     document = book.document()
@@ -320,6 +327,16 @@ def test_nothing_of_a_solution_is_in_the_bundle(book: TryItBook) -> None:
     result = export_book(book.repo, BOOK, out)
     texts = [path.read_text(errors="replace") for path in out.rglob("*") if path.is_file()]
     assert texts and not [text for text in [*texts, json.dumps(result.report)] if HIDDEN in text]
+
+
+def test_case_data_that_shows_the_solution_stops_the_export(book: TryItBook) -> None:
+    book.entries["t-centre"]["answers"][0]["observe"] = "centred + 0 * prices.mean()"
+    with pytest.raises(AioExportError) as raised:
+        book.document()
+    assert raised.value.findings == ["FAIL: F1-alpha: Try-it t-centre is not well formed: run cases-check"]
+    reason = "REASONTEXT: the title says so"
+    book.entries["t-centre"]["discloses"] = {"expression `prices.mean()`": reason}
+    assert "REASONTEXT" not in json.dumps(book.document())
 
 
 @pytest.mark.parametrize("answer", ["7", "(90, 5)"])

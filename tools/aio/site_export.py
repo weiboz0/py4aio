@@ -1008,6 +1008,7 @@ class AioSiteExporter:
                 command = f"py4kids-tools aio --book {self.book_id} cases-check --item {name}"
                 raise AioExportError([f"FAIL: {name}: its cases do not pass on its solution: run `{command}`"])
             found["cases"] = hashes
+            self.runnable.cases_verified(self._item_key(row, unit))
         return found
 
     # scored practice (plan aio-006 Phase C) -----------------------------------------------------

@@ -42,6 +42,8 @@ from tools.aio.parity_audit import (
 )
 
 RUNS = Path(__file__).with_name("browser_runs.json")
+#: What the key of an item's test cases ends with in it (runner/scripts/rows.ts).
+CASES = "#cases"
 FORMAT = "browser-runs/1"
 RUNNER = Path("runner")
 Pair = tuple[list[Cell], list[Cell]]  # a Try-it's statement and solution
@@ -238,6 +240,16 @@ class Runnable:
                                  "run scripts/browser-runs.sh --write")
             return False
         return row.get("result") == "ok"
+
+    def cases_verified(self, key: str) -> None:
+        """Notes an item whose test cases have not passed in the browser's Python (`case_runs.py`). Whether its
+        row is current is for `scripts/browser-runs.sh --check` to say: that takes a run of the item."""
+        self.seen.add(key + CASES)
+        row = self.rows.get(key + CASES)
+        if row is None or row.get("result") != "ok":
+            state = "no row for" if row is None else "a failed run of"
+            self.findings.append(f"FAIL: {key}: {state} its test cases in tools/aio/browser_runs.json; "
+                                 "run scripts/browser-runs.sh --write, and read the report")
 
     def leftover(self, book: str) -> list[str]:
         """Rows of `book` that name no candidate any more."""

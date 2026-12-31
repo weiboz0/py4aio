@@ -244,7 +244,8 @@ def test_an_item_with_cases_that_does_not_run_is_a_finding(book: Book) -> None:
     book.failing = {"p03": "failed"}
     made, items = book.export()
     assert items["F1-p03"]["check"]["kind"] == "self-check" and "cases" not in items["F1-p03"]
-    assert made.report["browser_runs"] == ["FAIL: F1-p03: it has cases, but it does not run in the browser"]
+    found = [text for text in made.report["browser_runs"] if "p02" not in text]  # the other item has no run yet
+    assert found == ["FAIL: F1-p03: it has cases, but it does not run in the browser"]
 
 
 # --- the schema ----------------------------------------------------------------------------------
@@ -424,7 +425,7 @@ def test_the_split_needs_no_solution(name: str) -> None:
             assert (without.given, without.editor, without.placeholders) == (
                 with_solution.given, with_solution.editor, with_solution.placeholders), raw["id"]
             checked += 1
-    assert checked == {"aio-ml": 217, "aio-dl": 7}[name]
+    assert checked == {"aio-ml": 216, "aio-dl": 7}[name]
 
 
 # --- the bundle and the runner agree -------------------------------------------------------------
@@ -472,3 +473,20 @@ def test_the_runner_gives_the_exported_hashes(book: Book) -> None:
     assert not set(hashes) & set(wanted) and [one["status"] for one in starter["presence"]] == ["not-set"]
     banned, hashes = _check_in_the_runner(item, right + "for k in a:\n    pass\n", book.tmp / "four")
     assert hashes == [] and [problem["kind"] for problem in banned["problems"]] == ["forbidden"]
+
+
+def test_test_cases_need_a_passed_run_in_the_browsers_python(book: Book) -> None:
+    made, items = book.export()
+    key = items["F1-p03"]["key"]
+    findings = made.export().report["browser_runs"]
+    assert any(key in text and "no row for its test cases" in text for text in findings)
+    rows = json.loads(site_runnable.RUNS.read_text())
+    cased = [item["key"] for item in items.values() if "program" in item]
+    rows["rows"] |= {f"{name}#cases": {"digest": "d", "result": "ok"} for name in cased}
+    site_runnable.RUNS.write_text(json.dumps(rows))
+    assert book.exporter().export().report["browser_runs"] == []
+    rows["rows"][f"{key}#cases"]["result"] = "failed"
+    rows["rows"]["aio-ml/01-F1-alpha/p09/x#cases"] = {"digest": "d", "result": "ok"}
+    site_runnable.RUNS.write_text(json.dumps(rows))
+    findings = book.exporter().export().report["browser_runs"]
+    assert len(findings) == 2 and "a failed run of its test cases" in findings[0] and "p09" in findings[1]
