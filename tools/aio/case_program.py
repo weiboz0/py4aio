@@ -207,7 +207,7 @@ import tokenize
 import types
 import warnings
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -1791,6 +1791,7 @@ class _State:
         self.attributes = [
             (module, dict(vars(module))) for name, module in list(sys.modules.items())
             if name.partition(".")[0] in _LIBRARIES and name.count(".") <= 1 and isinstance(module, types.ModuleType)]
+        self.loaded = set(sys.modules)
         self.environ, self.filters = dict(os.environ), list(warnings.filters)
         self.limit = sys.getrecursionlimit()
         numpy = _module("numpy")
@@ -1802,11 +1803,14 @@ class _State:
         for module, saved in self.attributes:
             now = vars(module)
             for name in [name for name in now if name not in saved]:
-                if not _from_library(module, now[name]):
+                if _from_library(module, now[name], self.loaded):
+                    saved[name] = now[name]  # from now on part of the clean state, as its module is
+                else:
                     del now[name]
             for name, value in saved.items():
                 if name not in now or now[name] is not value:
                     now[name] = value
+        self.loaded |= set(sys.modules)
         if dict(os.environ) != self.environ:
             os.environ.clear()
             os.environ.update(self.environ)
@@ -1828,12 +1832,14 @@ class _State:
                 _module("pandas").set_option(name, kept)
 
 
-def _from_library(module: types.ModuleType, value: object) -> bool:
-    """Whether a new name of `module` is the library's own, and stays: a submodule loaded since, or what
-    loading one adds to another (`sklearn.experimental` does), since a second import would not add it again."""
+def _from_library(module: types.ModuleType, value: object, loaded: Container[str]) -> bool:
+    """Whether a new name of `module` came with a module of its library that is not among the `loaded` ones of
+    a snapshot, and stays: that module itself, or what loading it adds to another (`sklearn.experimental`
+    does), since a second import would not add it again."""
     home = value.__name__ if isinstance(value, types.ModuleType) else getattr(value, "__module__", None)
     package = module.__name__.partition(".")[0]
-    return isinstance(home, str) and home.partition(".")[0] == package and home in sys.modules
+    return isinstance(home, str) and home.partition(".")[0] == package and (
+        home in sys.modules and home not in loaded)
 
 
 def _pandas_options() -> dict[str, Any]:

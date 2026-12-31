@@ -1296,3 +1296,62 @@ def test_a_name_added_to_a_library_does_not_reach_the_next_part_or_set(owner: st
         "2", "False", "False", "3", "False", "False"]
     kept = grade(submission(f"{code}{owner}.marker = {value}\n", "n = 1\n"), *cases)  # by the program itself
     assert [kept[number, index].text for number in (2, 3) for index in (1, 2)] == ["True", "False"] * 2
+
+
+@pytest.mark.parametrize("value", ["np.linalg", "np.mean", "np.linalg.norm", "np.random.default_rng(1)"])
+def test_a_librarys_own_object_under_a_new_name_goes(value: str) -> None:
+    code = (f"import numpy as np\nseen = hasattr(np, 'marker')\nif n == 2:\n    np.marker = {value}\n"
+            f"def f():\n    np.marker = {value}\n    return n\ndef g():\n    return hasattr(np, 'marker')\n"
+            "names = len(dir(np))\n")
+    parts = [{"index": at, "observe": text} for at, text in enumerate(("seen", "f()", "g()", "names"))]
+    cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
+             for number in (2, 3, 4)]
+    size = len(dir(np))
+    for _session in range(2):
+        found = grade(submission(code, "n = 1\n"), *cases)
+        assert [[found[number, index].text for index in range(4)] for number in (2, 3, 4)] == [
+            ["False", "2", "True", str(size + 1)], ["False", "3", "False", str(size)],
+            ["False", "4", "False", str(size)]]
+        assert not hasattr(np, "marker")
+
+
+_IMPORTS = """
+import importlib, json, sys
+sys.path.insert(0, sys.argv[1])
+from tools.aio import case_program as cp
+module = "scipy" if sys.argv[2] == "scipy" else "sklearn.model_selection"
+for name in ("numpy", module):
+    importlib.import_module(name)
+NEW = ("sklearn.model_selection._search_successive_halving", "scipy.optimize")
+print(json.dumps([name in sys.modules for name in NEW]))
+HEAD = f"import numpy as np, {module}\\n"
+LOAD = {"halving": "from sklearn.experimental import enable_halving_search_cv\\n"
+                   "from sklearn.model_selection import HalvingGridSearchCV as made\\n",
+        "scipy": "import scipy.optimize\\nmade = scipy.optimize.minimize\\n"}[sys.argv[2]]
+USE = {"halving": "sklearn.model_selection.HalvingGridSearchCV.__name__",
+       "scipy": "scipy.optimize.minimize.__name__"}[sys.argv[2]]
+PARTS = [{"index": 0, "observe": "made.__name__"}, {"index": 1, "observe": "g()"}]
+def run(code, sets):
+    cases = [{"set": s, "parts": PARTS, "replace": [{"target": "n", "expected": "1", "source": str(s)}]} for s in sets]
+    return [o.text or o.detail for _s, o in cp.evaluate(cp.Submission("n = 1\\n", HEAD + code), cases)]
+indent = "".join("    " + line + "\\n" for line in LOAD.splitlines())
+use = f"def g():\\n    return {USE}\\n"
+one = run(f"if n == 2:\\n{indent}else:\\n    made = {USE.removesuffix('.__name__')}\\n{use}", (2, 3, 4))
+every = run(LOAD + use, (2, 3, 4))
+late = run(f"def made():\\n    pass\\ndef g():\\n{indent}    return made.__name__\\n", (2, 3))
+print(json.dumps([one, every, late, sys.argv[2] == "scipy" or hasattr(sys.modules["sklearn.model_selection"], "HalvingGridSearchCV")]))
+# What came with the import is part of the clean state: under another name it is a student's marker.
+mark = f"seen = hasattr({module}, 'marker')\\nmade = str\\n{module}.marker = {USE.removesuffix('.__name__')}\\ndef g():\\n    return seen\\n"
+print(json.dumps(run(mark, (2, 3))))
+"""
+
+
+@pytest.mark.parametrize(("which", "made"), [("halving", "HalvingGridSearchCV"), ("scipy", "minimize")])
+def test_what_a_late_import_adds_stays_for_parts_sets_and_sessions(which: str, made: str) -> None:
+    found = subprocess.run([sys.executable, "-W", "ignore", "-c", _IMPORTS, str(ROOT), which], check=True,
+                           capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
+    loaded, runs, marks = map(json.loads, found)
+    assert loaded[0 if which == "halving" else 1] is False  # so that the first set really loads it
+    name = f'"{made}"'
+    assert runs == [[name] * 6, [name] * 6, ['"made"', name] * 2, True]
+    assert marks == ['"str"', "False"] * 2
