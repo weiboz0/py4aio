@@ -1000,9 +1000,22 @@ def test_a_number_is_shown_however_it_is_written(said: str, observe: str) -> Non
     assert cc.told_results(observe, [cc.audit.Cell(MD, "Draw 7.")], "", row)
 
 
+@pytest.mark.parametrize(("observe", "told"), [
+    ("abs(148 * p - 54) < 1e-9", True), ("148 * p == 54", True), ("np.isclose(p, 54 / 148)", True),
+    ("abs(p / 54 - 1 / 148) < 1e-9", True), ("abs(p - 54) < 1e-9", False), ("abs(q - 54 * p) < 1e-9", False),
+    ("abs(148 * share(3) - 54) < 1e-9", True), ("148 * p < 54", False), ("len(p) % 54 == 0", False)])
+def test_a_test_that_can_be_solved_gives_the_answer(observe: str, told: bool) -> None:
+    """The statement shows 148 and 54, but that the answer is 54 / 148 is for the student to find."""
+    statement = [cc.audit.Cell(MD, "Of 148 alerts, 54 were needed, and 0 were lost.")]
+    found = cc.told_results(observe, statement, "", {"names": ["p", "q"], "functions": ["share"]})
+    assert [said for _name, said in found] == [f"`{observe}`, from which the answer follows"] * told
+    statement.append(cc.audit.Cell(MD, "Your value must satisfy `" + observe.replace(" ", "\n") + "`."))
+    assert cc.told_results(observe, statement, "", {"names": ["p", "q"], "functions": ["share"]}) == []
+
+
 def test_a_row_without_cases_is_warned_of_its_literals(book: Book) -> None:
     part = book.items["F1-p01"]["row"]["answers"][2]
-    part |= {"observe": "abs(8 * share - 6.25) < 1e-9", "predicate": True}
+    part |= {"observe": "abs(8 + share - 6.25) < 1e-9", "predicate": True}
     book.write()
     (book.unit / cc.FILE).unlink()
     report = cc.check_cases(book.root, jobs=0, mistakes=book.mistakes, every_unit=True)

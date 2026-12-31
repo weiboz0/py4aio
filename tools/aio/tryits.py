@@ -606,10 +606,9 @@ def disclosure_errors(tryit: TryIt) -> list[str]:
     return _reasoned(tryit, [
         *((what, f"`{where}` holds {what}, which is in the solution and not in the statement; {advice}")
           for where, what in found),
-        *((f"compares with {literal}", (
-            f"answer {answer['what']!r}: its `observe` compares with {literal}, which the statement does not show; "
-            f"observe the value itself, or {advice}"))
-          for answer in entry.get("answers", []) for literal in told_results(
+        *((f"compares with {name}", (
+            f"answer {answer['what']!r}: its `observe` compares with {said}; observe the value itself, or {advice}"))
+          for answer in entry.get("answers", []) for name, said in told_results(
               answer["observe"], cells_of(tryit)[0], split(tryit).given, grading_row(tryit)))])
 
 

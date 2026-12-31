@@ -134,6 +134,7 @@ Findings, all from this round; the fixes are at py4aio `88ec75a` and py4kids `ac
    To go by the label of a plot would refuse two right programs, `plt.legend(["forecast", "measured"])` and `plt.legend(handles, names)`.
    Three authored mistakes and one more independent solution now hold this.
 3. [opus] [FIXED] The rule now also reads `np.allclose`, `np.isclose` and `np.array_equal`, and a difference under a tolerance, with literals beside the answer (`abs(148 * p - 54) < 1e-9`).
+   A test that can be solved for the answer counts even when the statement shows its numbers, as this one's 148 and 54, unless the statement gives the test itself.
    It is `cases.told_results`. `cases-check --every-unit` runs it on Sets B and C of units without cases, as warnings.
 4. [opus] [FIXED] `STATEMENT_HOLDS` stood under the comment of `HEADER_LABELS`.
 

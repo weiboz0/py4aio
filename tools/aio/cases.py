@@ -1402,13 +1402,28 @@ def _numbers_in(text: str) -> set[float]:
         r"(?<![\w.])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", one)}
 
 
-def told_results(observe: str, statement: Iterable[audit.Cell], given: str, row: dict[str, Any]) -> list[str]:
+def _solvable(sides: list[ast.expr]) -> bool:
+    """Whether a test is one unknown times, or over, a number, against numbers: it can be solved for it. So is a
+    test against a number worked out in place (`54 / 148`)."""
+    def scaled(node: ast.expr) -> bool:
+        parts = [part for part in ast.walk(node) if isinstance(part, ast.BinOp)]
+        return any(isinstance(part.op, (ast.Mult, ast.Div)) and (_literals(part.left) is None) != (
+            _literals(part.right) is None) or isinstance(part.op, ast.Div) and _literals(part) for part in parts)
+
+    unknown = {name for side in sides for name in cp.free_names(side)} - set(cp._BUILTINS) - {"np", "math"}
+    return len(unknown) == 1 and any(map(scaled, sides)) and all(
+        _literals(side, beside=True) or _literals(side) is None for side in sides)
+
+
+def told_results(observe: str, statement: Iterable[audit.Cell], given: str, row: dict[str, Any]
+                 ) -> list[tuple[str, str]]:
     """The literals that `observe` tests an answer against and that the statement does not show: they are, or give,
     the answer. A test is `==`, `is` or `in`, `np.allclose` and its like, or a difference under a tolerance.
 
     A literal counts when it is a whole side of the test, or stands beside the answer (`abs(148 * p - 54) < 1e-9`)
     with nothing of the given data there. A truth value always counts, `!=` included: not the one is the other,
-    and a statement names both in passing. That a test is only about the form (a length, a remainder) is for a
+    and a statement names both in passing. A test that can be solved for the answer (the 148 and 54 above) counts
+    whatever numbers the statement shows, unless it shows the test itself. Each finding is (its name, what to say of it). That a test is only about the form (a length, a remainder) is for a
     reviewed reason to say."""
     shown = "\n".join(cell.source for cell in statement)
     numbers = _numbers_in(shown)
@@ -1431,6 +1446,13 @@ def told_results(observe: str, statement: Iterable[audit.Cell], given: str, row:
                 sides, whole = [side for side in sides if not isinstance(side, ast.Constant)], False
             only_truth = all(isinstance(op, (ast.NotEq, ast.NotIn, ast.IsNot)) for op in node.ops)
         alone = not any(cp.free_names(side) & names for side in sides)
+        test = " ".join((ast.get_source_segment(observe.strip(), node) or ast.unparse(node)).split())
+        if audit._has_text(" ".join(shown.split()), test):
+            continue  # the statement gives this very test
+        if alone and not only_truth and _solvable(sides):
+            test = f"`{test}`"
+            told.append((test, f"{test}, from which the answer follows"))
+            continue
         for side in sides:
             values = (_literals(side) if whole else None) or (_literals(side, beside=True) if alone else [])
             for value in values or []:
@@ -1441,7 +1463,7 @@ def told_results(observe: str, statement: Iterable[audit.Cell], given: str, row:
                 else:
                     tells = not only_truth and not audit._has_text(shown, str(value))
                 if tells:
-                    told.append(repr(value))
+                    told.append((repr(value), f"{value!r}, which the statement does not show"))
     return list(dict.fromkeys(told))
 
 
@@ -1457,8 +1479,8 @@ def check_disclosures(task: Task, folder: str | Path) -> Result:
             check.main, hooks = check.session()
             result.errors = check.disclosures()
             result.errors += [
-                f"{check.label(index)}: its `observe` tests the answer against {literal}, which the statement does "
-                "not show" for index, part in enumerate(check.parts) for literal in told_results(
+                f"{check.label(index)}: its `observe` tests the answer against {said}"
+                for index, part in enumerate(check.parts) for _name, said in told_results(
                     part["observe"], check.statement, check.split.given, task.row)]
             result.errors += [f"the reference program stops: {text}" for text in hooks.failed]
     except Exception as exc:  # noqa: BLE001 - one item must not hide the others
