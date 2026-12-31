@@ -1221,3 +1221,21 @@ def test_values_are_present_in_any_container(value: str, passes: bool) -> None:
     outcome, = session.presence([{"name": "y", "kind": "values"}])
     assert (outcome.status == "value") is passes
     assert passes or "`y` must be an array, a Series or a list of values." in outcome.detail
+
+
+def test_a_run_keeps_what_its_hooks_prepared_for_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AIO_RUN", "none")
+
+    class Numbered(cp.Hooks):
+        runs = 0
+
+        def module(self) -> Any:
+            self.runs += 1
+            os.environ["AIO_RUN"] = str(self.runs)
+            return super().module()
+
+    sub = submission("import os\nrun = os.environ['AIO_RUN']\nos.environ['AIO_RUN'] += 'x'\n", "n = 1\n")
+    parts = [{"index": 0, "observe": "run"}, {"index": 1, "observe": "os.environ['AIO_RUN']"}]
+    cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
+             for number in (2, 3)]
+    assert [outcome.text for outcome in grade(sub, *cases, hooks=Numbered()).values()] == ['"1"', '"1x"', '"2"', '"2x"']

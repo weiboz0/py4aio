@@ -2047,7 +2047,7 @@ class Session:
         self.submission = submission
         self.hooks = hooks or Hooks()
         self._printed: Run | None = None
-        self._clean: _State | None = None  # the process before the first run
+        self._clean: _State | None = None  # the process before the last run began
         self._answers = {name for item in submission.placeholders for name in _names(item.target)}
 
     def problems(self, cases: Iterable[Case], forbid: Iterable[Mapping[str, Any]] = ()) -> list[Problem]:
@@ -2118,6 +2118,8 @@ class Session:
 
     def _run(self, case_set: int, replace: tuple[Replace, ...]) -> Run:
         given, editor = replace_inputs(self.submission.given, self.submission.editor, replace)
+        if self._clean is not None:
+            self._clean.restore()
         module = self.hooks.module()
         tree = _tree(editor)
         run = Run(module, editor, tree, _untouched(tree, self.submission.placeholders))
@@ -2130,9 +2132,7 @@ class Session:
                      run.namespace)
 
         self.hooks.seed(case_set)
-        if self._clean is None:
-            self._clean = _State()
-        self._clean.restore()
+        self._clean = _State()
         try:
             self.hooks.guard("run", module, program)
         except self.hooks.stops:
