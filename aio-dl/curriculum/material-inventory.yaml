@@ -2462,7 +2462,7 @@ notebooks:
   - np.testing.assert_allclose
 - path: units/B2-019-attention-transformers/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 62f2177e319a6fce4916e68497483d507e6ce5022c9c9d5d2ec59dfc88d3bc9a
+  semantic_sha256: bd68817826dc32dfd5cc4de230d02f53e44117c445d04294ac88b7fd2c487ebc
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p06.ipynb :: B2-019 — Practice p06 > Task :: cell 1'
     heading_path:
@@ -2490,7 +2490,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-019-attention-transformers/practice/p06_solution.ipynb
   kind: notebook
-  semantic_sha256: d7d1d2ff5de3c26ea50afb18c643ad704efd74b3180ac3564a6f6a1c03b9e443
+  semantic_sha256: 8642b985e6194600a9ee43dec6cfbc7ac84078e78a5907d04ff2b31e0ce874cb
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p06_solution.ipynb :: B2-019-attention-transformers — Practice p06
       — Solution :: cell 1'
@@ -2537,6 +2537,7 @@ notebooks:
   - np.array
   - np.asarray
   - np.exp
+  - np.full
   - np.isfinite
   - np.max
   - np.ones
@@ -2719,7 +2720,7 @@ notebooks:
   - weights.sum
 - path: units/B2-019-attention-transformers/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 42ec59b0652350ecc41a37c04a0a63964442801cdf30446d3cd6c128dc3bb6ce
+  semantic_sha256: cdd47bc045be2d8c05df0d300b2a77263c97317c427338ffeee3b533206bc5f5
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p09.ipynb :: B2-019 — Practice p09 > Task :: cell 1'
     heading_path:
@@ -2745,7 +2746,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-019-attention-transformers/practice/p09_solution.ipynb
   kind: notebook
-  semantic_sha256: 77280abfc9ef89bab1015c4956e821fe9d0228041927137e91bd187dc4827ea9
+  semantic_sha256: 09d3ec383b5d87387c4c9c114bd32becc99d6cd1087ed1ba4268c641a93c6a54
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p09_solution.ipynb :: B2-019-attention-transformers — Practice p09
       — Solution :: cell 1'
@@ -2870,7 +2871,7 @@ notebooks:
   - x.reshape
 - path: units/B2-019-attention-transformers/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: ac3cdda32a337178c9f28a290da8510cceebb091ae4493b81d695f367e438d86
+  semantic_sha256: b5a7dc35754d11a4d594d92492360cd67ea27a261dd9e1e96764a6a86a2f59ce
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p11.ipynb :: B2-019 — Practice p11 > Task :: cell 1'
     heading_path:
@@ -2899,21 +2900,12 @@ notebooks:
   declared_problem_ids:
   - B2-019-p11
   api_tokens:
-  - allowed.numpy
-  - k.numpy
-  - math.sqrt
-  - np.exp
-  - np.max
-  - np.sum
-  - np.swapaxes
-  - np.where
-  - q.numpy
+  - np.array
   - torch.manual_seed
   - torch.tensor
-  - v.numpy
 - path: units/B2-019-attention-transformers/practice/p11_solution.ipynb
   kind: notebook
-  semantic_sha256: 806d321504c295bcbb1e5c012a01d62c0f2a18d5818823ff796f19a49798ebd2
+  semantic_sha256: 04d5cd147b14c6c05583d25bfd09f470110b4ae7e1970e6843796309231a05b8
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p11_solution.ipynb :: B2-019-attention-transformers — Practice p11
       — Solution :: cell 1'
@@ -2959,10 +2951,12 @@ notebooks:
   - k.numpy
   - k.transpose
   - math.sqrt
+  - np.array
   - np.exp
   - np.max
   - np.sum
   - np.swapaxes
+  - np.testing.assert_allclose
   - np.where
   - q.clone
   - q.numpy
@@ -6317,18 +6311,13 @@ notebooks:
   - value.detach
 - path: units/B2-020-language-transformers/practice/p22.ipynb
   kind: notebook
-  semantic_sha256: 89473f29c2865bcb74680cd5832d4b7dae0705cfefa3368b3ffb0ad8ff9f6c5e
+  semantic_sha256: 47806536da7b001afd6de83eccd6af73b56c2f3d0bd2cd67f33ee01cc0ef866e
   anchors:
   - anchor: 'units/B2-020-language-transformers/practice/p22.ipynb :: B2-020 — Practice p22 > Task :: cell 1'
     heading_path:
     - B2-020 — Practice p22
     - Task
     cell_ordinal: 1
-  - anchor: 'units/B2-020-language-transformers/practice/p22.ipynb :: B2-020 — Practice p22 > Task :: cell 2'
-    heading_path:
-    - B2-020 — Practice p22
-    - Task
-    cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/practice/p22.ipynb :: B2-020 — Practice p22 > Your response :: cell 1'
     heading_path:
     - B2-020 — Practice p22
@@ -6343,7 +6332,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-020-language-transformers/practice/p22_solution.ipynb
   kind: notebook
-  semantic_sha256: 50c1ab56148d3f9b5b4e34e6453b7124adfab3c229816e95ce42373be48ef97a
+  semantic_sha256: 1aa06215499eb848a47c6aa893d02e83755c6b1788f33afff1f1e70e612dd415
   anchors:
   - anchor: 'units/B2-020-language-transformers/practice/p22_solution.ipynb :: B2-020-language-transformers — Practice p22
       — Solution :: cell 1'

@@ -28,3 +28,17 @@ Sibling practices p21 and p30 were audited and are immune to this defect.
 Practice p21 fixes its primary run by index instead of selecting a minimum objective across runs.
 Practice p30 selects from deterministic, hand-computed NumPy WCSS values rather than
 thread-dependent estimator reductions.
+
+## Practice p09, p11, p12, p13 and p30: unnamed exceptions and an unstated trace rule
+
+**Corrected:** 2026-12-30 (Plan aio-009)
+
+All five statements demanded input validation without naming the exception, and p30 did not list its conditions.
+They now name `ValueError`; p30 lists its conditions, and p09 and p12 say that both classes must be present.
+
+In p13 and p30 it was not stated whether the pass that stops the loop adds a value to the objective trace.
+It does: the objective is appended once after every repaired update, the last one included, and p30's `n_iter` counts it.
+
+The solutions already followed these rules, with one exception: in p13 and p30 a `tol` that is not a number, such as a string, raised `TypeError`, and it now raises `ValueError`.
+Their checks now test the invalid inputs, the trace length and `n_iter`.
+No numerical answer changed.

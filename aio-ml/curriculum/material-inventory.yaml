@@ -5432,7 +5432,7 @@ notebooks:
   - shares.sum
 - path: units/01-F1-scientific-python/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: cf85470a4fce4c8962479c3a97d4d65591a19cd9110f07866bab59d9e7648344
+  semantic_sha256: adb4400008c6c11f7cd450e154cd86ab979843c910dc865f8c145253a87d4303
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p11.ipynb :: F1-scientific-python — Practice p11 :: cell 1'
     heading_path:
@@ -5477,7 +5477,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/practice/p11_solution.ipynb
   kind: notebook
-  semantic_sha256: e71e337bf036d806cf90623c8b66023eb0804ed49d2f920899c8edeecb1811a0
+  semantic_sha256: 52de6a21b3b65fbb7b3d67f2080af5726b85dd73e82caeefb9f35d5cd3af8256
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p11_solution.ipynb :: F1-scientific-python — Practice p11 — Solution ::
       cell 1'
@@ -5558,8 +5558,9 @@ notebooks:
   - counts.sum
   - np.abs
   - np.all
+  - np.arange
   - np.array_equal
-  - np.histogram
+  - np.bincount
   - np.isclose
   - np.random.default_rng
   - per_die_mean.round
@@ -10733,7 +10734,7 @@ notebooks:
   api_tokens: []
 - path: units/02-F2-vectors/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: 0eda181061b240f7414225a481071d587af866ade162e4f30ed54264bae7f390
+  semantic_sha256: fd2a3e4e8da4d7fa6b56f6baf89ebc2a8179695a9ac6d3a1b120c58f0d9e46e4
   anchors:
   - anchor: 'units/02-F2-vectors/practice/p20_solution.ipynb :: F2-vectors — Practice p20 — Solution :: cell 1'
     heading_path:
@@ -10824,6 +10825,7 @@ notebooks:
   - np.isclose
   - np.linalg.norm
   - np.random.default_rng
+  - np.round
   - np.sqrt
   - np.sum
 - path: units/02-F2-vectors/practice/p21.ipynb
@@ -12373,7 +12375,7 @@ notebooks:
   - residual.mean
 - path: units/03-F3-multivar-calculus/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 6d1aa3074159b293d90a0e4562dd1c7f8b9d2f1d4f65978cc354329d70de7ba6
+  semantic_sha256: d4e82fce5ba27f182996872e67cf497a92e038fd102eae8e6093eddb9dd7a116
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p14.ipynb :: F3-multivar-calculus — Practice p14 :: cell 1'
     heading_path:
@@ -12682,7 +12684,7 @@ notebooks:
   - rng.normal
 - path: units/03-F3-multivar-calculus/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 8c96b64b6a0823cb3f66d18aaa0a2aceaaf8983e777f2abd45f0d0143b22ae80
+  semantic_sha256: 96f0e2e40fa5885cf96ff8be17c787f75f71d4a3a2a43ec9d1941b04e6ebaa36
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p18.ipynb :: F3-multivar-calculus — Practice p18 :: cell 1'
     heading_path:
@@ -12709,7 +12711,7 @@ notebooks:
   - np.linspace
 - path: units/03-F3-multivar-calculus/practice/p18_solution.ipynb
   kind: notebook
-  semantic_sha256: b68e67e2b43f2e5fe99f2c50ff72a31c7828c5c8ece3fcf6772a0ec446527f7b
+  semantic_sha256: 1b0f5a0b1183fee4e6c7409dcb05c9ba72daa8f2f8e9b634087bf128d3b99c6a
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p18_solution.ipynb :: F3-multivar-calculus — Practice p18 — Solution ::
       cell 1'
@@ -12753,6 +12755,8 @@ notebooks:
   declared_problem_ids:
   - F3-p18
   api_tokens:
+  - norms.min
+  - np.abs
   - np.allclose
   - np.argmax
   - np.argmin
@@ -12761,6 +12765,7 @@ notebooks:
   - np.linspace
   - np.sqrt
   - np.tanh
+  - np.zeros
 - path: units/03-F3-multivar-calculus/review.ipynb
   kind: notebook
   semantic_sha256: ac7e0a1f1c4b49ed9a39c62dbcd1f8a818e6313e7e41ec8046eef3922551caf0
@@ -17158,7 +17163,7 @@ notebooks:
   - math.gcd
 - path: units/05-F5-probability/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: fbb7310851e511ba7e7b3543723eb0e459fc1e9632fdb1feb3ba259f27c9648d
+  semantic_sha256: e3ad03b365bb853e9104a7210703c76f41574c34cdcb1fb03932780c9972cc6f
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21.ipynb :: F5-probability — Practice p21 :: cell 1'
     heading_path:
@@ -17181,17 +17186,13 @@ notebooks:
   - F5-p21
   api_tokens:
   - alert.reshape
-  - alert.sum
   - np.array
-  - np.asarray
-  - np.count_nonzero
   - np.isclose
   - np.zeros_like
   - rain.reshape
-  - rain.sum
 - path: units/05-F5-probability/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: c169534f706f638f9f3cafc0b778228e8c3e1d2709e712b1012f2132e75c843a
+  semantic_sha256: 5559c6154eeea973db0d6f55d7f25b5559dd0c1d110a02dfce7a2a25addb7b68
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21_solution.ipynb :: F5-probability — Practice p21 — Solution :: cell 1'
     heading_path:
@@ -17215,6 +17216,12 @@ notebooks:
     - F5-probability — Practice p21 — Solution
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/practice/p21_solution.ipynb :: F5-probability — Practice p21 — Solution > Answer check
+      :: cell 2'
+    heading_path:
+    - F5-probability — Practice p21 — Solution
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F5-probability
   declared_concept_ids:
@@ -17234,7 +17241,7 @@ notebooks:
   - rain.sum
 - path: units/05-F5-probability/practice/p22.ipynb
   kind: notebook
-  semantic_sha256: 42384e8edadb18412ce8373394a3a3986358eb7789b69597a20f13d28a503920
+  semantic_sha256: bad03a8d00c6aec45674305bbe12bed573029e7e3731d85844e3ed37c6226690
   anchors:
   - anchor: 'units/05-F5-probability/practice/p22.ipynb :: F5-probability — Practice p22 :: cell 1'
     heading_path:
@@ -17256,11 +17263,14 @@ notebooks:
   declared_problem_ids:
   - F5-p22
   api_tokens:
+  - _rng.random
   - fractions.Fraction
   - math.gcd
+  - np.random.default_rng
+  - np.where
 - path: units/05-F5-probability/practice/p22_solution.ipynb
   kind: notebook
-  semantic_sha256: 896679a048b737649df104a9789926f9de2bdb0e2091c71776ec79cefd347603
+  semantic_sha256: 4d765514973bd2933d2a7d9a7df47276893908cc29634f6fc36a739de7abfc1a
   anchors:
   - anchor: 'units/05-F5-probability/practice/p22_solution.ipynb :: F5-probability — Practice p22 — Solution :: cell 1'
     heading_path:
@@ -17284,6 +17294,12 @@ notebooks:
     - F5-probability — Practice p22 — Solution
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/practice/p22_solution.ipynb :: F5-probability — Practice p22 — Solution > Answer check
+      :: cell 2'
+    heading_path:
+    - F5-probability — Practice p22 — Solution
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F5-probability
   declared_concept_ids:
@@ -17292,11 +17308,14 @@ notebooks:
   declared_problem_ids:
   - F5-p22
   api_tokens:
+  - _rng.random
   - fractions.Fraction
   - math.gcd
+  - np.random.default_rng
+  - np.where
 - path: units/05-F5-probability/practice/p23.ipynb
   kind: notebook
-  semantic_sha256: 02eb5a045d89a687aa77ea63107ba47eca77fda25b9c49761cdcff3bb3302709
+  semantic_sha256: 1f3b7a1f0d96f494b1c499e07dad131eb104d45a5b99568eaa2ba9fb4b920571
   anchors:
   - anchor: 'units/05-F5-probability/practice/p23.ipynb :: F5-probability — Practice p23 :: cell 1'
     heading_path:
@@ -17317,14 +17336,12 @@ notebooks:
   declared_problem_ids:
   - F5-p23
   api_tokens:
-  - fractions.Fraction
   - math.gcd
-  - np.array
   - np.exp
   - np.isclose
 - path: units/05-F5-probability/practice/p23_solution.ipynb
   kind: notebook
-  semantic_sha256: 9b25c50354827b85b3efee4d2774076a0be45b7042e8b7817f30b85c893d2809
+  semantic_sha256: ad2578acd67bdca9eb3cd42d734cb09f0d9a7bdecbcef753d2c013fbcde8a0eb
   anchors:
   - anchor: 'units/05-F5-probability/practice/p23_solution.ipynb :: F5-probability — Practice p23 — Solution :: cell 1'
     heading_path:
@@ -17348,6 +17365,12 @@ notebooks:
     - F5-probability — Practice p23 — Solution
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/practice/p23_solution.ipynb :: F5-probability — Practice p23 — Solution > Answer check
+      :: cell 2'
+    heading_path:
+    - F5-probability — Practice p23 — Solution
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F5-probability
   declared_concept_ids:
@@ -17362,7 +17385,7 @@ notebooks:
   - np.isclose
 - path: units/05-F5-probability/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: 15da2558090be89456b2160271908dab85d4fbf00818e672a32982d5ff6faa06
+  semantic_sha256: 1d119d7e7aac62c2ee14cec0fd15f897d69b43f6a54170f6fd080bf328a58ab6
   anchors:
   - anchor: 'units/05-F5-probability/practice/p24.ipynb :: F5-probability — Practice p24 :: cell 1'
     heading_path:
@@ -17388,21 +17411,20 @@ notebooks:
   - F5-p24
   api_tokens:
   - _check_rng.binomial
-  - _expected_draws.sum
   - bernoulli_draws.sum
   - np.abs
   - np.all
-  - np.allclose
   - np.array_equal
-  - np.exp
+  - np.count_nonzero
   - np.isclose
+  - np.isfinite
   - np.issubdtype
   - np.random.default_rng
   - rng.binomial
   - success_counts.sum
 - path: units/05-F5-probability/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 93b72f512b375ef51cc21f300d8dd6b3cefeea840225c90185a66c39ce9d6aac
+  semantic_sha256: 0b34050a2454c3a470f35d70b4d17447900d002219971ce4c09a1273a31951b2
   anchors:
   - anchor: 'units/05-F5-probability/practice/p24_solution.ipynb :: F5-probability — Practice p24 — Solution :: cell 1'
     heading_path:
@@ -17430,6 +17452,12 @@ notebooks:
     - F5-probability — Practice p24 — Solution
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/practice/p24_solution.ipynb :: F5-probability — Practice p24 — Solution > Answer check
+      :: cell 2'
+    heading_path:
+    - F5-probability — Practice p24 — Solution
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F5-probability
   declared_concept_ids:
@@ -17439,20 +17467,23 @@ notebooks:
   api_tokens:
   - _check_rng.binomial
   - _expected_draws.sum
+  - _reference_rng.binomial
   - bernoulli_draws.sum
   - np.abs
   - np.all
   - np.allclose
   - np.array_equal
+  - np.count_nonzero
   - np.exp
   - np.isclose
+  - np.isfinite
   - np.issubdtype
   - np.random.default_rng
   - rng.binomial
   - success_counts.sum
 - path: units/05-F5-probability/practice/p25.ipynb
   kind: notebook
-  semantic_sha256: 45c0494aea1fd2804b03f741b9edeec33ce9594488078f139eecf34e31f2736c
+  semantic_sha256: 78baf666191d9a3cd0435cb93d221d0ec8f01559b9f015e81a4e510cbbe03acb
   anchors:
   - anchor: 'units/05-F5-probability/practice/p25.ipynb :: F5-probability — Practice p25 :: cell 1'
     heading_path:
@@ -17481,20 +17512,15 @@ notebooks:
   - F5-p25
   api_tokens:
   - _check_rng.binomial
-  - _expected_counts.sum
   - np.abs
-  - np.all
-  - np.allclose
   - np.array_equal
-  - np.exp
   - np.isclose
-  - np.issubdtype
+  - np.isfinite
   - np.random.default_rng
   - rng.binomial
-  - success_counts.sum
 - path: units/05-F5-probability/practice/p25_solution.ipynb
   kind: notebook
-  semantic_sha256: 47adf4caab6527af904a27570517bf09779388d51091299a76b841ffe80be42a
+  semantic_sha256: eff12a7f35418e82465719a947e01e5fc1a763413537b7fe8d19b72bb25a17fd
   anchors:
   - anchor: 'units/05-F5-probability/practice/p25_solution.ipynb :: F5-probability — Practice p25 — Solution :: cell 1'
     heading_path:
@@ -17529,6 +17555,13 @@ notebooks:
     - (a) Direct conditional and Bayes route
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/practice/p25_solution.ipynb :: F5-probability — Practice p25 — Solution > (a) Direct
+      conditional and Bayes route > Answer check :: cell 2'
+    heading_path:
+    - F5-probability — Practice p25 — Solution
+    - (a) Direct conditional and Bayes route
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F5-probability
   declared_concept_ids:
@@ -17540,17 +17573,17 @@ notebooks:
   - F5-p25
   api_tokens:
   - _check_rng.binomial
-  - _expected_counts.sum
+  - _reference_rng.binomial
   - np.abs
   - np.all
   - np.allclose
   - np.array_equal
   - np.exp
   - np.isclose
+  - np.isfinite
   - np.issubdtype
   - np.random.default_rng
   - rng.binomial
-  - success_counts.sum
 - path: units/05-F5-probability/review.ipynb
   kind: notebook
   semantic_sha256: 38ec731beab81e0947412d4b1c5bf2702e5f39ad2a5ceaba825159a5731639c5
@@ -17619,7 +17652,7 @@ notebooks:
   - np.isclose
 - path: units/06-C1-ml-fundamentals/lesson.ipynb
   kind: notebook
-  semantic_sha256: e8c6e7b1fff6d1753def193f0e75e088177b12d0a9aa84df5a5e190bb4ebf88d
+  semantic_sha256: 9f481474aa6eb49b22b4c63b4c9bd48faf9974d220699a0dc81fd6615474be11
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/lesson.ipynb :: C1-ml-fundamentals — Machine Learning Fundamentals (Unit Overview)
       > Conventions :: cell 1'
@@ -20649,7 +20682,7 @@ notebooks:
   - np.round
 - path: units/07-C2-linear-models/lesson.ipynb
   kind: notebook
-  semantic_sha256: 597b9a32641c9053d66c6befc8fde93641816eb177408e754ff41d7facea4a58
+  semantic_sha256: 15345d664393cee99c83ef22ec61af4e9a8e6e94267be91534a97db9dfa5faf5
   anchors:
   - anchor: 'units/07-C2-linear-models/lesson.ipynb :: C2-linear-models — Linear Models, Closed-Form OLS, and Regularization
       > How to study :: cell 1'
@@ -20683,7 +20716,7 @@ notebooks:
   api_tokens: []
 - path: units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb
   kind: notebook
-  semantic_sha256: 51fa047966836059884535a000991b2988c0e6aadc4a0a8b71fa6daf839ff8fd
+  semantic_sha256: d6072318f76cc3a55e0be012f38231131411891e04a6803aaa45bb46e8683ad7
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
       Regression and the MSE Loss :: cell 1'
@@ -20904,7 +20937,7 @@ notebooks:
   - rng.uniform
 - path: units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb
   kind: notebook
-  semantic_sha256: 00bb89fc00b24a992a8bb91449ddcaa82d7b059c686e8615ffa1abd45577790e
+  semantic_sha256: 908d35edd147325e599e7afa47f45dc765c4893f89e47431f7b56ffb042b04b2
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
       2: Normal Equations, Rank, and the Pseudoinverse :: cell 1'
@@ -22573,7 +22606,7 @@ notebooks:
   - second_diffs.min
 - path: units/07-C2-linear-models/practice/p19.ipynb
   kind: notebook
-  semantic_sha256: ccff13c2b68ca81d905d7b96903688640e50ba069b370deb5cf9ec3681585366
+  semantic_sha256: 39aece3c648556f01bacc0be64a2d3af8ebe2c1ce618431d7c3940549cb8df7e
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p19.ipynb :: C2-linear-models — Practice p19 :: cell 1'
     heading_path:
@@ -22598,7 +22631,7 @@ notebooks:
   - np.array
 - path: units/07-C2-linear-models/practice/p19_solution.ipynb
   kind: notebook
-  semantic_sha256: 04451bee048f41178f568f86971ad6aa3368abc7fbdc2f63d08c6774520b258f
+  semantic_sha256: 959ba2dd8e72c89babd42da2edd2ae5f594de54243736f25b95126c788b1f1db
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p19_solution.ipynb :: C2-linear-models — Practice p19 — Solution :: cell 1'
     heading_path:
@@ -22640,7 +22673,7 @@ notebooks:
   - np.max
 - path: units/07-C2-linear-models/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 68c01b5223cd83c137f61f8ec5512469bf90f4a3b2daa938e1c59eb8807c2b81
+  semantic_sha256: 050f525ce22346de2a1e440230a052b0e79478eef579042ef7c95c9633c3c022
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p20.ipynb :: C2-linear-models — Practice p20 > Part B — constrained implementation
       :: cell 1'
@@ -22711,7 +22744,7 @@ notebooks:
   - value.items
 - path: units/07-C2-linear-models/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: 5c1a516b1e02b2bfd961198c1a3da0b2fded32ac10a5c51372fc1490ed0a7d31
+  semantic_sha256: e46752ef6b885d372dcb1bbefc7d9b349fdd69576b616915fd597cc6fcb64288
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p20_solution.ipynb :: C2-linear-models — Practice p20 — Solution > Part B
       — constrained implementation :: cell 1'
@@ -22793,7 +22826,7 @@ notebooks:
   - y_array.astype
 - path: units/07-C2-linear-models/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: 3fc8da4fbc4cc0708c127e5f7bf9051cbc2e37666d553a0a1980a2cfcb11763a
+  semantic_sha256: f4f62e05fb9b0db5928d515ebdef3bbb72fc21dc9b36bee0789cd2df304913e9
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p21.ipynb :: C2-linear-models — Practice p21 :: cell 1'
     heading_path:
@@ -22818,7 +22851,7 @@ notebooks:
   - np.array
 - path: units/07-C2-linear-models/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: 8d94ab21d308afdc40f40b01ab7e5eb721f040d26ce16272c77806e4bba6df17
+  semantic_sha256: 65238696e7f44e1d833e79d8f49b69620a74e899d0dd811124001161e470f45e
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p21_solution.ipynb :: C2-linear-models — Practice p21 — Solution :: cell 1'
     heading_path:
@@ -22863,7 +22896,7 @@ notebooks:
   - np.mean
 - path: units/07-C2-linear-models/practice/p22.ipynb
   kind: notebook
-  semantic_sha256: 9a843c38a2da791dcfeab646df4bb32c0a6a9aabe492f39b5ea4658e4a646594
+  semantic_sha256: 727783920316ff17c354a6e141ab147cf9e54f738e8dbf2a425a8c2329a47ef5
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p22.ipynb :: C2-linear-models — Practice p22 :: cell 1'
     heading_path:
@@ -22887,7 +22920,7 @@ notebooks:
   - np.allclose
 - path: units/07-C2-linear-models/practice/p22_solution.ipynb
   kind: notebook
-  semantic_sha256: 696d2594896666dc1c7d6adca5214a8e9e4db529599c4252cd34a447f1799c35
+  semantic_sha256: e87517c464c471587b4fd89ab85c6ff93404c6c447035dbdb67ebef0e008a991
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p22_solution.ipynb :: C2-linear-models — Practice p22 — Solution :: cell 1'
     heading_path:
@@ -22931,7 +22964,7 @@ notebooks:
   - np.linalg.svd
 - path: units/07-C2-linear-models/practice/p23.ipynb
   kind: notebook
-  semantic_sha256: df0ca9cfb54592fcf13f15e237136e72ff3eeea45faac2f29d34252a4d669619
+  semantic_sha256: 97638165750bde212d870e0ad99672e733a9ae68ac3feaf51fc2099e2347d6e1
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p23.ipynb :: C2-linear-models — Practice p23 :: cell 1'
     heading_path:
@@ -22998,7 +23031,7 @@ notebooks:
   - value.items
 - path: units/07-C2-linear-models/practice/p23_solution.ipynb
   kind: notebook
-  semantic_sha256: 9241c0e73f86879f8bdd03de38d5771775b82a8b3f758893058f7a31741209f0
+  semantic_sha256: f6fc600765bb67643ca64b4e5e45a95b5f36251434d357d95ba222a00ea72286
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p23_solution.ipynb :: C2-linear-models — Practice p23 — Solution :: cell 1'
     heading_path:
@@ -23076,7 +23109,7 @@ notebooks:
   - y_array.astype
 - path: units/07-C2-linear-models/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: 8ba9a0ef9bbed9e30ab9f4bcd83b6ed2fb0077b49962341c7a23e4cd6ba6e730
+  semantic_sha256: 34ace6236fe5f27e95fcd95d983d6e8fc2d025ba0e09d33e2e1304c521f314d9
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p24.ipynb :: C2-linear-models — Practice p24 :: cell 1'
     heading_path:
@@ -23102,7 +23135,7 @@ notebooks:
   - np.linalg.pinv
 - path: units/07-C2-linear-models/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 5965d8c43264b4fab2658c1122c66c708a5fb7547c18e7350f0006c0996c8583
+  semantic_sha256: 986d2c3ca0cd368fd559ae261db29e6457b1a0eff65ec79358bdcca51819bf5e
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p24_solution.ipynb :: C2-linear-models — Practice p24 — Solution :: cell 1'
     heading_path:
@@ -23149,7 +23182,7 @@ notebooks:
   - np.max
 - path: units/07-C2-linear-models/review.ipynb
   kind: notebook
-  semantic_sha256: f127329068c648f583e4e41fa1e27aac5831f7130014ca8a0001cfd500f213ed
+  semantic_sha256: 151c685336b202459754187783edb5adc800702bd7c1d4d33d92c14f1aacbaa6
   anchors:
   - anchor: 'units/07-C2-linear-models/review.ipynb :: C2-linear-models — Review :: cell 1'
     heading_path:
@@ -23443,7 +23476,7 @@ notebooks:
   - ws.append
 - path: units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb
   kind: notebook
-  semantic_sha256: 7fa0cdc1dca88f293e3279ccced0db13bca1128a314d5461dcbf83b62b3c2b16
+  semantic_sha256: ea5bf2c825309e5ef395ce04f22cdad115da112e4b14a384542ca439f0d46662
   anchors:
   - anchor: 'units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb :: C3-gradient-descent — Session
       2: Learning Rates and Stochasticity :: cell 1'
@@ -24986,7 +25019,7 @@ notebooks:
   - rng.normal
 - path: units/08-C3-gradient-descent/practice/p19.ipynb
   kind: notebook
-  semantic_sha256: d658b082de48593aa54cf511b4b251b6e3eee830a59ed2aecbcda02dc3d8e477
+  semantic_sha256: 79e1954624f1970dbe19d84ec51efc07de736cb9e5cc8d1f2ddbb5afe347a7e6
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p19.ipynb :: C3-gradient-descent — Practice p19 :: cell 1'
     heading_path:
@@ -25004,17 +25037,17 @@ notebooks:
     heading_path:
     - C3-gradient-descent — Practice p19
     cell_ordinal: 4
-  - anchor: 'units/08-C3-gradient-descent/practice/p19.ipynb :: C3-gradient-descent — Practice p19 > MARKED VERIFICATION CELL
-      :: cell 1'
+  - anchor: 'units/08-C3-gradient-descent/practice/p19.ipynb :: C3-gradient-descent — Practice p19 > MARKED FORMAT CHECK ::
+      cell 1'
     heading_path:
     - C3-gradient-descent — Practice p19
-    - MARKED VERIFICATION CELL
+    - MARKED FORMAT CHECK
     cell_ordinal: 1
-  - anchor: 'units/08-C3-gradient-descent/practice/p19.ipynb :: C3-gradient-descent — Practice p19 > MARKED VERIFICATION CELL
-      :: cell 2'
+  - anchor: 'units/08-C3-gradient-descent/practice/p19.ipynb :: C3-gradient-descent — Practice p19 > MARKED FORMAT CHECK ::
+      cell 2'
     heading_path:
     - C3-gradient-descent — Practice p19
-    - MARKED VERIFICATION CELL
+    - MARKED FORMAT CHECK
     cell_ordinal: 2
   declared_unit_ids:
   - C3-gradient-descent
@@ -25026,14 +25059,11 @@ notebooks:
   - C3-p19
   api_tokens:
   - hashlib.sha256
-  - hits.add
-  - hits.pop
   - json.dumps
-  - np.isclose
   - value.strip
 - path: units/08-C3-gradient-descent/practice/p19_solution.ipynb
   kind: notebook
-  semantic_sha256: 6147b641f614c3542847fe4b93c08e521df72e6a5c9f52017e6dc90a202017d3
+  semantic_sha256: 097d845818cfef88ec068372e4b895b6eb005c3504b3b9a46234e8f590022ad5
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p19_solution.ipynb :: C3-gradient-descent — Practice p19 — Solution ::
       cell 1'
@@ -25056,29 +25086,29 @@ notebooks:
     - C3-gradient-descent — Practice p19 — Solution
     cell_ordinal: 4
   - anchor: 'units/08-C3-gradient-descent/practice/p19_solution.ipynb :: C3-gradient-descent — Practice p19 — Solution > MARKED
-      VERIFICATION CELL :: cell 1'
+      FORMAT CHECK :: cell 1'
     heading_path:
     - C3-gradient-descent — Practice p19 — Solution
-    - MARKED VERIFICATION CELL
+    - MARKED FORMAT CHECK
     cell_ordinal: 1
   - anchor: 'units/08-C3-gradient-descent/practice/p19_solution.ipynb :: C3-gradient-descent — Practice p19 — Solution > MARKED
-      VERIFICATION CELL :: cell 2'
+      FORMAT CHECK :: cell 2'
     heading_path:
     - C3-gradient-descent — Practice p19 — Solution
-    - MARKED VERIFICATION CELL
+    - MARKED FORMAT CHECK
     cell_ordinal: 2
   - anchor: 'units/08-C3-gradient-descent/practice/p19_solution.ipynb :: C3-gradient-descent — Practice p19 — Solution > MARKED
-      VERIFICATION CELL > Answer check :: cell 1'
+      FORMAT CHECK > Answer check :: cell 1'
     heading_path:
     - C3-gradient-descent — Practice p19 — Solution
-    - MARKED VERIFICATION CELL
+    - MARKED FORMAT CHECK
     - Answer check
     cell_ordinal: 1
   - anchor: 'units/08-C3-gradient-descent/practice/p19_solution.ipynb :: C3-gradient-descent — Practice p19 — Solution > MARKED
-      VERIFICATION CELL > Answer check :: cell 2'
+      FORMAT CHECK > Answer check :: cell 2'
     heading_path:
     - C3-gradient-descent — Practice p19 — Solution
-    - MARKED VERIFICATION CELL
+    - MARKED FORMAT CHECK
     - Answer check
     cell_ordinal: 2
   declared_unit_ids:
@@ -25137,7 +25167,7 @@ notebooks:
   api_tokens: []
 - path: units/09-C4-classical-ml-practice/lesson.ipynb
   kind: notebook
-  semantic_sha256: 49401508c983675c41d94b9140305ede1ccf1914e551e9cd393cc995cc2b2022
+  semantic_sha256: 3ac94f387fd057815a02257ecd0717680d12dba05a17adafc72e3261233920f2
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lesson.ipynb :: C4-classical-ml-practice — Classical ML Practice with sklearn
       and pandas (Unit Overview) > How to study this unit :: cell 1'
@@ -25719,7 +25749,7 @@ notebooks:
   - votes.mean
 - path: units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb
   kind: notebook
-  semantic_sha256: c3816509d8d7e6d2fa4ab8d73fe501d3c7369e184b91a63b01dd6ee4085247c4
+  semantic_sha256: 1864de925cf0da65676f0c5550ca7ced1683cc63ff87c6b385a4a6b3aa3fa423
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
       3: Pipelines and Honest Validation :: cell 1'
@@ -27271,7 +27301,7 @@ notebooks:
   - training.std
 - path: units/09-C4-classical-ml-practice/practice/p19.ipynb
   kind: notebook
-  semantic_sha256: daa5ca30ce2f5f47250d48a9b5e3d165b199ebbfe0733cd145b24f89a3f9034f
+  semantic_sha256: c469ed04cf7024c9f31461cdc62c2185b704045ba19172417978dcdfda3715c2
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p19.ipynb :: C4-classical-ml-practice — Practice p19 :: cell 1'
     heading_path:
@@ -27298,7 +27328,7 @@ notebooks:
   - rng.normal
 - path: units/09-C4-classical-ml-practice/practice/p19_solution.ipynb
   kind: notebook
-  semantic_sha256: d4f36ddfab7eb60373b2ea34de71772ff424285ea6a59b654f6d895f86e7cb63
+  semantic_sha256: 1c1ca9db91f2b14ae12c061d43ae5f3e7bb84fec48eafd58db6671f56a2c5cd3
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p19_solution.ipynb :: C4-classical-ml-practice — Practice p19 — Solution
       :: cell 1'
@@ -27686,7 +27716,7 @@ notebooks:
   api_tokens: []
 - path: units/10-C5-embeddings/lesson.ipynb
   kind: notebook
-  semantic_sha256: 5535c5e42f387b99fa1c46a51e615b9a5d24847a50674f273620f880add54ee8
+  semantic_sha256: 7c59ee54feb28dba3b5509925e5e69eae325d42f5dcaf084148e9649f48ab118
   anchors:
   - anchor: 'units/10-C5-embeddings/lesson.ipynb :: C5-embeddings — Words as Vectors: Embeddings, Similarity, Retrieval (Unit
       Overview) > How to study this unit :: cell 1'
@@ -27719,7 +27749,7 @@ notebooks:
   api_tokens: []
 - path: units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb
   kind: notebook
-  semantic_sha256: 6621db03a26a34a7eb41f6f962cd6aa27f3df455637c2ed123057b241d5fbfc6
+  semantic_sha256: 32e07a02caa2dd4e8989732493f194b6213500f75a009f0fe1bebab4bae99d07
   anchors:
   - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
       :: cell 1'
@@ -29930,7 +29960,7 @@ notebooks:
   api_tokens: []
 - path: units/11-C6-neural-networks/lesson.ipynb
   kind: notebook
-  semantic_sha256: 187dfa4fe1da1efccf0b65c718224959fde42a7198cd1861f9d46e9da1920147
+  semantic_sha256: dcbddcc59a262472ff88e19b4ace0a5b5935ee1ae438582e4ae3268bfb0d6bb3
   anchors:
   - anchor: 'units/11-C6-neural-networks/lesson.ipynb :: C6-neural-networks — Neural Networks by Hand (Unit Overview) > Where
       this unit leads :: cell 1'
@@ -29964,7 +29994,7 @@ notebooks:
   api_tokens: []
 - path: units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb
   kind: notebook
-  semantic_sha256: 9c85eed3a325785fe391e42a1033edf270ff2458e2fa795eccadad06d534ec63
+  semantic_sha256: b35bc2cc8be1345ea0d21f788b5b997975f7f47a1ee80317e7faa077a36003d3
   anchors:
   - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
       and Activations :: cell 1'
@@ -30401,7 +30431,7 @@ notebooks:
   - rng.uniform
 - path: units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb
   kind: notebook
-  semantic_sha256: ee8ff5f6d33e93cca0070b4c245151d1c3f9579d12eb78a13040aa074dd5a788
+  semantic_sha256: 27226e503670db7f259e0b51aae1d6b6673e9ae0b224f3f071ac6e94e02d0a0b
   anchors:
   - anchor: 'units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb :: C6-neural-networks — Session 3: Initialization
       and Variance :: cell 1'
@@ -32147,7 +32177,7 @@ notebooks:
   api_tokens: []
 - path: units/12-F6-svd-spectral/lesson.ipynb
   kind: notebook
-  semantic_sha256: c6e73b69eba09f4ebef539b1f6020e7064c4d040e10ef1a564f7f8034190d10c
+  semantic_sha256: fce0baf90d8f1c2dfc6d9c02c1779d227cd3689dbe34f28df38135169887df56
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lesson.ipynb :: F6-svd-spectral — Eigenvalues, Spectral Decomposition, SVD, and > How
       to study this unit :: cell 1'
@@ -32420,7 +32450,7 @@ notebooks:
   - rng.normal
 - path: units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb
   kind: notebook
-  semantic_sha256: 8a6e05ce7c31db0d045ad9598a1fe922f0168f1933984291dc4f143e0893c89e
+  semantic_sha256: 4c99980dde2139c489443e14b9d9e6e8968b7ce09cd67517d5e223a41211ecf8
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb :: F6-svd-spectral — Session 2: The Spectral
       Decomposition :: cell 1'
@@ -34825,7 +34855,7 @@ notebooks:
   - np.array_equal
 - path: units/12-F6-svd-spectral/practice/p25.ipynb
   kind: notebook
-  semantic_sha256: 51bd0e6082da64a353a5db33cf2594d0efc0c9e8c16db54fae11e28c61d2c430
+  semantic_sha256: 27eaad05350c39edbbc6da2c57b23e94a372b2f19d58153f3552f3330d082769
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p25.ipynb :: F6-svd-spectral — Practice p25 :: cell 1'
     heading_path:
@@ -34985,7 +35015,7 @@ notebooks:
   api_tokens: []
 - path: units/13-C7-pytorch/lesson.ipynb
   kind: notebook
-  semantic_sha256: 352defc4f53d9125bbb8f484db899a66afca9a0a62c8cd6b3b9d83d3bdbbfb0a
+  semantic_sha256: 36880eb8b424c0bb60fa19c1b35438fa53a88461477342b22812381489c68135
   anchors:
   - anchor: 'units/13-C7-pytorch/lesson.ipynb :: C7-pytorch — PyTorch: Tensors, Modules, and Manual-Weight Networks (Unit
       Overview) > How to study this unit :: cell 1'
@@ -35349,7 +35379,7 @@ notebooks:
   - x32.item
 - path: units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb
   kind: notebook
-  semantic_sha256: 4d95b6bffea3fe6a18ba0b8b20e3778544969a15c1c767f2c260599401869c6e
+  semantic_sha256: a734ffa0f66779223dd4dd62af3c427b9020880f3a70555763ea18beb7e534e4
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers :: cell 1'
@@ -38295,7 +38325,7 @@ notebooks:
   - np.ones
 - path: units/14-F7-kernels-convex-optimization/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 9595180b31f05a72a11821a925d8d29db86807d583235509cc2c1ce4c73cf6a3
+  semantic_sha256: 48cdf6b18bddf939de1f536a8bebabaf38fe7f49cfa4dcab66a17f12b750527a
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p06.ipynb :: F7-kernels-convex-optimization — Practice p06 ::
       cell 1'
@@ -38337,7 +38367,7 @@ notebooks:
   - np.linalg.eigvalsh
 - path: units/14-F7-kernels-convex-optimization/practice/p06_solution.ipynb
   kind: notebook
-  semantic_sha256: 511ece663ef82375880c0e70659bc25dd48910da195ad4367b541a1b09923049
+  semantic_sha256: 23e08592a4f53ba27fa2e05a51cf143e64cc67f3ee78bc5539ed89a0a1d4d46e
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p06_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p06 — Solution :: cell 1'
@@ -38402,7 +38432,7 @@ notebooks:
   - np.linalg.eigvalsh
 - path: units/14-F7-kernels-convex-optimization/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 91bb2bf3021e6f555dcd7b85dab60febfb486db2e43b7e531b3c4e3bc4c5a065
+  semantic_sha256: 0be3a0061b111e11c2b70b5631682222205e03561e73a2e383ae73f3db2ac62f
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p07.ipynb :: F7-kernels-convex-optimization — Practice p07 ::
       cell 1'
@@ -38443,11 +38473,10 @@ notebooks:
   - np.isclose
   - np.isfinite
   - np.issubdtype
-  - np.linalg.eigvalsh
   - np.linalg.norm
 - path: units/14-F7-kernels-convex-optimization/practice/p07_solution.ipynb
   kind: notebook
-  semantic_sha256: a85f85cc28fc2999f762613230c42576e2da99f8ad3719a43a3a4afa68d14902
+  semantic_sha256: 147b4ebf3515f99e1010833df06045be33329015365c8f5fc5ac464a8882c39f
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p07_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p07 — Solution :: cell 1'
@@ -38759,7 +38788,7 @@ notebooks:
   - values.append
 - path: units/14-F7-kernels-convex-optimization/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: f53fb16e2d0523ad394c6ec22157d00893159d79fda2fefccb95ce0b448dcc72
+  semantic_sha256: 6552f0cc8af21536a493d880baad47a2d0498839af99c7861da113b62a4b2d3e
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p10.ipynb :: F7-kernels-convex-optimization — Practice p10 ::
       cell 1'
@@ -38792,18 +38821,16 @@ notebooks:
   - F7-p10
   api_tokens:
   - item.copy
-  - np.abs
   - np.array
   - np.array_equal
   - np.empty
   - np.errstate
   - np.isclose
   - np.isfinite
-  - np.max
   - np.ones
 - path: units/14-F7-kernels-convex-optimization/practice/p10_solution.ipynb
   kind: notebook
-  semantic_sha256: a736e31e3945478105b8154887cca4dccfbe95511ecaa086cd95d2127cbcdee2
+  semantic_sha256: 93e2ecbaccaa0e41677c2c6ac39c625c3d255846884a6fe0f70337375baeb132
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p10_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p10 — Solution :: cell 1'
@@ -38878,7 +38905,7 @@ notebooks:
   - residuals.values
 - path: units/14-F7-kernels-convex-optimization/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: 6c5345e3b449bbbaab0f6b336e9b03ab22ceef4eee89ffa9a4b241a2155d74e1
+  semantic_sha256: c72789d9a674f34af7a15864d86ee7e7804cc3d8042a1f8e91997eb7bf98da00
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p11.ipynb :: F7-kernels-convex-optimization — Practice p11 ::
       cell 1'
@@ -38927,7 +38954,7 @@ notebooks:
   - np.linalg.norm
 - path: units/14-F7-kernels-convex-optimization/practice/p11_solution.ipynb
   kind: notebook
-  semantic_sha256: d024c7f07e51c4d20a40461cccce54deedcabb9fc58f40b1f98c8830c2bcb608
+  semantic_sha256: 950d89c1cf09c083859afbe8ab04629c6e51a8ddc8935717da72c5217919d45c
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p11_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p11 — Solution :: cell 1'
@@ -38974,6 +39001,13 @@ notebooks:
     - Numerical-anchor check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p11_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p11 — Solution > Numerical-anchor check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p11 — Solution
+    - Numerical-anchor check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -38990,7 +39024,7 @@ notebooks:
   - np.linalg.norm
 - path: units/14-F7-kernels-convex-optimization/practice/p12.ipynb
   kind: notebook
-  semantic_sha256: 2533d2042979dbeee8a7617c2772725ad7f4caf9458ff5f1a163c7fab1f3e9ba
+  semantic_sha256: 0e424835b6ee41ddd60afe9e30ecd3c06e98e6e7558b8eba0a6642c262515aca
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p12.ipynb :: F7-kernels-convex-optimization — Practice p12 ::
       cell 1'
@@ -39034,13 +39068,14 @@ notebooks:
   api_tokens:
   - np.allclose
   - np.array
+  - np.eye
   - np.isclose
   - np.isfinite
   - np.issubdtype
   - np.linalg.norm
 - path: units/14-F7-kernels-convex-optimization/practice/p12_solution.ipynb
   kind: notebook
-  semantic_sha256: 0f8971327adff5aab2b5229314b38e78646e53d29c8378d31973e8160de27aa7
+  semantic_sha256: 08f8c4e94d96c96594f8603978d8d5bc6ff14584fb10eaf590a92a41d7c5599f
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p12_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p12 — Solution :: cell 1'
@@ -39087,6 +39122,13 @@ notebooks:
     - Numerical-anchor check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p12_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p12 — Solution > Numerical-anchor check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p12 — Solution
+    - Numerical-anchor check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39098,13 +39140,14 @@ notebooks:
   api_tokens:
   - np.allclose
   - np.array
+  - np.eye
   - np.isclose
   - np.isfinite
   - np.issubdtype
   - np.linalg.norm
 - path: units/14-F7-kernels-convex-optimization/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 692e348f2504508393192ac6984ecc626f059cb91e28115c9b9082a674fcb761
+  semantic_sha256: cca797b87ac235bad6ca059b713bee5488a9b1613bed57f15d0586a577d7ca60
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p13.ipynb :: F7-kernels-convex-optimization — Practice p13 ::
       cell 1'
@@ -39148,16 +39191,13 @@ notebooks:
   - np.abs
   - np.allclose
   - np.array
-  - np.column_stack
   - np.isclose
   - np.isfinite
   - np.issubdtype
   - np.max
-  - np.ones_like
-  - np.sqrt
 - path: units/14-F7-kernels-convex-optimization/practice/p13_solution.ipynb
   kind: notebook
-  semantic_sha256: 95687df09f5cb02168f735f2b9f2d722161b35d0fba9fc102ff33e907c538247
+  semantic_sha256: 9e5fcee228f8c8f094dada72053b6b5b24851d525484a97d44ce173cf09c827a
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p13_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p13 — Solution :: cell 1'
@@ -39204,6 +39244,13 @@ notebooks:
     - Dependency-anchor check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p13_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p13 — Solution > Dependency-anchor check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p13 — Solution
+    - Dependency-anchor check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39224,7 +39271,7 @@ notebooks:
   - np.sqrt
 - path: units/14-F7-kernels-convex-optimization/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: a934b3ff9d91f082ca68f8755ad2b9f48228b9cfdae29f41eb948a8b087b6c42
+  semantic_sha256: 54a71be00e8eafbcfe04486d61e3a90f45bf91b8de566e9d9b45a3b497aac1e4
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p14.ipynb :: F7-kernels-convex-optimization — Practice p14 ::
       cell 1'
@@ -39269,14 +39316,13 @@ notebooks:
   - F7-p14
   api_tokens:
   - np.all
-  - np.allclose
-  - np.array
+  - np.arange
   - np.isclose
   - np.isfinite
   - np.issubdtype
 - path: units/14-F7-kernels-convex-optimization/practice/p14_solution.ipynb
   kind: notebook
-  semantic_sha256: 34efb446ce8a6b7cd6fe0d094c684bdb05c5c2f119e9a268f978159370e9c2bd
+  semantic_sha256: 38938fc109462590bbc8e870c0098adec92ba12dcabbbcc551e62f847f608ef3
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p14_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p14 — Solution :: cell 1'
@@ -39323,6 +39369,13 @@ notebooks:
     - Numerical-chain check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p14_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p14 — Solution > Numerical-chain check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p14 — Solution
+    - Numerical-chain check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39336,13 +39389,14 @@ notebooks:
   api_tokens:
   - np.all
   - np.allclose
+  - np.arange
   - np.array
   - np.isclose
   - np.isfinite
   - np.issubdtype
 - path: units/14-F7-kernels-convex-optimization/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: 08aeebdff70eac3c0ff8884a63b5c0d8510d14ba18f642df8daecd9b57756736
+  semantic_sha256: f50d4208631617486e32a38c6fca52195dd0f1546f05855c1ae779f0334c14ae
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p15.ipynb :: F7-kernels-convex-optimization — Practice p15 ::
       cell 1'
@@ -39387,10 +39441,12 @@ notebooks:
   - np.allclose
   - np.array
   - np.isclose
+  - np.isfinite
+  - np.issubdtype
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p15_solution.ipynb
   kind: notebook
-  semantic_sha256: f244d351772a67656708bf61360f5f3367f0ec0cd82967eeda83d7eb57071f87
+  semantic_sha256: 1b35856aeeacb2c6fd02d48ea069e644ac009b2690e59b366c96b72cd6849f48
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p15_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p15 — Solution :: cell 1'
@@ -39437,6 +39493,13 @@ notebooks:
     - Scenario-anchor check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p15_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p15 — Solution > Scenario-anchor check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p15 — Solution
+    - Scenario-anchor check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39449,10 +39512,12 @@ notebooks:
   - np.allclose
   - np.array
   - np.isclose
+  - np.isfinite
+  - np.issubdtype
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: ee21b757adb2791b33feceea544f89f4a0e131e05f2a72fc4265300b8487a747
+  semantic_sha256: f1088cbd68034462c8090505ec54b59c351c38068ae0c3426058f7aed85dff6c
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p16.ipynb :: F7-kernels-convex-optimization — Practice p16 ::
       cell 1'
@@ -39496,7 +39561,7 @@ notebooks:
   - np.isclose
 - path: units/14-F7-kernels-convex-optimization/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: 6063951e9e028f2362e154fdab88b14b34f19ea28a97fb1b04b4d0931030dd23
+  semantic_sha256: 520cb1eaf9f801fdb9d7a8ce5f0ab8a2248ed9c381bda0bd8b25070b230a3ced
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p16_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p16 — Solution :: cell 1'
@@ -39543,6 +39608,13 @@ notebooks:
     - Scenario-anchor check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p16_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p16 — Solution > Scenario-anchor check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p16 — Solution
+    - Scenario-anchor check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39554,7 +39626,7 @@ notebooks:
   - np.isclose
 - path: units/14-F7-kernels-convex-optimization/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: e40c66536fd04249029a30058566afd1f7d6e66f82477cb1bb06dddc0b00a186
+  semantic_sha256: 8fd19fe73d972301262bc15aa8418a4fc8d07b76222148ac139440e27eb59169
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p17.ipynb :: F7-kernels-convex-optimization — Practice p17 ::
       cell 1'
@@ -39603,7 +39675,7 @@ notebooks:
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: 01dfe0d6a3ebbd6410c6ea715041405fa21337cf0858f06dce73de4f25337e23
+  semantic_sha256: acc4f272f37be6d57d7dd10576e5ba994fba11dbea1a5908f9a9e21e5438970f
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p17_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p17 — Solution :: cell 1'
@@ -39650,6 +39722,13 @@ notebooks:
     - Feature-map check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p17_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p17 — Solution > Feature-map check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p17 — Solution
+    - Feature-map check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39669,7 +39748,7 @@ notebooks:
   - np.sqrt
 - path: units/14-F7-kernels-convex-optimization/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 3b5fc6412c26bfe85cfe85159bf3dee309e7b42afcd6df58b4edc1b40c0b5610
+  semantic_sha256: f1e43471d927452e6d6fcde5a3dae950822916a4f72596b87cbc2abe6ac368e9
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p18.ipynb :: F7-kernels-convex-optimization — Practice p18 ::
       cell 1'
@@ -39710,18 +39789,14 @@ notebooks:
   declared_problem_ids:
   - F7-p18
   api_tokens:
-  - np.abs
   - np.all
-  - np.allclose
-  - np.array
+  - np.arange
   - np.isclose
   - np.isfinite
   - np.issubdtype
-  - np.max
-  - np.sum
 - path: units/14-F7-kernels-convex-optimization/practice/p18_solution.ipynb
   kind: notebook
-  semantic_sha256: 0cd27e436ca3bd24ba8aa30b3e97eec8651d6abb64339f5419f84865a3f91109
+  semantic_sha256: 558285c779fcefc1a458e0b86d9905c5f355c816fd84d22caddf49f0a7de070e
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p18_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p18 — Solution :: cell 1'
@@ -39768,6 +39843,13 @@ notebooks:
     - Primal-dual check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p18_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p18 — Solution > Primal-dual check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p18 — Solution
+    - Primal-dual check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -39779,6 +39861,7 @@ notebooks:
   - np.abs
   - np.all
   - np.allclose
+  - np.arange
   - np.array
   - np.isclose
   - np.isfinite
@@ -39897,7 +39980,7 @@ notebooks:
   - np.prod
 - path: units/14-F7-kernels-convex-optimization/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: fcf185df47be22638cb62d3293f212fc4c247f9d7306a0667b83a57d853004e0
+  semantic_sha256: 60cb61ada3ea2a76775dc8bec98b8a8828529657ae97ab9b8ae050cb3beb319d
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p20.ipynb :: F7-kernels-convex-optimization — Practice p20 ::
       cell 1'
@@ -39938,15 +40021,15 @@ notebooks:
   declared_problem_ids:
   - F7-p20
   api_tokens:
+  - active_p20.all
+  - active_p20.any
   - np.abs
   - np.all
-  - np.allclose
   - np.array
-  - np.array_equal
-  - np.isclose
+  - np.isfinite
 - path: units/14-F7-kernels-convex-optimization/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: bf068df7dc8138f4ec5c6f0a1eac9e0b6c4ec645643e5abcfff9b4675478893e
+  semantic_sha256: 3855ec5d40b8bdd855b2bca7f174e50e32e663d65b69f65487b1ab5d9e800840
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p20_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p20 — Solution :: cell 1'
@@ -39993,6 +40076,13 @@ notebooks:
     - KKT drill check — do not edit
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/practice/p20_solution.ipynb :: F7-kernels-convex-optimization — Practice
+      p20 — Solution > KKT drill check — do not edit > Answer check :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Practice p20 — Solution
+    - KKT drill check — do not edit
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - F7-kernels-convex-optimization
   declared_concept_ids:
@@ -40001,12 +40091,15 @@ notebooks:
   declared_problem_ids:
   - F7-p20
   api_tokens:
+  - active_p20.all
+  - active_p20.any
   - np.abs
   - np.all
   - np.allclose
   - np.array
   - np.array_equal
   - np.isclose
+  - np.isfinite
 - path: units/14-F7-kernels-convex-optimization/review.ipynb
   kind: notebook
   semantic_sha256: 012c8e74b22e021696c3e3b6d1a75cd86f5789f8e4beb5925199bc225d1152e7
@@ -41422,7 +41515,7 @@ notebooks:
   - y.detach
 - path: units/15-C8-neural-training/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: d0358a4b14d209619f816e03ce9dbd8363f9d29b750618ba8ad68c6e1e024a18
+  semantic_sha256: 9492cc1874e3fbeebf5ec86ffffd4e1742ee5dd8e1a3bcced4955b142f677d4e
   anchors:
   - anchor: 'units/15-C8-neural-training/practice/p09.ipynb :: C8-neural-training — Practice p09 :: cell 1'
     heading_path:
@@ -41442,7 +41535,7 @@ notebooks:
   - np.array
 - path: units/15-C8-neural-training/practice/p09_solution.ipynb
   kind: notebook
-  semantic_sha256: 6bf8487d466e8911a6aa139c29b1baabff3f2a25689039251e40e78c0771d31b
+  semantic_sha256: 724507bb54890a6f66d7fee0b44e62d2449984836160b8f1bfc7a57328586b2c
   anchors:
   - anchor: 'units/15-C8-neural-training/practice/p09_solution.ipynb :: C8-neural-training — Practice p09 — Solution :: cell
       1'
@@ -42812,7 +42905,7 @@ notebooks:
   - torch.set_default_dtype
 - path: units/16-C9-dimensionality-reduction/lesson.ipynb
   kind: notebook
-  semantic_sha256: 2b618f8285369021c8258fd5cf5c12ccc34cf7360f0e7a455e1dfa20e5e211fb
+  semantic_sha256: 84231322d9ce5b933d5293104a2b2b4e61a688f4806268b6189481c34463c674
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lesson.ipynb :: C9-dimensionality-reduction — Dimensionality Reduction (Unit
       Overview) > How to study :: cell 1'
@@ -42846,7 +42939,7 @@ notebooks:
   api_tokens: []
 - path: units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb
   kind: notebook
-  semantic_sha256: 3be534ea4cb528a9bd0a383622f35658b9831f6f873a99c006ce14159002f2e1
+  semantic_sha256: 7ce6ba18e99915f1c918751ca72e5c2ba0274fe02cf235330e119c14e0a99554
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb :: C9-dimensionality-reduction — Session 1: PCA — Directions
       That Carry the Variance :: cell 1'
@@ -43113,7 +43206,7 @@ notebooks:
   - sweep.min
 - path: units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb
   kind: notebook
-  semantic_sha256: 21e8e4c200bed1d3614579a56e1174fd6d737baf7e685d869092e8a3e133f297
+  semantic_sha256: 774501563c54c35f806206405ef9a477d48d099486e79dbbe4696c47370d42d0
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
       — Session 2: PCA from Covariance to a Reusable NumPy Class :: cell 1'
@@ -43214,6 +43307,12 @@ notebooks:
     - 5. The reusable `NumpyPCA` fit-state contract
     cell_ordinal: 2
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 5. The reusable `NumpyPCA` fit-state contract :: cell 3'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - 5. The reusable `NumpyPCA` fit-state contract
+    cell_ordinal: 3
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
       — Session 2: PCA from Covariance to a Reusable NumPy Class > 5. The reusable `NumpyPCA` fit-state contract > Checkpoint
       4 :: cell 1'
     heading_path:
@@ -43292,13 +43391,19 @@ notebooks:
   - X.mean
   - X_small.mean
   - X_small.var
-  - eigenvalues.sum
+  - demo.fit
+  - demo.transform
+  - eigenvalues.max
+  - huge.max
+  - huge.sum
   - np.allclose
   - np.argsort
   - np.array
+  - np.array_equal
   - np.asarray
   - np.cos
   - np.diag
+  - np.errstate
   - np.isclose
   - np.isfinite
   - np.issubdtype
@@ -43316,11 +43421,11 @@ notebooks:
   - pca2.inverse_transform
   - pca_full.fit_transform
   - pca_full.inverse_transform
+  - scaled.sum
+  - scaled_huge.sum
   - self._as_finite_matrix
   - self._require_fitted
   - self.fit
-  - worked.inverse_transform
-  - worked.transform
 - path: units/16-C9-dimensionality-reduction/lessons/03-truncated-svd-practice.ipynb
   kind: notebook
   semantic_sha256: f3680557f377a17e67ac0caf76402d50d2384e57da1d146228c8efdeeddb75c0
@@ -44287,7 +44392,7 @@ notebooks:
   - pathlib.Path.cwd
 - path: units/16-C9-dimensionality-reduction/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: e59a1ddf6fe4bdb26fd1f6b88e5375df68879a34295c7d0ea76938c276916ce1
+  semantic_sha256: 5e7668400d80ae72bdf9ec719a754a5088e7fb22dc71f18dd042c96f05146fd2
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p08.ipynb :: C9-dimensionality-reduction — Practice p08 :: cell
       1'
@@ -44464,7 +44569,7 @@ notebooks:
   - pathlib.Path.cwd
 - path: units/16-C9-dimensionality-reduction/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: aa78cfad04b24d718dd0a2800d4af9003586866c896c8838b5fee6be9ed55cad
+  semantic_sha256: 83ba4122756db8d172365fcbe65196f9c756bc37327993243cd99061ef6aa732
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p10.ipynb :: C9-dimensionality-reduction — Practice p10 :: cell
       1'
@@ -45040,7 +45145,7 @@ notebooks:
   - np.array
 - path: units/16-C9-dimensionality-reduction/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: c57a795c6ba2981a2fb2ad0d68fe0bf1df7fb042c6a40222af24d3efb7632351
+  semantic_sha256: ca63b27f0de9dd6cba8108c4ce9e64018ff668535d2cd44cdcd9e01654f1c2a6
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p16_solution.ipynb :: C9-dimensionality-reduction — Practice p16
       — Solution :: cell 1'
@@ -45182,7 +45287,7 @@ notebooks:
   - rng.uniform
 - path: units/16-C9-dimensionality-reduction/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 1a36a6f39d8872735425abe1363ed004f3b04bce7476b72110fc7dcc3db4fc62
+  semantic_sha256: 2a5e7a54ddd48129da322f146957364ad0148bfde60a493b1d9398a62843e37d
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p18.ipynb :: C9-dimensionality-reduction — Practice p18 :: cell
       1'
@@ -45356,7 +45461,7 @@ notebooks:
   api_tokens: []
 - path: units/16-C9-dimensionality-reduction/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 5ad0c015a6d400352e069cf89a1e9d76a75d72be9ea382c273b950b0deb02d18
+  semantic_sha256: c219be0e65c35f1133a1fa8785583b442e6021aefdec67dca8f097f6adeebfde
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p20.ipynb :: C9-dimensionality-reduction — Practice p20 :: cell
       1'
@@ -45388,16 +45493,16 @@ notebooks:
   declared_problem_ids:
   - C9-p20
   api_tokens:
-  - X_p20.mean
   - np.allclose
   - np.array
   - np.isclose
-  - np.linalg.eigh
+  - np.isfinite
   - np.linalg.norm
   - np.outer
+  - np.random.default_rng
 - path: units/16-C9-dimensionality-reduction/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: b80c00e6df3395d46134155525f90a6a4861aa7471de7139d7ea09b700f26f1c
+  semantic_sha256: 84c610647ebb35ea96d85c3f3b89240c4a5649566dd3325bca004362e410acf5
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p20_solution.ipynb :: C9-dimensionality-reduction — Practice p20
       — Solution :: cell 1'
@@ -45438,6 +45543,13 @@ notebooks:
     - Your derivation
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/practice/p20_solution.ipynb :: C9-dimensionality-reduction — Practice p20
+      — Solution > Your derivation > Answer check :: cell 2'
+    heading_path:
+    - C9-dimensionality-reduction — Practice p20 — Solution
+    - Your derivation
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - C9-dimensionality-reduction
   declared_concept_ids:
@@ -45449,12 +45561,14 @@ notebooks:
   - np.allclose
   - np.array
   - np.isclose
+  - np.isfinite
   - np.linalg.eigh
   - np.linalg.norm
   - np.outer
+  - np.random.default_rng
 - path: units/16-C9-dimensionality-reduction/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: a62625ac1a1e4af0ebeae0447350d022ec37beb350c8f8d83c36c61703a7c946
+  semantic_sha256: f25cb78f459d7033140973c4a8f351d95333e259847f784d683a8aef516ea9e4
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p21.ipynb :: C9-dimensionality-reduction — Practice p21 :: cell
       1'
@@ -45486,18 +45600,16 @@ notebooks:
   declared_problem_ids:
   - C9-p21
   api_tokens:
+  - eigh_variances_p21.sum
   - np.allclose
-  - np.argsort
   - np.array
   - np.isclose
   - np.isfinite
-  - np.linalg.eigh
-  - np.linalg.svd
   - np.sqrt
   - np.trace
 - path: units/16-C9-dimensionality-reduction/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: 270c0d62defe15ba558104c4630ffe6bb2b8f28d3907c0111269db8667cd33fe
+  semantic_sha256: 01e81696664228c7ad31f503ddae621eb689ecec5de992bc469cef950cd9b7bf
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p21_solution.ipynb :: C9-dimensionality-reduction — Practice p21
       — Solution :: cell 1'
@@ -45538,6 +45650,13 @@ notebooks:
     - Your proof
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/practice/p21_solution.ipynb :: C9-dimensionality-reduction — Practice p21
+      — Solution > Your proof > Answer check :: cell 2'
+    heading_path:
+    - C9-dimensionality-reduction — Practice p21 — Solution
+    - Your proof
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - C9-dimensionality-reduction
   declared_concept_ids:
@@ -45545,6 +45664,7 @@ notebooks:
   declared_problem_ids:
   - C9-p21
   api_tokens:
+  - eigh_variances_p21.sum
   - np.allclose
   - np.argsort
   - np.array
@@ -45556,7 +45676,7 @@ notebooks:
   - np.trace
 - path: units/16-C9-dimensionality-reduction/practice/p22.ipynb
   kind: notebook
-  semantic_sha256: 673e64cd97676eedfed52c8865c164ca98b2a57074065e412b9b1017313e6c60
+  semantic_sha256: 6bf9e5bdb9baa633f8618e8b7aceb93dc9bdadd07822e4628bdd810098177100
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p22.ipynb :: C9-dimensionality-reduction — Practice p22 :: cell
       1'
@@ -45643,7 +45763,7 @@ notebooks:
   - seen.add
 - path: units/16-C9-dimensionality-reduction/practice/p22_solution.ipynb
   kind: notebook
-  semantic_sha256: bd5451a0a3828bf93203e43133710bb1e7780420fb7401b67c90c53301088629
+  semantic_sha256: ab80226758893c01e10d1c8a7783ea701a3659325a56044fe8e38cea5a16b1c6
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p22_solution.ipynb :: C9-dimensionality-reduction — Practice p22
       — Solution :: cell 1'
@@ -45845,7 +45965,7 @@ notebooks:
   - seen.add
 - path: units/16-C9-dimensionality-reduction/practice/p23_solution.ipynb
   kind: notebook
-  semantic_sha256: ff27dc636c4b3053396eaea7197ba7dd2fd720e8ed20d23fa11382c749e3fa89
+  semantic_sha256: 4f2a15984f3451ed27e6deaad09fea983fd0a462bdffc5ba64f4bf79a7c61132
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p23_solution.ipynb :: C9-dimensionality-reduction — Practice p23
       — Solution :: cell 1'
@@ -46175,7 +46295,7 @@ notebooks:
   - self.transform
 - path: units/16-C9-dimensionality-reduction/review.ipynb
   kind: notebook
-  semantic_sha256: 64826467977c4921a9829e5cf7465b49c74d25caab907fddf71cffdd15891766
+  semantic_sha256: 7002f0b82d527cc0b2adf0172f5b0e8acec4a5e70d77d21ab23a3f1fa60de0ed
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/review.ipynb :: C9-dimensionality-reduction — Review :: cell 1'
     heading_path:
@@ -46871,7 +46991,7 @@ notebooks:
   - x.to
 - path: units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb
   kind: notebook
-  semantic_sha256: a329b0c78ec5f28519e1f23f4f5fc26bc25dccefe8576495813adf16ced7d54d
+  semantic_sha256: b87047e93623c4559409bc684f01fec1f800b2a98d2bf5058fbec31c111f42de
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
       and Transfer :: cell 1'
@@ -48765,7 +48885,7 @@ notebooks:
   - stack.mean
 - path: units/17-C10-cnn-transfer/practice/p19.ipynb
   kind: notebook
-  semantic_sha256: d5e2272e0c550a406c2cb94a12f9f9c5865ed734cbb0453a67a7b71fb49e1e36
+  semantic_sha256: 848311042563cded02f5a36c81889dc3f2ecce6783108d933e96b895a8a77fb6
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/practice/p19.ipynb :: C10-cnn-transfer — Practice p19 :: cell 1'
     heading_path:
@@ -49741,7 +49861,7 @@ notebooks:
   api_tokens: []
 - path: units/18-C11-competition-craft/lesson.ipynb
   kind: notebook
-  semantic_sha256: 5242aa09dc4b0e7a2d1eb27c95c6cc88822b8578989863359d1cf531b9a901c9
+  semantic_sha256: 345097adb93114abd4f79f0c404218a4e93c9f85f02a1b41f28deae61e7ca084
   anchors:
   - anchor: 'units/18-C11-competition-craft/lesson.ipynb :: C11-competition-craft — Competition Craft (Unit Overview) > How
       to study this unit :: cell 1'
@@ -50255,7 +50375,7 @@ notebooks:
   - val_f1s.round
 - path: units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb
   kind: notebook
-  semantic_sha256: 74c22177651c0b0bebef25b891e5376f8765e8d666c772f7236e46afc5892f8a
+  semantic_sha256: c42fe497ea25fcc42fa092562b9a2b597ab08797fc23635e7298313ec356c49d
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
       Notebook and the Writeup :: cell 1'
@@ -50840,7 +50960,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: b56f806287deb6462c87eb1f6b6394018d8e875af1b048b7d15eaeaf7edc548e
+  semantic_sha256: 95af8f3d7790b9a60adbb4fa2c718255f39f39e21e669b0a052f84ab2aab1d33
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p06.ipynb :: C11-competition-craft — Practice p06 :: cell 1'
     heading_path:
@@ -51807,7 +51927,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: bc2acedd2c502ec2e5e5b619b1323b6455ac0610ec9499e1392f38275882a4bf
+  semantic_sha256: c6c3addd5ffff38969fb110e0a00130b5ff25b31e58cd11d76e5bbd7a6160cea
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p17.ipynb :: C11-competition-craft — Practice p17 :: cell 1'
     heading_path:
@@ -51883,13 +52003,11 @@ notebooks:
   - direct_probe_predictions.tolist
   - final_model.predict
   - log_df.index.tolist
-  - model.fit
-  - model.predict
   - np.allclose
   - np.array
   - np.array_equal
+  - np.round
   - np.unique
-  - pd.DataFrame
   - pd.api.types.is_bool_dtype
   - pd.api.types.is_float_dtype
   - pd.read_csv
@@ -51900,7 +52018,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: 4112809e2d0ba39fc84206969dca49c0a219e13b334d0e3f5016abbb5e14163f
+  semantic_sha256: 2b3c16f59d3e8af9fcef00a907dace18b7df805e543772949309fd2edd0a5603
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p17_solution.ipynb :: C11-competition-craft — Practice p17 — Solution
       :: cell 1'
@@ -51968,6 +52086,13 @@ notebooks:
     - Row 6 — Round declaration
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/practice/p17_solution.ipynb :: C11-competition-craft — Practice p17 — Solution
+      > Row 6 — Round declaration > Answer check :: cell 2'
+    heading_path:
+    - C11-competition-craft — Practice p17 — Solution
+    - Row 6 — Round declaration
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - C11-competition-craft
   declared_concept_ids:
@@ -52000,6 +52125,7 @@ notebooks:
   - np.allclose
   - np.array
   - np.array_equal
+  - np.round
   - np.unique
   - pd.DataFrame
   - pd.Series
@@ -52016,7 +52142,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 3d01a3c3d06d36f654c76d1491ce151bcd11e5fc46cf938a2c2d0d29842a3b54
+  semantic_sha256: 97687253d7c72ec8842fb2e08de0ee3ccd6a628e05a6d71d0be5ad9d56efaed6
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p18.ipynb :: Macro F1 = sum F1_k / K > Cell 2 — text > Cell 6 — text
       :: cell 1'
@@ -52086,19 +52212,18 @@ notebooks:
   - C11-p18
   api_tokens:
   - K_GRID.tolist
-  - _grader_grid_scores.append
-  - _grader_model.fit
-  - _grader_model.predict
-  - _grader_model.score
-  - _grader_raw_model.predict
-  - _grader_raw_records.append
+  - X_val.to_numpy
   - contract_checks.values
   - direct_probe_input.to_numpy
   - direct_probe_predictions.tolist
   - final_model.predict
   - np.allclose
+  - np.argmax
   - np.array
   - np.array_equal
+  - np.asarray
+  - np.isclose
+  - np.round
   - np.unique
   - pd.api.types.is_bool_dtype
   - pd.api.types.is_float_dtype
@@ -52107,7 +52232,6 @@ notebooks:
   - probe_predictions.index.equals
   - probe_predictions.to_numpy
   - probe_predictions.unique
-  - raw_grader_input.to_numpy
   - raw_selected_model.predict
   - raw_selected_model.score
   - raw_validation_input.to_numpy
@@ -52116,7 +52240,7 @@ notebooks:
   - str.strip
 - path: units/18-C11-competition-craft/practice/p18_solution.ipynb
   kind: notebook
-  semantic_sha256: edcc72c186f8620a62126b9ae526096851baa7ba891d7cb969f1a4ad8659fb05
+  semantic_sha256: e4b19fd411f9dd58b2e5a55f802d25bfb37c9323f054b8bc07651bc9ce3dc841
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p18_solution.ipynb :: Macro F1 = sum F1_k / K > Cell 2 — text > Cell
       6 — text :: cell 1'
@@ -52179,6 +52303,13 @@ notebooks:
     - Row 6 — Round-policy diagnosis
     - Answer check
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/practice/p18_solution.ipynb :: Macro F1 = sum F1_k / K > Row 6 — Round-policy
+      diagnosis > Answer check :: cell 2'
+    heading_path:
+    - Macro F1 = sum F1_k / K
+    - Row 6 — Round-policy diagnosis
+    - Answer check
+    cell_ordinal: 2
   declared_unit_ids:
   - C11-competition-craft
   declared_concept_ids:
@@ -52199,10 +52330,12 @@ notebooks:
   - C11-p18
   api_tokens:
   - K_GRID.tolist
+  - X_val.to_numpy
   - _grader_grid_scores.append
   - _grader_model.fit
   - _grader_model.predict
   - _grader_model.score
+  - _grader_raw_input.to_numpy
   - _grader_raw_model.predict
   - _grader_raw_records.append
   - candidate.fit
@@ -52213,8 +52346,12 @@ notebooks:
   - final_model.fit
   - final_model.predict
   - np.allclose
+  - np.argmax
   - np.array
   - np.array_equal
+  - np.asarray
+  - np.isclose
+  - np.round
   - np.unique
   - pd.DataFrame
   - pd.Series
@@ -52225,7 +52362,6 @@ notebooks:
   - probe_predictions.index.equals
   - probe_predictions.to_numpy
   - probe_predictions.unique
-  - raw_grader_input.to_numpy
   - raw_model.fit
   - raw_model.score
   - raw_selected_model.predict
@@ -53881,7 +54017,7 @@ notebooks:
   - scalars.append
 - path: units/19-C12-classical-models/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 650bddc07d69296972fded40e60936732af34941de794d582c5e9c6bd4ee74d9
+  semantic_sha256: 015aab2798904b0459e2a6896a3169cb774a8ed34f74ad707a1aa44024cd9365
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p09.ipynb :: C12-classical-models — Practice p09 :: cell 1'
     heading_path:
@@ -53901,7 +54037,7 @@ notebooks:
   - np.array
 - path: units/19-C12-classical-models/practice/p09_solution.ipynb
   kind: notebook
-  semantic_sha256: 874cf2b58cbae410a954f845066f514c709c1e5381dc06b0aa153caf98f427b8
+  semantic_sha256: 9d4def875de44e7731826a44891cb3fb2f0858b973c61433e8518200c3102a91
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p09_solution.ipynb :: C12-classical-models — Practice p09 — Solution ::
       cell 1'
@@ -53937,10 +54073,13 @@ notebooks:
   declared_problem_ids:
   - C12-p09
   api_tokens:
+  - X_train_p09.astype
+  - X_train_p09.tolist
   - model.decision_function
   - model.fit
   - model.predict
   - np.allclose
+  - np.arange
   - np.array
   - np.array_equal
   - np.asarray
@@ -53949,11 +54088,13 @@ notebooks:
   - np.isfinite
   - np.issubdtype
   - np.unique
+  - np.zeros_like
   - scaler.transform
   - sklearn.pipeline.make_pipeline
   - sklearn.preprocessing.StandardScaler
   - sklearn.svm.SVC
   - svc.support_.astype
+  - y_train_p09.astype
 - path: units/19-C12-classical-models/practice/p10.ipynb
   kind: notebook
   semantic_sha256: 1300e1c21e4e54a6b98c37165bfa4767098b6ddb625484d3a7fe5f2879e9fc8f
@@ -54023,7 +54164,7 @@ notebooks:
   - np.unique
 - path: units/19-C12-classical-models/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: b59efcafef8fc66ed063315f60decef1c866fff1b679f3d7255bb5457f151820
+  semantic_sha256: 3a4761fcbeb23ce91820bb7500d3fc9beadf4b948f6afb2c6eafd84b5951e276
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p11.ipynb :: C12-classical-models — Practice p11 :: cell 1'
     heading_path:
@@ -54043,7 +54184,7 @@ notebooks:
   - np.array
 - path: units/19-C12-classical-models/practice/p11_solution.ipynb
   kind: notebook
-  semantic_sha256: d3c1b9fdef78c0c64857b5d4367a101cd31614e2ad0e84073264639a5cdb4eb9
+  semantic_sha256: 6f7556432b4c7473716f3d1717253f31cc270288370c50051a5bfd31e4f0ad27
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p11_solution.ipynb :: C12-classical-models — Practice p11 — Solution ::
       cell 1'
@@ -54079,6 +54220,8 @@ notebooks:
   declared_problem_ids:
   - C12-p11
   api_tokens:
+  - X_p11.astype
+  - X_p11.tolist
   - candidates.append
   - counts.max
   - local_left.sum
@@ -54090,9 +54233,11 @@ notebooks:
   - np.isfinite
   - np.issubdtype
   - np.unique
+  - np.where
+  - y_p11.astype
 - path: units/19-C12-classical-models/practice/p12.ipynb
   kind: notebook
-  semantic_sha256: 6aaa19ca4b75597a46c287226478b0f8b03bf466759791b689092b0c5af6acc2
+  semantic_sha256: 51460018bb3889c7ed6734370b9d4cb643c418ccc15f6b1c438b2532d97aa2cc
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p12.ipynb :: C12-classical-models — Practice p12 :: cell 1'
     heading_path:
@@ -54115,7 +54260,7 @@ notebooks:
   - rng_p12.normal
 - path: units/19-C12-classical-models/practice/p12_solution.ipynb
   kind: notebook
-  semantic_sha256: 67b8e44e1ebdaa01cba9d5a6c8769c7d55feef82cf25f169c247ff39f6940192
+  semantic_sha256: 30d7327448aea5dc4b72b29ad8371438393ca98c5da0b3530012e4296cad6951
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p12_solution.ipynb :: C12-classical-models — Practice p12 — Solution ::
       cell 1'
@@ -54152,11 +54297,14 @@ notebooks:
   declared_problem_ids:
   - C12-p12
   api_tokens:
+  - X_train_p12.astype
+  - X_train_p12.tolist
   - members.sum
   - model.feature_importances_.astype
   - model.fit
   - model.predict_proba
   - np.allclose
+  - np.arange
   - np.array
   - np.array_equal
   - np.isclose
@@ -54165,12 +54313,15 @@ notebooks:
   - np.random.default_rng
   - np.unique
   - np.vstack
+  - np.where
+  - np.zeros_like
   - rng_p12.normal
   - sklearn.ensemble.RandomForestClassifier
   - tree.predict
+  - y_train_p12.astype
 - path: units/19-C12-classical-models/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: e75be3f23526a064dc4cf4d1e788a1539464973cac32084a272fda56e4ccc400
+  semantic_sha256: 3c7f1be392ec3e4d7399ff510b3cbb1f0ce224bcc36e754b3fa489ce334a6ba3
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p13.ipynb :: C12-classical-models — Practice p13 :: cell 1'
     heading_path:
@@ -54191,7 +54342,7 @@ notebooks:
   - np.array
 - path: units/19-C12-classical-models/practice/p13_solution.ipynb
   kind: notebook
-  semantic_sha256: 2eba59e238ab09941d29a52de1580576355dba83f441173bcc39178eebb6212c
+  semantic_sha256: 77de70eb5629a204132a380cf7dc99b6bf764c5508c18de21c3b10e3a1974da9
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p13_solution.ipynb :: C12-classical-models — Practice p13 — Solution ::
       cell 1'
@@ -54228,6 +54379,8 @@ notebooks:
   declared_problem_ids:
   - C12-p13
   api_tokens:
+  - X_p13.astype
+  - X_p13.tolist
   - initial_centroids.copy
   - labels.copy
   - np.abs
@@ -54241,6 +54394,7 @@ notebooks:
   - np.bincount
   - np.diff
   - np.flatnonzero
+  - np.full
   - np.isfinite
   - np.isscalar
   - np.linalg.norm
@@ -55417,7 +55571,7 @@ notebooks:
   - value.astype
 - path: units/19-C12-classical-models/practice/p30.ipynb
   kind: notebook
-  semantic_sha256: 507fe941bbadf44ede37fe1cd134dd8bf33cd0c13efc80e5da898ab536a39bc1
+  semantic_sha256: a551f69ce04cc55266c58f508efc65472384150b97772cdcfa28844e61a64764
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p30.ipynb :: C12-classical-models — Practice p30 :: cell 1'
     heading_path:
@@ -55438,7 +55592,7 @@ notebooks:
   - np.array
 - path: units/19-C12-classical-models/practice/p30_solution.ipynb
   kind: notebook
-  semantic_sha256: dafa25bcd698a4d3492d2f9de57655e89eae1d44ee911c48f7c0c6b58e7df8c0
+  semantic_sha256: 0c24d25ee3a1bdd64b0cc08e39e2e6028dd31b7da769a8d64235bcf71ffec3f2
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p30_solution.ipynb :: C12-classical-models — Practice p30 — Solution ::
       cell 1'
@@ -55475,6 +55629,8 @@ notebooks:
   declared_problem_ids:
   - C12-p30
   api_tokens:
+  - X_p30.astype
+  - X_p30.tolist
   - initial_centroids.copy
   - itertools.permutations
   - labels.copy
@@ -55490,6 +55646,7 @@ notebooks:
   - np.diff
   - np.empty
   - np.flatnonzero
+  - np.full
   - np.isclose
   - np.isfinite
   - np.isscalar
