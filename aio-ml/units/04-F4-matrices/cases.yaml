@@ -150,7 +150,7 @@ try-its:
     concept: invertibility-via-rank
     minutes: 4
     check: answer
-    answer_format: {case: insensitive, hint: 'One number, without the letter t'}
+    answer_format: {case: insensitive, hint: 'One whole number, without the letter t'}
   f4-try-outer-products:
     concept: outer-products
     minutes: 5

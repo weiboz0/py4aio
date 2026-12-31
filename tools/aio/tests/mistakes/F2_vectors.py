@@ -45,6 +45,10 @@ MISTAKES = {
          "resid_by_hand = np.array([-1.0, 1.0])"),
     ],
     "F2-p06": [
+        ("the function alone loses one row", "P = project_rows(X, u)",
+         "P = project_rows(X, u)\nright_project_rows = project_rows\n\n\ndef project_rows(X, u):\n    result = right_project_rows(X, u)\n    result[1] = 0.0\n    return result"),
+        ("the function alone has one wrong entry", "cos_all = cosine_rows(X, u)",
+         "cos_all = cosine_rows(X, u)\nright_cosine_rows = cosine_rows\n\n\ndef cosine_rows(X, u):\n    result = right_cosine_rows(X, u)\n    result[0] = -result[0]\n    return result"),
         ("the sum runs down the columns", "row_norms = np.sqrt(np.sum(X**2, axis=1))", "row_norms = np.sqrt(np.sum(X**2))"),
         ("the square root of the row norms is forgotten", "row_norms = np.sqrt(np.sum(X**2, axis=1))",
          "row_norms = np.sum(X**2, axis=1)"),
@@ -53,6 +57,10 @@ MISTAKES = {
         ("the residual is taken the wrong way round", "R = X - P", "R = P - X"),
     ],
     "F2-p10": [
+        ("the function alone has a wrong first entry", "euclid_all = euclidean_to_query(X, q)",
+         "euclid_all = euclidean_to_query(X, q)\nright_euclidean_to_query = euclidean_to_query\n\n\ndef euclidean_to_query(X, q):\n    result = right_euclidean_to_query(X, q)\n    result[0] += 1.0\n    return result"),
+        ("the function alone has a wrong first entry, Manhattan", "manhattan_all = manhattan_to_query(X, q)",
+         "manhattan_all = manhattan_to_query(X, q)\nright_manhattan_to_query = manhattan_to_query\n\n\ndef manhattan_to_query(X, q):\n    result = right_manhattan_to_query(X, q)\n    result[0] += 1.0\n    return result"),
         ("the square root is forgotten", "return np.sqrt(np.sum(diffs**2, axis=1))", "return np.sum(diffs**2, axis=1)"),
         ("the absolute value is taken after the sum", "return np.sum(np.abs(diffs), axis=1)", "return np.abs(np.sum(diffs, axis=1))"),
         ("the largest difference stands for the Manhattan distance", "return np.sum(np.abs(diffs), axis=1)",
@@ -75,6 +83,8 @@ MISTAKES = {
         ("a coordinate is read off along the given vector", "t2 = w @ u2", "t2 = w @ v2"),
     ],
     "F2-p16": [
+        ("the function alone turns one row around", "U = unit_rows(X)",
+         "U = unit_rows(X)\nright_unit_rows = unit_rows\n\n\ndef unit_rows(X):\n    result = right_unit_rows(X)\n    result[1] = -result[1]\n    return result"),
         ("the square root is forgotten", "norms = np.sqrt(np.sum(X**2, axis=1))", "norms = np.sum(X**2, axis=1)"),
         ("the sum of the absolute values divides", "norms = np.sqrt(np.sum(X**2, axis=1))", "norms = np.sum(np.abs(X), axis=1)"),
         ("the largest entry divides", "norms = np.sqrt(np.sum(X**2, axis=1))", "norms = np.max(np.abs(X), axis=1)"),
@@ -84,6 +94,8 @@ MISTAKES = {
         ("the deviation from 1 is never taken", "np.sqrt(np.sum(U**2, axis=1)) - 1.0", "np.sqrt(np.sum(U**2, axis=1))"),
     ],
     "F2-p17": [
+        ("the function alone has one wrong entry", "sims = cosine_to_query(X, q)",
+         "sims = cosine_to_query(X, q)\nright_cosine_to_query = cosine_to_query\n\n\ndef cosine_to_query(X, q):\n    result = right_cosine_to_query(X, q)\n    result[1] = 0.0\n    return result"),
         ("the norm of the query is left out", "return dots / (row_norms * q_norm)", "return dots / row_norms"),
         ("the norms of the rows are left out", "return dots / (row_norms * q_norm)", "return dots / q_norm"),
         ("the nearest row to the opposite direction wins", "return int(np.argmax(cosine_to_query(X, q)))",

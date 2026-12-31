@@ -2,6 +2,8 @@
 
 MISTAKES = {
     "F4-p05": [
+        ("the function alone leaves one point at the origin", "turned = apply_map(M, points)",
+         "turned = apply_map(M, points)\nright_apply_map = apply_map\n\n\ndef apply_map(M, points):\n    result = right_apply_map(M, points)\n    result[1] = 0.0\n    return result"),
         ("the matrix is turned over: its columns act as rows", "(M[None, :, :] * points[:, None, :]).sum(axis=2)",
          "(M[None, :, :] * points[:, :, None]).sum(axis=1)"),
         ("the square root of the lengths is forgotten", "lengths_after = np.sqrt((turned * turned).sum(axis=1))",

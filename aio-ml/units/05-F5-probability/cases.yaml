@@ -58,7 +58,16 @@ items:
     - {values: 'np.array([6.35, 0.85, 3.15, 1.65])'}
     rounding: {digits: 8}
   F5-p16: {}
-  F5-p18: {}
+  F5-p18:
+    sets:
+    - rng: 'np.random.default_rng(31)'
+    - rng: 'np.random.default_rng(58)'
+    - rng: 'np.random.default_rng(83)'
+    - rng: 'np.random.default_rng(47)'
+    rounding:
+      cov_ab: {decimals: 1}
+      var_b: {decimals: 1}
+      var_b_shuffled: {decimals: 1}
   F5-p20: {}
   F5-p21:
     sets:

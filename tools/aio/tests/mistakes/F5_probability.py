@@ -89,6 +89,8 @@ MISTAKES = {
         ("the means are not subtracted",
          "np.mean((a_values - np.mean(a_values)) * (b_values - np.mean(b_values)))", "np.mean(a_values * b_values)"),
         ("the standard deviation is taken for the variance", "var_b = np.var(b)", "var_b = np.std(b)"),
+        ("the values are drawn anew, not shuffled", "b_shuffled = b[permutation]",
+         "b_shuffled = b[rng.integers(0, 50_000, 50_000)]"),
     ],
     "F5-p20": [
         ("the two directions change places",
@@ -103,6 +105,8 @@ MISTAKES = {
          "alarm_given_failed_num: int = 21\nalarm_given_failed_den: int = 100"),
     ],
     "F5-p21": [
+        ("a prior of exactly one gives zero", "return p_e_given_h * p_h / evidence",
+         "return p_e_given_h * p_h / evidence if p_h < 1.0 else 0.0"),
         ("the count of the event is the denominator", "return joint_count / given_count",
          "return joint_count / int(np.count_nonzero(event_mask))"),
         ("the count is divided by the full sample size", "return joint_count / given_count",
