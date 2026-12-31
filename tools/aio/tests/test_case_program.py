@@ -1099,7 +1099,7 @@ def test_a_line_too_deep_to_read_is_a_problem_and_no_crash(terms: int) -> None:
     for found in (cp.input_problems(given, editor, []), cp.input_problems(given, editor, replace),
                   cp.forbidden(given, editor, [{"banned": ["for"], "scope": "editor"}])):
         assert [(problem.kind, problem.line) for problem in found] in ([("unreadable", 2)], [("unreadable", None)])
-        assert "too long to read" in found[0].message
+        assert "too long or too deeply nested" in found[0].message
     with pytest.raises(cp.InputError):
         list(cp.evaluate(submission(editor, given), [printed("x")]))
     with pytest.raises(cp.InputError):  # nor when the question is not asked first
@@ -1268,3 +1268,9 @@ def test_a_builtin_that_the_runner_replaced_is_kept(monkeypatch: pytest.MonkeyPa
     sub = submission("import builtins\nx = input()\nbuiltins.input = None\ndef f():\n    return input()\n")
     assert [outcome.text for outcome in grade(sub, printed("x", "input()", "f()"), hooks=Asks()).values()] == [
         '"typed"'] * 3
+
+
+def test_a_long_chain_of_branches_is_refused_in_true_words() -> None:
+    chain = "x = 5\nif x == 0:\n    y = 0\n" + "".join(f"elif x == {n}:\n    y = {n}\n" for n in range(1, 131))
+    problem, = cp.input_problems("", chain, [])
+    assert problem.kind == "unreadable" and "too long or too deeply nested" in problem.message

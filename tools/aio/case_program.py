@@ -171,6 +171,15 @@ the streams, folder and time budget around student code (`guard`), source regist
 seeding, and a look at the globals (`ran`) and values (`observed`). Exceptions in `Hooks.stops` (a
 Stop or a timeout, `KeyboardInterrupt` by default) pass through every function here; outcomes already
 yielded stand. Restoring the process between cases is the driver's work (`process_state.py`).
+
+**Two limits.** They let a student cheat themselves, and no more: like a hash, these checks deter; they are
+not a guard (design 019: "a hash deters casual reading; it is not secrecy").
+
+- An input is compared with its printed value when the program ends. A program that puts the printed values
+  in, computes with them and puts the others back is not found out, nor is one whose input is built from
+  other data of the program.
+- A part's changes to the libraries' modules are undone, but not a patch deep inside a library, or in a
+  class that the parts share.
 """
 
 from __future__ import annotations
@@ -567,8 +576,8 @@ def _parsed(source: str) -> tuple[ast.Module | None, Problem | None]:
             return tree, None
     where = f"Line {line} is" if line else "A line of your code is"
     return None, Problem("unreadable", "code", line, (
-        f"{where} too long to read: it has hundreds of steps inside one another. Split it into shorter "
-        "lines, or use a loop or `sum`."))
+        f"{where} too long or too deeply nested to read: over a hundred steps or branches inside one another. "
+        "Split it into shorter parts, or use a loop, `sum` or a dict."))
 
 
 def _tree(source: str) -> ast.Module | None:
