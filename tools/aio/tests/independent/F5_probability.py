@@ -279,14 +279,18 @@ sd_parcel_a = np.sqrt(var_sorting + var_border + var_border)
 sd_parcel_b = np.sqrt(var_sorting + 2**2 * var_border)
 ''')],
     "f5-try-sampling-simulation": [("opus", '''\
-rng = np.random.default_rng(dice_seed)
-rolls = rng.integers(1, 7, size=(n_rolls, 3))
-p_solo = (2 * rolls.max(axis=1) > rolls.sum(axis=1)).mean()
-'''), ("opus: each die in turn beats the other two", '''\
-rolls = np.random.default_rng(dice_seed).integers(1, 7, size=(n_rolls, 3))
-a, b, c = rolls[:, 0], rolls[:, 1], rolls[:, 2]
+solo = 2 * dice.max(axis=2) > dice.sum(axis=2)
+p_best = solo.mean()
+miss_full = np.abs(solo.mean(axis=1) - p_best).max()
+miss_short = np.abs(solo[:, :short_len].mean(axis=1) - p_best).max()
+'''), ("opus: counts, and each die in turn against the other two", '''\
+a, b, c = dice[:, :, 0], dice[:, :, 1], dice[:, :, 2]
 solo = (a > b + c) | (b > a + c) | (c > a + b)
-p_solo = solo.sum() / n_rolls
+p_best = solo.sum() / (n_studies * study_len)
+full = solo.sum(axis=1) / study_len
+short = solo[:, :short_len].sum(axis=1) / short_len
+miss_full = max(full.max() - p_best, p_best - full.min())
+miss_short = max(short.max() - p_best, p_best - short.min())
 ''')],
     "f5-try-covariance": [("opus: the shortcut", '''\
 together = (tea_sold * ice_sold).mean() - tea_sold.mean() * ice_sold.mean()

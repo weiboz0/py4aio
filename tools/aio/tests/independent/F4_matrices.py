@@ -255,10 +255,11 @@ gap_length = np.sqrt(mix @ kept_gram @ mix)
 '''), ("opus", '''\
 gap_length = np.sqrt(kept_gram[row_a, row_a] - 2 * kept_gram[row_a, row_b] + kept_gram[row_b, row_b])
 ''')],
-    "f4-try-outer-products": [("opus", '''\
-glow = (glow_power * down_part)[:, None] * across_part[None, :]
-clean_photo = glow_photo - glow
-'''), ("opus: a column times a row with @", '''\
-clean_photo = glow_photo - glow_power * (down_part.reshape(-1, 1) @ across_part.reshape(1, -1))
+    "f4-try-outer-products": [("opus: each row is a multiple of the kept one", '''\
+times_kept = kept_col / kept_col[row_at]
+full_table = times_kept[:, None] * kept_row[None, :]
+'''), ("opus: one product, then the shared entry comes out", '''\
+corner = kept_row[col_at]
+full_table = kept_col[:, None] * kept_row / corner
 ''')],
 }
