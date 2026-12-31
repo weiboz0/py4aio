@@ -1029,7 +1029,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 37688a38e7b6a11ced1ce72819041929c31e77293336d0f8a59e347d07f94981
+  semantic_sha256: 4d3ca036509baa8868f695d0ef04bb9d90eda5162503751d75560a77ac1b6e8b
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -3644,7 +3644,7 @@ notebooks:
   - wrong.mean
 - path: units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb
   kind: notebook
-  semantic_sha256: 4ea5a3a8410de521e2a917486778753dad10c53af6e2ecca5468bca38c7e67e2
+  semantic_sha256: f56831649a6b46ab562ca6185b123320b6a80bd8f8da3d07b4829f254a1a43e2
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
       Random Numbers and Plotting :: cell 1'
@@ -25506,7 +25506,7 @@ notebooks:
   api_tokens: []
 - path: units/09-C4-classical-ml-practice/lesson-solutions.ipynb
   kind: notebook
-  semantic_sha256: 67f3cbc85a3e2aec4712cf92da589cd10266f53b9a85031ea455abdd61cb54df
+  semantic_sha256: d350c3056302bb25dafe7bd24a6b2ff8df46b752f58dea3f20233d7cade4eaae
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions :: cell
       1'
@@ -25651,8 +25651,8 @@ notebooks:
   - part_rng.normal
   - pd.DataFrame
   - pd.read_csv
-  - pump_pipe.fit
-  - pump_pipe.predict
+  - pump_model.fit
+  - pump_model.predict
   - sklearn.model_selection.cross_val_score
   - sklearn.neighbors.KNeighborsClassifier
   - sklearn.pipeline.Pipeline
@@ -26312,7 +26312,7 @@ notebooks:
   - votes.mean
 - path: units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb
   kind: notebook
-  semantic_sha256: c3430049f1af19173ca24a32af7af6174d7e074017da72d864f36e1d44d0f32a
+  semantic_sha256: 8ec3f58307cc7dd5ca305b6bb3e64a1fdf647f4bc1494664831723080ed57c6a
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
       3: Pipelines and Honest Validation :: cell 1'

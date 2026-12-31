@@ -127,6 +127,7 @@ items:
     require:
     - 'np.any(readings == limits[-1])'
     - 'np.all(np.diff(limits) > 0)'
+try-its-complete: true
 try-its:
   f1-try-numpy-arrays:
     concept: numpy-arrays
@@ -234,6 +235,19 @@ try-its:
     - {dice_seed: '203', n_first: '6', n_second: '14'}
     - {dice_seed: '88', n_first: '1', n_second: '11'}
     - {dice_seed: '315', n_first: '8', n_second: '8'}
+  f1-try-matplotlib-basics:
+    concept: matplotlib-basics
+    minutes: 5
+    form: program
+    answers:
+    - {what: 'the line plot, with its points joined', place: part, observe: '[(line.get_linestyle() != "None", np.asarray(line.get_xydata())) for ax in day_fig.axes for line in ax.lines]', under: substituted}
+    - {what: the scatter plot, place: part, observe: '[np.asarray(points.get_offsets()) for ax in day_fig.axes for points in ax.collections]', under: substituted}
+    - {what: the title, place: part, observe: '[ax.get_title() for ax in day_fig.axes] == ["Forecast and measurements"]', under: substituted, predicate: true}
+    - {what: the labels of the two axes, place: part, observe: '[(ax.get_xlabel(), ax.get_ylabel()) for ax in day_fig.axes] == [("hour", "temperature (C)")]', under: substituted, predicate: true}
+    - {what: 'the legend, with each name at its own plot', place: part, observe: '[sorted((text.get_text(), type(handle).__name__) for text, handle in zip(legend.get_texts(), legend.legend_handles)) for ax in day_fig.axes for legend in [ax.get_legend()] if legend is not None] == [[("forecast", "Line2D"), ("measured", "PathCollection")]]', under: substituted, predicate: true}
+    sets:
+    - {forecast_hour: 'np.array([0, 2, 4, 6, 8, 10])', forecast_temp: 'np.array([5.0, 4.5, 8.0, 11.5, 14.0, 13.0])', measured_hour: 'np.array([1.0, 3.5, 7.0, 9.0])', measured_temp: 'np.array([4.0, 7.5, 13.5, 14.5])'}
+    - {forecast_hour: 'np.array([1, 5, 9, 13])', forecast_temp: 'np.array([15.0, 18.5, 24.0, 22.0])', measured_hour: 'np.array([2.5, 6.0, 8.5, 12.5])', measured_temp: 'np.array([16.5, 19.0, 23.5, 21.5])'}
   f1-try-seaborn-programming:
     concept: seaborn-programming
     minutes: 3

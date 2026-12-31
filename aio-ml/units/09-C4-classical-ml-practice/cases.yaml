@@ -159,6 +159,7 @@ try-its:
     minutes: 5
     form: program
     answers:
+    - {what: 'pump_model, one object that takes raw rows', place: part, observe: pump_model.predict(pump_query), under: substituted, enumerable: true}
     - {what: pump_labels, place: part, observe: pump_labels, under: substituted, enumerable: true, container: array}
     sets:
     - {pump_train: 'np.array([[0.26, 999.0], [0.26, 86.0], [0.32, 89.0], [0.39, 77.0], [0.35, 64.0], [0.36, 70.0], [0.35, 72.0], [0.32, 53.0]])', pump_state: 'np.array([0, 1, 0, 0, 0, 1, 1, 0])', pump_query: 'np.array([[0.26, 85.0], [0.35, 72.0], [0.31, 68.0], [0.23, 82.0], [0.39, 63.0]])'}
