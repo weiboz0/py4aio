@@ -12035,7 +12035,7 @@ notebooks:
   - rates.max
 - path: units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb
   kind: notebook
-  semantic_sha256: 63b2fd2943a1469382a5ce0959a547de5212eb73e36a67c201745a87b1e566de
+  semantic_sha256: 57a4521e29631e53d650dfaf749e7391bf7e85cbd193c7d57932614c887c44c5
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
       2: The Chain Rule, tanh, and Sums of Squares :: cell 1'
@@ -13102,7 +13102,7 @@ notebooks:
   - np.isclose
 - path: units/03-F3-multivar-calculus/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 8e1a68eee3dbd24528034aafe91ff228cc925db425ea0b1ad0eb8efa996a56a9
+  semantic_sha256: 05762102bb501109a5bd03c10707be91cf9bdb802854132817c26c01647f75e0
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p13.ipynb :: F3-multivar-calculus — Practice p13 :: cell 1'
     heading_path:
@@ -13796,7 +13796,7 @@ notebooks:
   api_tokens: []
 - path: units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb
   kind: notebook
-  semantic_sha256: 8819d4334603e2f4bbc08b63ad3aae967c8fdefc7d050fe6f7f057733cde5ff1
+  semantic_sha256: e01236531b678db3b764759c55bdec07e63b0dcbff0ddea05ec8c3848c8b4953
   anchors:
   - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps :: cell 1'
     heading_path:
@@ -15135,7 +15135,7 @@ notebooks:
   - np.array
 - path: units/04-F4-matrices/practice/p09_solution.ipynb
   kind: notebook
-  semantic_sha256: 709a4a58ca2ddd58eb5c1c933f8ea92a6198d147fa4ef3b2c6109e44b2103661
+  semantic_sha256: 91547e3e4a76a867ffadcf19d83c1787342b394f4840a33e4331f61c35e2a894
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p09_solution.ipynb :: F4-matrices — Practice p09 — Solution :: cell 1'
     heading_path:
@@ -16228,7 +16228,7 @@ notebooks:
   api_tokens: []
 - path: units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb
   kind: notebook
-  semantic_sha256: cdc2432331c03d8f2090e3efa4d1056b368fa93738e4c3d211c5c3dffbc6bf09
+  semantic_sha256: bebfb5981b79b48cae004c249e334ebee6130f8ac81fa1f923c254e0bed4158f
   anchors:
   - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
       Variables and Expectation :: cell 1'
@@ -18875,7 +18875,7 @@ notebooks:
   - np.isclose
 - path: units/05-F5-probability/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: c4f7794fba5c435607a09256dd71d03910d33c38aa35164ca0e61875f1f64d06
+  semantic_sha256: 93548ec86598e0a3ba81ac7588ca040cb8c390b81575d3887d56feb95904c412
   anchors:
   - anchor: 'units/05-F5-probability/practice/p24.ipynb :: F5-probability — Practice p24 :: cell 1'
     heading_path:
@@ -18901,6 +18901,7 @@ notebooks:
   - F5-p24
   api_tokens:
   - _check_rng.binomial
+  - _check_rng.random
   - bernoulli_draws.sum
   - np.abs
   - np.all
@@ -18909,13 +18910,12 @@ notebooks:
   - np.isclose
   - np.isfinite
   - np.issubdtype
-  - np.linspace
   - np.random.default_rng
   - rng.binomial
   - success_counts.sum
 - path: units/05-F5-probability/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 4a4cf58b52b1bb58724bba00d6f164099ba937506f580f9291375e07fc4da45d
+  semantic_sha256: bdc4ada1477689466c041c0a07d164891bdd7d8782798ce7fdc09a66e3779774
   anchors:
   - anchor: 'units/05-F5-probability/practice/p24_solution.ipynb :: F5-probability — Practice p24 — Solution :: cell 1'
     heading_path:
@@ -18957,6 +18957,7 @@ notebooks:
   - F5-p24
   api_tokens:
   - _check_rng.binomial
+  - _check_rng.random
   - _expected_draws.sum
   - _reference_rng.binomial
   - bernoulli_draws.sum
@@ -18969,7 +18970,6 @@ notebooks:
   - np.isclose
   - np.isfinite
   - np.issubdtype
-  - np.linspace
   - np.random.default_rng
   - rng.binomial
   - success_counts.sum
