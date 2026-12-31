@@ -14,7 +14,7 @@ from test_site_outputs import repo, run, text  # noqa: F401 - `repo` is a fixtur
 from tryit_fixture import ANSWER, CODE, MD, TryItBook, cell, tryit, write_cells
 
 from tools.aio.audit_curriculum import notebook_record
-from tools.aio.checks.api_comments import book_sequence
+from tools.aio.checks.api_comments import analyze, book_sequence
 from tools.aio.checks.coverage import check_coverage
 from tools.aio.checks.hygiene import check_hygiene
 from tools.aio.checks.overlap import check_overlap
@@ -175,6 +175,16 @@ def test_api_comments_reads_the_solutions(book) -> None:
     root = book.write().root
     kinds = {ref.path.name: ref.kind for ref in book_sequence(root, "aio-ml", root.parent, True)}
     assert kinds["lesson-solutions.ipynb"] == "solution" and kinds["01-first.ipynb"] == "lesson"
+
+
+@pytest.mark.parametrize(("name", "read"), [("s2", True), ("s4", False), ("a2", True)])
+def test_api_comments_leaves_out_only_verify_cells(book, name, read) -> None:
+    """No student sees a verify cell. A solution is still read, and a `verify` tag anywhere else frees nothing."""
+    book.find(name)["source"] += "\nnp.fft.fftshift(np.zeros(4))"
+    if name == "a2":
+        book.find(name)["metadata"]["tags"] = ["verify"]
+    root = book.write().root
+    assert any("fftshift" in site.callee for site in analyze(root).sites) == read
 
 
 # --- the material inventory ----------------------------------------------------------------------------------

@@ -13,6 +13,9 @@ non-baseline callee. Four rules apply to non-harness code:
    outside the ladder. In a mock statement, `# Checks:` marks only paper-provided cells, which
    also appear byte-identically as code cells of the matching solution.
 
+A `verify` cell of `lesson-solutions.ipynb`, which proves a Try-it's short answer, is not read: no
+student sees it, so it neither needs a comment nor is anything's first use.
+
 Book 2 is scanned after its dependencies (Book 1), so a callee Book 1 explains is not new in
 Book 2. Cell indices in messages and waivers are 0-based (`nb.cells[i]`).
 
@@ -748,6 +751,9 @@ class _Scanner:
             return ""
 
         for index in sorted(parsed):
+            if ref.path.name == "lesson-solutions.ipynb" and "verify" in cells[index].get("metadata", {}).get(
+                    "tags", []):
+                continue
             source, tree = parsed[index]
             comments = cell_comments(source)
             self._check_markers(ref, index, source, comments)
