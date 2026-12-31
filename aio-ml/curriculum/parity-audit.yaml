@@ -1078,14 +1078,14 @@ units:
     - {what: u1, place: part, observe: 'abs(np.dot(u1, u1) - 1) < 1e-9 and abs(u1[0] * v1[1] - u1[1] * v1[0]) <
         1e-9 and np.dot(u1, v1) > 0', under: printed, predicate: true}
     - {what: u2, place: part, observe: 'abs(np.dot(u2, u2) - 1) < 1e-9 and abs(np.dot(u1, u2)) < 1e-9 and np.dot(u2,
-        v2) > 0', under: printed, predicate: true}
+        v2) > 0', under: printed, predicate: true, survives: {u1.zeros: The part on `u1` rejects it.}}
     - {what: the numerical check of the three orthonormality conditions, place: checklist}
     - {what: why step 2 guarantees that the pair is orthogonal, place: checklist}
     - {what: '`t1` and `t2`, which rebuild `w`', place: part, observe: 'abs(np.multiply(t1, u1) + np.multiply(t2,
         u2) - w).max() < 1e-9', under: printed, predicate: true}
     - {what: the check that the two pieces rebuild `w` exactly, place: checklist}
     reviewed: 288038721211fcb0
-    review_digest: f61cf302784b6efd
+    review_digest: 338b65953c5df0c6
   - id: F2-p19
     fingerprint: 781e6a9b78680387
     kind: code
@@ -1172,14 +1172,17 @@ units:
         v2) > 0 and abs(np.multiply(np.dot(v2, u1), u1) + np.multiply(np.dot(v2, u2), u2) - v2).max() < 1e-9', under: printed,
       predicate: true}
     - {what: u3, place: part, observe: 'abs(np.dot(u3, u3) - 1) < 1e-9 and abs(np.dot(u3, u1)) < 1e-9 and abs(np.dot(u3,
-        u2)) < 1e-9 and np.dot(u3, v3) > 0', under: printed, predicate: true}
+        u2)) < 1e-9 and np.dot(u3, v3) > 0', under: printed, predicate: true, survives: {u1.zeros: The part on `u1`
+          rejects it., u1.ones: The part on `u1` rejects it., u1.shifted: The part on `u1` rejects it., u2.zeros: The
+          part on `u2` rejects it., u2.ones: The part on `u2` rejects it., u2.shifted: The part on `u2` rejects
+          it.}}
     - {what: the numerical check of all six orthonormality conditions, place: checklist}
     - {what: why $r_3$ is orthogonal to both earlier axes, place: checklist}
     - {what: '`t1`, `t2` and `t3`, which rebuild `w`', place: part, observe: 'abs(np.multiply(t1, u1) + np.multiply(t2,
         u2) + np.multiply(t3, u3) - w).max() < 1e-9', under: printed, predicate: true}
     - {what: the check that the three pieces rebuild `w`, place: checklist}
     reviewed: ceb979c04944f177
-    review_digest: 8f4f4af236a8bbc7
+    review_digest: 0922fe74ffd5162a
 - unit: F3-multivar-calculus
   concepts:
   - concept: partial-derivatives
@@ -1561,7 +1564,13 @@ units:
     - {what: 'the coordinate grids `xx` and `yy` built by broadcasting, with no loop', place: checklist}
     - {what: 'flat_point, any tied grid point', place: part, observe: 'np.isclose(xs, flat_point[0]).any() and np.isclose(ys,
         flat_point[1]).any() and all(np.subtract(g_grad_norm(*np.reshape(flat_point, (2, 1))), g_grad_norm(xs, np.full_like(xs,
-        height))).max() < 1e-9 for height in ys)', under: printed, predicate: true, invariant: true}
+        height))).max() < 1e-9 for height in ys)', under: printed, predicate: true, invariant: true, survives: {
+        g_grad_norm.first-argument: 'The part tests the point against the student''s own function, and the part
+          on `g_grad_norm` rejects a wrong one.', g_grad_norm.ones: 'The part tests the point against the student''s
+          own function, and the part on `g_grad_norm` rejects a wrong one.', g_grad_norm.shifted: 'The part tests
+          the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong one.', g_grad_norm.zeros: 'The
+          part tests the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong
+          one.'}}
     - {what: steep_norm, place: part, observe: 'all(np.subtract(g_grad_norm(xs, np.full_like(xs, height)), steep_norm).max()
         < 1e-9 for height in ys) and any(np.isclose(g_grad_norm(xs, np.full_like(xs, height)), steep_norm, rtol=0,
         atol=1e-9).any() for height in ys)', under: printed, predicate: true, scalar: true}
@@ -1571,7 +1580,7 @@ units:
     - {banned: [np.meshgrid], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [g_grad_norm]}}
     reviewed: 009686bc116e7624
-    review_digest: 5878d5c0954922fc
+    review_digest: 77a1ee758249ed53
 - unit: F4-matrices
   concepts:
   - concept: matrices-as-linear-maps
@@ -1909,14 +1918,14 @@ units:
         statement prints this relation, i < j included, and its own line after `W` makes the dependent row. The
         part tests the relation for the student''s own pair.'}
     - {what: dependence_gap, place: part, observe: 0 <= dependence_gap < 1e-9, under: substituted, predicate: true,
-      scalar: true}
+      scalar: true, survives: {dependence_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
     - {what: (d) what (c) certifies about the independence of the rows, place: checklist}
     - {what: '`dependence_gap` is computed from the two rows and `alpha`, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
         functions: [gram]}}
     reviewed: 9584d17a5e4354eb
-    review_digest: 8dc290eb6c7b6e66
+    review_digest: 07ca086e21156b8e
   - id: F4-p15
     fingerprint: 06c92fa3567d24a0
     kind: code
@@ -2268,28 +2277,33 @@ units:
     - {what: x, place: part, observe: 'np.shape(x) == (500_000,) and np.array_equal(np.unique(x), np.arange(6) +
         1) and np.ptp([np.equal(x, k).mean() for k in np.arange(6) + 1]) < 0.01', under: printed, predicate: true,
       invariant: true, property: 'The part tests only what the statement says of the draw: its shape, its values
-        and that they are equally likely. Half a million random draws cannot be guessed, and any fair sample passes.'}
+        and that they are equally likely. Half a million random draws cannot be guessed, and any fair sample passes.',
+      survives: {x.reversed: The order of these draws is free.}}
     - {what: y, place: part, observe: 'np.shape(y) == (500_000,) and set(np.unique(y).tolist()) == {0, 2, 5} and
         np.ptp([np.equal(y, k).mean() for k in {0, 2, 5}]) < 0.01', under: printed, predicate: true, invariant: true,
       property: 'The part tests only what the statement says of the draw: its shape, its values and that they are
-        equally likely. Half a million random draws cannot be guessed, and any fair sample passes.'}
+        equally likely. Half a million random draws cannot be guessed, and any fair sample passes.', survives: {
+        y.reversed: The order of these draws is free.}}
     - {what: var_x, place: part, observe: 'abs(var_x - (np.subtract(x, np.mean(x))**2).mean()) < 1e-3', under: printed,
       predicate: true, scalar: true, property: 'The part ties the variance to the student''s own 500,000 draws by
-        its definition. It gives no draw away, and a wrong sample has a variance that passes too.'}
+        its definition. It gives no draw away, and a wrong sample has a variance that passes too.', survives: {
+        x.reversed: The order of these draws is free., x.shifted: The part on `x` rejects it.}}
     - {what: var_y, place: part, observe: 'abs(var_y - (np.subtract(y, np.mean(y))**2).mean()) < 1e-3', under: printed,
       predicate: true, scalar: true, property: 'The part ties the variance to the student''s own 500,000 draws by
-        its definition. It gives no draw away, and a wrong sample has a variance that passes too.'}
+        its definition. It gives no draw away, and a wrong sample has a variance that passes too.', survives: {
+        y.reversed: The order of these draws is free., y.shifted: The part on `y` rejects it.}}
     - {what: var_sum, place: part, observe: 'abs(var_sum - ((np.subtract(x, np.mean(x)) + np.subtract(y, np.mean(y)))**2).mean())
         < 1e-3', under: printed, predicate: true, scalar: true, property: 'The part ties the variance to the student''s
         own 500,000 draws by its definition. It gives no draw away, and a wrong sample has a variance that passes
-        too.'}
+        too.', survives: {x.reversed: The order of these draws is free., x.shifted: The part on `x` rejects it.,
+        y.reversed: The order of these draws is free., y.shifted: The part on `y` rejects it.}}
     - {what: additivity_gap, place: part, observe: abs(additivity_gap - abs(var_sum - (var_x + var_y))) < 1e-9 and
         additivity_gap < 0.05, under: printed, predicate: true, scalar: true}
     - {what: 'one sentence on why the gap should be small, naming the property of `x` and `y`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, rng.choice], scope: editor}
     reviewed: d5cfeea4656585f7
-    review_digest: 6ed97b2ca1b864b0
+    review_digest: ded889b85818191a
   - id: F5-p09
     fingerprint: 152dc719df27f488
     kind: code
@@ -2308,17 +2322,19 @@ units:
     - {what: sums, place: part, observe: 'np.shape(sums) == (100_000,) and np.min(sums) >= 0 and np.max(sums) <=
         40 and abs(2 * np.mean(sums) - 40) < 0.2 and abs(4 * np.var(sums) - 40) < 1', under: printed, predicate: true,
       invariant: true, property: 'The part tests the shape, the range, the center and the spread that 40 fair flips
-        must have. The 100,000 sums cannot be guessed, and any fair sample passes.'}
+        must have. The 100,000 sums cannot be guessed, and any fair sample passes.', survives: {sums.reversed: The
+          order of these draws is free.}}
     - {what: z, place: part, observe: 'abs(np.multiply(z, np.std(sums)) + np.mean(sums) - sums).max() < 1e-6', under: printed,
       predicate: true, invariant: true, property: 'The statement prints the formula that ties `z` to `sums`, and
-        the 100,000 sums are the student''s own.'}
+        the 100,000 sums are the student''s own.', survives: {sums.ones: The part on `sums` rejects it., sums.shifted: The
+          part on `sums` rejects it., sums.zeros: The part on `sums` rejects it.}}
     - {what: inside_1sd, place: checklist, presence: {name: inside_1sd, kind: number}}
     - {what: inside_2sd, place: checklist, presence: {name: inside_2sd, kind: number}}
     - {what: the 30-bin histogram of `z` with a title and axis labels, place: checklist}
     - {what: one sentence comparing both fractions with the Gaussian facts, place: checklist}
     - {what: 'no loop to create `sums` (the ban covers one step only, so it has no scope to scan)', place: checklist}
     reviewed: 152dc719df27f488
-    review_digest: 03019103d2a0a3c7
+    review_digest: 670efa57fd093301
   - id: F5-p10
     fingerprint: afc2dcf918f0af30
     kind: code
@@ -2342,16 +2358,19 @@ units:
     - {what: w, place: part, observe: 'w[::2500]', under: printed, combinations: 1000000000000000000000000000000}
     - {what: q, place: part, observe: 'q[::2500]', under: printed, combinations: 1000000000000000000000000000000}
     - {what: cov_uw, place: part, observe: 'abs(cov_uw - my_cov(np.asarray(u), np.asarray(w))) < 1e-9', under: printed,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {u.shifted: The part on `u` rejects it., w.shifted: The part on `w`
+          rejects it.}}
     - {what: cov_uq, place: part, observe: 'abs(cov_uq - my_cov(np.asarray(u), np.asarray(q))) < 1e-9', under: printed,
-      predicate: true, scalar: true}
-    - {what: shortcut_gap, place: part, observe: 0 <= shortcut_gap < 1e-9, under: printed, predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {q.shifted: The part on `q` rejects it., u.shifted: The part on `u`
+          rejects it.}}
+    - {what: shortcut_gap, place: part, observe: 0 <= shortcut_gap < 1e-9, under: printed, predicate: true, scalar: true,
+      survives: {shortcut_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
     - {what: '`shortcut_gap` is computed from the two functions, not typed in', place: checklist}
     - {what: one sentence on the sign and size of both covariances and why, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.cov, np.corrcoef], scope: {functions: [my_cov, my_cov_shortcut]}}
     reviewed: afc2dcf918f0af30
-    review_digest: 77031ffba5fcab22
+    review_digest: fbd862f01bbc986d
   - id: F5-p11
     fingerprint: 19498ebb3432dca5
     kind: proof
@@ -2480,18 +2499,21 @@ units:
     - {what: drinks, place: part, observe: 'drinks[::50]', under: printed}
     - {what: pastries, place: part, observe: 'pastries[::50]', under: printed, combinations: 10000000000000000000000000000000000000000}
     - {what: my_cov on ten stretches of the data, place: part, observe: 'np.array([my_cov(np.asarray(temp)[k:k +
-        50], np.asarray(pastries)[k:k + 50]) for k in range(0, 500, 50)])', under: printed}
+        50], np.asarray(pastries)[k:k + 50]) for k in range(0, 500, 50)])', under: printed, survives: {pastries.shifted: The
+          part on `pastries` rejects it., temp.shifted: The part on `temp` rejects it.}}
     - {what: cov_dt, place: part, observe: 'abs(cov_dt - my_cov(np.asarray(temp), np.asarray(drinks))) < 1e-6',
-      under: printed, predicate: true, scalar: true}
+      under: printed, predicate: true, scalar: true, survives: {drinks.shifted: The part on `drinks` rejects it.,
+        temp.shifted: The part on `temp` rejects it.}}
     - {what: cov_pt, place: part, observe: 'abs(cov_pt - my_cov(np.asarray(temp), np.asarray(pastries))) < 1e-6',
-      under: printed, predicate: true, scalar: true}
+      under: printed, predicate: true, scalar: true, survives: {pastries.shifted: The part on `pastries` rejects
+          it., temp.shifted: The part on `temp` rejects it.}}
     - {what: (b) which pair behaves as independent and which not, place: checklist}
     - {what: (b) what the sign says about hot-drink sales, place: checklist}
     - {what: (b) one caution about magnitudes across variables with different units, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.cov], scope: {functions: [my_cov]}}
     reviewed: e77fdbeb8e259861
-    review_digest: 1cecb48226d397e6
+    review_digest: db2c6968a565dc35
   - id: F5-p17
     fingerprint: 59b0dc6c04760138
     kind: code
@@ -2537,15 +2559,20 @@ units:
     - {what: a, place: part, observe: 'a[::1250]', under: printed, combinations: 10000000000000000000000000000000000000000}
     - {what: b, place: part, observe: 'b[::1250]', under: printed}
     - {what: cov_ab, place: part, observe: 'abs(cov_ab - np.mean(np.subtract(a, np.mean(a)) * np.subtract(b, np.mean(b))))
-        < 0.01', under: printed, predicate: true, scalar: true}
+        < 0.01', under: printed, predicate: true, scalar: true, survives: {a.shifted: The part on `a` rejects it.,
+        b.shifted: The part on `b` rejects it.}}
     - {what: b_shuffled, place: part, observe: 'np.array_equal(np.sort(b_shuffled), np.sort(b)) and not np.array_equal(b_shuffled,
-        b)', under: printed, predicate: true, invariant: true}
+        b)', under: printed, predicate: true, invariant: true, survives: {b.reversed: The part on `b` rejects it.,
+        b_shuffled.reversed: The order of these draws is free.}}
     - {what: cov_ab_shuffled, place: part, observe: 'abs(cov_ab_shuffled - np.mean(np.subtract(a, np.mean(a)) *
-        np.subtract(b_shuffled, np.mean(b_shuffled)))) < 0.01', under: printed, predicate: true, scalar: true}
+        np.subtract(b_shuffled, np.mean(b_shuffled)))) < 0.01', under: printed, predicate: true, scalar: true, survives: {
+        a.shifted: The part on `a` rejects it., b_shuffled.shifted: The part on `b_shuffled` rejects it.}}
     - {what: var_b, place: part, observe: 'abs(var_b - np.mean(np.subtract(b, np.mean(b))**2)) < 0.01', under: printed,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {b.reversed: The part on `b` rejects it., b.shifted: The part on
+          `b` rejects it.}}
     - {what: var_b_shuffled, place: part, observe: 'abs(var_b_shuffled - np.mean(np.subtract(b_shuffled, np.mean(b_shuffled))**2))
-        < 0.01', under: printed, predicate: true, scalar: true}
+        < 0.01', under: printed, predicate: true, scalar: true, survives: {b_shuffled.reversed: The order of these
+          draws is free., b_shuffled.shifted: The part on `b_shuffled` rejects it.}}
     - {what: (d) why (b) collapses while (c) shows identical variances, place: checklist}
     - {what: '(d) the general principle: what covariance measures that variance cannot', place: checklist}
     - {what: (d) the prediction made without running, place: checklist}
@@ -2553,7 +2580,7 @@ units:
     - {what: 'a definition-based covariance, with no `np.cov` and no loop (the ban covers (a) only, so it has no
         scope to scan)', place: checklist}
     reviewed: 26787b870b8e38e7
-    review_digest: 350e23084bfcf10d
+    review_digest: e55cf240c3be406a
   - id: F5-p19
     fingerprint: 6ec8779a398f2ba1
     kind: proof
