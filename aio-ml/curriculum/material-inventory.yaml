@@ -25509,7 +25509,7 @@ notebooks:
   api_tokens: []
 - path: units/09-C4-classical-ml-practice/lesson-solutions.ipynb
   kind: notebook
-  semantic_sha256: d350c3056302bb25dafe7bd24a6b2ff8df46b752f58dea3f20233d7cade4eaae
+  semantic_sha256: fb016fdf82134aa1abce50579ce1ba0679671ae831d9dfa0663bdbc3fae87c11
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions :: cell
       1'
