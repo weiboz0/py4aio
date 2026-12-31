@@ -182,6 +182,8 @@ try-its:
     answers:
     - {what: clock_fixed, place: part, observe: clock_fixed, under: substituted, container: array}
     - {what: fair_times, place: part, observe: fair_times, under: substituted, container: array}
+    discloses:
+      'literal 60.5': A lap time in this set's input. The solution's assert has the same number, for another table.
     sets:
     - {lap_times: 'np.array([[55.5, 58.0], [62.0, 60.5]])', clock_fix: 'np.array([1.5, -2.0])', lap_fix: 'np.array([3.0, 0.5])'}
     - {lap_times: 'np.array([[71.0, 69.5, 74.0], [66.5, 68.0, 70.5], [59.0, 63.5, 61.0]])', clock_fix: 'np.array([-0.5, 1.0, 2.5])', lap_fix: 'np.array([2.0, -1.5, 0.75])'}
@@ -245,6 +247,8 @@ try-its:
     - {what: the title, place: part, observe: '[ax.get_title() for ax in day_fig.axes] == ["Forecast and measurements"]', under: substituted, predicate: true}
     - {what: the labels of the two axes, place: part, observe: '[(ax.get_xlabel(), ax.get_ylabel()) for ax in day_fig.axes] == [("hour", "temperature (C)")]', under: substituted, predicate: true}
     - {what: 'the legend, with each name at its own plot', place: part, observe: '[sorted((text.get_text(), type(handle).__name__) for text, handle in zip(legend.get_texts(), legend.legend_handles)) for ax in day_fig.axes for legend in [ax.get_legend()] if legend is not None] == [[("forecast", "Line2D"), ("measured", "PathCollection")]]', under: substituted, predicate: true}
+    discloses:
+      'expression `day_fig.axes`': It says where the check finds the plots, and not which data needs which.
     sets:
     - {forecast_hour: 'np.array([0, 2, 4, 6, 8, 10])', forecast_temp: 'np.array([5.0, 4.5, 8.0, 11.5, 14.0, 13.0])', measured_hour: 'np.array([1.0, 3.5, 7.0, 9.0])', measured_temp: 'np.array([4.0, 7.5, 13.5, 14.5])'}
     - {forecast_hour: 'np.array([1, 5, 9, 13])', forecast_temp: 'np.array([15.0, 18.5, 24.0, 22.0])', measured_hour: 'np.array([2.5, 6.0, 8.5, 12.5])', measured_temp: 'np.array([16.5, 19.0, 23.5, 21.5])'}

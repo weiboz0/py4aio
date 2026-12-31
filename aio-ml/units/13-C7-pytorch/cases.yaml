@@ -25,6 +25,9 @@ try-its:
       predicate: true
     - {what: night_cost, place: part, observe: night_cost, under: substituted, scalar: true}
     - {what: night_rides, place: part, observe: night_rides, under: substituted, enumerable: true}
+    discloses:
+      'literal 12.5': A length of a ride in this set. In the solution's text it is the price of a ride, for other numbers.
+      'expression `NightFare(base_price, night_extra)`': The statement asks for this object in words. The task is which method to replace.
     sets:
     - {base_price: '2.75', night_extra: '0.6', night_trips: '[3.2, 8.5, 1.4, 5.0]'}
     - {base_price: '4.2', night_extra: '2.35', night_trips: '[12.5, 0.8]'}

@@ -50,6 +50,9 @@ The notebook stores no outputs. No bundle, page or student edition may hold anyt
   `part`: a Try-it is right or wrong, with nothing to tick. The same code checks both. In `unreachable`
   the solution's code cell is number 1. Its wrong answers stand in the unit's `mistakes` file, and
   solutions by other hands in its `independent` file, under the Try-it's id.
+  What a program entry holds ships with the page, and its solution never does, so an `observe` or a set may
+  hold nothing that is in the solution and not in the statement, as for a Set B item. `discloses` is a
+  mapping from such a finding, as `cases-check` words it, to the reason why it gives nothing away.
 - A **short answer** has `check: answer` and `answer_format`: `case` (`sensitive` or `insensitive`) and a
   `hint` that gives the form and not the answer. There are no aliases: the question has one accepted form.
 
@@ -115,7 +118,7 @@ COMMON_KEYS = {"concept", "minutes"}
 ANSWER_KEYS = COMMON_KEYS | {"check", "answer_format"}
 CONTRACT_KEYS = ("form", "answers", "forbid", "note", "single_set")  # as in an audit row
 CASE_KEYS = ("sets", "rounding", "setup", "require", "unreachable")  # as in an item's cases
-PROGRAM_KEYS = COMMON_KEYS | {*CONTRACT_KEYS, *CASE_KEYS}
+PROGRAM_KEYS = COMMON_KEYS | {*CONTRACT_KEYS, *CASE_KEYS, "discloses"}
 # The labels of the header that every aio-dl notebook opens with.
 HEADER_LABELS = ("**Program layer:**", "**Compute:**", "**Remediation")
 
@@ -553,7 +556,27 @@ def static_errors(tryit: TryIt) -> list[str]:
         return errors
     if tryit.kind == SHORT:
         return answer_errors(tryit)
-    return program_errors(tryit) or contract_errors(tryit)
+    return program_errors(tryit) or contract_errors(tryit) or disclosure_errors(tryit)
+
+
+def disclosure_errors(tryit: TryIt) -> list[str]:
+    """What the page would get that only the solution shows, unless `discloses` has a reason for it."""
+    from tools.aio import site_cases  # it imports the cases, which import this module
+
+    entry = tryit.entry or {}
+    place = tryit.folder / tryit.part
+    try:
+        found = site_cases.Cased(tryit.id, "", grading_row(tryit), {key: entry[key] for key in CASE_KEYS if key in entry},
+                                 place, place, tryit.folder, cells_of(tryit)).disclosed()
+    except site_cases.CasesNotUsable:
+        return []  # its entry is wrong in another way, which the cases' own check says
+    reasons = entry.get("discloses", {})
+    if not isinstance(reasons, dict) or not all(audit._text(reason) for reason in reasons.values()):
+        return ["`discloses` gives each finding a reason: `{<finding>: <reason>}`"]
+    held = {what for _where, what in found}
+    return [f"`{where}` holds {what}, which is in the solution and not in the statement; change it, or give the "
+            "reason under `discloses`" for where, what in dict.fromkeys(found) if what not in reasons] + [
+        f"`discloses` has {what!r}, which was not found" for what in reasons if what not in held]
 
 
 def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: str | None = None,

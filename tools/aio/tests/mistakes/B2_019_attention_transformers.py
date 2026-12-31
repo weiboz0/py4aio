@@ -26,6 +26,7 @@ MISTAKES = {
         ("the padded destinations are masked, not the sources", "real[:, None, :]", "real[:, :, None]"),
         ("the padded destinations are masked as well", "real[:, None, :]", "real[:, None, :] & real[:, :, None]"),
         ("the real tokens are masked", "pair_scores, -np.inf)", "-np.inf, pair_scores)"),
+        ("a padded score is only much lower", "pair_scores, -np.inf)", "pair_scores, -100.0)"),
         ("a padded score becomes 0, which is an ordinary score", "pair_scores, -np.inf)", "pair_scores, 0.0)"),
         ("one source too many stays", ") < key_lengths", ") <= key_lengths"),
         ("a causal mask is added", "real[:, None, :]",

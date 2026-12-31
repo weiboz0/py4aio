@@ -148,6 +148,8 @@ try-its:
     answers:
     - {what: raw_row, place: part, observe: raw_row, under: substituted, container: array}
     - {what: oddest_col, place: part, observe: oddest_col, under: substituted, scalar: true, enumerable: true}
+    discloses:
+      'literal 2.25': A scaled value in the sets' inputs. In the solution it is a mass in kg, for another table.
     sets:
     - {kiln_train: 'np.array([[19.5, 730.0, 4.25], [12.0, 1090.0, 1.25], [4.0, 1200.0, 4.25], [14.5, 1240.0, 4.75], [14.0, 740.0, 3.5]])', scaled_row: 'np.array([1.75, -2.75, -2.25])'}
     - {kiln_train: 'np.array([[17.5, 1040.0, 4.25], [4.5, 560.0, 7.25], [16.5, 920.0, 2.0], [8.5, 670.0, 3.0], [11.5, 560.0, 6.75]])', scaled_row: 'np.array([1.0, -1.0, 2.25])'}
@@ -161,6 +163,8 @@ try-its:
     answers:
     - {what: 'pump_model, one object that takes raw rows', place: part, observe: pump_model.predict(pump_query), under: substituted, enumerable: true}
     - {what: pump_labels, place: part, observe: pump_labels, under: substituted, enumerable: true, container: array}
+    discloses:
+      'expression `pump_model.predict(pump_query)`': The statement asks for just that in words, the labels that it predicts for the rows of `pump_query`. The task is to build the object.
     sets:
     - {pump_train: 'np.array([[0.26, 999.0], [0.26, 86.0], [0.32, 89.0], [0.39, 77.0], [0.35, 64.0], [0.36, 70.0], [0.35, 72.0], [0.32, 53.0]])', pump_state: 'np.array([0, 1, 0, 0, 0, 1, 1, 0])', pump_query: 'np.array([[0.26, 85.0], [0.35, 72.0], [0.31, 68.0], [0.23, 82.0], [0.39, 63.0]])'}
     - {pump_train: 'np.array([[0.33, 57.0], [0.31, 999.0], [0.23, 61.0], [0.39, 67.0], [0.23, 55.0], [0.3, 50.0], [0.23, 51.0], [0.34, 67.0]])', pump_state: 'np.array([1, 0, 1, 1, 0, 0, 1, 1])', pump_query: 'np.array([[0.39, 89.0], [0.36, 51.0], [0.33, 54.0], [0.37, 55.0], [0.39, 79.0]])'}

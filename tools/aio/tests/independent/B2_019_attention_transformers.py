@@ -10,6 +10,10 @@ gaps = np.sqrt(key_width) * np.log(row_weights.max() / row_weights)
     "b2019-try-attention-mask": [("opus", '''\
 real = np.arange(pair_scores.shape[2])[None, None, :] < key_lengths[:, None, None]
 masked_scores = np.where(real, pair_scores, -np.inf)
+'''), ("a very low score is allowed", '''\
+masked_scores = pair_scores.copy()
+for b, n in enumerate(key_lengths):
+    masked_scores[b, :, n:] = -1e9
 ''')],
     "b2019-try-causal-self-attention": [("opus", '''\
 leaks = [(i, j) for i in range(len(seen_weights)) for j in range(i+1, len(seen_weights)) if seen_weights[i, j] != 0]

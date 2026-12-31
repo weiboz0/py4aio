@@ -144,6 +144,11 @@ class Cased:
 
         `parity-audit` and `cases-check` refuse the same in the sources; this reads what ships. It names
         the field and never what it found. Only the leak guard calls it."""
+        return list(dict.fromkeys(where for where, _what in self.disclosed()))
+
+    def disclosed(self) -> list[tuple[str, str]]:
+        """(field, what it holds) of everything that ships and only the solution shows; `leaks` without the
+        texts, and for a Try-it `tryits.disclosure_errors`, which may say them to an author."""
         statement, solution = self.statement_cells, self.solution_cells
         evidence = audit.Evidence(statement, solution, self.row.get("names", []),
                                   self.row.get("functions", []))
@@ -158,8 +163,9 @@ class Cased:
                 continue  # the statement's own code, and our own words
             leaks = [leak for leak in audit.find_leaks(text, evidence, test=text in tests)
                      if not (where.startswith("program/sets") and cc._is_small_datum(leak))]
-            if leaks or any(comment in _flat(text) for comment in comments):
-                found.append(where)
+            if any(comment in _flat(text) for comment in comments):
+                leaks.append("a comment of the solution")
+            found += [(where, leak) for leak in leaks]
         return found
 
 

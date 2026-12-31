@@ -225,6 +225,38 @@ def test_a_ban_that_hits_the_reference(book) -> None:
     assert any("`forbid` hits the reference" in error for error in book.cases().errors)
 
 
+def _show_the_minimum(book) -> None:
+    """The check's text holds the solution's own `prices.mean()`, which the statement does not name."""
+    book.entries["t-centre"]["answers"][0]["observe"] = "centred + 0 * prices.mean()"
+
+
+def test_a_text_that_ships_may_not_hold_what_only_the_solution_has(book) -> None:
+    _show_the_minimum(book)
+    only(book.cases().errors, "t-centre", "`program/parts/0/observe` holds expression `prices.mean()`",
+         "`discloses`")
+
+
+def test_a_reviewed_exception_has_its_reason(book) -> None:
+    _show_the_minimum(book)
+    entry = book.entries["t-centre"]
+    entry["discloses"] = {"expression `prices.mean()`": "the task is to take this away; the title says so"}
+    assert book.cases().ok, book.cases().errors
+    entry["discloses"]["literal 41.5"] = "an old one"
+    only(book.cases().errors, "t-centre", "`discloses`", "literal 41.5", "not found")
+    entry["discloses"] = {"expression `prices.mean()`": " "}
+    only(book.cases().errors, "t-centre", "`discloses`", "a reason")
+    entry["discloses"] = ["expression `prices.mean()`"]
+    only(book.cases().errors, "t-centre", "`discloses`", "a reason")
+
+
+def test_a_small_whole_number_in_a_set_tells_nothing(book) -> None:
+    book.find("s2")["source"] += "\nassert len(prices) < 41 and width < 987.25"
+    book.entries["t-centre"]["sets"][0]["prices"] = "np.array([41, 2.5, 4.5, 0.25])"
+    assert book.cases().ok, book.cases().errors
+    book.entries["t-centre"]["sets"][0]["prices"] = "np.array([987.25, 2.5, 4.5, 0.25])"
+    only(book.cases().errors, "t-centre", "`program/sets/0/replace/0/source` holds literal 987.25")
+
+
 def test_one_tryit_can_be_checked_alone(book) -> None:
     report = book.cases(item="t-rank")
     assert report.ok and "1 items checked" in report.notes[0], report.errors

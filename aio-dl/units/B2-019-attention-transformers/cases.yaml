@@ -49,12 +49,16 @@ try-its:
     minutes: 5
     form: program
     answers:
-    # any score so low that its weight is exactly 0 counts as minus infinity
-    - what: masked_scores
+    # any score so low that its weight is exactly 0 will do, so no value is named for the masked ones
+    - what: the scores whose weight is exactly 0
+      place: part
+      observe: np.exp(masked_scores - np.max(masked_scores, axis=-1, keepdims=True)) == 0
+      under: substituted
+      survives: {masked_scores.shifted: The softmax does not change when every score moves by one amount. The next part sees it.}
+    - what: all the other scores
       place: part
       observe: >-
-        np.where(np.exp(np.asarray(masked_scores) - np.max(masked_scores, axis=-1, keepdims=True)) == 0,
-        -np.inf, masked_scores)
+        [row[np.exp(row - row.max()) > 0] for table in np.asarray(masked_scores) for row in table]
       under: substituted
     sets:
     - pair_scores: 'np.array([[[0.5, 2.0], [1.5, -1.0]], [[3.0, 0.5], [0.0, 2.5]]])'
