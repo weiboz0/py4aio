@@ -105,7 +105,8 @@ scans the editor and never the Given panel. A violation scores zero.
 - a dotted name on a variable (`rng.choice`), by its text;
 - `matmul` (`@` and `@=`), `transpose` (`.T` and `.mT`), `method:<name>` (`x.sort`, on anything but a
   module) and `keyword:<name>=<value>` (`probability=True` in any call);
-- `allow` lists the only names permitted under the banned packages.
+- `allow` lists the only names permitted under the banned packages. NumPy's `LinAlgError` is no tool, and
+  may be named under any ban.
 
 The scan helps students who forget a rule. It does not stop one who hides a call on purpose, through
 `__import__`, `exec`, a dictionary of modules or a `global` rebinding: that is out of scope.
@@ -1340,6 +1341,10 @@ class _Scope:
         return []
 
 
+#: What a banned package holds and no ban means: `except np.linalg.LinAlgError` calls nothing.
+_NO_TOOLS = frozenset({"numpy.linalg.LinAlgError"})
+
+
 def _under(text: str, prefix: str) -> bool:
     return text == prefix or text.startswith(prefix + ".")
 
@@ -1355,7 +1360,7 @@ class _Ban:
             return False
         if used.kind == "variable":
             return "." in self.word and self.dotted == self.word and _under(used.text, self.word)
-        if not _under(used.text, self.dotted):
+        if not _under(used.text, self.dotted) or used.text in _NO_TOOLS:
             return False
         return not any(_under(used.text, full) or _under(full, used.text) and full != self.dotted
                        for _word, full in self.allow)
@@ -1425,17 +1430,20 @@ def _listed(parts: Sequence[str], last: str = "and") -> str:
 
 
 def describe_forbid(forbid: Iterable[Mapping[str, Any]]) -> list[str]:
-    """The bans in words, one line for each entry, to show beside the editor."""
+    """The bans in words, to show beside the editor: a line for what an entry bans, and one for each
+    package of which it allows a part."""
     lines = []
     for entry in forbid:
         scope = entry["scope"]
-        where = "Your code" if scope == "editor" else _listed(
-            [f"`{name}`" for name in scope["functions"]])
-        line = f"{where} may not use {_listed([_in_words(word) for word in entry['banned']], 'or')}"
-        if entry.get("allow"):
-            allowed = _listed([f"`{name}`" for name in entry["allow"]])
-            line += f", except {allowed}"
-        lines.append(line + ".")
+        owners = "" if scope == "editor" else _listed([f"`{name}`" for name in scope["functions"]])
+        parts = {word: [name for name in entry.get("allow", ()) if _under(name, word)] for word in entry["banned"]}
+        if whole := [_in_words(word) for word, allowed in parts.items() if not allowed]:
+            lines.append(f"{owners or 'Your code'} may not use {_listed(whole, 'or')}.")
+        for word, allowed in parts.items():
+            if allowed:
+                names = _listed([f"`{name.removeprefix(f'{word}.')}`" for name in allowed])
+                start = f"In {owners}, from" if owners else "From"
+                lines.append(f"{start} `{word}` you may use only {names}.")
     return lines
 
 

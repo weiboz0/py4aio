@@ -397,7 +397,7 @@ def test_bans_are_told_in_words() -> None:
         {"banned": ["np.linalg"], "scope": {"functions": ["f", "g"]}, "allow": ["np.linalg.eigh"]},
         {"banned": ["method:sort", "keyword:a=True"], "scope": "editor"},
     ]) == ["Your code may not use a `for` loop, the `@` operator or `np.dot`.",
-           "`f` and `g` may not use `np.linalg`, except `np.linalg.eigh`.",
+           "In `f` and `g`, from `np.linalg` you may use only `eigh`.",
            "Your code may not use the method `.sort` or the setting `a=True`."]
 
 
@@ -1355,3 +1355,23 @@ def test_what_a_late_import_adds_stays_for_parts_sets_and_sessions(which: str, m
     name = f'"{made}"'
     assert runs == [[name] * 6, [name] * 6, ['"made"', name] * 2, True]
     assert marks == ['"str"', "False"] * 2
+
+
+def test_a_package_of_which_a_part_is_allowed_reads_short() -> None:
+    entry = {"banned": ["np.linalg"], "allow": ["np.linalg.svd", "np.linalg.eigh"], "scope": "editor"}
+    assert cp.describe_forbid([entry]) == ["From `np.linalg` you may use only `svd` and `eigh`."]
+    mixed = {"banned": ["for", "np.linalg", "matmul"], "allow": ["np.linalg.norm"], "scope": {"functions": ["f", "g"]}}
+    assert cp.describe_forbid([mixed]) == [
+        f"`f` and `g` may not use {cp._WORDS['for']} or {cp._WORDS['matmul']}.",
+        "In `f` and `g`, from `np.linalg` you may use only `norm`."]
+
+
+@pytest.mark.parametrize(("editor", "hit"), [
+    ("np.linalg.eigh(S)", False), ("la = np.linalg\nla.eigh(S)", False), ("from numpy.linalg import eigh\neigh(S)", False),
+    ("import numpy.linalg as la\nla.eigh(S)", False), ("print(np.linalg)", False),
+    ("try:\n    np.linalg.eigh(S)\nexcept np.linalg.LinAlgError:\n    pass", False),
+    ("from numpy.linalg import LinAlgError, eigh", False), ("np.linalg.svd(S)", True), ("la = np.linalg\nla.svd(S)", True),
+    ("from numpy.linalg import svd", True), ("f = np.linalg.norm", True)])
+def test_what_a_package_ban_with_an_exception_hits(editor: str, hit: bool) -> None:
+    forbid = [{"banned": ["np.linalg"], "allow": ["np.linalg.eigh"], "scope": "editor"}]
+    assert bool(cp.forbidden("import numpy as np\nS = np.eye(2)\n", editor, forbid)) is hit
