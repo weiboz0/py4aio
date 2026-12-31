@@ -35,7 +35,9 @@
 - `ERRATA.md` entries for 1, 6, 7a, 7b, 11 and 14 (new files in C1 and C4). The others are clarifications and need none.
 - **Audit rows and cases.** Every row whose fingerprint changes is read and accepted again. Named, because no check would point to them:
   - F6 p07: a `survives` reason for `resid_max` (as `bridge_gap` in p25), and its checklist line "the pairs may arrive in the right one" goes.
-  - C4 p16: `np.array_equal(np.vstack([q, X_rest]), Xs)` holds for machine 0 only. It becomes a check of `q` against `Xs[7]` and of `X_rest` against `np.delete(Xs, 7, axis=0)` (not `Xs[rest]`: a correct solution may use the name `rest` again); `rest` joins the inputs; `single_set`, two mistakes and both independent solutions name row 0.
+  - C4 p16: `np.array_equal(np.vstack([q, X_rest]), Xs)` holds for machine 0 only. It becomes `np.array_equal(np.insert(np.asarray(X_rest), 7, q, axis=0), Xs)`: `q` put back as row 7 gives the table.
+    (Changed while building: `Xs[7]` counts as a leak and `np.delete(Xs, 7, ...)` as working out the answer. It never reads `rest`, a name that a correct solution may use again.)
+    `rest` joins the inputs; `single_set`, two mistakes and both independent solutions name row 0.
   - C4 p15 and p11: `slots` and `names` change with `best_pipe`; p15 stays `self`.
 - **Wrong solutions** in `tools/aio/tests/mistakes/`: `>=` in C4 p06 and p20, and F6 p07 without the reorder.
   Not C4 p07: its `preds` and `train_acc_k1` are checklist lines (design 019 D5), so `cases-check` cannot see 1-NN or 3-NN there, and Manhattan distance is already listed and caught.
@@ -68,5 +70,10 @@
 - **[codex] gpt-6.3-astra: APPROVE.** Both findings closed, no new one; the numbers of 1, 6, 7a and 7b reproduced.
 
 ## Content Review
+
+**Proofs (Phase B, 2026-12-30).**
+- On da23203, `cases-check` calls the three new wrong solutions right ("every part still has its right value"); on 3e808d4 all three are caught.
+- C4 p07, the solution notebook's own answer check: 1-NN, 3-NN and Manhattan 5-NN, and `train_acc_k1` with k = 5, pass the old one and fail the new one (`[0, 1, 1, 0]` against `[0, 1, 0, 0]`; 0.95 against 1.0).
+- Old values are left only in `ERRATA.md` and in separate, correct examples (C4 lesson 01, `review.ipynb`, p01).
 
 ## Post-Execution Report
