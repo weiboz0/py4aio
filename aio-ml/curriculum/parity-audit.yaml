@@ -1635,8 +1635,8 @@ units:
     cell: 922e7573
     heading: '5. Outer Products: The Rank-1 Atoms'
     tryit: program
-    task: Remove from a square photo a glow that is described in words as a power times a row part times a column
-      part, without a loop.
+    task: A table was the outer product of two lost vectors without zeros; rebuild all of it from one surviving
+      row and one surviving column, without a loop.
   - concept: matrix-from-action
     notebook: lessons/01-matrices-as-maps.ipynb
     cell: 65f6c71d
@@ -2100,8 +2100,8 @@ units:
     cell: ab8cc1c3
     heading: 2. Random variables
     tryit: answer
-    task: Roll two dice and take the larger face minus the smaller one; list every value that this random variable
-      can take.
+    task: Roll two dice and take the larger face minus the smaller one; say how many values this random variable
+      can take, which value is the most likely, and how many of the 36 outcomes give it.
   - concept: expectation
     notebook: lessons/01-random-variables-and-expectation.ipynb
     cell: c429a173
@@ -2142,8 +2142,9 @@ units:
     cell: 2e809e42
     heading: '5. Monte Carlo: simulation as a measuring instrument'
     tryit: program
-    task: Estimate with one seeded, loop-free simulation the probability that the highest of three dice shows more
-      than the other two added together.
+    task: From given dice rolls of several equal studies, make the most reliable estimate of the probability that
+      the highest of three dice beats the other two together, and find how far the worst study misses it with all
+      its rolls and with only its first few.
   - concept: covariance
     notebook: lessons/03-gaussian-simulation-covariance.ipynb
     cell: d7390b7c
