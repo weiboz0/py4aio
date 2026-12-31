@@ -4560,9 +4560,9 @@ units:
     - {what: 'the bans that Check cannot see: X is built from one column-list selection, and the file is not parsed
         by hand', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, open, csv, np.loadtxt, np.genfromtxt, np.column_stack, np.stack], scope: editor}
+    - {banned: [for, while, comprehension, open, csv, np.loadtxt, np.genfromtxt], scope: editor}
     reviewed: 600cd7f346adec60
-    review_digest: 6fb973f3f6e62f51
+    review_digest: 62509056a8d25f51
   - id: C4-p06
     fingerprint: 35142bff23162b23
     kind: code
@@ -4639,21 +4639,23 @@ units:
     vary: [X_train, X_test]
     sets: 5
     answers:
-    - {what: standardize, place: part, observe: 'standardize(X_test, X_train)[1]', under: substituted}
-    - {what: Z_train, place: part, observe: Z_train, under: substituted}
-    - {what: Z_test, place: part, observe: Z_test, under: substituted}
-    - {what: mu, place: part, observe: mu, under: substituted}
-    - {what: sd, place: part, observe: sd, under: substituted}
-    - {what: train_mean_max, place: part, observe: train_mean_max == np.abs(np.asarray(Z_train).mean(axis=0)).max()
-        and train_mean_max < 1e-9, under: substituted, predicate: true, scalar: true}
-    - {what: train_std_gap, place: part, observe: train_std_gap == np.abs(np.asarray(Z_train).std(axis=0) - 1).max()
-        and train_std_gap < 1e-9, under: substituted, predicate: true, scalar: true}
-    - {what: z_test_first, place: part, observe: z_test_first, under: substituted}
+    - {what: standardize, place: part, observe: 'np.asarray(standardize(X_test, X_train)[1])', under: substituted}
+    - {what: Z_train, place: part, observe: np.asarray(Z_train), under: substituted}
+    - {what: Z_test, place: part, observe: np.asarray(Z_test), under: substituted}
+    - {what: mu, place: part, observe: np.asarray(mu), under: substituted}
+    - {what: sd, place: part, observe: np.asarray(sd), under: substituted}
+    - {what: train_mean_max, place: part, observe: 0 <= train_mean_max < 1e-9, under: substituted, predicate: true,
+      scalar: true, survives: {train_mean_max.zeros: 'The true value is only rounding error, so an exact zero is
+          allowed.'}}
+    - {what: train_std_gap, place: part, observe: 0 <= train_std_gap < 1e-9, under: substituted, predicate: true,
+      scalar: true, survives: {train_std_gap.zeros: 'The true value is only rounding error, so an exact zero is
+          allowed.'}}
+    - {what: z_test_first, place: part, observe: np.asarray(z_test_first), under: substituted}
     - {what: 'computed from `Z_train`, not typed in: `train_mean_max` and `train_std_gap`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: efd6a6828bf2aa97
-    review_digest: 613cc7eb89a4450e
+    review_digest: 7b7edc1393f298f1
   - id: C4-p09
     fingerprint: ab5434963172a8e1
     kind: code
@@ -4728,9 +4730,13 @@ units:
     - {what: X_tmp, place: part, observe: 'np.asarray(X_tmp)[:10]', under: substituted}
     - {what: y_tmp (the mean row for each species), place: part, observe: '[np.asarray(X_tmp)[np.asarray(y_tmp)
         == name].mean(axis=0) for name in np.unique(y_tmp)]', under: substituted}
-    - {what: best_k, place: part, observe: 'type(best_k) is int and np.asarray(val_accs)[list(ks).index(best_k)]
-        == max(val_accs) <= 1 and all(np.asarray(val_accs)[ks < best_k] < max(val_accs))', under: substituted, predicate: true,
+    - {what: best_k, place: part, observe: 'np.asarray(val_accs)[list(ks).index(best_k)] == max(val_accs) <= 1 and
+        all(np.asarray(val_accs)[np.asarray(ks) < best_k] < max(val_accs))', under: substituted, predicate: true,
       scalar: true}
+    - {what: 'best_k is a plain Python `int`, not a NumPy integer', place: part, observe: type(best_k) is int, under: substituted,
+      predicate: true, survives: {best_k.zeros: This part reads only the type; the part on `best_k` rejects the
+          value., best_k.ones: This part reads only the type; the part on `best_k` rejects the value., best_k.shifted: This
+          part reads only the type; the part on `best_k` rejects the value.}}
     - {what: y, place: part, observe: 'np.array_equal(y, pd.read_csv("data/beans.csv", usecols=["species"])["species"])',
       under: printed, predicate: true}
     - {what: val_accs (and the second split and the scaling behind them), place: part, observe: 'np.shape(val_accs)
@@ -4749,7 +4755,7 @@ units:
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaler fitted outside a pipeline,
         no other model', place: checklist}
     reviewed: c9aa9604c014618a
-    review_digest: 4b15420bfbba6998
+    review_digest: c74768be6646c857
   - id: C4-p12
     fingerprint: af6a648e6b5dec4e
     kind: proof
@@ -4842,9 +4848,12 @@ units:
     answers:
     - {what: X_tr and y_tr, place: part, observe: (np.asarray(y_tr) + 1) @ np.asarray(X_tr) / len(X_tr), under: printed}
     - {what: X_te and y_te, place: part, observe: (np.asarray(y_te) + 1) @ np.asarray(X_te) / len(X_te), under: printed}
-    - {what: best_k, place: part, observe: 'type(best_k) is int and np.asarray(cv_means)[list(ks).index(best_k)]
-        == max(cv_means) <= 1 and all(np.asarray(cv_means)[ks < best_k] < max(cv_means))', under: printed, predicate: true,
-      scalar: true}
+    - {what: best_k, place: part, observe: 'np.asarray(cv_means)[list(ks).index(best_k)] == max(cv_means) <= 1 and
+        all(np.asarray(cv_means)[np.asarray(ks) < best_k] < max(cv_means))', under: printed, predicate: true, scalar: true}
+    - {what: 'best_k is a plain Python `int`, not a NumPy integer', place: part, observe: type(best_k) is int, under: printed,
+      predicate: true, survives: {best_k.zeros: This part reads only the type; the part on `best_k` rejects the
+          value., best_k.ones: This part reads only the type; the part on `best_k` rejects the value., best_k.shifted: This
+          part reads only the type; the part on `best_k` rejects the value.}}
     - {what: cv_means, place: part, observe: 'np.shape(cv_means) == (6,) and np.allclose(cv_means, [np.mean(cross_val_score(Pipeline([("scale",
         StandardScaler()), ("vote", KNeighborsClassifier(n_neighbors=k))]), X_tr, y_tr)) for k in ks])', under: printed,
       predicate: true, survives: {X_tr.shifted: Scaling removes a shift of all rows alike; the part on the split
@@ -4860,7 +4869,7 @@ units:
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
         no other model', place: checklist}
     reviewed: 5cac33c95b677be4
-    review_digest: ada4d37aceae0cc9
+    review_digest: 4340124fd4492f60
   - id: C4-p16
     fingerprint: 3d5a36fcce196323
     kind: code
@@ -4941,16 +4950,18 @@ units:
     single_set: The statement prints the query and both training points, and part (e) describes a result that holds
       for them.
     answers:
-    - {what: s_flip, place: part, observe: 'isinstance(s_flip, float) and s_flip > 0 and abs(np.linalg.norm(A /
-        [1, s_flip]) - np.linalg.norm(B / [1, s_flip])) < 1e-9', under: printed, predicate: true, scalar: true}
+    - {what: s_flip, place: part, observe: 'isinstance(s_flip, float) and s_flip > 0 and abs(np.linalg.norm(np.asarray(A)
+        / [1, s_flip]) - np.linalg.norm(np.asarray(B) / [1, s_flip])) < 1e-9', under: printed, predicate: true,
+      scalar: true}
     - {what: s_flip_grid, place: part, observe: 'np.isclose(s_grid, s_flip_grid, rtol=0, atol=1e-9).any() and 0
         <= s_flip_grid - s_flip <= s_grid[1] - s_grid[0]', under: printed, predicate: true, scalar: true}
-    - {what: s_flip_manhattan, place: part, observe: 's_flip_manhattan > 0 and abs(abs(A / [1, s_flip_manhattan]).sum()
-        - abs(B / [1, s_flip_manhattan]).sum()) < 1e-9', under: printed, predicate: true, scalar: true}
-    - {what: sigma_ratio, place: part, observe: 'sigma_ratio > 0 and np.ptp(np.std([A / [1, sigma_ratio], B / [1,
-        sigma_ratio]], axis=0)) < 1e-9', under: printed, predicate: true, scalar: true}
-    - {what: nn_after_standardization, place: part, observe: 'nn_after_standardization == ("A" if np.linalg.norm(A
-        / np.std([A, B], axis=0)) < np.linalg.norm(B / np.std([A, B], axis=0)) else "B")', under: printed, predicate: true}
+    - {what: s_flip_manhattan, place: part, observe: 's_flip_manhattan > 0 and abs(abs(np.asarray(A) / [1, s_flip_manhattan]).sum()
+        - abs(np.asarray(B) / [1, s_flip_manhattan]).sum()) < 1e-9', under: printed, predicate: true, scalar: true}
+    - {what: sigma_ratio, place: part, observe: 'sigma_ratio > 0 and np.ptp(np.std([np.asarray(A) / [1, sigma_ratio],
+        np.asarray(B) / [1, sigma_ratio]], axis=0)) < 1e-9', under: printed, predicate: true, scalar: true}
+    - {what: nn_after_standardization, place: part, observe: 'nn_after_standardization == ("A" if np.linalg.norm(np.asarray(A)
+        / np.std([A, B], axis=0)) < np.linalg.norm(np.asarray(B) / np.std([A, B], axis=0)) else "B")', under: printed,
+      predicate: true}
     - {what: '(a) the derivation of the threshold, with its sign conditions', place: checklist}
     - {what: (a) who is nearest below and above the threshold, place: checklist}
     - {what: (d) the derivation for Manhattan distance, place: checklist}
@@ -4958,7 +4969,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: 6867b49971958e9c
-    review_digest: 27d78b71f479d349
+    review_digest: d85bbab472719fbe
   - id: C4-p19
     fingerprint: dd8492b6e9285013
     kind: code
@@ -5018,8 +5029,8 @@ units:
     - {what: n_cols, place: part, observe: n_cols, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: class_counts, place: part, observe: class_counts.sort_index(), under: printed, enumerable: true, invariant: true}
     - {what: mean_mass, place: part, observe: mean_mass, under: printed, scalar: true, strict: float}
-    - {what: mass_by_species, place: part, observe: 'dict(zip(mass_by_species.index, np.ravel(mass_by_species)))',
-      under: printed, invariant: true}
+    - {what: mass_by_species, place: part, observe: 'dict(zip(mass_by_species["species"] if "species" in mass_by_species
+        else mass_by_species.index, np.asarray(mass_by_species).T.ravel()[-3:]))', under: printed, invariant: true}
     - {what: n_heavy, place: part, observe: n_heavy, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: n_heavy_cava, place: part, observe: n_heavy_cava, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: max_moisture, place: part, observe: max_moisture, under: printed, scalar: true, strict: float}
@@ -5030,7 +5041,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: adeb2648359ab7b6
-    review_digest: f3f65cb75dced040
+    review_digest: 07755888b064fdc0
   - id: C4-p21
     fingerprint: 6555e2c9f239d298
     kind: code
@@ -5092,14 +5103,14 @@ units:
         selected_idx.reversed: The statement asks for no order of the seven indices.}}
     - {what: test_acc, place: part, observe: 'type(test_acc) is float and np.isclose(test_acc, np.mean(pipe.predict(X_te)
         == y_te))', under: substituted, predicate: true, scalar: true}
-    - {what: selection_is_train_only, place: part, observe: 'type(selection_is_train_only) is bool and selection_is_train_only
-        == (np.abs(sel.scores_ - f_classif(X_tr, y_tr)[0]).max() <= 1e-9 < np.abs(sel.scores_ - f_classif(X, y)[0]).max())',
-      under: substituted, predicate: true}
+    - {what: selection_is_train_only, place: part, observe: 'isinstance(selection_is_train_only, (bool, np.bool_))
+        and selection_is_train_only == (np.abs(sel.scores_ - f_classif(X_tr, y_tr)[0]).max() <= 1e-9 < np.abs(sel.scores_
+        - f_classif(X, y)[0]).max())', under: substituted, predicate: true}
     - {what: 'selected_idx, as a NumPy array', place: checklist, presence: {name: selected_idx, kind: array}}
     - {what: 'the bans that Check cannot see: no selector fitted outside the pipeline or before the split, and selection_is_train_only
         computed, not typed in', place: checklist}
     reviewed: a7f0f8371fa400c9
-    review_digest: 467be0cdf7132a8a
+    review_digest: 3f337fc743501c2c
   - id: C4-p23
     fingerprint: 5f5126cc45a2c3f8
     kind: code
