@@ -261,7 +261,11 @@ def test_a_small_number_that_only_the_solution_shows_needs_a_reason_too(book) ->
     ("[str(width.dtype), width.ndim] == [\"float64\", 0]", "'float64'"), ("width.ndim in (0, 2)", "2"),
     ("[round(float(width), 1)] == [[6.25]]", "6.25"), ("bool(width > 6) == True", "True"),
     ("bool(width > 9) is False", "False"), ("bool(width > 6) != False", "False"),
-    ("bool(width > 6) in (True,)", "True"), ("width.ndim == 0", "0"), ("centred.ndim == 1", "1")])
+    ("bool(width > 6) in (True,)", "True"), ("width.ndim == 0", "0"), ("centred.ndim == 1", "1"),
+    ("abs(width - 6.25) < 1e-9", "6.25"), ("1e-9 > np.abs(148 * width - 54).max()", "148"),
+    ("abs(148 * width - 54) < 1e-9", "54"), ("np.allclose(centred, [6.25, 8], atol=1e-9)", "6.25"),
+    ("np.array_equal(centred, np.array([6.25, 8]))", "8"), ("np.isclose(width, 25 / 4)", "25"),
+    ("148 * width == 54", "148"), ("np.sum(np.abs(centred - 6.25)) <= 1e-6", "6.25")])
 def test_a_test_does_not_say_what_the_answer_is(book, test, said) -> None:
     """The page gets the text of a test: a result that it compares with must stand in the statement."""
     part = book.entries["t-centre"]["answers"][1]
@@ -274,6 +278,16 @@ def test_a_truth_value_in_the_statement_frees_no_test_for_it(book) -> None:
     book.entries["t-centre"]["answers"][1] |= {"observe": "bool(width > 5) == True", "predicate": True}
     assert any("compares with True" in error for error in book.cases().errors)
     book.entries["t-centre"]["discloses"] = {"compares with True": "the check asks for something else"}
+    assert not [error for error in book.cases().errors if "compares with" in error]
+
+
+@pytest.mark.parametrize("test", [
+    "abs(width - (prices.max() - prices.min())) < 1e-9", "np.allclose(centred, prices - prices.mean(), atol=1e-9)",
+    "abs(width - 3 * prices[2]) < 1e-9", "centred[25] < 1e-9", "width > 6.25", "abs(width ** 25) < 1e-9",
+    "np.linspace(width, 25, 9)[0] - width < 1e-9"])
+def test_a_test_against_the_data_tells_nothing(book, test) -> None:
+    """Data of the statement in the test, an index, an argument, an exponent or a mere bound gives no result."""
+    book.entries["t-centre"]["answers"][1] |= {"observe": test, "predicate": True}
     assert not [error for error in book.cases().errors if "compares with" in error]
 
 

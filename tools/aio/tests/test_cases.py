@@ -976,6 +976,40 @@ def test_a_unit_without_cases_is_read_for_leaks_on_request(book: Book) -> None:
     assert not any("F1-p03" in text for text in report.warnings)  # Set A
 
 
+def test_small_numbers_that_the_solution_holds_too_are_named(book: Book) -> None:
+    """They need no reason, but a reviewer can see which they are."""
+    entry = book.items["F1-p01"]["entry"]
+    book.items["F1-p01"]["solution"].append((CODE, "assert len(gaps) < 41 and share < 57"))
+    assert not [note for note in book.check().notes
+                if "small numbers" in note]
+    entry["sets"][1]["limit"] = "41"
+    entry["sets"][2]["limit"] = "57.0"
+    report = book.check()
+    assert report.ok, report.errors
+    assert [note for note in report.notes if "small numbers" in note] == [
+        "small numbers of the sets that the solution holds too, and the statement does not: F1-p01 (41, 57.0)"]
+
+
+@pytest.mark.parametrize(("said", "observe"), [
+    ("Draw 500,000 rolls.", "len(gaps) == 500_000"), ("Draw `500_000` rolls.", "len(gaps) == 500000"),
+    ("Draw $500{,}000$ rolls.", "len(gaps) == 500000"), ("Stop at 1e-6.", "share == 1e-06"),
+    ("Use the weights 3,100 and 2.", "share == 100"), ("Demand .25.", "share == 0.25")])
+def test_a_number_is_shown_however_it_is_written(said: str, observe: str) -> None:
+    row = {"names": ["gaps", "share"]}
+    assert cc.told_results(observe, [cc.audit.Cell(MD, said)], "", row) == []
+    assert cc.told_results(observe, [cc.audit.Cell(MD, "Draw 7.")], "", row)
+
+
+def test_a_row_without_cases_is_warned_of_its_literals(book: Book) -> None:
+    part = book.items["F1-p01"]["row"]["answers"][2]
+    part |= {"observe": "abs(8 * share - 6.25) < 1e-9", "predicate": True}
+    book.write()
+    (book.unit / cc.FILE).unlink()
+    report = cc.check_cases(book.root, jobs=0, mistakes=book.mistakes, every_unit=True)
+    said = [text for text in report.warnings if "tests the answer against" in text]
+    assert len(said) == 2 and "F1-p01" in said[0] and "against 8," in said[0] and "against 6.25," in said[1]
+
+
 def test_a_small_number_that_equals_an_answer_needs_a_reason(book: Book) -> None:
     solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)", "gaps = np.abs(a - b)\nchosen = 37 + 0")
     item = book.items["F1-p01"]

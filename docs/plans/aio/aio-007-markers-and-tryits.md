@@ -122,6 +122,25 @@ Findings, all from this round; the fixes are at py4aio `88ec75a` and py4kids `ac
    The exemption is gone for Try-its. It hid 8 values in 6 of the 21 programs, all coincidences, and each has its reason in `cases.yaml`.
    Practice items keep it, since their own check asks about such numbers (`same_number`).
 
+### Site part, round 2, at py4kids `3b868196`
+
+- [opus] (Opus 5.6) APPROVE.
+- [codex] (gpt-6.1-terra) REJECT; its three findings of round 1 are closed.
+
+1. [codex] [FIXED] The rule on compared literals let `0`, `1`, `True` and `False` pass, so `result == True` gave an answer away.
+   There is no exemption now. A truth value always counts, with `is`, `in` and `!=` too. No pilot needed the exemption.
+2. [codex] [WONTFIX] F1's legend part takes all the plots of a handle's kind, not the handle's own plot.
+   Two lines with each other's names already fail in that part, since the right value has one plot for each name.
+   To go by the label of a plot would refuse two right programs, `plt.legend(["forecast", "measured"])` and `plt.legend(handles, names)`.
+   Three authored mistakes and one more independent solution now hold this.
+3. [opus] [FIXED] The rule now also reads `np.allclose`, `np.isclose` and `np.array_equal`, and a difference under a tolerance, with literals beside the answer (`abs(148 * p - 54) < 1e-9`).
+   It is `cases.told_results`. `cases-check --every-unit` runs it on Sets B and C of units without cases, as warnings.
+4. [opus] [FIXED] `STATEMENT_HOLDS` stood under the comment of `HEADER_LABELS`.
+
+Also in this round: `cases-check` names, in an INFO line, the small numbers that practice items are allowed to share with their solutions.
+All 18 were read and are coincidences.
+`api-comments-check` no longer reads the `verify` cells of `lesson-solutions.ipynb`, which no student sees.
+
 ## Post-Execution Report
 
 ## Rulings during implementation (for the content gate)

@@ -1367,6 +1367,84 @@ def check_item(task: Task, folder: str | Path) -> Result:
     return result
 
 
+# Calls through which a literal is still itself, and those that compare their first two arguments.
+_WRAPPERS = frozenset({"array", "asarray", "abs", "fabs", "absolute", "float", "int", "bool", "str", "round", "max",
+                       "min", "sum", "all", "any", "norm", "list", "tuple", "set", "sorted"})
+_CLOSE = frozenset({"array_equal", "array_equiv", "allclose", "isclose"})
+
+
+def _literals(node: ast.AST, beside: bool = False) -> list[Any] | None:
+    """The values of an expression that is made of literals alone, else None. With `beside`, those that stand
+    in it next to something else, as 148 and 54 in `148 * p - 54`: no exponent, index or argument is one."""
+    nothing = [] if beside else None
+    if isinstance(node, ast.Constant):
+        return [node.value]
+    if isinstance(node, ast.UnaryOp):
+        parts = [node.operand]
+    elif isinstance(node, ast.BinOp):
+        parts = [node.left] if beside and isinstance(node.op, ast.Pow) else [node.left, node.right]
+    elif isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+        parts = node.elts
+    elif isinstance(node, ast.Call) and cp._last_name(node.func) in _WRAPPERS:
+        parts = [*node.args]
+        if isinstance(node.func, ast.Attribute) and not isinstance(node.func.value, ast.Name):
+            parts.append(node.func.value)  # `(148 * p - 54).max()`; a name there is a module, or the answer
+    else:
+        return nothing
+    found = [_literals(part, beside) for part in parts]
+    return None if None in found else [value for values in found for value in values]
+
+
+def _numbers_in(text: str) -> set[float]:
+    """Every number that a text shows; `500,000`, `500_000` and `500{,}000` are one, and `3,100` may be two."""
+    grouped = re.sub(r"(?<=\d)(?:,|_|\{,\})(?=\d{3}(?!\d))", "", text)
+    return {float(found) for one in (text, grouped) for found in re.findall(
+        r"(?<![\w.])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", one)}
+
+
+def told_results(observe: str, statement: Iterable[audit.Cell], given: str, row: dict[str, Any]) -> list[str]:
+    """The literals that `observe` tests an answer against and that the statement does not show: they are, or give,
+    the answer. A test is `==`, `is` or `in`, `np.allclose` and its like, or a difference under a tolerance.
+
+    A literal counts when it is a whole side of the test, or stands beside the answer (`abs(148 * p - 54) < 1e-9`)
+    with nothing of the given data there. A truth value always counts, `!=` included: not the one is the other,
+    and a statement names both in passing. That a test is only about the form (a length, a remainder) is for a
+    reviewed reason to say."""
+    shown = "\n".join(cell.source for cell in statement)
+    numbers = _numbers_in(shown)
+    names = {name for node in ast.parse(given).body for name in cp.bindings(node)
+             if not isinstance(node, (ast.Import, ast.ImportFrom))}
+    names |= {name for key in row.get("inputs", {}) for name in cp._names(key)}
+    names -= {*row.get("names", []), *row.get("functions", [])}
+    told = []
+    for node in ast.walk(cp._expression(observe, "`observe`")):
+        whole, only_truth = True, False
+        if isinstance(node, ast.Call) and cp._last_name(node.func) in _CLOSE:
+            sides = node.args[:2]
+        elif not isinstance(node, ast.Compare):
+            continue
+        else:
+            sides = [node.left, *node.comparators]
+            if any(isinstance(op, (ast.Lt, ast.LtE, ast.Gt, ast.GtE)) for op in node.ops):
+                if not any(isinstance(side, ast.Constant) and audit._is_tolerance(side.value) for side in sides):
+                    continue
+                sides, whole = [side for side in sides if not isinstance(side, ast.Constant)], False
+            only_truth = all(isinstance(op, (ast.NotEq, ast.NotIn, ast.IsNot)) for op in node.ops)
+        alone = not any(cp.free_names(side) & names for side in sides)
+        for side in sides:
+            values = (_literals(side) if whole else None) or (_literals(side, beside=True) if alone else [])
+            for value in values or []:
+                if isinstance(value, bool):
+                    tells = True
+                elif isinstance(value, (int, float)):
+                    tells = not only_truth and value not in numbers
+                else:
+                    tells = not only_truth and not audit._has_text(shown, str(value))
+                if tells:
+                    told.append(repr(value))
+    return list(dict.fromkeys(told))
+
+
 def check_disclosures(task: Task, folder: str | Path) -> Result:
     """`ItemCheck.disclosures` alone, for an item that has no cases yet."""
     result = Result(task.item)
@@ -1378,6 +1456,10 @@ def check_disclosures(task: Task, folder: str | Path) -> Result:
             check.reference = cp.reference_program(code)
             check.main, hooks = check.session()
             result.errors = check.disclosures()
+            result.errors += [
+                f"{check.label(index)}: its `observe` tests the answer against {literal}, which the statement does "
+                "not show" for index, part in enumerate(check.parts) for literal in told_results(
+                    part["observe"], check.statement, check.split.given, task.row)]
             result.errors += [f"the reference program stops: {text}" for text in hooks.failed]
     except Exception as exc:  # noqa: BLE001 - one item must not hide the others
         result.errors = [f"it could not be read: {cp._plain_message(exc)}"]
@@ -1576,6 +1658,15 @@ def _other_units(book: Path, table: dict[str, Any] | None, done: set[str], unit:
         units, run_tasks(tasks, jobs, timeout, check_disclosures), strict=True) for error in result.errors]
 
 
+def _small_numbers(task: Task) -> list[str]:
+    """The whole numbers under 100 in an item's sets that its solution holds and its statement does not."""
+    evidence = audit.Evidence(*(audit.read_cells(Path(path)) for path in (task.statement, task.solution)),
+                              task.row.get("names", []), task.row.get("functions", []))
+    return list(dict.fromkeys(
+        found.partition(" ")[2] for where, text in entry_texts(task.entry) if where.startswith("set ")
+        for found in audit.find_leaks(text, evidence) if _is_small_datum(found)))
+
+
 def check_cases(root: str | Path, *, unit: str | None = None, item: str | None = None,
                 jobs: int | None = None, mistakes: str | Path | None = None,
                 independent: str | Path | None = None, every_unit: bool = False, timeout: float = TIMEOUT) -> Report:
@@ -1629,5 +1720,10 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
         note += (f" in {time.monotonic() - started:.0f} s, the slowest {slowest.item} in "
                  f"{math.ceil(slowest.seconds)} s")
     report.notes.append(note)
+    small = [] if report.errors else [f"{task.item} ({', '.join(numbers)})" for task in tasks
+             if task.cells is None and (numbers := _small_numbers(task))]
+    if small:  # a Try-it gives a reason instead (`discloses`)
+        report.notes.append("small numbers of the sets that the solution holds too, and the statement does not: "
+                            + ", ".join(small))
     report.ok = not report.errors
     return report

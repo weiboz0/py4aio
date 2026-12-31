@@ -52,7 +52,8 @@ The notebook stores no outputs. No bundle, page or student edition may hold anyt
   solutions by other hands in its `independent` file, under the Try-it's id.
   What a program entry holds ships with the page, and its solution never does, so an `observe` or a set may
   hold nothing that is in the solution and not in the statement, as for a Set B item; and an `observe` may
-  not compare with a literal that the statement does not show, since that literal is the answer. `discloses` is a
+  not test an answer against a literal that the statement does not show (`cases.told_results`), since that
+  literal is the answer. `discloses` is a
   mapping from such a finding, as `cases-check` words it, to the reason why it gives nothing away.
 - A **short answer** has `check: answer` and `answer_format`: `case` (`sensitive` or `insensitive`) and a
   `hint` that gives the form and not the answer. The question has one accepted form; the site also takes a
@@ -123,8 +124,8 @@ ANSWER_KEYS = COMMON_KEYS | {"check", "answer_format", "discloses"}
 CONTRACT_KEYS = ("form", "answers", "forbid", "note", "single_set")  # as in an audit row
 CASE_KEYS = ("sets", "rounding", "setup", "require", "unreachable")  # as in an item's cases
 PROGRAM_KEYS = COMMON_KEYS | {*CONTRACT_KEYS, *CASE_KEYS, "discloses"}
-# The labels of the header that every aio-dl notebook opens with.
 STATEMENT_HOLDS = "the statement holds the answer"
+# The labels of the header that every aio-dl notebook opens with.
 HEADER_LABELS = ("**Program layer:**", "**Compute:**", "**Remediation")
 
 
@@ -592,6 +593,7 @@ def static_errors(tryit: TryIt) -> list[str]:
 def disclosure_errors(tryit: TryIt) -> list[str]:
     """What the page would get that only the solution shows, unless `discloses` has a reason for it."""
     from tools.aio import site_cases  # it imports the cases, which import this module
+    from tools.aio.cases import told_results
 
     entry = tryit.entry or {}
     place = tryit.folder / tryit.part
@@ -607,40 +609,8 @@ def disclosure_errors(tryit: TryIt) -> list[str]:
         *((f"compares with {literal}", (
             f"answer {answer['what']!r}: its `observe` compares with {literal}, which the statement does not show; "
             f"observe the value itself, or {advice}"))
-          for answer in entry.get("answers", []) for literal in _told_results(tryit, answer["observe"]))])
-
-
-def _told_results(tryit: TryIt, observe: str) -> list[str]:
-    """The literals that `observe` tests an answer for equality with, and that the statement does not show; a
-    truth value always. That a comparison is only about the form (a length, a remainder) is for `discloses`."""
-    def literals(node: ast.expr) -> list[ast.Constant] | None:
-        if isinstance(node, ast.Constant):
-            return [node]
-        if isinstance(node, ast.UnaryOp):
-            return literals(node.operand)
-        if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
-            inside = [literals(one) for one in node.elts]
-            return None if None in inside else [one for each in inside for one in each]
-        return None
-
-    shown = "\n".join(cell.source for cell in cells_of(tryit)[0])
-    numbers = {float(text) for text in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", shown)}
-    told = []
-    for node in ast.walk(cp._expression(observe, "`observe`")):
-        if not isinstance(node, ast.Compare):
-            continue
-        equal = any(isinstance(op, (ast.Eq, ast.In, ast.Is)) for op in node.ops)
-        unequal = any(isinstance(op, (ast.NotEq, ast.NotIn, ast.IsNot)) for op in node.ops)
-        for value in (one.value for side in (node.left, *node.comparators) for one in literals(side) or []):
-            if isinstance(value, bool):  # not the one is the other; and a statement names both in passing
-                tells = equal or unequal
-            elif isinstance(value, (int, float)):
-                tells = equal and value not in numbers
-            else:
-                tells = equal and not audit._has_text(shown, str(value))
-            if tells:
-                told.append(repr(value))
-    return list(dict.fromkeys(told))
+          for answer in entry.get("answers", []) for literal in told_results(
+              answer["observe"], cells_of(tryit)[0], split(tryit).given, grading_row(tryit)))])
 
 
 def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: str | None = None,
