@@ -1,5 +1,6 @@
 cases_version: 1
 unit: F5-probability
+complete: true
 items:
   F5-p05:
     sets:

@@ -72,6 +72,8 @@ MISTAKES = {
         ("the sum is divided by n - 1", "return np.mean((a - np.mean(a)) * (b - np.mean(b)))",
          "return np.sum((a - np.mean(a)) * (b - np.mean(b))) / (len(a) - 1)"),
         ("the means are not subtracted", "np.mean((a - np.mean(a)) * (b - np.mean(b)))", "np.mean(a * b)"),
+        ("negative sales stay", "np.clip(80 - 2.0 * temp + rng.normal(0, 6, 2000), 0, None)",
+         "80 - 2.0 * temp + rng.normal(0, 6, 2000)"),
         ("the wrong pair is used", "cov_pt = my_cov(pastries, temp)", "cov_pt = my_cov(pastries, drinks)"),
     ],
     "F5-p18": [
