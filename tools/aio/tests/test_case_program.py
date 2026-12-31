@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import importlib
 import json
 import os
 import subprocess
@@ -1247,3 +1248,12 @@ def test_a_stop_during_a_run_leaves_the_process_as_it_was() -> None:
         one("import numpy as np\nnp.seterr(all='raise')\nraise KeyboardInterrupt\n", "1")
     assert np.geterr() == before
     assert one("import numpy as np\nx = np.divide(1.0, np.zeros(1))\n", "x").text == "number[1] [inf]"
+
+
+def test_a_cached_import_works_in_every_set() -> None:
+    importlib.import_module("sklearn.model_selection")  # loaded before the first run, as in a worker
+    code = ("from sklearn.experimental import enable_halving_search_cv\n"
+            "from sklearn.model_selection import HalvingGridSearchCV\nx = n + 1\n")
+    cases = [{"set": number, "replace": [{"target": "n", "expected": "1", "source": str(number)}],
+              "parts": [{"index": 0, "observe": "x"}]} for number in (2, 3, 4)]
+    assert [outcome.text for outcome in grade(submission(code, "n = 1\n"), *cases).values()] == ["3", "4", "5"]

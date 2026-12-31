@@ -1775,7 +1775,8 @@ class Hooks:
 class _State:
     """What code may change in the process: the attributes of the libraries' modules and of the builtins,
     numpy's error state and print options, pandas' options, the environment, the warning filters and the
-    recursion limit. A module that is loaded later stays loaded, and a patch inside a class stays."""
+    recursion limit. A module that is loaded later stays loaded, and so do the names that
+    it added to others: a second import of it would not add them again. A patch inside a class stays."""
 
     def __init__(self) -> None:
         self.attributes = [
@@ -1791,9 +1792,6 @@ class _State:
     def restore(self) -> None:
         for module, saved in self.attributes:
             now = vars(module)
-            for name in [name for name in now if name not in saved]:
-                if sys.modules.get(f"{module.__name__}.{name}") is not now[name]:  # no submodule
-                    del now[name]
             for name, value in saved.items():
                 if name not in now or now[name] is not value:
                     now[name] = value
