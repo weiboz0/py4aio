@@ -4,6 +4,7 @@ verdicts that they get in CPython. The run itself is runner/scripts/case-runs.ts
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -58,6 +59,21 @@ def test_every_kind_of_program_has_its_verdicts(book: Book) -> None:
     for mutant in ("zeros", "ones", "shifted"):
         assert _right(item, mutant) == 0, mutant
         assert _right(items["p02"], mutant) == 0, mutant
+
+
+@pytest.mark.parametrize(("change", "total", "trips"), [
+    ("lists", 7.5, (3, True)), ("zeros", 0.0, (0, False)), ("ones", 1.0, (1, True)), ("shifted", 8.5, (4, False)),
+    ("reversed", 7.5, (True, 3))])
+def test_a_program_without_numpy_can_be_changed(monkeypatch: pytest.MonkeyPatch, change: str, total: float,
+                                                trips: tuple) -> None:
+    """An item in plain Python runs in a Python that has no packages."""
+    program = case_runs.changed_program("total = 7.5\ntrips = (3, True)\n", ["total", "trips"], [], change)
+    for name in ("numpy", "pandas"):
+        monkeypatch.setitem(sys.modules, name, None)
+    space: dict = {}
+    exec(program, space)  # noqa: S102
+    assert (space["total"], space["trips"]) == (total, trips)
+    assert [type(one) for one in space["trips"]] == [type(one) for one in trips]
 
 
 def test_a_change_that_does_not_happen_is_an_error(book: Book, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -29,6 +29,7 @@ import argparse
 import hashlib
 import inspect
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -39,6 +40,7 @@ from tools.aio import parity_audit as audit
 from tools.aio import site_cases, site_runnable
 from tools.aio.books import load_book_catalog, unit_dir
 
+_LIBRARY = re.compile(r"^    import (?:numpy as np|pandas as pd)\n", re.MULTILINE)
 _CHANGE = '''
 
 def __aio_module__():
@@ -50,6 +52,14 @@ def __aio_module__():
         Series = DataFrame = Index = type("NoTable", (), {{}})
     with contextlib.suppress(ImportError):
         import pandas as pd
+    class np:  # and one in plain Python has no arrays
+        ndarray = bool_ = number = floating = type("NoArray", (), {{}})
+        class random:
+            Generator = RandomState = type("NoGenerator", (), {{}})
+        def asarray(value):
+            raise TypeError
+    with contextlib.suppress(ImportError):
+        import numpy as np
 {helpers}
     return locals()
 
@@ -59,7 +69,7 @@ __aio__ = __aio_module__()
 
 def _helpers() -> str:
     """The wrong values and the lists of `cases.py`, as source that a program can carry."""
-    source = "\n\n".join(inspect.getsource(item).replace("    import pandas as pd\n", "") for item in (
+    source = "\n\n".join(_LIBRARY.sub("", inspect.getsource(item)) for item in (
         cc.same_value, cc._as_array, cc._kind, cc._signature, cc.same_type, cc.as_lists, cc._NoMutant,
         cc.mutate, cc._tried, cc._Outermost, cc._wrong))
     return _CHANGE.format(helpers="\n".join(f"    {line}" if line else "" for line in source.split("\n")))
