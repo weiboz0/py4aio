@@ -6118,11 +6118,13 @@ units:
     answers:
     - {what: vals_desc, place: part, observe: vals_desc, under: printed}
     - {what: 'vecs_desc (unit eigenvectors as columns, matched to vals_desc)', place: part, observe: 'np.shape(vecs_desc)
-        == (2, 2) and np.allclose(M @ vecs_desc, vecs_desc * vals_desc) and np.allclose((vecs_desc ** 2).sum(axis=0),
-        1)', under: printed, predicate: true, invariant: true}
+        == (2, 2) and np.allclose(M @ vecs_desc, np.asarray(vecs_desc) * vals_desc) and np.allclose((np.asarray(vecs_desc)
+        ** 2).sum(axis=0), 1)', under: printed, predicate: true, invariant: true}
     - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-10, under: printed, predicate: true, scalar: true}
     - {what: quad_max, place: part, observe: 0 <= quad_max < 1e-10, under: printed, predicate: true, scalar: true}
     - {what: '`resid_max` and `quad_max` are computed from the eigenpairs, not typed in', place: checklist}
+    - {what: 'the reorder is done in code, because `np.linalg.eig` promises no order (here the pairs may arrive
+        in the right one)', place: checklist}
     forbid:
     - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eigh,
         np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
@@ -6131,7 +6133,7 @@ units:
         np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
       scope: editor}
     reviewed: afa4cfe6ce7bbe25
-    review_digest: cdb1d150e9c42b6e
+    review_digest: e3f9790eb1420e1e
   - id: F6-p08
     fingerprint: 8bafaa59b0b607ac
     kind: code
@@ -6150,16 +6152,17 @@ units:
     answers:
     - {what: frob, place: part, observe: 'frob(A[:2] - 1)', under: substituted, scalar: true}
     - {what: frob_val, place: part, observe: frob_val, under: substituted, scalar: true}
-    - {what: check_gap, place: part, observe: check_gap == abs(frob_val - np.linalg.norm(A)) and check_gap < 1e-10,
-      under: substituted, predicate: true, scalar: true}
-    - {what: scale_gap, place: part, observe: scale_gap == abs(frob(-3 * A) - 3 * frob_val) and scale_gap < 1e-10,
-      under: substituted, predicate: true, scalar: true}
+    - {what: check_gap, place: part, observe: '0 <= check_gap < 1e-10 and np.isclose(check_gap, abs(frob_val - np.linalg.norm(A)),
+        rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true}
+    - {what: scale_gap, place: part, observe: '0 <= scale_gap < 1e-10 and np.isclose(scale_gap, abs(frob(-3 * A)
+        - 3 * frob_val), rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true, survives: {scale_gap.zeros: 'The
+          part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '`np.linalg.norm` appears in the `check_gap` line only', place: checklist}
     - {what: '`check_gap` and `scale_gap` are computed as described, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.linalg], scope: {functions: [frob]}}
     reviewed: 8bafaa59b0b607ac
-    review_digest: a643a9688acac5ee
+    review_digest: 1b0dbbfb60ba0f5d
   - id: F6-p09
     fingerprint: 24aeeca31029be54
     kind: code
@@ -6180,9 +6183,12 @@ units:
     - {what: 'vecs_desc (orthonormal columns, matched to vals_desc)', place: part, observe: 'np.allclose(np.einsum("ki,kj->ij",
         vecs_desc, vecs_desc), np.identity(6)) and np.allclose(np.einsum("ik,k,jk->ij", vecs_desc, vals_desc, vecs_desc),
         S)', under: substituted, predicate: true, invariant: true}
-    - {what: orth_gap, place: part, observe: 0 <= orth_gap < 1e-10, under: substituted, predicate: true, scalar: true}
-    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-10, under: substituted, predicate: true, scalar: true}
-    - {what: sum_gap, place: part, observe: 0 <= sum_gap < 1e-10, under: substituted, predicate: true, scalar: true}
+    - {what: orth_gap, place: part, observe: 0 <= orth_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {orth_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {recon_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: sum_gap, place: part, observe: 0 <= sum_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {sum_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '`sum_gap` comes from S rebuilt as a sum of outer products, not from the matrix product again', place: checklist}
     - {what: '`orth_gap` and `recon_gap` are computed from `vecs_desc`, `vals_desc` and `S`, not typed in', place: checklist}
     forbid:
@@ -6193,7 +6199,7 @@ units:
         np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
       scope: editor}
     reviewed: 24aeeca31029be54
-    review_digest: 42df57b6379abb8e
+    review_digest: 1379c16dc386de88
   - id: F6-p10
     fingerprint: 7cef1c36addeb70a
     kind: code
@@ -6218,9 +6224,12 @@ units:
         np.identity(4)) and np.allclose(np.einsum("ik,jk->ij", Vt, Vt), np.identity(4))', under: substituted, predicate: true,
       invariant: true}
     - {what: shapes, place: part, observe: 'shapes == ((7, 4), (4,), (4, 4))', under: substituted, predicate: true}
-    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-10, under: substituted, predicate: true, scalar: true}
-    - {what: u_gap, place: part, observe: 0 <= u_gap < 1e-10, under: substituted, predicate: true, scalar: true}
-    - {what: v_gap, place: part, observe: 0 <= v_gap < 1e-10, under: substituted, predicate: true, scalar: true}
+    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {recon_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: u_gap, place: part, observe: 0 <= u_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {u_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: v_gap, place: part, observe: 0 <= v_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {v_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: 'desc_ok, a Python bool', place: part, observe: desc_ok is True, under: substituted, predicate: true}
     - {what: 'nonneg_ok, a Python bool', place: part, observe: nonneg_ok is True, under: substituted, predicate: true}
     - {what: '`recon_gap`, `u_gap`, `v_gap`, `desc_ok` and `nonneg_ok` are computed from `U`, `s` and `Vt`, not
@@ -6233,7 +6242,7 @@ units:
         np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
       scope: editor}
     reviewed: 7cef1c36addeb70a
-    review_digest: 66a566edd8e4b04b
+    review_digest: 5eb0a20c4720bb5e
   - id: F6-p11
     fingerprint: 0e01fdfe200e7ed1
     kind: code
@@ -6251,10 +6260,11 @@ units:
     answers:
     - {what: lam_desc, place: part, observe: lam_desc, under: substituted}
     - {what: s, place: part, observe: s, under: substituted}
-    - {what: bridge_gap, place: part, observe: 'bridge_gap == abs(s**2 - lam_desc[:3]).max() < 1e-8', under: substituted,
-      predicate: true, scalar: true}
-    - {what: tail_max, place: part, observe: 'tail_max == abs(lam_desc[3:]).max() < 1e-10', under: substituted,
-      predicate: true, scalar: true}
+    - {what: bridge_gap, place: part, observe: '0 <= bridge_gap < 1e-8 and np.isclose(bridge_gap, abs(np.asarray(s)**2
+        - np.asarray(lam_desc)[:3]).max(), rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true,
+      survives: {bridge_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: tail_max, place: part, observe: 0 <= tail_max < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {tail_max.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     forbid:
     - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
         np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
@@ -6262,7 +6272,7 @@ units:
         np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
         np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
     reviewed: 0e01fdfe200e7ed1
-    review_digest: 7c6cac16b6aa33c5
+    review_digest: b7ca7abb1f4277ab
   - id: F6-p12
     fingerprint: b5fe00f06c6b353e
     kind: code
@@ -6283,8 +6293,9 @@ units:
     - {what: truncate, place: part, observe: 'truncate(W, W[0], W[:5], 2)', under: substituted}
     - {what: errs_direct, place: part, observe: errs_direct, under: substituted}
     - {what: errs_formula, place: part, observe: errs_formula, under: substituted}
-    - {what: identity_gap, place: part, observe: identity_gap == abs(errs_formula - errs_direct).max() < 1e-8, under: substituted,
-      predicate: true, scalar: true}
+    - {what: identity_gap, place: part, observe: '0 <= identity_gap < 1e-8 and np.isclose(identity_gap, abs(np.asarray(errs_formula)
+        - np.asarray(errs_direct)).max(), rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true,
+      survives: {identity_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: err_r2, place: part, observe: err_r2, under: substituted, scalar: true}
     - {what: '`errs_formula` comes from the singular values alone, with no truncation built', place: checklist}
     forbid:
@@ -6294,7 +6305,7 @@ units:
         np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
         np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
     reviewed: b5fe00f06c6b353e
-    review_digest: 8e96b06e7dfbc579
+    review_digest: dcb11fa36a1cd163
   - id: F6-p13
     fingerprint: 1221ae8100b9e3ef
     kind: code
@@ -6316,11 +6327,14 @@ units:
     - {what: shapes_thin, place: part, observe: 'shapes_thin == ((7, 3), (3,), (3, 3))', under: substituted, predicate: true}
     - {what: shapes_full, place: part, observe: 'shapes_full == ((7, 7), (3,), (3, 3))', under: substituted, predicate: true}
     - {what: lam_pad, place: part, observe: lam_pad, under: substituted}
-    - {what: pad_gap, place: part, observe: 0 <= pad_gap < 1e-8, under: substituted, predicate: true, scalar: true}
+    - {what: pad_gap, place: part, observe: 0 <= pad_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {pad_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: lam_desc, place: part, observe: lam_desc, under: substituted}
-    - {what: val_gap, place: part, observe: val_gap == abs(lam_pad - lam_desc).max() < 1e-8, under: substituted,
-      predicate: true, scalar: true}
-    - {what: proj_gap, place: part, observe: 0 <= proj_gap < 1e-8, under: substituted, predicate: true, scalar: true}
+    - {what: val_gap, place: part, observe: '0 <= val_gap < 1e-8 and np.isclose(val_gap, abs(np.asarray(lam_pad)
+        - np.asarray(lam_desc)).max(), rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true,
+      survives: {val_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: proj_gap, place: part, observe: 0 <= proj_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {proj_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: the tail eigenvector columns of the two routes are not compared entrywise, place: checklist}
     - {what: '`pad_gap` and `proj_gap` are computed from the arrays of the two routes, not typed in', place: checklist}
     forbid:
@@ -6330,7 +6344,7 @@ units:
         np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
         np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
     reviewed: 1221ae8100b9e3ef
-    review_digest: dcf109c3fae88dd7
+    review_digest: 977c2819d844bed7
   - id: F6-p14
     fingerprint: d22448cf29c9e0c7
     kind: code
@@ -6362,13 +6376,18 @@ units:
     - {what: 'vecs_e (orthonormal columns, matched to vals_e)', place: part, observe: 'np.allclose(np.einsum("ki,kj->ij",
         vecs_e, vecs_e), np.identity(5)) and np.allclose(np.einsum("ik,k,jk->ij", vecs_e, vals_e, vecs_e), S)',
       under: substituted, predicate: true, invariant: true}
-    - {what: val_gap, place: part, observe: val_gap == abs(vals_h - vals_e).max() < 1e-8, under: substituted, predicate: true,
-      scalar: true}
-    - {what: target_gap, place: part, observe: target_gap == abs(target - vals_h).max() < 1e-8, under: substituted,
-      predicate: true, scalar: true}
-    - {what: fixed_gap, place: part, observe: 0 <= fixed_gap < 1e-8, under: substituted, predicate: true, scalar: true}
-    - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-8, under: substituted, predicate: true, scalar: true}
-    - {what: 'raw_gap, reported as found (it depends on the signs that the library returns)', place: checklist}
+    - {what: val_gap, place: part, observe: '0 <= val_gap < 1e-8 and np.isclose(val_gap, abs(np.asarray(vals_h)
+        - np.asarray(vals_e)).max(), rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true, survives: {
+        val_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: target_gap, place: part, observe: '0 <= target_gap < 1e-8 and np.isclose(target_gap, abs(target - np.asarray(vals_h)).max(),
+        rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true, survives: {target_gap.zeros: 'The
+          part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: fixed_gap, place: part, observe: 0 <= fixed_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {fixed_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {resid_max.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: 'raw_gap, reported as found (it depends on the signs that the library returns)', place: part, observe: 'np.isclose(raw_gap,
+        abs(np.asarray(vecs_e) - np.asarray(vecs_h)).max(), rtol=0, atol=1e-12)', under: substituted, predicate: true}
     - {what: '`fixed_gap` and `resid_max` are computed from the eigenvectors of both routes, not typed in', place: checklist}
     forbid:
     - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eigvals,
@@ -6377,7 +6396,7 @@ units:
         np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svd, np.linalg.svdvals, np.linalg.tensordot,
         np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
     reviewed: d22448cf29c9e0c7
-    review_digest: cd867abb48a20584
+    review_digest: def1afbdfd38e07a
   - id: F6-p15
     fingerprint: 41d52663cda54625
     kind: proof
@@ -6423,15 +6442,19 @@ units:
     - {what: 'vecs_desc (orthonormal columns, matched to lam_desc)', place: part, observe: 'np.allclose(np.einsum("ki,kj->ij",
         vecs_desc, vecs_desc), np.identity(7)) and np.allclose(np.einsum("ik,k,jk->ij", vecs_desc, lam_desc, vecs_desc),
         S)', under: substituted, predicate: true, invariant: true}
-    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-10, under: substituted, predicate: true, scalar: true}
+    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {recon_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: frac, place: part, observe: frac, under: substituted}
     - {what: frac_top, place: part, observe: frac_top, under: substituted, scalar: true}
-    - {what: content_gap, place: part, observe: 0 <= content_gap < 1e-8, under: substituted, predicate: true, scalar: true}
-    - {what: n_nonzero, place: checklist}
+    - {what: content_gap, place: part, observe: 0 <= content_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {content_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: n_nonzero, place: part, observe: n_nonzero == np.count_nonzero(1e-10 < abs(np.linalg.eigvalsh(S))),
+      under: substituted, predicate: true}
     - {what: (a) the upper bound that the shape of `W` forces on `n_nonzero`, place: checklist}
     - {what: (a) the extra fact about the columns of `W` that makes the bound exact here, place: checklist}
     - {what: (c) the sentence on why the energy fractions are legitimate, place: checklist}
-    - {what: 'k90, with the no-qualifier case guarded by an assert', place: checklist}
+    - {what: 'k90, with the no-qualifier case guarded by an assert', place: part, observe: 'sum(frac[:int(k90)])
+        >= 0.90 > sum(frac[:int(k90) - 1]) and k90 == int(k90) > 0', under: substituted, predicate: true}
     - {what: '`recon_gap` and `content_gap` are computed as described, not typed in', place: checklist}
     forbid:
     - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
@@ -6441,7 +6464,7 @@ units:
         np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
       scope: editor}
     reviewed: cdad9ab1922f1515
-    review_digest: 2fcac89e23c70a6c
+    review_digest: 7ada7963b64eb4b8
   - id: F6-p18
     fingerprint: aef2264951f4633f
     kind: code
@@ -6465,12 +6488,16 @@ units:
     - {what: 'desc_ok, a bool', place: part, observe: 'isinstance(desc_ok, (bool, np.bool_)) and desc_ok', under: substituted,
       predicate: true}
     - {what: rel, place: part, observe: rel, under: substituted}
-    - {what: cross_gap, place: part, observe: 0 <= cross_gap < 1e-10, under: substituted, predicate: true, scalar: true}
+    - {what: cross_gap, place: part, observe: 0 <= cross_gap < 1e-10, under: substituted, predicate: true, scalar: true,
+      survives: {cross_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '`rel` comes from the error identity, with no truncation built', place: checklist}
-    - {what: 'r_star, after an assert that some rank qualifies', place: checklist}
-    - {what: floats_full, place: checklist}
-    - {what: floats_rstar, place: checklist}
-    - {what: floats_saved, place: checklist}
+    - {what: 'r_star, after an assert that some rank qualifies', place: part, observe: 'r_star == int(r_star) >=
+        0 and rel[int(r_star)] <= 0.10 and all(0.10 < e for e in rel[:int(r_star)])', under: substituted, predicate: true}
+    - {what: floats_full, place: part, observe: floats_full == np.size(W), under: substituted, predicate: true}
+    - {what: floats_rstar, place: part, observe: floats_rstar == r_star * (sum(np.shape(W)) + 1), under: substituted,
+      predicate: true}
+    - {what: floats_saved, place: part, observe: floats_saved + floats_rstar == floats_full, under: substituted,
+      predicate: true}
     - {what: '(e) the plot of `rel`: markers, grid, axis labels and the dashed line', place: checklist}
     - {what: (e) where the elbow is, place: checklist}
     - {what: (e) why the curve flattens past the elbow, place: checklist}
@@ -6483,7 +6510,7 @@ units:
         np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
         np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
     reviewed: aef2264951f4633f
-    review_digest: cf9c8ab086f02ab8
+    review_digest: a5a2dc9e1e5cb90f
   - id: F6-p19
     fingerprint: 53f4b586e92ad6ec
     kind: code
@@ -6500,19 +6527,20 @@ units:
     inputs: {SEED: given, rng: given, W: given}
     names: [scale_gap, claim1, transpose_gap, claim2, desc_ok, claim3, min_sigma, claim4]
     form: program
-    note: The other evidence variables would give away the verdicts, so only the smallest singular value is scored,
-      on other data.
+    note: The verdicts and the two gaps are not scored, because their parts or reasons would give the verdicts away.
+      The smallest singular value and the order test are scored, on other data.
     vary: [SEED]
     sets: 10
     answers:
     - {what: min_sigma, place: part, observe: min_sigma, under: substituted, scalar: true}
-    - {what: scale_gap, place: checklist}
-    - {what: 'claim1, a `bool`', place: checklist}
-    - {what: transpose_gap, place: checklist}
-    - {what: 'claim2, a `bool`', place: checklist}
-    - {what: 'desc_ok, a `bool`', place: checklist}
-    - {what: 'claim3, a `bool`', place: checklist}
-    - {what: 'claim4, a `bool`', place: checklist}
+    - {what: scale_gap, place: checklist, presence: {name: scale_gap, kind: number}}
+    - {what: 'claim1, a `bool`', place: checklist, presence: {name: claim1, kind: bool}}
+    - {what: transpose_gap, place: checklist, presence: {name: transpose_gap, kind: number}}
+    - {what: 'claim2, a `bool`', place: checklist, presence: {name: claim2, kind: bool}}
+    - {what: 'desc_ok, a `bool`', place: part, observe: 'isinstance(desc_ok, (bool, np.bool_)) and desc_ok == np.array_equal(np.linalg.svd(W)[1],
+        np.flip(np.sort(np.linalg.svd(W)[1])))', under: substituted, predicate: true}
+    - {what: 'claim3, a `bool`', place: checklist, presence: {name: claim3, kind: bool}}
+    - {what: 'claim4, a `bool`', place: checklist, presence: {name: claim4, kind: bool}}
     - {what: the one-sentence verdict on claim 1 with its evidence, place: checklist}
     - {what: the one-sentence verdict on claim 2 with its evidence, place: checklist}
     - {what: the one-sentence verdict on claim 3 with its evidence, place: checklist}
@@ -6525,7 +6553,7 @@ units:
         np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
       scope: editor}
     reviewed: 53f4b586e92ad6ec
-    review_digest: ba2c32736bd70022
+    review_digest: 67f9a092ad4e300f
   - id: F6-p20
     fingerprint: d05a58cb99546313
     kind: code
@@ -6574,11 +6602,14 @@ units:
       under: substituted, predicate: true, invariant: true}
     - {what: U (it rebuilds W with sig and V), place: part, observe: 'np.shape(U) == (8, 4) and np.allclose(np.einsum("ik,k,jk->ij",
         U, sig, V), W)', under: substituted, predicate: true, invariant: true}
-    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-8, under: substituted, predicate: true, scalar: true}
-    - {what: u_orth_gap, place: part, observe: 0 <= u_orth_gap < 1e-8, under: substituted, predicate: true, scalar: true}
+    - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {recon_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: u_orth_gap, place: part, observe: 0 <= u_orth_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {u_orth_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: 'desc_ok, a bool', place: part, observe: 'isinstance(desc_ok, (bool, np.bool_)) and desc_ok', under: substituted,
       predicate: true}
-    - {what: fro_gap, place: part, observe: 0 <= fro_gap < 1e-8, under: substituted, predicate: true, scalar: true}
+    - {what: fro_gap, place: part, observe: 0 <= fro_gap < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {fro_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '`recon_gap`, `u_orth_gap`, `fro_gap` and `desc_ok` are computed from the arrays, not typed in', place: checklist}
     forbid:
     - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
@@ -6588,7 +6619,7 @@ units:
         np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
       scope: editor}
     reviewed: 44ed5d2c00f97c0d
-    review_digest: 9021796546645fa8
+    review_digest: 0411418057d32ea9
   - id: F6-p22
     fingerprint: 3f51b3a31b96d792
     kind: code
@@ -6610,7 +6641,8 @@ units:
     - {what: power_iterate, place: part, observe: 'power_iterate(S, x0, 3)', under: substituted}
     - {what: q_top, place: part, observe: q_top, under: substituted}
     - {what: lam_est, place: part, observe: lam_est, under: substituted, scalar: true}
-    - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-8, under: substituted, predicate: true, scalar: true}
+    - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-8, under: substituted, predicate: true, scalar: true,
+      survives: {resid_max.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: est_short, place: part, observe: est_short, under: substituted, scalar: true}
     - {what: the comparison of `est_short` with `lam_est`, place: checklist}
     - {what: 'the sentence: why the iterate turns toward the top eigen-direction', place: checklist}
@@ -6619,7 +6651,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor}
     reviewed: 3f51b3a31b96d792
-    review_digest: 394f0510ffb51c73
+    review_digest: 8b626d72d2ef5088
   - id: F6-p23
     fingerprint: 33b43c4595b753ec
     kind: code
@@ -6717,14 +6749,21 @@ units:
         np.einsum("ik,jk->ij", W, W))', under: substituted, predicate: true}
     - {what: reconstruction_gap, place: part, observe: '0 <= reconstruction_gap < 1e-9 and np.isclose(reconstruction_gap,
         np.sqrt(np.sum((S_reconstructed - np.einsum("ik,jk->ij", W, W)) ** 2)), rtol=0, atol=1e-9)', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {reconstruction_gap.zeros: 'The part only bounds a rounding error,
+          and an exact zero is allowed.'}}
     - {what: sigma, place: part, observe: sigma, under: substituted}
-    - {what: bridge_gap, place: part, observe: 'bridge_gap == abs(sigma**2 - lam_desc[:4]).max() < 1e-9', under: substituted,
-      predicate: true, scalar: true}
+    - {what: bridge_gap, place: part, observe: '0 <= bridge_gap < 1e-9 and np.isclose(bridge_gap, abs(np.asarray(sigma)**2
+        - np.asarray(lam_desc)[:4]).max(), rtol=0, atol=1e-12)', under: substituted, predicate: true, scalar: true,
+      survives: {bridge_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: zero_block_energy, place: part, observe: 0 <= zero_block_energy < 1e-9, under: substituted, predicate: true,
-      scalar: true}
+      scalar: true, survives: {zero_block_energy.zeros: 'The part only bounds a rounding error, and an exact zero
+          is allowed.'}}
     - {what: spectrum_for_tail, place: part, observe: spectrum_for_tail, under: substituted}
-    - {what: tail_sq (its order is left open), place: part, observe: np.sort(tail_sq), under: substituted, invariant: true}
+    - {what: spectrum_for_tail holds exact zeros where an entry is zero to tolerance, place: part, under: substituted,
+      predicate: true, observe: 'np.allclose(spectrum_for_tail, lam_desc) and np.all((np.asarray(spectrum_for_tail)
+        == 0) | (np.abs(spectrum_for_tail) > 1e-9))'}
+    - {what: tail_sq (its order is left open), place: part, observe: np.sort(tail_sq), under: substituted, invariant: true,
+      survives: {tail_sq.reversed: The statement leaves the order of the entries open.}}
     - {what: rel_err2, place: part, observe: rel_err2, under: substituted}
     - {what: rank3_rel_err2, place: part, observe: abs(rank3_rel_err2) < 1e-12, under: substituted, predicate: true,
       scalar: true}
@@ -6732,9 +6771,12 @@ units:
       scalar: true}
     - {what: rank4_buys_nothing, place: part, observe: 'isinstance(rank4_buys_nothing, (bool, np.bool_)) and rank4_buys_nothing',
       under: substituted, predicate: true}
-    - {what: 'predicted_zero_count, set above `S` and above any spectrum', place: checklist}
-    - {what: observed_zero_count, place: checklist}
-    - {what: rank_from_spectrum, place: checklist}
+    - {what: 'predicted_zero_count, set above `S` and above any spectrum', place: checklist, presence: {name: predicted_zero_count,
+        kind: number}}
+    - {what: observed_zero_count, place: part, observe: 'observed_zero_count == np.count_nonzero(abs(np.linalg.eigvalsh(np.einsum("ik,jk->ij",
+        W, W))) <= 1e-9)', under: substituted, predicate: true}
+    - {what: rank_from_spectrum, place: part, observe: rank_from_spectrum + observed_zero_count == len(W), under: substituted,
+      predicate: true}
     - {what: 'part (a) builds `S` with broadcasting and one axis sum, without `@`, `np.matmul` or `np.dot`, in helpers
         too', place: checklist}
     - {what: '(c) both counts, and why the shape argument gave only a lower bound', place: checklist}
@@ -6748,7 +6790,7 @@ units:
     - {what: '`symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and `rank4_buys_nothing` are computed from
         the arrays, not typed in', place: checklist}
     reviewed: 7c0f945d98a8f1ba
-    review_digest: cea23f9259737d06
+    review_digest: c857f7f551ef72e3
 - unit: C7-pytorch
   concepts:
   - concept: python-inheritance
