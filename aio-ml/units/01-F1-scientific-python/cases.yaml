@@ -119,11 +119,11 @@ items:
     - readings: 'np.random.default_rng(74).integers(-30, 11, size=80) / 5'
       limits: 'np.array([-6.0, -4.0, -3.0, 0.0, 2.0])'
     - readings: 'np.random.default_rng(75).integers(0, 31, size=120) / 2'
-      limits: 'np.array([0.0, 2.0, 3.5, 6.0, 8.5, 9.0, 12.0, 15.0])'
+      limits: 'np.array([1.0, 2.0, 3.5, 6.0, 8.5, 9.0, 12.0, 13.5])'
     - readings: 'np.random.default_rng(76).integers(10, 27, size=50) / 4'
       limits: 'np.array([2.5, 4.0, 6.5])'
     - readings: 'np.random.default_rng(77).integers(-16, 17, size=100) / 8'
-      limits: 'np.array([-2.0, -1.5, -0.25, 0.0, 0.75, 1.25, 2.0])'
+      limits: 'np.array([-1.75, -1.5, -0.25, 0.0, 0.75, 1.25, 1.5])'
     require:
     - 'np.any(readings == limits[-1])'
     - 'np.all(np.diff(limits) > 0)'

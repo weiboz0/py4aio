@@ -85,6 +85,8 @@ MISTAKES = {
          "data_fixed = rng.integers(50, 100, size=(30, 4))"),
     ],
     "F1-p13": [
+        ("the seat itself is added to `neighbors`", "neighbors = neighbor_counts(padded)",
+         "neighbors = neighbor_counts(padded) + grid"),
         ("the empty seats are counted for the lonely ones", "lonely = (taken &", "lonely = (~taken &"),
         ("4 taken neighbors are not counted as crowded", "(neighbors >= 4)).sum()\nquiet", "(neighbors > 4)).sum()\nquiet"),
         ("all seats without taken neighbors are counted", "quiet_empty = ((~taken) & (neighbors == 0)).sum()",
@@ -121,6 +123,7 @@ MISTAKES = {
         ("the median is taken for the mean", "mean_before = before.mean()", "mean_before = np.median(before)"),
     ],
     "F1-p21": [
+        ("values beyond the last edge go into the last bin", "(values == edges[-1])", "(values >= edges[-1])"),
         ("a value on the last edge is dropped", "    counts[-1] += (values == edges[-1]).sum()", "    counts[-1] += 0"),
         ("every bin takes its right edge too", "(values < hi)", "(values <= hi)"),
         ("the left edge is left out", "(values >= lo)", "(values > lo)"),
