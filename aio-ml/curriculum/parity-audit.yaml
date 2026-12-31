@@ -4583,7 +4583,7 @@ units:
     - {what: sensors, place: part, observe: sensors.equals(pd.read_csv("data/sensors.csv")), under: printed, predicate: true}
     - {what: n_faulty, place: part, observe: n_faulty, under: printed, enumerable: true, scalar: true, strict: int}
     - {what: pressure_mean, place: part, observe: pressure_mean, under: printed, scalar: true, strict: float}
-    - {what: hot, place: part, observe: 'hot[["status", "temp_c", "vibration_mm_s"]]', under: printed}
+    - {what: hot, place: part, observe: 'hot[["status", "temp_c", "vibration_mm_s"]].reset_index(drop=True)', under: printed}
     - {what: hot_faulty_frac, place: part, observe: hot_faulty_frac, under: printed, enumerable: true, scalar: true,
       strict: float}
     - {what: X_sub, place: part, observe: 'X_sub[::3]', under: printed}
@@ -4592,7 +4592,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, open, csv, np.loadtxt, np.genfromtxt], scope: editor}
     reviewed: 35142bff23162b23
-    review_digest: 4a2adf99e91a868b
+    review_digest: 2ce17534b7009b6f
   - id: C4-p07
     fingerprint: d939c44517a71718
     kind: code
@@ -5014,14 +5014,14 @@ units:
       the program, not files. The statement also fixes the threshold, the species and the shapes.'
     answers:
     - {what: beans, place: part, observe: beans.equals(pd.read_csv("data/beans.csv")), under: printed, predicate: true}
-    - {what: n_rows, place: part, observe: n_rows, under: printed, enumerable: true, scalar: true, strict: int}
-    - {what: n_cols, place: part, observe: n_cols, under: printed, enumerable: true, scalar: true, strict: int}
+    - {what: n_rows, place: part, observe: n_rows, under: printed, enumerable: true, scalar: true, strict: integer}
+    - {what: n_cols, place: part, observe: n_cols, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: class_counts, place: part, observe: class_counts.sort_index(), under: printed, enumerable: true, invariant: true}
     - {what: mean_mass, place: part, observe: mean_mass, under: printed, scalar: true, strict: float}
     - {what: mass_by_species, place: part, observe: 'dict(zip(mass_by_species.index, np.ravel(mass_by_species)))',
       under: printed, invariant: true}
-    - {what: n_heavy, place: part, observe: n_heavy, under: printed, enumerable: true, scalar: true, strict: int}
-    - {what: n_heavy_cava, place: part, observe: n_heavy_cava, under: printed, enumerable: true, scalar: true, strict: int}
+    - {what: n_heavy, place: part, observe: n_heavy, under: printed, enumerable: true, scalar: true, strict: integer}
+    - {what: n_heavy_cava, place: part, observe: n_heavy_cava, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: max_moisture, place: part, observe: max_moisture, under: printed, scalar: true, strict: float}
     - {what: X, place: part, observe: 'X[::8]', under: printed}
     - {what: 'X: every row', place: part, observe: 'np.array_equal(X, beans[["length_mm", "width_mm", "mass_g",
@@ -5030,7 +5030,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: adeb2648359ab7b6
-    review_digest: a801b0c6dd8a4cfc
+    review_digest: f3f65cb75dced040
   - id: C4-p21
     fingerprint: 6555e2c9f239d298
     kind: code
