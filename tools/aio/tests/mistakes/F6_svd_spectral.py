@@ -14,10 +14,11 @@ part can see a mistake in them, and none is listed here:
 MISTAKES = {
     "F6-p07": [
         ("the values are left in ascending order", "np.argsort(vals_raw)[::-1]", "np.argsort(vals_raw)"),
+        ("the pairs keep the order in which eig returns them", "np.argsort(vals_raw)[::-1]", "np.arange(2)"),
         ("the eigenvectors are read from the rows", "vecs_raw[:, order]", "vecs_raw.T[:, order]"),
         ("the residual scales the rows, not the columns", "M @ vecs_desc - vecs_desc * vals_desc",
          "M @ vecs_desc - vals_desc[:, None] * vecs_desc"),
-        ("the off-diagonal product is left out of the quadratic", "(5 - vals_desc) - 2)", "(5 - vals_desc))"),
+        ("the off-diagonal product is left out of the quadratic", "(6 - vals_desc) - 2)", "(6 - vals_desc))"),
     ],
     "F6-p08": [
         ("the root is missing", "np.sqrt((A * A).sum())", "(A * A).sum()"),

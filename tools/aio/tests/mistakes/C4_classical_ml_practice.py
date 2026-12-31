@@ -18,6 +18,7 @@ MISTAKES = {
         ("the denominator is every machine, not the hot ones", '(hot["status"] == "faulty").mean()',
          '(hot["status"] == "faulty").sum() / len(sensors)'),
         ("the two columns change places", '["temp_c", "vibration_mm_s"]', '["vibration_mm_s", "temp_c"]'),
+        ("the threshold counts as greater", 'sensors["temp_c"] > 66.92', 'sensors["temp_c"] >= 66.92'),
     ],
     "C4-p07": [
         ("the farthest rows vote", "[:, :k]", "[:, -k:]"),
@@ -52,9 +53,9 @@ MISTAKES = {
     ],
     # C4-p15 is `self`: the parts left would score only the split, a line that its statement prints.
     "C4-p16": [
-        ("machine 0 stays among the training rows", "X_rest, y_rest = Xs[1:], ys[1:]", "X_rest, y_rest = Xs, ys"),
+        ("machine 7 stays among the training rows", "X_rest, y_rest = Xs[rest], ys[rest]", "X_rest, y_rest = Xs, ys"),
         ("sample instead of population standard deviation", "X_rest.std(axis=0)", "X_rest.std(axis=0, ddof=1)"),
-        ("the deviations include machine 0", "X_rest.std(axis=0)", "Xs.std(axis=0)"),
+        ("the deviations include machine 7", "X_rest.std(axis=0)", "Xs.std(axis=0)"),
     ],
     "C4-p18": [
         ("the square root is forgotten", "np.sqrt(num / den)", "num / den"),
@@ -64,12 +65,13 @@ MISTAKES = {
         ("the Manhattan threshold divides by a sum", "(B[0] - A[0])", "(B[0] + A[0])"),
     ],
     "C4-p20": [
-        ("the second condition is forgotten", '((beans["mass_g"] > 0.7) & (beans["species"] == "cava"))',
-         '(beans["mass_g"] > 0.7)'),
+        ("the second condition is forgotten", '((beans["mass_g"] > 0.698) & (beans["species"] == "cava"))',
+         '(beans["mass_g"] > 0.698)'),
         ("total mass instead of mean mass by species", '.groupby("species")["mass_g"].mean()',
          '.groupby("species")["mass_g"].sum()'),
         ("the largest value of another column", 'beans["moisture_pct"].max()', 'beans["length_mm"].max()'),
         ("rows and columns change places", "n_rows = int(beans.shape[0])", "n_rows = int(beans.shape[1])"),
+        ("the threshold counts as greater", 'n_heavy = int((beans["mass_g"] > 0.698)', 'n_heavy = int((beans["mass_g"] >= 0.698)'),
     ],
     "C4-p21": [
         ("a sum instead of a product", 'derived["ridge_temp_c"] * derived["soil_moisture_pct"]',
