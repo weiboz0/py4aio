@@ -533,7 +533,7 @@ units:
     - {what: neighbor_counts, place: part, observe: neighbor_counts(seats), under: substituted, enumerable: true,
       strict: integer}
     - {what: '`neighbors`, the result of your own function on `padded`', place: part, observe: 'np.array_equal(neighbors,
-        neighbor_counts(padded))', under: printed, predicate: true}
+        neighbor_counts(np.asarray(padded)))', under: printed, predicate: true}
     - {what: 'lonely, counted on your own `neighbors`', place: part, observe: 'lonely == np.count_nonzero(np.asarray(neighbors)[grid
         > 0] == 0)', under: printed, predicate: true, scalar: true}
     - {what: 'crowded, counted on your own `neighbors`', place: part, observe: 'crowded == np.count_nonzero(np.asarray(neighbors)[grid
@@ -545,7 +545,7 @@ units:
     - {banned: [for, while, comprehension], scope: {functions: [neighbor_counts]}}
     note: Each argument is a table of zeros and ones of the padded shape, with a border of zeros.
     reviewed: 16cc629792452230
-    review_digest: 40dd063249d687d7
+    review_digest: 033721bf1624e743
   - id: F1-p20
     fingerprint: afbec186cdbf6493
     kind: code
