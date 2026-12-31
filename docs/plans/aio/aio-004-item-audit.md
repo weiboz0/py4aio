@@ -1,6 +1,6 @@
 # Plan aio-004 — The parity audit: how every practice item and concept will be checked
 
-**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run pending.
+**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run ALL GREEN; see the report.
 **Spec:** design 019 v6 (feature parity; py4kids `docs/designs/019-aio-feature-parity.md`), §3 row aio-004.
 **Autopilot** per AGENTS.md (author, 2026-12-30: end-to-end, no stops for trivial confirmations).
 
@@ -145,3 +145,23 @@ Samples are drawn with recorded seeds (20261230, 20261231, 20270101) and never r
 - **[opus]: APPROVE WITH NITS.** A correct list failed in C3-p17 `[FIXED]`; `strict` undefined `[FIXED]`; script magics `[FIXED]`; C9-p22 differs from p23 and p24 because its statement also says "using NumPy only" `[WONTFIX]`.
 
 ## Post-Execution Report
+
+**2026-12-30.** Shipped together with aio-009 in one pull request, because the errata change the rows of this table.
+
+- **Shipped:** `tools/aio/parity_audit.py` with its tests, wired into `ci-local.sh`, and the reviewed table of each book.
+- **Counts, after the errata:**
+
+| | `aio-ml` | `aio-dl` |
+|---|---|---|
+| items | 437 | 148 |
+| code / multiple choice / package-bound / proof / prose | 241 / 83 / 58 / 48 / 7 | 7 / 30 / 75 / 23 / 13 |
+| code items: program / expression / self | 150 / 67 / 24 | 1 / 6 / 0 |
+| code items with a single input set | 52 | 0 |
+| checked parts | 1,188 | 40 |
+| concepts: program / answer Try-it | 102 / 47 | 6 / 31 |
+
+- **Verification:** `ci-local.sh --all-books` on 895a05b: ALL GREEN, no skip (1,278 and 2,250 tests; both books executed; all editions rendered; `overlap-scan --require-corpus` passed for both).
+  A first full run failed on one test of aio-009 that opened a book by its path instead of through the registry; fixed, and the whole run repeated.
+- **Known and accepted:** the tool warns about nine items whose parts are all predicates tied to no data, and about shared names of enumerable answers. aio-006 and the roll-out plan look at both.
+- **Open:** design 019 §1 still shows the counts from before the errata. It lives in py4kids and is updated there with the mirror; until then this table is the authority.
+- **Follow-up:** the mirror pull request in py4kids travels with aio-005, as agreed with that repository's session.
