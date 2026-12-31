@@ -142,6 +142,17 @@ Also in this round: `cases-check` names, in an INFO line, the small numbers that
 All 18 were read and are coincidences.
 `api-comments-check` no longer reads the `verify` cells of `lesson-solutions.ipynb`, which no student sees.
 
+### Site part, round 3, at py4kids `5267f289`
+
+- [opus] (Opus 5.6) had approved in round 2.
+- [codex] (gpt-6.1-terra) APPROVE WITH NITS.
+
+1. [codex] [FIXED] The rule on told results dropped the sign of a number, so a test against `-5` passed when the statement shows 5.
+   A literal and a number in the statement are now compared with their signs. In `3-5` and `x - 5` the statement shows 5.
+
+The legend of F1 stays as it is, for the reasons in round 2: swapped names fail already, and going by a plot's label would refuse two right programs.
+The gate of the site part is closed.
+
 ## Post-Execution Report
 
 ## Rulings during implementation (for the content gate)

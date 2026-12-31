@@ -1000,6 +1000,17 @@ def test_a_number_is_shown_however_it_is_written(said: str, observe: str) -> Non
     assert cc.told_results(observe, [cc.audit.Cell(MD, "Draw 7.")], "", row)
 
 
+@pytest.mark.parametrize(("said", "observe", "shown"), [
+    ("Add 5.", "share == -5", False), ("Start at -5.", "share == -5", True), ("Start at $-5$.", "share == -5.0", True),
+    ("Start at \u22125.", "share == -5", True), ("Start at -5.", "share == 5", False), ("Take x - 5.", "share == 5", True),
+    ("Take x - 5.", "share == -5", False), ("Rows 3-5.", "share == -5", False), ("- 5 rows", "share == 5", True),
+    ("Set `v = np.array([2,-5])`.", "np.allclose(gaps, [2, -5])", True), ("Use 5 and 2.", "np.allclose(gaps, -np.array([2, 5]))", False),
+    ("Add 5.", "abs(share + -5) < 1e-9", False), ("Add 5.", "share == +5", True), ("Add 5.", "share in (5, -5)", False)])
+def test_a_number_is_shown_with_its_sign(said: str, observe: str, shown: bool) -> None:
+    found = cc.told_results(observe, [cc.audit.Cell(MD, said)], "", {"names": ["gaps", "share"]})
+    assert (found == []) == shown, found
+
+
 @pytest.mark.parametrize(("observe", "told"), [
     ("abs(148 * p - 54) < 1e-9", True), ("148 * p == 54", True), ("np.isclose(p, 54 / 148)", True),
     ("abs(p / 54 - 1 / 148) < 1e-9", True), ("abs(p - 54) < 1e-9", False), ("abs(q - 54 * p) < 1e-9", False),

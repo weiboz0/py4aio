@@ -1380,8 +1380,10 @@ def _literals(node: ast.AST, beside: bool = False) -> list[Any] | None:
     if isinstance(node, ast.Constant):
         return [node.value]
     if isinstance(node, ast.UnaryOp):
-        parts = [node.operand]
-    elif isinstance(node, ast.BinOp):
+        values = _literals(node.operand, beside)
+        return values if values is None or not isinstance(node.op, ast.USub) else [
+            -value if isinstance(value, (int, float)) and not isinstance(value, bool) else value for value in values]
+    if isinstance(node, ast.BinOp):
         parts = [node.left] if beside and isinstance(node.op, ast.Pow) else [node.left, node.right]
     elif isinstance(node, (ast.Tuple, ast.List, ast.Set)):
         parts = node.elts
@@ -1396,10 +1398,12 @@ def _literals(node: ast.AST, beside: bool = False) -> list[Any] | None:
 
 
 def _numbers_in(text: str) -> set[float]:
-    """Every number that a text shows; `500,000`, `500_000` and `500{,}000` are one, and `3,100` may be two."""
+    """Every number that a text shows; `500,000`, `500_000` and `500{,}000` are one, and `3,100` may be two.
+
+    A minus right before a number is its sign, unless a name, a number or a bracket ends there (`3-5`)."""
     grouped = re.sub(r"(?<=\d)(?:,|_|\{,\})(?=\d{3}(?!\d))", "", text)
-    return {float(found) for one in (text, grouped) for found in re.findall(
-        r"(?<![\w.])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", one)}
+    return {float(("-" if sign else "") + found) for one in (text, grouped) for sign, found in re.findall(
+        r"((?<![\w.)\]}])[-\u2212])?(?<![\w.])((?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)", one)}
 
 
 def _solvable(sides: list[ast.expr]) -> bool:
