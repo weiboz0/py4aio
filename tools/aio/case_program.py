@@ -163,7 +163,8 @@ D3). It cannot show anything of a reference, because a `Session` is given none.
 
 `Session.presence([{name, kind}])` answers the same way for a required answer that is not scored:
 `value` with the text `set` when the name is set and has the kind (`array`, `number`, `bool`, `text`,
-`list`, `tuple`, `dict`), `error` when the kind is wrong.
+`list`, `tuple`, `dict`, or `values`), `error` when the kind is wrong. `values` is for an answer whose
+statement names no container: a NumPy array, a pandas Series or a flat list or tuple, not an empty one.
 
 **Hooks.** `Hooks` holds what the exporter and the runner do differently: the module a program runs in,
 the streams, folder and time budget around student code (`guard`), source registration for tracebacks,
@@ -1074,7 +1075,7 @@ def rounding_risks(value: object, rounding: object = None) -> list[Risk]:
 
 _DTYPE = re.compile(r"(?:float|u?int|complex)\d+")
 STRICT_WORDS = frozenset({"float", "integer", "int", "bool", "list", "tuple"})
-KINDS = ("array", "number", "bool", "text", "list", "tuple", "dict")
+KINDS = ("array", "values", "number", "bool", "text", "list", "tuple", "dict")
 _WANTED = {
     "float": "a decimal number (`float`)", "integer": "a whole number (an integer type)",
     "int": "a plain Python `int`", "bool": "a truth value (`bool`)", "list": "a `list`",
@@ -2425,7 +2426,7 @@ def _sharing(shared: dict[str, tuple[str, Any]], stops: tuple[type[BaseException
 
 
 _KIND_WORDS = {
-    "array": "a NumPy array", "number": "a number", "bool": "`True` or `False`", "text": "text",
+    "array": "a NumPy array", "values": "an array, a Series or a list of values", "number": "a number", "bool": "`True` or `False`", "text": "text",
     "list": "a list", "tuple": "a tuple", "dict": "a dict",
 }
 
@@ -2437,6 +2438,12 @@ def _has_kind(value: object, kind: str) -> bool:
     if kind == "array":
         numpy = _module("numpy")
         return numpy is not None and isinstance(value, numpy.ndarray)
+    if kind == "values":  # in whatever holds them, one or more, but no nested ones in a list
+        numpy, pandas = _module("numpy"), _module("pandas")
+        if type(value) in (list, tuple):
+            return 0 < len(value) <= 100 * MAXIMUM_VALUES and all(_scalar(item) is not None for item in value)
+        return (numpy is not None and isinstance(value, numpy.ndarray) and value.ndim > 0 and value.size > 0) or (
+            pandas is not None and isinstance(value, (pandas.Series, pandas.Index)) and len(value) > 0)
     scalar = _scalar(value)
     if kind == "number":
         return value is not None and scalar is not None and (

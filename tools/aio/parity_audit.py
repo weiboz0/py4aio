@@ -111,6 +111,8 @@ The computed `notes` of a row warn about given code that the solution writes dif
     reject, for example `resid_max.zeros`. The mutants are `zeros`, `ones`, `shifted`, `reversed` and
     `first-argument`; `cases-check` says which survive.
   - A `checklist` answer that the student writes in code has `presence: {name: preds, kind: array}`.
+    The kinds: `array` (a NumPy array and nothing else), `values` (an array, a Series or a flat list, for
+    a statement that names no container), `number`, `bool`, `text`, `list`, `tuple`, `dict`.
     It is not scored, but the item is not finished while the name is unset or of another kind: `array`,
     `number`, `bool`, `text`, `list`, `tuple` or `dict`.
 - `forbid`: a list of `{banned: [...], scope: ..., allow: [...]}`. A banned word is `for`, `while`,

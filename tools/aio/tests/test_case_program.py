@@ -1209,3 +1209,15 @@ def test_what_the_program_does_stays_for_its_parts_and_ends_with_its_check() -> 
     outcomes = grade(sub, printed("g()", "g()"))
     assert [outcome.status for outcome in outcomes.values()] == ["error", "error"]
     assert np.geterr()["divide"] != "raise"
+
+
+@pytest.mark.parametrize(("value", "passes"), [
+    ("np.array(['a', 'b'])", True), ("np.arange(4)", True), ("pd.Series(['a', 'b'])", True), ("[1, 2, 3]", True),
+    ("('a', 'b')", True), ("[np.float64(1), 2]", True), ("pd.DataFrame({'a': [1]})", False), ("3", False),
+    ("'ab'", False), ("[]", False), ("np.array(3)", False), ("[[1, 2], [3, 4]]", False), ("{'a': 1}", False),
+    ("None", False)])
+def test_values_are_present_in_any_container(value: str, passes: bool) -> None:
+    session = cp.Session(submission(f"import numpy as np\nimport pandas as pd\ny = {value}\n"))
+    outcome, = session.presence([{"name": "y", "kind": "values"}])
+    assert (outcome.status == "value") is passes
+    assert passes or "`y` must be an array, a Series or a list of values." in outcome.detail
