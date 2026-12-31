@@ -140,7 +140,7 @@ try-its:
     concept: linear-independence-span
     minutes: 5
     check: answer
-    answer_format: {case: insensitive, hint: 'Three whole numbers, written (list, a, b)'}
+    answer_format: {case: insensitive, hint: 'Three integers, written (list, a, b)'}
   f4-try-rank:
     concept: rank
     minutes: 5
