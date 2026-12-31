@@ -4,8 +4,8 @@ counts:
   concepts: 149
   unit_practices: 437
   lesson_sessions: 69
-  unit_nonpractice_notebooks: 107
-  unit_notebooks: 981
+  unit_nonpractice_notebooks: 108
+  unit_notebooks: 982
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 18635
@@ -631,6 +631,7 @@ input_paths:
 - units/12-F6-svd-spectral/practice/p25.ipynb
 - units/12-F6-svd-spectral/practice/p25_solution.ipynb
 - units/12-F6-svd-spectral/review.ipynb
+- units/13-C7-pytorch/lesson-solutions.ipynb
 - units/13-C7-pytorch/lesson.ipynb
 - units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb
 - units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb
@@ -1027,7 +1028,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 1537c797c9f1108f1779850218b65313c656254b28a54723095b0b5c842dfed6
+  semantic_sha256: 1747eb1de887e2fbe38205d9d4d47437295a205cf1209c6c7ff6222592d3e7b6
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -35013,6 +35014,156 @@ notebooks:
   - svd
   declared_problem_ids: []
   api_tokens: []
+- path: units/13-C7-pytorch/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: c1e29a26e33a31557b80995ee336654f7f06f99266af8f8d0d2badb36fd6f968
+  anchors:
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Which method runs? :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Which method runs?'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Which method runs? :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Which method runs?'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: A layer with a limit :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: A layer with a limit :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Three modules, one audit :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Three modules, one audit :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: The one input that fires :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: The one input that fires'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: The one input that fires :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: The one input that fires'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Used three times :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Used three times'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Used three times :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Used three times'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C7-pytorch
+  declared_concept_ids:
+  - custom-layers
+  - manual-weights
+  - nn-module
+  - parameter-counting
+  - python-inheritance
+  - requires-grad
+  - torch-tensors
+  declared_problem_ids: []
+  api_tokens:
+  - flat.view
+  - late.peek
+  - limiter.parameters
+  - m.parameters
+  - module.parameters
+  - night.total
+  - nn.Parameter
+  - nn.Sequential
+  - p.numel
+  - self.first
+  - self.gate
+  - self.last
+  - self.middle
+  - self.middle1
+  - self.middle2
+  - self.middle3
+  - self.price
+  - self.ride
+  - torch.arange
+  - torch.ones
+  - torch.tensor
+  - torch.zeros
+  - turned.reshape
+  - y.sum
 - path: units/13-C7-pytorch/lesson.ipynb
   kind: notebook
   semantic_sha256: 36880eb8b424c0bb60fa19c1b35438fa53a88461477342b22812381489c68135
