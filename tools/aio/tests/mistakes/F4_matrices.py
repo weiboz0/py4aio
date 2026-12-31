@@ -58,7 +58,8 @@ MISTAKES = {
     ],
     "F4-p16": [
         ("the products are averaged over time", "D[:, None, :]).sum(axis=0)", "D[:, None, :]).mean(axis=0)"),
-        ("the channel means are taken off first", "Gc = (D[:, :, None]", "D = D - D.mean(axis=0)\nGc = (D[:, :, None]"),
+        ("the channel means are taken off first", "Gc = (D[:, :, None] * D[:, None, :]).sum(axis=0)",
+         "E = D - D.mean(axis=0)\nGc = (E[:, :, None] * E[:, None, :]).sum(axis=0)"),
         ("divided by the squared lengths", "np.sqrt(np.diagonal(Gc))", "np.diagonal(Gc)"),
     ],
     "F4-p17": [
