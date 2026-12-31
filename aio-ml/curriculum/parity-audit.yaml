@@ -4612,13 +4612,16 @@ units:
     - {what: knn_predict, place: part, observe: 'knn_predict(X_tr, y_tr, X_q, k)', under: substituted, enumerable: true,
       strict: integer}
     - {what: d2, place: part, observe: 'np.asarray(d2)[:, ::4]', under: printed}
-    - {what: 'preds, an integer array', place: checklist, presence: {name: preds, kind: array}}
-    - {what: 'train_acc_k1, a `float`', place: checklist, presence: {name: train_acc_k1, kind: number}}
+    - {what: preds, place: part, observe: 'np.array_equal(preds, [y_train[np.argsort(np.linalg.norm(X_train - x,
+        axis=1))[:5]].sum() > 2 for x in X_query])', under: printed, predicate: true}
+    - {what: train_acc_k1, place: part, observe: 'isinstance(train_acc_k1, float) and np.isclose(train_acc_k1, np.mean([y_train[np.argmin(np.linalg.norm(X_train
+        - x, axis=1))] == label for x, label in zip(X_train, y_train)]))', under: printed, predicate: true, scalar: true}
+    - {what: 'preds, as an integer array', place: checklist, presence: {name: preds, kind: array}}
     - {what: one sentence on why train_acc_k1 comes out as it does by construction, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn, scipy, np.linalg], scope: editor}
     reviewed: d939c44517a71718
-    review_digest: 7c25d5bc0fd9528a
+    review_digest: b16dcb2c9a4b4c1f
   - id: C4-p08
     fingerprint: efd6a6828bf2aa97
     kind: code
@@ -4673,15 +4676,17 @@ units:
         step in pipe.steps] == [("scaler", "StandardScaler"), ("knn", "KNeighborsClassifier")] and pipe[1].n_neighbors
         == 5', under: substituted, predicate: true}
     - {what: pipe (fitted on the training rows only), place: part, observe: 'pipe[0].mean_', under: substituted}
-    - {what: 'test_acc, a `float`', place: checklist, presence: {name: test_acc, kind: number}}
-    - {what: bare_acc, place: checklist, presence: {name: bare_acc, kind: number}}
+    - {what: test_acc, place: part, observe: 'isinstance(test_acc, float) and np.isclose(test_acc, np.mean(pipe.predict(X_te)
+        == np.asarray(y_te)))', under: substituted, predicate: true, scalar: true}
+    - {what: bare_acc, place: part, observe: 'np.isclose(bare_acc, np.mean(KNeighborsClassifier().fit(X_tr, y_tr).predict(X_te)
+        == np.asarray(y_te)))', under: substituted, predicate: true, scalar: true}
     - {what: one sentence naming the fact about the wine features that explains the gap, place: checklist}
     - {what: 'the bans that Check cannot see: no scaler fitted outside the pipeline, nothing fitted on test rows,
         no other model', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: ab5434963172a8e1
-    review_digest: a82b3f9458914182
+    review_digest: c3a773ed975ae491
   - id: C4-p10
     fingerprint: 951f311658939d61
     kind: code
@@ -4720,20 +4725,31 @@ units:
     sets: 4
     answers:
     - {what: X, place: part, observe: 'np.asarray(X)[:10]', under: printed}
-    - {what: y, place: checklist}
     - {what: X_tmp, place: part, observe: 'np.asarray(X_tmp)[:10]', under: substituted}
     - {what: y_tmp (the mean row for each species), place: part, observe: '[np.asarray(X_tmp)[np.asarray(y_tmp)
         == name].mean(axis=0) for name in np.unique(y_tmp)]', under: substituted}
     - {what: best_k, place: part, observe: 'type(best_k) is int and np.asarray(val_accs)[list(ks).index(best_k)]
         == max(val_accs) <= 1 and all(np.asarray(val_accs)[ks < best_k] < max(val_accs))', under: substituted, predicate: true,
       scalar: true}
-    - {what: the second split into training and validation rows, place: checklist}
-    - {what: val_accs, place: checklist, presence: {name: val_accs, kind: array}}
-    - {what: 'test_acc, a `float`', place: checklist, presence: {name: test_acc, kind: number}}
+    - {what: y, place: part, observe: 'np.array_equal(y, pd.read_csv("data/beans.csv", usecols=["species"])["species"])',
+      under: printed, predicate: true}
+    - {what: val_accs (and the second split and the scaling behind them), place: part, observe: 'np.shape(val_accs)
+        == (6,) and (lambda fit, seen, fit_y, seen_y: np.allclose(val_accs, list(map((lambda k: np.mean(KNeighborsClassifier(n_neighbors=k).fit((fit
+        - np.mean(fit, axis=0)) / np.std(fit, axis=0), fit_y).predict((seen - np.mean(fit, axis=0)) / np.std(fit,
+        axis=0)) == seen_y)), ks))))(*train_test_split(np.asarray(X_tmp), np.asarray(y_tmp), test_size=18, random_state=SEED,
+        stratify=y_tmp))', under: substituted, predicate: true, survives: {X_tmp.shifted: Scaling removes a shift
+          of all rows alike; the part on `X_tmp` rejects it.}}
+    - {what: test_acc (and the refit behind it), place: part, observe: 'isinstance(test_acc, float) and (lambda
+        fit, seen, fit_y, seen_y: np.isclose(test_acc, (lambda k: np.mean(KNeighborsClassifier(n_neighbors=k).fit((fit
+        - np.mean(fit, axis=0)) / np.std(fit, axis=0), fit_y).predict((seen - np.mean(fit, axis=0)) / np.std(fit,
+        axis=0)) == seen_y))(best_k)))(*train_test_split(np.asarray(X), np.asarray(y), test_size=18, random_state=SEED,
+        stratify=y))', under: substituted, predicate: true, scalar: true, survives: {X.shifted: Scaling removes
+          a shift of all rows alike; the part on `X` rejects it.}}
+    - {what: 'val_accs, as a NumPy array', place: checklist, presence: {name: val_accs, kind: array}}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaler fitted outside a pipeline,
         no other model', place: checklist}
     reviewed: c9aa9604c014618a
-    review_digest: 2474aecbbf306f83
+    review_digest: 4b15420bfbba6998
   - id: C4-p12
     fingerprint: af6a648e6b5dec4e
     kind: proof
@@ -4783,7 +4799,6 @@ units:
     sets: 3
     answers:
     - {what: X, place: part, observe: 'np.asarray(X)[:10]', under: printed}
-    - {what: y, place: checklist}
     - {what: X_tr, place: part, observe: 'np.asarray(X_tr)[:10]', under: substituted}
     - {what: y_tr (the training rows that share the first label), place: part, observe: 'np.asarray(X_tr)[np.asarray(y_tr)
         == np.asarray(y_tr)[0]][:10]', under: substituted}
@@ -4792,16 +4807,24 @@ units:
         == name].mean(axis=0) for name in np.unique(y_te)]', under: substituted}
     - {what: Z_tr, place: part, observe: 'np.asarray(Z_tr)[:10]', under: substituted}
     - {what: Z_te, place: part, observe: 'np.asarray(Z_te)[:10]', under: substituted}
-    - {what: preds, place: checklist, presence: {name: preds, kind: array}}
-    - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
-    - {what: test_acc_raw, place: checklist, presence: {name: test_acc_raw, kind: number}}
+    - {what: y, place: part, observe: 'np.array_equal(y, pd.read_csv("data/beans.csv", usecols=["species"])["species"])',
+      under: printed, predicate: true}
+    - {what: preds, place: part, observe: 'np.shape(preds) == (20,) and all((lambda near: np.sum(near == vote) ==
+        max(np.sum(near == name) for name in near))(np.asarray(y_tr)[np.argsort(np.linalg.norm(np.asarray(Z_tr)
+        - row, axis=1))[:5]]) for row, vote in zip(np.asarray(Z_te), preds))', under: substituted, predicate: true}
+    - {what: test_acc, place: part, observe: 'np.isclose(test_acc, np.mean(np.asarray(preds) == np.asarray(y_te)))',
+      under: substituted, predicate: true, scalar: true}
+    - {what: test_acc_raw, place: part, observe: 'np.isclose(test_acc_raw, np.mean([(lambda near: max(sorted(near),
+        key=near.count))(list(np.asarray(y_tr)[np.argsort(np.linalg.norm(np.asarray(X_tr) - row, axis=1))[:5]]))
+        == name for row, name in zip(np.asarray(X_te), y_te)]))', under: substituted, predicate: true, scalar: true}
+    - {what: 'preds, as a NumPy array', place: checklist, presence: {name: preds, kind: array}}
     - {what: one sentence on which feature's scale explains the direction of the gap, place: checklist}
     - {what: 'the bans that Check cannot see: no loop but the vote loop, and no statistic computed from test rows',
       place: checklist}
     forbid:
     - {banned: [sklearn], scope: editor}
     reviewed: c262fab55c8d36c4
-    review_digest: f883ca989345be51
+    review_digest: ce8d9b08e331c74d
   - id: C4-p15
     fingerprint: 5cac33c95b677be4
     kind: code
@@ -4819,23 +4842,25 @@ units:
     answers:
     - {what: X_tr and y_tr, place: part, observe: (np.asarray(y_tr) + 1) @ np.asarray(X_tr) / len(X_tr), under: printed}
     - {what: X_te and y_te, place: part, observe: (np.asarray(y_te) + 1) @ np.asarray(X_te) / len(X_te), under: printed}
-    - {what: 'cv_means (its shape, the tie that part (e) states, and each value an average of five accuracies on
-        folds of the training rows)', place: part, observe: 'np.asarray(cv_means).shape == (6,) and 0 < np.asarray(cv_means).min()
-        and np.asarray(cv_means).max() < 1 and np.unique(np.round(np.asarray(cv_means)[3:], 4)).size == 1 < np.unique(np.round(np.asarray(cv_means),
-        4)).size and np.allclose(np.asarray(cv_means) * 5 * 26 * 27, np.round(np.asarray(cv_means) * 5 * 26 * 27),
-        rtol=0, atol=1e-6)', under: printed, predicate: true}
     - {what: best_k, place: part, observe: 'type(best_k) is int and np.asarray(cv_means)[list(ks).index(best_k)]
         == max(cv_means) <= 1 and all(np.asarray(cv_means)[ks < best_k] < max(cv_means))', under: printed, predicate: true,
       scalar: true}
-    - {what: 'cv_means (its values): each one is the mean 5-fold score that was measured, not typed in', place: checklist,
-      presence: {name: cv_means, kind: array}}
-    - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
+    - {what: cv_means, place: part, observe: 'np.shape(cv_means) == (6,) and np.allclose(cv_means, [np.mean(cross_val_score(Pipeline([("scale",
+        StandardScaler()), ("vote", KNeighborsClassifier(n_neighbors=k))]), X_tr, y_tr)) for k in ks])', under: printed,
+      predicate: true, survives: {X_tr.shifted: Scaling removes a shift of all rows alike; the part on the split
+          rejects it., y_tr.shifted: Renaming all classes alike changes no accuracy; the part on the split rejects
+          it.}}
+    - {what: test_acc, place: part, observe: 'np.isclose(test_acc, (lambda k: np.mean(Pipeline([("scale", StandardScaler()),
+        ("vote", KNeighborsClassifier(n_neighbors=k))]).fit(X_tr, y_tr).predict(X_te) == np.asarray(y_te)))(best_k))',
+      under: printed, predicate: true, scalar: true, survives: {best_k.shifted: An accuracy on few rows cannot tell
+          every k from the next; the part on `best_k` does.}}
+    - {what: 'cv_means, as a NumPy array', place: checklist, presence: {name: cv_means, kind: array}}
     - {what: (c) one sentence on which NumPy call implements the tie rule and why, place: checklist}
     - {what: (e) one sentence on what the tie rule chooses and why to prefer the smaller k, place: checklist}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
         no other model', place: checklist}
     reviewed: 5cac33c95b677be4
-    review_digest: 66d56619da89476d
+    review_digest: ada4d37aceae0cc9
   - id: C4-p16
     fingerprint: 3d5a36fcce196323
     kind: code
@@ -4858,19 +4883,24 @@ units:
     - {what: q and X_rest, place: part, observe: 'np.vstack([q, X_rest])[:10]', under: printed}
     - {what: 'q and X_rest: every row', place: part, observe: 'np.array_equal(np.vstack([q, X_rest]), Xs)', under: printed,
       predicate: true}
-    - {what: y_rest, place: checklist, presence: {name: y_rest, kind: array}}
     - {what: col_stds, place: part, observe: 'np.shape(col_stds) == (3,) and min(col_stds) > 0 and np.allclose((np.delete(Xs,
         0, axis=0) / np.asarray(col_stds)).var(axis=0), 1)', under: printed, predicate: true}
-    - {what: nn5_raw_labels, place: checklist, presence: {name: nn5_raw_labels, kind: array}}
-    - {what: vote_raw, place: checklist, presence: {name: vote_raw, kind: text}}
-    - {what: nn5_scaled_labels, place: checklist, presence: {name: nn5_scaled_labels, kind: array}}
-    - {what: vote_scaled, place: checklist, presence: {name: vote_scaled, kind: text}}
+    - {what: y_rest, place: part, observe: 'np.array_equal(y_rest, np.delete(ys, 0))', under: printed, predicate: true}
+    - {what: nn5_raw_labels, place: part, observe: 'np.array_equal(nn5_raw_labels, ys[np.argsort(np.linalg.norm(Xs
+        - Xs[:1], axis=1))[1:6]])', under: printed, predicate: true}
+    - {what: vote_raw, place: part, observe: 2 * list(nn5_raw_labels).count(vote_raw) > 5, under: printed, predicate: true}
+    - {what: nn5_scaled_labels, place: part, observe: 'np.array_equal(nn5_scaled_labels, ys[np.argsort(np.linalg.norm((Xs
+        - Xs[:1]) / np.std(np.delete(Xs, 0, axis=0), axis=0), axis=1))[1:6]])', under: printed, predicate: true}
+    - {what: vote_scaled, place: part, observe: 2 * list(nn5_scaled_labels).count(vote_scaled) > 5, under: printed,
+      predicate: true}
+    - {what: 'nn5_raw_labels, as a NumPy array', place: checklist, presence: {name: nn5_raw_labels, kind: array}}
+    - {what: 'nn5_scaled_labels, as a NumPy array', place: checklist, presence: {name: nn5_scaled_labels, kind: array}}
     - {what: (c) one sentence on why the two neighbor lists differ so sharply, place: checklist}
     - {what: '(d) who is right, what is wrong with Vera''s claim, and the extra fact about pressure_pa', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: 3d5a36fcce196323
-    review_digest: 1cdfd7f27d4d354a
+    review_digest: 9a97a233e2334684
   - id: C4-p17
     fingerprint: b7e2f5e4f80aea03
     kind: code
@@ -4919,7 +4949,8 @@ units:
         - abs(B / [1, s_flip_manhattan]).sum()) < 1e-9', under: printed, predicate: true, scalar: true}
     - {what: sigma_ratio, place: part, observe: 'sigma_ratio > 0 and np.ptp(np.std([A / [1, sigma_ratio], B / [1,
         sigma_ratio]], axis=0)) < 1e-9', under: printed, predicate: true, scalar: true}
-    - {what: nn_after_standardization, place: checklist, presence: {name: nn_after_standardization, kind: text}}
+    - {what: nn_after_standardization, place: part, observe: 'nn_after_standardization == ("A" if np.linalg.norm(A
+        / np.std([A, B], axis=0)) < np.linalg.norm(B / np.std([A, B], axis=0)) else "B")', under: printed, predicate: true}
     - {what: '(a) the derivation of the threshold, with its sign conditions', place: checklist}
     - {what: (a) who is nearest below and above the threshold, place: checklist}
     - {what: (d) the derivation for Manhattan distance, place: checklist}
@@ -4927,7 +4958,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: 6867b49971958e9c
-    review_digest: d5df8e0028c15ba6
+    review_digest: 27d78b71f479d349
   - id: C4-p19
     fingerprint: dd8492b6e9285013
     kind: code
@@ -5026,12 +5057,14 @@ units:
         7', under: substituted, predicate: true}
     - {what: 'pipe (fitted on X_tr, with the interaction made inside it)', place: part, observe: 'np.sort(pipe[1].mean_)',
       under: substituted, invariant: true}
-    - {what: 'n_features_after, an `int`', place: checklist, presence: {name: n_features_after, kind: number}}
-    - {what: 'val_acc, a plain `float`', place: checklist, presence: {name: val_acc, kind: number}}
+    - {what: n_features_after, place: part, observe: 'type(n_features_after) is int and n_features_after == pipe[1].n_features_in_',
+      under: substituted, predicate: true, scalar: true}
+    - {what: val_acc, place: part, observe: 'type(val_acc) is float and np.isclose(val_acc, np.mean(pipe.predict(X_val)
+        == y_val))', under: substituted, predicate: true, scalar: true}
     - {what: 'the bans that Check cannot see: no interaction added outside the pipeline, no preprocessing fitted
         on all rows, no validation rows transformed by hand', place: checklist}
     reviewed: 6555e2c9f239d298
-    review_digest: deebd8abee9a5dff
+    review_digest: a220f1fb15aac3d7
   - id: C4-p22
     fingerprint: a7f0f8371fa400c9
     kind: code
@@ -5057,13 +5090,16 @@ units:
     - {what: selected_idx, place: part, observe: 'len(set(selected_idx)) == 7 and min(sel.scores_[np.asarray(selected_idx)])
         > max(np.delete(sel.scores_, np.asarray(selected_idx)))', under: substituted, predicate: true, survives: {
         selected_idx.reversed: The statement asks for no order of the seven indices.}}
+    - {what: test_acc, place: part, observe: 'type(test_acc) is float and np.isclose(test_acc, np.mean(pipe.predict(X_te)
+        == y_te))', under: substituted, predicate: true, scalar: true}
+    - {what: selection_is_train_only, place: part, observe: 'type(selection_is_train_only) is bool and selection_is_train_only
+        == (np.abs(sel.scores_ - f_classif(X_tr, y_tr)[0]).max() <= 1e-9 < np.abs(sel.scores_ - f_classif(X, y)[0]).max())',
+      under: substituted, predicate: true}
     - {what: 'selected_idx, as a NumPy array', place: checklist, presence: {name: selected_idx, kind: array}}
-    - {what: 'test_acc, a plain `float`', place: checklist, presence: {name: test_acc, kind: number}}
-    - {what: 'selection_is_train_only, a `bool`', place: checklist, presence: {name: selection_is_train_only, kind: bool}}
     - {what: 'the bans that Check cannot see: no selector fitted outside the pipeline or before the split, and selection_is_train_only
         computed, not typed in', place: checklist}
     reviewed: a7f0f8371fa400c9
-    review_digest: 5cc319e25360bcc3
+    review_digest: 467be0cdf7132a8a
   - id: C4-p23
     fingerprint: 5f5126cc45a2c3f8
     kind: code
