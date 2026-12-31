@@ -1,6 +1,6 @@
 # Plan aio-010 — Second errata batch: the four pilot units
 
-**Status:** plan gate CLOSED on v2 (2026-12-30).
+**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run pending.
 **Origin:** independent solving and the case pilots of plan aio-006 (units F1, C1, C4, F6 of `aio-ml`).
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item; Claude inline, from the notebooks, on every item, with the numbers of 1, 6 and 7 computed again. The two agree on every one; the fix of 7b is Claude's.
 **Repository:** py4aio, stacked on aio-006; mirrored to py4kids afterwards.
@@ -87,5 +87,9 @@
 
 ### Round 2 (f53f4f8)
 - **[codex] gpt-6.1-terra: REJECT.** Its four findings are closed. New: F7's ERRATA.md speaks of "the inactive constraint" of p20 → `[FIXED]`, although p20's own check says that there is at least one of each kind.
+- **[opus] Opus 5.6: APPROVE** (f53f4f8). All ERRATA files read against the sets; 17 choices of bins tried on F1 p11's check. C4 p16's part (d) stays as worded, by both reviewers.
+
+### Round 3
+- **[codex] gpt-6.1-terra: APPROVE.** CONSENSUS.
 
 ## Post-Execution Report
