@@ -2034,10 +2034,15 @@ class Session:
                 raise CaseError(f"a presence check does not know the kind {kind!r}")
             outcome = self._readiness(run, index, [name])
             if outcome is None:
-                value = run.namespace.get(name)
-                outcome = Outcome(index, "value", "set") if _has_kind(value, kind) else Outcome(
-                    index, "error", "", f"`{name}` must be {_KIND_WORDS[kind]}. Yours is "
-                    f"`{_type_name(value)}`.")
+                try:
+                    value = run.namespace.get(name)
+                    outcome = Outcome(index, "value", "set") if _has_kind(value, kind) else Outcome(
+                        index, "error", "", f"`{name}` must be {_KIND_WORDS[kind]}. Yours is "
+                        f"`{_type_name(value)}`.")
+                except Unreadable as exc:
+                    outcome = Outcome(index, "error", "", str(exc))
+                except Exception as exc:  # noqa: BLE001 - an object of the student's own class
+                    outcome = Outcome(index, "error", "", _describe(exc))
             found.append(outcome)
         return found
 

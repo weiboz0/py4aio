@@ -1116,3 +1116,12 @@ def test_a_part_that_recurses_too_deeply_has_an_outcome() -> None:
     found = one("def f(n):\n    return f(n + 1)\nclass Q:\n    def __deepcopy__(self, memo):\n        return f(1)\nq = Q()\n",
                 "f(q and 1)")
     assert found.status == "error" and "RecursionError" in found.detail
+
+
+@pytest.mark.parametrize("kind", sorted(cp.KINDS))
+@pytest.mark.parametrize("value", [
+    "np.ma.array([1, 2], mask=[0, 1])", "np.ma.masked", "type('Q', (), {'__getattr__': lambda s, n: 1 / 0})()"])
+def test_presence_of_a_value_that_cannot_be_read(value: str, kind: str) -> None:
+    session = cp.Session(submission(f"import numpy as np\np = {value}\n"))
+    outcome, = session.presence([{"name": "p", "kind": kind}])
+    assert outcome.status in ("value", "error") and (outcome.status == "value" or outcome.detail)
