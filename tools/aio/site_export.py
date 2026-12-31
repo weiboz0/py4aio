@@ -784,12 +784,6 @@ def _named_strings(value, name: str = "") -> list[tuple[str, str]]:
     return [found for key, child in pairs for found in _named_strings(child, key)]
 
 
-def _count(text: str, answer: str) -> int:
-    """How often `answer` stands in `text` as a whole token, however either is spaced."""
-    squashed, wanted = " ".join(text.split()), r"\s*".join(re.escape(one) for one in "".join(answer.split()))
-    return len(re.findall(rf"(?<![\w.]){wanted}(?!\w|\.\d)", squashed))
-
-
 # --- the exporter -------------------------------------------------------------------------------
 
 
@@ -1124,9 +1118,9 @@ class AioSiteExporter:
         }
         answer = self._worked_answer(tryit)
         if answer is not None:
-            given = dict((tryit.entry or {})["answer_format"])
-            if ", " in answer:  # `(90,5)` is right too; the hint already says that it is a tuple
-                given["aliases"] = {", ": ","}
+            from tools.aio.tryits import site_format
+
+            given = site_format(answer, (tryit.entry or {})["answer_format"])
             item["check"] = {"kind": "answer", "answer_format": given, "turtle": False, "confirmed": False,
                              "hash": answer_hash(key, answer, case=given["case"], aliases=given.get("aliases"))}
         else:
@@ -1166,7 +1160,10 @@ class AioSiteExporter:
 
     def _tryit_leaks(self, unit: str, document: dict) -> list[str]:
         """A short answer is too short for the guard to look for it in the whole book (`7`), so this looks in the
-        Try-it's own item and panel, where a string may hold it only as often as the author's cell does."""
+        Try-it's own item and panel. Only the statement may hold it, as often as the author's cell does and with
+        a reviewed reason (`tryits.answer_errors`); a title and a hint may not, but for `True or False`."""
+        from tools.aio.tryits import holds
+
         rows = {row["key"]: row for row in document["items"]}
         rows |= {block["key"]: block for part in (document["lesson"] or {}).get("parts", [])
                  for block in part["blocks"] if block["type"] == "tryit-panel"}
@@ -1176,12 +1173,13 @@ class AioSiteExporter:
             if answer is None:
                 continue
             key = self._item_key(self._tryit_row(tryit), unit)
-            authored = max(_count(text, answer) for text in (
-                tryit.statement.source, tryit.title, str((tryit.entry or {})["answer_format"]["hint"])))
+            hint = str((tryit.entry or {})["answer_format"]["hint"])
+            allowed = {"statement_md": holds(tryit.body, answer), "md": holds(tryit.body, answer),
+                       "hint": holds(hint, answer) if answer in ("True", "False") else 0}
             for row in (rows.get(key), rows.get(panel_key(key))):
                 out += [f"FAIL: {tryit.id}: leak: `{where}` holds its worked answer"
                         for where, text in _named_strings(row or {}) if where not in NOT_TEXT
-                        and _count(text, answer) > authored]
+                        and holds(text, answer) > allowed.get(where, 0)]
         return out
 
     # notebooks -> blocks (D.2) ------------------------------------------------------------

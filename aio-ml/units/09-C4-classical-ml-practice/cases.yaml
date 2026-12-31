@@ -200,6 +200,8 @@ try-its:
     - {what: col_scores, place: part, observe: col_scores, under: substituted, container: array}
     - {what: best_col, place: part, observe: best_col, under: substituted, scalar: true, enumerable: true}
     - {what: held_feature, place: part, observe: held_feature, under: substituted, container: array}
+    discloses:
+      'literal 2.0': A measurement in one set. In the solution's assert it is the number of a column, for other parcels.
     sets:
     - {parcel_raw: 'np.array([[13.0, 2.7], [10.0, 2.2], [38.0, 10.8], [19.0, 4.8], [32.0, 7.3], [21.0, 4.0], [9.0, 1.7], [21.0, 6.7], [25.0, 6.1], [31.0, 9.7]])', parcel_late: 'np.array([0, 0, 0, 1, 0, 1, 1, 1, 1, 0])', parcel_held: 'np.array([False, False, True, False, True, False, True, False, False, False])'}
     - {parcel_raw: 'np.array([[12.0, 3.1], [25.0, 6.2], [43.0, 10.0], [22.0, 4.7], [37.0, 7.2], [33.0, 9.4], [17.0, 3.1], [13.0, 3.8], [42.0, 12.3], [28.0, 8.4], [23.0, 6.4], [26.0, 8.4]])', parcel_late: 'np.array([0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1])', parcel_held: 'np.array([False, False, True, False, True, False, False, False, False, True, False, False])'}

@@ -33,6 +33,8 @@ try-its:
     form: program
     answers:
     - {what: gaps, place: part, observe: gaps, under: substituted}
+    discloses:
+      'literal 2': A size in this set. In the solution it is a ratio of two weights, for the printed data.
     sets:
     - {row_weights: 'np.array([0.1, 0.6, 0.3])', key_width: '5'}
     - {row_weights: 'np.array([0.05, 0.25, 0.15, 0.55])', key_width: '9'}

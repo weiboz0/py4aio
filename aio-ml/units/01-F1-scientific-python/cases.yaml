@@ -137,6 +137,8 @@ try-its:
     - {what: by_tick, place: part, observe: by_tick, under: substituted, container: array}
     - {what: by_tick_whole, place: part, observe: by_tick_whole, under: substituted, container: array}
     - {what: the dtype of by_tick_whole, place: part, observe: by_tick_whole, under: substituted, strict: int64}
+    discloses:
+      'literal 3': One reading in the sets' logs. In the solution it is the number of columns, which the statement gives in words.
     sets:
     - {motion_log: '[0.75, -3.5, 12, 6.99, 2, -0.4]'}
     - {motion_log: '[5, 1.5, -7.75, 8.25, -2, 3.6, -4.9, 10, 0.2]'}
@@ -183,6 +185,8 @@ try-its:
     - {what: clock_fixed, place: part, observe: clock_fixed, under: substituted, container: array}
     - {what: fair_times, place: part, observe: fair_times, under: substituted, container: array}
     discloses:
+      'literal 62.0': A lap time in this set's input. The solution's assert has the same number, for another table.
+      'literal 59.0': A lap time in two sets' inputs. The solution's assert has the same number, for another table.
       'literal 60.5': A lap time in this set's input. The solution's assert has the same number, for another table.
     sets:
     - {lap_times: 'np.array([[55.5, 58.0], [62.0, 60.5]])', clock_fix: 'np.array([1.5, -2.0])', lap_fix: 'np.array([3.0, 0.5])'}
@@ -199,6 +203,9 @@ try-its:
     answers:
     - {what: stock_value, place: part, observe: stock_value, under: substituted, scalar: true}
     - {what: n_skipped, place: part, observe: n_skipped, under: substituted, scalar: true, enumerable: true}
+    discloses:
+      'literal 3': A stock count in the sets' inputs. In the solution's assert it is how many products the printed data skips.
+      'literal 3.0': A price in one set. In the solution's assert it is how many products the printed data skips.
     sets:
     - {unit_price: 'np.array([7.25, 40.0, 15.0, 3.5, 22.0])', in_stock: 'np.array([3, 0, 5, 9, 4])', price_cap: '15.0'}
     - {unit_price: 'np.array([18.0, 2.75, 9.5, 33.0, 12.25, 6.0, 25.5])', in_stock: 'np.array([1, 12, 0, 3, 6, 8, 0])', price_cap: '24.0'}
@@ -231,6 +238,8 @@ try-its:
     - {what: omar_batch, place: part, observe: omar_batch, under: substituted, container: array}
     - {what: the whole-number type of mia_second, place: part, observe: mia_second, under: substituted, strict: integer}
     - {what: the whole-number type of omar_batch, place: part, observe: omar_batch, under: substituted, strict: integer}
+    discloses:
+      'literal 7': The seed of this set. In the solution it is the bound of a die, one more than its six faces.
     sets:
     - {dice_seed: '7', n_first: '3', n_second: '10'}
     - {dice_seed: '41', n_first: '12', n_second: '9'}
@@ -246,7 +255,15 @@ try-its:
     - {what: the scatter plot, place: part, observe: '[np.asarray(points.get_offsets()) for ax in day_fig.axes for points in ax.collections]', under: substituted}
     - {what: the title, place: part, observe: '[ax.get_title() for ax in day_fig.axes] == ["Forecast and measurements"]', under: substituted, predicate: true}
     - {what: the labels of the two axes, place: part, observe: '[(ax.get_xlabel(), ax.get_ylabel()) for ax in day_fig.axes] == [("hour", "temperature (C)")]', under: substituted, predicate: true}
-    - {what: 'the legend, with each name at its own plot', place: part, observe: '[sorted((text.get_text(), type(handle).__name__) for text, handle in zip(legend.get_texts(), legend.legend_handles)) for ax in day_fig.axes for legend in [ax.get_legend()] if legend is not None] == [[("forecast", "Line2D"), ("measured", "PathCollection")]]', under: substituted, predicate: true}
+    # each name of the legend with the data of its own plot, whichever way the legend was made
+    - what: the legend, with each name at its own plot
+      place: part
+      observe: >-
+        [(text.get_text(), [np.asarray(line.get_xydata()) for line in ax.lines] if hasattr(handle, "get_xydata")
+        else [np.asarray(points.get_offsets()) for points in ax.collections])
+        for ax in day_fig.axes for legend in [ax.get_legend()] if legend is not None
+        for text, handle in sorted(zip(legend.get_texts(), legend.legend_handles), key=lambda pair: pair[0].get_text())]
+      under: substituted
     discloses:
       'expression `day_fig.axes`': It says where the check finds the plots, and not which data needs which.
     sets:

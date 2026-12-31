@@ -51,10 +51,14 @@ The notebook stores no outputs. No bundle, page or student edition may hold anyt
   the solution's code cell is number 1. Its wrong answers stand in the unit's `mistakes` file, and
   solutions by other hands in its `independent` file, under the Try-it's id.
   What a program entry holds ships with the page, and its solution never does, so an `observe` or a set may
-  hold nothing that is in the solution and not in the statement, as for a Set B item. `discloses` is a
+  hold nothing that is in the solution and not in the statement, as for a Set B item; and an `observe` may
+  not compare with a literal that the statement does not show, since that literal is the answer. `discloses` is a
   mapping from such a finding, as `cases-check` words it, to the reason why it gives nothing away.
 - A **short answer** has `check: answer` and `answer_format`: `case` (`sensitive` or `insensitive`) and a
-  `hint` that gives the form and not the answer. There are no aliases: the question has one accepted form.
+  `hint` that gives the form and not the answer. The question has one accepted form; the site also takes a
+  tuple without its spaces (`site_format`). Neither the hint nor the title may hold the answer. The statement
+  may, as honest data (`7` among the numbers), when `discloses` has the reason under `the statement holds
+  the answer`.
 
 The rules here
 ==============
@@ -115,11 +119,12 @@ MINUTES = (3, 6)
 STUDENT_LINES = 10
 PROGRAM, SHORT = "program", "answer"  # the audit table's `tryit`
 COMMON_KEYS = {"concept", "minutes"}
-ANSWER_KEYS = COMMON_KEYS | {"check", "answer_format"}
+ANSWER_KEYS = COMMON_KEYS | {"check", "answer_format", "discloses"}
 CONTRACT_KEYS = ("form", "answers", "forbid", "note", "single_set")  # as in an audit row
 CASE_KEYS = ("sets", "rounding", "setup", "require", "unreachable")  # as in an item's cases
 PROGRAM_KEYS = COMMON_KEYS | {*CONTRACT_KEYS, *CASE_KEYS, "discloses"}
 # The labels of the header that every aio-dl notebook opens with.
+STATEMENT_HOLDS = "the statement holds the answer"
 HEADER_LABELS = ("**Program layer:**", "**Compute:**", "**Remediation")
 
 
@@ -468,11 +473,36 @@ def answer_errors(tryit: TryIt) -> list[str]:
         errors.append(f"the answer {answer!r} is not written `(a, b)`")
     hint = str(((tryit.entry or {}).get("answer_format") or {}).get("hint", ""))
     truth = answer in ("True", "False") and {"true", "false"} <= set(re.findall(r"\w+", hint.lower()))
-    if audit._has_text(hint.lower(), answer.lower()) and not truth:
+    if holds(hint, answer) and not truth:
         errors.append("the hint gives the answer away")
+    if holds(tryit.title, answer):
+        errors.append("the title gives the answer away")
+    said = f"{STATEMENT_HOLDS}; change it, or give the reason under `discloses`"
+    errors += _reasoned(tryit, [(STATEMENT_HOLDS, said)] if holds(tryit.body, answer) else [])
     if re.search(r"\d\.\d", answer) and not re.search(r"decimal|round|exact", hint, re.IGNORECASE):
         errors.append("the answer has a decimal point, but the hint does not say how to round")
     return errors + verify_errors(tryit, answer, value)
+
+
+def holds(text: str, answer: str) -> int:
+    """How often `answer` stands in `text` as a whole token, however either is spaced or capitalised."""
+    wanted = r"\s*".join(re.escape(one) for one in "".join(answer.lower().split()))
+    return len(re.findall(rf"(?<![\w.]){wanted}(?!\w|\.\d)", " ".join(text.lower().split())))
+
+
+def site_format(answer: str, given: dict[str, Any]) -> dict[str, Any]:
+    """The `answer_format` that ships: a tuple is right with or without the spaces after its commas."""
+    return {**given, **({"aliases": {", ": ","}} if "," in answer else {})}
+
+
+def _reasoned(tryit: TryIt, found: list[tuple[str, str]]) -> list[str]:
+    """The errors of `found`, (finding, what to say of it), but for those that `discloses` has a reason for."""
+    reasons = (tryit.entry or {}).get("discloses", {})
+    if not isinstance(reasons, dict) or not all(audit._text(reason) for reason in reasons.values()):
+        return ["`discloses` gives each finding a reason: `{<finding>: <reason>}`"]
+    names = {what for what, _said in found}
+    return [said for what, said in dict.fromkeys(found) if what not in reasons] + [
+        f"`discloses` has {what!r}, which was not found" for what in reasons if what not in names]
 
 
 _NO_WORK = frozenset({"str", "repr", "int", "float", "bool", "round", "tuple", "list", "format", "print"})
@@ -570,13 +600,41 @@ def disclosure_errors(tryit: TryIt) -> list[str]:
                                  place, place, tryit.folder, cells_of(tryit)).disclosed()
     except site_cases.CasesNotUsable:
         return []  # its entry is wrong in another way, which the cases' own check says
-    reasons = entry.get("discloses", {})
-    if not isinstance(reasons, dict) or not all(audit._text(reason) for reason in reasons.values()):
-        return ["`discloses` gives each finding a reason: `{<finding>: <reason>}`"]
-    held = {what for _where, what in found}
-    return [f"`{where}` holds {what}, which is in the solution and not in the statement; change it, or give the "
-            "reason under `discloses`" for where, what in dict.fromkeys(found) if what not in reasons] + [
-        f"`discloses` has {what!r}, which was not found" for what in reasons if what not in held]
+    advice = "change it, or give the reason under `discloses`"
+    return _reasoned(tryit, [
+        *((what, f"`{where}` holds {what}, which is in the solution and not in the statement; {advice}")
+          for where, what in found),
+        *((f"compares with {literal}", (
+            f"answer {answer['what']!r}: its `observe` compares with {literal}, which the statement does not show; "
+            f"observe the value itself, or {advice}"))
+          for answer in entry.get("answers", []) for literal in _told_results(tryit, answer["observe"]))])
+
+
+def _told_results(tryit: TryIt, observe: str) -> list[str]:
+    """The literals that `observe` tests an answer for equality with, and that the statement does not show."""
+    def literals(node: ast.expr) -> list[ast.Constant] | None:
+        if isinstance(node, ast.Constant):
+            return [node]
+        if isinstance(node, ast.UnaryOp):
+            return literals(node.operand)
+        if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+            inside = [literals(one) for one in node.elts]
+            return None if None in inside else [one for each in inside for one in each]
+        return None
+
+    shown = "\n".join(cell.source for cell in cells_of(tryit)[0])
+    numbers = {float(text) for text in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", shown)}
+    told = []
+    for node in ast.walk(cp._expression(observe, "`observe`")):
+        if not isinstance(node, ast.Compare) or not any(isinstance(op, (ast.Eq, ast.In, ast.Is)) for op in node.ops):
+            continue
+        for one in (one for side in (node.left, *node.comparators) for one in literals(side) or []):
+            value = one.value
+            seen = (value is None or value in (0, 1) or value in numbers if not isinstance(value, str)
+                    else not value or audit._has_text(shown, value))
+            if not seen:
+                told.append(repr(value))
+    return list(dict.fromkeys(told))
 
 
 def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: str | None = None,

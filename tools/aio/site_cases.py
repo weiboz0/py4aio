@@ -165,7 +165,9 @@ class Cased:
                                                        "program/bans")):
                 continue  # the statement's own code, and our own words
             leaks = [leak for leak in audit.find_leaks(text, evidence, test=text in tests)
-                     if not (where.startswith("program/sets") and cc._is_small_datum(leak))]
+                     # An item's own check asks about these (`cases.py`, `same_number`); a Try-it gives a reason.
+                     if self.cells is not None or not (
+                         where.startswith("program/sets") and cc._is_small_datum(leak))]
             if any(comment in _flat(text) for comment in comments):
                 leaks.append("a comment of the solution")
             found += [(where, leak) for leak in leaks]

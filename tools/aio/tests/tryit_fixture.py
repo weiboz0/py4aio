@@ -47,7 +47,7 @@ CENTRE = {
         "concept": "centring", "minutes": 4, "form": "program",
         "answers": [{"what": "centred", "place": "part", "observe": "centred", "under": "substituted"},
                     {"what": "width", "place": "part", "observe": "width", "under": "substituted"}],
-        "sets": [{"prices": f"np.array([{one}, 2.5, {one} * 3, 0.25])"} for one in (1.5, 3.25, 6.5, 0.75, 9.5)],
+        "sets": [{"prices": f"np.array([{one}, 2.5, {one} * 11, 0.25])"} for one in (1.5, 3.25, 6.5, 0.75, 9.5)],
     },
     "mistakes": [("not centred", " - prices.mean()", " - prices.min()")],
 }

@@ -249,12 +249,31 @@ def test_a_reviewed_exception_has_its_reason(book) -> None:
     only(book.cases().errors, "t-centre", "`discloses`", "a reason")
 
 
-def test_a_small_whole_number_in_a_set_tells_nothing(book) -> None:
-    book.find("s2")["source"] += "\nassert len(prices) < 41 and width < 987.25"
-    book.entries["t-centre"]["sets"][0]["prices"] = "np.array([41, 2.5, 4.5, 0.25])"
+def test_a_small_number_that_only_the_solution_shows_needs_a_reason_too(book) -> None:
+    book.find("s2")["source"] += "\nassert len(prices) < 41"
+    book.entries["t-centre"]["sets"][0]["prices"] = "np.array([41, 2.5, 4.0, 0.25])"  # 4.0 is in the starter
+    only(book.cases().errors, "t-centre", "`program/sets/0/replace/0/source` holds literal 41")
+    book.entries["t-centre"]["discloses"] = {"literal 41": "one of this set's prices, and a bound in an assert"}
     assert book.cases().ok, book.cases().errors
-    book.entries["t-centre"]["sets"][0]["prices"] = "np.array([987.25, 2.5, 4.5, 0.25])"
-    only(book.cases().errors, "t-centre", "`program/sets/0/replace/0/source` holds literal 987.25")
+
+
+@pytest.mark.parametrize(("test", "said"), [
+    ("[str(width.dtype), width.ndim] == [\"float64\", 0]", "'float64'"), ("width.ndim in (0, 2)", "2"),
+    ("[round(float(width), 1)] == [[6.25]]", "6.25")])
+def test_a_test_does_not_say_what_the_answer_is(book, test, said) -> None:
+    """The page gets the text of a test: a result that it compares with must stand in the statement."""
+    part = book.entries["t-centre"]["answers"][1]
+    part |= {"observe": test, "predicate": True}
+    assert any(f"compares with {said}, which the statement does not show" in error for error in book.cases().errors)
+
+
+def test_a_test_may_compare_with_what_the_statement_shows(book) -> None:
+    book.find("t-centre")["source"] += " `kind` is the text `spread of 3`."
+    for name in ("t-centre-code", "s2"):
+        book.find(name)["source"] += "\nkind = ..." if name == "t-centre-code" else "\nkind = 'spread of 3'"
+    book.entries["t-centre"]["answers"].append(
+        {"what": "kind", "place": "part", "observe": "kind == 'spread of 3'", "under": "substituted", "predicate": True})
+    assert not [error for error in book.cases().errors if "compares with" in error]
 
 
 def test_one_tryit_can_be_checked_alone(book) -> None:
@@ -358,6 +377,36 @@ def test_bad_answers(book, text, verify, hint, error) -> None:
     only(answer(book, text, verify, hint), error)
 
 
+@pytest.mark.parametrize(("where", "text"), [
+    ("hint", "Enter 7"), ("title", "a range of 7"), ("hint", "one of 5, 7 or 9")])
+def test_neither_hint_nor_title_says_the_answer(book, where, text) -> None:
+    if where == "hint":
+        book.entries["t-spread"]["answer_format"]["hint"] = text
+    else:
+        for name in ("t-spread", "s3"):
+            book.find(name)["source"] = book.find(name)["source"].replace("a range by hand", text)
+    only(book.cases().errors, "t-spread", f"the {where} gives the answer away")
+
+
+@pytest.mark.parametrize("written", ["(2,3)", "( 2, 3 )", "(2 ,3)"])
+def test_no_form_of_a_tuple_is_in_the_hint(book, written) -> None:
+    book.entries["t-scale"]["answer_format"]["hint"] = f"A shape, as {written}"
+    only(book.cases().errors, "t-scale", "the hint gives the answer away")
+
+
+def test_an_answer_that_the_statement_holds_needs_a_reason(book) -> None:
+    book.find("t-spread")["source"] = "#### Try it: a range by hand\n\nWhat is the range of 2, 9, 4 and 7?"
+    only(book.cases().errors, "t-spread", "the statement holds the answer", "`discloses`")
+    entry = book.entries["t-spread"]
+    entry["discloses"] = {"the statement holds the answer": "7 is one of the data"}
+    assert book.cases().ok, book.cases().errors
+    entry["discloses"] = {"the statement holds the answer": ""}
+    only(book.cases().errors, "t-spread", "a reason")
+    book.find("t-spread")["source"] = "#### Try it: a range by hand\n\nWhat is the range of 2, 9 and 4?"
+    entry["discloses"] = {"the statement holds the answer": "7 is one of the data"}
+    only(book.cases().errors, "t-spread", "which was not found")
+
+
 @pytest.mark.parametrize(("verify", "error"), [
     ("assert str(7) == '7'", "only repeats the answer"),
     ("found = 7\nassert str(found) == '7'", "only repeats the answer"),
@@ -432,5 +481,5 @@ def test_the_documented_entries_have_the_right_shape() -> None:
     entries = yaml.safe_load("\n".join(line[4:] for line in text.splitlines()[1:]
                                        if line.strip() != "- ..."))["try-its"]
     program, short = entries.values()
-    assert set(program) <= ti.PROGRAM_KEYS and set(short) == ti.ANSWER_KEYS
+    assert set(program) <= ti.PROGRAM_KEYS and set(short) == ti.ANSWER_KEYS - {"discloses"}
     assert set(short["answer_format"]) == set(SPREAD["entry"]["answer_format"])
