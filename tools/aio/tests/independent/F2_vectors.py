@@ -235,20 +235,6 @@ best = int(np.argmin(res_norms))
 worst = int(np.argmax(res_norms))
 print(res_norms, best, worst)
 ''')],
-    "F2-p12": [("opus", '''\
-start, end = np.array([2, 3]), np.array([7, 9])
-s1_euclid = np.linalg.norm(end - start)
-s1_manhattan = np.abs(end - start).sum()
-scenario_1 = "manhattan"
-
-scenario_2 = "euclidean"
-
-h1, h2 = np.array([6, 2, 4]), np.array([12, 4, 8])
-s3_euclid = np.linalg.norm(h1 - h2)
-s3_cosine = h1 @ h2 / (np.linalg.norm(h1) * np.linalg.norm(h2))
-scenario_3 = "cosine"
-print(s1_euclid, s1_manhattan, s3_euclid, s3_cosine)
-''')],
     "F2-p13": [("opus", '''\
 def normalize(v):
     return v / np.linalg.norm(v)
@@ -303,19 +289,6 @@ U = S / row_norms.reshape(4, 1)
 sim_12, sim_13, sim_14 = U[1:] @ U[0]
 most_alike = ["s1-s2", "s1-s3", "s1-s4"][np.argmax([sim_12, sim_13, sim_14])]
 print(sim_12, sim_13, sim_14, most_alike)
-''')],
-    "F2-p20": [("opus", '''\
-s1_error = np.linalg.norm(np.array([6, 8]) - np.array([3, 4]))
-scenario_1 = "euclidean"
-
-s2_work = np.sum(np.abs(np.array([8, 7, 7]) - np.array([10, 4, 7])))
-scenario_2 = "manhattan"
-
-m1, m2 = np.array([300, 150, 50]), np.array([60, 30, 10])
-s3_cosine = (m1 @ m2) / (np.linalg.norm(m1) * np.linalg.norm(m2))
-s3_euclid = np.linalg.norm(m1 - m2)
-scenario_3 = "cosine"
-print(s1_error, s2_work, s3_cosine, s3_euclid)
 ''')],
     "F2-p21": [("opus", '''\
 def normalize(v):
