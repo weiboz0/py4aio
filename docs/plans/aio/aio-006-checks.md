@@ -126,6 +126,9 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 - The other 21 units (aio-008 on), Try-its (aio-007), variants of short answers.
 - The errata found by the audit (aio-009): C2 formatting, F1-p11, F2-p20, F3-p18, F7's check cells and others. F1-p11, C4 and F6-p25 are in pilot units, so **aio-009 merges before Phase F**.
 
+**Limits of the shared worker:** attributes of library modules that were loaded after the worker's snapshot are not restored when a program patches them, so such a patch reaches the student's later runs and Checks.
+Reloading the page clears it, and so does any fresh worker.
+
 **Left for the roll-out (aio-008):** wrong solutions for C9-p18, C11-p17 and C11-p18; the optional line for given probe results (C8-p05, p06; C12-p07, p08).
 **Belongs to aio-005 Phase E:** always send `packages`; `RunnerBootError.message`; the plots note not labelled "Error"; the page's package set in `connectRunner`.
 
@@ -139,6 +142,12 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 **[codex] gpt-6.3-astra: APPROVE.** **[opus] Opus 5.6: APPROVE WITH NITS:** four SHOULD and three NIT, all `[FIXED]` in v3: inputs found in the worker, `presence` as data, starter placeholders, difference input by input, wording.
 
 ## Content Review
+
+### Site part, round 2 (0cb8b30d)
+**[codex] gpt-6.1-terra: APPROVE.**
+**[opus] Opus 5.6: APPROVE WITH NITS**, with 6fb1dc5d (`wide_ints.py`) reviewed too: 7,501 random calls compared with 64-bit Python, two differences.
+- `[FIXED]` An `AxisError` came out as a plain `IndexError`.
+- `[FIXED]` A single `np.uint64` beyond 32 bits gave an `OverflowError`.
 
 ## Post-Execution Report
 
