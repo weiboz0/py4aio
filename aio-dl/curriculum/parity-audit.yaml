@@ -130,7 +130,7 @@ units:
     answer: true
     packages: [numpy]
   - id: B2-019-p06
-    fingerprint: f01f3ac16b7bbb33
+    fingerprint: 2ffc16a2326a4fb9
     kind: code
     packages: [numpy]
     slots:
@@ -150,6 +150,8 @@ units:
         == 2)(scaled_dot_product_attention_np(q_new, k_new, v_new))', under: substituted, predicate: true}
     - {what: TypeError for a dtype that is not numeric, place: part, observe: 'scaled_dot_product_attention_np(q_text,
         k_new, v_new)', under: substituted, raises: TypeError}
+    - {what: ValueError for a complex dtype in any one of the three, place: part, observe: scaled_dot_product_attention_np(*qkv_one_complex),
+      under: substituted, raises: ValueError}
     - {what: ValueError for a nonfinite entry, place: part, observe: 'scaled_dot_product_attention_np(q_new, k_nonfinite,
         v_new)', under: substituted, raises: ValueError}
     - {what: ValueError for a wrong rank, place: part, observe: 'scaled_dot_product_attention_np(q_new[0], k_new,
@@ -165,8 +167,8 @@ units:
     - {what: only the allowed calls appear in the attention math, place: checklist}
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
-    reviewed: f01f3ac16b7bbb33
-    review_digest: f3a17612f193bf95
+    reviewed: 2ffc16a2326a4fb9
+    review_digest: 86eeafe94280c709
   - id: B2-019-p07
     fingerprint: 707eeffdc155cc66
     kind: code
@@ -228,7 +230,7 @@ units:
     reviewed: 8998deb4daf7ae1d
     review_digest: c3b14162c61b7661
   - id: B2-019-p09
-    fingerprint: 426d343ed75be7b1
+    fingerprint: c20c7cf33e4c0b77
     kind: code
     packages: [numpy]
     slots:
@@ -262,7 +264,7 @@ units:
     - {what: 'no learned lookup, no pretrained vectors, and no file or network access', place: checklist}
     forbid:
     - {banned: [torch], scope: editor}
-    reviewed: 426d343ed75be7b1
+    reviewed: c20c7cf33e4c0b77
     review_digest: 1dbe7e2cc39a0d67
   - id: B2-019-p10
     fingerprint: ba412384989fb8bb
@@ -596,7 +598,7 @@ units:
     names: [encoder, classifier]
     functions: [configure_frozen_stage_optimizer]
   - id: B2-020-p22
-    fingerprint: 6dd20627f54d6b56
+    fingerprint: e2387f3e7cec9536
     kind: prose
   - id: B2-020-p23
     fingerprint: eea93b5591789193

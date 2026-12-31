@@ -429,14 +429,14 @@ units:
     reviewed: 4815adf8b1e57719
     review_digest: 44930110aa0df37b
   - id: F1-p11
-    fingerprint: 86fe6faebe5c5933
+    fingerprint: 75246b3114a56992
     kind: code
     packages: [matplotlib, numpy]
     slots:
     - {cell: 3, style: marker}
     - {cell: 5, style: marker}
     - {cell: 7, style: marker}
-    names: [SEED, rng, trials, totals, high_fraction, per_die_mean]
+    names: [SEED, rng, trials, totals, high_fraction, per_die_mean, counts, edges]
     form: program
     single_set: The statement fixes the seed, the generator, the draw and its shape, and gives no other data.
     answers:
@@ -447,12 +447,16 @@ units:
     - {what: high_fraction, place: checklist}
     - {what: per_die_mean, place: part, observe: 'per_die_mean.shape == (5,) and np.abs((trials - per_die_mean).sum(axis=0)).max()
         < 1e-6', under: printed, predicate: true}
-    - {what: 'the histogram of `totals` with a bin for every possible total, a title and both axis labels', place: checklist}
+    - {what: 'edges, one bin for every possible total', place: part, observe: 'len(edges) == 26 + 1 and np.all(np.diff(edges)
+        > 0) and np.all(np.histogram(np.arange(26) + 5, edges)[0] == 1)', under: printed, predicate: true, invariant: true}
+    - {what: counts, place: part, observe: 'np.array_equal(counts, np.histogram(totals, edges)[0]) and np.sum(counts)
+        == len(totals)', under: printed, predicate: true}
+    - {what: the histogram has a title and both axis labels, place: checklist}
     - {what: one sentence on why middle totals dominate the ends, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 86fe6faebe5c5933
-    review_digest: 5cffc6baf5c65599
+    reviewed: 75246b3114a56992
+    review_digest: b310f1dca5e1f4c5
   - id: F1-p12
     fingerprint: f80a682e7b14207e
     kind: code
@@ -2558,7 +2562,7 @@ units:
     reviewed: 62a1a37fe3d51751
     review_digest: 9d2b73a2e0b388b1
   - id: F5-p22
-    fingerprint: ea8ea395e8ddb537
+    fingerprint: 20ec9d52ec2d385e
     kind: proof
     packages: [numpy]
     slots:
@@ -2569,7 +2573,7 @@ units:
     derived: [_candidate]
     names: [posterior_num, posterior_den, bayes_direction]
   - id: F5-p23
-    fingerprint: 43e8867ff5f940ad
+    fingerprint: 48f7cbbfdd4ee54d
     kind: mc
     packages: [numpy]
     slots:
@@ -2581,7 +2585,7 @@ units:
     inputs: {_options: later}
     names: [choice, squared_width_sum, exponent_num, exponent_den, raw_bound]
   - id: F5-p24
-    fingerprint: f4dc63c6dae7c35f
+    fingerprint: 32d52f28df30e8d1
     kind: code
     packages: [numpy]
     slots:
@@ -2596,7 +2600,7 @@ units:
     form: program
     note: The statement pins the seed, the sizes and the threshold for the student; a case replaces them in the
       given lines, and the cell works from the names. The number of trials stays. One set has a raw bound above
-      one, so the cap acts.
+      one, so the cap acts. Every seed is one for which the reference passes the notebook's given checks.
     vary: [SEED, N, P, EPSILON]
     sets: 3
     answers:
@@ -2618,10 +2622,10 @@ units:
         or comparison', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.random.seed, scipy], scope: editor}
-    reviewed: f4dc63c6dae7c35f
-    review_digest: e21b23c254d0581a
+    reviewed: 32d52f28df30e8d1
+    review_digest: 55376fd74896e36a
   - id: F5-p25
-    fingerprint: 97f8a59ba999393c
+    fingerprint: 9ef369f0b5de2f95
     kind: code
     packages: [numpy]
     slots:
@@ -2641,7 +2645,7 @@ units:
     form: program
     note: The table is in the text, so its rates are observed once and tied to its counts. A case replaces the audit
       size, the threshold and the seed in the given lines. The number of trials stays. One set has a raw bound above
-      one, so the cap acts.
+      one, so the cap acts. Every seed is one for which the reference passes the notebook's given checks.
     vary: [SEED, N, EPSILON]
     sets: 3
     answers:
@@ -2672,8 +2676,8 @@ units:
       place: checklist}
     forbid:
     - {banned: [for, while, comprehension, scipy, pandas], scope: editor}
-    reviewed: 97f8a59ba999393c
-    review_digest: 25157e8d33e74b37
+    reviewed: 9ef369f0b5de2f95
+    review_digest: a518be412b9efab4
 - unit: C1-ml-fundamentals
   concepts:
   - concept: supervised-vs-unsupervised
@@ -4903,7 +4907,7 @@ units:
     reviewed: 6867b49971958e9c
     review_digest: 71110aa16ea2be83
   - id: C4-p19
-    fingerprint: 2c9a8d0ae8721d37
+    fingerprint: dd8492b6e9285013
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -4921,7 +4925,7 @@ units:
       compare only the answers with each other, so the same wrong value everywhere would pass.
     answers:
     - {what: acc_peek, place: self}
-    - {what: k_honest, place: self}
+    - {what: 'k_honest, a Python `int`', place: self}
     - {what: acc_honest, place: self}
     - {what: gap, place: self}
     - {what: test_accs, place: self}
@@ -4931,8 +4935,8 @@ units:
       place: self}
     - {what: 'the bans that Check cannot see: no fit with a test row, and k_honest not selected from test_accs',
       place: self}
-    reviewed: 2c9a8d0ae8721d37
-    review_digest: 278b9e04c45f9ec9
+    reviewed: dd8492b6e9285013
+    review_digest: 90950e30bf5c42ed
   - id: C4-p20
     fingerprint: adeb2648359ab7b6
     kind: code
@@ -7229,7 +7233,7 @@ units:
     reviewed: 3f8623d27be189e9
     review_digest: 9a022a265fb56e68
   - id: F7-p06
-    fingerprint: 5f09221dc2ac008a
+    fingerprint: d923aacde8187cc4
     kind: code
     packages: [numpy]
     slots:
@@ -7251,10 +7255,10 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: poly2_gram(X_not_real), under: substituted,
       raises: ValueError}
-    reviewed: 5f09221dc2ac008a
+    reviewed: d923aacde8187cc4
     review_digest: ca6d68397abcdd8a
   - id: F7-p07
-    fingerprint: 57ce8568e1bcb177
+    fingerprint: f49d9da01bb3728a
     kind: code
     packages: [numpy]
     slots:
@@ -7262,6 +7266,7 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _smallest_p07: later, _invalid_p07: later}
     functions: [negative_eigen_witness]
     form: expression
+    note: The argument sets include a matrix with two different negative eigenvalues.
     sets: 3
     answers:
     - {what: lam, place: part, observe: 'negative_eigen_witness(K)[0]', under: substituted, scalar: true, strict: float}
@@ -7283,8 +7288,7 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: negative_eigen_witness(K_not_real), under: substituted,
       raises: ValueError}
-    note: The argument sets include a matrix with two different negative eigenvalues.
-    reviewed: 57ce8568e1bcb177
+    reviewed: f49d9da01bb3728a
     review_digest: 8b52630f408fb734
   - id: F7-p08
     fingerprint: 4d6f932b27365738
@@ -7364,7 +7368,7 @@ units:
     reviewed: 11ac118085b9a913
     review_digest: 8fb2b7ad858a3f1e
   - id: F7-p10
-    fingerprint: 04f98f3026874363
+    fingerprint: 6c89e7d8543f0091
     kind: code
     packages: [numpy]
     slots:
@@ -7374,7 +7378,7 @@ units:
     functions: [kkt_residuals]
     form: expression
     note: The sets include a case without inequalities and a case without equalities, and tuples that break each
-      condition.
+      condition. One set holds small integer dtypes whose products overflow unless the computation is in float64.
     sets: 3
     answers:
     - {what: primal_inequality, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
@@ -7398,8 +7402,8 @@ units:
         g_values, g_grads, h_values, h_grads, lam, nu)', under: substituted, raises: ValueError}
     - {what: ValueError when finite inputs overflow, place: part, observe: kkt_residuals(*finite_but_overflowing),
       under: substituted, raises: ValueError}
-    reviewed: 04f98f3026874363
-    review_digest: 437966e3f91cdac7
+    reviewed: 6c89e7d8543f0091
+    review_digest: 8d41f4ad941f2bd7
   - id: F7-p11
     fingerprint: da5a887766c9d991
     kind: proof
@@ -7459,7 +7463,7 @@ units:
     reviewed: 2bfe33c250273672
     review_digest: ecb69fd7378db5dd
   - id: F7-p14
-    fingerprint: 5d6b3b023f3bff5d
+    fingerprint: 44c67ecf6e7a5572
     kind: code
     packages: [numpy]
     slots:
@@ -7498,7 +7502,7 @@ units:
     - {what: 'Part C: the Slater point, the assumptions, and the explanation of the zero gap', place: checklist}
     - {what: '`residuals_p14` and `dual_value_p14` are computed from `x_star_p14` and `lambda_star_p14`, not typed
         in', place: checklist}
-    reviewed: 5d6b3b023f3bff5d
+    reviewed: 44c67ecf6e7a5572
     review_digest: 98070fe42f902a80
   - id: F7-p15
     fingerprint: c37d7da5df3cfc82
@@ -7594,7 +7598,7 @@ units:
     reviewed: 815352ea9be0e850
     review_digest: fe5b18d4857cd825
   - id: F7-p18
-    fingerprint: f2e8e147fcd97c95
+    fingerprint: 84c331dc29d282c2
     kind: code
     packages: [numpy]
     slots:
@@ -7630,7 +7634,7 @@ units:
     - {what: '3: the check of the four KKT conditions', place: checklist}
     - {what: '4: the assumptions that justify a zero gap', place: checklist}
     - {what: '`kkt_residuals_p18` and `dual_value_p18` are computed from the candidate pair, not typed in', place: checklist}
-    reviewed: f2e8e147fcd97c95
+    reviewed: 84c331dc29d282c2
     review_digest: bcb86a63c34460d8
   - id: F7-p19
     fingerprint: d811720df482b84b
@@ -7870,7 +7874,7 @@ units:
     derived: [result_p08]
     functions: [autograd_and_optimizer_step]
   - id: C8-p09
-    fingerprint: a334a138f4e29b37
+    fingerprint: 3353a1661600c790
     kind: code
     packages: [numpy]
     slots:
@@ -7905,7 +7909,7 @@ units:
     forbid:
     - {banned: [torch], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [batchnorm_forward_audit]}}
-    reviewed: a334a138f4e29b37
+    reviewed: 3353a1661600c790
     review_digest: 9a0d0e2382ddee45
   - id: C8-p10
     fingerprint: 180c1ff2b2bff7ca
@@ -8593,7 +8597,7 @@ units:
     inputs: {ATOL: given, RTOL: given, X_p20: given}
     names: [mu_p20, covariance_p20, direction_p20, variance_p20, projector_p20]
   - id: C9-p21
-    fingerprint: a2f341dda51ac18a
+    fingerprint: dcd29721637ce00d
     kind: proof
     packages: [numpy]
     slots:
@@ -8605,7 +8609,7 @@ units:
     inputs: {ATOL: given, RTOL: given, Xc_p21: given}
     names: [covariance_p21, svd_variances_p21, eigh_variances_p21, svd_projector_p21, eigh_projector_p21]
   - id: C9-p22
-    fingerprint: dfd5a4c83f1b05c1
+    fingerprint: f1012228e4ad3e69
     kind: code
     packages: [numpy]
     slots:
@@ -8626,7 +8630,8 @@ units:
     form: expression
     note: 'Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
       and no kept direction has a zero first entry. The bad inputs differ between cases: booleans, counts out of
-      range, wrong shapes and non-finite or non-numeric entries.'
+      range, wrong shapes and non-finite, complex or non-numeric entries. `X_dependent` is one whose covariance
+      has a slightly negative eigenvalue in floating point.'
     sets: 3
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
@@ -8634,6 +8639,8 @@ units:
         np.sign(model.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true, strict: float}
     - {what: explained_variance_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_, under: substituted,
       strict: float}
+    - {what: explained_variance_ has no negative entry when the columns of X are dependent, place: part, observe: 'np.all(NumpyPCA(X_dependent.shape[1]).fit(X_dependent).explained_variance_
+        >= 0)', under: substituted, predicate: true}
     - {what: explained_variance_ratio_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_ratio_,
       under: substituted, strict: float}
     - {what: explained_variance_ratio_ is zeros when every row is the same, place: part, observe: '(lambda model:
@@ -8661,10 +8668,10 @@ units:
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: {functions: [NumpyPCA]}}
-    reviewed: dfd5a4c83f1b05c1
-    review_digest: bedc97a5390a1943
+    reviewed: f1012228e4ad3e69
+    review_digest: 9970f49d2f6a88a2
   - id: C9-p23
-    fingerprint: b998596a2cbf6182
+    fingerprint: a115e9501ef9bd6a
     kind: code
     packages: [numpy]
     slots:
@@ -8732,7 +8739,7 @@ units:
     - {what: 'Part B why matching sklearn PCA on one fixture does not certify the class, with at least two requirements
         left unchecked', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
-    reviewed: b998596a2cbf6182
+    reviewed: a115e9501ef9bd6a
     review_digest: 8e7662d0abceb982
   - id: C9-p24
     fingerprint: ef02e09afbe487a4
@@ -9885,7 +9892,7 @@ units:
     reviewed: 0e36f230ce8ed988
     review_digest: 2f82f3d52304d124
   - id: C11-p17
-    fingerprint: 23cc13bb37c608b6
+    fingerprint: 2a002c798b5917a0
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -9910,7 +9917,8 @@ units:
     names: [final_val_f1, cell_plan, log_df, selected_features, selected_k, final_model]
     functions: [predict_labels, run_submission]
     form: program
-    note: The program writes p17_log.csv and p17_predictions.csv in its own folder and reads them back.
+    note: The program writes p17_log.csv and p17_predictions.csv in its own folder and reads them back. Every seed
+      is one for which the reference passes the notebook's given checks.
     vary: [SEED]
     sets: 2
     answers:
@@ -9966,10 +9974,10 @@ units:
     - {what: 'row 6, the rendered CPU/GPU declaration', place: checklist}
     - {what: 'the bans that Check cannot see: no supervised model but kNN, only the three pinned moves, the held-back
         split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
-    reviewed: 23cc13bb37c608b6
-    review_digest: 81864514bda06912
+    reviewed: 2a002c798b5917a0
+    review_digest: e0b4a4ea70110c67
   - id: C11-p18
-    fingerprint: f392161cfdc99e00
+    fingerprint: eac3a2d98491e86a
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10001,7 +10009,8 @@ units:
       '`raw_selected_macro_f1` is given, but the solution writes it differently: it counts as a slot, not an input']
     form: program
     note: The program writes p18_audit.csv and p18_predictions.csv in its own folder and reads them back. A case
-      replaces the seed, so the raw draft and the corrected grid are both run on another carve.
+      replaces the seed, so the raw draft and the corrected grid are both run on another carve. Every seed is one
+      for which the reference passes the notebook's given checks.
     vary: [SEED]
     sets: 2
     answers:
@@ -10060,8 +10069,8 @@ units:
     - {what: 'row 6, the diagnosis of the GPU use and the exact round boundary', place: checklist}
     - {what: 'the bans that Check cannot see: no supervised model but kNN, no undeclared or unbounded search, the
         held-back split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
-    reviewed: f392161cfdc99e00
-    review_digest: adee94b7b6fd0a84
+    reviewed: eac3a2d98491e86a
+    review_digest: 4badb6a18e9e3c7b
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
@@ -10402,7 +10411,7 @@ units:
     reviewed: b250614f5d3e6f25
     review_digest: ad3483afd5cc1b71
   - id: C12-p09
-    fingerprint: e95b2b0365036367
+    fingerprint: 9312996cece0bd4a
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -10433,12 +10442,16 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError for probes with another feature count, place: part, observe: 'fit_kernel_svc(X_new, y_new,
         probes_misshapen)', under: substituted, raises: ValueError}
+    - {what: ValueError for a probe matrix without rows, place: part, observe: 'fit_kernel_svc(X_new, y_new, probes[:0])',
+      under: substituted, raises: ValueError}
     - {what: ValueError for labels of another length, place: part, observe: 'fit_kernel_svc(X_new, y_misshapen,
         probes)', under: substituted, raises: ValueError}
     - {what: ValueError for labels that are not integers, place: part, observe: 'fit_kernel_svc(X_new, y_wrong_type,
         probes)', under: substituted, raises: ValueError}
     - {what: ValueError for labels that are not binary, place: part, observe: 'fit_kernel_svc(X_new, y_three_classes,
         probes)', under: substituted, raises: ValueError}
+    - {what: ValueError for two labels other than 0 and 1, place: part, observe: 'fit_kernel_svc(X_new, y_new +
+        1, probes)', under: substituted, raises: ValueError}
     - {what: ValueError for labels of one class only, place: part, observe: 'fit_kernel_svc(X_new, y_one_class,
         probes)', under: substituted, raises: ValueError}
     - {what: '`manual_scores` is rebuilt from the scaled probes and the fitted state, not copied from `scores`',
@@ -10447,8 +10460,8 @@ units:
         outside `SVC`', place: checklist}
     forbid:
     - {banned: [scipy.optimize], scope: editor}
-    reviewed: e95b2b0365036367
-    review_digest: cb09f28346d174da
+    reviewed: 9312996cece0bd4a
+    review_digest: 2cef1f82758fc0b6
   - id: C12-p10
     fingerprint: 17a8c59aad065038
     kind: code
@@ -10487,7 +10500,7 @@ units:
     reviewed: 17a8c59aad065038
     review_digest: cec353c21e652597
   - id: C12-p11
-    fingerprint: 7882870e6ca3c84f
+    fingerprint: 56ba84b830c69854
     kind: code
     packages: [numpy]
     slots:
@@ -10524,13 +10537,19 @@ units:
         depth_invalid)', under: substituted, raises: ValueError}
     - {what: ValueError for an invalid `min_samples_split`, place: part, observe: 'fit_depth_limited_tree(X_new,
         y_new, depth_limit, row_limit_invalid)', under: substituted, raises: ValueError}
+    - {what: 'predict_tree: ValueError for an `X` that is not float64', place: part, observe: 'predict_tree(tree_new,
+        X_wrong_type)', under: substituted, raises: ValueError}
+    - {what: 'predict_tree: ValueError for an `X` that is not a matrix', place: part, observe: 'predict_tree(tree_new,
+        probes[0])', under: substituted, raises: ValueError}
+    - {what: 'predict_tree: ValueError for a nonfinite entry', place: part, observe: 'predict_tree(tree_new, X_nonfinite)',
+      under: substituted, raises: ValueError}
     - {what: 'no random splitting, no global mutable tree state, and no memorized row', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
-    reviewed: 7882870e6ca3c84f
-    review_digest: c88990be5e397d68
+    reviewed: 56ba84b830c69854
+    review_digest: 9789321f144ffe84
   - id: C12-p12
-    fingerprint: 15b470f172c15a37
+    fingerprint: f8dffef4a747fef6
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -10575,10 +10594,10 @@ units:
     forbid:
     - {banned: [sklearn.ensemble.AdaBoostClassifier, sklearn.ensemble.GradientBoostingClassifier, sklearn.ensemble.HistGradientBoostingClassifier],
       scope: editor}
-    reviewed: 15b470f172c15a37
+    reviewed: f8dffef4a747fef6
     review_digest: 7ccdf0907b18ddd0
   - id: C12-p13
-    fingerprint: 4494a2cc7b93e8c9
+    fingerprint: 0902ce811362a2d7
     kind: code
     packages: [numpy]
     slots:
@@ -10616,12 +10635,14 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError for a negative `tol`, place: part, observe: 'lloyd_kmeans(X_new, start, tol=-1)', under: substituted,
       raises: ValueError}
+    - {what: ValueError for a `tol` that is not finite, place: part, observe: 'lloyd_kmeans(X_new, start, tol=np.inf)',
+      under: substituted, raises: ValueError}
     - {what: 'no random reinitialization, no old centroid kept for an empty cluster, no update that is not a mean,
         and no trace entry from mixed old and new state', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: editor}
-    reviewed: 4494a2cc7b93e8c9
-    review_digest: 012007b8585dda59
+    reviewed: 0902ce811362a2d7
+    review_digest: a9fc1c0fda6f2627
   - id: C12-p14
     fingerprint: ffbd82e5b58fe285
     kind: proof
@@ -11040,7 +11061,7 @@ units:
     reviewed: 36cde6e14e489ba3
     review_digest: f2a0290141c9ecd0
   - id: C12-p30
-    fingerprint: 32647e63db793193
+    fingerprint: d222f1d4a86adb98
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11104,6 +11125,8 @@ units:
         -3)', under: substituted, raises: ValueError}
     - {what: 'robust_lloyd: ValueError for a negative `tol`', place: part, observe: 'robust_lloyd(X_p30, initializations_p30[1],
         tol=-1)', under: substituted, raises: ValueError}
+    - {what: 'robust_lloyd: ValueError for a `tol` that is not finite', place: part, observe: 'robust_lloyd(X_p30,
+        initializations_p30[1], tol=np.inf)', under: substituted, raises: ValueError}
     - {what: 'runs_p30: repair_count, a Python int', place: checklist}
     - {what: 'step 2: every cluster is nonempty, and the results are deterministic', place: checklist}
     - {what: 'selected_index_p30, a Python int', place: checklist}
@@ -11115,5 +11138,5 @@ units:
     - {what: 'comparison_p30: the partitions', place: checklist}
     - {what: 'no dropped cluster, no random repair, no update that is not a mean, and no raw cluster id compared
         across runs', place: checklist}
-    reviewed: 32647e63db793193
-    review_digest: 93dd2e44ad0e1553
+    reviewed: d222f1d4a86adb98
+    review_digest: 07d063d57b6818eb
