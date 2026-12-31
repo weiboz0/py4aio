@@ -12,3 +12,12 @@ The solution now uses `bins=np.arange(4.5, 31.5)`, whose 27 edges put one bin ar
 The check asserts those edges and compares each bar with the count of its total.
 
 The trials, the summaries and the written answer are unaffected.
+
+## Practice p13: `neighbors` was never defined
+
+**Corrected:** 2026-12-30 (Plan aio-010)
+
+Task C uses `neighbors`, but no task said what it is.
+Task B now ends: call your function on `padded` and store the result as `neighbors`.
+
+The solution already did this, and its answers are unaffected.
