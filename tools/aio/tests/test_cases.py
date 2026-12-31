@@ -993,3 +993,22 @@ def test_a_small_number_that_equals_an_answer_needs_a_reason(book: Book) -> None
     item["entry"]["sets"][0]["limit"] = "38"  # in no solution
     item["entry"]["same_number"] = "Not needed."
     assert any("`same_number` excuses nothing" in text for text in book.errors("F1-p01"))
+
+
+@pytest.mark.parametrize(("printed", "warned"), [
+    ("np.array([3, 1, 2, 5, 4, 9, 8, 7, 6])", True), ("[3, 1, 2, 5, 4, 0, 8, 7, 6]", True),
+    ("np.array([3, 1, 2, 5, 4, 9, 8, 7, 7])", False), ("np.linspace(0.1, 2.3, 9)", False)])
+def test_a_printed_input_that_is_a_ranking_is_a_warning(book: Book, printed: str, warned: bool) -> None:
+    item = book.items["F1-p01"]
+    if "linspace" not in printed:
+        solve(item, 2, "a = np.linspace(0.1, 2.3, 9)", f"a = {printed}")
+        ask(item, 2, "a = np.linspace(0.1, 2.3, 9)", f"a = {printed}")
+    book.items = {"F1-p01": item}
+    said = [text for text in book.check().warnings if "is a ranking" in text]
+    assert bool(said) is warned and all("the printed `a`" in text for text in said)
+
+
+def test_what_is_a_ranking() -> None:
+    assert all(map(cc._is_ranking, (np.array([2, 0, 1]), [3, 1, 2], np.array([1.0, 2.0, 3.0]), pd.Series([1, 0, 2]))))
+    assert not any(map(cc._is_ranking, (np.array([2, 0, 2]), [5, 6, 7], np.eye(3), [1], "abc", 3, None, ["a", "b"],
+                                        np.array([0.5, 1.5]), np.array([np.nan, 1.0]), [], (1, [2]))))

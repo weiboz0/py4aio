@@ -99,9 +99,10 @@ Sets B and C also:
   number under 100 in `sets` is data, or a seed, and is let through, unless it equals a named answer of
   the printed problem.
 
-Three WARNINGs never fail: two results of an item, or two entries of a returned tuple or dict, that are
+Four WARNINGs never fail: a printed input that is a ranking, 1 to n in some order, since ranking another
+set in place gives the same numbers, which `case_program` takes for the printed values put back; two results of an item, or two entries of a returned tuple or dict, that are
 equal in some set, because a program that swaps them would pass there; and a `checklist` answer that
-opens with a result's name that no part reads and has no `presence`. A third says that the book's `test_cases` flag is off.
+opens with a result's name that no part reads and has no `presence`. The last says that the book's `test_cases` flag is off.
 """
 
 from __future__ import annotations
@@ -1003,6 +1004,10 @@ class ItemCheck:
     def inputs(self) -> None:
         numbers = [case.set for case in self.cases if case.set != cp.PRINTED_SET]
         printed = self.given.get(cp.PRINTED_SET, {})
+        self.result.warnings += [
+            f"the printed `{name}` is a ranking (0 to n-1 or 1 to n in some order): a student who ranks the other "
+            "sets' values in place may be told that the printed values were put back"
+            for name, value in printed.items() if _is_ranking(value)]
         compared = [cp.PRINTED_SET, *numbers] if printed else numbers
         for one, two in itertools.combinations(compared, 2):
             if all(same_value(value, self.given[two][name]) for name, value in self.given[one].items()):
@@ -1255,6 +1260,18 @@ def _is_few(value: Any) -> bool:
     if array is None or not array.size or array.dtype.kind not in "biuUS":
         return False
     return array.dtype.kind in "bUS" or bool(np.abs(array.astype(float)).max() < 100)
+
+
+def _is_ranking(value: Any) -> bool:
+    """Whether a list, array or Series holds 0 to n-1, or 1 to n, in some order."""
+    import numpy as np
+
+    if type(value) is tuple or not hasattr(value, "__len__") or isinstance(value, (str, dict)):
+        return False
+    array = _as_array(value.to_numpy() if hasattr(value, "to_numpy") else value)
+    if array is None or array.ndim != 1 or array.size < 2 or array.dtype.kind not in "iuf":
+        return False
+    return bool(any(np.array_equal(np.sort(array), np.arange(first, first + array.size)) for first in (0, 1)))
 
 
 def _is_small_datum(found: str) -> bool:
