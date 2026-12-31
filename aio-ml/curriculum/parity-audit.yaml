@@ -461,7 +461,7 @@ units:
     - {what: totals, place: part, observe: 'np.array_equal(totals, trials @ np.ones(5))', under: printed, predicate: true}
     - {what: high_fraction, place: part, observe: abs(2000 * high_fraction - np.count_nonzero(trials @ np.ones(5)
         >= 20)) < 1e-6, under: printed, scalar: true, predicate: true}
-    - {what: per_die_mean, place: part, observe: 'per_die_mean.shape == (5,) and np.abs((trials - per_die_mean).sum(axis=0)).max()
+    - {what: per_die_mean, place: part, observe: 'np.shape(per_die_mean) == (5,) and np.abs((trials - per_die_mean).sum(axis=0)).max()
         < 1e-6', under: printed, predicate: true}
     - {what: 'edges, one bin for every possible total', place: part, observe: 'len(edges) == 26 + 1 and np.all(np.diff(edges)
         > 0) and np.all(np.histogram(np.arange(26) + 5, edges)[0] == 1)', under: printed, predicate: true, invariant: true}
@@ -472,7 +472,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 75246b3114a56992
-    review_digest: af4e81c3a01d2cdf
+    review_digest: 33b9ab5303f7d645
   - id: F1-p12
     fingerprint: f80a682e7b14207e
     kind: code
