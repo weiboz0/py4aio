@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import os
 import tempfile
 import time
@@ -518,11 +519,12 @@ def test_statements_that_leave_no_trace_are_not_asked_for() -> None:
 
 def test_runs_must_not_depend_on_each_other(book: Book) -> None:
     solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)",
-          "np.kept = getattr(np, 'kept', 0) + 1\ngaps = np.abs(a - b) + np.kept")
+          ("import json\njson.kept = getattr(json, 'kept', 0) + 1\n"  # numpy itself is put back
+           "gaps = np.abs(a - b) + json.kept"))
     try:
         errors = book.errors("F1-p01")
     finally:
-        del np.kept
+        del json.kept
     assert any("another value in reverse order" in error for error in errors)
     assert any("another value alone" in error for error in errors)
 
@@ -824,3 +826,16 @@ def test_an_observe_that_compares_a_function_with_is_says_so() -> None:
     assert cc.identity_errors("helper is not made.func", functions)
     for fine in ("score(x) is not x", "score is not None", "ok is True", "type(score(1)) is int", "score == made"):
         assert cc.identity_errors(fine, functions) == [], fine
+
+
+def test_a_constrained_part_does_not_hide_another_from_the_list_variant(book: Book) -> None:
+    row = book.items["F1-p01"]["row"]
+    row["answers"] += [{"what": "gaps as an array of floats", "place": "part", "observe": "gaps",
+                        "under": "substituted", "strict": "float64"},
+                       {"what": "the mean gap", "place": "part", "observe": "gaps.mean() + gaps[0]",
+                        "under": "substituted", "scalar": True}]
+    errors = book.errors("F1-p01")
+    assert any("a list in place of an array does not pass" in text and "the mean gap" in text
+               for text in errors)
+    row["answers"][-1]["observe"] = "np.mean(gaps) + gaps[0]"
+    assert book.errors("F1-p01") == []

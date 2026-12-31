@@ -113,8 +113,7 @@ The computed `notes` of a row warn about given code that the solution writes dif
   - A `checklist` answer that the student writes in code has `presence: {name: preds, kind: array}`.
     The kinds: `array` (a NumPy array and nothing else), `values` (an array, a Series or a flat list, for
     a statement that names no container), `number`, `bool`, `text`, `list`, `tuple`, `dict`.
-    It is not scored, but the item is not finished while the name is unset or of another kind: `array`,
-    `number`, `bool`, `text`, `list`, `tuple` or `dict`.
+    It is not scored, but the item is not finished while the name is unset or of another kind.
 - `forbid`: a list of `{banned: [...], scope: ..., allow: [...]}`. A banned word is `for`, `while`,
   `comprehension`, a dotted call or package (`np.histogram`, `np.linalg`), `matmul` (`@`), `transpose`
   (`.T`), `method:<name>` (`method:sort`) or `keyword:<name>=<value>` (`keyword:probability=True`).

@@ -971,13 +971,12 @@ class ItemCheck:
     def lists(self) -> None:
         exact = {index for index, part in enumerate(self.parts)
                  if "container" in part or cp._DTYPE.fullmatch(part.get("strict", ""))}
-        kept = {name for index in exact for name in self.reads(index)}
         for case in self.cases:
             run = self.runs[case.set]
             space = run.namespace
             values = {name: as_lists(space[name]) for name in self.results(derived=False)
-                      if name in space and name not in kept}
-            functions = [name for name in self.functions(run) if name not in kept]
+                      if name in space}
+            functions = self.functions(run)
             values |= _Outermost(space, functions, lambda _name, value, _first: as_lists(value)).wrapped
             shared = self.changed_calls(case, functions, lambda _name, value: as_lists(value))
             parts = tuple(part for part in case.parts if part.index not in exact)
