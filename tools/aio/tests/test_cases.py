@@ -799,6 +799,6 @@ def test_odd_files_are_reported(book: Book) -> None:
 
 def test_a_tuple_of_arrays_of_unequal_length_is_counted_and_compared() -> None:
     value = (np.arange(4), np.arange(6), 1.5)
-    assert cases._numbers(value) == 11
-    assert cases._kind(value) == cases._kind([1, 2]) == "array"
-    assert cases._kind(np.array(3)) == "number"
+    assert cc._numbers(value) == 11
+    assert cc._kind(value) == cc._kind([1, 2]) == "array"
+    assert cc._kind(np.array(3)) == "number"
