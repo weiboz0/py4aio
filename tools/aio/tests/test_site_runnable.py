@@ -421,7 +421,7 @@ def test_task_route(task, route, expected):
 
 @pytest.mark.parametrize("book", ["aio-ml", "aio-dl"])
 def test_real_rule_agrees_with_the_audit_and_every_row_is_current(book, monkeypatch, tmp_path):
-    """The items the rule passes are exactly the audit's `code` items, and `browser_runs.json` has a
+    """The practice items the rule passes are exactly the audit's `code` items, and `browser_runs.json` has a
     current row for each candidate and no other."""
     monkeypatch.setattr(site_outputs, "notebook_outputs", empty_outputs)
     made = AioSiteExporter(ROOT, book)
@@ -430,8 +430,12 @@ def test_real_rule_agrees_with_the_audit_and_every_row_is_current(book, monkeypa
     text = (made.root / "curriculum" / "parity-audit.yaml").read_text(encoding="utf-8")
     table = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
     code = {row["id"] for unit in table["units"] for row in unit["items"] if row["kind"] == "code"}
-    labels = {i["key"]: i["label"] for doc in export.documents.values() for i in doc["items"]}
-    assert {labels[job[0]] for job in made._jobs} == code
+    items = {i["key"]: i for doc in export.documents.values() for i in doc["items"]}
+    jobs = {job[0] for job in made._jobs}
+    assert {items[key]["label"] for key in jobs if items[key]["kind"] != "try-it"} == code
+    # The audit's table holds no Try-it: of those, the ones that the pages offer to run are run here.
+    tryits = {key for key, item in items.items() if item["kind"] == "try-it"}
+    assert tryits and jobs & tryits == {key for key in tryits if items[key]["runnable"]}
     assert shipping_inventory(made.root) == table["shipping_inventory"]
     # A row's digest is of a solution too: it stays in the repository.
     digests = {row["digest"] for row in json.loads(site_runnable.RUNS.read_text())["rows"].values()}
