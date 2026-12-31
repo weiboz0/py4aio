@@ -30,7 +30,7 @@ Standard library plus, only when present, numpy and pandas; bundled into the wor
 
 aio-005 runs `RunCase`s, which have one expression each, share one code text, and observe only after a clean run. This phase adds a second case shape; the first stays as it is for the Python books.
 
-- **Envelope 5** (versions 4 and 3 still served; ruling 12): `cases` may hold **program cases**: `{set, replace: [{target, expected, source}], parts: [{index, observe, rounding, strict, container, raises}]}`. `case-result` for one carries `outcomes: [{index, status: 'value' | 'not-set' | 'not-reached' | 'error', text, detail}]`. `forbid` and the editor's first line go with the run.
+- **Envelope 5** (versions 4, 3 and 2 still served; ruling 12): `cases` may hold **program cases**: `{set, replace: [{target, expected, source}], parts: [{index, observe, rounding, strict, container, raises}]}`. `case-result` for one carries `outcomes: [{index, status: 'value' | 'not-set' | 'not-reached' | 'error', text, detail}]`. `forbid` and the editor's first line go with the run.
   A build-time span would be wrong as soon as a student types above a later input (F2-p01, p02, p05; F4-p08). So `case_program`, in the worker, finds the assignment to `target`, compares its syntax tree with `expected`, and splices at the place it finds; a mismatch is the "changed input line" message. Tested with lines inserted above a later input. Schemas, validators, limits and their agreement test change together.
 - **A set is run once** for all its parts, in the kept worker, and each part is evaluated on its own afterwards, whether or not the program finished.
 - **Expression items** (67, of which 23 also score printed parts):
@@ -113,7 +113,7 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 - Latency on the pilot's real programs against D11's targets.
 - The Python books' bundles are byte-identical except version and release stamps.
 - `ci-local.sh --all-books` in both repositories (in py4kids, as plan ci-003 leaves it); then deploy and one live check.
-- **Pages and runners of different releases** (ruling 12): this runner serves envelopes 3, 4 and 5, so aio-005 and aio-006 may be deployed one after the other or together.
+- **Pages and runners of different releases** (ruling 12): this runner serves envelopes 2 to 5, so aio-005 and aio-006 may be deployed one after the other or together.
   `e2e-pwa/packages.spec.ts` runs saved books from the release before aio-005 on this one, both ways round, and `e2e/envelope-version.spec.ts` asks the real runner in each version.
 
 ## Proposed amendments to design 019
@@ -177,19 +177,23 @@ Reloading the page clears it, and so does any fresh worker.
 10. **Names added to a library.** A name that a part or a run adds to a library's module goes afterwards, whatever its value (`np.marker = np.linalg` too), unless its value is, or was defined by, a module of that library that was loaded since the last clean state.
     Such a name came with a late import (`scipy.optimize`, scikit-learn's halving search), so it joins the clean state for later parts, sets and Checks.
 11. **An item with a blank required answer does not count toward its unit.** Such an item is not passed; it does not meet the unit's 80% rule either. (This replaces an earlier ruling of the coordinator, that the 80% needs the ticks alone.)
-12. **The runner serves every version that a saved book's pages may speak: 3, 4 and 5.** "The release before" (N−1) is not enough.
+12. **The runner serves every version that a saved book's pages may speak: 2, 3, 4 and 5.** "The release before" (N−1) is not enough.
     A saved book is served from the site's own cache first, so its pages keep their old scripts until the book is opened again online, however many releases later that is.
-    Version 3 can go only when no saved book can still hold pages from before aio-005.
+    Version 2 came with the first release that could save a book (plan 105), so no saved page speaks version 1. A version can go only when no saved book can still hold its pages.
+    (Version 2 was added when aio-005 and aio-006 were merged for one release; aio-005's own runner serves it too.)
     Until then the browser test's `DEPLOYED` stays at the release before aio-005 (2187c82d).
     A page speaks the highest version that both sides know. What that version cannot say is refused in the page, with the words of an unfinished update.
     A request of a version that the runner does not serve, older or newer, is answered with `version-mismatch` and never with silence.
 
-    The clients and parsers of the three releases, each page beside each runner (state, lesson run, Python Check, ACSL answer, reset and Stop):
+    The clients and parsers of the releases, each page beside each runner (state, lesson run, Python Check, ACSL answer, reset and Stop):
 
-    | page | runner before aio-005 `[2, 3]` | aio-005's `[3, 4]` | this one `[3, 4, 5]` |
+    | page | runner before aio-005 `[2, 3]` | aio-005's `[2, 3, 4]` | this one `[2, 3, 4, 5]` |
     |---|---|---|---|
+    | saved before test cases (2) | all work, in 2 | all work, in 2 | all work, in 2 |
     | before aio-005 (3) | all work, in 3 | all work, in 3 | all work, in 3 |
     | aio-005 (4) | all work, in 3; packages refused | all work, in 4, packages too | all work, in 4, packages too |
     | this one (5) | all work, in 3; packages and test cases of programs refused | all work, in 4, packages too; test cases of programs refused | everything works, in 5 |
 
-    At ae309166 two of the nine failed: page 3 beside `[4, 5]` had no answer, and page 5 beside `[2, 3]` refused everything.
+    `runner/test/main.test.ts` runs the real clients of 8d669409 (version 2) and 2187c82d (version 3) against this runner. A page of version 2 asks for no test case, so its row has none.
+
+    At ae309166 two of the first nine failed: page 3 beside `[4, 5]` had no answer, and page 5 beside `[2, 3]` refused everything.
