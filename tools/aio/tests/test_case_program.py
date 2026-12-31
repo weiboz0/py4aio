@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import importlib
 import json
 import os
 import subprocess
@@ -15,7 +16,6 @@ import case_program_items as pilot
 import numpy as np
 import pandas as pd
 import pytest
-import yaml
 from conftest import ROOT
 
 from tools.aio import case_program as cp
@@ -734,8 +734,8 @@ BOOK = ROOT / "aio-ml"
 
 @pytest.fixture(scope="module")
 def rows() -> dict[str, dict[str, Any]]:
-    table = yaml.safe_load((BOOK / pa.AUDIT_PATH).read_text(encoding="utf-8"))
-    return {item["id"]: item for unit in table["units"] for item in unit["items"]}
+    """The rows that `case_program_items` was written for: the table's own rows go on changing."""
+    return json.loads((Path(__file__).parent / "fixtures/case_program_rows.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("name", pilot.ITEMS)
@@ -1068,3 +1068,290 @@ def test_a_part_that_may_change_something_first_calls_for_itself(second: str, ca
     hooks = Noting()
     grade(submission(editor, NP), printed("f()", second), hooks=hooks)
     assert len(hooks.notes) == calls
+
+
+@pytest.mark.parametrize(("editor", "observe", "text"), [
+    ("x = [1, 2]\nsum = 0\n", "sum(x)", "3"),
+    ("x = [1, 2]\ndef max(v):\n    return 0\n", "max(x)", "2"),
+    ("x = [1, 2]\nlen = 5\ndef f(v):\n    return len\n", "(f(x), len(x))", "number[2] [5, 2]"),
+    ("import builtins\nbuiltins.sorted = lambda v: [0]\nx = [3, 1]\n", "sorted(x)", "number[2] [1, 3]")])
+def test_a_part_keeps_the_real_builtins(editor: str, observe: str, text: str) -> None:
+    assert one(editor, observe) == cp.Outcome(0, "value", text)
+    assert sorted([2, 1]) == [1, 2]
+
+
+def test_arguments_and_setup_keep_the_real_builtins() -> None:
+    case = {"set": 2, "parts": [{"index": 0, "observe": "f(v, w)"}], "setup": "w = sum(v)",
+            "arguments": [{"target": "v", "source": "list(range(4))"}]}
+    sub = submission("list = sum = range = 7\ndef f(v, w):\n    return (len(v), w, sum)\n")
+    assert grade(sub, case)[2, 0].text == "number[3] [4, 6, 7]"
+
+
+def test_a_builtin_name_that_is_the_answer_is_the_students() -> None:
+    assert one("hash = 12\n", "hash", starter={"hash": "..."}).text == "12"
+    assert one("hash = ...\n", "hash", starter={"hash": "..."}).status == "not-set"
+
+
+@pytest.mark.parametrize("terms", [250, 600, 1500, 20000])
+def test_a_line_too_deep_to_read_is_a_problem_and_no_crash(terms: int) -> None:
+    editor = f"y = 1\nx = {'+'.join(['1'] * terms)}\nfor i in range(2):\n    pass\n"
+    given, replace = "a = 1\n", [cp.Replace("a", "1", "2")]
+    for found in (cp.input_problems(given, editor, []), cp.input_problems(given, editor, replace),
+                  cp.forbidden(given, editor, [{"banned": ["for"], "scope": "editor"}])):
+        assert [(problem.kind, problem.line) for problem in found] in ([("unreadable", 2)], [("unreadable", None)])
+        assert "too long or too deeply nested" in found[0].message
+    with pytest.raises(cp.InputError):
+        list(cp.evaluate(submission(editor, given), [printed("x")]))
+    with pytest.raises(cp.InputError):  # nor when the question is not asked first
+        list(cp.Session(submission(editor, given)).case(cp.Case.read(printed("y"))))
+
+
+def test_ordinary_long_code_is_read() -> None:
+    chain = "x = 5\nif x == 0:\n    y = 0\n" + "".join(f"elif x == {n}:\n    y = {n}\n" for n in range(1, 60))
+    flat = f"z = [{', '.join(['1'] * 3000)}]\ns = {' + '.join(['x'] * 90)}\n"
+    assert cp.input_problems("", chain + flat, []) == []
+    assert one(chain + flat, "(y, s)").text == "number[2] [5, 450]"
+
+
+def test_a_part_that_recurses_too_deeply_has_an_outcome() -> None:
+    found = one("def f(n):\n    return f(n + 1)\nclass Q:\n    def __deepcopy__(self, memo):\n        return f(1)\nq = Q()\n",
+                "f(q and 1)")
+    assert found.status == "error" and "RecursionError" in found.detail
+
+
+@pytest.mark.parametrize("kind", sorted(cp.KINDS))
+@pytest.mark.parametrize("value", [
+    "np.ma.array([1, 2], mask=[0, 1])", "np.ma.masked", "type('Q', (), {'__getattr__': lambda s, n: 1 / 0})()"])
+def test_presence_of_a_value_that_cannot_be_read(value: str, kind: str) -> None:
+    session = cp.Session(submission(f"import numpy as np\np = {value}\n"))
+    outcome, = session.presence([{"name": "p", "kind": kind}])
+    assert outcome.status in ("value", "error") and (outcome.status == "value" or outcome.detail)
+
+
+@pytest.mark.parametrize("depth", [9, 10, 11, 12, 30])
+def test_an_array_and_a_list_have_the_same_depth_limit(depth: int) -> None:
+    array = np.ones((1,) * depth)
+    for value in (array, array.tolist(), array.astype(object)):
+        if depth <= 10:
+            assert cp.n1(value) == cp.n1(array)
+        else:
+            with pytest.raises(cp.Unreadable, match="nested too deeply"):
+                cp.n1(value)
+
+
+_POINTS = {"target": "X", "expected": "np.array([1.0, 2.0])", "source": "np.array([5.0, 6.0])"}
+
+
+@pytest.mark.parametrize(("change", "put_back"), [
+    ("X[:] = [1.0, 2.0]\n", True), ("np.copyto(X, [1.0, 2.0])\n", True),
+    ("def f(v):\n    v[...] = np.array([1.0, 2.0])\nf(X)\n", True),
+    ("Z = X\nfor i in range(2):\n    Z[i] = i + 1.0\n", True),
+    ("X[:] = X - X.mean()\n", False), ("X[0] = 1.0\n", False), ("X *= 2\n", None), ("X.sort()\n", False)])
+def test_printed_values_put_back_into_an_input(change: str, put_back: bool | None) -> None:
+    given = "import numpy as np\nX = np.array([1.0, 2.0])\n"
+    sub = submission(f"{change}y = X * 2\n", given)
+    case = {"set": 2, "replace": [_POINTS], "parts": [{"index": 0, "observe": "y"}]}
+    if put_back is False:
+        assert grade(sub, case)[2, 0].status == "value"
+        return
+    with pytest.raises(cp.InputError) as caught:
+        grade(sub, case)
+    problem, = caught.value.problems
+    assert (problem.kind, problem.name) == ("input-reassigned", "X")
+    if put_back:
+        assert "puts the printed values back into `X`" in problem.message
+    # On the printed data the same program is right.
+    assert put_back is None or grade(sub, printed("y"))[1, 0].text == "number[2] [2, 4]"
+
+
+def test_values_put_back_are_seen_in_tables_and_pairs_and_not_guessed_at() -> None:
+    given = "import pandas as pd\nt, k = pd.DataFrame({'a': [1, 2]}), [3, 4]\n"
+    pair = {"target": "t, k", "expected": "pd.DataFrame({'a': [1, 2]}), [3, 4]",
+            "source": "pd.DataFrame({'a': [7, 8]}), [3, 5]"}
+    case = {"set": 2, "replace": [pair], "parts": [{"index": 0, "observe": "x"}]}
+    for change in ("t['a'] = [1, 2]", "k[1] = 4"):
+        with pytest.raises(cp.InputError):
+            grade(submission(f"{change}\nx = 1\n", given), case)
+    # A set may leave one of a pair as it was printed, and an input made from other data is not known.
+    same = {**pair, "source": "pd.DataFrame({'a': [1, 2]}), [3, 5]"}
+    assert grade(submission("x = 1\n", given), {**case, "replace": [same]})[2, 0].text == "1"
+    made = {"target": "v", "expected": "[n, 2]", "source": "[n, 9]"}
+    assert grade(submission("v[1] = 2\nx = 1\n", "n = 1\nv = [n, 2]\n"), {**case, "replace": [made]})[2, 0].text == "1"
+
+
+_STATE = {
+    "np.seterr(divide='raise')": ("np.divide(1.0, np.zeros(2))", "number[2] [inf, inf]"),
+    "np.mean = None": ("np.mean([1.0, 2.0])", "1.5"),
+    "np.linalg.norm = None": ("np.linalg.norm([3.0, 4.0])", "5"),
+    "np.set_printoptions(precision=1)": ("str(np.array([1.23456]))", '"[1.23456]"'),
+    "pd.set_option('display.precision', 1)": ("pd.get_option('display.precision')", "6"),
+    "builtins.sorted = None": ("sorted([2, 1])", "number[2] [1, 2]"),
+    "warnings.simplefilter('error')": ("len([f for f in warnings.filters if f[0] == 'error' and f[2] is Warning])", "0"),
+    "os.environ['AIO_TEST'] = 'x'": ("os.environ.get('AIO_TEST', 'none')", '"none"'),
+    "sys.setrecursionlimit(500)": ("sys.getrecursionlimit() == 500", "False"),
+}
+
+
+@pytest.mark.parametrize("change", _STATE)
+@pytest.mark.filterwarnings("ignore")
+def test_what_a_part_does_to_the_process_does_not_reach_the_next(change: str) -> None:
+    observe, right = _STATE[change]
+    head = "import builtins, os, sys, warnings\nimport numpy as np\nimport pandas as pd\n"
+    sub = submission(f"{head}def f(x):\n    {change}\n    return x\ndef g():\n    return {observe}\n")
+    parts = [{"index": 0, "observe": "f(1)"}, {"index": 1, "observe": "g()"}]
+    for order in (parts, parts[::-1], parts[1:]):
+        found = {outcome.index: outcome for _set, outcome in cp.evaluate(sub, [{"set": 1, "parts": order}])}
+        assert found[1] == cp.Outcome(1, "value", right)
+
+
+@pytest.mark.filterwarnings("ignore")
+def test_what_the_program_does_stays_for_its_parts_and_ends_with_its_check() -> None:
+    sub = submission("import numpy as np\nnp.seterr(divide='raise')\ndef g():\n    return np.divide(1.0, np.zeros(1))\n")
+    outcomes = grade(sub, printed("g()", "g()"))
+    assert [outcome.status for outcome in outcomes.values()] == ["error", "error"]
+    assert np.geterr()["divide"] != "raise"
+
+
+@pytest.mark.parametrize(("value", "passes"), [
+    ("np.array(['a', 'b'])", True), ("np.arange(4)", True), ("pd.Series(['a', 'b'])", True), ("[1, 2, 3]", True),
+    ("('a', 'b')", True), ("[np.float64(1), 2]", True), ("pd.DataFrame({'a': [1]})", False), ("3", False),
+    ("'ab'", False), ("[]", False), ("np.array(3)", False), ("[[1, 2], [3, 4]]", False), ("{'a': 1}", False),
+    ("None", False)])
+def test_values_are_present_in_any_container(value: str, passes: bool) -> None:
+    session = cp.Session(submission(f"import numpy as np\nimport pandas as pd\ny = {value}\n"))
+    outcome, = session.presence([{"name": "y", "kind": "values"}])
+    assert (outcome.status == "value") is passes
+    assert passes or "`y` must be an array, a Series or a list of values." in outcome.detail
+
+
+def test_a_run_keeps_what_its_hooks_prepared_for_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AIO_RUN", "none")
+
+    class Numbered(cp.Hooks):
+        runs = 0
+
+        def module(self) -> Any:
+            self.runs += 1
+            os.environ["AIO_RUN"] = str(self.runs)
+            return super().module()
+
+    sub = submission("import os\nrun = os.environ['AIO_RUN']\nos.environ['AIO_RUN'] += 'x'\n", "n = 1\n")
+    parts = [{"index": 0, "observe": "run"}, {"index": 1, "observe": "os.environ['AIO_RUN']"}]
+    cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
+             for number in (2, 3)]
+    assert [outcome.text for outcome in grade(sub, *cases, hooks=Numbered()).values()] == ['"1"', '"1x"', '"2"', '"2x"']
+
+
+def test_a_stop_during_a_run_leaves_the_process_as_it_was() -> None:
+    before = np.geterr()
+    with pytest.raises(KeyboardInterrupt):
+        one("import numpy as np\nnp.seterr(all='raise')\nraise KeyboardInterrupt\n", "1")
+    assert np.geterr() == before
+    assert one("import numpy as np\nx = np.divide(1.0, np.zeros(1))\n", "x").text == "number[1] [inf]"
+
+
+def test_a_cached_import_works_in_every_set() -> None:
+    importlib.import_module("sklearn.model_selection")  # loaded before the first run, as in a worker
+    code = ("from sklearn.experimental import enable_halving_search_cv\n"
+            "from sklearn.model_selection import HalvingGridSearchCV\nx = n + 1\n")
+    cases = [{"set": number, "replace": [{"target": "n", "expected": "1", "source": str(number)}],
+              "parts": [{"index": 0, "observe": "x"}]} for number in (2, 3, 4)]
+    assert [outcome.text for outcome in grade(submission(code, "n = 1\n"), *cases).values()] == ["3", "4", "5"]
+
+
+def test_a_builtin_that_the_runner_replaced_is_kept(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Asks(cp.Hooks):
+        def module(self) -> Any:
+            monkeypatch.setattr("builtins.input", lambda prompt="": "typed")
+            return super().module()
+
+    sub = submission("import builtins\nx = input()\nbuiltins.input = None\ndef f():\n    return input()\n")
+    assert [outcome.text for outcome in grade(sub, printed("x", "input()", "f()"), hooks=Asks()).values()] == [
+        '"typed"'] * 3
+
+
+def test_a_long_chain_of_branches_is_refused_in_true_words() -> None:
+    chain = "x = 5\nif x == 0:\n    y = 0\n" + "".join(f"elif x == {n}:\n    y = {n}\n" for n in range(1, 131))
+    problem, = cp.input_problems("", chain, [])
+    assert problem.kind == "unreadable" and "too long or too deeply nested" in problem.message
+
+
+def test_a_name_added_to_the_builtins_does_not_reach_the_next_run() -> None:
+    code = "import builtins\nseen = hasattr(builtins, 'mine')\nbuiltins.mine = n\n"
+    cases = [{"set": number, "replace": [{"target": "n", "expected": "1", "source": str(number)}],
+              "parts": [{"index": 0, "observe": "seen"}]} for number in (2, 3)]
+    assert [outcome.text for outcome in grade(submission(code, "n = 1\n"), *cases).values()] == ["False", "False"]
+
+
+@pytest.mark.parametrize("value", ["1", "lambda: 1", "math", "[1]", "type('T', (), {})"])
+@pytest.mark.parametrize("owner", ["np", "np.linalg", "builtins"])
+def test_a_name_added_to_a_library_does_not_reach_the_next_part_or_set(owner: str, value: str) -> None:
+    code = (f"import builtins, math\nimport numpy as np\nseen = hasattr({owner}, 'marker')\n"
+            f"def f():\n    {owner}.marker = {value}\n    return n\ndef g():\n    return hasattr({owner}, 'marker')\n")
+    parts = [{"index": 0, "observe": "f()"}, {"index": 1, "observe": "g()"}, {"index": 2, "observe": "seen"}]
+    cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
+             for number in (2, 3)]
+    found = grade(submission(code, "n = 1\n"), *cases)
+    assert [found[number, index].text for number in (2, 3) for index in (0, 1, 2)] == [
+        "2", "False", "False", "3", "False", "False"]
+    kept = grade(submission(f"{code}{owner}.marker = {value}\n", "n = 1\n"), *cases)  # by the program itself
+    assert [kept[number, index].text for number in (2, 3) for index in (1, 2)] == ["True", "False"] * 2
+
+
+@pytest.mark.parametrize("value", ["np.linalg", "np.mean", "np.linalg.norm", "np.random.default_rng(1)"])
+def test_a_librarys_own_object_under_a_new_name_goes(value: str) -> None:
+    code = (f"import numpy as np\nseen = hasattr(np, 'marker')\nif n == 2:\n    np.marker = {value}\n"
+            f"def f():\n    np.marker = {value}\n    return n\ndef g():\n    return hasattr(np, 'marker')\n"
+            "names = len(dir(np))\n")
+    parts = [{"index": at, "observe": text} for at, text in enumerate(("seen", "f()", "g()", "names"))]
+    cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
+             for number in (2, 3, 4)]
+    size = len(dir(np))
+    for _session in range(2):
+        found = grade(submission(code, "n = 1\n"), *cases)
+        assert [[found[number, index].text for index in range(4)] for number in (2, 3, 4)] == [
+            ["False", "2", "True", str(size + 1)], ["False", "3", "False", str(size)],
+            ["False", "4", "False", str(size)]]
+        assert not hasattr(np, "marker")
+
+
+_IMPORTS = """
+import importlib, json, sys
+sys.path.insert(0, sys.argv[1])
+from tools.aio import case_program as cp
+module = "scipy" if sys.argv[2] == "scipy" else "sklearn.model_selection"
+for name in ("numpy", module):
+    importlib.import_module(name)
+NEW = ("sklearn.model_selection._search_successive_halving", "scipy.optimize")
+print(json.dumps([name in sys.modules for name in NEW]))
+HEAD = f"import numpy as np, {module}\\n"
+LOAD = {"halving": "from sklearn.experimental import enable_halving_search_cv\\n"
+                   "from sklearn.model_selection import HalvingGridSearchCV as made\\n",
+        "scipy": "import scipy.optimize\\nmade = scipy.optimize.minimize\\n"}[sys.argv[2]]
+USE = {"halving": "sklearn.model_selection.HalvingGridSearchCV.__name__",
+       "scipy": "scipy.optimize.minimize.__name__"}[sys.argv[2]]
+PARTS = [{"index": 0, "observe": "made.__name__"}, {"index": 1, "observe": "g()"}]
+def run(code, sets):
+    cases = [{"set": s, "parts": PARTS, "replace": [{"target": "n", "expected": "1", "source": str(s)}]} for s in sets]
+    return [o.text or o.detail for _s, o in cp.evaluate(cp.Submission("n = 1\\n", HEAD + code), cases)]
+indent = "".join("    " + line + "\\n" for line in LOAD.splitlines())
+use = f"def g():\\n    return {USE}\\n"
+one = run(f"if n == 2:\\n{indent}else:\\n    made = {USE.removesuffix('.__name__')}\\n{use}", (2, 3, 4))
+every = run(LOAD + use, (2, 3, 4))
+late = run(f"def made():\\n    pass\\ndef g():\\n{indent}    return made.__name__\\n", (2, 3))
+print(json.dumps([one, every, late, sys.argv[2] == "scipy" or hasattr(sys.modules["sklearn.model_selection"], "HalvingGridSearchCV")]))
+# What came with the import is part of the clean state: under another name it is a student's marker.
+mark = f"seen = hasattr({module}, 'marker')\\nmade = str\\n{module}.marker = {USE.removesuffix('.__name__')}\\ndef g():\\n    return seen\\n"
+print(json.dumps(run(mark, (2, 3))))
+"""
+
+
+@pytest.mark.parametrize(("which", "made"), [("halving", "HalvingGridSearchCV"), ("scipy", "minimize")])
+def test_what_a_late_import_adds_stays_for_parts_sets_and_sessions(which: str, made: str) -> None:
+    found = subprocess.run([sys.executable, "-W", "ignore", "-c", _IMPORTS, str(ROOT), which], check=True,
+                           capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
+    loaded, runs, marks = map(json.loads, found)
+    assert loaded[0 if which == "halving" else 1] is False  # so that the first set really loads it
+    name = f'"{made}"'
+    assert runs == [[name] * 6, [name] * 6, ['"made"', name] * 2, True]
+    assert marks == ['"str"', "False"] * 2

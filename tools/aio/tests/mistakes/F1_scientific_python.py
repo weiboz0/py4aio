@@ -1,7 +1,7 @@
 """Mistakes that students make in F1; read by `cases-check`, never run."""
 
-# Mistakes in p03's and p07's counts, fraction and verdicts, in p11's `high_fraction` and in p13's
-# `neighbors` and three counts are not listed: only a checklist line sees them (design 019 D5).
+# Mistakes in p03's and p07's counts, fraction and verdicts, in p11's `high_fraction` and
+# `counts` and in p13's `neighbors` and three counts are not listed: only a checklist line sees them (design 019 D5).
 MISTAKES = {
     "F1-p01": [
         ("the block stops one hour early", "temps[5:, 6:12]", "temps[5:, 6:11]"),
@@ -63,7 +63,6 @@ MISTAKES = {
         ("the busiest column is returned", "data.sum(axis=1).argmax()", "data.sum(axis=0).argmax()"),
     ],
     "F1-p11": [
-        ("the counts are drawn as densities", "bins=np.arange(4.5, 31.5))", "bins=np.arange(4.5, 31.5), density=True)"),
         ("the generator has no seed", "rng = np.random.default_rng(SEED)\ntrials",
          "rng = np.random.default_rng()\ntrials"),
         ("the bins cover the observed totals only", "bins=np.arange(4.5, 31.5)", "bins=26"),
@@ -84,9 +83,9 @@ MISTAKES = {
         ("the seat itself is counted", "padded[1:13, 0:16] +                    padded[1:13, 2:18]",
          "padded[1:13, 0:16] + padded[1:13, 1:17] + padded[1:13, 2:18]"),
         ("the corners are left out",
-         "(padded[0:12, 0:16] + padded[0:12, 1:17] + padded[0:12, 2:18]\n"
+         ("(padded[0:12, 0:16] + padded[0:12, 1:17] + padded[0:12, 2:18]\n"
          "            + padded[1:13, 0:16] +                    padded[1:13, 2:18]\n"
-         "            + padded[2:14, 0:16] + padded[2:14, 1:17] + padded[2:14, 2:18])",
+         "            + padded[2:14, 0:16] + padded[2:14, 1:17] + padded[2:14, 2:18])"),
          "(padded[0:12, 1:17] + padded[1:13, 0:16] + padded[1:13, 2:18] + padded[2:14, 1:17])"),
         ("the grid goes into the corner, not the middle", "padded[1:13, 1:17] = grid", "padded[0:12, 0:16] = grid"),
     ],

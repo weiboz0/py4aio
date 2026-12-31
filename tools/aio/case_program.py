@@ -163,13 +163,23 @@ D3). It cannot show anything of a reference, because a `Session` is given none.
 
 `Session.presence([{name, kind}])` answers the same way for a required answer that is not scored:
 `value` with the text `set` when the name is set and has the kind (`array`, `number`, `bool`, `text`,
-`list`, `tuple`, `dict`), `error` when the kind is wrong.
+`list`, `tuple`, `dict`, or `values`), `error` when the kind is wrong. `values` is for an answer whose
+statement names no container: a NumPy array, a pandas Series or a flat list or tuple, not an empty one.
 
 **Hooks.** `Hooks` holds what the exporter and the runner do differently: the module a program runs in,
 the streams, folder and time budget around student code (`guard`), source registration for tracebacks,
 seeding, and a look at the globals (`ran`) and values (`observed`). Exceptions in `Hooks.stops` (a
 Stop or a timeout, `KeyboardInterrupt` by default) pass through every function here; outcomes already
 yielded stand. Restoring the process between cases is the driver's work (`process_state.py`).
+
+**Two limits.** They let a student cheat themselves, and no more: like a hash, these checks deter; they are
+not a guard (design 019: "a hash deters casual reading; it is not secrecy").
+
+- An input is compared with its printed value when the program ends. A program that puts the printed values
+  in, computes with them and puts the others back is not found out, nor is one whose input is built from
+  other data of the program.
+- A part's changes to the libraries' modules are undone, but not a patch deep inside a library, or in a
+  class that the parts share.
 """
 
 from __future__ import annotations
@@ -188,19 +198,27 @@ import keyword
 import linecache
 import math
 import numbers
+import os
 import pickle
 import random
 import re
 import sys
 import tokenize
 import types
+import warnings
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
 PRINTED_SET = 1
 GIVEN_FILE = "<given>"
+#: Whose modules a run or a part may change, and get back (`_State`).
+_LIBRARIES = frozenset({"builtins", "math", "random", "numpy", "pandas", "scipy", "sklearn", "matplotlib"})
+#: How deeply code may be nested: the functions that walk a tree take up to five frames for a step.
+MAXIMUM_NESTING = 120
+#: The builtins, less the module's own names such as `__name__`.
+_BUILTINS = {name: value for name, value in vars(builtins).items() if not name.startswith("_")}
 EDITOR_FILE = "main.py"
 
 
@@ -470,9 +488,9 @@ class Replace:
 
 @dataclass(frozen=True)
 class Problem:
-    """Why a submission is not run (an input), or scores zero (a ban)."""
+    """Why a submission is not run (an input, or code that cannot be read), or scores zero (a ban)."""
 
-    kind: str  # changed-input | input-reassigned | forbidden
+    kind: str  # changed-input | input-reassigned | unreadable | forbidden
     name: str  # the input's target, or the banned word
     line: int | None  # in the editor
     message: str
@@ -537,11 +555,33 @@ def free_names(node: ast.AST, bound: frozenset[str] = frozenset()) -> set[str]:
     return {name for child in ast.iter_child_nodes(node) for name in free_names(child, bound)}
 
 
-def _tree(source: str) -> ast.Module | None:
+def _parsed(source: str) -> tuple[ast.Module | None, Problem | None]:
+    """A source's tree, or None; and the problem of code too deep for the functions that walk a tree."""
+    line = None
     try:
-        return ast.parse(source)
-    except (SyntaxError, ValueError, RecursionError, MemoryError):
-        return None
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return None, None
+    except (RecursionError, MemoryError):
+        tree = None
+    if tree is not None:
+        waiting: list[tuple[ast.AST, int, int | None]] = [(tree, 0, None)]
+        while waiting:
+            node, depth, line = waiting.pop()
+            line = node.lineno if isinstance(node, ast.stmt) else line
+            if depth > MAXIMUM_NESTING:
+                break
+            waiting += [(child, depth + 1, line) for child in ast.iter_child_nodes(node)]
+        else:
+            return tree, None
+    where = f"Line {line} is" if line else "A line of your code is"
+    return None, Problem("unreadable", "code", line, (
+        f"{where} too long or too deeply nested to read: over a hundred steps or branches inside one another. "
+        "Split it into shorter parts, or use a loop, `sum` or a dict."))
+
+
+def _tree(source: str) -> ast.Module | None:
+    return _parsed(source)[0]
 
 
 def _own_nodes(node: ast.AST) -> Iterator[ast.AST]:
@@ -572,11 +612,12 @@ def _binding_lines(body: Iterable[ast.stmt], name: str) -> list[int]:
 
 def input_problems(given: str, editor: str, replace: Iterable[Replace]) -> list[Problem]:
     """Why these inputs cannot be replaced; pass every set's `replace` at once, before a Check."""
-    regions = (_tree(given), _tree(editor))
+    own, unreadable = _parsed(editor)
+    regions = (_tree(given), own)
     if regions[0] is None:
         raise CaseError("the Given code does not parse")
     if regions[1] is None:
-        return []  # the run says so
+        return [unreadable] if unreadable else []  # a syntax error: the run says so
     problems: dict[tuple[str, str], Problem] = {}
     for item in replace:
         names = _names(item.target)
@@ -947,6 +988,8 @@ class _Writer:
         numpy = _module("numpy")
         if numpy is not None and isinstance(value, numpy.ndarray) and (
                 value.dtype != object or not value.size):
+            if value.ndim > MAXIMUM_DEPTH:
+                raise Unreadable("This answer is nested too deeply to be read.")
             leaves = [_scalar(item) for item in value.ravel()]
             if None in leaves:
                 raise Unreadable(f"This array holds `{value.dtype}` values, which cannot be compared.")
@@ -957,7 +1000,7 @@ class _Writer:
         leaves, inner = [], None
         for item in items:
             self.nodes += 1
-            if depth > MAXIMUM_DEPTH or self.nodes > 20 * MAXIMUM_VALUES:
+            if depth >= MAXIMUM_DEPTH or self.nodes > 20 * MAXIMUM_VALUES:
                 raise Unreadable("This answer is nested too deeply to be read.")
             if (scalar := _scalar(item)) is not None:
                 shape, found = (), [scalar]
@@ -1041,7 +1084,7 @@ def rounding_risks(value: object, rounding: object = None) -> list[Risk]:
 
 _DTYPE = re.compile(r"(?:float|u?int|complex)\d+")
 STRICT_WORDS = frozenset({"float", "integer", "int", "bool", "list", "tuple"})
-KINDS = ("array", "number", "bool", "text", "list", "tuple", "dict")
+KINDS = ("array", "values", "number", "bool", "text", "list", "tuple", "dict")
 _WANTED = {
     "float": "a decimal number (`float`)", "integer": "a whole number (an integer type)",
     "int": "a plain Python `int`", "bool": "a truth value (`bool`)", "list": "a `list`",
@@ -1527,9 +1570,10 @@ def forbidden(given: str, editor: str, forbid: Iterable[Mapping[str, Any]]) -> l
     forbid = list(forbid)
     if errors := forbid_errors(forbid):
         raise CaseError("; ".join(errors))
-    tree, panel = _tree(editor), _tree(given)
+    tree, unreadable = _parsed(editor)
+    panel = _tree(given)
     if tree is None:
-        return []  # the run says so
+        return [unreadable] if unreadable else []  # a syntax error: the run says so
     given_body = panel.body if panel else []
     module = _Scope.module(given_body, tree.body)
     usual = _Scope.module(given_body)
@@ -1737,6 +1781,74 @@ class Hooks:
         """Called with each value that is about to be written as n1 text."""
 
 
+class _State:
+    """What code may change in the process: the attributes of the libraries' modules and of the builtins,
+    numpy's error state and print options, pandas' options, the environment, the warning filters and the
+    recursion limit. A module that is loaded later stays loaded, and so do the names that
+    it added to others (`_from_library`). A patch inside a class stays."""
+
+    def __init__(self) -> None:
+        self.attributes = [
+            (module, dict(vars(module))) for name, module in list(sys.modules.items())
+            if name.partition(".")[0] in _LIBRARIES and name.count(".") <= 1 and isinstance(module, types.ModuleType)]
+        self.loaded = set(sys.modules)
+        self.environ, self.filters = dict(os.environ), list(warnings.filters)
+        self.limit = sys.getrecursionlimit()
+        numpy = _module("numpy")
+        self.numpy = None if numpy is None else (
+            numpy.geterr(), numpy.geterrcall(), numpy.get_printoptions())
+        self.pandas = _pandas_options()
+
+    def restore(self) -> None:
+        for module, saved in self.attributes:
+            now = vars(module)
+            for name in [name for name in now if name not in saved]:
+                if _from_library(module, now[name], self.loaded):
+                    saved[name] = now[name]  # from now on part of the clean state, as its module is
+                else:
+                    del now[name]
+            for name, value in saved.items():
+                if name not in now or now[name] is not value:
+                    now[name] = value
+        self.loaded |= set(sys.modules)
+        if dict(os.environ) != self.environ:
+            os.environ.clear()
+            os.environ.update(self.environ)
+        if warnings.filters != self.filters:
+            warnings.filters[:] = self.filters
+            warnings._filters_mutated()
+        if sys.getrecursionlimit() != self.limit:
+            sys.setrecursionlimit(self.limit)
+        if self.numpy is not None:
+            numpy = _module("numpy")
+            errors, call, options = self.numpy
+            numpy.seterr(**errors)
+            numpy.seterrcall(call)
+            if numpy.get_printoptions() != options:
+                numpy.set_printoptions(**options)
+        for name, value in _pandas_options().items():
+            kept = self.pandas.get(name, value)
+            if kept is not value and kept != value:
+                _module("pandas").set_option(name, kept)
+
+
+def _from_library(module: types.ModuleType, value: object, loaded: Container[str]) -> bool:
+    """Whether a new name of `module` came with a module of its library that is not among the `loaded` ones of
+    a snapshot, and stays: that module itself, or what loading it adds to another (`sklearn.experimental`
+    does), since a second import would not add it again."""
+    home = value.__name__ if isinstance(value, types.ModuleType) else getattr(value, "__module__", None)
+    package = module.__name__.partition(".")[0]
+    return isinstance(home, str) and home.partition(".")[0] == package and (
+        home in sys.modules and home not in loaded)
+
+
+def _pandas_options() -> dict[str, Any]:
+    config = _module("pandas._config.config")
+    return {} if config is None else {
+        name: config.get_option(name) for name in config._registered_options
+        if name not in config._deprecated_options}
+
+
 class _NotSet(Exception):
     """The student's code gave `...` where a value is needed."""
 
@@ -1755,6 +1867,7 @@ class Run:
     unset: dict[str, str]  # a name with no answer yet: the open name that it waits for
     error: BaseException | None = None
     detail: str = ""
+    state: _State | None = None  # the process as the run left it: each part starts from it
     own: frozenset[str] = frozenset()  # the student's own functions and classes, when the run ended
 
     @property
@@ -1958,6 +2071,8 @@ class Session:
         self.submission = submission
         self.hooks = hooks or Hooks()
         self._printed: Run | None = None
+        self._clean: _State | None = None  # the process before the last run began
+        self._answers = {name for item in submission.placeholders for name in _names(item.target)}
 
     def problems(self, cases: Iterable[Case], forbid: Iterable[Mapping[str, Any]] = ()) -> list[Problem]:
         """Why a Check does not start: every set's inputs first, then the bans."""
@@ -1966,7 +2081,8 @@ class Session:
             forbidden(given, editor, forbid))
 
     def case(self, case: Case) -> Iterator[Outcome]:
-        """The outcome of each part, in order; raises `InputError` when an input was changed."""
+        """The outcome of each part, in order; raises `InputError` when an input was changed, before the
+        run, or after it when the program put the printed values back."""
         yield from self.grade(self.start(case), case)
 
     def start(self, case: Case) -> Run:
@@ -1981,13 +2097,19 @@ class Session:
             yield self._part(run, case, part, shared)
 
     def scope(self, run: Run, case: Case) -> dict[str, Any]:
-        """The globals of a run with a case's arguments and `setup`: what `observe` sees."""
-        scope = dict(run.namespace)
+        """The globals of a run with a case's arguments and `setup`: what `observe` sees.
+
+        A builtin's name is the real builtin there, though a student may write `sum = 0`; the student's
+        own functions still see their own. Only a name with a placeholder is the student's answer."""
+        scope = {name: value for name, value in run.namespace.items() if not self._is_builtin(name)}
         build = "".join(f"{', '.join(_names(item.target))} = ({item.source.strip()}\n)\n"
                         for item in case.arguments)
         for name, source in (("<arguments>", build), ("<setup>", case.setup)):
             exec(compile(source, name, "exec", dont_inherit=True), scope)  # noqa: S102
         return scope
+
+    def _is_builtin(self, name: str) -> bool:
+        return name in _BUILTINS and name not in self._answers
 
     def presence(self, checks: Iterable[Mapping[str, str]]) -> list[Outcome]:
         """One outcome for each required answer that is not scored: is it set, and of its kind?"""
@@ -1999,10 +2121,15 @@ class Session:
                 raise CaseError(f"a presence check does not know the kind {kind!r}")
             outcome = self._readiness(run, index, [name])
             if outcome is None:
-                value = run.namespace.get(name)
-                outcome = Outcome(index, "value", "set") if _has_kind(value, kind) else Outcome(
-                    index, "error", "", f"`{name}` must be {_KIND_WORDS[kind]}. Yours is "
-                    f"`{_type_name(value)}`.")
+                try:
+                    value = run.namespace.get(name)
+                    outcome = Outcome(index, "value", "set") if _has_kind(value, kind) else Outcome(
+                        index, "error", "", f"`{name}` must be {_KIND_WORDS[kind]}. Yours is "
+                        f"`{_type_name(value)}`.")
+                except Unreadable as exc:
+                    outcome = Outcome(index, "error", "", str(exc))
+                except Exception as exc:  # noqa: BLE001 - an object of the student's own class
+                    outcome = Outcome(index, "error", "", _describe(exc))
             found.append(outcome)
         return found
 
@@ -2015,6 +2142,8 @@ class Session:
 
     def _run(self, case_set: int, replace: tuple[Replace, ...]) -> Run:
         given, editor = replace_inputs(self.submission.given, self.submission.editor, replace)
+        if self._clean is not None:
+            self._clean.restore()
         module = self.hooks.module()
         tree = _tree(editor)
         run = Run(module, editor, tree, _untouched(tree, self.submission.placeholders))
@@ -2027,20 +2156,51 @@ class Session:
                      run.namespace)
 
         self.hooks.seed(case_set)
+        self._clean = _State()
+        real = dict(vars(builtins))  # as the hooks may have changed them: a runner has its own `input`
         try:
             self.hooks.guard("run", module, program)
         except self.hooks.stops:
+            self._clean.restore()
             raise
         except SystemExit as exc:
             if exc.code not in (None, 0):
                 run.error = exc
         except BaseException as exc:  # noqa: BLE001 - whatever a program raises is graded
             run.error = exc
+        vars(builtins).update(real)  # a program may have put its own in their place
+        run.state = _State()
+        self._clean.restore()
+        self._refuse_restored(run, replace)
         if run.error is not None:
             run.detail = self._stopped(run)
         run.own = _own_names(run.namespace)
         self.hooks.ran(case_set, run.namespace)
         return run
+
+    @staticmethod
+    def _refuse_restored(run: Run, replace: tuple[Replace, ...]) -> None:
+        """Raises `InputError` when a replaced input holds its printed value again after the run.
+
+        Only a value that can be changed in place, and whose printed source stands on its own (it reads
+        nothing but modules and builtins), can be compared. Work in place that ends elsewhere is fine."""
+        modules = {name: value for name, value in run.namespace.items() if isinstance(value, types.ModuleType)}
+        for item in replace:
+            names = _names(item.target)
+            sources = [_expression(text, "an input") for text in (item.expected, item.source)]
+            if any(free_names(node) - {*modules, *_BUILTINS} for node in sources):
+                continue
+            pairs: list[tuple[str, Any, Any]] = []
+            with contextlib.suppress(Exception):  # the run itself says what is wrong
+                printed, other = (eval(compile(ast.Expression(node), "<input>", "eval"), dict(modules))
+                                  for node in sources)
+                pairs = [(names[0], printed, other)] if len(names) == 1 else list(
+                    zip(names, printed, other, strict=True))
+            for name, old, new in pairs:
+                if name in run.namespace and _same_data(run.namespace[name], old) and not _same_data(new, old):
+                    raise InputError([Problem("input-reassigned", item.target, None, (
+                        f"Your code puts the printed values back into `{name}`. Check gives `{name}` other "
+                        "values, so work with the ones that your code finds there."))])
 
     @staticmethod
     def _stopped(run: Run) -> str:
@@ -2066,12 +2226,12 @@ class Session:
     def _readiness(self, run: Run, index: int, names: Iterable[str], bound: Iterable[str] = ()
                    ) -> Outcome | None:
         """The outcome of a part that reads a name with no value yet, or None."""
-        names = [name for name in names if name not in bound]
+        names = [name for name in names if name not in bound and not self._is_builtin(name)]
         for name in names:
             if name in run.unset or _is_unset(run.namespace.get(name)):
                 return Outcome(index, "not-set", "", f"`{run.unset.get(name, name)}` is not set yet.")
         for name in names:
-            if name not in run.namespace and not hasattr(builtins, name):
+            if name not in run.namespace:
                 if run.error is not None:
                     return Outcome(index, "not-reached", "", run.detail)
                 return Outcome(index, "not-set", "", f"`{name}` is not set yet.")
@@ -2100,13 +2260,15 @@ class Session:
                 raise
             except BaseException as exc:
                 raise _Unbuilt from exc
-            calls = _Calls(tree, scope, set(run.own - bound), part.fresh,
+            calls = _Calls(tree, scope, {name for name in run.own - bound if name in scope}, part.fresh,
                            f"{case.arguments!r}{case.setup!r}")
             body = calls.visit(copy.deepcopy(tree))
             scope[_Calls.HOOK] = _sharing(shared, self.hooks.stops)
             code = ast.fix_missing_locations(ast.Expression(body))
             return eval(compile(code, "<observe>", "eval", dont_inherit=True), scope)
 
+        if run.state is not None:
+            run.state.restore()
         self.hooks.seed(case.set)
         try:
             with _isolated(run):
@@ -2124,6 +2286,9 @@ class Session:
                            f"Check could not prepare this part. {_describe(exc.__cause__)}")
         except BaseException as exc:  # noqa: BLE001 - whatever a part raises is its outcome
             return Outcome(part.index, "error", "", _describe(exc))
+        finally:
+            if self._clean is not None:
+                self._clean.restore()
 
     def _written(self, case: Case, part: Part, observe: Callable[[], object]) -> Outcome:
         if part.raises is not None:
@@ -2149,6 +2314,19 @@ class Session:
         if (wrong := type_problem(value, part.strict, part.container)) is not None:
             return Outcome(part.index, "value", f"!{wrong[0]} {text}", wrong[1])
         return Outcome(part.index, "value", text)
+
+
+def _same_data(one: object, two: object) -> bool:
+    """Whether two arrays, tables or containers hold the same; False when they cannot be compared."""
+    numpy, pandas = _module("numpy"), _module("pandas")
+    try:
+        if pandas is not None and isinstance(one, (pandas.DataFrame, pandas.Series)):
+            return type(one) is type(two) and bool(one.equals(two))
+        if numpy is not None and (isinstance(one, numpy.ndarray) or isinstance(two, numpy.ndarray)):
+            return bool(numpy.array_equal(one, two))
+        return bool(one == two)
+    except Exception:  # noqa: BLE001 - whatever does not compare is not the same
+        return False
 
 
 def _own_names(namespace: Mapping[str, Any]) -> frozenset[str]:
@@ -2274,7 +2452,7 @@ def _sharing(shared: dict[str, tuple[str, Any]], stops: tuple[type[BaseException
 
 
 _KIND_WORDS = {
-    "array": "a NumPy array", "number": "a number", "bool": "`True` or `False`", "text": "text",
+    "array": "a NumPy array", "values": "an array, a Series or a list of values", "number": "a number", "bool": "`True` or `False`", "text": "text",
     "list": "a list", "tuple": "a tuple", "dict": "a dict",
 }
 
@@ -2286,6 +2464,12 @@ def _has_kind(value: object, kind: str) -> bool:
     if kind == "array":
         numpy = _module("numpy")
         return numpy is not None and isinstance(value, numpy.ndarray)
+    if kind == "values":  # in whatever holds them, one or more, but no nested ones in a list
+        numpy, pandas = _module("numpy"), _module("pandas")
+        if type(value) in (list, tuple):
+            return 0 < len(value) <= 100 * MAXIMUM_VALUES and all(_scalar(item) is not None for item in value)
+        return (numpy is not None and isinstance(value, numpy.ndarray) and value.ndim > 0 and value.size > 0) or (
+            pandas is not None and isinstance(value, (pandas.Series, pandas.Index)) and len(value) > 0)
     scalar = _scalar(value)
     if kind == "number":
         return value is not None and scalar is not None and (
@@ -2295,7 +2479,7 @@ def _has_kind(value: object, kind: str) -> bool:
 
 def evaluate(submission: Submission, cases: Iterable[Case | Mapping[str, Any]],
              hooks: Hooks | None = None) -> Iterator[tuple[int, Outcome]]:
-    """(set, outcome) for every part of every case; raises `InputError` before the first run."""
+    """(set, outcome) for every part of every case; raises `InputError` as `Session.case` does."""
     session = Session(submission, hooks)
     read = [case if isinstance(case, Case) else Case.read(case) for case in cases]
     if problems := session.problems(read):

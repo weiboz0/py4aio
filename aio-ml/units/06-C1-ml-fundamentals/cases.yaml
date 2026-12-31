@@ -71,6 +71,7 @@ items:
     sets:
     - data_rng: 'np.random.default_rng(29)'
     - data_rng: 'np.random.default_rng(48)'
+    require: ['np.sum(np.isclose(f1s, np.max(f1s))) == 1']
   C1-p16:
     sets:
     - {values: 'np.array([8.3, 1.9, 4.6, 7.2, 3.8])', labels: 'np.array([1, 0, 0, 1, 1])', n_train: '3', seed: '7'}

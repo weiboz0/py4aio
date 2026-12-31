@@ -138,6 +138,11 @@ def main(argv: list[str] | None = None) -> int:
         if name == "cases-check":
             command_parser.add_argument("--unit", metavar="UNIT", help="check one unit (`F1`)")
             command_parser.add_argument("--item", metavar="ITEM", help="check one item (`F1-p03`), or a Try-it by its id")
+            command_parser.add_argument(
+                "--every-unit",
+                action="store_true",
+                help="also warn of what the rows of units without a cases.yaml give away",
+            )
         if name == "overlap-scan":
             # py4kids aio-001 Phase D: the overlap gates' fail-closed modes.
             command_parser.add_argument(
@@ -235,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
             elif args.command == "teaching-check":
                 report = check(book.root, unit=args.unit, write=args.write_markers)
             elif args.command == "cases-check":
-                report = check(book.root, unit=args.unit, item=args.item)
+                report = check(book.root, unit=args.unit, item=args.item, every_unit=args.every_unit)
             elif args.command == "answerkey-check":
                 report = check(book.root, book_number=book.number)
             elif args.command in {"schedule-check", "unit-order-check"}:

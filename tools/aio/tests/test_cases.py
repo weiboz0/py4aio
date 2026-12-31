@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import os
 import tempfile
 import time
@@ -433,9 +434,10 @@ def test_predicates_may_use_a_printed_value(book: Book) -> None:
     item = book.items["F1-p01"]
     item["entry"]["sets"][0]["limit"] = "3.5"
     only(book.errors("F1-p01"), "`limit` equals its printed value")
-    observe = "np.allclose({0}, np.abs(np.subtract(a, b)){1}, atol=1e-9)"
-    flag(book, "F1-p01", 1, observe=observe.format("gaps", ""), predicate=True)
-    flag(book, "F1-p01", 2, observe=observe.format("share * limit", ".mean()"), predicate=True, scalar=None)
+    flag(book, "F1-p01", 1, observe="np.all(np.asarray(gaps) >= 0) and np.allclose(np.square(gaps), (a - b) ** 2)",
+         predicate=True)
+    flag(book, "F1-p01", 2, observe="np.isclose(share * limit, np.mean(gaps), atol=1e-9)", predicate=True, scalar=None,
+         survives={"gaps.reversed": "A mean has no order."})
     assert book.errors("F1-p01") == []
 
 
@@ -518,11 +520,12 @@ def test_statements_that_leave_no_trace_are_not_asked_for() -> None:
 
 def test_runs_must_not_depend_on_each_other(book: Book) -> None:
     solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)",
-          "np.kept = getattr(np, 'kept', 0) + 1\ngaps = np.abs(a - b) + np.kept")
+          ("import json\njson.kept = getattr(json, 'kept', 0) + 1\n"  # numpy itself is put back
+           "gaps = np.abs(a - b) + json.kept"))
     try:
         errors = book.errors("F1-p01")
     finally:
-        del np.kept
+        del json.kept
     assert any("another value in reverse order" in error for error in errors)
     assert any("another value alone" in error for error in errors)
 
@@ -824,3 +827,188 @@ def test_an_observe_that_compares_a_function_with_is_says_so() -> None:
     assert cc.identity_errors("helper is not made.func", functions)
     for fine in ("score(x) is not x", "score is not None", "ok is True", "type(score(1)) is int", "score == made"):
         assert cc.identity_errors(fine, functions) == [], fine
+
+
+def test_a_constrained_part_does_not_hide_another_from_the_list_variant(book: Book) -> None:
+    row = book.items["F1-p01"]["row"]
+    row["answers"] += [{"what": "gaps as an array of floats", "place": "part", "observe": "gaps",
+                        "under": "substituted", "strict": "float64"},
+                       {"what": "the mean gap", "place": "part", "observe": "gaps.mean() + gaps[0]",
+                        "under": "substituted", "scalar": True}]
+    errors = book.errors("F1-p01")
+    assert any("a list in place of an array does not pass" in text and "the mean gap" in text
+               for text in errors)
+    row["answers"][-1]["observe"] = "np.mean(gaps) + gaps[0]"
+    assert book.errors("F1-p01") == []
+
+
+def test_require_holds_on_the_printed_inputs_without_a_printed_part(book: Book) -> None:
+    item = book.items["F1-p01"]
+    item["row"]["answers"] = [part for part in item["row"]["answers"] if part.get("under") != "printed"]
+    assert book.errors("F1-p01") == []
+    item["entry"]["require"] = ["len(a) < 9"]  # the printed `a` has nine numbers
+    assert book.errors("F1-p01") == ["set 1 breaks a `require`: len(a) < 9"]
+
+
+def test_a_first_argument_of_another_type_is_no_mutant() -> None:
+    right = np.array([1.0, 2.0])
+    assert cc._wrong(right, "first-argument", ([3.0, 4.0],)) is right
+    assert cc._wrong(right, "first-argument", (np.array([3, 4]),)) is right
+    other = np.array([3.0, 4.0])
+    assert cc._wrong(right, "first-argument", (other,)) is other
+
+
+def test_a_part_is_graded_with_its_builtins_taken(book: Book, monkeypatch: pytest.MonkeyPatch) -> None:
+    row = book.items["F1-p01"]["row"]
+    row["answers"].append({"what": "the total gap", "place": "part", "observe": "sum(gaps) + max(gaps)",
+                           "under": "substituted", "scalar": True,
+                           "survives": {"gaps.reversed": "A sum has no order."}})
+    assert book.errors("F1-p01") == []
+    scope = cc.cp.Session.scope  # and as it was before the gate, over all the student's globals
+    monkeypatch.setattr(cc.cp.Session, "scope", lambda self, run, case: {
+        **scope(self, run, case), **{name: run.namespace[name] for name in ("sum", "max") if name in run.namespace}})
+    errors = book.errors("F1-p01")
+    assert errors and all("the total gap" in text and "a student's own `max` or `sum`" in text for text in errors)
+
+
+INDEPENDENT = """limit = 3.5
+gaps = abs(a - b)
+share = float(sum(gaps)) / len(gaps) / limit
+verdict = "any"
+"""
+
+
+def _solutions(book: Book, code: str, item: str = "F1-p01") -> list[str]:
+    folder = book.mistakes.parent / "independent"
+    folder.mkdir(exist_ok=True)
+    (folder / "F1_alpha.py").write_text(f"SOLUTIONS = {{{item!r}: [('a tester', {code!r})]}}\n")
+    book.items = {"F1-p01": book.items["F1-p01"]}
+    return book.check(independent=folder).errors
+
+
+@pytest.mark.parametrize(("old", "new", "said"), [
+    ("", "", ""), ("abs(a - b)", "a - b", "part 'gaps', set 1: not the reference's value"),
+    ("float(sum(gaps))", "sum(g for g in gaps)", ""),
+    ("limit = 3.5\n", "limit = 3.5\nfor g in a: pass\n", "Line 2"),
+    ('verdict = "any"\n', "", "`verdict` is not set yet"), ('"any"', "3", "`verdict` must be text"),
+    ("limit = 3.5\n", "limit = 3.6\n", "line that sets `limit` was changed"),
+    ("gaps = abs", "open('data/none.csv')\ngaps = abs", "FileNotFoundError")])
+def test_an_independent_solution_passes_everything(book: Book, old: str, new: str, said: str) -> None:
+    errors = _solutions(book, INDEPENDENT.replace(old, new) if old else INDEPENDENT)
+    assert bool(errors) is bool(said), errors
+    assert all("the independent solution 1 (a tester)" in text for text in errors)
+    assert not said or any(said in text for text in errors), errors
+
+
+def test_the_solutions_file_is_a_literal_for_items_with_cases(book: Book) -> None:
+    assert any("no such item with cases" in text for text in _solutions(book, INDEPENDENT, "F1-p09"))
+    (book.mistakes.parent / "independent" / "F1_alpha.py").write_text("SOLUTIONS = make()\n")
+    assert any("must be a literal" in text for text in book.check(
+        independent=book.mistakes.parent / "independent").errors)
+
+
+def _disclosing(book: Book, observe: str, *, under: str = "substituted", set_: str = "B", more: str = "",
+                shown: str = "", **fields: Any) -> list[str]:
+    item = book.items["F1-p01"]
+    item["set"] = set_
+    solve(item, 2, "gaps = np.abs(a - b)", f"gaps = np.abs(a - b)\nchosen = int(np.argmax(gaps)) + 1\n"
+          f"wide = [int(g > 4) for g in gaps]\nlabel = 'wide'{more}")
+    item["row"]["names"] = [*item["row"]["names"], "chosen", "wide", "label"]
+    item["row"]["answers"].append({"what": "a test", "place": "part", "observe": observe, "under": under,
+                                   "predicate": True, **fields})
+    if shown:
+        item["statement"][0] = (item["statement"][0][0], item["statement"][0][1] + f"\n\nNote `{shown}`.")
+    return [text for text in book.errors("F1-p01") if "a test" in text
+            and ("works out" in text or "few plausible" in text)]
+
+
+@pytest.mark.parametrize(("observe", "said"), [
+    ("np.allclose(gaps, np.abs(a - b))", "`np.abs(a - b)` in its `observe` works out the answer `gaps`"),
+    ("np.allclose(gaps, (lambda v: v)(np.abs(np.subtract(b, a))))", "works out the answer `gaps`"),
+    ("np.allclose(gaps - gaps[0], [g - gaps[0] for g in gaps])", ""), ("gaps.min() >= 0", ""),
+    ("chosen > 0", "reads `chosen`"), ("label == 'wide' or len(label) > 0", "reads `label`"),
+    ("len(wide) == len(gaps)", "reads `wide`")])
+def test_an_observe_may_not_give_an_answer_away(book: Book, observe: str, said: str) -> None:
+    errors = _disclosing(book, observe)
+    assert (len(errors) == 1 and said in errors[0]) if said else errors == [], errors
+
+
+def test_what_an_observe_may_say(book: Book) -> None:
+    fresh = copy.deepcopy(book.items)
+    assert _disclosing(book, "np.allclose(gaps, np.abs(a - b))", shown="np.abs(a - b)") == []
+    book.items = copy.deepcopy(fresh)
+    assert _disclosing(book, "chosen > 0", set_="A") == []
+    book.items = copy.deepcopy(fresh)
+    assert _disclosing(book, "chosen > 0", property="Every number from 1 passes.") == []
+
+
+def test_a_property_is_a_reason_on_a_predicate() -> None:
+    part = {"what": "x", "place": "part", "observe": "x > 0", "under": "printed"}
+    assert pa._answer_errors(0, {**part, "predicate": True, "property": "Any positive number."}, "program") == []
+    for bad in ({"property": "why"}, {"predicate": True, "property": True}, {"predicate": True, "property": " "}):
+        assert any("`property`" in text for text in pa._answer_errors(0, {**part, **bad}, "program"))
+
+
+def test_an_answer_that_the_statement_sets_is_no_secret(book: Book) -> None:
+    fresh = copy.deepcopy(book.items)
+    assert len(_disclosing(book, "chosen > 0 and seed > 0", more="\nseed = 12")) == 1
+    row = fresh["F1-p01"]["row"]
+    row["names"] = [*row["names"], "seed"]
+    book.items = copy.deepcopy(fresh)
+    assert any("reads `seed`" in text for text in _disclosing(book, "seed > 0", more="\nseed = 12"))
+    book.items = copy.deepcopy(fresh)
+    assert _disclosing(book, "seed > 0", more="\nseed = 12", shown="seed = 12") == []
+    book.items = copy.deepcopy(fresh)
+    assert any("reads `seed`" in text for text in _disclosing(book, "seed > 0", more="\nseed = 12", shown="seed = 13"))
+
+
+def test_a_unit_without_cases_is_read_for_leaks_on_request(book: Book) -> None:
+    item = book.items["F1-p01"]
+    item["set"] = "B"
+    flag(book, "F1-p01", 1, observe="np.allclose(gaps, np.abs(a - b))", predicate=True)
+    book.write()
+    (book.unit / cc.FILE).unlink()
+    assert cc.check_cases(book.root, jobs=0).warnings == []
+    report = cc.check_cases(book.root, jobs=0, every_unit=True)
+    assert report.ok and report.errors == []
+    assert [text for text in report.warnings if text.startswith("F1-alpha (no cases.yaml): F1-p01: ")
+            and "works out the answer `gaps`" in text]
+    assert not any("F1-p03" in text for text in report.warnings)  # Set A
+
+
+def test_a_small_number_that_equals_an_answer_needs_a_reason(book: Book) -> None:
+    solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)", "gaps = np.abs(a - b)\nchosen = 37 + 0")
+    item = book.items["F1-p01"]
+    item["row"]["names"] = [*item["row"]["names"], "chosen"]
+    item["entry"]["sets"][0]["limit"] = "37"
+    fresh = copy.deepcopy(item)
+    said = [text for text in book.errors("F1-p01") if "equals the answer" in text]
+    assert len(said) == 1 and "set 2, limit" in said[0] and "`chosen`" in said[0] and "37" not in said[0]
+    book.items["F1-p01"] = item = copy.deepcopy(fresh)
+    item["entry"]["same_number"] = "The limit is a weight, and the answer is a place in a list."
+    assert book.errors("F1-p01") == []
+    item["entry"]["same_number"] = ""
+    assert any("`same_number` is a reason in words" in text for text in book.errors("F1-p01"))
+    book.items["F1-p01"] = item = copy.deepcopy(fresh)
+    item["entry"]["sets"][0]["limit"] = "38"  # in no solution
+    item["entry"]["same_number"] = "Not needed."
+    assert any("`same_number` excuses nothing" in text for text in book.errors("F1-p01"))
+
+
+@pytest.mark.parametrize(("printed", "warned"), [
+    ("np.array([3, 1, 2, 5, 4, 9, 8, 7, 6])", True), ("[3, 1, 2, 5, 4, 0, 8, 7, 6]", True),
+    ("np.array([3, 1, 2, 5, 4, 9, 8, 7, 7])", False), ("np.linspace(0.1, 2.3, 9)", False)])
+def test_a_printed_input_that_is_a_ranking_is_a_warning(book: Book, printed: str, warned: bool) -> None:
+    item = book.items["F1-p01"]
+    if "linspace" not in printed:
+        solve(item, 2, "a = np.linspace(0.1, 2.3, 9)", f"a = {printed}")
+        ask(item, 2, "a = np.linspace(0.1, 2.3, 9)", f"a = {printed}")
+    book.items = {"F1-p01": item}
+    said = [text for text in book.check().warnings if "is a ranking" in text]
+    assert bool(said) is warned and all("the printed `a`" in text for text in said)
+
+
+def test_what_is_a_ranking() -> None:
+    assert all(map(cc._is_ranking, (np.array([2, 0, 1]), [3, 1, 2], np.array([1.0, 2.0, 3.0]), pd.Series([1, 0, 2]))))
+    assert not any(map(cc._is_ranking, (np.array([2, 0, 2]), [5, 6, 7], np.eye(3), [1], "abc", 3, None, ["a", "b"],
+                                        np.array([0.5, 1.5]), np.array([np.nan, 1.0]), [], (1, [2]))))

@@ -12,6 +12,7 @@ hold up the check.
     py4kids-tools aio --book aio-ml cases-check                 every unit that has a cases.yaml
     py4kids-tools aio --book aio-ml cases-check --unit F1       one unit
     py4kids-tools aio --book aio-ml cases-check --item F1-p03   one item
+    py4kids-tools aio --book aio-ml cases-check --every-unit    also what the other units' rows give away
     AIO_CASES_JOBS=1 py4kids-tools aio ...                      one item at a time (default: up to 4)
 
 The file
@@ -50,6 +51,8 @@ The file
 
 `try-its:` and `try-its-complete:` hold the unit's in-class Try-its (plan aio-007). Their entries, and the
 rules beyond those below, are described in `tools/aio/tryits.py`; `--item` takes a Try-it's id too.
+- `same_number`: a reviewed reason why a small whole number in the sets may equal a named answer of the
+  printed problem. Without it that is an error in Sets B and C: the page would show the answer.
 
 `cases.yaml` is public like the table. Phase C keeps `require`, `unreachable`, `combinations` and
 `survives` out of the bundle.
@@ -67,6 +70,8 @@ forwards, in reverse and each set alone.
 - **Lists:** the parts are graded again with each array that the student makes, or a function returns,
   turned into nested lists, in every set. A part must still pass unless it has `container: array` (allowed only where
   the statement speaks of an array, a shape or a dtype) or demands a dtype such as `float64`.
+- **Builtins:** each part is graded again with every builtin that it reads bound to 0 in the student's
+  program (`sum = 0`).
 - **Mutants:** each part is graded with a wrong value for each result and function it reads, one at a
   time: `zeros`, `ones`, `shifted` (one more), `reversed`, and for a function `first-argument`. A mutant
   that equals the right value or has another type is not tried. One that no set rejects must be in the
@@ -74,6 +79,9 @@ forwards, in reverse and each set alone.
 - **Mistakes:** `tools/aio/tests/mistakes/<unit>.py` holds `MISTAKES`, from an item to a list of
   `(what is wrong, text in the reference, its replacement)`. Each must change the value of some part.
   The file is read, never run, and the exporter never opens it.
+- **Independent solutions:** `tools/aio/tests/independent/<unit>.py` holds `SOLUTIONS`, from an item to a
+  list of `(whose, code)`. The code is what a student types below the item's Given code. Each must break
+  no ban, pass every part and give every answer that has a `presence`. It runs in the practice folder.
 
 Sets B and C also:
 
@@ -85,12 +93,18 @@ Sets B and C also:
 - in every set each varied input, name by name, differs from its printed value, and each argument from
   every array, table or list that the statement gives. Values are compared, so a copy counts. An item
   whose substituted parts are all predicates is exempt;
+- no `observe` holds an expression over the statement's own names whose value is a named answer, unless
+  the statement prints it; and no predicate reads an answer with few plausible values (a whole number, a
+  label, a truth value, whole numbers under 100 in an array), under the printed data or, in a `program`
+  item, under any, unless the part gives the reviewed reason in `property`;
 - no field holds anything that is in the solution and not in the statement (`find_leaks`). A whole
-  number under 100 in `sets` is data, or a seed, and is let through.
+  number under 100 in `sets` is data, or a seed, and is let through, unless it equals a named answer of
+  the printed problem.
 
-Three WARNINGs never fail: two results of an item, or two entries of a returned tuple or dict, that are
+Four WARNINGs never fail: a printed input that is a ranking, 1 to n in some order, since ranking another
+set in place gives the same numbers, which `case_program` takes for the printed values put back; two results of an item, or two entries of a returned tuple or dict, that are
 equal in some set, because a program that swaps them would pass there; and a `checklist` answer that
-opens with a result's name that no part reads and has no `presence`. A third says that the book's `test_cases` flag is off.
+opens with a result's name that no part reads and has no `presence`. The last says that the book's `test_cases` flag is off.
 """
 
 from __future__ import annotations
@@ -129,8 +143,9 @@ FILE = "cases.yaml"
 FOLDER_PREFIX = "aio-cases-"
 VERSION = 1
 MISTAKES = Path("tools/aio/tests/mistakes")
+INDEPENDENT = Path("tools/aio/tests/independent")
 FILE_KEYS = {"cases_version", "unit", "complete", "items", "try-its", "try-its-complete"}
-ENTRY_KEYS = {"sets", "rounding", "setup", "require", "unreachable"}
+ENTRY_KEYS = {"sets", "rounding", "setup", "require", "unreachable", "same_number"}
 MINIMUM_NUMBERS = 8
 MINIMUM_COMBINATIONS = 1e9
 JOBS_VARIABLE = "AIO_CASES_JOBS"
@@ -234,6 +249,8 @@ def entry_errors(entry: dict[str, Any], row: dict[str, Any]) -> list[str]:
                for name in cp.refused_names(part["observe"])]
     if isinstance(entry.get("setup"), str) and audit._parsed(entry["setup"]) is not None:
         errors += [f"`setup` may not use `{name}`" for name in cp.refused_names(entry["setup"])]
+    if "same_number" in entry and not audit._text(entry["same_number"]):
+        errors.append("`same_number` is a reason in words")
     unreachable = entry.get("unreachable", [])
     if not isinstance(unreachable, list) or not all(
             isinstance(item, dict) and set(item) == {"at", "reason"} and audit._text(item["reason"])
@@ -554,6 +571,7 @@ class Task:
     solution: str
     book: str
     mistakes: list[tuple[str, str, str]]
+    independent: list[tuple[str, str]] = field(default_factory=list)
     cells: tuple[list, list] | None = None  # a Try-it's statement and solution; it has no notebook
 
 
@@ -651,6 +669,7 @@ class ItemCheck:
             audit.read_cells(Path(task.statement)), audit.read_cells(Path(task.solution)))
         self.result = Result(task.item, parts=len(self.parts))
         self.outcomes: dict[tuple[int, int], cp.Outcome] = {}
+        self.small: list[tuple[str, float]] = []  # whole numbers in the sets that only the solution has
 
     def fail(self, text: str) -> None:
         if text not in self.result.errors:
@@ -681,13 +700,18 @@ class ItemCheck:
             self.static()
             self.forward()
         if not self.result.errors:  # the rest needs a sound reference
+            self.small_answers()
+            for error in self.disclosures():
+                self.fail(error)
             self.values()
             self.again()
             self.inputs()
             self.coverage()
             self.lists()
+            self.builtins()
             self.mutants()
             self.mistakes()
+            self.independent()
         if self.task.cells is not None and not self.result.errors:
             from tools.aio.tryits import starter_errors
 
@@ -703,6 +727,7 @@ class ItemCheck:
             for where, text in entry_texts(self.entry):
                 for found in audit.find_leaks(text, evidence):
                     if where.startswith("set ") and _is_small_datum(found):
+                        self.small.append((where, float(found.partition(" ")[2])))
                         continue
                     self.fail(f"leak in {where}: {found} is in the solution and not in the statement")
             for error in direction_errors(self.entry, set(self.results())):
@@ -777,17 +802,106 @@ class ItemCheck:
                           f"{outcome.detail}".rstrip())
             elif self.parts[index].get("predicate") and outcome.text != "True":
                 self.fail(f"{where}: a predicate must be True on the reference")
-        for case in self.cases:
-            for text in self.entry.get("require", []):
-                if case.set == cp.PRINTED_SET and self.row["form"] == "expression":
-                    continue
+        conditions = self.entry.get("require", [])
+        checked = [case for case in self.cases if case.set != cp.PRINTED_SET]
+        if conditions and self.row["form"] == "program":
+            checked.insert(0, cp.Case(cp.PRINTED_SET, ()))  # though nothing may be scored there
+        for case in checked:
+            for text in conditions:
                 try:
-                    holds = bool(eval(text.strip(), self.main.scope(self.runs[case.set], case)))
+                    holds = bool(eval(text.strip(), self.main.scope(self.main.start(case) if (
+                        case.set == cp.PRINTED_SET) else self.runs[case.set], case)))
                 except Exception as exc:  # noqa: BLE001 - an author's expression may raise anything
                     self.fail(f"set {case.set}: `require` raises {cp._plain_message(exc)}: {text}")
                     continue
                 if not holds:
                     self.fail(f"set {case.set} breaks a `require`: {text}")
+
+    def printed_answers(self) -> dict[str, Any]:
+        """The named answers of the printed problem, by name."""
+        space = self.main.start(cp.Case(cp.PRINTED_SET, ())).namespace
+        return {name: space[name] for name in self.results() if name in space}
+
+    def disclosures(self) -> list[str]:
+        """Design 019 D5, for the printed problem of a Set B or C item: what its `observe` texts give away.
+
+        They ship with the page. So none may hold an expression, over the statement's own names alone, that
+        has the value of a named answer; and a predicate may not read an answer with few plausible values,
+        since a student could try them all, unless the row says in `property` why it gives nothing away."""
+        if not self.hidden:
+            return []
+        run = self.main.start(cp.Case(cp.PRINTED_SET, ()))
+        space, trees = run.namespace, self.shown_trees()
+        printed = {ast.dump(node) for tree in trees for node in ast.walk(tree)}
+        body = ast.parse(self.reference).body  # `SEED = 7`, when the statement says just that, is no secret
+        answers = {name: value for name, value in self.printed_answers().items() if not any(
+            cp.target_names(node) == [name] and ast.dump(node) in printed for node in body)}
+        given = {name for node in ast.parse(self.split.given).body for name in cp.bindings(node)}
+        given |= {name for name, value in space.items() if isinstance(value, types.ModuleType)}
+        given |= {name for item in self.row.get("vary", []) for name in cp._names(item)}
+        given = (given | set(cp._BUILTINS)) - set(answers)
+        told = [space[name] for name in given if name in space and not callable(space[name])]
+        secret = {name: value for name, value in answers.items()
+                  if (cp._scalar(value) or ("",))[0] not in ("bool", "missing")
+                  and not any(same_value(value, other) for other in told)}
+        own = set(self.functions(run))
+        scope = self.main.scope(run, cp.Case(cp.PRINTED_SET, ()))
+        found = []
+
+        def value_of(node: ast.expr) -> Any:
+            code = compile(ast.Expression(copy.deepcopy(node)), "<observe>", "eval")
+            with cp._isolated(run), contextlib.suppress(Exception), warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return self.main.hooks.guard("part", run.module, lambda: eval(code, dict(scope)))
+            return ...
+
+        for index, part in enumerate(self.parts):
+            tree = cp._expression(part["observe"], "`observe`")
+            nodes = [node for node in ast.walk(tree) if isinstance(node, ast.expr) and not isinstance(
+                node, (ast.Constant, ast.Name, ast.Starred, ast.Lambda)) and not isinstance(
+                    getattr(node, "ctx", None), ast.Store)]
+            told_of: set[int] = set()  # what is inside an expression that is reported already
+            for node in nodes:
+                if id(node) not in told_of and cp.free_names(node) <= given and ast.dump(node) not in printed:
+                    value = value_of(node)
+                    names = [name for name, answer in secret.items()
+                             if value is not ... and same_value(value, answer)]
+                    if names:
+                        told_of |= {id(inner) for inner in ast.walk(node)}
+                        found.append(f"{self.label(index)}: `{ast.unparse(node)}` in its `observe` works out the "
+                                     f"answer `{'`, `'.join(names)}` from the statement's own names")
+            if not part.get("predicate") or "property" in part or (
+                    part["under"] != "printed" and self.row["form"] != "program"):
+                continue
+            reads = self.reads(index)
+            few = [f"`{name}`" for name, value in answers.items() if name in reads and _is_few(value)]
+            if part["under"] == "printed":
+                few += [f"`{ast.unparse(node)}`" for node in nodes if isinstance(node, ast.Call) and isinstance(
+                    node.func, ast.Name) and node.func.id in own and cp.free_names(node) <= set(space) | given
+                    and _is_few(value_of(node))]
+            found += [f"{self.label(index)}: a predicate reads {name}, which has few plausible values; make the "
+                      "answer a checklist line, or give the reason in `property`" for name in few]
+        return list(dict.fromkeys(found))
+
+    def shown_trees(self) -> list[ast.Module]:
+        """What the statement prints, in its code and in backquotes, as syntax trees."""
+        trees = [ast.parse(source) for source in (self.split.given, self.split.editor)]
+        for cell in self.statement:
+            if cell.kind != "code":
+                trees += [tree for text in re.findall(r"`+([^`]+)`+", cell.source)
+                          if (tree := audit._parsed(text.removeprefix("python").strip())) is not None]
+        return trees
+
+    def small_answers(self) -> None:
+        found = [f"{where}: a number that is in the solution and not in the statement equals the answer "
+                 f"`{name}`; choose another, or give the reason in `same_number`"
+                 for where, number in self.small for name, value in self.printed_answers().items()
+                 if (cp._scalar(value) or ("",))[0] == "number" and value == number]
+        if "same_number" not in self.entry:
+            for text in found:
+                self.fail(text)
+        elif not found:
+            self.fail("`same_number` excuses nothing: no such number is in the sets")
 
     # values
 
@@ -908,6 +1022,10 @@ class ItemCheck:
     def inputs(self) -> None:
         numbers = [case.set for case in self.cases if case.set != cp.PRINTED_SET]
         printed = self.given.get(cp.PRINTED_SET, {})
+        self.result.warnings += [
+            f"the printed `{name}` is a ranking (0 to n-1 or 1 to n in some order): a student who ranks the other "
+            "sets' values in place may be told that the printed values were put back"
+            for name, value in printed.items() if _is_ranking(value)]
         compared = [cp.PRINTED_SET, *numbers] if printed else numbers
         for one, two in itertools.combinations(compared, 2):
             if all(same_value(value, self.given[two][name]) for name, value in self.given[one].items()):
@@ -990,13 +1108,12 @@ class ItemCheck:
     def lists(self) -> None:
         exact = {index for index, part in enumerate(self.parts)
                  if "container" in part or cp._DTYPE.fullmatch(part.get("strict", ""))}
-        kept = {name for index in exact for name in self.reads(index)}
         for case in self.cases:
             run = self.runs[case.set]
             space = run.namespace
             values = {name: as_lists(space[name]) for name in self.results(derived=False)
-                      if name in space and name not in kept}
-            functions = [name for name in self.functions(run) if name not in kept]
+                      if name in space}
+            functions = self.functions(run)
             values |= _Outermost(space, functions, lambda _name, value, _first: as_lists(value)).wrapped
             shared = self.changed_calls(case, functions, lambda _name, value: as_lists(value))
             parts = tuple(part for part in case.parts if part.index not in exact)
@@ -1007,6 +1124,28 @@ class ItemCheck:
                         self.fail(f"{self.label(outcome.index)}, set {case.set}: a list in place of an "
                                   "array does not pass; use `np.asarray` in `observe`, or `container: "
                                   f"array`. {outcome.detail}".rstrip())
+
+    def builtins(self) -> None:
+        """A student may call a value `sum`; the parts must not notice. A builtin that the reference's own
+        functions call is left alone: a student who takes that one breaks their own function."""
+        own = {name for node in ast.parse(self.reference).body for name in cp.free_names(node)}
+        for case in self.cases:
+            run = self.runs[case.set]
+            built = ast.parse("\n".join([case.setup, *(item.source for item in case.arguments)]))
+            for part in case.parts:
+                reads = self.reads(part.index) | cp.free_names(built)
+                taken = sorted(reads & set(cp._BUILTINS) - own - set(run.namespace))
+                if not taken:
+                    continue
+                run.namespace.update(dict.fromkeys(taken, 0))
+                try:
+                    outcome, = self.main.grade(run, _with_parts(case, (part,)))
+                finally:
+                    for name in taken:
+                        del run.namespace[name]
+                if outcome != self.outcomes[case.set, part.index]:
+                    self.fail(f"{self.label(part.index)}, set {case.set}: it does not pass beside a student's "
+                              f"own `{'` or `'.join(taken)}`. {outcome.detail}".rstrip())
 
     def changed_calls(self, case: cp.Case, names: Iterable[str], change: Callable[[str, Any], Any]
                       ) -> dict[str, tuple[str, Any]]:
@@ -1102,6 +1241,57 @@ class ItemCheck:
                 self.fail(f"mistake {what!r}: every part still has its right value")
 
 
+    def independent(self) -> None:
+        """Each independent solution, as a student's submission: no ban, every part, every presence."""
+        checks = [answer["presence"] for answer in self.row["answers"] if "presence" in answer]
+        for number, (whose, code) in enumerate(self.task.independent, 1):
+            who = f"the independent solution {number} ({whose})"
+            session = cp.Session(cp.Submission(self.split.given, code, tuple(self.split.placeholders)), _Watch())
+            for problem in session.problems(self.cases, self.row.get("forbid", [])):
+                self.fail(f"{who}: {problem.message}")
+                break
+            else:
+                try:
+                    for case in self.cases:
+                        for outcome in session.case(case):
+                            if outcome != self.outcomes[case.set, outcome.index]:
+                                self.fail(f"{self.label(outcome.index)}, set {case.set}: not the reference's "
+                                          f"value in {who}. {outcome.detail}".rstrip())
+                    for outcome in session.presence(checks):
+                        if outcome.status != "value":
+                            self.fail(f"{who}: {outcome.detail}")
+                except cp.InputError as exc:
+                    self.fail(f"{who}: {exc}")
+
+
+def _is_few(value: Any) -> bool:
+    """Whether an answer has few plausible values: a whole number, a label, a truth value, or an array of
+    labels, truth values or whole numbers under 100."""
+    import numpy as np
+
+    scalar = cp._scalar(value) if not callable(value) else None
+    if scalar is not None:
+        return scalar[0] in ("bool", "text") or scalar[0] == "number" and isinstance(scalar[1], int)
+    array = _as_array(value.to_numpy() if hasattr(value, "to_numpy") else value)
+    if array is None and hasattr(value, "to_numpy"):
+        array = np.asarray([str(item) for item in value.to_numpy().ravel()])  # labels
+    if array is None or not array.size or array.dtype.kind not in "biuUS":
+        return False
+    return array.dtype.kind in "bUS" or bool(np.abs(array.astype(float)).max() < 100)
+
+
+def _is_ranking(value: Any) -> bool:
+    """Whether a list, array or Series holds 0 to n-1, or 1 to n, in some order."""
+    import numpy as np
+
+    if type(value) is tuple or not hasattr(value, "__len__") or isinstance(value, (str, dict)):
+        return False
+    array = _as_array(value.to_numpy() if hasattr(value, "to_numpy") else value)
+    if array is None or array.ndim != 1 or array.size < 2 or array.dtype.kind not in "iuf":
+        return False
+    return bool(any(np.array_equal(np.sort(array), np.arange(first, first + array.size)) for first in (0, 1)))
+
+
 def _is_small_datum(found: str) -> bool:
     """Whether a leak finding is a whole number under 100: ordinary input data, which tells nothing."""
     number = re.fullmatch(r"literal (\d+)(?:\.0*)?", found)
@@ -1129,7 +1319,7 @@ def _numbers(value: Any) -> int:
 def _wrong(value: Any, mutant: str, first: tuple) -> Any:
     """The wrong value, or `value` itself when the mutant does not apply."""
     if mutant == "first-argument":
-        fits = bool(first) and _kind(first[0]) == _kind(value) and not same_value(first[0], value)
+        fits = bool(first) and same_type(first[0], value) and not same_value(first[0], value)
         return first[0] if fits else value
     try:
         wrong = mutate(value, mutant)
@@ -1177,6 +1367,23 @@ def check_item(task: Task, folder: str | Path) -> Result:
     return result
 
 
+def check_disclosures(task: Task, folder: str | Path) -> Result:
+    """`ItemCheck.disclosures` alone, for an item that has no cases yet."""
+    result = Result(task.item)
+    try:
+        with disposable_process(task, folder):
+            check = ItemCheck(task)
+            code = audit._code(check.solution)
+            check.split, check.cases = cp.split_statement(audit._code(check.statement), code), []
+            check.reference = cp.reference_program(code)
+            check.main, hooks = check.session()
+            result.errors = check.disclosures()
+            result.errors += [f"the reference program stops: {text}" for text in hooks.failed]
+    except Exception as exc:  # noqa: BLE001 - one item must not hide the others
+        result.errors = [f"it could not be read: {cp._plain_message(exc)}"]
+    return result
+
+
 class Failed(str):
     """Why a task's process gave no answer."""
 
@@ -1219,20 +1426,29 @@ class _Worker:
 
 
 def read_mistakes(path: Path) -> dict[str, list[tuple[str, str, str]]]:
-    """`MISTAKES` of a unit's file, read as a literal: the file is never run."""
+    """`MISTAKES` of a unit's file: item -> (what, old, new)."""
+    return _read_literal(path, "MISTAKES", 3, "(what, old, new)")
+
+
+def read_independent(path: Path) -> dict[str, list[tuple[str, str]]]:
+    """`SOLUTIONS` of a unit's file: item -> (whose, code)."""
+    return _read_literal(path, "SOLUTIONS", 2, "(whose, code)")
+
+
+def _read_literal(path: Path, name: str, size: int, shape: str) -> dict[str, list[Any]]:
+    """A dict of lists of tuples of texts, read as a literal: the file is never run."""
     if not path.is_file():
         return {}
     try:
         tree = ast.parse(path.read_text(encoding="utf-8"))
-        value = next(node.value for node in tree.body if cp.target_names(node) == ["MISTAKES"])
+        value = next(node.value for node in tree.body if cp.target_names(node) == [name])
         found = ast.literal_eval(value)
         if not isinstance(found, dict) or not all(
-                isinstance(rows, list) and all(isinstance(row, tuple) and len(row) == 3 and all(
+                isinstance(rows, list) and all(isinstance(row, tuple) and len(row) == size and all(
                     isinstance(text, str) for text in row) for row in rows) for rows in found.values()):
-            raise ValueError("not a dict of lists of three texts")
+            raise ValueError("another shape")
     except (SyntaxError, ValueError, StopIteration) as exc:
-        raise CasesError(f"{path.name}: `MISTAKES` must be a literal: {{item: [(what, old, new)]}} ({exc})"
-                         ) from exc
+        raise CasesError(f"{path.name}: `{name}` must be a literal: {{item: [{shape}]}} ({exc})") from exc
     return found
 
 
@@ -1241,7 +1457,7 @@ def mistakes_file(folder: Path, unit: str) -> Path:
 
 
 def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Path,
-               only: str | None = None) -> tuple[list[Task], list[str]]:
+               only: str | None = None, independent: Path | None = None) -> tuple[list[Task], list[str]]:
     """A unit's items to check, and what is wrong before any of them is run."""
     manifest = yaml.safe_load((cases.folder / "manifest.yaml").read_text(encoding="utf-8"))
     errors = []
@@ -1256,9 +1472,11 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
                if count > 1]
     scored = [name for name, row in rows.items() if row.get("form") in ("program", "expression")]
     written = read_mistakes(mistakes_file(mistakes, str(manifest.get("unit"))))
+    solved = {} if independent is None else read_independent(mistakes_file(independent, str(manifest.get("unit"))))
     errors += [f"{name}: not a scored item of the unit" for name in cases.items if name not in scored]
-    errors += [f"{name}: `mistakes` has no such item with cases" for name in written
-               if name not in cases.items and name not in cases.try_its]
+    errors += [f"{name}: `{where}` has no such item with cases" for where, names in (
+        ("mistakes", written), ("independent", solved)) for name in names
+        if name not in cases.items and name not in cases.try_its]
     if cases.complete:
         errors += [f"{name}: `complete: true`, but the item has no cases" for name in scored
                    if name not in cases.items]
@@ -1268,7 +1486,7 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
         if listed[name] == 1 and name in cases.items and name in scored and only in (None, name):
             tasks.append(Task(name, str(raw.get("set", "")), rows[name], cases.items[name],
                               str(cases.folder / raw["path"]), str(cases.folder / raw["solution_path"]),
-                              str(book), written.get(name, [])))
+                              str(book), written.get(name, []), solved.get(name, [])))
     from tools.aio.tryits import tryit_tasks
 
     more, wrong = tryit_tasks(book, cases, written, only)
@@ -1318,10 +1536,10 @@ def supervise(tasks: list[Task], work: Work, jobs: int, timeout: float = TIMEOUT
     return [answers[number] for number in range(len(tasks))]
 
 
-def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT) -> list[Result]:
+def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT, work: Work = check_item) -> list[Result]:
     """Every item's checks (`supervise`)."""
     results = []
-    for task, found in zip(tasks, supervise(tasks, check_item, jobs, timeout), strict=True):
+    for task, found in zip(tasks, supervise(tasks, work, jobs, timeout), strict=True):
         if isinstance(found, Failed):
             late = found.startswith("longer")
             said = f"the checks take {found}" if late else f"the check's {found}"
@@ -1339,13 +1557,34 @@ def _start(context: Any, work: Work, task: Task, timeout: float) -> _Worker:
     return _Worker(task, process, receive, folder, time.monotonic() + timeout)
 
 
+def _other_units(book: Path, table: dict[str, Any] | None, done: set[str], unit: str | None, only: str | None,
+                 jobs: int, timeout: float) -> list[str]:
+    tasks, units = [], []
+    for path in sorted(book.glob("units/*/manifest.yaml")):
+        manifest = yaml.safe_load(path.read_text(encoding="utf-8"))
+        name = str(manifest.get("unit"))
+        if path.parent.name in done or unit is not None and not (name == unit or name.startswith(f"{unit}-")):
+            continue
+        rows = {item: row for where, item, row in audit._rows(table, "items", "id") if where == name}
+        for raw in manifest.get("practice") or []:
+            row, set_ = rows.get(str(raw["id"]), {}), str(raw.get("set", ""))
+            if row.get("form") in ("program", "expression") and set_ in ("B", "C") and only in (None, raw["id"]):
+                tasks.append(Task(str(raw["id"]), set_, row, {}, str(path.parent / raw["path"]),
+                                  str(path.parent / raw["solution_path"]), str(book), []))
+                units.append(name)
+    return [f"{name} (no cases.yaml): {result.item}: {error}" for name, result in zip(
+        units, run_tasks(tasks, jobs, timeout, check_disclosures), strict=True) for error in result.errors]
+
+
 def check_cases(root: str | Path, *, unit: str | None = None, item: str | None = None,
                 jobs: int | None = None, mistakes: str | Path | None = None,
-                timeout: float = TIMEOUT) -> Report:
-    """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`."""
+                independent: str | Path | None = None, every_unit: bool = False, timeout: float = TIMEOUT) -> Report:
+    """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`. With
+    `every_unit`, what the rows of the other units give away of Sets B and C, as warnings."""
     book = Path(root).resolve()
     report = Report(NAME, ok=True)
     folder = Path(mistakes) if mistakes is not None else book.parent / MISTAKES
+    solved = Path(independent) if independent is not None else book.parent / INDEPENDENT
     paths = sorted(book.glob(f"units/*/{FILE}"))
     table = audit.load_table(book)
     if paths and table is None:
@@ -1363,7 +1602,7 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
                     item is not None and item not in cases.items and item not in cases.try_its):
                 continue
             chosen += 1
-            found, errors = unit_tasks(book, cases, table, folder, item)
+            found, errors = unit_tasks(book, cases, table, folder, item, solved)
         except (CasesError, OSError, yaml.YAMLError) as exc:
             report.errors.append(f"{where}: {exc}")
             continue
@@ -1377,6 +1616,9 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
     for result in results:
         report.errors += [f"{result.item}: {error}" for error in result.errors]
         report.warnings += [f"{result.item}: {warning}" for warning in result.warnings]
+    if every_unit:
+        report.warnings += _other_units(book, table, {path.parent.name for path in paths}, unit, item,
+                                        default_jobs() if jobs is None else jobs, timeout)
     if paths and not book_flag(book.parent, book.name, "test_cases"):
         report.warnings.append("the book has cases, but no `test_cases: true` in books.yaml")
     units = len(list(book.glob("units/*/manifest.yaml")))

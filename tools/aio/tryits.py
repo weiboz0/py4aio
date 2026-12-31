@@ -576,7 +576,7 @@ def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: st
         place = str(cases.folder / tryit.part)  # it runs where the lesson part does
         tasks.append(Task(tryit.id, "", grading_row(tryit),
                           {key: tryit.entry[key] for key in CASE_KEYS if key in tryit.entry},
-                          place, place, str(book), written.get(tryit.id, []), cells_of(tryit)))
+                          place, place, str(book), written.get(tryit.id, []), cells=cells_of(tryit)))
     return tasks, errors
 
 

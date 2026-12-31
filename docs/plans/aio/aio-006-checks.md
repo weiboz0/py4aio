@@ -140,3 +140,18 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 ## Content Review
 
 ## Post-Execution Report
+
+## Rulings during implementation (for the content gate)
+
+1. **The leak rule is design 019 D5, read strictly.** In Sets B and C an answer with few plausible values (a choice, label, verdict, count, accuracy or chosen k) is a checklist line with `presence`. No predicate computes it.
+   The first pilot round scored such answers by predicates, on wrong advice from the coordinator; the gate refused that, and the rows were corrected.
+2. **`cases-check` enforces it.** An `observe` of Sets B and C may hold no expression over Given names alone whose value is a named answer, unless the statement prints that value or expression.
+3. **`property` (a proposed amendment to D5).** A predicate may read an answer that has few plausible values, or small whole numbers in an array, when it states a property that gives no value away and the row carries a reviewed reason. Used on F1-p11 (its faces, totals and averages), F1-p13 and C1-p13 (its row and column totals). F1-p11's histogram counts are a checklist line.
+4. **Residuals.** A real-valued scalar may be tested by a residual under printed data (F1-p11 `per_die_mean`, F1-p20). D5 already allows residual bounds.
+5. **`presence` has a kind `values`:** an array, a Series, or a flat list or tuple, for answers whose statement names no container.
+6. **Putting printed values back into a replaced input is refused,** like rebinding it. The check reads the final values, so it does not stop a student who swaps them in and out on purpose. D5's hashes only deter casual reading.
+7. **C4-p15 is `self`.** The parts that the leak rule leaves score only a line that its statement prints.
+8. **The other units' rows** still break ruling 1 (73 warnings in `aio-ml`). Each is corrected at its roll-out. aio-008 must name this as a condition: no unit gets cases while `cases-check` flags its rows.
+9. **`cases-check` grades the independent solutions** of each unit.
+10. **Names added to a library.** A name that a part or a run adds to a library's module goes afterwards, whatever its value (`np.marker = np.linalg` too), unless its value is, or was defined by, a module of that library that was loaded since the last clean state.
+    Such a name came with a late import (`scipy.optimize`, scikit-learn's halving search), so it joins the clean state for later parts, sets and Checks.
