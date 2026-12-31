@@ -14,7 +14,7 @@ No answer changed.
 **Corrected:** 2026-12-30 (Plan aio-009)
 
 The check wrote out both routes of the total-probability denominator.
-It now compares the posterior with a simulated population, which catches a wrong route but not a small slip.
+It now compares the posterior with a simulated population, within 0.001, which catches a wrong route.
 The solution states the exact posterior, $11/233$, and its last cell keeps the exact identity.
 No answer changed.
 
@@ -23,7 +23,7 @@ No answer changed.
 **Corrected:** 2026-12-30 (Plan aio-009)
 
 The check computed the squared-width sum and the exponent.
-It now compares the student's own numbers with each other and with the printed option.
+It now compares the student's own numbers with each other and with the printed option, and checks only the range of the sum.
 The solution's last cell keeps the exact sum, 30, and the exact exponent, $12/5$, and now also asserts option B.
 No answer changed.
 

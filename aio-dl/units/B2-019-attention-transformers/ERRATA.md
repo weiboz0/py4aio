@@ -15,8 +15,9 @@ The solution's code is unchanged; its check now tests the exceptions.
 **Corrected:** 2026-12-30 (Plan aio-009)
 
 The statement demanded input validation without naming the exceptions.
-It now names `TypeError` for a nonnumeric dtype and `ValueError` for every other invalid input.
-The solution already raised these, and its check now tests them.
+It now names `TypeError` for a nonnumeric dtype and `ValueError` for every other invalid input, a complex dtype included.
+The solution already raised these, except that it accepted complex arrays and dropped their imaginary parts; it now rejects them.
+Its check tests every case.
 
 ## Practice p11: the scaffold gave the answer away
 
