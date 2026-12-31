@@ -73,6 +73,9 @@ forwards, in reverse and each set alone.
 - **Mistakes:** `tools/aio/tests/mistakes/<unit>.py` holds `MISTAKES`, from an item to a list of
   `(what is wrong, text in the reference, its replacement)`. Each must change the value of some part.
   The file is read, never run, and the exporter never opens it.
+- **Independent solutions:** `tools/aio/tests/independent/<unit>.py` holds `SOLUTIONS`, from an item to a
+  list of `(whose, code)`. The code is what a student types below the item's Given code. Each must break
+  no ban, pass every part and give every answer that has a `presence`. It runs in the practice folder.
 
 Sets B and C also:
 
@@ -129,6 +132,7 @@ FILE = "cases.yaml"
 FOLDER_PREFIX = "aio-cases-"
 VERSION = 1
 MISTAKES = Path("tools/aio/tests/mistakes")
+INDEPENDENT = Path("tools/aio/tests/independent")
 FILE_KEYS = {"cases_version", "unit", "complete", "items"}
 ENTRY_KEYS = {"sets", "rounding", "setup", "require", "unreachable"}
 MINIMUM_NUMBERS = 8
@@ -543,6 +547,7 @@ class Task:
     solution: str
     book: str
     mistakes: list[tuple[str, str, str]]
+    independent: list[tuple[str, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -679,6 +684,7 @@ class ItemCheck:
             self.builtins()
             self.mutants()
             self.mistakes()
+            self.independent()
         return self.result
 
     # what the text shows
@@ -1126,6 +1132,29 @@ class ItemCheck:
                 self.fail(f"mistake {what!r}: every part still has its right value")
 
 
+    def independent(self) -> None:
+        """Each independent solution, as a student's submission: no ban, every part, every presence."""
+        checks = [answer["presence"] for answer in self.row["answers"] if "presence" in answer]
+        for number, (whose, code) in enumerate(self.task.independent, 1):
+            who = f"the independent solution {number} ({whose})"
+            session = cp.Session(cp.Submission(self.split.given, code, tuple(self.split.placeholders)), _Watch())
+            for problem in session.problems(self.cases, self.row.get("forbid", [])):
+                self.fail(f"{who}: {problem.message}")
+                break
+            else:
+                try:
+                    for case in self.cases:
+                        for outcome in session.case(case):
+                            if outcome != self.outcomes[case.set, outcome.index]:
+                                self.fail(f"{self.label(outcome.index)}, set {case.set}: not the reference's "
+                                          f"value in {who}. {outcome.detail}".rstrip())
+                    for outcome in session.presence(checks):
+                        if outcome.status != "value":
+                            self.fail(f"{who}: {outcome.detail}")
+                except cp.InputError as exc:
+                    self.fail(f"{who}: {exc}")
+
+
 def _is_small_datum(found: str) -> bool:
     """Whether a leak finding is a whole number under 100: ordinary input data, which tells nothing."""
     number = re.fullmatch(r"literal (\d+)(?:\.0*)?", found)
@@ -1243,20 +1272,29 @@ class _Worker:
 
 
 def read_mistakes(path: Path) -> dict[str, list[tuple[str, str, str]]]:
-    """`MISTAKES` of a unit's file, read as a literal: the file is never run."""
+    """`MISTAKES` of a unit's file: item -> (what, old, new)."""
+    return _read_literal(path, "MISTAKES", 3, "(what, old, new)")
+
+
+def read_independent(path: Path) -> dict[str, list[tuple[str, str]]]:
+    """`SOLUTIONS` of a unit's file: item -> (whose, code)."""
+    return _read_literal(path, "SOLUTIONS", 2, "(whose, code)")
+
+
+def _read_literal(path: Path, name: str, size: int, shape: str) -> dict[str, list[Any]]:
+    """A dict of lists of tuples of texts, read as a literal: the file is never run."""
     if not path.is_file():
         return {}
     try:
         tree = ast.parse(path.read_text(encoding="utf-8"))
-        value = next(node.value for node in tree.body if cp.target_names(node) == ["MISTAKES"])
+        value = next(node.value for node in tree.body if cp.target_names(node) == [name])
         found = ast.literal_eval(value)
         if not isinstance(found, dict) or not all(
-                isinstance(rows, list) and all(isinstance(row, tuple) and len(row) == 3 and all(
+                isinstance(rows, list) and all(isinstance(row, tuple) and len(row) == size and all(
                     isinstance(text, str) for text in row) for row in rows) for rows in found.values()):
-            raise ValueError("not a dict of lists of three texts")
+            raise ValueError("another shape")
     except (SyntaxError, ValueError, StopIteration) as exc:
-        raise CasesError(f"{path.name}: `MISTAKES` must be a literal: {{item: [(what, old, new)]}} ({exc})"
-                         ) from exc
+        raise CasesError(f"{path.name}: `{name}` must be a literal: {{item: [{shape}]}} ({exc})") from exc
     return found
 
 
@@ -1265,7 +1303,7 @@ def mistakes_file(folder: Path, unit: str) -> Path:
 
 
 def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Path,
-               only: str | None = None) -> tuple[list[Task], list[str]]:
+               only: str | None = None, independent: Path | None = None) -> tuple[list[Task], list[str]]:
     """A unit's items to check, and what is wrong before any of them is run."""
     manifest = yaml.safe_load((cases.folder / "manifest.yaml").read_text(encoding="utf-8"))
     errors = []
@@ -1280,9 +1318,10 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
                if count > 1]
     scored = [name for name, row in rows.items() if row.get("form") in ("program", "expression")]
     written = read_mistakes(mistakes_file(mistakes, str(manifest.get("unit"))))
+    solved = {} if independent is None else read_independent(mistakes_file(independent, str(manifest.get("unit"))))
     errors += [f"{name}: not a scored item of the unit" for name in cases.items if name not in scored]
-    errors += [f"{name}: `mistakes` has no such item with cases" for name in written
-               if name not in cases.items]
+    errors += [f"{name}: `{where}` has no such item with cases" for where, names in (
+        ("mistakes", written), ("independent", solved)) for name in names if name not in cases.items]
     if cases.complete:
         errors += [f"{name}: `complete: true`, but the item has no cases" for name in scored
                    if name not in cases.items]
@@ -1292,7 +1331,7 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
         if listed[name] == 1 and name in cases.items and name in scored and only in (None, name):
             tasks.append(Task(name, str(raw.get("set", "")), rows[name], cases.items[name],
                               str(cases.folder / raw["path"]), str(cases.folder / raw["solution_path"]),
-                              str(book), written.get(name, [])))
+                              str(book), written.get(name, []), solved.get(name, [])))
     return tasks, errors
 
 
@@ -1362,11 +1401,12 @@ def _start(context: Any, work: Work, task: Task, timeout: float) -> _Worker:
 
 def check_cases(root: str | Path, *, unit: str | None = None, item: str | None = None,
                 jobs: int | None = None, mistakes: str | Path | None = None,
-                timeout: float = TIMEOUT) -> Report:
+                independent: str | Path | None = None, timeout: float = TIMEOUT) -> Report:
     """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`."""
     book = Path(root).resolve()
     report = Report(NAME, ok=True)
     folder = Path(mistakes) if mistakes is not None else book.parent / MISTAKES
+    solved = Path(independent) if independent is not None else book.parent / INDEPENDENT
     paths = sorted(book.glob(f"units/*/{FILE}"))
     table = audit.load_table(book)
     if paths and table is None:
@@ -1384,7 +1424,7 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
                     item is not None and item not in cases.items):
                 continue
             chosen += 1
-            found, errors = unit_tasks(book, cases, table, folder, item)
+            found, errors = unit_tasks(book, cases, table, folder, item, solved)
         except (CasesError, OSError, yaml.YAMLError) as exc:
             report.errors.append(f"{where}: {exc}")
             continue

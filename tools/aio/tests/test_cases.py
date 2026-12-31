@@ -882,3 +882,39 @@ def test_a_part_is_graded_with_its_builtins_taken(book: Book, monkeypatch: pytes
         **scope(self, run, case), **{name: run.namespace[name] for name in ("sum", "max") if name in run.namespace}})
     errors = book.errors("F1-p01")
     assert errors and all("the total gap" in text and "a student's own `max` or `sum`" in text for text in errors)
+
+
+INDEPENDENT = """limit = 3.5
+gaps = abs(a - b)
+share = float(sum(gaps)) / len(gaps) / limit
+verdict = "any"
+"""
+
+
+def _solutions(book: Book, code: str, item: str = "F1-p01") -> list[str]:
+    folder = book.mistakes.parent / "independent"
+    folder.mkdir(exist_ok=True)
+    (folder / "F1_alpha.py").write_text(f"SOLUTIONS = {{{item!r}: [('a tester', {code!r})]}}\n")
+    book.items = {"F1-p01": book.items["F1-p01"]}
+    return book.check(independent=folder).errors
+
+
+@pytest.mark.parametrize(("old", "new", "said"), [
+    ("", "", ""), ("abs(a - b)", "a - b", "part 'gaps', set 1: not the reference's value"),
+    ("float(sum(gaps))", "sum(g for g in gaps)", ""),
+    ("limit = 3.5\n", "limit = 3.5\nfor g in a: pass\n", "Line 2"),
+    ('verdict = "any"\n', "", "`verdict` is not set yet"), ('"any"', "3", "`verdict` must be text"),
+    ("limit = 3.5\n", "limit = 3.6\n", "The line that sets `limit` was changed" [4:]),
+    ("gaps = abs", "open('data/none.csv')\ngaps = abs", "FileNotFoundError")])
+def test_an_independent_solution_passes_everything(book: Book, old: str, new: str, said: str) -> None:
+    errors = _solutions(book, INDEPENDENT.replace(old, new) if old else INDEPENDENT)
+    assert bool(errors) is bool(said), errors
+    assert all("the independent solution 1 (a tester)" in text for text in errors)
+    assert not said or any(said in text for text in errors), errors
+
+
+def test_the_solutions_file_is_a_literal_for_items_with_cases(book: Book) -> None:
+    assert any("no such item with cases" in text for text in _solutions(book, INDEPENDENT, "F1-p09"))
+    (book.mistakes.parent / "independent" / "F1_alpha.py").write_text("SOLUTIONS = make()\n")
+    assert any("must be a literal" in text for text in book.check(
+        independent=book.mistakes.parent / "independent").errors)
