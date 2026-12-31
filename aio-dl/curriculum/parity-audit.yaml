@@ -130,7 +130,7 @@ units:
     answer: true
     packages: [numpy]
   - id: B2-019-p06
-    fingerprint: 7ebe93ab5377e42b
+    fingerprint: 2ffc16a2326a4fb9
     kind: code
     packages: [numpy]
     slots:
@@ -138,10 +138,9 @@ units:
     names: [q, k, v, weights, output]
     functions: [scaled_dot_product_attention_np]
     form: expression
-    sets: 5
     note: The argument sets use several widths and row counts. One holds integers, and one holds very large scores,
-      so an unstable softmax fails. The statement names no exception for invalid input, so the validation is a ticked
-      line.
+      so an unstable softmax fails. Every width and row count is at least two.
+    sets: 5
     answers:
     - {what: 'weights, float64', place: part, observe: 'scaled_dot_product_attention_np(q_new, k_new, v_new)[0]',
       under: substituted, strict: float64}
@@ -149,14 +148,27 @@ units:
       under: substituted, strict: float64}
     - {what: exactly the two arrays, place: part, observe: '(lambda result: type(result) is tuple and len(result)
         == 2)(scaled_dot_product_attention_np(q_new, k_new, v_new))', under: substituted, predicate: true}
-    - {what: 'the validation of rank, dimensions, nonempty axes, numeric dtype and finite values', place: checklist}
+    - {what: TypeError for a dtype that is not numeric, place: part, observe: 'scaled_dot_product_attention_np(q_text,
+        k_new, v_new)', under: substituted, raises: TypeError}
+    - {what: ValueError for a complex dtype in any one of the three, place: part, observe: scaled_dot_product_attention_np(*qkv_one_complex),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for a nonfinite entry, place: part, observe: 'scaled_dot_product_attention_np(q_new, k_nonfinite,
+        v_new)', under: substituted, raises: ValueError}
+    - {what: ValueError for a wrong rank, place: part, observe: 'scaled_dot_product_attention_np(q_new[0], k_new,
+        v_new)', under: substituted, raises: ValueError}
+    - {what: ValueError for an empty axis, place: part, observe: 'scaled_dot_product_attention_np(q_new[:0], k_new,
+        v_new)', under: substituted, raises: ValueError}
+    - {what: ValueError for queries and keys of different widths, place: part, observe: 'scaled_dot_product_attention_np(q_new[:,
+        1:], k_new, v_new)', under: substituted, raises: ValueError}
+    - {what: ValueError for keys and values of different lengths, place: part, observe: 'scaled_dot_product_attention_np(q_new,
+        k_new, v_new[1:])', under: substituted, raises: ValueError}
     - {what: the fixed probe, place: checklist}
     - {what: the requested derivation or justification, place: checklist}
     - {what: only the allowed calls appear in the attention math, place: checklist}
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
-    reviewed: 7ebe93ab5377e42b
-    review_digest: 5d7515dc231d4f29
+    reviewed: 2ffc16a2326a4fb9
+    review_digest: 86eeafe94280c709
   - id: B2-019-p07
     fingerprint: 707eeffdc155cc66
     kind: code
@@ -218,36 +230,42 @@ units:
     reviewed: 8998deb4daf7ae1d
     review_digest: c3b14162c61b7661
   - id: B2-019-p09
-    fingerprint: 47243f96814430a4
+    fingerprint: c20c7cf33e4c0b77
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: marker}
-    names: [table, X, positioned]
+    names: [table, positioned, X]
     functions: [sinusoidal_table]
     form: expression
-    note: The statement can be read as a function that returns the table or one that returns both arrays, so either
-      is accepted. The width stays at the pinned value, because a function that also returns the sum with `X` can
-      work for no other width; other widths are a ticked line, and the lengths are larger. Only the rows after the
-      pinned ones are observed, so that no printed row is given away.
+    note: The sets use several even widths and lengths above four. The first pair of columns is the same for every
+      width, so only the rows after the pinned ones are observed, and no printed row is given away.
     sets: 5
     answers:
-    - {what: 'sinusoidal_table: the rows after the first four, float64', place: part, observe: '(lambda result:
-        result[0] if isinstance(result, tuple) else result)(sinusoidal_table(length_new, 6))[4:]', under: substituted,
-      strict: float64}
-    - {what: 'sinusoidal_table: the shape, and the row zero that the statement fixes', place: part, observe: '(lambda
-        table: table.shape == (length_new, 6) and np.array_equal(table[:1], [[0, 1, 0, 1, 0, 1]]))((lambda result:
-        result[0] if isinstance(result, tuple) else result)(sinusoidal_table(length_new, 6)))', under: substituted,
-      predicate: true}
-    - {what: '`table` for the pinned length and width', place: checklist}
-    - {what: '`positioned`, float64: the first four rows added to `X`', place: checklist}
+    - {what: 'sinusoidal_table: the rows after the first four, float64', place: part, observe: 'sinusoidal_table(length_new,
+        width_new)[4:]', under: substituted, strict: float64}
+    - {what: 'sinusoidal_table: the table alone, its shape, and the pattern of row zero', place: part, observe: '(lambda
+        table: isinstance(table, np.ndarray) and table.shape == (length_new, width_new) and np.array_equal(table[:1],
+        [np.arange(width_new) % 2]))(sinusoidal_table(length_new, width_new))', under: substituted, predicate: true}
+    - {what: table, place: part, observe: 'np.array_equal(table, sinusoidal_table(4, 6))', under: printed, predicate: true}
+    - {what: 'positioned, float64', place: part, observe: 'positioned.dtype == np.float64 and np.allclose(positioned
+        - table, np.eye(6)[[0, 2, 1, 3]], rtol=0, atol=1e-12)', under: printed, predicate: true}
+    - {what: TypeError for a length that is not an integer, place: part, observe: 'sinusoidal_table(length_new /
+        1, width_new)', under: substituted, raises: TypeError}
+    - {what: TypeError for a width that is not an integer, place: part, observe: 'sinusoidal_table(length_new, width_new
+        / 1)', under: substituted, raises: TypeError}
+    - {what: ValueError for a length that is not positive, place: part, observe: 'sinusoidal_table(-length_new,
+        width_new)', under: substituted, raises: ValueError}
+    - {what: ValueError for a width that is not positive, place: part, observe: 'sinusoidal_table(length_new, -width_new)',
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an odd width, place: part, observe: 'sinusoidal_table(length_new, width_new + 1)', under: substituted,
+      raises: ValueError}
     - {what: the requested derivation or justification, place: checklist}
     - {what: 'no learned lookup, no pretrained vectors, and no file or network access', place: checklist}
-    - {what: '`sinusoidal_table` works for other even widths too, not only for the pinned one', place: checklist}
     forbid:
     - {banned: [torch], scope: editor}
-    reviewed: 47243f96814430a4
-    review_digest: 1be613a79b27dc6c
+    reviewed: c20c7cf33e4c0b77
+    review_digest: 1dbe7e2cc39a0d67
   - id: B2-019-p10
     fingerprint: ba412384989fb8bb
     kind: code
@@ -273,14 +291,13 @@ units:
     reviewed: ba412384989fb8bb
     review_digest: 355d54a1f9e8e2a0
   - id: B2-019-p11
-    fingerprint: 002783dce66e2f7f
+    fingerprint: c42346a6c7374cc5
     kind: package-bound
     unsupported: [torch]
     packages: [numpy, torch]
     slots:
     - {cell: 2, style: marker}
-    inputs: {q: given, k: given, v: given, allowed: given, reject_allowed: given, 'q_np, k_np, v_np': given, allowed_np: given,
-      scores_np: given, masked_np: given, shifted_np: given, exp_np: given, expected_weights: given, expected_output: given}
+    inputs: {q: given, k: given, v: given, allowed: given, reject_allowed: given, expected_weights: given, expected_output: given}
     names: [weights, output]
     functions: [ScaledMaskedAttention]
   - id: B2-019-p12
@@ -581,48 +598,8 @@ units:
     names: [encoder, classifier]
     functions: [configure_frozen_stage_optimizer]
   - id: B2-020-p22
-    fingerprint: 795a24e551b34207
-    kind: code
-    slots:
-    - {cell: 1, style: marker}
-    form: self
-    fallback: Every answer is a design choice from a few plausible ones, or a written justification, and no named
-      value or function is asked for.
-    answers:
-    - {what: 'intent classification: the output object', place: self}
-    - {what: 'intent classification: the Transformer visibility', place: self}
-    - {what: 'intent classification: the task head', place: self}
-    - {what: 'intent classification: the loss', place: self}
-    - {what: 'intent classification: the primary metric', place: self}
-    - {what: 'intent classification: why it uses a sequence axis or a token axis', place: self}
-    - {what: 'intent classification: the padding treatment', place: self}
-    - {what: 'intent classification: why the metric matches the deployment cost', place: self}
-    - {what: 'named-entity tagging: the output object', place: self}
-    - {what: 'named-entity tagging: the Transformer visibility', place: self}
-    - {what: 'named-entity tagging: the task head', place: self}
-    - {what: 'named-entity tagging: the loss', place: self}
-    - {what: 'named-entity tagging: the primary metric', place: self}
-    - {what: 'named-entity tagging: why it uses a sequence axis or a token axis', place: self}
-    - {what: 'named-entity tagging: the padding treatment', place: self}
-    - {what: 'named-entity tagging: why the metric matches the deployment cost', place: self}
-    - {what: 'left-to-right command generation: the output object', place: self}
-    - {what: 'left-to-right command generation: the Transformer visibility', place: self}
-    - {what: 'left-to-right command generation: the task head', place: self}
-    - {what: 'left-to-right command generation: the loss', place: self}
-    - {what: 'left-to-right command generation: the primary metric', place: self}
-    - {what: 'left-to-right command generation: why it uses a sequence axis or a token axis', place: self}
-    - {what: 'left-to-right command generation: the padding treatment', place: self}
-    - {what: 'left-to-right command generation: why the metric matches the deployment cost', place: self}
-    - {what: 'query-document retrieval: the output object', place: self}
-    - {what: 'query-document retrieval: the Transformer visibility', place: self}
-    - {what: 'query-document retrieval: the task head', place: self}
-    - {what: 'query-document retrieval: the loss', place: self}
-    - {what: 'query-document retrieval: the primary metric', place: self}
-    - {what: 'query-document retrieval: why it uses a sequence axis or a token axis', place: self}
-    - {what: 'query-document retrieval: the padding treatment', place: self}
-    - {what: 'query-document retrieval: why the metric matches the deployment cost', place: self}
-    reviewed: 795a24e551b34207
-    review_digest: c4e8b74377c4c98d
+    fingerprint: e2387f3e7cec9536
+    kind: prose
   - id: B2-020-p23
     fingerprint: eea93b5591789193
     kind: package-bound
