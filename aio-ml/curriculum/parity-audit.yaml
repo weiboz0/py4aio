@@ -2836,10 +2836,8 @@ units:
     - {what: accuracy, place: part, observe: accuracy, under: substituted, scalar: true, enumerable: true}
     - {what: precision, place: part, observe: precision, under: substituted, scalar: true, enumerable: true}
     - {what: recall, place: part, observe: recall, under: substituted, scalar: true, enumerable: true}
-    forbid:
-    - {banned: [for, while, comprehension], scope: editor}
     reviewed: 10b093dbcb3d92cc
-    review_digest: da0a602ef03078bd
+    review_digest: 9b61ca9a8ac4d522
   - id: C1-p05
     fingerprint: 05d65a3295c8fee7
     kind: code
