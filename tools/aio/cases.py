@@ -64,6 +64,8 @@ forwards, in reverse and each set alone.
 - **Lists:** the parts are graded again with each array that the student makes, or a function returns,
   turned into nested lists, in every set. A part must still pass unless it has `container: array` (allowed only where
   the statement speaks of an array, a shape or a dtype) or demands a dtype such as `float64`.
+- **Builtins:** each part is graded again with every builtin that it reads bound to 0 in the student's
+  program (`sum = 0`).
 - **Mutants:** each part is graded with a wrong value for each result and function it reads, one at a
   time: `zeros`, `ones`, `shifted` (one more), `reversed`, and for a function `first-argument`. A mutant
   that equals the right value or has another type is not tried. One that no set rejects must be in the
@@ -674,6 +676,7 @@ class ItemCheck:
             self.inputs()
             self.coverage()
             self.lists()
+            self.builtins()
             self.mutants()
             self.mistakes()
         return self.result
@@ -1006,6 +1009,28 @@ class ItemCheck:
                         self.fail(f"{self.label(outcome.index)}, set {case.set}: a list in place of an "
                                   "array does not pass; use `np.asarray` in `observe`, or `container: "
                                   f"array`. {outcome.detail}".rstrip())
+
+    def builtins(self) -> None:
+        """A student may call a value `sum`; the parts must not notice. A builtin that the reference's own
+        functions call is left alone: a student who takes that one breaks their own function."""
+        own = {name for node in ast.parse(self.reference).body for name in cp.free_names(node)}
+        for case in self.cases:
+            run = self.runs[case.set]
+            built = ast.parse("\n".join([case.setup, *(item.source for item in case.arguments)]))
+            for part in case.parts:
+                reads = self.reads(part.index) | cp.free_names(built)
+                taken = sorted(reads & set(cp._BUILTINS) - own - set(run.namespace))
+                if not taken:
+                    continue
+                run.namespace.update(dict.fromkeys(taken, 0))
+                try:
+                    outcome, = self.main.grade(run, _with_parts(case, (part,)))
+                finally:
+                    for name in taken:
+                        del run.namespace[name]
+                if outcome != self.outcomes[case.set, part.index]:
+                    self.fail(f"{self.label(part.index)}, set {case.set}: it does not pass beside a student's "
+                              f"own `{'` or `'.join(taken)}`. {outcome.detail}".rstrip())
 
     def changed_calls(self, case: cp.Case, names: Iterable[str], change: Callable[[str, Any], Any]
                       ) -> dict[str, tuple[str, Any]]:

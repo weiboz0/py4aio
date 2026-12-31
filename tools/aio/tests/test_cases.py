@@ -869,3 +869,16 @@ def test_a_small_number_that_equals_an_answer_is_a_warning(book: Book) -> None:
     assert "set 2, limit" in said[0] and "`chosen`" in said[0] and "37" not in said[0]
     item["entry"]["sets"][0]["limit"] = "38"  # in no solution
     assert not any("equals the answer" in text for text in book.check().warnings)
+
+
+def test_a_part_is_graded_with_its_builtins_taken(book: Book, monkeypatch: pytest.MonkeyPatch) -> None:
+    row = book.items["F1-p01"]["row"]
+    row["answers"].append({"what": "the total gap", "place": "part", "observe": "sum(gaps) + max(gaps)",
+                           "under": "substituted", "scalar": True,
+                           "survives": {"gaps.reversed": "A sum has no order."}})
+    assert book.errors("F1-p01") == []
+    scope = cc.cp.Session.scope  # and as it was before the gate, over all the student's globals
+    monkeypatch.setattr(cc.cp.Session, "scope", lambda self, run, case: {
+        **scope(self, run, case), **{name: run.namespace[name] for name in ("sum", "max") if name in run.namespace}})
+    errors = book.errors("F1-p01")
+    assert errors and all("the total gap" in text and "a student's own `max` or `sum`" in text for text in errors)
