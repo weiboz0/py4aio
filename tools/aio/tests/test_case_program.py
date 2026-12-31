@@ -800,8 +800,8 @@ def test_a_parts_call_leaves_no_trace_for_later_parts(change: str) -> None:
               "    def touch(self):\n        self.w.append(9)\n        X.append(9)\n        return len(self.w)\n"
               "model = Box()\n"
               f"def f(kept=[1]):\n    {change}\n    return 5\nf.memo = [1]\n"
-              "def look(kept=[1]):\n    return 1\n")
-    parts = ("X", "arr", "view", "Box.items", "model.w", "f.memo", "len(f.__defaults__[0])")
+              "def defaults():\n    return len(f.__defaults__[0])\n")
+    parts = ("X", "arr", "view", "Box.items", "model.w", "f.memo", "defaults()")
     alone = grade(submission(editor), printed(*parts))
     found = grade(submission(editor), printed("f()", "model.touch()", "f() + 1", *parts))
     assert [found[1, index + 3] for index in range(len(parts))] == [
@@ -1023,4 +1023,48 @@ def test_only_a_parts_single_student_call_is_shared(first: str, second: str, tex
     hooks = Noting()
     found = grade(submission(editor, NP), printed(first, second), hooks=hooks)
     assert found[1, 1].text == text
+    assert len(hooks.notes) == calls
+
+
+# --- the third code review: what an author may write -----------------------------------------------
+
+
+@pytest.mark.parametrize("text", [
+    "(globals()['x'].append(1), f(v))", "locals()", "vars()", "eval('f(v)')", "exec('x = 1')",
+    "setattr(f, 'a', 1)", "delattr(f, 'a')", "__import__('os')", "f.__globals__", "(lambda: globals)()()",
+])
+@pytest.mark.parametrize("where", ["observe", "setup", "arguments"])
+def test_an_author_may_not_reach_around_the_scope(text: str, where: str) -> None:
+    case = arguments(2, {"v": "1"}, "f(v)")
+    if where == "observe":
+        case["parts"][0]["observe"] = text
+    elif where == "setup":
+        case["setup"] = f"w = {text}"
+    else:
+        case["arguments"][0]["source"] = text
+    with pytest.raises(cp.CaseError, match="may not use"):
+        cp.Case.read(case)
+
+
+def test_the_tables_own_observations_reach_around_nothing() -> None:
+    for book in ("aio-ml", "aio-dl"):
+        for unit in pa.load_table(ROOT / book)["units"]:
+            for item in unit["items"]:
+                for part in pa._parts(item):
+                    assert cp.refused_names(part["observe"]) == [], item["id"]
+
+
+@pytest.mark.parametrize(("second", "calls"), [
+    ("(x.append(9), f())[1]", 2), ("(x.sort(), f())[1]", 2), ("(np.put(arr, 0, 5), f())[1]", 2),
+    ("(np.add(arr, 1, out=arr), f())[1]", 2), ("(plt_like(), f())[1]", 2), ("(it.__next__(), f())[1]", 2),
+    ("(next(it), f())[1]", 2), ("x.pop.__call__() + f()", 2),
+    ("np.sum(f()) + 0", 1), ("round(float(f()), 3)", 1), ("np.asarray(f()).sum()", 1),
+    ("(lambda r: r + 1)(f())", 1), ("[f() for name in 'a,b'.split(',')]", 1), ("pd.Series([f()]).mean()", 1),
+])
+def test_a_part_that_may_change_something_first_calls_for_itself(second: str, calls: int) -> None:
+    editor = ("from textwrap import dedent\nimport pandas as pd\nx = [3, 1]\narr = np.arange(3)\nit = iter(x)\n"
+              "plt_like = dedent.__class__\nplt_like = lambda: None\n"
+              "def f():\n    note(1)\n    return x[0] + len(x) + int(arr[0])\n")
+    hooks = Noting()
+    grade(submission(editor, NP), printed("f()", second), hooks=hooks)
     assert len(hooks.notes) == calls

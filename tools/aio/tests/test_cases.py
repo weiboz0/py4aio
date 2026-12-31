@@ -257,6 +257,16 @@ def test_the_shape_of_an_entry(book: Book, change: dict[str, Any], fragment: str
     assert any(fragment in error for error in book.errors("F1-p01"))
 
 
+@pytest.mark.parametrize("name", ["globals", "locals", "vars", "exec", "eval", "setattr", "delattr", "__import__"])
+def test_nothing_reaches_around_its_scope(book: Book, name: str) -> None:
+    item = book.items["F1-p02"]
+    item["entry"] |= {"setup": f"x = {name}", "require": [f"{name}('a') is None"]}
+    item["row"]["answers"][0]["observe"] += f" if {name} else 0"
+    errors = book.errors("F1-p02")
+    for where in ("`require`", "`setup`", "`observe`"):
+        assert any(error.startswith(f"{where} may not use `{name}`") for error in errors), errors
+
+
 def test_setup_runs_after_the_arguments(book: Book) -> None:
     item = book.items["F1-p02"]
     for values in item["entry"]["sets"]:

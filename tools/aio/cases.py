@@ -42,6 +42,8 @@ The file
   on the reference in every substituted set (and in the printed set of a `program` item). In Sets B
   and C they may not say which of two results is the larger: `abs(a - b) > 0.05`, not `a < b`, nor
   `a > 0` beside `b < 0`, nor `max(a, b) == a`. The check knows these forms only; a reviewer reads each.
+- `observe`, `setup` and `require` may not reach around their scope: no `globals`, `locals`, `vars`,
+  `exec`, `eval`, `setattr`, `delattr` or `__import__`.
 - `unreachable`: statements of the solution that no case can run, `cell:line` or `cell:line-line` in
   the solution notebook (cells counted from 0, lines from 1), each with a reason. A range may hold no
   statement that runs.
@@ -211,6 +213,13 @@ def entry_errors(entry: dict[str, Any], row: dict[str, Any]) -> list[str]:
     require = entry.get("require", [])
     if not isinstance(require, list) or any(audit._expression(text) is None for text in require):
         errors.append("`require` is a list of Python expressions")
+    else:
+        errors += [f"`require` may not use `{name}`: {text}" for text in require
+                   for name in cp.refused_names(text)]
+    errors += [f"`observe` may not use `{name}`: {part['observe']}" for part in audit._parts(row)
+               for name in cp.refused_names(part["observe"])]
+    if isinstance(entry.get("setup"), str) and audit._parsed(entry["setup"]) is not None:
+        errors += [f"`setup` may not use `{name}`" for name in cp.refused_names(entry["setup"])]
     unreachable = entry.get("unreachable", [])
     if not isinstance(unreachable, list) or not all(
             isinstance(item, dict) and set(item) == {"at", "reason"} and audit._text(item["reason"])

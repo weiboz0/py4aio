@@ -117,6 +117,9 @@ follows the student's own functions, classes and lambdas that the named ones use
 A run
 =====
 
+`observe`, `arguments` and `setup` may not use `globals`, `locals`, `vars`, `exec`, `eval`, `setattr`,
+`delattr`, `__import__` or attributes such as `__globals__`: `Case.read` refuses them (`refused_names`).
+
 `Session(submission, hooks)` grades one submission. `case` yields one `Outcome` per part, in order.
 It is `start`, which runs the program, and then `grade`; a caller may keep the `Run`, change its
 globals and grade it again. `scope` gives the names that a part of a case sees. A case is
@@ -139,7 +142,8 @@ globals and grade it again. `scope` gives the names that a part of a case sees. 
 - **Shared calls.** The same call of a student's function in several parts of one set is made once,
   and each part gets a copy of the result. Calls are the same when their text, the values that they read
   and the case's arguments and `setup` are. Only a part whose expression uses the student's code
-  once takes part: in `(g(), f())`, `g` may change what `f` reads. A part also calls for itself when it
+  once takes part: in `(g(), f())`, `g` may change what `f` reads. Beside that call it may use only
+  numpy, pandas, builtins and the methods in `_PURE_METHODS`, none of which changes a value. A part also calls for itself when it
   is `fresh`, or when it reads one of the call's arguments again: it may be testing that the function
   left it alone.
 - `raises: ValueError` observes the exception's class name; a subclass counts as the class.
@@ -1590,6 +1594,26 @@ def _ban_message(word: str, line: int, used: str, owner: str, helper: str,
 # --- cases ---------------------------------------------------------------------------------------
 
 
+_REACHING = frozenset({"globals", "locals", "vars", "exec", "eval", "setattr", "delattr", "__import__",
+                       "__globals__", "__dict__", "__builtins__", "__setattr__", "__delattr__", "__closure__",
+                       "__code__", "__defaults__"})
+
+
+def refused_names(source: str) -> list[str]:
+    """The names in an author's expression or `setup` that reach around a part's own scope."""
+    tree = _tree(source)
+    if tree is None:
+        tree = _expression(source, "this")
+    used = {part.id if isinstance(part, ast.Name) else part.attr for part in ast.walk(tree)
+            if isinstance(part, (ast.Name, ast.Attribute))}
+    return sorted(used & _REACHING)
+
+
+def _refuse(source: str, what: str) -> None:
+    if names := refused_names(source):
+        raise CaseError(f"{what} may not use {', '.join(f'`{name}`' for name in names)}: {source!r}")
+
+
 @dataclass(frozen=True)
 class Argument:
     target: str
@@ -1624,6 +1648,7 @@ class Case:
             _known(item, {"index", "observe", "rounding", "strict", "container", "raises", "fresh"},
                    "part")
             _expression(item["observe"], "`observe`")
+            _refuse(item["observe"], "`observe`")
             if item.get("container") not in (None, "array"):
                 raise CaseError(f"`container` is `array` or absent, not {item['container']!r}")
             parts.append(Part(item["index"], item["observe"], Rounding.read(item.get("rounding")),
@@ -1644,8 +1669,10 @@ class Case:
         for item in case.arguments:
             _names(item.target)
             _expression(item.source, "an argument")
+            _refuse(item.source, "an argument")
         if _tree(case.setup) is None:
             raise CaseError("`setup` does not parse")
+        _refuse(case.setup, "`setup`")
         return case
 
 
@@ -1834,6 +1861,16 @@ def _bound_within(node: ast.AST) -> set[str]:
                     if isinstance(part, ast.Name) and isinstance(part.ctx, ast.Store)}
 
 
+_CHANGING_FUNCTIONS = frozenset({"put", "put_along_axis", "place", "putmask", "copyto", "fill_diagonal",
+                                 "seterr", "set_printoptions", "set_option", "shuffle", "seed"})
+_PURE_METHODS = frozenset({
+    "all", "any", "argmax", "argmin", "argsort", "astype", "conj", "copy", "count", "cumprod", "cumsum",
+    "diagonal", "dot", "flatten", "get", "index", "item", "items", "join", "keys", "lower", "max", "mean",
+    "min", "nonzero", "prod", "ptp", "ravel", "repeat", "replace", "reshape", "round", "split", "squeeze",
+    "startswith", "std", "strip", "sum", "swapaxes", "take", "to_dict", "to_list", "to_numpy", "tolist",
+    "trace", "transpose", "upper", "values", "var"})
+
+
 class _Calls(ast.NodeTransformer):
     """Finds the calls of the student's own code in an `observe` expression.
 
@@ -1853,6 +1890,8 @@ class _Calls(ast.NodeTransformer):
         classes = tuple(value for name in own if isinstance(value := namespace.get(name), type))
         self.others = sum(count for name, count in self.loads.items()
                           if name in own or isinstance(namespace.get(name), classes)) > 1
+        self.others = self.others or not all(
+            self.is_call(node) or self.is_pure(node) for node in ast.walk(root) if isinstance(node, ast.Call))
 
     def identity(self, call: str, names: list[str]) -> str | None:
         """A call with the values that it reads; None when they cannot be told apart."""
@@ -1864,6 +1903,27 @@ class _Calls(ast.NodeTransformer):
         except Exception:  # noqa: BLE001 - whatever cannot be written down is not shared
             return None
         return f"{call}|{hashlib.sha256(self.context.encode() + read).hexdigest()}"
+
+    def is_pure(self, node: ast.Call) -> bool:
+        """Whether a call beside the student's changes nothing: numpy, pandas, a builtin, a safe method."""
+        if any(item.arg in ("out", "inplace", None) for item in node.keywords):
+            return False
+        function = node.func
+        if isinstance(function, ast.Lambda):
+            return True  # its body is looked at as well
+        if isinstance(function, ast.Name):
+            return (function.id not in self.namespace and function.id not in self.inner
+                    and hasattr(builtins, function.id) and function.id not in ("next", "input", "open"))
+        if not isinstance(function, ast.Attribute):
+            return False
+        root: ast.expr = function
+        while isinstance(root, ast.Attribute):
+            root = root.value
+        module = self.namespace.get(root.id) if isinstance(root, ast.Name) else None
+        if isinstance(module, types.ModuleType) and root.id not in self.inner:
+            return (module.__name__.partition(".")[0] in ("numpy", "pandas") and ".random." not in (
+                f"{ast.unparse(function)}.") and function.attr not in _CHANGING_FUNCTIONS)
+        return function.attr in _PURE_METHODS
 
     def is_call(self, node: ast.Call) -> bool:
         if isinstance(node.func, ast.Name):
