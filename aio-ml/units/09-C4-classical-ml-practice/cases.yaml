@@ -77,6 +77,7 @@ items:
     - SEED: '19'
     - SEED: '20'
     - SEED: '30'
+    - SEED: '12'
   C4-p14:
     sets:
     - SEED: '3'
@@ -104,3 +105,4 @@ items:
     - SEED: '1'
     - SEED: '4'
     - SEED: '14'
+    - SEED: '16'
