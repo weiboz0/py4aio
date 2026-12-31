@@ -495,9 +495,10 @@ units:
         after subtracting an average is what an average means. The 10,000 faces themselves cannot be guessed.'}
     - {what: 'edges, one bin for every possible total', place: part, observe: 'len(edges) == 26 + 1 and np.all(np.diff(edges)
         > 0) and np.all(np.histogram(np.arange(26) + 5, edges)[0] == 1)', under: printed, predicate: true, invariant: true}
-    - {what: 'counts: one for each bin, adding up to the number, the sum and the sum of squares of the totals',
-      place: part, observe: 'np.shape(counts) == (26,) and np.sum(counts) == 2000 and np.dot(counts, np.arange(26)
-        + 5) == np.sum(totals) and np.dot(counts, (np.arange(26) + 5) ** 2) == np.dot(totals, totals)', under: printed,
+    - {what: 'counts: one for each bin, with the number, the sum, the sum of squares and an irregular weighted sum
+        of the totals', place: part, observe: 'np.shape(counts) == (26,) and np.sum(counts) == 2000 and np.dot(counts,
+        np.arange(26) + 5) == np.sum(totals) and np.dot(counts, (np.arange(26) + 5) ** 2) == np.dot(totals, totals)
+        and abs(np.dot(np.sin(np.arange(26)), counts) - np.sin(np.asarray(totals) - 5).sum()) < 1e-6', under: printed,
       predicate: true, survives: {totals.reversed: The order of the totals does not matter to a histogram.}, property: The
         part compares sums over all bins with the student's own totals. It does not give a single count away.}
     - {what: the histogram has a title and both axis labels, place: checklist}
@@ -505,7 +506,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 75246b3114a56992
-    review_digest: 80e775f20ec51060
+    review_digest: 2a33476110087c31
   - id: F1-p12
     fingerprint: f80a682e7b14207e
     kind: code

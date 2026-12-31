@@ -63,6 +63,9 @@ MISTAKES = {
         ("the busiest column is returned", "data.sum(axis=1).argmax()", "data.sum(axis=0).argmax()"),
     ],
     "F1-p11": [
+        ("four bins are miscounted, and the number, the sum and the squares still agree",
+         "counts, edges, _ = plt.hist(totals, bins=np.arange(4.5, 31.5))",
+         "counts, edges, _ = plt.hist(totals, bins=np.arange(4.5, 31.5))\ncounts[10:14] += [1, -3, 3, -1]"),
         ("the counts are drawn as densities", "bins=np.arange(4.5, 31.5))", "bins=np.arange(4.5, 31.5), density=True)"),
         ("the generator has no seed", "rng = np.random.default_rng(SEED)\ntrials",
          "rng = np.random.default_rng()\ntrials"),
