@@ -961,3 +961,16 @@ def test_a_property_is_a_reason_on_a_predicate() -> None:
     assert pa._answer_errors(0, {**part, "predicate": True, "property": "Any positive number."}, "program") == []
     for bad in ({"property": "why"}, {"predicate": True, "property": True}, {"predicate": True, "property": " "}):
         assert any("`property`" in text for text in pa._answer_errors(0, {**part, **bad}, "program"))
+
+
+def test_an_answer_that_the_statement_sets_is_no_secret(book: Book) -> None:
+    fresh = copy.deepcopy(book.items)
+    assert len(_disclosing(book, "chosen > 0 and seed > 0", more="\nseed = 12")) == 1
+    row = fresh["F1-p01"]["row"]
+    row["names"] = [*row["names"], "seed"]
+    book.items = copy.deepcopy(fresh)
+    assert any("reads `seed`" in text for text in _disclosing(book, "seed > 0", more="\nseed = 12"))
+    book.items = copy.deepcopy(fresh)
+    assert _disclosing(book, "seed > 0", more="\nseed = 12", shown="seed = 12") == []
+    book.items = copy.deepcopy(fresh)
+    assert any("reads `seed`" in text for text in _disclosing(book, "seed > 0", more="\nseed = 12", shown="seed = 13"))

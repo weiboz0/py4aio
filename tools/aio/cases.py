@@ -806,7 +806,11 @@ class ItemCheck:
         if not self.hidden:
             return []
         run = self.main.start(cp.Case(cp.PRINTED_SET, ()))
-        space, answers = run.namespace, self.printed_answers()
+        space, trees = run.namespace, self.shown_trees()
+        printed = {ast.dump(node) for tree in trees for node in ast.walk(tree)}
+        body = ast.parse(self.reference).body  # `SEED = 7`, when the statement says just that, is no secret
+        answers = {name: value for name, value in self.printed_answers().items() if not any(
+            cp.target_names(node) == [name] and ast.dump(node) in printed for node in body)}
         given = {name for node in ast.parse(self.split.given).body for name in cp.bindings(node)}
         given |= {name for name, value in space.items() if isinstance(value, types.ModuleType)}
         given |= {name for item in self.row.get("vary", []) for name in cp._names(item)}
@@ -815,7 +819,6 @@ class ItemCheck:
         secret = {name: value for name, value in answers.items()
                   if (cp._scalar(value) or ("",))[0] not in ("bool", "missing")
                   and not any(same_value(value, other) for other in told)}
-        shown = self.shown_expressions()
         own = set(self.functions(run))
         scope = self.main.scope(run, cp.Case(cp.PRINTED_SET, ()))
         found = []
@@ -834,7 +837,7 @@ class ItemCheck:
                     getattr(node, "ctx", None), ast.Store)]
             told_of: set[int] = set()  # what is inside an expression that is reported already
             for node in nodes:
-                if id(node) not in told_of and cp.free_names(node) <= given and ast.dump(node) not in shown:
+                if id(node) not in told_of and cp.free_names(node) <= given and ast.dump(node) not in printed:
                     value = value_of(node)
                     names = [name for name, answer in secret.items()
                              if value is not ... and same_value(value, answer)]
@@ -855,14 +858,14 @@ class ItemCheck:
                       "answer a checklist line, or give the reason in `property`" for name in few]
         return list(dict.fromkeys(found))
 
-    def shown_expressions(self) -> set[str]:
-        """The expressions that the statement prints, in its code and in backquotes, as syntax trees."""
+    def shown_trees(self) -> list[ast.Module]:
+        """What the statement prints, in its code and in backquotes, as syntax trees."""
         trees = [ast.parse(source) for source in (self.split.given, self.split.editor)]
         for cell in self.statement:
             if cell.kind != "code":
                 trees += [tree for text in re.findall(r"`+([^`]+)`+", cell.source)
                           if (tree := audit._parsed(text.removeprefix("python").strip())) is not None]
-        return {ast.dump(node) for tree in trees for node in ast.walk(tree) if isinstance(node, ast.expr)}
+        return trees
 
     def small_answers(self) -> None:
         for where, number in self.small:
