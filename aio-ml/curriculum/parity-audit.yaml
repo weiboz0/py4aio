@@ -1305,10 +1305,9 @@ units:
         1.0, 2.0))) < 1e-14 and gap < 1e-6', under: printed, predicate: true, scalar: true}
     - {what: no loop but the listing one and no symbolic library, place: checklist}
     forbid:
-    - {banned: [for, while], scope: editor}
-    - {banned: [comprehension], scope: {functions: [chain_exact, chain_numeric]}}
+    - {banned: [for, while, comprehension], scope: {functions: [chain_exact, chain_numeric]}}
     reviewed: c695a154fbd3f5a2
-    review_digest: 8b0a61782118f9bd
+    review_digest: e2b35210ccbcb668
   - id: F3-p09
     fingerprint: cc42b25e4b5fc002
     kind: code
@@ -1839,10 +1838,9 @@ units:
     - {what: (d) how the single-outer-product form connects to the rank answer, place: checklist}
     - {what: (b) uses no `np.linalg` call (the ban covers that part only), place: checklist}
     - {what: '`decomp_gap` is computed from `u3`, `v3` and `T`, not typed in', place: checklist}
-    forbid:
-    - {banned: [np.outer], scope: editor}
+    - {what: (c) uses broadcasting only and no `np.outer` (the ban covers that part only), place: checklist}
     reviewed: dc8534884c2c8fa5
-    review_digest: 2039451c59b3a63b
+    review_digest: 1b4a99ec9d417371
   - id: F4-p14
     fingerprint: 9584d17a5e4354eb
     kind: code
@@ -2434,9 +2432,9 @@ units:
     - {what: (b) what the sign says about hot-drink sales, place: checklist}
     - {what: (b) one caution about magnitudes across variables with different units, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.cov], scope: editor}
+    - {banned: [for, while, comprehension, np.cov], scope: {functions: [my_cov]}}
     reviewed: e77fdbeb8e259861
-    review_digest: b72eb64e8752bc01
+    review_digest: feeb3c9c4337a8af
   - id: F5-p17
     fingerprint: 59b0dc6c04760138
     kind: code
@@ -3922,10 +3920,9 @@ units:
     - {what: (c) the proof that the pseudoinverse coefficient lies in the row space and is orthogonal to z, place: checklist}
     - {what: (c) the expansion of the squared norm and the proof of its unique minimum, place: checklist}
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
-    forbid:
-    - {banned: [for, while, comprehension], scope: editor}
+    - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
     reviewed: bd379070e07b7c2d
-    review_digest: aae7ea474cca23ef
+    review_digest: 4ed9fe5c908d735b
 - unit: C3-gradient-descent
   concepts:
   - concept: loss-surfaces
@@ -7975,10 +7972,10 @@ units:
         for item in (X, gamma, beta, running_mean, running_var)])', under: substituted, predicate: true}
     - {what: no ready-made normalization routine, place: checklist}
     forbid:
-    - {banned: [torch], scope: editor}
+    - {banned: [torch.nn.BatchNorm1d, torch.nn.functional.batch_norm, torch.batch_norm], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [batchnorm_forward_audit]}}
     reviewed: 3353a1661600c790
-    review_digest: 9a0d0e2382ddee45
+    review_digest: 60e36fccf9db5a66
   - id: C8-p10
     fingerprint: 180c1ff2b2bff7ca
     kind: package-bound
@@ -8252,10 +8249,11 @@ units:
         and route_gap < 1e-9', under: substituted, predicate: true, scalar: true}
     - {what: 'the assert on route_gap, and total_var_svd computed from the singular values and not copied from total_var',
       place: checklist}
+    - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
-    - {banned: [sklearn, scipy, np.einsum, np.tensordot, for, while, comprehension], scope: editor}
+    - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 922df978950a1f46
-    review_digest: e99047e6d1a98ad8
+    review_digest: b1e6175b233c5d98
   - id: C9-p06
     fingerprint: 791895def69545ef
     kind: code
@@ -8288,10 +8286,11 @@ units:
     - {what: shapes_ok, place: part, observe: shapes_ok, under: printed, enumerable: true, scalar: true}
     - {what: desc_ok, place: part, observe: desc_ok, under: printed, enumerable: true, scalar: true}
     - {what: 'the asserts on recon_gap and fro_gap, both computed from the arrays and not typed in', place: checklist}
+    - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
-    - {banned: [sklearn, scipy, np.einsum, np.tensordot, for, while, comprehension], scope: editor}
+    - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 791895def69545ef
-    review_digest: b90bf04051ec7c37
+    review_digest: fe0ddd2123025a87
   - id: C9-p07
     fingerprint: 466a8f0b9acaab6e
     kind: package-bound
@@ -10251,9 +10250,9 @@ units:
         method, pandas ranking or apply, or helper that hides a banned operation', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sorted, np.sort, np.argsort, np.partition, np.argpartition, np.lexsort,
-        scipy, map, filter, np.vectorize], scope: editor}
+        scipy.stats.rankdata, map, filter, np.vectorize], scope: editor}
     reviewed: 09141508f8b6a26c
-    review_digest: 3f2a25d29460a5c4
+    review_digest: eff630a105171f16
 - unit: C12-classical-models
   concepts:
   - concept: logistic-regression
