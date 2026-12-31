@@ -1,6 +1,6 @@
 # Plan aio-010 — Second errata batch: the four pilot units
 
-**Status:** v2, in the plan gate (v1 REJECTED by both).
+**Status:** plan gate CLOSED on v2 (2026-12-30).
 **Origin:** independent solving and the case pilots of plan aio-006 (units F1, C1, C4, F6 of `aio-ml`).
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item; Claude inline, from the notebooks, on every item, with the numbers of 1, 6 and 7 computed again. The two agree on every one; the fix of 7b is Claude's.
 **Repository:** py4aio, stacked on aio-006; mirrored to py4kids afterwards.
@@ -65,6 +65,7 @@
 
 ### Round 2 (5bbcd21, v2)
 - **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; item 10's list compared with every row that bans comprehensions: exactly these 13. Three nits `[FIXED]`: p16's predicate, scaffold comments, the scope in F6 p08.
+- **[codex] gpt-6.3-astra: APPROVE.** Both findings closed, no new one; the numbers of 1, 6, 7a and 7b reproduced.
 
 ## Content Review
 
