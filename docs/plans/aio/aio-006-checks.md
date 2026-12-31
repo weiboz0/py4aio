@@ -30,7 +30,7 @@ Standard library plus, only when present, numpy and pandas; bundled into the wor
 
 aio-005 runs `RunCase`s, which have one expression each, share one code text, and observe only after a clean run. This phase adds a second case shape; the first stays as it is for the Python books.
 
-- **Envelope 5** (version 4 still served): `cases` may hold **program cases**: `{set, replace: [{target, expected, source}], parts: [{index, observe, rounding, strict, container, raises}]}`. `case-result` for one carries `outcomes: [{index, status: 'value' | 'not-set' | 'not-reached' | 'error', text, detail}]`. `forbid` and the editor's first line go with the run.
+- **Envelope 5** (versions 4 and 3 still served; ruling 12): `cases` may hold **program cases**: `{set, replace: [{target, expected, source}], parts: [{index, observe, rounding, strict, container, raises}]}`. `case-result` for one carries `outcomes: [{index, status: 'value' | 'not-set' | 'not-reached' | 'error', text, detail}]`. `forbid` and the editor's first line go with the run.
   A build-time span would be wrong as soon as a student types above a later input (F2-p01, p02, p05; F4-p08). So `case_program`, in the worker, finds the assignment to `target`, compares its syntax tree with `expected`, and splices at the place it finds; a mismatch is the "changed input line" message. Tested with lines inserted above a later input. Schemas, validators, limits and their agreement test change together.
 - **A set is run once** for all its parts, in the kept worker, and each part is evaluated on its own afterwards, whether or not the program finished.
 - **Expression items** (67, of which 23 also score printed parts):
@@ -113,12 +113,14 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 - Latency on the pilot's real programs against D11's targets.
 - The Python books' bundles are byte-identical except version and release stamps.
 - `ci-local.sh --all-books` in both repositories (in py4kids, as plan ci-003 leaves it); then deploy and one live check.
-- **Order of the two deployments:** aio-005 is deployed and checked live before aio-006. This runner answers envelopes 5 and 4 and no longer 3, so a page of the release before aio-005 could not use it.
+- **Pages and runners of different releases** (ruling 12): this runner serves envelopes 3, 4 and 5, so aio-005 and aio-006 may be deployed one after the other or together.
+  `e2e-pwa/packages.spec.ts` runs saved books from the release before aio-005 on this one, both ways round, and `e2e/envelope-version.spec.ts` asks the real runner in each version.
 
 ## Proposed amendments to design 019
 
 - **D5:** under printed inputs, "an array with at least eight non-integer numbers" becomes "an array of at least eight numbers whose joint values cannot be enumerated (at least 1e9 combinations)". Integer slices of simulated data qualify.
 - **D3:** `forbid`'s added words; `require:`; presence checks; rule 4's exemption for `raises`.
+- **D1, D11 (envelope):** a runner serves the versions that saved pages may still speak, and not only the release before (ruling 12).
 - **D11:** an expression item's argument sets share one run of the student's program; each set gets its own scope. The contamination test covers argument sets forward, in reverse and alone.
 
 ## Out of scope
@@ -149,6 +151,12 @@ Reloading the page clears it, and so does any fresh worker.
 - `[FIXED]` An `AxisError` came out as a plain `IndexError`.
 - `[FIXED]` A single `np.uint64` beyond 32 bits gave an `OverflowError`.
 
+### Delta review of the merge with aio-005 (d833010e to ae309166)
+**[codex] gpt-6.1-terra: REJECT.** **[opus] Opus 5.6: REJECT**, one Must Fix.
+- `[FIXED]` This page beside a runner of `[2, 3]` (an update cut off between the origins) refused a saved Python book.
+- `[FIXED]` A saved book's old pages (version 3) beside this runner, after a complete update, got no answer at all. This is the common case.
+- `[FIXED]` A stopped or unscored "Check these values" started the practice line.
+
 ## Post-Execution Report
 
 ## Rulings during implementation (for the content gate)
@@ -166,3 +174,19 @@ Reloading the page clears it, and so does any fresh worker.
 10. **Names added to a library.** A name that a part or a run adds to a library's module goes afterwards, whatever its value (`np.marker = np.linalg` too), unless its value is, or was defined by, a module of that library that was loaded since the last clean state.
     Such a name came with a late import (`scipy.optimize`, scikit-learn's halving search), so it joins the clean state for later parts, sets and Checks.
 11. **An item with a blank required answer does not count toward its unit.** Such an item is not passed; it does not meet the unit's 80% rule either. (This replaces an earlier ruling of the coordinator, that the 80% needs the ticks alone.)
+12. **The runner serves every version that a saved book's pages may speak: 3, 4 and 5.** "The release before" (N−1) is not enough.
+    A saved book is served from the site's own cache first, so its pages keep their old scripts until the book is opened again online, however many releases later that is.
+    Version 3 can go only when no saved book can still hold pages from before aio-005.
+    Until then the browser test's `DEPLOYED` stays at the release before aio-005 (2187c82d).
+    A page speaks the highest version that both sides know. What that version cannot say is refused in the page, with the words of an unfinished update.
+    A request of a version that the runner does not serve, older or newer, is answered with `version-mismatch` and never with silence.
+
+    The clients and parsers of the three releases, each page beside each runner (state, lesson run, Python Check, ACSL answer, reset and Stop):
+
+    | page | runner before aio-005 `[2, 3]` | aio-005's `[3, 4]` | this one `[3, 4, 5]` |
+    |---|---|---|---|
+    | before aio-005 (3) | all work, in 3 | all work, in 3 | all work, in 3 |
+    | aio-005 (4) | all work, in 3; packages refused | all work, in 4, packages too | all work, in 4, packages too |
+    | this one (5) | all work, in 3; packages and test cases of programs refused | all work, in 4, packages too; test cases of programs refused | everything works, in 5 |
+
+    At ae309166 two of the nine failed: page 3 beside `[4, 5]` had no answer, and page 5 beside `[2, 3]` refused everything.
