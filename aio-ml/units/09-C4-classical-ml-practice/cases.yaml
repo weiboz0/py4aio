@@ -84,10 +84,6 @@ items:
     - SEED: '19'
     - SEED: '38'
     require: ['abs(test_acc - test_acc_raw) > 0.01']
-  C4-p15:
-    rounding:
-      X_tr and y_tr: {digits: 8}
-      X_te and y_te: {digits: 8}
   C4-p16:
     rounding:
       q and X_rest: {digits: 8}

@@ -3,7 +3,7 @@
 Design 019 D5 leaves labels, votes, accuracies, counts and a chosen k of Sets B and C to the checklist,
 so no part sees a mistake that changes only these, and none is listed here: an accuracy measured on the
 training rows, a second split without stratify (p11), candidates that are not scaled or a refit on part
-of the rows (p11, p15), a tie given to the largest k (p11, p15), a vote on raw distances (p14, p16), or
+of the rows (p11), a tie given to the largest k (p11), a vote on raw distances (p14, p16), or
 wrong selected columns (p22).
 """
 
@@ -50,9 +50,7 @@ MISTAKES = {
          "(X_te - X_te.mean(axis=0)) / X_te.std(axis=0)"),
         ("sample instead of population standard deviation", "X_tr.std(axis=0)", "X_tr.std(axis=0, ddof=1)"),
     ],
-    "C4-p15": [
-        ("the split is not stratified", ", stratify=y", ""),
-    ],
+    # C4-p15 is `self`: the parts left would score only the split, a line that its statement prints.
     "C4-p16": [
         ("machine 0 stays among the training rows", "X_rest, y_rest = Xs[1:], ys[1:]", "X_rest, y_rest = Xs, ys"),
         ("sample instead of population standard deviation", "X_rest.std(axis=0)", "X_rest.std(axis=0, ddof=1)"),

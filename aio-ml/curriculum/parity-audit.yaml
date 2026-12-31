@@ -4847,23 +4847,21 @@ units:
     - {cell: 1, style: ellipsis, name: test_acc}
     inputs: {SEED: given, 'X, y': given, ks: given}
     names: [X_tr, X_te, y_tr, y_te, k, cv_means, best_k, test_acc]
-    form: program
-    single_set: Part (e) states a tie between three of the means, which holds only for the given data, seed and
-      list of k.
+    form: self
+    fallback: The means, the chosen k and the accuracy are counts of rows or a choice, so none may be scored in
+      Set C. The parts left would score only the split, a line that the statement prints.
     answers:
-    - {what: X_tr and y_tr, place: part, observe: (np.asarray(y_tr) + 1) @ np.asarray(X_tr) / len(X_tr), under: printed}
-    - {what: X_te and y_te, place: part, observe: (np.asarray(y_te) + 1) @ np.asarray(X_te) / len(X_te), under: printed}
+    - {what: 'X_tr, X_te, y_tr and y_te', place: self}
     - {what: 'cv_means, as a NumPy array: each value is the mean 5-fold score that was measured, not typed in',
-      place: checklist, presence: {name: cv_means, kind: array}}
-    - {what: 'best_k, a Python `int`: the smallest k among the best', place: checklist, presence: {name: best_k,
-        kind: number}}
-    - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
-    - {what: (c) one sentence on which NumPy call implements the tie rule and why, place: checklist}
-    - {what: (e) one sentence on what the tie rule chooses and why to prefer the smaller k, place: checklist}
+      place: self}
+    - {what: 'best_k, a Python `int`: the smallest k among the best', place: self}
+    - {what: test_acc, place: self}
+    - {what: (c) one sentence on which NumPy call implements the tie rule and why, place: self}
+    - {what: (e) one sentence on what the tie rule chooses and why to prefer the smaller k, place: self}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
-        no other model', place: checklist}
+        no other model', place: self}
     reviewed: 5cac33c95b677be4
-    review_digest: 25c66a71e4e9fa27
+    review_digest: 139bcbeedac39f71
   - id: C4-p16
     fingerprint: 3d5a36fcce196323
     kind: code
