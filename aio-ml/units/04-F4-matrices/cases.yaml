@@ -67,3 +67,106 @@ items:
   F4-p18: {}
   F4-p19: {}
   F4-p20: {}
+try-its-complete: true
+try-its:
+  f4-try-matrices-as-linear-maps:
+    concept: matrices-as-linear-maps
+    minutes: 5
+    form: program
+    answers:
+    - {what: soup_totals, place: part, observe: soup_totals, under: substituted, container: array}
+    - {what: main_source, place: part, observe: main_source, under: substituted, container: array}
+    sets:
+    - {nutrient_table: 'np.array([[12.0, 7.5], [2.0, 9.0]])', soup_spoons: 'np.array([3.0, 6.0])'}
+    - {nutrient_table: 'np.array([[6.0, 2.5, 1.0], [15.0, 40.0, 8.0], [1.5, 9.0, 22.0]])', soup_spoons: 'np.array([1.0, 4.0, 7.0])'}
+    - {nutrient_table: 'np.array([[25.0, 3.0, 14.0], [2.0, 11.0, 5.5], [30.0, 18.0, 45.0]])', soup_spoons: 'np.array([2.0, 9.0, 1.5])'}
+    - {nutrient_table: 'np.array([[5.0, 8.0, 2.0, 13.0], [0.5, 3.5, 17.0, 6.0], [21.0, 4.0, 9.0, 1.0], [7.0, 16.0, 10.0, 32.0]])', soup_spoons: 'np.array([6.0, 3.0, 8.0, 1.0])'}
+    - {nutrient_table: 'np.array([[9.0, 0.0, 33.0], [4.0, 28.0, 6.5], [50.0, 12.0, 19.0]])', soup_spoons: 'np.array([0.5, 2.5, 5.0])'}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}
+  f4-try-matrix-from-action:
+    concept: matrix-from-action
+    minutes: 5
+    form: program
+    answers:
+    - {what: gauge_matrix, place: part, observe: gauge_matrix, under: substituted, container: array}
+    sets:
+    - {n_tanks: '2'}
+    - {n_tanks: '3'}
+    - {n_tanks: '5'}
+    - {n_tanks: '6'}
+    - {n_tanks: '7'}
+    - {n_tanks: '8'}
+    - {n_tanks: '9'}
+    - {n_tanks: '10'}
+    - {n_tanks: '11'}
+    - {n_tanks: '12'}
+  f4-try-matrix-multiplication:
+    concept: matrix-multiplication
+    minutes: 5
+    form: program
+    answers:
+    - {what: last_day_kg, place: part, observe: last_day_kg, under: substituted, container: array}
+    - {what: n_products, place: part, observe: n_products, under: substituted, scalar: true, enumerable: true}
+    sets:
+    - {flour_use: 'np.array([[0.75, 0.2, 0.4], [0.1, 0.6, 0.35]])', cake_orders: 'np.array([[3, 7, 5], [6, 1, 4], [2, 9, 8]])'}
+    - {flour_use: 'np.array([[0.3, 0.45], [0.8, 0.15], [0.05, 0.7], [0.6, 0.25], [0.55, 0.9]])', cake_orders: 'np.array([[5, 2, 9], [4, 8, 7]])'}
+    - {flour_use: 'np.array([[0.2, 0.0, 0.65, 0.35], [0.5, 0.85, 0.1, 0.4], [0.15, 0.3, 0.0, 0.95]])', cake_orders: 'np.array([[1, 6], [7, 3], [0, 5], [4, 11]])'}
+    - {flour_use: 'np.array([[0.4], [0.9], [0.25], [0.7]])', cake_orders: 'np.array([[12, 5, 10, 8, 13]])'}
+    - {flour_use: 'np.array([[0.35, 0.8, 0.5, 0.1, 0.6]])', cake_orders: 'np.array([[2, 5, 1, 9], [8, 0, 4, 3], [6, 7, 10, 12], [3, 3, 5, 1], [1, 4, 2, 7]])'}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}
+  f4-try-gram-matrices:
+    concept: gram-matrices
+    minutes: 5
+    form: program
+    answers:
+    - {what: gap_length, place: part, observe: gap_length, under: substituted, scalar: true}
+    discloses:
+      'literal 2': A row number in these sets. In the solution it is a factor of the expansion.
+      'literal 2.0': An entry of these Gram matrices. In the solution it is a factor of the expansion.
+    sets:
+    - {kept_gram: 'np.array([[5.0, 3.0, 1.0], [3.0, 10.0, -1.0], [1.0, -1.0, 6.0]])', row_a: '0', row_b: '2'}
+    - {kept_gram: 'np.array([[17.0, -5.0, 9.0, 6.0], [-5.0, 13.0, 13.0, -10.0], [9.0, 13.0, 26.0, -8.0], [6.0, -10.0, -8.0, 8.0]])', row_a: '3', row_b: '1'}
+    - {kept_gram: 'np.array([[6.0, 0.0], [0.0, 9.0]])', row_a: '0', row_b: '1'}
+    - {kept_gram: 'np.array([[10.0, 2.0, 4.0], [2.0, 20.0, -2.0], [4.0, -2.0, 2.0]])', row_a: '1', row_b: '0'}
+    - {kept_gram: 'np.array([[5.25, 3.5, 1.5, 3.5], [3.5, 12.25, -8.5, 3.5], [1.5, -8.5, 10.25, 0.5], [3.5, 3.5, 0.5, 3.0]])', row_a: '1', row_b: '2'}
+    - {kept_gram: 'np.array([[18.0, 5.0, 12.0, 4.0, 13.0], [5.0, 14.0, 4.0, -13.0, 1.0], [12.0, 4.0, 12.0, 8.0, 8.0], [4.0, -13.0, 8.0, 26.0, 5.0], [13.0, 1.0, 8.0, 5.0, 10.0]])', row_a: '4', row_b: '1'}
+    - {kept_gram: 'np.array([[7.25, -6.75], [-6.75, 11.25]])', row_a: '1', row_b: '0'}
+    - {kept_gram: 'np.array([[14.0, 11.0, 5.0, 5.0], [11.0, 14.0, -1.0, 11.0], [5.0, -1.0, 14.0, 2.0], [5.0, 11.0, 2.0, 17.0]])', row_a: '0', row_b: '3'}
+    - {kept_gram: 'np.array([[41.0, 37.0, 4.0], [37.0, 38.0, 9.0], [4.0, 9.0, 21.0]])', row_a: '0', row_b: '1'}
+    - {kept_gram: 'np.array([[7.0, 3.0, 6.0, -6.0], [3.0, 18.0, -8.0, 4.0], [6.0, -8.0, 25.0, -6.0], [-6.0, 4.0, -6.0, 15.0]])', row_a: '2', row_b: '0'}
+  f4-try-linear-independence-span:
+    concept: linear-independence-span
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (list, a, b)'}
+  f4-try-rank:
+    concept: rank
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  f4-try-invertibility-via-rank:
+    concept: invertibility-via-rank
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'One number, without the letter t'}
+  f4-try-outer-products:
+    concept: outer-products
+    minutes: 5
+    form: program
+    answers:
+    - {what: full_table, place: part, observe: full_table, under: substituted, container: array}
+    sets:
+    - {kept_row: 'np.array([6.0, 10.0, 3.0])', kept_col: 'np.array([10.0, -5.0])', row_at: '0', col_at: '1'}
+    - {kept_row: 'np.array([3.0, 7.5])', kept_col: 'np.array([4.0, 0.5, 3.0])', row_at: '2', col_at: '0'}
+    - {kept_row: 'np.array([-6, -12, 15])', kept_col: 'np.array([-5, 15, -10])', row_at: '1', col_at: '2'}
+    - {kept_row: 'np.array([0.75, -3.0])', kept_col: 'np.array([3.0, 0.75])', row_at: '1', col_at: '0'}
+    - {kept_row: 'np.array([5.0, 2.5, 10.0])', kept_col: 'np.array([3.0, 7.0, 1.0, 2.5])', row_at: '3', col_at: '1'}
+    - {kept_row: 'np.array([6.0, -20.0, 10.0, 15.0])', kept_col: 'np.array([15.0])', row_at: '0', col_at: '3'}
+    - {kept_row: 'np.array([9.0, -3.0])', kept_col: 'np.array([7.5, -6.0, 12.0, 3.0, 9.0])', row_at: '4', col_at: '0'}
+    - {kept_row: 'np.array([-10.5, -1.5, -3.0, -0.75])', kept_col: 'np.array([-3.0, 8.0, 4.0])', row_at: '0', col_at: '2'}
+    - {kept_row: 'np.array([0.75, 1.0, -1.5, 2.5])', kept_col: 'np.array([6.0, 16.0, 1.0, -12.0])', row_at: '2', col_at: '1'}
+    - {kept_row: 'np.array([8])', kept_col: 'np.array([36, 8, 20])', row_at: '1', col_at: '0'}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}
