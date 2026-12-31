@@ -42,7 +42,7 @@ def _jobs(book: Book, independent: str = RIGHT, mistake: tuple[str, str, str] = 
 
 def _right(item: dict, name: str) -> int:
     program, = [one for one in item["programs"] if one["name"].startswith(name)]
-    return sum(verdict == ["value", "right"] for verdict in program["verdicts"])
+    return sum(verdict == ["value", "right", ""] for verdict in program["verdicts"])
 
 
 def test_every_kind_of_program_has_its_verdicts(book: Book) -> None:
@@ -51,10 +51,12 @@ def test_every_kind_of_program_has_its_verdicts(book: Book) -> None:
     item = items["p03"]
     total = len(item["cases"])
     assert [one["name"].partition(":")[0] for one in item["programs"]] == [
-        "reference", "lists", *parity_audit.MUTANTS, "mistake 1", "independent 1"]
+        "reference", "lists", "numbers", *parity_audit.MUTANTS, "mistake 1", "independent 1"]
     assert item["key"].endswith("#cases") and item["cwd"].endswith("/practice")
     assert _right(item, "reference") == _right(item, "independent") == total
     assert _right(item, "mistake") < total
+    # `share` is demanded as a float: NumPy's own passes, and its integer or an array would not.
+    assert _right(item, "numbers") == total
     # The wrong values really are in place, and the item that has no file of its own still has them.
     for mutant in ("zeros", "ones", "shifted"):
         assert _right(item, mutant) == 0, mutant

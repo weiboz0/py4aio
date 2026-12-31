@@ -427,3 +427,19 @@ def test_the_two_runtime_run_has_the_tryits(book: TryItBook) -> None:
     assert centre["cwd"] == f"{UNIT}/lessons" and items[KEYS["t-rank"] + "#cases"]["cwd"] == UNIT
     names = [program["name"] for program in centre["programs"]]
     assert "independent 1: a tester" in names and "mistake 1: not centred" in names
+
+
+def test_plain_python_hands_in_no_numpy_number(book: TryItBook) -> None:
+    """Without packages nothing can be a number of NumPy's, so that change is tried only where one can."""
+    book.find("t-centre-code")["source"] = "price = 4.0\n\n# YOUR CODE HERE\ndouble = ..."
+    book.find("s2")["source"] = "price = 4.0\n\ndouble = price * 2"
+    book.entries["t-centre"] |= {
+        "answers": [{"what": "double", "place": "part", "observe": "double", "under": "substituted"}],
+        "sets": [{"price": f"{one}.5"} for one in range(1, 11)]}
+    book.write()
+    out = book.tmp / "jobs.json"
+    _items, _programs, errors = case_runs.write_jobs(
+        book.repo, BOOK, out, jobs=1, tests=book.tmp / "tests", runs=site_runnable.RUNS)
+    assert errors == []
+    tried = {item["key"]: {one["name"] for one in item["programs"]} for item in json.loads(out.read_text())["items"]}
+    assert "numbers" not in tried[KEYS["t-centre"] + "#cases"] and "numbers" in tried[KEYS["t-rank"] + "#cases"]

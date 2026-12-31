@@ -13,6 +13,8 @@ harness, and passes an item only when every verdict is the same there:
   bans and its required answers, and must pass everything;
 - **lists**: the reference with every array among its answers as a nested list, at the end of the
   program and in what its functions return;
+- **numbers**: the reference with every plain number and truth value as NumPy's own, which is what a student
+  who forgets `int(...)` hands in: where a type is asked for, the words of the complaint are compared;
 - **value mutants** (`parity_audit.MUTANTS`): the reference with every answer replaced by that wrong
   value. One program holds all of an item's answers, so a mutant is tried on every answer, and not on
   one answer at a time as `cases-check` does;
@@ -67,18 +69,32 @@ __aio__ = __aio_module__()
 '''
 
 
+def as_numpy(value: Any) -> Any:
+    """`value` with every plain number and truth value in it as NumPy's own."""
+    import numpy as np
+
+    if type(value) in (int, float, bool):
+        return np.asarray(value)[()]
+    if type(value) in (list, tuple):
+        return type(value)(as_numpy(item) for item in value)
+    if type(value) is dict:
+        return {key: as_numpy(item) for key, item in value.items()}
+    return value
+
+
 def _helpers() -> str:
     """The wrong values and the lists of `cases.py`, as source that a program can carry."""
     source = "\n\n".join(_LIBRARY.sub("", inspect.getsource(item)) for item in (
         cc.same_value, cc._as_array, cc._kind, cc._signature, cc.same_type, cc.as_lists, cc._NoMutant,
-        cc.mutate, cc._tried, cc._Outermost, cc._wrong))
+        cc.mutate, cc._tried, cc._Outermost, cc._wrong, as_numpy))
     return _CHANGE.format(helpers="\n".join(f"    {line}" if line else "" for line in source.split("\n")))
 
 
 def changed_program(reference: str, results: list[str], functions: list[str], change: str) -> str:
-    """`reference` with every result and function result changed at its end: `lists`, or a mutant's name."""
-    value = "__aio__['as_lists'](value)" if change == "lists" else (
-        f"__aio__['_wrong'](value, {change!r}, first)")
+    """`reference` with every result and function result changed at its end: `lists`, `numbers`, or a mutant's
+    name."""
+    value = {"lists": "__aio__['as_lists'](value)", "numbers": "__aio__['as_numpy'](value)"}.get(
+        change, f"__aio__['_wrong'](value, {change!r}, first)")
     lines = [f"{reference}\n{_helpers()}", "def __aio_change__(_name, value, first=()):",
              f"    return {value}", ""]
     if change != "first-argument":  # only a function has one
@@ -89,21 +105,22 @@ def changed_program(reference: str, results: list[str], functions: list[str], ch
 
 @dataclass
 class RunsTask(site_cases.DigestTask):
-    """`DigestTask` with the hashes that the exporter made."""
+    """`DigestTask` with the hashes that the exporter made and the packages of the item's Python."""
 
     hashes: list[str] = field(default_factory=list)
+    packages: list[str] = field(default_factory=list)
 
 
 def _verdicts(cased: site_cases.Cased, submission: cp.Submission, right: dict[tuple[int, int], str],
               finishes: bool = True) -> list[list[str]]:
-    """Per case: its status, and whether its value is the right one, in CPython."""
+    """Per case: its status, whether its value is the right one, and what the student is told, in CPython."""
     hooks = cc._Watch()
     session = cp.Session(submission, hooks)
     found = {}
     for case in cased.cases:
         for outcome in session.case(case):
             same = outcome.status == "value" and outcome.text == right[case.set, outcome.index]
-            found[case.set, outcome.index] = [outcome.status, "right" if same else "wrong"]
+            found[case.set, outcome.index] = [outcome.status, "right" if same else "wrong", outcome.detail]
     if finishes and hooks.failed:  # a change that did not happen would agree everywhere
         raise RuntimeError("the program does not finish")
     return [found[set_, part] for _number, set_, part in cased.numbered]
@@ -125,7 +142,8 @@ def _programs(task: RunsTask, folder: str) -> dict[str, Any] | str:
         functions = check.functions(check.runs[cased.cases[0].set])
         sources = [("reference", check.reference)]
         sources += [(change, changed_program(check.reference, check.results(), functions, change))
-                    for change in ("lists", *audit.MUTANTS)]
+                    for change in ("lists", "numbers", *audit.MUTANTS)
+                    if change != "numbers" or task.packages]  # each of the packages brings numpy
         for number, (what, old, new) in enumerate(task.mistakes, 1):
             if check.reference.count(old) != 1:
                 return f"{task.item}: run cases-check: the mistake {what!r} does not apply"
@@ -133,7 +151,7 @@ def _programs(task: RunsTask, folder: str) -> dict[str, Any] | str:
         programs = [{"name": name, "own": False, "code": source,
                      "verdicts": _verdicts(cased, cp.Submission("", source), right,
                                            not name.startswith("mistake"))} for name, source in sources]
-        everything = [["value", "right"]] * len(cased.numbered)
+        everything = [["value", "right", ""]] * len(cased.numbered)
         if programs[0]["verdicts"] != everything:
             return f"{task.item}: its reference gives another value when it runs again"
         for number, (whose, source) in enumerate(task.independent, 1):
@@ -171,7 +189,7 @@ def write_jobs(repo_root: Path, book: str, out: Path, *, jobs: int | None = None
             cased.id, cased.set_, cased.row, cased.entry, str(cased.statement), str(cased.solution),
             str(cased.book), cc.read_mistakes(tests / cc.MISTAKES / file).get(cased.id, []),
             cc.read_independent(tests / cc.INDEPENDENT / file).get(cased.id, []), cased.cells, key=key,
-            hashes=facts["cases"]))
+            hashes=facts["cases"], packages=facts["packages"]))
         folder_name = cased.statement.parent.relative_to(exporter.root).as_posix()
         names = exporter.runnable.files(exporter.rel(unit_dir(exporter.root, unit)))
         items.append({"key": key + site_runnable.CASES, "salt": key, "packages": facts["packages"], "cwd": folder_name,
