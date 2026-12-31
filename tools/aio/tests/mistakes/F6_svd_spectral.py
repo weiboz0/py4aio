@@ -1,4 +1,15 @@
-"""Mistakes that students make in F6; read by `cases-check`, never run."""
+"""Mistakes that students make in F6; read by `cases-check`, never run.
+
+Counts, chosen ranks, shapes and truth values of Sets B and C are checklist lines (design 019 D5), so no
+part can see a mistake in them, and none is listed here:
+
+- p10, p13: the thin and the full form confused (the later lines then stop); p10, p18, p19, p21: an order test
+  the wrong way round.
+- p14: `raw_gap` taken after the sign fix.
+- p17: the zero eigenvalues counted, or `k90` one too small.
+- p18: `r_star` one too large, and the three storage counts.
+- p25: the nonzero eigenvalues counted, or the rank read from the shape of `W`.
+"""
 
 MISTAKES = {
     "F6-p07": [
@@ -22,10 +33,8 @@ MISTAKES = {
         ("the atoms use the rows of Q", "atoms.sum(axis=2)", "atoms.sum(axis=0)"),
     ],
     "F6-p10": [
-        ("the full form is used", "full_matrices=False", "full_matrices=True"),
         ("Vt is transposed once too often", "U @ np.diag(s) @ Vt - W", "U @ np.diag(s) @ Vt.T - W"),
         ("the rows of the thin U are tested, not its columns", "U.T @ U - np.eye(4)", "U @ U.T - np.eye(7)"),
-        ("ascending order is tested", "np.diff(s) <= 0", "np.diff(s) >= 0"),
     ],
     "F6-p11": [
         ("the values keep eigh's ascending order", "lam_asc[::-1]", "lam_asc"),
@@ -44,12 +53,9 @@ MISTAKES = {
         ("the singular values are not squared", "s_full**2", "s_full"),
         ("the zeros go in front", "[s_full**2, np.zeros(4)]", "[np.zeros(4), s_full**2]"),
         ("the values keep eigh's ascending order", "lam_asc[::-1]", "lam_asc"),
-        ("the two forms change places", "np.linalg.svd(W, full_matrices=True)", "np.linalg.svd(W, full_matrices=False)"),
         ("the bottom columns make the projector", "Q_asc[:, ::-1]", "Q_asc"),
     ],
     "F6-p14": [
-        ("the raw gap is taken after the sign fix", "np.abs(vecs_e - vecs_h).max()",
-         "np.abs(signfix(vecs_e) - signfix(vecs_h)).max()"),
         ("the first entry sets the sign", "np.abs(Q).argmax(axis=0)", "0"),
         ("the largest entry is found without its absolute value", "np.abs(Q).argmax(axis=0)", "Q.argmax(axis=0)"),
         ("the rows are fixed, not the columns", "Q * signs", "Q * signs[:, None]"),
@@ -57,8 +63,6 @@ MISTAKES = {
         ("only one route is sign-fixed", "signfix(vecs_e) - signfix(vecs_h)", "signfix(vecs_e) - vecs_h"),
     ],
     "F6-p17": [
-        ("the zero eigenvalues are counted", "np.abs(lam_desc) > 1e-10", "np.abs(lam_desc) <= 1e-10"),
-        ("the position is reported, not the count", "int(np.argmax(qualifies)) + 1", "int(np.argmax(qualifies))"),
         ("the values keep eigh's ascending order", "lam_asc[::-1]", "lam_asc"),
         ("the columns are not reordered with the values", "vecs_asc[:, ::-1]", "vecs_asc"),
         ("the shares are of the squares", "lam_desc / lam_desc.sum()", "lam_desc**2 / (lam_desc**2).sum()"),
@@ -66,18 +70,12 @@ MISTAKES = {
         ("the entries of W are not squared", "(W * W).sum()", "np.abs(W).sum()"),
     ],
     "F6-p18": [
-        ("the rank is one too large", "int(np.argmax(qualifies))", "int(np.argmax(qualifies)) + 1"),
-        ("the singular values are not stored", "(40 + 12 + 1)", "(40 + 12)"),
-        ("the full table is counted by its sides", "floats_full = 40 * 12", "floats_full = 40 + 12"),
-        ("the difference has the wrong sign", "floats_full - floats_rstar", "floats_rstar - floats_full"),
         ("the root is missing", "np.sqrt((s[r:]**2).sum())", "(s[r:]**2).sum()"),
         ("the error is not divided by the norm of W", "np.sqrt((s[r:]**2).sum()) / fro", "np.sqrt((s[r:]**2).sum())"),
         ("the tail starts one value too late", "(s[r:]**2)", "(s[r + 1:]**2)"),
         ("the direct error is not divided by the norm of W", "np.linalg.norm(W - W3) / fro", "np.linalg.norm(W - W3)"),
-        ("ascending order is tested", "np.diff(s) <= 0", "np.diff(s) >= 0"),
     ],
     "F6-p19": [
-        ("ascending order is tested", "np.diff(s) <= 0", "np.diff(s) >= 0"),
         ("the largest singular value is reported", "min_sigma = s.min()", "min_sigma = s.max()"),
         ("the smallest entry of W is reported", "min_sigma = s.min()", "min_sigma = W.min()"),
         ("the smallest eigenvalue of the Gram matrix is reported", "min_sigma = s.min()", "min_sigma = (s**2).min()"),
@@ -110,9 +108,6 @@ MISTAKES = {
         ("two eigen-directions are expected", "n_real_eigvecs = 0", "n_real_eigvecs = 2"),
     ],
     "F6-p25": [
-        ("the nonzero eigenvalues are counted", "np.isclose(lam_desc, 0.0, atol=1e-9, rtol=0).sum()",
-         "(~np.isclose(lam_desc, 0.0, atol=1e-9, rtol=0)).sum()"),
-        ("the rank is taken from the columns of W", "lam_desc.size - observed_zero_count", "W.shape[1]"),
         ("the columns are multiplied, not the rows", "(W[:, None, :] * W[None, :, :]).sum(axis=2)",
          "(W[:, :, None] * W[:, None, :]).sum(axis=0)"),
         ("the Gram matrix of an entrywise absolute product", "(W[:, None, :] * W[None, :, :])",
