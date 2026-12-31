@@ -100,6 +100,28 @@ Fresh Opus subagents write statements from the audit's `task` lines and the less
 
 ## Content Review
 
+### Site part (Phase D), at py4kids `85d3e491`
+
+- [opus] (Opus 5.6) APPROVE WITH NITS.
+- [codex] (gpt-6.1-terra) REJECT.
+
+Findings, all from this round; the fixes are at py4aio `88ec75a` and py4kids `ac8e1fb9`, `ed9eb136`:
+
+1. [opus] [FIXED] F1's matplotlib Try-it shipped the kind of plot of each data set in a compared literal.
+   Its legend part is now a value: each name with the data of its own plot, so it also differs from set to set.
+   None of the other 20 programs has this shape, and `cases-check` now refuses an `observe` that tests for equality with a literal that the statement does not show.
+2. [opus] [FIXED] C7's page said at its top that a browser cannot run its code, above a Try-it that runs.
+   A Try-it that runs now makes the page a mixed one: the line stands under each block that it is about.
+3. [opus] [FIXED] The docstring of `tools/aio/tryits.py` said that a short answer has no aliases.
+4. [codex] [FIXED] A tuple was right without its spaces only when the author had written them.
+   Now either way of writing is the same answer (`tryits.site_format`).
+5. [codex] [FIXED] The leak check of a short answer took its allowance from the title and the hint themselves.
+   A title or hint that holds the answer, however it is spaced, now fails in `cases-check` and again in the export.
+   A statement may hold it only with a reviewed reason under `discloses`. No pilot needs one.
+6. [codex] [FIXED] Whole numbers under 100 in a Try-it's sets were exempt from the leak check without a word.
+   The exemption is gone for Try-its. It hid 8 values in 6 of the 21 programs, all coincidences, and each has its reason in `cases.yaml`.
+   Practice items keep it, since their own check asks about such numbers (`same_number`).
+
 ## Post-Execution Report
 
 ## Rulings during implementation (for the content gate)
