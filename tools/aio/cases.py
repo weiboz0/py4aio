@@ -83,7 +83,8 @@ Sets B and C also:
   every array, table or list that the statement gives. Values are compared, so a copy counts. An item
   whose substituted parts are all predicates is exempt;
 - no field holds anything that is in the solution and not in the statement (`find_leaks`). A whole
-  number under 100 in `sets` is data, or a seed, and is let through.
+  number under 100 in `sets` is data, or a seed, and is let through; it is a warning when it equals a
+  named answer of the printed problem.
 
 Three WARNINGs never fail: two results of an item, or two entries of a returned tuple or dict, that are
 equal in some set, because a program that swaps them would pass there; and a `checklist` answer that
@@ -636,6 +637,7 @@ class ItemCheck:
         self.solution = audit.read_cells(Path(task.solution))
         self.result = Result(task.item, parts=len(self.parts))
         self.outcomes: dict[tuple[int, int], cp.Outcome] = {}
+        self.small: list[tuple[str, float]] = []  # whole numbers in the sets that only the solution has
 
     def fail(self, text: str) -> None:
         if text not in self.result.errors:
@@ -666,6 +668,7 @@ class ItemCheck:
             self.static()
             self.forward()
         if not self.result.errors:  # the rest needs a sound reference
+            self.small_answers()
             self.values()
             self.again()
             self.inputs()
@@ -684,6 +687,7 @@ class ItemCheck:
             for where, text in entry_texts(self.entry):
                 for found in audit.find_leaks(text, evidence):
                     if where.startswith("set ") and _is_small_datum(found):
+                        self.small.append((where, float(found.partition(" ")[2])))
                         continue
                     self.fail(f"leak in {where}: {found} is in the solution and not in the statement")
             for error in direction_errors(self.entry, set(self.results())):
@@ -772,6 +776,18 @@ class ItemCheck:
                     continue
                 if not holds:
                     self.fail(f"set {case.set} breaks a `require`: {text}")
+
+    def printed_answers(self) -> dict[str, Any]:
+        """The named answers of the printed problem, by name."""
+        space = self.main.start(cp.Case(cp.PRINTED_SET, ())).namespace
+        return {name: space[name] for name in self.results() if name in space}
+
+    def small_answers(self) -> None:
+        for where, number in self.small:
+            for name, value in self.printed_answers().items():
+                if (cp._scalar(value) or ("",))[0] == "number" and value == number:
+                    self.result.warnings.append(f"{where}: a number that is in the solution and not in the "
+                                                f"statement equals the answer `{name}`; choose another")
 
     # values
 

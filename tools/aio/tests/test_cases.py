@@ -855,3 +855,17 @@ def test_a_first_argument_of_another_type_is_no_mutant() -> None:
     assert cc._wrong(right, "first-argument", (np.array([3, 4]),)) is right
     other = np.array([3.0, 4.0])
     assert cc._wrong(right, "first-argument", (other,)) is other
+
+
+def test_a_small_number_that_equals_an_answer_is_a_warning(book: Book) -> None:
+    solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)", "gaps = np.abs(a - b)\nchosen = 37 + 0")
+    item = book.items["F1-p01"]
+    item["row"]["names"] = [*item["row"]["names"], "chosen"]
+    item["entry"]["sets"][0]["limit"] = "37"
+    book.items = {"F1-p01": item}
+    report = book.check()
+    said = [text for text in report.warnings if "equals the answer" in text]
+    assert report.errors == [] and len(said) == 1
+    assert "set 2, limit" in said[0] and "`chosen`" in said[0] and "37" not in said[0]
+    item["entry"]["sets"][0]["limit"] = "38"  # in no solution
+    assert not any("equals the answer" in text for text in book.check().warnings)
