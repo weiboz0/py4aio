@@ -742,10 +742,10 @@ units:
       strict: int}
     - {what: whether the two rulers pick the same closest point here, place: checklist}
     - {what: 'part (c) uses a single broadcasting expression of each kind, with no `for`, `while` or comprehension
-        (the ban does not cover part (b), so it has no scope to scan)', place: checklist}
+        (the ban does not cover part (b))', place: checklist}
     - {what: both distances of part (a) are worked out by hand, place: checklist}
     reviewed: 29fadb10b83c8aaf
-    review_digest: 1b2e540fe232f5b9
+    review_digest: 5d6ae5b7f00c9235
   - id: F2-p03
     fingerprint: 7e5b2665362d6789
     kind: code
@@ -2049,10 +2049,9 @@ units:
     - {what: (c) the effective number of independent channels, place: checklist}
     - {what: (c) the wiring fault that each suspect pair suggests, place: checklist}
     - {what: (c) why high cosine rather than high covariance is the right detector, place: checklist}
-    - {what: '`Gc` keeps the p07 bans and has no transpose-style call (they cover part (a) only, so they have no
-        scope to scan)', place: checklist}
+    - {what: '`Gc` keeps the p07 bans and has no transpose-style call (they cover part (a) only)', place: checklist}
     reviewed: bfdb7af3922c217f
-    review_digest: 47dbff84acb9c263
+    review_digest: 7eb0ee6e2f548479
   - id: F4-p17
     fingerprint: b17a268a79d7482b
     kind: code
@@ -2433,9 +2432,9 @@ units:
     - {what: inside_2sd, place: checklist, presence: {name: inside_2sd, kind: number}}
     - {what: the 30-bin histogram of `z` with a title and axis labels, place: checklist}
     - {what: one sentence comparing both fractions with the Gaussian facts, place: checklist}
-    - {what: 'no loop to create `sums` (the ban covers one step only, so it has no scope to scan)', place: checklist}
+    - {what: no loop to create `sums` (the ban covers one step only), place: checklist}
     reviewed: 152dc719df27f488
-    review_digest: 3675371021f24919
+    review_digest: 38c1044e197ab865
   - id: F5-p10
     fingerprint: afc2dcf918f0af30
     kind: code
@@ -2526,8 +2525,7 @@ units:
     - {what: var_gap, place: part, observe: abs(var_gap - abs(var_T - sim_var_T)) < 1e-9, under: printed, predicate: true,
       scalar: true}
     - {what: (d) one sentence on whether (c) confirms (b), place: checklist}
-    - {what: 'no `np.var` or `np.average` in (a) and no loop in (c) (each ban covers one part only, so it has no
-        scope to scan)', place: checklist}
+    - {what: no `np.var` or `np.average` in (a) and no loop in (c) (each ban covers one part only), place: checklist}
     - {what: '(a) and (b) use the tables and the two rules, and no simulation', place: checklist}
     - {what: '(c) the parcels come from one `(50_000, 900)` array, looked up with `rng.integers` in a table that
         matches `probs`', place: checklist}
@@ -2537,7 +2535,7 @@ units:
       The probabilities, the minutes and the simulations stay. No substituted answer of parts (a) and (b) is a whole
       number.
     reviewed: a074f60c9dd0df6e
-    review_digest: dbf6db670e8f978d
+    review_digest: 35710cb795ec928d
   - id: F5-p14
     fingerprint: b1086cb9f0375de8
     kind: code
@@ -2563,10 +2561,9 @@ units:
     - {what: frac_inside, place: self}
     - {what: (c) whether the Gaussian approximation held, place: self}
     - {what: (c) why a sum of many independent pieces should look Gaussian, place: self}
-    - {what: 'no `np.var` in (a) and no loop in (c) (each ban covers one part only, so it has no scope to scan)',
-      place: self}
+    - {what: no `np.var` in (a) and no loop in (c) (each ban covers one part only), place: self}
     reviewed: b1086cb9f0375de8
-    review_digest: dedc2e42566bcd7c
+    review_digest: 7f2f576da8fe7ef4
   - id: F5-p15
     fingerprint: c99b627d416304cf
     kind: code
@@ -2585,11 +2582,11 @@ units:
     - {what: '`sd_avg` and `sim_sd`, which must agree', place: self}
     - {what: (c) how much the spread actually shrinks, place: self}
     - {what: (c) what it would take to shrink it fourfold, place: self}
-    - {what: 'no loop in (b) (the ban covers one part only, so it has no scope to scan)', place: self}
+    - {what: no loop in (b) (the ban covers one part only), place: self}
     - {what: '`sd_avg` is worked out from the rules, and `sim_sd` is measured on the seeded simulated averages',
       place: self}
     reviewed: c99b627d416304cf
-    review_digest: 1aed18e20841fc35
+    review_digest: 77e9c640c60ba827
   - id: F5-p16
     fingerprint: e77fdbeb8e259861
     kind: code
@@ -2650,10 +2647,10 @@ units:
     - {what: (d) both variances computed by hand, place: self}
     - {what: '`var_equal` and `sim_var_equal`, which must agree', place: self}
     - {what: '`var_skewed` and `sim_var_skewed`, which must agree', place: self}
-    - {what: 'no loop in the simulation (the ban covers one step only, so it has no scope to scan)', place: self}
+    - {what: no loop in the simulation (the ban covers one step only), place: self}
     - {what: '`sim_var_equal` and `sim_var_skewed` are measured on the seeded draws, not typed in', place: self}
     reviewed: 59b0dc6c04760138
-    review_digest: 0cc1c279a19a34e5
+    review_digest: 9e1b6543c44d2202
   - id: F5-p18
     fingerprint: 22e0e8cef6f3f93f
     kind: code
@@ -2689,10 +2686,9 @@ units:
     - {what: '(d) the general principle: what covariance measures that variance cannot', place: checklist}
     - {what: (d) the prediction made without running, place: checklist}
     - {what: cov_same_perm, place: checklist, presence: {name: cov_same_perm, kind: number}}
-    - {what: 'a definition-based covariance, with no `np.cov` and no loop (the ban covers (a) only, so it has no
-        scope to scan)', place: checklist}
+    - {what: 'a definition-based covariance, with no `np.cov` and no loop (the ban covers (a) only)', place: checklist}
     reviewed: 22e0e8cef6f3f93f
-    review_digest: 4ca95d65041f9691
+    review_digest: b20d4ec088631c29
     vary: [rng]
     sets: 4
     note: The statement asks for code that draws from the given `rng`, so a case may give it another seed. It fixes
