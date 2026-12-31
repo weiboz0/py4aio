@@ -1124,9 +1124,11 @@ class AioSiteExporter:
         }
         answer = self._worked_answer(tryit)
         if answer is not None:
-            given = (tryit.entry or {})["answer_format"]
-            item["check"] = {"kind": "answer", "hash": answer_hash(key, answer, case=given["case"]),
-                             "answer_format": dict(given), "turtle": False, "confirmed": False}
+            given = dict((tryit.entry or {})["answer_format"])
+            if ", " in answer:  # `(90,5)` is right too; the hint already says that it is a tuple
+                given["aliases"] = {", ": ","}
+            item["check"] = {"kind": "answer", "answer_format": given, "turtle": False, "confirmed": False,
+                             "hash": answer_hash(key, answer, case=given["case"], aliases=given.get("aliases"))}
         else:
             self._program_tryit(item, tryit, row, unit)
         self.report["tryits"][key] = item["check"]["kind"]

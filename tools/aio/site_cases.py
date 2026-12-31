@@ -83,7 +83,10 @@ class Cased:
         return [(number, *pair) for number, pair in enumerate(pairs, 1)]
 
     def checklist(self) -> list[str]:
-        """The answers that the student ticks, and the standard line about the problem's rules."""
+        """The answers that the student ticks, and the standard line about the problem's rules. A Try-it has
+        neither: it is right or wrong, and its rules are what its cases and its bans can see."""
+        if self.cells is not None:
+            return []
         lines = [_NAME.sub(r"`\1` is right", answer["what"]) for answer in self.row["answers"]
                  if answer["place"] == "checklist"]
         shown = "\n".join(cell.source for cell in self.statement_cells)
