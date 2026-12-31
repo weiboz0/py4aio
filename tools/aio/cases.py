@@ -758,12 +758,15 @@ class ItemCheck:
                           f"{outcome.detail}".rstrip())
             elif self.parts[index].get("predicate") and outcome.text != "True":
                 self.fail(f"{where}: a predicate must be True on the reference")
-        for case in self.cases:
-            for text in self.entry.get("require", []):
-                if case.set == cp.PRINTED_SET and self.row["form"] == "expression":
-                    continue
+        conditions = self.entry.get("require", [])
+        checked = [case for case in self.cases if case.set != cp.PRINTED_SET]
+        if conditions and self.row["form"] == "program":
+            checked.insert(0, cp.Case(cp.PRINTED_SET, ()))  # though nothing may be scored there
+        for case in checked:
+            for text in conditions:
                 try:
-                    holds = bool(eval(text.strip(), self.main.scope(self.runs[case.set], case)))
+                    holds = bool(eval(text.strip(), self.main.scope(self.main.start(case) if (
+                        case.set == cp.PRINTED_SET) else self.runs[case.set], case)))
                 except Exception as exc:  # noqa: BLE001 - an author's expression may raise anything
                     self.fail(f"set {case.set}: `require` raises {cp._plain_message(exc)}: {text}")
                     continue

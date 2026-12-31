@@ -839,3 +839,11 @@ def test_a_constrained_part_does_not_hide_another_from_the_list_variant(book: Bo
                for text in errors)
     row["answers"][-1]["observe"] = "np.mean(gaps) + gaps[0]"
     assert book.errors("F1-p01") == []
+
+
+def test_require_holds_on_the_printed_inputs_without_a_printed_part(book: Book) -> None:
+    item = book.items["F1-p01"]
+    item["row"]["answers"] = [part for part in item["row"]["answers"] if part.get("under") != "printed"]
+    assert book.errors("F1-p01") == []
+    item["entry"]["require"] = ["len(a) < 9"]  # the printed `a` has nine numbers
+    assert book.errors("F1-p01") == ["set 1 breaks a `require`: len(a) < 9"]
