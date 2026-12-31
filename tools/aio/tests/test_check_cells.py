@@ -20,6 +20,7 @@ import pytest
 import yaml
 
 from tools.aio import parity_audit as pa
+from tools.aio.books import load_book_catalog
 
 ROOT = Path(__file__).resolve().parents[3]
 # The check cells before their correction: at the parent of 03b6db8 for the first eleven problems, at
@@ -159,7 +160,7 @@ def split_checks(cells: list[pa.Cell]) -> tuple[list[pa.Cell], list[str]]:
 def practice(book: str) -> dict[str, tuple[str, Path, Path]]:
     """Each practice item's set, statement and solution."""
     return {row["id"]: (row["set"], manifest.parent / row["path"], manifest.parent / row["solution_path"])
-            for manifest in sorted((ROOT / book / "units").glob("*/manifest.yaml"))
+            for manifest in sorted((load_book_catalog(ROOT).by_id(book).root / "units").glob("*/manifest.yaml"))
             for row in yaml.safe_load(manifest.read_text(encoding="utf-8")).get("practice", [])}
 
 
