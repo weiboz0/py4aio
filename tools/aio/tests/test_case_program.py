@@ -958,3 +958,38 @@ def test_a_class_that_guards_its_attributes_can_be_isolated() -> None:
 ])
 def test_where_a_binding_begins(editor: str, hit: bool) -> None:
     assert bool(banned(editor, "np.dot")) == hit
+
+
+# --- the second code review ------------------------------------------------------------------------
+
+
+def test_what_a_closure_holds_is_isolated() -> None:
+    editor = ("X = [1]\ndef make(log, start):\n    count = start\n    def step(more=[1]):\n        nonlocal count\n"
+              "        count += 1\n        log.append(count)\n        more.append(count)\n"
+              "        return count + len(log) + len(more)\n    return step\n"
+              "step = make(X, 0)\n"
+              "def logged(function):\n    def inner():\n        return function()\n    return inner\n"
+              "twice = logged(make([], 5))\n"
+              "class Box:\n    def push(self, kept=[1]):\n        kept.append(1)\n        return len(kept)\n"
+              "def alias():\n    step()\n    return len(X)\n")
+    alone = {text: one(editor, text).text for text in ("step()", "twice()", "Box().push()", "alias()", "X")}
+    assert alone == {"step()": "5", "twice()": "9", "Box().push()": "2", "alias()": "2", "X": "number[1] [1]"}
+    parts = [*alone, *(f"{text} + 0" for text in alone if text != "X"), *alone]
+    found = grade(submission(editor), printed(*parts))
+    assert [found[1, index].text for index in range(len(parts))] == [
+        alone[text.removesuffix(" + 0")] for text in parts]
+
+
+@pytest.mark.parametrize(("first", "second", "text", "calls"), [
+    ("(g(), f())", "f()", "1", 2), ("f()", "(g(), f())[1]", "2", 2), ("f()", "f() + 0", "1", 1),
+    ("f()", "(box.set(), f())[1]", "7", 2), ("f()", "np.asarray(f()) + 0", "1", 1),
+    ("f()", "sum(map(f, ()))", "0", 1), ("f()", "(lambda call: f())(g)", "1", 2),
+])
+def test_only_a_parts_single_student_call_is_shared(first: str, second: str, text: str, calls: int) -> None:
+    """`g` and `box.set` change what `f` reads, so `f()` after them is another call."""
+    editor = ("state = [1]\ndef g():\n    state[0] = 2\ndef f():\n    note(state[0])\n    return state[0]\n"
+              "class Box:\n    def set(self):\n        state[0] = 7\nbox = Box()\n")
+    hooks = Noting()
+    found = grade(submission(editor, NP), printed(first, second), hooks=hooks)
+    assert found[1, 1].text == text
+    assert len(hooks.notes) == calls

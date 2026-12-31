@@ -133,14 +133,15 @@ globals and grade it again. `scope` gives the names that a part of a case sees. 
 - Each part is evaluated in a scope of its own over the student's globals: `arguments` in order, then
   `setup`, then `observe`. A name bound there never reaches the student's code. Arguments are built
   again for each part. A part runs on copies of the program's data (globals, default arguments,
-  attributes of the student's functions and classes), and everything is put back after it, so code that
+  closures, attributes of the student's functions and classes), and everything is put back after it, so code that
   changes its data cannot spoil a later part. Names for one object stay one object, and an array and
   its views stay one memory.
 - **Shared calls.** The same call of a student's function in several parts of one set is made once,
   and each part gets a copy of the result. Calls are the same when their text, the values that they read
-  and the case's arguments and `setup` are. A part calls for itself when it is `fresh`, when it makes
-  that call twice, or when it also reads one of the call's arguments: it may be testing that the
-  function left it alone.
+  and the case's arguments and `setup` are. Only a part whose expression uses the student's code
+  once takes part: in `(g(), f())`, `g` may change what `f` reads. A part also calls for itself when it
+  is `fresh`, or when it reads one of the call's arguments again: it may be testing that the function
+  left it alone.
 - `raises: ValueError` observes the exception's class name; a subclass counts as the class.
 
 **An outcome** is `{index, status, text, detail}`:
@@ -1848,6 +1849,10 @@ class _Calls(ast.NodeTransformer):
         self.root, self.namespace, self.own, self.fresh = root, namespace, own, fresh
         self.inner = _bound_within(root)
         self.loads = Counter(node.id for node in ast.walk(root) if isinstance(node, ast.Name))
+        # Another use of the student's code, or of an object of its classes, may change what a call reads.
+        classes = tuple(value for name in own if isinstance(value := namespace.get(name), type))
+        self.others = sum(count for name, count in self.loads.items()
+                          if name in own or isinstance(namespace.get(name), classes)) > 1
 
     def identity(self, call: str, names: list[str]) -> str | None:
         """A call with the values that it reads; None when they cannot be told apart."""
@@ -1874,12 +1879,10 @@ class _Calls(ast.NodeTransformer):
             return self.generic_visit(node)
         key: str | None = ast.dump(node)
         used = Counter(item.id for item in ast.walk(node) if isinstance(item, ast.Name))
-        repeated = sum(isinstance(item, ast.Call) and ast.dump(item) == key
-                       for item in ast.walk(self.root)) > 1
         read_again = any(self.loads[name] > count and not callable(self.namespace.get(name))
                          and not isinstance(self.namespace.get(name), types.ModuleType)
                          for name, count in used.items())
-        if self.fresh or repeated or read_again or set(used) & self.inner:
+        if self.fresh or self.others or read_again or set(used) & self.inner:
             key = None
         else:
             key = self.identity(key, sorted(used))
@@ -2137,22 +2140,39 @@ def _isolated(run: Run) -> Iterator[None]:
     space, memo = run.namespace, {}
     before = dict(space)
     kept: list[tuple[Any, str, Any]] = []
+
+    def swap(owner: Any, key: str, value: Any) -> None:
+        with contextlib.suppress(AttributeError, TypeError):  # a member of an Enum
+            setattr(owner, key, _copied(value, memo))
+            kept.append((owner, key, value))
+
     try:
         space.update(_copies(space, memo))
-        for name in run.own:
-            owner = space.get(name)
-            if isinstance(owner, types.FunctionType):
-                state = {"__defaults__": owner.__defaults__, "__kwdefaults__": owner.__kwdefaults__}
-                state |= owner.__dict__
-            elif isinstance(owner, type):
-                state = {key: value for key, value in vars(owner).items() if not key.startswith("__")
-                         and not callable(value) and not hasattr(value, "__get__")}
-            else:
+        waiting = [space[name] for name in run.own if name in space]
+        seen: set[int] = set()
+        while waiting:
+            owner = waiting.pop()
+            owner = getattr(owner, "__func__", owner)  # a static or class method
+            if id(owner) in seen:
                 continue
-            for key, value in state.items():
-                with contextlib.suppress(AttributeError, TypeError):  # a member of an Enum
-                    setattr(owner, key, _copied(value, memo))
-                    kept.append((owner, key, value))
+            seen.add(id(owner))
+            if isinstance(owner, types.FunctionType):
+                for key in ("__defaults__", "__kwdefaults__"):
+                    swap(owner, key, getattr(owner, key))
+                for key, value in list(owner.__dict__.items()):
+                    swap(owner, key, value)
+                for cell in owner.__closure__ or ():
+                    with contextlib.suppress(ValueError):  # a cell that is still empty
+                        waiting.append(cell.cell_contents)
+                        swap(cell, "cell_contents", cell.cell_contents)
+            elif isinstance(owner, type) and owner.__module__ == before.get("__name__"):
+                for key, value in list(vars(owner).items()):
+                    if callable(getattr(value, "__func__", value)):
+                        waiting.append(value)
+                    elif isinstance(value, property):
+                        waiting += [value.fget, value.fset]
+                    elif not key.startswith("__") and not hasattr(value, "__get__"):
+                        swap(owner, key, value)
         yield
     finally:
         space.clear()
