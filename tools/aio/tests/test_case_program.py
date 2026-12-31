@@ -1176,3 +1176,36 @@ def test_values_put_back_are_seen_in_tables_and_pairs_and_not_guessed_at() -> No
     assert grade(submission("x = 1\n", given), {**case, "replace": [same]})[2, 0].text == "1"
     made = {"target": "v", "expected": "[n, 2]", "source": "[n, 9]"}
     assert grade(submission("v[1] = 2\nx = 1\n", "n = 1\nv = [n, 2]\n"), {**case, "replace": [made]})[2, 0].text == "1"
+
+
+_STATE = {
+    "np.seterr(divide='raise')": ("np.divide(1.0, np.zeros(2))", "number[2] [inf, inf]"),
+    "np.mean = None": ("np.mean([1.0, 2.0])", "1.5"),
+    "np.linalg.norm = None": ("np.linalg.norm([3.0, 4.0])", "5"),
+    "np.set_printoptions(precision=1)": ("str(np.array([1.23456]))", '"[1.23456]"'),
+    "pd.set_option('display.precision', 1)": ("pd.get_option('display.precision')", "6"),
+    "builtins.sorted = None": ("sorted([2, 1])", "number[2] [1, 2]"),
+    "warnings.simplefilter('error')": ("len([f for f in warnings.filters if f[0] == 'error' and f[2] is Warning])", "0"),
+    "os.environ['AIO_TEST'] = 'x'": ("os.environ.get('AIO_TEST', 'none')", '"none"'),
+    "sys.setrecursionlimit(500)": ("sys.getrecursionlimit() == 500", "False"),
+}
+
+
+@pytest.mark.parametrize("change", _STATE)
+@pytest.mark.filterwarnings("ignore")
+def test_what_a_part_does_to_the_process_does_not_reach_the_next(change: str) -> None:
+    observe, right = _STATE[change]
+    head = "import builtins, os, sys, warnings\nimport numpy as np\nimport pandas as pd\n"
+    sub = submission(f"{head}def f(x):\n    {change}\n    return x\ndef g():\n    return {observe}\n")
+    parts = [{"index": 0, "observe": "f(1)"}, {"index": 1, "observe": "g()"}]
+    for order in (parts, parts[::-1], parts[1:]):
+        found = {outcome.index: outcome for _set, outcome in cp.evaluate(sub, [{"set": 1, "parts": order}])}
+        assert found[1] == cp.Outcome(1, "value", right)
+
+
+@pytest.mark.filterwarnings("ignore")
+def test_what_the_program_does_stays_for_its_parts_and_ends_with_its_check() -> None:
+    sub = submission("import numpy as np\nnp.seterr(divide='raise')\ndef g():\n    return np.divide(1.0, np.zeros(1))\n")
+    outcomes = grade(sub, printed("g()", "g()"))
+    assert [outcome.status for outcome in outcomes.values()] == ["error", "error"]
+    assert np.geterr()["divide"] != "raise"

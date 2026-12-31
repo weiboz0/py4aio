@@ -188,12 +188,14 @@ import keyword
 import linecache
 import math
 import numbers
+import os
 import pickle
 import random
 import re
 import sys
 import tokenize
 import types
+import warnings
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
@@ -201,6 +203,8 @@ from typing import Any
 
 PRINTED_SET = 1
 GIVEN_FILE = "<given>"
+#: Whose modules a run or a part may change, and get back (`_State`).
+_LIBRARIES = frozenset({"builtins", "math", "random", "numpy", "pandas", "scipy", "sklearn", "matplotlib"})
 #: How deeply code may be nested: the functions that walk a tree take up to five frames for a step.
 MAXIMUM_NESTING = 120
 #: The builtins, less the module's own names such as `__name__`.
@@ -1767,6 +1771,59 @@ class Hooks:
         """Called with each value that is about to be written as n1 text."""
 
 
+class _State:
+    """What code may change in the process: the attributes of the libraries' modules and of the builtins,
+    numpy's error state and print options, pandas' options, the environment, the warning filters and the
+    recursion limit. A module that is loaded later stays loaded, and a patch inside a class stays."""
+
+    def __init__(self) -> None:
+        self.attributes = [
+            (module, dict(vars(module))) for name, module in list(sys.modules.items())
+            if name.partition(".")[0] in _LIBRARIES and name.count(".") <= 1 and isinstance(module, types.ModuleType)]
+        self.environ, self.filters = dict(os.environ), list(warnings.filters)
+        self.limit = sys.getrecursionlimit()
+        numpy = _module("numpy")
+        self.numpy = None if numpy is None else (
+            numpy.geterr(), numpy.geterrcall(), numpy.get_printoptions())
+        self.pandas = _pandas_options()
+
+    def restore(self) -> None:
+        for module, saved in self.attributes:
+            now = vars(module)
+            for name in [name for name in now if name not in saved]:
+                if sys.modules.get(f"{module.__name__}.{name}") is not now[name]:  # no submodule
+                    del now[name]
+            for name, value in saved.items():
+                if name not in now or now[name] is not value:
+                    now[name] = value
+        if dict(os.environ) != self.environ:
+            os.environ.clear()
+            os.environ.update(self.environ)
+        if warnings.filters != self.filters:
+            warnings.filters[:] = self.filters
+            warnings._filters_mutated()
+        if sys.getrecursionlimit() != self.limit:
+            sys.setrecursionlimit(self.limit)
+        if self.numpy is not None:
+            numpy = _module("numpy")
+            errors, call, options = self.numpy
+            numpy.seterr(**errors)
+            numpy.seterrcall(call)
+            if numpy.get_printoptions() != options:
+                numpy.set_printoptions(**options)
+        for name, value in _pandas_options().items():
+            kept = self.pandas.get(name, value)
+            if kept is not value and kept != value:
+                _module("pandas").set_option(name, kept)
+
+
+def _pandas_options() -> dict[str, Any]:
+    config = _module("pandas._config.config")
+    return {} if config is None else {
+        name: config.get_option(name) for name in config._registered_options
+        if name not in config._deprecated_options}
+
+
 class _NotSet(Exception):
     """The student's code gave `...` where a value is needed."""
 
@@ -1785,6 +1842,7 @@ class Run:
     unset: dict[str, str]  # a name with no answer yet: the open name that it waits for
     error: BaseException | None = None
     detail: str = ""
+    state: _State | None = None  # the process as the run left it: each part starts from it
     own: frozenset[str] = frozenset()  # the student's own functions and classes, when the run ended
 
     @property
@@ -1988,6 +2046,7 @@ class Session:
         self.submission = submission
         self.hooks = hooks or Hooks()
         self._printed: Run | None = None
+        self._clean: _State | None = None  # the process before the first run
         self._answers = {name for item in submission.placeholders for name in _names(item.target)}
 
     def problems(self, cases: Iterable[Case], forbid: Iterable[Mapping[str, Any]] = ()) -> list[Problem]:
@@ -2070,6 +2129,9 @@ class Session:
                      run.namespace)
 
         self.hooks.seed(case_set)
+        if self._clean is None:
+            self._clean = _State()
+        self._clean.restore()
         try:
             self.hooks.guard("run", module, program)
         except self.hooks.stops:
@@ -2079,8 +2141,10 @@ class Session:
                 run.error = exc
         except BaseException as exc:  # noqa: BLE001 - whatever a program raises is graded
             run.error = exc
-        self._refuse_restored(run, replace)
         vars(builtins).update(_BUILTINS)  # a program may have put its own in their place
+        run.state = _State()
+        self._clean.restore()
+        self._refuse_restored(run, replace)
         if run.error is not None:
             run.detail = self._stopped(run)
         run.own = _own_names(run.namespace)
@@ -2176,6 +2240,8 @@ class Session:
             code = ast.fix_missing_locations(ast.Expression(body))
             return eval(compile(code, "<observe>", "eval", dont_inherit=True), scope)
 
+        if run.state is not None:
+            run.state.restore()
         self.hooks.seed(case.set)
         try:
             with _isolated(run):
@@ -2193,6 +2259,9 @@ class Session:
                            f"Check could not prepare this part. {_describe(exc.__cause__)}")
         except BaseException as exc:  # noqa: BLE001 - whatever a part raises is its outcome
             return Outcome(part.index, "error", "", _describe(exc))
+        finally:
+            if self._clean is not None:
+                self._clean.restore()
 
     def _written(self, case: Case, part: Part, observe: Callable[[], object]) -> Outcome:
         if part.raises is not None:
