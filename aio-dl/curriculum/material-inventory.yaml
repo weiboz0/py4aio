@@ -1889,7 +1889,7 @@ notebooks:
   - np.swapaxes
 - path: units/B2-019-attention-transformers/lessons/01-query-key-value-and-scaled-dot-product.ipynb
   kind: notebook
-  semantic_sha256: ead19a0f0b77349184bbe01c46267d42ef4556110b25ae95712ad0815b1b035f
+  semantic_sha256: 7c23843bbcab3e2af9dd978cbef8572d65388826cf674d886e6017541b32920a
   anchors:
   - anchor: 'units/B2-019-attention-transformers/lessons/01-query-key-value-and-scaled-dot-product.ipynb :: B2-019 — Session
       1: Query, Key, Value, and Scaled Dot Product :: cell 1'
@@ -2118,7 +2118,7 @@ notebooks:
   - weights.sum
 - path: units/B2-019-attention-transformers/lessons/03-multi-head-position-and-cost.ipynb
   kind: notebook
-  semantic_sha256: 68ae679db7425a5c166dd02c345fcd5c693f8b81e2430203825600c4fc0082eb
+  semantic_sha256: c5ed11fb7815dc76698462755f1a32bf2b7f8ff851f4704de0ea969715bf1dba
   anchors:
   - anchor: 'units/B2-019-attention-transformers/lessons/03-multi-head-position-and-cost.ipynb :: B2-019 — Session 3: Multi-Head
       Attention, Position, and Cost :: cell 1'

@@ -35580,7 +35580,7 @@ notebooks:
   - x32.item
 - path: units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb
   kind: notebook
-  semantic_sha256: 18a8eb12de6a336477e1833a4b0bc9e81382541cf2fb52197dbde67a1fe53384
+  semantic_sha256: 2ab7c97982a55e3a6387fea65d81069a40c98cf70cc699af7e36ad10c3059729
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers :: cell 1'
