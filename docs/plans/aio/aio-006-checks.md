@@ -113,6 +113,7 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 - Latency on the pilot's real programs against D11's targets.
 - The Python books' bundles are byte-identical except version and release stamps.
 - `ci-local.sh --all-books` in both repositories (in py4kids, as plan ci-003 leaves it); then deploy and one live check.
+- **Order of the two deployments:** aio-005 is deployed and checked live before aio-006. This runner answers envelopes 5 and 4 and no longer 3, so a page of the release before aio-005 could not use it.
 
 ## Proposed amendments to design 019
 
@@ -155,3 +156,4 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 9. **`cases-check` grades the independent solutions** of each unit.
 10. **Names added to a library.** A name that a part or a run adds to a library's module goes afterwards, whatever its value (`np.marker = np.linalg` too), unless its value is, or was defined by, a module of that library that was loaded since the last clean state.
     Such a name came with a late import (`scipy.optimize`, scikit-learn's halving search), so it joins the clean state for later parts, sets and Checks.
+11. **An item with a blank required answer does not count toward its unit.** Such an item is not passed; it does not meet the unit's 80% rule either. (This replaces an earlier ruling of the coordinator, that the 80% needs the ticks alone.)
