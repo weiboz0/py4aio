@@ -41,6 +41,7 @@ C12 p09 and p12 ask for "binary labels" while their solutions also reject data w
 ### Item 4: what a Set B or C check cell may hold
 
 - **May:** shape, type and finiteness; relations among the student's own names that the statement or scaffold spells out (`feature_gap`, `a @ K_bad @ a`); outcomes the statement announces (a zero gap, a negative energy); tests that sample the *given* problem.
+- **May, for a function or class the student writes:** hand-worked outcomes on small fixtures. They are test results: they show no method and let the student confirm exactness.
 - **May not:** a derived closed form or derivative, an answer literal, or a finished computation of a requested array.
 - **No hollow checks.** Where a formula goes, a test that reveals nothing takes its place: F7 p14 and p18 check that `x_star` is feasible and that no sampled feasible point has a lower objective; p20 keeps shapes, dtypes and zero residuals and loses `[True, False]` and both reference formulas.
 - Labels such as "against reference values" change with the cell.
