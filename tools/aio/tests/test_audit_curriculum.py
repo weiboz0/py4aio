@@ -510,14 +510,16 @@ def test_plan019_cutover_real_book1_inventory_and_book2_ownership_are_partitione
     syllabus = load_syllabus(book1_root)
     book2_syllabus = load_syllabus(book2_root)
     book2_concepts = set(book2_syllabus.concepts)
+    # One lesson-solutions.ipynb for each unit that has its Try-its (plan aio-007).
+    tryits = len(list(book1_root.glob("units/*/lesson-solutions.ipynb")))
 
     assert counts == {
         "units": 19,
         "concepts": 149,
         "unit_practices": 437,
         "lesson_sessions": 69,
-        "unit_nonpractice_notebooks": 107,
-        "unit_notebooks": 981,
+        "unit_nonpractice_notebooks": 107 + tryits,
+        "unit_notebooks": 981 + tryits,
         "mocktests": 1,
         "mock_notebooks": 10,
         "manifested_minutes": 18_635,

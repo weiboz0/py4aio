@@ -11,6 +11,10 @@ Then work the unit's practice problems.
 - **Motivation / Definition / Worked example:** A session section usually opens with a problem that needs the new idea, states the idea precisely, and then works one example in full.
 - **Checkpoint:** Short questions placed right after the idea they test, usually two per section.
   Answer them before you read on.
+- **Try it:** A framed exercise of three to six minutes, right after the idea it uses.
+  A checkpoint asks you to recall the section; a Try it box asks you to use the idea on a new case.
+  Do each one as you reach it, before you read on.
+  Some ask for a few lines of code, which you write in the starter cell and run; others ask for one short answer, in the form the question states.
 - **Worked exam-style example:** A problem solved step by step in the same form a competition question uses, including its answer form and any banned tools.
 - **Common pitfalls:** Mistakes newcomers really make, each shown as broken code or a wrong argument, followed by the fix.
 - **Exam connections:** How the unit's ideas tend to appear in Round 1 questions.

@@ -1647,6 +1647,18 @@ def test_ci_executes_the_parity_audit_for_each_book() -> None:
     assert {"parity-audit", "cases-check"} <= set(checks.removesuffix("; do").split())
 
 
+def test_ci_checks_teaching_and_runs_lessons_without_their_starters() -> None:
+    lines = ci_noncomment_lines()
+    checks = next(line for line in lines if line.startswith("for c in prereq-check"))
+    assert "teaching-check" in checks.split()
+    start = lines.index("""if grep -q '"try-it"' "$notebook"; then""")
+    assert lines[start + 1:start + 4] == [
+        'AIO_BOOK_ROOT="$book_root" uv run --group aio python -m tools.aio.tryits run-lesson "$notebook"',
+        "continue", "fi"]
+    # Only the lessons loop asks: every other notebook runs whole.
+    assert lines.index('for notebook in "${lessons[@]}"; do') < start
+
+
 def test_ci_executes_attention_mutations() -> None:
     lines = ci_noncomment_lines()
     assert AIO_MODULE + 'verify_attention_mutations --repo-root "$repo_root"' in lines
