@@ -1274,3 +1274,10 @@ def test_a_long_chain_of_branches_is_refused_in_true_words() -> None:
     chain = "x = 5\nif x == 0:\n    y = 0\n" + "".join(f"elif x == {n}:\n    y = {n}\n" for n in range(1, 131))
     problem, = cp.input_problems("", chain, [])
     assert problem.kind == "unreadable" and "too long or too deeply nested" in problem.message
+
+
+def test_a_name_added_to_the_builtins_does_not_reach_the_next_run() -> None:
+    code = "import builtins\nseen = hasattr(builtins, 'mine')\nbuiltins.mine = n\n"
+    cases = [{"set": number, "replace": [{"target": "n", "expected": "1", "source": str(number)}],
+              "parts": [{"index": 0, "observe": "seen"}]} for number in (2, 3)]
+    assert [outcome.text for outcome in grade(submission(code, "n = 1\n"), *cases).values()] == ["False", "False"]

@@ -1801,6 +1801,9 @@ class _State:
     def restore(self) -> None:
         for module, saved in self.attributes:
             now = vars(module)
+            if module.__name__ in ("builtins", "math", "random"):  # no import adds a name to these
+                for name in [name for name in now if name not in saved]:
+                    del now[name]
             for name, value in saved.items():
                 if name not in now or now[name] is not value:
                     now[name] = value
