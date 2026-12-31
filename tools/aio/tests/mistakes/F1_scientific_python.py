@@ -1,7 +1,7 @@
 """Mistakes that students make in F1; read by `cases-check`, never run."""
 
-# Mistakes in p03's and p07's counts, fraction and verdicts, in p11's `high_fraction` and in p13's
-# `neighbors` and three counts are not listed: only a checklist line sees them (design 019 D5).
+# Mistakes in p03's and p07's counts, fraction and verdicts, in p11's `high_fraction` and
+# `counts` and in p13's `neighbors` and three counts are not listed: only a checklist line sees them (design 019 D5).
 MISTAKES = {
     "F1-p01": [
         ("the block stops one hour early", "temps[5:, 6:12]", "temps[5:, 6:11]"),
@@ -63,10 +63,6 @@ MISTAKES = {
         ("the busiest column is returned", "data.sum(axis=1).argmax()", "data.sum(axis=0).argmax()"),
     ],
     "F1-p11": [
-        ("four bins are miscounted, and the number, the sum and the squares still agree",
-         "counts, edges, _ = plt.hist(totals, bins=np.arange(4.5, 31.5))",
-         "counts, edges, _ = plt.hist(totals, bins=np.arange(4.5, 31.5))\ncounts[10:14] += [1, -3, 3, -1]"),
-        ("the counts are drawn as densities", "bins=np.arange(4.5, 31.5))", "bins=np.arange(4.5, 31.5), density=True)"),
         ("the generator has no seed", "rng = np.random.default_rng(SEED)\ntrials",
          "rng = np.random.default_rng()\ntrials"),
         ("the bins cover the observed totals only", "bins=np.arange(4.5, 31.5)", "bins=26"),
