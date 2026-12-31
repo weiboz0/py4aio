@@ -1281,3 +1281,18 @@ def test_a_name_added_to_the_builtins_does_not_reach_the_next_run() -> None:
     cases = [{"set": number, "replace": [{"target": "n", "expected": "1", "source": str(number)}],
               "parts": [{"index": 0, "observe": "seen"}]} for number in (2, 3)]
     assert [outcome.text for outcome in grade(submission(code, "n = 1\n"), *cases).values()] == ["False", "False"]
+
+
+@pytest.mark.parametrize("value", ["1", "lambda: 1", "math", "[1]", "type('T', (), {})"])
+@pytest.mark.parametrize("owner", ["np", "np.linalg", "builtins"])
+def test_a_name_added_to_a_library_does_not_reach_the_next_part_or_set(owner: str, value: str) -> None:
+    code = (f"import builtins, math\nimport numpy as np\nseen = hasattr({owner}, 'marker')\n"
+            f"def f():\n    {owner}.marker = {value}\n    return n\ndef g():\n    return hasattr({owner}, 'marker')\n")
+    parts = [{"index": 0, "observe": "f()"}, {"index": 1, "observe": "g()"}, {"index": 2, "observe": "seen"}]
+    cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
+             for number in (2, 3)]
+    found = grade(submission(code, "n = 1\n"), *cases)
+    assert [found[number, index].text for number in (2, 3) for index in (0, 1, 2)] == [
+        "2", "False", "False", "3", "False", "False"]
+    kept = grade(submission(f"{code}{owner}.marker = {value}\n", "n = 1\n"), *cases)  # by the program itself
+    assert [kept[number, index].text for number in (2, 3) for index in (1, 2)] == ["True", "False"] * 2

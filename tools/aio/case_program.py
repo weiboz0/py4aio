@@ -1785,7 +1785,7 @@ class _State:
     """What code may change in the process: the attributes of the libraries' modules and of the builtins,
     numpy's error state and print options, pandas' options, the environment, the warning filters and the
     recursion limit. A module that is loaded later stays loaded, and so do the names that
-    it added to others: a second import of it would not add them again. A patch inside a class stays."""
+    it added to others (`_from_library`). A patch inside a class stays."""
 
     def __init__(self) -> None:
         self.attributes = [
@@ -1801,8 +1801,8 @@ class _State:
     def restore(self) -> None:
         for module, saved in self.attributes:
             now = vars(module)
-            if module.__name__ in ("builtins", "math", "random"):  # no import adds a name to these
-                for name in [name for name in now if name not in saved]:
+            for name in [name for name in now if name not in saved]:
+                if not _from_library(module, now[name]):
                     del now[name]
             for name, value in saved.items():
                 if name not in now or now[name] is not value:
@@ -1826,6 +1826,14 @@ class _State:
             kept = self.pandas.get(name, value)
             if kept is not value and kept != value:
                 _module("pandas").set_option(name, kept)
+
+
+def _from_library(module: types.ModuleType, value: object) -> bool:
+    """Whether a new name of `module` is the library's own, and stays: a submodule loaded since, or what
+    loading one adds to another (`sklearn.experimental` does), since a second import would not add it again."""
+    home = value.__name__ if isinstance(value, types.ModuleType) else getattr(value, "__module__", None)
+    package = module.__name__.partition(".")[0]
+    return isinstance(home, str) and home.partition(".")[0] == package and home in sys.modules
 
 
 def _pandas_options() -> dict[str, Any]:
