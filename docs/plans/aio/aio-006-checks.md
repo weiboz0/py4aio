@@ -162,6 +162,25 @@ Reloading the page clears it, and so does any fresh worker.
 
 ## Post-Execution Report
 
+**2026-12-31.** Released together with aio-010 and aio-007.
+
+- **Shipped, py4aio:** `tools/aio/case_program.py` for both runtimes, `cases.yaml` and `cases-check`, and the cases of the pilot units F1, C1, C4 and F6.
+- **Shipped, py4kids:** programs with cases in the runner (envelope 5), the export with its leak boundary, Check and "Try other values" on the pages.
+- **Scored:** 58 practice items. The rest of the pilot stays self-checked.
+
+**Verification**
+
+- `bash scripts/ci-local.sh --all-books` in py4aio at `de35989` (2026-12-31): **ALL GREEN**, exit 0. The root suite 1,276 passed; `tools/aio/tests` 3,322 passed, 160 skipped; both books' notebooks, checks, mutation verifiers, `overlap-scan --require-corpus` and all editions passed.
+  A first run stopped at step 2 because `site/ids/` had not been copied from py4kids; `de35989` brings the ledgers.
+  The 160 skipped tests are exactly those that need py4kids' runner (`test_site_tryits`, `test_site_cases`, `test_case_runs`, `test_site_runnable`). They passed in py4kids on the release branch before its last test fix (`2d6cdcc8`).
+- Two runtimes, with the independent solutions and the authored mistakes: all scored items agree in CPython and in the browser's Python.
+- Playwright on the merged release: `program-cases` 13, `envelope-version` and `aio-runs` 13, offline 6 and `packages` 13, all passed.
+- Latency on the pilot's programs: a warm Check takes 0.3 to 1.5 s, the first one on a page 5.6 to 10.8 s.
+
+**Changed on the way:** the runner serves every envelope that a saved book's pages may still speak (ruling 12), found by the delta reviews.
+
+**Not done when this was written:** py4kids' own full CI on the release branch, its merge, the deployment and the live check. They are recorded in py4kids' copy of this plan, and copied back.
+
 ## Rulings during implementation (for the content gate)
 
 1. **The leak rule is design 019 D5, read strictly.** In Sets B and C an answer with few plausible values (a choice, label, verdict, count, accuracy or chosen k) is a checklist line with `presence`. No predicate computes it.

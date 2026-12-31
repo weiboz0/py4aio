@@ -164,6 +164,59 @@ The gate of the site part is closed.
 
 ## Post-Execution Report
 
+**2026-12-31.** Released together with aio-006 and aio-010: one pull request in py4aio and one in py4kids.
+
+- **Shipped, py4aio:** the teaching markers and `teaching-check`; the Try-it form, its checks and its grading (`tools/aio/tryits.py`, `teaching.py`); the box in all three editions; the site export of a Try-it.
+- **Shipped, py4kids:** bundle schema 3.6.0 (`program-cases` on a Try-it), the box in the aio reading view, the strip's links and the concept chips on part sections, one slide for each Try-it, and its entry in the contents and on the book map.
+- **Pilot:** four units, every taught concept marked and with a Try-it.
+
+| | F1 | C4 | C7 | B2-019 |
+|---|---|---|---|---|
+| program Try-its | 8 | 6 | 1 | 6 |
+| short answers | 1 | 1 | 6 | 5 |
+
+  Together 34 Try-its: 23 in `aio-ml` (101 minutes) and 11 in `aio-dl` (50 minutes), in no session's and no schedule's total.
+- **Site keys:** 68 new ones (an item and a panel for each Try-it), none lost (46 in `aio-ml`, 22 in `aio-dl`).
+
+**Verification**
+
+- `bash scripts/ci-local.sh --all-books` in py4aio at `de35989` (2026-12-31): **ALL GREEN**, exit 0. The root suite 1,276 passed; `tools/aio/tests` 3,322 passed, 160 skipped; both books' notebooks, checks, mutation verifiers, `overlap-scan --require-corpus` and all editions passed.
+  A first run stopped at step 2 because `site/ids/` had not been copied from py4kids; `de35989` brings the ledgers.
+  The 160 skipped tests are exactly those that need py4kids' runner (`test_site_tryits`, `test_site_cases`, `test_case_runs`, `test_site_runnable`). They passed in py4kids on the release branch before its last test fix (`2d6cdcc8`).
+- Before the release runs, on py4aio `0b79ea3`: the root suite 1,276 passed; `tools/aio/tests` 3,320 passed, with one failure that waits for the ledgers; all 755 solution and lesson notebooks ran clean; `overlap-scan --require-corpus` passed for both books.
+- The two-runtime run: all 21 programs, their authored mistakes and the independent solutions give the same verdicts in CPython and in the browser's Python. The last `browser-runs.sh --write`, on py4kids `76b0012f`: all 763 programs of `aio-ml` and 25 of `aio-dl` ran, and all 73 and 6 items with cases agreed; 42 new rows, none lost.
+- Playwright, on the release build of 2026-12-31, one worker: `aio-tryits.spec.ts` 12 of 12 (one of them after a fix of the test), `program-cases` 13, `aio-runs` 12, `envelope-version` 1, and offline 19 (every book end to end, and `packages.spec.ts`). Then on py4kids `2d6cdcc8` (with sav-007..009), one worker, all passed: `aio-tryits` and `aio` 22 in one run, `runner` 12, `variants` 21, `answer-variants` 118, `isolation` 8, `headers` 26, `acsl-tryits` 30, `acsl-cases` 35, `build-audit` and `runner-unisolated` 3, the service-worker project 8, and of `e2e-pwa` `ui` 7, `update` 5, `answer-variants` 1 and `pwa` 7. Not run there: the `@hooks` tests and lighthouse.
+- The Python and ACSL bundles are identical to those of schema 3.4.0, stamps aside. To be repeated on the release commit.
+
+**Deviations from the plan**
+
+1. A Try-it's cases follow Set A's rules, but what ships of them is held to Set B's leak rule, since a Try-it's solution never ships. An honest coincidence has its reason in `discloses`.
+2. A Try-it has nothing to tick and no completion line. The standard line about a problem's rules had reached 17 of the 21 programs, mostly through words like "do not round".
+3. On the page the given code of a Try-it stands open, because its statement does not show it.
+4. `teaching_markers` and `try_its_complete` stay off in `books.yaml`: they would ask for markers in every unit. The pilot units are complete by `try-its-complete` in their `cases.yaml`.
+5. Schema 3.6.0 was not foreseen in the plan.
+
+**Found by the gates and by the runs**
+
+- A test that compares an answer with its value ships that value to the page. `cases-check` now refuses it (`cases.told_results`), and warns of it in practice rows of units without cases: aio-011 takes C6-p16, C3-p17 and C6-p14. F5-p25 is decided in aio-008's table, and C11-p20 goes to aio-013.
+- The two-runtime run could not change the values of a program in a Python without packages. Fixed in `case_runs.py`.
+- A second `site-check` in the same worktree failed on its own cache file. Fixed.
+- The browser runs found three faults in the tests and none in the pages. `test_site_runnable` compared every runnable item with the audit's table, which holds no Try-it. Fixed.
+- Three tests pinned `ci-local.sh` and the course structure as they were before. Updated.
+
+**Known and accepted**
+
+- F1's matplotlib Try-it is graded by a figure, so the automatic wrong values cannot apply to it. Its 12 authored mistakes are the proof of its cases.
+- Without JavaScript the box can be read and not checked, as in the other books.
+- A tuple is right with or without the spaces after its commas; any other form of an answer is wrong, and the hint says which form is meant.
+
+**Follow-up**
+
+- aio-008: Try-its for the other 21 units; then the two book flags.
+- The user's decision whether py4kids' CI runs the four aio suites that need the runner (`test_site_tryits`, `test_site_cases`, `test_case_runs`, `test_site_runnable`; about 70 seconds). Today neither repository's gate runs them.
+
+**Not done when this was written:** py4kids' own full CI on the release branch, its merge, the deployment and the live check. They are recorded in py4kids' copy of this plan, and copied back.
+
 ## Rulings during implementation (for the content gate)
 
 1. Placement: "before the part's first answer region" counts only the answers after the concept's marker. Five `aio-dl` concepts are taught after an answered warm-up at the top of their part.

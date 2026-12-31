@@ -1,6 +1,6 @@
 # Plan aio-010 — Second errata batch: the four pilot units
 
-**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run pending.
+**Status:** plan gate and content gate CLOSED (2026-12-30); `ci-local.sh --all-books` green in py4aio 2026-12-31.
 **Origin:** independent solving and the case pilots of plan aio-006 (units F1, C1, C4, F6 of `aio-ml`).
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item; Claude inline, from the notebooks, on every item, with the numbers of 1, 6 and 7 computed again. The two agree on every one; the fix of 7b is Claude's.
 **Repository:** py4aio, stacked on aio-006; mirrored to py4kids afterwards.
@@ -94,3 +94,18 @@
 - Afterwards [opus] read every shipped text of the 40 scored Set B and C items of the pilot units (plan aio-008, round 2). One hit, `[FIXED]` as it proposed: C4 p21's first part listed all four columns, and so gave the checklist answer `n_features_after`. It observes the new column only; the second part compares the others.
 
 ## Post-Execution Report
+
+**2026-12-31.** Released together with aio-006 and aio-007.
+
+- **Shipped:** all fixes of Phase A in F1, C1, C4 and F6, with the three new wrong solutions, and the leak in C4 p21 that the later reading found.
+- **Beyond the plan:** every `ERRATA.md` of both books was searched for answers of Sets B and C, and the entries that gave one away were reworded. Some had already been public.
+- **Proofs:** recorded under `## Content Review`.
+
+**Verification**
+
+- `bash scripts/ci-local.sh --all-books` in py4aio at `de35989` (2026-12-31): **ALL GREEN**, exit 0. The root suite 1,276 passed; `tools/aio/tests` 3,322 passed, 160 skipped; both books' notebooks, checks, mutation verifiers, `overlap-scan --require-corpus` and all editions passed.
+  A first run stopped at step 2 because `site/ids/` had not been copied from py4kids; `de35989` brings the ledgers.
+  The 160 skipped tests are exactly those that need py4kids' runner (`test_site_tryits`, `test_site_cases`, `test_case_runs`, `test_site_runnable`). They passed in py4kids on the release branch before its last test fix (`2d6cdcc8`).
+- The two-runtime run in py4kids agrees on all scored items, the changed ones included.
+
+**Not done when this was written:** py4kids' own full CI on the release branch, its merge, the deployment and the live check. They are recorded in py4kids' copy of this plan, and copied back.
