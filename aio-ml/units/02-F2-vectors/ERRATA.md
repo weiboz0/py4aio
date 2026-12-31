@@ -1,5 +1,24 @@
 # F2-vectors Errata
 
+## Practice p21: a wrong statement about the given vectors
+
+**Corrected:** 2026-12-31 (Plan aio-008)
+
+The problem said that none of the three given vectors is orthogonal to the others.
+That is not true of every pair, so the words are gone.
+The construction, the data and the answers are unchanged.
+
+
+## Practice p20: the discussion asked for something no scenario holds
+
+**Corrected:** 2026-12-31 (Plan aio-008)
+
+The question asked for a situation among the three in which two candidate answers change places, but no scenario has two candidates to compare.
+It now asks you to invent two, or to explain why the tools disagree in general.
+The solution's last sentence is worded more carefully.
+No stored answer changes.
+
+
 ## Practice p20 solution: a wrong number in the discussion
 
 **Corrected:** 2026-12-30 (Plan aio-009)
