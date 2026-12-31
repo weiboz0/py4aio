@@ -47,6 +47,19 @@ C12 p09 and p12 ask for "binary labels" while their solutions also reject data w
 - F7 p12's Jensen-gap relation stays: the scaffold spells it out in words. It goes on the reviewed list.
 - F7 p11 (`Phi_p11` is given, `K_p11` is asked for): `K_p11` is symmetric, and `v @ K_p11 @ v` equals `np.linalg.norm(Phi_p11.T @ v) ** 2` for fixed vectors, the identity its claim 2 prints. p12: `gradient_p12` against central differences of the given `f_p12`, with a tolerance suited to differences.
 
+**Added by Phase B's report over all 53 Set B and C statements with a check (2026-12-30).**
+Twelve more expose an answer. Two readings agree on every one: the report's author ([opus]) and [codex] gpt-6.3-astra (12 CONFIRMED).
+
+| Problem | What the check or scaffold gives away |
+|---|---|
+| F7 p10; C11 p17; C11 p18; F5 p25 | the full solution |
+| F5 p21, p22, p23, p24; F7 p06 | the key formula or value |
+| F7 p07 | a requested return value |
+| C3 p19 | the mapping from trace field to bug. "Do not read this first" does not work on the site |
+| B2-019 p11 | the scaffold computes the whole attention in NumPy |
+
+The same rule and the same "no hollow checks" apply. Replacements follow the second reading, kept with the plan's working notes.
+
 ### Item 9: how it fits
 
 - C9 session 2 stays at 90 minutes and the unit at 340 (`unit-standards.md`: 60 to 90 per session). To make room, §7 (`c9s2-worked-code`), which mostly repeats §6's reconstruction and projector checks, is cut to what §6 does not show.
