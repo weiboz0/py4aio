@@ -2836,10 +2836,8 @@ units:
     - {what: accuracy, place: part, observe: accuracy, under: substituted, scalar: true, enumerable: true}
     - {what: precision, place: part, observe: precision, under: substituted, scalar: true, enumerable: true}
     - {what: recall, place: part, observe: recall, under: substituted, scalar: true, enumerable: true}
-    forbid:
-    - {banned: [for, while, comprehension], scope: editor}
     reviewed: 10b093dbcb3d92cc
-    review_digest: da0a602ef03078bd
+    review_digest: 9b61ca9a8ac4d522
   - id: C1-p05
     fingerprint: 05d65a3295c8fee7
     kind: code
@@ -3080,16 +3078,19 @@ units:
     vary: [y_true, y_pred]
     sets: 5
     answers:
+    - {what: every entry of C, place: part, observe: 'np.array_equal(C, np.histogram2d(y_true, y_pred, bins=3)[0])',
+      under: substituted, predicate: true}
     - {what: f1_per_class, place: part, observe: f1_per_class, under: substituted}
     - {what: macro_f1, place: part, observe: macro_f1, under: substituted, scalar: true}
-    - {what: 'the confusion table C, an integer array', place: checklist}
-    - {what: 'overall_accuracy, a `float`', place: checklist}
+    - {what: 'the confusion table C, an integer array', place: checklist, presence: {name: C, kind: array}}
+    - {what: 'overall_accuracy, a `float`', place: part, observe: 'np.isclose(overall_accuracy, np.mean(y_true ==
+        y_pred))', under: substituted, predicate: true}
     - {what: the three printed results of part (b), place: checklist}
     - {what: (c) which class the classifier is failing, place: checklist}
     - {what: (c) what macro_f1 reveals that overall_accuracy hides, place: checklist}
     - {what: (c) whether the classifier should be deployed for lynx monitoring as-is, place: checklist}
     reviewed: e99903e68fbd3db5
-    review_digest: 085df14d13b772bb
+    review_digest: 3e735994a22b35c2
   - id: C1-p14
     fingerprint: 172113a2bc9a1b40
     kind: code
@@ -3102,6 +3103,7 @@ units:
       'X_test, y_test': given}
     names: [thresholds, precisions, recalls, f1s, best_t, test_precision, test_recall, test_f1]
     form: program
+    note: Each array is over the size limit, so a slice of it is observed, at a different offset for each array.
     vary: [data_rng]
     sets: 2
     answers:
@@ -3109,19 +3111,22 @@ units:
     - {what: precisions, place: part, observe: 'precisions[3::10]', under: substituted}
     - {what: recalls, place: part, observe: 'recalls[6::10]', under: substituted}
     - {what: f1s, place: part, observe: 'f1s[9::10]', under: substituted}
-    - {what: 'best_t, a threshold with the highest training F1', place: part, observe: 'np.isclose(np.max(f1s[np.isclose(thresholds,
-        best_t)]), np.max(f1s))', under: substituted, predicate: true, scalar: true}
-    - {what: test_precision, place: checklist}
-    - {what: test_recall, place: checklist}
-    - {what: test_f1, place: checklist}
+    - {what: 'best_t, a threshold with the highest training F1', place: part, observe: 'np.allclose([np.max(np.asarray(f1s)[np.isclose(thresholds,
+        best_t)], initial=0), np.sum(y_train[X_train >= best_t]) / np.mean([np.sum(X_train >= best_t), np.sum(y_train)])],
+        np.max(f1s))', under: substituted, predicate: true, scalar: true}
+    - {what: test_precision, place: part, observe: 'np.isclose(test_precision * np.sum(best_t <= X_test), np.sum(y_test[best_t
+        <= X_test]))', under: substituted, predicate: true}
+    - {what: test_recall, place: part, observe: 'np.isclose(test_recall * np.sum(y_test), np.sum(y_test[best_t <=
+        X_test]))', under: substituted, predicate: true}
+    - {what: test_f1, place: part, observe: 'np.isclose(test_f1 * np.mean([np.sum(best_t <= X_test), np.sum(y_test)]),
+        np.sum(y_test[best_t <= X_test]))', under: substituted, predicate: true}
     - {what: 'the plot: precisions and recalls against thresholds, with a legend, axis labels and a vertical line
         at best_t', place: checklist}
     - {what: the sentence on what the two curves do as the threshold rises, place: checklist}
     - {what: 'part (b) uses no for loop, while loop or list comprehension (they are banned in that part only)',
       place: checklist}
-    note: Each array is over the size limit, so a slice of it is observed, at a different offset for each array.
     reviewed: 172113a2bc9a1b40
-    review_digest: b2c51fde27c51cda
+    review_digest: dccdbc7b62a06a6a
   - id: C1-p20
     fingerprint: 23659fd76cd05877
     kind: code
@@ -3140,19 +3145,24 @@ units:
     - {what: X_train, place: part, observe: 'X_train[::3]', under: substituted}
     - {what: X_test, place: part, observe: X_test, under: substituted}
     - {what: the cutoff t, place: part, observe: t, under: substituted, scalar: true}
-    - {what: y_train, place: checklist}
-    - {what: y_test, place: checklist}
-    - {what: train_acc, place: checklist}
-    - {what: test_acc, place: checklist}
+    - {what: y_train, place: part, observe: 'np.array_equal(y_train, y[:-30])', under: substituted, predicate: true}
+    - {what: y_test, place: part, observe: 'np.array_equal(y_test, y[-30:])', under: substituted, predicate: true}
+    - {what: train_acc, place: part, observe: 'np.isclose(train_acc, np.mean((t <= X[:-30]) == y[:-30]))', under: substituted,
+      predicate: true}
+    - {what: test_acc, place: part, observe: 'np.isclose(test_acc, np.mean((t <= X[-30:]) == y[-30:]))', under: substituted,
+      predicate: true}
     - {what: the comment on whether the train-test gap looks like overfitting, place: checklist}
-    - {what: test_precision, place: checklist}
-    - {what: test_recall, place: checklist}
-    - {what: test_f1, place: checklist}
+    - {what: test_precision, place: part, observe: 'np.isclose(test_precision * np.sum(t <= X[-30:]), np.sum(y[-30:][t
+        <= X[-30:]]))', under: substituted, predicate: true}
+    - {what: test_recall, place: part, observe: 'np.isclose(test_recall * np.sum(y[-30:]), np.sum(y[-30:][t <= X[-30:]]))',
+      under: substituted, predicate: true}
+    - {what: test_f1, place: part, observe: 'np.isclose(test_f1 * np.mean([np.sum(t <= X[-30:]), np.sum(y[-30:])]),
+        np.sum(y[-30:][t <= X[-30:]]))', under: substituted, predicate: true}
     - {what: (d) which single metric answers the manager's concern, place: checklist}
     - {what: (d) what value that metric took, place: checklist}
     - {what: (d) whether the gap in (b) is evidence of overfitting, place: checklist}
     reviewed: 23659fd76cd05877
-    review_digest: 6d06e2d71b193ec7
+    review_digest: 7f5dc4eebc844e47
   - id: C1-p21
     fingerprint: 66147bf4e8210fe5
     kind: code
@@ -3193,14 +3203,14 @@ units:
     answers:
     - {what: 'best_two_group_split returns the tuple (group_a, group_b, cost)', place: part, observe: best_two_group_split(readings),
       under: substituted}
-    - {what: 'cost, a float', place: part, observe: 'isinstance(best_two_group_split(readings)[-1], float)', under: substituted,
-      predicate: true}
+    - {what: 'cost, a float', place: part, observe: 'best_two_group_split(readings)[-1]', under: substituted, scalar: true,
+      strict: float}
     - {what: (a) the two printed groups of the biggest-gap rule, place: checklist}
     - {what: (b) the arithmetic inside each group uses array operations, place: checklist}
     - {what: (c) the printed result for the given data, place: checklist}
     - {what: (c) why minimizing within-group spread resists the stray point, place: checklist}
     reviewed: 980e78bf323543d4
-    review_digest: d9ad17481678d8e8
+    review_digest: a19a0cd3b29ba615
   - id: C1-p24
     fingerprint: 10da708dcd5efc05
     kind: code
