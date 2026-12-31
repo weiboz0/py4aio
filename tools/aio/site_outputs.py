@@ -385,8 +385,16 @@ def execute(notebook: Path, book_dir: Path, recorder: str, rel: str) -> tuple[li
     from nbclient import NotebookClient
     from nbclient.exceptions import CellExecutionError, CellTimeoutError, DeadKernelError
 
+    # Imported here: it needs the exporter, which imports this module.
+    from tools.aio.tryits import lesson_starters
+
     nb = nbformat.reads(notebook.read_text(encoding="utf-8"), as_version=4)
     nb = copy.deepcopy(nb)
+    # In-class Try-it starters are the student's: they do not run with the lesson and have no outputs.
+    starters = lesson_starters(nb.cells)
+    skipped = [number for number, index in enumerate(
+        index for index, cell in enumerate(nb.cells) if cell.cell_type == "code") if index in starters]
+    nb.cells = [cell for index, cell in enumerate(nb.cells) if index not in starters]
     nb.cells.insert(0, nbformat.v4.new_code_cell(recorder))
     nb.cells.append(nbformat.v4.new_code_cell(DUMP % {"marker": MARKER, "state": STATE}))
     env = dict(os.environ, AIO_BOOK_ROOT=str(book_dir), PYTHONDONTWRITEBYTECODE="1")
@@ -398,7 +406,10 @@ def execute(notebook: Path, book_dir: Path, recorder: str, rel: str) -> tuple[li
         raise _fail(f"{rel}: export-time execution failed: {exc}") from exc
     code = [json.loads(json.dumps(cell.get("outputs", [])))
             for cell in nb.cells if cell.cell_type == "code"]
-    return code[1:-1], code[-1]
+    outputs = code[1:-1]
+    for number in skipped:  # in cell order, so each lands in its own place
+        outputs.insert(number, [])
+    return outputs, code[-1]
 
 
 def _keyed(repo_root: Path, book: str, notebook: Path) -> tuple[str, list[str], list[dict]]:

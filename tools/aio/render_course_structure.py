@@ -14,6 +14,7 @@ import yaml
 from tools.aio.books import BookSpec
 from tools.aio.checks.schedule import Book2CourseSchedule, load_validated_schedule
 from tools.aio.model import CourseSchedule, load_syllabus
+from tools.aio.tryits import optional_minutes
 
 DOCUMENT = Path("docs/course-structure.md")
 OWNED_REGIONS = (
@@ -57,7 +58,17 @@ def _number(value: float) -> str:
     return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
-def _model_region(schedule: CourseSchedule, manifests: dict[str, dict]) -> str:
+def _optional_line(root: Path) -> list[str]:
+    """The Try-its' minutes, on a line of their own: they are supplementary and never scheduled."""
+    count, minutes = optional_minutes(root)
+    if not count:
+        return []
+    text = (f"The lessons also hold {count} in-class Try-its, {minutes:,} minutes in all: optional, and in "
+            "no total or week of this schedule.")
+    return [text]
+
+
+def _model_region(schedule: CourseSchedule, manifests: dict[str, dict], root: Path) -> str:
     lesson = sum(
         sum(raw["estimated_minutes"]["lesson_sessions"]) for raw in manifests.values()
     )
@@ -96,6 +107,7 @@ def _model_region(schedule: CourseSchedule, manifests: dict[str, dict]) -> str:
                 f"{_number(in_class / 60 / week_count)} in-class hours and "
                 f"{_number(independent / 60 / week_count)} independent hours per week."
             ),
+            *_optional_line(root),
             "The remaining planned extensions in `docs/curriculum-roadmap.md` are editorial estimates, not manifested time, and do not fit silently into this calendar.",
         ]
     )
@@ -317,7 +329,8 @@ def _book2_allocation_description(week) -> str:
 
 
 def _render_book2_document(
-    schedule: Book2CourseSchedule, final_assessment: dict | None = None
+    schedule: Book2CourseSchedule, final_assessment: dict | None = None,
+    optional: list[str] | None = None,
 ) -> str:
     weekly_totals = [
         sum(allocation.minutes for allocation in week.allocations)
@@ -357,6 +370,7 @@ def _render_book2_document(
                 )
             )
         ),
+        *(optional or []),
         "",
         "| Local week | Display week | Allocation | Minutes |",
         "|---:|---:|---|---:|",
@@ -475,7 +489,8 @@ def render_document(
     )
     if isinstance(schedule, Book2CourseSchedule):
         marker = _yaml(root / "curriculum" / "course-schedule.yaml").get("final_assessment")
-        return _render_book2_document(schedule, marker if isinstance(marker, dict) else None)
+        return _render_book2_document(schedule, marker if isinstance(marker, dict) else None,
+                                      _optional_line(root))
     manifests = _manifest_contracts(root)
     syllabus = load_syllabus(root)
     path = root / DOCUMENT
@@ -492,7 +507,7 @@ def render_document(
         if allocation.kind == "mock"
     )
     regions = {
-        "course-model": _model_region(schedule, manifests),
+        "course-model": _model_region(schedule, manifests, root),
         "semester-model": _semester_region(schedule),
         "weekly-table": _table_region(
             schedule, {unit: row.prereqs for unit, row in syllabus.units.items()}

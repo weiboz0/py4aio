@@ -180,6 +180,8 @@ def notebook_record(path: Path, relative_path: str) -> dict[str, Any]:
         heading_path: list[str] = []
         ordinals: defaultdict[tuple[str, ...], int] = defaultdict(int)
         api_tokens: set[str] = set()
+        tryit_cells = 0
+        outside: list[str] | None = None  # the section around the Try-it being read
 
         for cell in cells:
             if not isinstance(cell, dict):
@@ -192,6 +194,16 @@ def notebook_record(path: Path, relative_path: str) -> dict[str, Any]:
             semantic_cells.append(
                 {"cell_type": cell_type, "source": source, "attachments": attachments}
             )
+
+            # An in-class Try-it (plan aio-007) is its `try-it` cell and the next one. It gets anchors of
+            # its own, and the cells after it keep the anchors that they have without it.
+            in_tryit = "try-it" in ((cell.get("metadata") or {}).get("tags") or [])
+            if outside is not None and (in_tryit or tryit_cells == 2):
+                heading_path, outside = outside, None
+            if in_tryit:
+                outside, tryit_cells = list(heading_path), 0
+            if outside is not None:
+                tryit_cells += 1
 
             if cell_type == "markdown":
                 for level, title in _headings(source):

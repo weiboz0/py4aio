@@ -21,6 +21,7 @@ from typing import Any
 import nbformat
 
 from tools.aio.model import Report, _parse_yaml, load_mock_manifests
+from tools.aio.tryits import LESSON_SOLUTIONS, unit_tryits
 
 SHINGLE_SIZE = 8
 SHINGLE_THRESHOLD = 2
@@ -211,6 +212,19 @@ def _notebook_text(path: Path) -> str:
     )
 
 
+def _tryit_texts(folder: Path) -> list[tuple[str, str]]:
+    """(where, text) of each in-class Try-it of a unit: statement and starter, and its solution."""
+    found = []
+    for item in unit_tryits(folder)[0]:
+        cells = [item.statement, item.starter]
+        found.append((f"{folder / item.part}: Try-it {item.id}",
+                      "\n".join(cell.source for cell in cells if cell is not None)))
+        cells = [item.heading, item.solution]
+        found.append((f"{folder / LESSON_SOLUTIONS}: Try-it {item.id}",
+                      "\n".join(cell.source for cell in cells if cell is not None)))
+    return found
+
+
 def _statement_file_text(path: Path) -> str:
     if path.suffix == ".ipynb":
         return _notebook_text(path)
@@ -331,13 +345,15 @@ def check_overlap(
                     f"{path} has file-level cosine drift with {label} "
                     f"(cosine={cosine:.2f})"
                 )
-    for path in sorted(root.glob("units/*/practice/*.ipynb")):
-        text = _without_boilerplate(_notebook_text(path))
-        notebook_shingles = _shingles(text)
+    scanned = [(str(path), _notebook_text(path)) for path in sorted(root.glob("units/*/practice/*.ipynb"))]
+    for manifest_path in sorted(root.glob("units/*/manifest.yaml")):
+        scanned += _tryit_texts(manifest_path.parent)
+    for where, text in scanned:
+        notebook_shingles = _shingles(_without_boilerplate(text))
         for label, _, reference_shingles, _ in corpus_shingles:
             overlap = len(notebook_shingles & reference_shingles)
             if overlap >= SHINGLE_THRESHOLD:
-                errors.append(f"{path} overlaps {label} (shingles={overlap})")
+                errors.append(f"{where} overlaps {label} (shingles={overlap})")
                 break
     return Report(
         name="overlap-scan", ok=not errors, errors=errors, warnings=warnings, notes=notes
