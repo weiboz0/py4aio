@@ -974,6 +974,8 @@ class _Writer:
         numpy = _module("numpy")
         if numpy is not None and isinstance(value, numpy.ndarray) and (
                 value.dtype != object or not value.size):
+            if value.ndim > MAXIMUM_DEPTH:
+                raise Unreadable("This answer is nested too deeply to be read.")
             leaves = [_scalar(item) for item in value.ravel()]
             if None in leaves:
                 raise Unreadable(f"This array holds `{value.dtype}` values, which cannot be compared.")
@@ -984,7 +986,7 @@ class _Writer:
         leaves, inner = [], None
         for item in items:
             self.nodes += 1
-            if depth > MAXIMUM_DEPTH or self.nodes > 20 * MAXIMUM_VALUES:
+            if depth >= MAXIMUM_DEPTH or self.nodes > 20 * MAXIMUM_VALUES:
                 raise Unreadable("This answer is nested too deeply to be read.")
             if (scalar := _scalar(item)) is not None:
                 shape, found = (), [scalar]

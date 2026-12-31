@@ -1125,3 +1125,14 @@ def test_presence_of_a_value_that_cannot_be_read(value: str, kind: str) -> None:
     session = cp.Session(submission(f"import numpy as np\np = {value}\n"))
     outcome, = session.presence([{"name": "p", "kind": kind}])
     assert outcome.status in ("value", "error") and (outcome.status == "value" or outcome.detail)
+
+
+@pytest.mark.parametrize("depth", [9, 10, 11, 12, 30])
+def test_an_array_and_a_list_have_the_same_depth_limit(depth: int) -> None:
+    array = np.ones((1,) * depth)
+    for value in (array, array.tolist(), array.astype(object)):
+        if depth <= 10:
+            assert cp.n1(value) == cp.n1(array)
+        else:
+            with pytest.raises(cp.Unreadable, match="nested too deeply"):
+                cp.n1(value)
