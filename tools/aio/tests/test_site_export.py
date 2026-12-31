@@ -782,3 +782,32 @@ def test_real_entry_concepts_equal_the_manifests(real):
                 "practices": list(dict.fromkeys(manifest.get("concepts_used") or []))}
             qualified += sum(c.startswith("aio-ml:") for c in entry["entry"]["concepts"]["practices"])
     assert qualified > 0
+
+
+# --- in-class Try-its (plan aio-007): lesson-solutions.ipynb is always a hidden source ------------------------
+
+
+@pytest.mark.parametrize("hidden", ["program", "reasoning", "verify"])
+def test_a_tryit_solution_in_the_bundle_is_a_leak(repo, tmp_path, hidden) -> None:
+    from tryit_fixture import ANSWER, CENTRE, SPREAD, cell, tryit, write_cells
+
+    unit = repo / "aio-ml" / "units" / "01-F1-alpha"
+    path = unit / "lessons" / "01-first.ipynb"
+    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+    cells[2:2] = [tryit("t-c", "centre", "Set `centred` and `width`."), cell("t-cc", "code", CENTRE["starter"]),
+                  tryit("t-s", "a range", "What is the range?"), cell("t-sa", "markdown", ANSWER)]
+    write_cells(path, cells)
+    write_cells(unit / "lesson-solutions.ipynb", [
+        cell("s0", "markdown", "# F1-alpha — Lesson solutions"),
+        cell("s1", "markdown", "#### Try it: centre", tryit="t-c"), cell("s2", "code", CENTRE["solution"]),
+        cell("s3", "markdown", f"#### Try it: a range\n\n{SPREAD['heading']}", tryit="t-s"),
+        cell("s4", "code", SPREAD["verify"], tags=["verify"])])
+    out = export(repo, tmp_path)
+    assert "SENTINELSOLUTION" not in "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.json"))
+    leaked = {"program": CENTRE["solution"], "verify": SPREAD["verify"],
+              "reasoning": SPREAD["heading"].split("\n\n")[0]}[hidden]
+    exported = site_export.export_aio(repo, BOOK)
+    document = json.dumps({"entry": {"md": leaked}}).encode()  # as an exporter's bug would ship it
+    with pytest.raises(site_export.AioExportError) as caught:
+        exported.guard.check({"entries/x.json": document})
+    assert "lesson-solutions.ipynb" in str(caught.value)

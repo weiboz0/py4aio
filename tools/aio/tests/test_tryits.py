@@ -318,6 +318,8 @@ def test_bad_answers(book, text, verify, hint, error) -> None:
     ("found = 9 - 2\nassert found", "needs one top-level `assert"),
     ("found = 9 - 2\nif found:\n    assert str(found) == '7'", "needs one top-level `assert"),
     ("found = '7' if 9 > 2 else ''\nassert found == '7'", "holds the answer that it should compute"),
+    ("x = 7\nassert str(x + 0) == '7'", "only repeats the answer"),
+    ("x = 7\nassert str(1 * x - 0) == '7'", "only repeats the answer"),
     ("assert str(raw.max()) == '7'", "reads `raw`, which it never binds"),
     ("assert str(9 -) == '7'", "does not parse"),
 ])
@@ -328,6 +330,8 @@ def test_a_verify_cell_computes(book, verify, error) -> None:
 def test_a_verify_cell_that_holds_its_tuple(book) -> None:
     verify = "a = [(2, 3)]\nassert str(a[0] if len(a) == 1 else a) == '(2, 3)'"
     only(answer(book, "(2, 3)", verify), "holds the answer that it should compute")
+    verify = "a = [2, 3]\nassert str(tuple(v + 0 for v in a)) == '(2, 3)'"
+    assert any("holds the answer that it should compute" in error for error in answer(book, "(2, 3)", verify))
 
 
 def test_the_verify_cell_is_tagged_and_runs(book) -> None:

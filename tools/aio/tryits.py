@@ -64,7 +64,9 @@ The rules here
   `kde=True`; never a word in plain letters. A tuple is written `(a, b)`. The hint of an answer with a
   decimal point says how to round.
 - **Verify cell:** one top-level `assert <computed> == "<answer>"` (or `str(…) == …`). The computed side,
-  with every line it depends on, must calculate something and may not hold the answer itself.
+  with every line it depends on, must calculate something and may not hold the answer itself. `x + 0`
+  and `x * 1` calculate nothing. The check knows these forms only: a cell that hides its answer in other
+  arithmetic (`6 + 1`) passes, so a reviewer reads that each one computes from the question's own data.
 
     python -m tools.aio.tryits run-lesson <notebook>    run a lesson as ci-local.sh does: without its
                                                         starters, and then each starter alone
@@ -494,18 +496,35 @@ def verify_errors(tryit: TryIt, answer: str, value: Any) -> list[str]:
         return [*errors, f"the verify cell needs one top-level `assert <computed> == {answer!r}`"]
     nodes = list(_depends_on(sides[0], body))
     parts = [part for node in nodes for part in ast.walk(node)]
-    works = any(isinstance(part, (ast.BinOp, ast.Compare, ast.BoolOp, ast.ListComp, ast.GeneratorExp))
+    works = any(isinstance(part, ast.BinOp) and not _changes_nothing(part)
+                or isinstance(part, (ast.Compare, ast.BoolOp, ast.ListComp, ast.GeneratorExp))
                 or isinstance(part, ast.Call) and cp._last_name(part.func) not in _NO_WORK
                 for part in parts)
     if not works:
         errors.append("the verify cell only repeats the answer: it must compute it")
     copied = any(isinstance(part, ast.Constant) and part.value == answer for part in parts)
     if isinstance(value, (tuple, list)):
-        copied = copied or any(isinstance(part, (ast.Tuple, ast.List))
-                               and _literal(ast.unparse(part)) == value for part in parts)
+        copied = copied or any(isinstance(part, (ast.Tuple, ast.List)) and _as_lists(
+            _literal(ast.unparse(part))) == _as_lists(value) for part in parts)
     if copied:
         errors.append("the verify cell holds the answer that it should compute")
     return errors
+
+
+def _changes_nothing(node: ast.BinOp) -> bool:
+    """`x + 0`, `x * 1` and the like: no work."""
+    def holds(side: ast.expr, number: int) -> bool:
+        return isinstance(side, ast.Constant) and type(side.value) in (int, float) and side.value == number
+
+    if isinstance(node.op, (ast.Add, ast.Sub)):
+        return holds(node.right, 0) or isinstance(node.op, ast.Add) and holds(node.left, 0)
+    if isinstance(node.op, (ast.Mult, ast.Div, ast.FloorDiv, ast.Pow)):
+        return holds(node.right, 1) or isinstance(node.op, ast.Mult) and holds(node.left, 1)
+    return False
+
+
+def _as_lists(value: Any) -> Any:
+    return [_as_lists(item) for item in value] if isinstance(value, (tuple, list)) else value
 
 
 def _depends_on(side: ast.expr, body: list[ast.stmt]) -> Iterator[ast.AST]:

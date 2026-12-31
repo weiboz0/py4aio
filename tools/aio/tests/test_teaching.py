@@ -225,6 +225,13 @@ def test_another_tryit_teaches_nothing(book) -> None:
     only(found, "Try-it t-rank: its solution calls `np.argsort`")
 
 
+def test_an_earlier_starter_teaches_nothing(book) -> None:
+    use(book, "np.sqrt(prices)", "t-centre-code")
+    rank = book.find("s8")
+    rank["source"] = rank["source"].replace("    return", "    np.sqrt(values)\n    return")
+    some(book.teaching().errors, "Try-it t-rank: its solution calls `np.sqrt`")
+
+
 @pytest.mark.parametrize("prose", ["Use `np.sqrt(a)`.", "```python\nnp.sqrt(raw)\n```"])
 def test_a_call_named_in_the_lessons_text_is_taught(book, prose) -> None:
     use(book, "np.sqrt(prices)", "s2")
@@ -285,6 +292,33 @@ def test_names_that_are_safe(book, line) -> None:
     assert book.teaching().ok, book.teaching().errors
 
 
+READER = "def low_end():\n    return raw.min()"
+
+
+@pytest.mark.parametrize(("above", "later"), [
+    (READER, "print(low_end())"),
+    (READER + "\ndef twice():\n    return low_end() * 2", "print(twice())"),
+    ("class Low:\n    def end(self):\n        return raw.min()\nlow_one = Low()", "print(low_one.end())"),
+])
+def test_a_global_that_a_lesson_function_reads(book, above, later) -> None:
+    """The function stands above the box, and only its call comes after it."""
+    book.find("a2")["source"] += "\n" + above
+    book.find("a4")["source"] = later
+    assert book.teaching().ok, book.teaching().errors
+    bind(book, "raw = np.array([0.0])")
+    only(book.teaching().errors, "Try-it t-centre: its starter binds `raw`", "cell a4 reads later")
+    book.find("a4")["source"] = f"raw = np.array([3.0])\n{later}"  # the lesson sets it again first
+    assert book.teaching().ok, book.teaching().errors
+    book.find("a4")["source"] = "print(1)"  # never called
+    assert book.teaching().ok, book.teaching().errors
+
+
+def test_an_augmented_assignment_reads_its_name(book) -> None:
+    book.find("a4")["source"] = "raw += 1"
+    bind(book, "raw = np.array([0.0])")
+    only(book.teaching().errors, "its starter binds `raw`, which the lesson's cell a4 reads later")
+
+
 def test_a_name_read_only_above_or_in_another_part_is_safe(book) -> None:
     bind(book, "order = 3")
     assert book.teaching().ok
@@ -302,6 +336,18 @@ def test_a_solution_that_holds_a_set_b_solution(book) -> None:
     only(book.teaching().errors, "Try-it t-centre: its solution holds 100% of the solution of F2-p01")
     book.practice["set"] = "A"
     assert book.teaching().ok
+
+
+@pytest.mark.parametrize(("own_work", "part"), [(1, "64%"), (3, None)])
+def test_how_much_of_a_practice_solution_is_too_much(book, own_work, part) -> None:
+    """Most of it is, though it has a line of its own; less than 60% of it is not."""
+    extra = "".join(f"extra_{n} = [one * 3 for one in v]\n" for n in range(own_work))
+    book.practice["solution"] = ("import numpy as np\n\nv = np.array([5.0, 1.0])\naround = v - v.mean()\n"
+                                 f"big = around.max() - around.min()\n{extra}assert big > 0")
+    if part is None:
+        assert book.teaching().ok, book.teaching().errors
+    else:
+        only(book.teaching().errors, f"its solution holds {part} of the solution of F2-p01")
 
 
 def test_a_shared_piece_is_for_a_reviewer(book) -> None:

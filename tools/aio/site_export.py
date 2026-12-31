@@ -21,7 +21,8 @@ The bundle boundary is the aio Student Edition (`tools/aio/publish.py`, edition 
   through `mock_rows` (allow-listed fields); `solutions/**`, `rubric.md` and `data/**` are never
   opened by the export path.
 
-Hidden sources (`*_solution.ipynb` of an unselected row, `mocktests/*/solutions/**`, `rubric.md`)
+Hidden sources (`*_solution.ipynb` of an unselected row, every `lesson-solutions.ipynb`,
+`mocktests/*/solutions/**`, `rubric.md`)
 are opened in exactly two places: `_selected_solution` (behind `selected(row)`) and `LeakGuard`
 (D.10), which scans every text-bearing bundle string for hidden-only signatures before the write.
 """
@@ -1045,6 +1046,10 @@ class AioSiteExporter:
                 if not self.publisher.selected(row):
                     solution = folder / str(row["solution_path"])
                     self.guard.hide_notebook(solution, self.rel(solution))
+            # In-class Try-its (plan aio-007): the site ships only their hashes and grading data.
+            tryits = folder / "lesson-solutions.ipynb"
+            if tryits.is_file():
+                self.guard.hide_notebook(tryits, self.rel(tryits))
         for test in self.config.mocktests:
             root = self.root / "mocktests" / test
             for solution in sorted((root / "solutions").glob("*.ipynb")):

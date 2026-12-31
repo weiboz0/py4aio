@@ -27,7 +27,8 @@ lesson, a bridge notebook included. Try-its and API cards teach nothing. The sta
 the Python blocks of the statement are checked; the baseline is that of `api-comments-check`. That a
 Try-it needs no untaught *idea* is for a reviewer: the books declare prerequisites for each unit only.
 
-**Names.** A starter binds no name that a later cell of its part reads before assigning it. An import
+**Names.** A starter binds no name that a later cell of its part reads before assigning it, itself or
+through a function or class of the lesson, wherever that is defined. An import
 that binds the same name to the same thing as the lesson does is fine.
 
 **Practice.** A program solution may not cover most of a Set B or Set C solution of its unit. Both are
@@ -442,12 +443,25 @@ def name_errors(unit: Unit) -> list[str]:
         shared = {(name, what) for _index, node in lesson for name, what in _imported(node).items()}
         bound = {name for node in starter for name in cp.bindings(node)} - {
             name for name, what in brought.items() if (name, what) in shared}
+        classes = {node.name for _index, node in lesson if isinstance(node, ast.ClassDef)}
         assigned: set[str] = set()
+        behind: dict[str, set[str]] = {}  # a function, a class or its instance -> the globals its code reads
         for index, node in lesson:
-            if index < tryit.index:
-                continue
             # A statement reads before it binds; `x += 1` also reads.
             reads = set(cp.free_names(node))
+            own = isinstance(node, cp.DEFINITIONS)
+            pending = list(reads)
+            while pending:  # what the functions it uses read, and the functions that those use
+                more = behind.get(pending.pop(), set()) - reads
+                reads |= more
+                pending += more
+            made = {name for name in reads if name in classes and name in behind}
+            for name in cp.bindings(node):
+                behind.pop(name, None)
+                if own or made:
+                    behind[name] = set(reads) if own else set().union(*(behind.get(one, set()) for one in made))
+            if index < tryit.index:
+                continue
             if isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):
                 reads.add(node.target.id)
             for name in sorted(reads & bound - assigned):

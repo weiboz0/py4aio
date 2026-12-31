@@ -53,6 +53,33 @@ def test_a_solution_in_a_lesson(book) -> None:
     only(hygiene(book), FIRST, "holds the solution of Try-it t-centre")
 
 
+@pytest.mark.parametrize("where", ["t-centre", "a5", "o0"])
+@pytest.mark.parametrize("form", ["```python\n{0}\n```", "{1}", "~~~\n{2}\n~~~"])
+def test_a_solution_in_the_lessons_text(book, where, form) -> None:
+    """Fenced and whole, as two code spans, and fenced without the given lines and in other spacing."""
+    lines = ["centred = prices - prices.mean()", "width = centred.max() - centred.min()"]
+    book.find(where)["source"] += "\n\n" + form.format(
+        book.find("s2")["source"], f"First `{lines[0]}`, then `{lines[1]}`.",
+        "\n".join(lines).replace(" - ", "-"))
+    only(hygiene(book), "holds the solution of Try-it t-centre")
+
+
+@pytest.mark.parametrize("where", ["t-spread", "a5"])
+def test_a_worked_answer_in_the_lessons_text(book, where) -> None:
+    reasoning = "Take the smallest entry away from the largest one,\nand nothing else is needed at all."
+    book.find("s3")["source"] = f"#### Try it: a range by hand\n\n{reasoning}\n\n**Answer:** `7`"
+    assert hygiene(book) == []
+    book.find(where)["source"] += "\n\nWell. " + reasoning.replace("\n", " ")
+    only(hygiene(book), "holds the worked answer of Try-it t-spread")
+
+
+def test_what_a_statement_may_share_with_its_solution(book) -> None:
+    """The given lines, and one of the two lines that the student writes."""
+    book.find("t-centre")["source"] += "\n\n```python\nprices = np.array([4.0, 7.0, 10.0])\n```"
+    book.find("a5")["source"] += "\n\n`width = centred.max() - centred.min()`"
+    assert hygiene(book) == []
+
+
 @pytest.mark.parametrize("where", ["t-spread", "a5"])
 def test_an_answer_line_in_a_lesson(book, where) -> None:
     book.find(where)["source"] += "\n\n**Answer:** `7`"

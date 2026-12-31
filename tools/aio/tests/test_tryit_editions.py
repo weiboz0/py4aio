@@ -167,6 +167,20 @@ def test_a_box_without_its_solution(built) -> None:
     assert any("a Try-it box without its solution" in error for error in errors(built))
 
 
+def test_a_box_with_the_solution_of_another(built) -> None:
+    def swapped(segments):
+        """The two solution panels change places; each box still has one."""
+        starts = [n for n, item in enumerate(segments) if item["text"] == "::: {.tryitsolution}"]
+        panels = [segments[at:next(n for n, item in enumerate(segments) if n > at and item["text"] == ":::") + 1]
+                  for at in starts]
+        for at, old, new in reversed(list(zip(starts, panels, reversed(panels), strict=True))):
+            segments[at:at + len(old)] = new
+        return segments
+
+    rewrite(built, "teacher", swapped)
+    assert any("the box of Try-it t-centre holds the solution of t-spread" in error for error in errors(built))
+
+
 def test_a_title_outside_a_box(built) -> None:
     rewrite(built, "student", lambda segments: [
         {**item, "text": "::: {.answers}"} if item["text"] == "::: {.tryitbox}" else item for item in segments])
