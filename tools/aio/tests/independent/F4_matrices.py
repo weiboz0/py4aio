@@ -225,4 +225,40 @@ inv_b = True
 inv_c = False
 inv_d = False
 ''')],
+    # The unit's in-class Try-its (plan aio-008), solved from the page's text alone.
+    "f4-try-matrices-as-linear-maps": [("opus", '''\
+brought = nutrient_table * soup_spoons
+soup_totals = brought.sum(axis=1)
+main_source = brought.argmax(axis=1)
+''')],
+    "f4-try-matrix-from-action": [("opus", '''\
+basis = np.eye(n_tanks)
+gauge_matrix = basis[:-1] - basis[-1]
+'''), ("opus: ones and minus ones put into zeros", '''\
+gauge_matrix = np.zeros((n_tanks - 1, n_tanks))
+gauge_matrix[:, -1] = -1
+rows = np.arange(n_tanks - 1)
+gauge_matrix[rows, rows] = 1
+''')],
+    "f4-try-matrix-multiplication": [("opus", '''\
+last_orders = cake_orders[:, -1]
+last_day_kg = (flour_use * last_orders).sum(axis=1)
+n_products = flour_use.size
+'''), ("opus", '''\
+last_day_kg = flour_use @ cake_orders[:, -1]
+n_products = flour_use.shape[0] * cake_orders.shape[0]
+''')],
+    "f4-try-gram-matrices": [("opus: the difference as a combination of the rows", '''\
+basis = np.eye(len(kept_gram))
+mix = basis[row_a] - basis[row_b]
+gap_length = np.sqrt(mix @ kept_gram @ mix)
+'''), ("opus", '''\
+gap_length = np.sqrt(kept_gram[row_a, row_a] - 2 * kept_gram[row_a, row_b] + kept_gram[row_b, row_b])
+''')],
+    "f4-try-outer-products": [("opus", '''\
+glow = (glow_power * down_part)[:, None] * across_part[None, :]
+clean_photo = glow_photo - glow
+'''), ("opus: a column times a row with @", '''\
+clean_photo = glow_photo - glow_power * (down_part.reshape(-1, 1) @ across_part.reshape(1, -1))
+''')],
 }

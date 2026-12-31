@@ -244,4 +244,76 @@ sample_means = success_counts / N
 empirical_audit_tail = (np.abs(success_counts - N * p_need_given_alert) >= N * EPSILON).mean()
 print(p_need_given_alert, p_need_given_alert_bayes, audit_envelope, decision, empirical_audit_tail)
 ''')],
+    # The unit's in-class Try-its (plan aio-008), solved from the page's text alone.
+    "f5-try-expectation": [("opus: the table of the profit, with the tickets that win nothing", '''\
+n_empty = n_tickets - prize_tickets.sum()
+won = ((prize_tokens - ticket_price) * prize_tickets).sum()
+mean_profit = (won - ticket_price * n_empty) / n_tickets
+mean_win = mean_profit + ticket_price
+'''), ("opus", '''\
+probs = prize_tickets / n_tickets
+mean_win = (prize_tokens * probs).sum()
+mean_profit = mean_win - ticket_price
+''')],
+    "f5-try-variance": [("opus", '''\
+away = game_pay - (game_pay * game_probs).sum()
+pay_spread = np.sqrt((away**2 * game_probs).sum())
+p_near = game_probs[np.abs(away) <= pay_spread].sum()
+'''), ("opus: the complement, and squares in place of a root", '''\
+mu = (game_pay * game_probs).sum()
+square = (game_pay - mu)**2
+var = (square * game_probs).sum()
+pay_spread = var**0.5
+p_near = 1 - (game_probs * (square > var)).sum()
+''')],
+    "f5-try-independence": [("opus", '''\
+p_x = joint_probs.sum(axis=1)
+p_y = joint_probs.sum(axis=0)
+if_indep = p_x[:, None] * p_y[None, :]
+are_indep = bool(np.abs(joint_probs - if_indep).max() < 1e-9)
+''')],
+    "f5-try-variance-of-sums": [("opus", '''\
+var_sorting = sorting_sd**2
+var_border = border_sd**2
+sd_parcel_a = np.sqrt(var_sorting + var_border + var_border)
+sd_parcel_b = np.sqrt(var_sorting + 2**2 * var_border)
+''')],
+    "f5-try-sampling-simulation": [("opus", '''\
+rng = np.random.default_rng(dice_seed)
+rolls = rng.integers(1, 7, size=(n_rolls, 3))
+p_solo = (2 * rolls.max(axis=1) > rolls.sum(axis=1)).mean()
+'''), ("opus: each die in turn beats the other two", '''\
+rolls = np.random.default_rng(dice_seed).integers(1, 7, size=(n_rolls, 3))
+a, b, c = rolls[:, 0], rolls[:, 1], rolls[:, 2]
+solo = (a > b + c) | (b > a + c) | (c > a + b)
+p_solo = solo.sum() / n_rolls
+''')],
+    "f5-try-covariance": [("opus: the shortcut", '''\
+together = (tea_sold * ice_sold).mean() - tea_sold.mean() * ice_sold.mean()
+extra_total = 2 * together
+extra_diff = -2 * together
+'''), ("opus", '''\
+cov = ((tea_sold - tea_sold.mean()) * (ice_sold - ice_sold.mean())).mean()
+extra_total = 2 * cov
+extra_diff = -extra_total
+''')],
+    "f5-try-conditional-probability": [("opus", '''\
+days = bus_counts.sum(axis=1)
+bus_given_weather = bus_counts / days[:, None]
+worst_weather = bus_given_weather[:, 2].argmax()
+''')],
+    "f5-try-bayes-rule": [("opus", '''\
+routes = made_share * fault_rate
+p_faulty = routes.sum()
+made_by = routes / p_faulty
+''')],
+    "f5-try-hoeffding-inequality": [("opus: the form for different widths", '''\
+squared_widths = panel_sizes * (score_high - score_low)**2
+high_bounds = np.exp(-2.0 * (panel_sizes * mean_margin)**2 / squared_widths)
+smallest_panel = panel_sizes[high_bounds <= risk_limit].min()
+'''), ("opus", '''\
+width = score_high - score_low
+high_bounds = np.exp(-2.0 * panel_sizes * mean_margin**2 / width**2)
+smallest_panel = panel_sizes[np.argmax(high_bounds <= risk_limit)]
+''')],
 }

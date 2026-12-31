@@ -314,4 +314,89 @@ t2 = w @ u2
 t3 = w @ u3
 print(t1, t2, t3, np.allclose(t1 * u1 + t2 * u2 + t3 * u3, w))
 ''')],
+    # The unit's in-class Try-its (plan aio-008), solved from the page's text alone.
+    "f2-try-vectors-and-norms": [("opus", '''\
+def longer_by(first, second):
+    lengths = np.sqrt((np.array([first, second])**2).sum(axis=1))
+    return lengths[0] - lengths[1]
+''')],
+    "f2-try-distance-metrics": [("opus", '''\
+# one row per step: to the stop, on to the goal, and the direct way
+steps = np.array([stop_pos - start_pos, goal_pos - stop_pos, goal_pos - start_pos])
+blocks = np.abs(steps).sum(axis=1)
+lines = np.sqrt((steps**2).sum(axis=1))
+
+extra_manhattan = blocks[0] + blocks[1] - blocks[2]
+extra_euclid = lines[0] + lines[1] - lines[2]
+''')],
+    "f2-try-dot-product": [("opus", '''\
+a_dot_w = dot_aa + 3 * dot_ab
+b_dot_w = dot_ab + 3 * dot_bb
+dot_uw = 2 * a_dot_w - b_dot_w
+length_u = np.sqrt(4 * dot_aa - 4 * dot_ab + dot_bb)
+'''), ("opus: two vectors that have the same three dot products", '''\
+a = np.array([np.sqrt(dot_aa), 0.0])
+along = dot_ab / a[0]
+b = np.array([along, np.sqrt(dot_bb - along**2)])
+u = 2 * a - b
+w = a + 3 * b
+dot_uw = u @ w
+length_u = np.linalg.norm(u)
+''')],
+    "f2-try-cosine-similarity": [("opus", '''\
+new_dot = scale_a * scale_b * (len_a * len_b * sim_ab)
+new_len_a = abs(scale_a) * len_a
+new_len_b = abs(scale_b) * len_b
+new_sim = new_dot / (new_len_a * new_len_b)
+'''), ("opus: only the signs of the scales matter", '''\
+if scale_a * scale_b > 0:
+    new_sim = sim_ab
+else:
+    new_sim = -sim_ab
+new_dot = abs(scale_a) * len_a * abs(scale_b) * len_b * new_sim
+''')],
+    "f2-try-unit-vectors": [("opus", '''\
+def motor_force(wind, strength):
+    back = -wind
+    return back * np.sqrt(strength**2 / (back @ back))
+''')],
+    "f2-try-orthogonality-orthonormality": [("opus", '''\
+def axes_kind(table):
+    n = table.shape[0]
+    all_unit = True
+    for i in range(n):
+        for j in range(i):
+            if abs(table[i] @ table[j]) >= 1e-9:
+                return "neither"
+        if abs(table[i] @ table[i] - 1) >= 1e-9:
+            all_unit = False
+    return "orthonormal" if all_unit else "orthogonal"
+'''), ("opus: all dot products at once", '''\
+def axes_kind(table):
+    dots = (table[:, None, :] * table[None, :, :]).sum(axis=2)
+    where = np.arange(len(table))
+    lengths = np.sqrt(dots[where, where])
+    dots[where, where] = 0
+    if np.abs(dots).max() >= 1e-9:
+        return "neither"
+    if np.abs(lengths - 1).max() >= 1e-9:
+        return "orthogonal"
+    return "orthonormal"
+''')],
+    "f2-try-projection": [("opus: take away the part across the road", '''\
+across = np.array([-road_arrow[1], road_arrow[0]])
+across = across / np.linalg.norm(across)
+road_point = hiker_pos - (hiker_pos @ across) * across
+'''), ("opus", '''\
+road_point = (hiker_pos @ road_arrow) / (road_arrow @ road_arrow) * road_arrow
+''')],
+    "f2-try-residuals": [("opus", '''\
+wall_hat = wall_arrow / np.linalg.norm(wall_arrow)
+along_wall = (ball_velocity @ wall_hat) * wall_hat
+after_bounce = 2 * along_wall - ball_velocity
+'''), ("opus: turn round the part across the wall", '''\
+across = np.array([-wall_arrow[1], wall_arrow[0]])
+into_wall = (ball_velocity @ across) / (across @ across) * across
+after_bounce = ball_velocity - 2 * into_wall
+''')],
 }

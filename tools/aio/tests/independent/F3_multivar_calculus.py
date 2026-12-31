@@ -187,4 +187,40 @@ flat_point = np.array([xs[col], ys[row]])
 steep_norm = table.reshape(-1)[np.argmax(table)]
 print(flat_point, steep_norm)
 ''')],
+    # The unit's in-class Try-its (plan aio-008), solved from the page's text alone.
+    "f3-try-partial-derivatives": [("opus", '''\
+def chair_rate(lamps, chairs):
+    return 80 - lamps - 4 * chairs
+
+
+def best_lamps(chairs):
+    # the lamp slope 50 - 2x - y is zero at the top of the slice
+    return 25 - chairs / 2
+''')],
+    "f3-try-gradient": [("opus", '''\
+def sums_gradient(vec):
+    return 2 * vec.sum() - 3 * vec**2
+''')],
+    "f3-try-multivar-chain-rule": [("opus", '''\
+partials = np.array([temp_x, temp_h, temp_t])
+rates = np.array([speed_x, speed_h, 1.0])  # t itself moves at the rate 1
+reading_rate = partials @ rates
+# change speed_h by just enough to cancel the whole rate
+steady_h = speed_h - reading_rate / temp_h
+''')],
+    "f3-try-tanh-derivative": [("opus", '''\
+largest_trusted = np.sqrt(1 - min_slope)
+trusted = 1 - sent_values**2 >= min_slope
+'''), ("opus: both limits, as tanh is odd", '''\
+largest_trusted = (1 - min_slope)**0.5
+trusted = (sent_values <= largest_trusted) & (sent_values >= -largest_trusted)
+''')],
+    "f3-try-sum-of-squares-gradients": [("opus", '''\
+# Q is a parabola in c: mean(v^4) c^2 - 2 mean(d v^2) c + mean(d^2)
+square = car_speed**2
+score_slope = 2 * brake_coef * (square**2).mean() - 2 * (slide_dist * square).mean()
+'''), ("opus", '''\
+misses = slide_dist - brake_coef * car_speed**2
+score_slope = -2 / len(misses) * np.sum(misses * car_speed**2)
+''')],
 }
