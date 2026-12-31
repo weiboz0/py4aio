@@ -1,6 +1,6 @@
 # Plan aio-008 — Roll-out 1: scored checks and Try-its for F2, F3, F4 and F5
 
-**Status:** plan gate CLOSED on v4 (2026-12-30). Branch rebuilt on `main` 24839b6 (2026-12-31); Phase A in progress.
+**Status:** plan gate CLOSED on v4 (2026-12-30). Branch rebuilt on `main` 24839b6 (2026-12-31); Phases A to C done; content gate CLOSED (2026-12-31).
 **Spec:** design 019 v6 D3 to D9 and §3 ("a few units per plan"); the audit tables of aio-004; the mechanisms of aio-006 (cases) and aio-007 (markers, Try-its).
 **Repositories:** py4aio, mirrored to py4kids; the browser run, the ledgers and the deployment are py4kids only.
 **Needs first:** aio-006, aio-010 and aio-007 merged in py4aio, in this order. The branch is then rebuilt on `main`, and the counts and warnings are listed again before Phase A.
@@ -127,5 +127,34 @@ Left by earlier plans, and assigned here: C4 p15, whose model now has a name (ai
 - **[codex] gpt-6.3-astra: APPROVE.** Closed, no new finding. **[opus] Opus 5.6: APPROVE WITH NITS** stands from round 2, its nits folded.
 
 ## Content Review
+
+Both reviewers solved every scored item and every Try-it blind, from the student's text alone; all their values agree with the solutions.
+[opus] ran one fresh reviewer for each unit, [codex] first one call for each unit, then small slices.
+
+### Round 1 (17db265)
+- **[opus] Opus 5.6: APPROVE WITH NITS**, all four units. **[codex] gpt-6.1-terra: REJECT**, all four units; by its own words not exhaustive.
+- All `[FIXED]` unless noted. Wrong work that passed: F2 p03 (the sign), F2 p16 (one wrong row), F2's axes Try-it, F3 p17 (one flat array), F3 p18 (a point beside the grid), F5 p18 (a sorted copy for a shuffled one).
+  Correct work that failed: F3 p18 (sets that were no grids), F4 p07 and p09 (the ban's scope), F4's Gram and outer-product Try-its (number of vectors, whole-number arrays), F4 p09's own answer check.
+  Shipped texts that gave too much: F5 p21's two results.
+- `[WONTFIX]` F2 p16's bound on `max_err`: a bound on a rounding error is a residual bound, which D5 allows.
+- New erratum: F4 p14, whose old wording could exclude the pair it asks for. Confirmed by both.
+
+### Round 2 (7e14772)
+- **[opus]: APPROVE** for F2 and F3, **APPROVE WITH NITS** for F4 and F5. **[codex]: REJECT**, in 11 slices.
+- All `[FIXED]`: function results of which only some rows were observed (a sweep of all four units found seven, and long stored arrays that were only sampled); F5 p18's texts, which could be rearranged to the formula asked for (its `rng` now varies and plain values are compared); F4 p17's limit on nearly parallel rows; methods that a statement demands and no part tests now have a checklist line.
+- `[WONTFIX]` [codex] F2's axes Try-it accepts a test of the squared length: the tolerance only absorbs rounding, so both are right. The statement now says so.
+
+### Round 3 (ff27f74), with trial programs graded by both
+- **[opus]: APPROVE**, all four units. F5 p08's variance texts are allowed, because the statement names `np.var` and the three arrays.
+- **[codex]: APPROVE** for all practice items but one. `[FIXED]`: F4 p17 refused an exact answer with entries of 1e7, so the statement now asks for entries between -10 and 10, where every valid answer clears the limit by a factor of 6e4; a Try-it of F4 said "whole numbers" for integers.
+
+### Round 4 (b91afb6, 7094074)
+- **[opus]: APPROVE** (F4 p17). **[codex]: APPROVE** (Try-its), **APPROVE WITH NITS** (F4 p13 to p20). **CONSENSUS.**
+- `[WONTFIX]` [codex], a nit: the test of F4 p17 does not enforce the stated range. A right decomposition outside it passes too, which is lenient and never unfair.
+
+### Follow-ups, older than this plan
+- Lesson text: F2 part 03 solves the `unit_rows` of p16, and Checkpoint 6 the core of p06; F3 part 02, answer 2 of Checkpoint 8, has two ratios upside down; F4 p16 (c) speaks of covariance, which comes in F5.
+- F5 p20's and p21's given check cells print more than they need.
+- They go to an errata batch with its own diagnosis.
 
 ## Post-Execution Report
