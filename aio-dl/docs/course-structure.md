@@ -4,6 +4,7 @@ Status: live.
 
 The independent Round 2 schedule runs across local weeks 1–37 and display weeks 41–77.
 Its explicit ledger totals 10,270 minutes; the live manifests reconcile every lesson, practice ID, path, and minute.
+The lessons also hold 11 in-class Try-its, 50 minutes in all: optional, and in no total or week of this schedule.
 
 | Local week | Display week | Allocation | Minutes |
 |---:|---:|---|---:|

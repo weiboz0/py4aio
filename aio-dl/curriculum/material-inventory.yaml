@@ -4,8 +4,8 @@ counts:
   concepts: 37
   unit_practices: 148
   lesson_sessions: 37
-  unit_nonpractice_notebooks: 49
-  unit_notebooks: 345
+  unit_nonpractice_notebooks: 50
+  unit_notebooks: 346
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 10090
@@ -24,6 +24,7 @@ input_paths:
 - mocktests/r2-001/solutions/p04_solution.ipynb
 - mocktests/r2-001/solutions/p05_solution.ipynb
 - syllabus.md
+- units/B2-019-attention-transformers/lesson-solutions.ipynb
 - units/B2-019-attention-transformers/lesson.ipynb
 - units/B2-019-attention-transformers/lessons/00-aio-ml-bridge.ipynb
 - units/B2-019-attention-transformers/lessons/01-query-key-value-and-scaled-dot-product.ipynb
@@ -378,7 +379,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 05e188b2cca40d5a5df10a6068afa1e3528d59ea8266a72cc73de727d2bd6eeb
+  semantic_sha256: 8ae5903a8e399f5b1618154d945769c50b1000c3542491e8232d8139f6431ef2
 manifests:
 - path: mocktests/r2-001/manifest.yaml
   kind: yaml
@@ -1548,6 +1549,232 @@ notebooks:
   - torch.zeros_like
   - train_x.mean
   - train_x.std
+- path: units/B2-019-attention-transformers/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 568dde271673513c6fb4e84469d1adac158bfa06341b9ea2f26ad9f517af3a30
+  anchors:
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: Back from the weights :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: Back from the weights'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: Back from the weights :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: Back from the weights'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: From lengths to masked scores :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: From lengths to masked scores'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: From lengths to masked scores :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: From lengths to masked scores'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: Who read the future? :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: Who read the future?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: Who read the future? :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: Who read the future?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: One head only :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: One head only'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: One head only :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: One head only'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: Pairs that hardly move :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: Pairs that hardly move'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: Pairs that hardly move :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: Pairs that hardly move'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: More heads, shorter input :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: More heads, shorter input'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: More heads, shorter input :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: More heads, shorter input'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: One number is edited :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: One number is edited'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: One number is edited :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: One number is edited'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: One token through a block :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: One token through a block'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: One token through a block :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: One token through a block'
+    cell_ordinal: 2
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: How far does an edit spread? :: cell 1'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: How far does an edit spread?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-019-attention-transformers/lesson-solutions.ipynb :: B2-019 — Lesson solutions > Try it: Which hours
+      look alike? > Try it: Three tables without names > Try it: How far does an edit spread? :: cell 2'
+    heading_path:
+    - B2-019 — Lesson solutions
+    - 'Try it: Which hours look alike?'
+    - 'Try it: Three tables without names'
+    - 'Try it: How far does an edit spread?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - B2-019-attention-transformers
+  declared_concept_ids:
+  - attention-complexity
+  - attention-mask
+  - causal-self-attention
+  - matrix-transpose
+  - multi-head-attention
+  - position-wise-feed-forward
+  - query-key-value-attention
+  - scaled-dot-product-attention
+  - sinusoidal-positional-encoding
+  - transformer-block
+  - transformer-residual-layernorm
+  declared_problem_ids: []
+  api_tokens:
+  - back.sum
+  - changed.append
+  - ffn.parameters
+  - nn.Linear
+  - nn.ReLU
+  - nn.Sequential
+  - np.allclose
+  - np.arange
+  - np.array
+  - np.array_equal
+  - np.exp
+  - np.log
+  - np.maximum
+  - np.ones
+  - np.random.default_rng
+  - np.sqrt
+  - np.swapaxes
+  - np.tril
+  - np.where
+  - p.numel
+  - projected.reshape
+  - rng.normal
+  - row.max
+  - row_weights.max
+  - scores.max
+  - t.mean
+  - t.std
+  - torch.manual_seed
+  - torch.randn
+  - weights.sum
+  - x.clone
+  - x.copy
 - path: units/B2-019-attention-transformers/lesson.ipynb
   kind: notebook
   semantic_sha256: 737d4828c9973c7107bcdf0d0ba42312f90c93a667ec1f95f63a0dd009c309dd
