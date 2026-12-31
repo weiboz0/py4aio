@@ -132,6 +132,7 @@ MISTAKES = {
         ("the best fold is reported", "part_train, part_label, cv=5).mean()", "part_train, part_label, cv=5).max()"),
         ("ten folds are used", "part_train, part_label, cv=5)", "part_train, part_label, cv=10)"),
         ("the comparison is turned round", "mean_three > mean_two", "mean_two > mean_three"),
+        ("a tie counts as larger", "mean_three > mean_two", "mean_three >= mean_two"),
     ],
     "c4-try-tabular-feature-engineering": [
         ("the held-out rows count in the scores",

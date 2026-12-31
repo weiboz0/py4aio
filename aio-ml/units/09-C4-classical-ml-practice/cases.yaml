@@ -186,6 +186,8 @@ try-its:
     - {part_seed: '12'}
     - {part_seed: '48'}
     - {part_seed: '31'}
+    # a tie: every fold scores the same with two sensors and with three
+    - {part_seed: '10'}
   c4-try-tabular-feature-engineering:
     concept: tabular-feature-engineering
     minutes: 6

@@ -13,13 +13,13 @@ try-its:
     minutes: 6
     form: program
     answers:
-    # a subclass that gives this total itself, and overrides at most one of the three methods it inherits
+    # a subclass that gives this total itself, and overrides exactly one of the three methods it inherits
     - what: NightFare
       place: part
       observe: >-
         issubclass(NightFare, Fare)
         and sum(getattr(NightFare, name).__qualname__ != getattr(Fare, name).__qualname__
-        for name in ("price", "ride", "total")) <= 1
+        for name in ("price", "ride", "total")) == 1
         and abs(NightFare(base_price, night_extra).total(night_trips) - night_cost) < 1e-9
       under: substituted
       predicate: true

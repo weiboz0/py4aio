@@ -106,7 +106,8 @@ try-its:
     - {what: one_head when d cannot be divided evenly, place: part, observe: 'one_head(projected, 5, 0)', under: substituted, raises: ValueError}
     forbid:
     - banned: [np.reshape, 'method:reshape', transpose, np.transpose, 'method:transpose', np.swapaxes,
-               'method:swapaxes', np.moveaxis, np.split, np.array_split]
+               'method:swapaxes', np.moveaxis, np.rollaxis, np.permute_dims, np.matrix_transpose,
+               np.split, np.array_split, np.dsplit, np.hsplit, np.vsplit]
       scope: {functions: [one_head]}
     sets:
     - {projected: 'np.random.default_rng(1).normal(size=(1, 4, 6)).round(1)'}

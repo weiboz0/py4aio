@@ -2,6 +2,10 @@
 
 MISTAKES = {
     "c7-try-python-inheritance": [
+        ("only the constructor is written, and no method is overridden",
+         ("super().__init__(base)\n        self.extra = extra\n\n    def price(self, km):\n"
+          "        return super().price(km) + self.extra"),
+         "super().__init__(base + extra)"),
         ("the night price forgets the extra", "return super().price(km) + self.extra", "return super().price(km)"),
         ("the extra replaces the ordinary price", "return super().price(km) + self.extra", "return self.extra"),
         ("the price per kilometre is lost", "return super().price(km) + self.extra", "return self.base + self.extra"),
