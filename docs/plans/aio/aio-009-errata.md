@@ -1,6 +1,6 @@
 # Plan aio-009 — Errata found by the parity audit
 
-**Status:** plan gate CLOSED on v5 (2026-12-30: [codex] gpt-6.3-astra APPROVE, [opus] Opus 5.6 APPROVE WITH NITS); v6 folds the last finding.
+**Status:** plan gate and content gate CLOSED (2026-12-30); full gate run pending.
 **Origin:** plan aio-004's reviewers read all 249 code items and the teaching sections of 186 concepts.
 **Diagnosis (AGENTS.md, 2-way, 2026-12-30):** [codex] gpt-6.3-astra on every item. Claude inline, from the notebooks, on every substantive item: 1 to 5, 9, 11a, 11b (p13 and p30: both solutions append the objective, then test for stopping, so the last pass counts; neither statement says so), 11c (all six problems: none names an exception; the C12 solutions raise `ValueError`), 11d, 12a, and C9 p16 and C12 p12 of 12b. The two agree on every one.
 Items 6 to 8 and 10 and the rest of 12b are wording and navigation, checked by Codex.
@@ -111,5 +111,16 @@ C4 p18's `s^\*` is not an error: the PDFs handle it, and aio-005 owns the site's
 **[codex]: APPROVE.** **[opus]: APPROVE WITH NITS:** F7 p11 and p12 broke the plan's own rule `[FIXED]` in v6.
 
 ## Content Review
+
+Both reviewers solved the changed problems **blind** (statements only) before opening a solution.
+
+### Round 1 (4b0a414)
+- **[opus] Opus 5.6: APPROVE WITH NITS.** All 46 problems attempted, 45 with code or a worked answer; every answer agrees with the solution; all 43 changed solutions run clean. Seven findings, all `[FIXED]`:
+  F5 p22's check passed the main wrong route; C12 p11's solution demanded an exception its statement did not name; B2-019 p06's solution dropped imaginary parts; C9's lesson class likewise; wording in F5 p23 and B2-020 p22; the leak test covers all 23 problems.
+- **[codex] gpt-6.1-terra: REJECT.** Its worked numerical answers agree. Findings on wording and checks, `[FIXED]`: residual signs in F7 p14 and p18; hard votes in C12 p12; `n >= 2` and roundoff eigenvalues in C9 p21 and p22; projectors under tied eigenvalues in C9 p23; score tests in C11 p17 and p18 and the tail comment in F5 p24 and p25 speak of the pinned data only.
+  `[WONTFIX]`, each accepted by [codex] in round 2: rules a statement takes from a named session or problem (C12 p11 and p30, C9 p23 and p24); the prescribed draw in F5 p25 (it pins the stream); C9 p22's order of operations (its text prescribes it); booleans and step sizes.
+
+### Round 2 (d703b9a, b11691f)
+- **[codex]: APPROVE** after seven contracts say exactly which inputs they cover (C12 p09, p13, p30; C8 p09; F7 p06, p10; B2-019 p06; C9 p22).
 
 ## Post-Execution Report
