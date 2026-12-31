@@ -4611,14 +4611,14 @@ units:
     answers:
     - {what: knn_predict, place: part, observe: 'knn_predict(X_tr, y_tr, X_q, k)', under: substituted, enumerable: true,
       strict: integer}
-    - {what: d2, place: part, observe: 'd2[:, ::4]', under: printed}
-    - {what: 'preds, an integer array', place: checklist}
-    - {what: 'train_acc_k1, a `float`', place: checklist}
+    - {what: d2, place: part, observe: 'np.asarray(d2)[:, ::4]', under: printed}
+    - {what: 'preds, an integer array', place: checklist, presence: {name: preds, kind: array}}
+    - {what: 'train_acc_k1, a `float`', place: checklist, presence: {name: train_acc_k1, kind: number}}
     - {what: one sentence on why train_acc_k1 comes out as it does by construction, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn, scipy, np.linalg], scope: editor}
     reviewed: d939c44517a71718
-    review_digest: dbb21caf3181b31a
+    review_digest: 7c25d5bc0fd9528a
   - id: C4-p08
     fingerprint: efd6a6828bf2aa97
     kind: code
@@ -4641,16 +4641,16 @@ units:
     - {what: Z_test, place: part, observe: Z_test, under: substituted}
     - {what: mu, place: part, observe: mu, under: substituted}
     - {what: sd, place: part, observe: sd, under: substituted}
-    - {what: train_mean_max, place: part, observe: train_mean_max == np.abs(Z_train.mean(axis=0)).max() and train_mean_max
-        < 1e-9, under: substituted, predicate: true, scalar: true}
-    - {what: train_std_gap, place: part, observe: train_std_gap == np.abs(Z_train.std(axis=0) - 1).max() and train_std_gap
-        < 1e-9, under: substituted, predicate: true, scalar: true}
+    - {what: train_mean_max, place: part, observe: train_mean_max == np.abs(np.asarray(Z_train).mean(axis=0)).max()
+        and train_mean_max < 1e-9, under: substituted, predicate: true, scalar: true}
+    - {what: train_std_gap, place: part, observe: train_std_gap == np.abs(np.asarray(Z_train).std(axis=0) - 1).max()
+        and train_std_gap < 1e-9, under: substituted, predicate: true, scalar: true}
     - {what: z_test_first, place: part, observe: z_test_first, under: substituted}
-    - {what: '`train_mean_max` and `train_std_gap` are computed from `Z_train`, not typed in', place: checklist}
+    - {what: 'computed from `Z_train`, not typed in: `train_mean_max` and `train_std_gap`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: efd6a6828bf2aa97
-    review_digest: 3becc6db781e338a
+    review_digest: 613cc7eb89a4450e
   - id: C4-p09
     fingerprint: ab5434963172a8e1
     kind: code
@@ -4667,21 +4667,21 @@ units:
     vary: [SEED]
     sets: 5
     answers:
-    - {what: X_tr and y_tr, place: part, observe: (y_tr + 1) @ X_tr / len(X_tr), under: substituted}
-    - {what: X_te and y_te, place: part, observe: (y_te + 1) @ X_te / len(X_te), under: substituted}
+    - {what: X_tr and y_tr, place: part, observe: (np.asarray(y_tr) + 1) @ np.asarray(X_tr) / len(X_tr), under: substituted}
+    - {what: X_te and y_te, place: part, observe: (np.asarray(y_te) + 1) @ np.asarray(X_te) / len(X_te), under: substituted}
     - {what: pipe (its steps and their settings), place: part, observe: '[(name, type(step).__name__) for name,
         step in pipe.steps] == [("scaler", "StandardScaler"), ("knn", "KNeighborsClassifier")] and pipe[1].n_neighbors
         == 5', under: substituted, predicate: true}
     - {what: pipe (fitted on the training rows only), place: part, observe: 'pipe[0].mean_', under: substituted}
-    - {what: 'test_acc, a `float`', place: checklist}
-    - {what: bare_acc, place: checklist}
+    - {what: 'test_acc, a `float`', place: checklist, presence: {name: test_acc, kind: number}}
+    - {what: bare_acc, place: checklist, presence: {name: bare_acc, kind: number}}
     - {what: one sentence naming the fact about the wine features that explains the gap, place: checklist}
     - {what: 'the bans that Check cannot see: no scaler fitted outside the pipeline, nothing fitted on test rows,
         no other model', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: ab5434963172a8e1
-    review_digest: c3a7406dff6d2108
+    review_digest: a82b3f9458914182
   - id: C4-p10
     fingerprint: 951f311658939d61
     kind: code
@@ -4721,18 +4721,19 @@ units:
     answers:
     - {what: X, place: part, observe: 'np.asarray(X)[:10]', under: printed}
     - {what: y, place: checklist}
-    - {what: X_tmp, place: part, observe: np.asarray(X_tmp).mean(axis=0), under: substituted}
+    - {what: X_tmp, place: part, observe: 'np.asarray(X_tmp)[:10]', under: substituted}
     - {what: y_tmp (the mean row for each species), place: part, observe: '[np.asarray(X_tmp)[np.asarray(y_tmp)
         == name].mean(axis=0) for name in np.unique(y_tmp)]', under: substituted}
-    - {what: best_k, place: part, observe: 'type(best_k) is int and val_accs[list(ks).index(best_k)] == max(val_accs)
-        and all(val_accs[ks < best_k] < max(val_accs))', under: substituted, predicate: true, scalar: true}
+    - {what: best_k, place: part, observe: 'type(best_k) is int and np.asarray(val_accs)[list(ks).index(best_k)]
+        == max(val_accs) <= 1 and all(np.asarray(val_accs)[ks < best_k] < max(val_accs))', under: substituted, predicate: true,
+      scalar: true}
     - {what: the second split into training and validation rows, place: checklist}
-    - {what: val_accs, place: checklist}
-    - {what: 'test_acc, a `float`', place: checklist}
+    - {what: val_accs, place: checklist, presence: {name: val_accs, kind: array}}
+    - {what: 'test_acc, a `float`', place: checklist, presence: {name: test_acc, kind: number}}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaler fitted outside a pipeline,
         no other model', place: checklist}
     reviewed: c9aa9604c014618a
-    review_digest: 9a116270f49b0b77
+    review_digest: 2474aecbbf306f83
   - id: C4-p12
     fingerprint: af6a648e6b5dec4e
     kind: proof
@@ -4791,16 +4792,16 @@ units:
         == name].mean(axis=0) for name in np.unique(y_te)]', under: substituted}
     - {what: Z_tr, place: part, observe: 'np.asarray(Z_tr)[:10]', under: substituted}
     - {what: Z_te, place: part, observe: 'np.asarray(Z_te)[:10]', under: substituted}
-    - {what: preds, place: checklist}
-    - {what: test_acc, place: checklist}
-    - {what: test_acc_raw, place: checklist}
+    - {what: preds, place: checklist, presence: {name: preds, kind: array}}
+    - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
+    - {what: test_acc_raw, place: checklist, presence: {name: test_acc_raw, kind: number}}
     - {what: one sentence on which feature's scale explains the direction of the gap, place: checklist}
     - {what: 'the bans that Check cannot see: no loop but the vote loop, and no statistic computed from test rows',
       place: checklist}
     forbid:
     - {banned: [sklearn], scope: editor}
     reviewed: c262fab55c8d36c4
-    review_digest: a5b615425133b7c6
+    review_digest: f883ca989345be51
   - id: C4-p15
     fingerprint: 5cac33c95b677be4
     kind: code
@@ -4816,22 +4817,25 @@ units:
     single_set: Part (e) states a tie between three of the means, which holds only for the given data, seed and
       list of k.
     answers:
-    - {what: X_tr and y_tr, place: part, observe: (y_tr + 1) @ X_tr / len(X_tr), under: printed}
-    - {what: X_te and y_te, place: part, observe: (y_te + 1) @ X_te / len(X_te), under: printed}
+    - {what: X_tr and y_tr, place: part, observe: (np.asarray(y_tr) + 1) @ np.asarray(X_tr) / len(X_tr), under: printed}
+    - {what: X_te and y_te, place: part, observe: (np.asarray(y_te) + 1) @ np.asarray(X_te) / len(X_te), under: printed}
     - {what: 'cv_means (its shape, the tie that part (e) states, and each value an average of five accuracies on
-        folds of the training rows)', place: part, observe: 'cv_means.shape == (6,) and 0 < cv_means.min() and cv_means.max()
-        < 1 and np.unique(np.round(cv_means[3:], 4)).size == 1 < np.unique(np.round(cv_means, 4)).size and np.allclose(cv_means
-        * 5 * 26 * 27, np.round(cv_means * 5 * 26 * 27), rtol=0, atol=1e-6)', under: printed, predicate: true}
-    - {what: best_k, place: part, observe: 'type(best_k) is int and cv_means[list(ks).index(best_k)] == max(cv_means)
-        and all(cv_means[ks < best_k] < max(cv_means))', under: printed, predicate: true, scalar: true}
-    - {what: 'cv_means (its values): each one is the mean 5-fold score that was measured, not typed in', place: checklist}
-    - {what: test_acc, place: checklist}
+        folds of the training rows)', place: part, observe: 'np.asarray(cv_means).shape == (6,) and 0 < np.asarray(cv_means).min()
+        and np.asarray(cv_means).max() < 1 and np.unique(np.round(np.asarray(cv_means)[3:], 4)).size == 1 < np.unique(np.round(np.asarray(cv_means),
+        4)).size and np.allclose(np.asarray(cv_means) * 5 * 26 * 27, np.round(np.asarray(cv_means) * 5 * 26 * 27),
+        rtol=0, atol=1e-6)', under: printed, predicate: true}
+    - {what: best_k, place: part, observe: 'type(best_k) is int and np.asarray(cv_means)[list(ks).index(best_k)]
+        == max(cv_means) <= 1 and all(np.asarray(cv_means)[ks < best_k] < max(cv_means))', under: printed, predicate: true,
+      scalar: true}
+    - {what: 'cv_means (its values): each one is the mean 5-fold score that was measured, not typed in', place: checklist,
+      presence: {name: cv_means, kind: array}}
+    - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
     - {what: (c) one sentence on which NumPy call implements the tie rule and why, place: checklist}
     - {what: (e) one sentence on what the tie rule chooses and why to prefer the smaller k, place: checklist}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
         no other model', place: checklist}
     reviewed: 5cac33c95b677be4
-    review_digest: 000d613c734cf66a
+    review_digest: 66d56619da89476d
   - id: C4-p16
     fingerprint: 3d5a36fcce196323
     kind: code
@@ -4852,19 +4856,21 @@ units:
       lists differ there.
     answers:
     - {what: q and X_rest, place: part, observe: 'np.vstack([q, X_rest])[:10]', under: printed}
-    - {what: y_rest, place: checklist}
-    - {what: col_stds, place: part, observe: 'np.shape(col_stds) == (3,) and min(col_stds) > 0 and np.allclose((X_rest
-        / col_stds).var(axis=0), 1)', under: printed, predicate: true}
-    - {what: nn5_raw_labels, place: checklist}
-    - {what: vote_raw, place: checklist}
-    - {what: nn5_scaled_labels, place: checklist}
-    - {what: vote_scaled, place: checklist}
+    - {what: 'q and X_rest: every row', place: part, observe: 'np.array_equal(np.vstack([q, X_rest]), Xs)', under: printed,
+      predicate: true}
+    - {what: y_rest, place: checklist, presence: {name: y_rest, kind: array}}
+    - {what: col_stds, place: part, observe: 'np.shape(col_stds) == (3,) and min(col_stds) > 0 and np.allclose((np.delete(Xs,
+        0, axis=0) / np.asarray(col_stds)).var(axis=0), 1)', under: printed, predicate: true}
+    - {what: nn5_raw_labels, place: checklist, presence: {name: nn5_raw_labels, kind: array}}
+    - {what: vote_raw, place: checklist, presence: {name: vote_raw, kind: text}}
+    - {what: nn5_scaled_labels, place: checklist, presence: {name: nn5_scaled_labels, kind: array}}
+    - {what: vote_scaled, place: checklist, presence: {name: vote_scaled, kind: text}}
     - {what: (c) one sentence on why the two neighbor lists differ so sharply, place: checklist}
     - {what: '(d) who is right, what is wrong with Vera''s claim, and the extra fact about pressure_pa', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: 3d5a36fcce196323
-    review_digest: 2803728905a6860a
+    review_digest: 1cdfd7f27d4d354a
   - id: C4-p17
     fingerprint: b7e2f5e4f80aea03
     kind: code
@@ -4913,7 +4919,7 @@ units:
         - abs(B / [1, s_flip_manhattan]).sum()) < 1e-9', under: printed, predicate: true, scalar: true}
     - {what: sigma_ratio, place: part, observe: 'sigma_ratio > 0 and np.ptp(np.std([A / [1, sigma_ratio], B / [1,
         sigma_ratio]], axis=0)) < 1e-9', under: printed, predicate: true, scalar: true}
-    - {what: nn_after_standardization, place: checklist}
+    - {what: nn_after_standardization, place: checklist, presence: {name: nn_after_standardization, kind: text}}
     - {what: '(a) the derivation of the threshold, with its sign conditions', place: checklist}
     - {what: (a) who is nearest below and above the threshold, place: checklist}
     - {what: (d) the derivation for Manhattan distance, place: checklist}
@@ -4921,7 +4927,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: 6867b49971958e9c
-    review_digest: 71110aa16ea2be83
+    review_digest: d5df8e0028c15ba6
   - id: C4-p19
     fingerprint: dd8492b6e9285013
     kind: code
@@ -5012,20 +5018,20 @@ units:
     answers:
     - {what: add_interaction (the new column), place: part, observe: 'add_interaction(X_val.head(10))[["ridge_temp_c",
         "soil_moisture_pct", "slope_deg", "temp_x_moisture"]]', under: substituted}
-    - {what: add_interaction (returns a copy), place: part, observe: '(lambda table: add_interaction(table) is not
-        table and "temp_x_moisture" not in table)(X_val.copy())', under: substituted, predicate: true}
+    - {what: add_interaction (returns a copy), place: part, observe: '(lambda table: add_interaction(table).drop(columns="temp_x_moisture").equals(table)
+        and "temp_x_moisture" not in table)(X_val.copy())', under: substituted, predicate: true}
     - {what: pipe (its steps and their settings), place: part, observe: '[(name, type(step).__name__) for name,
         step in pipe.steps] == [("derive", "FunctionTransformer"), ("scale", "StandardScaler"), ("knn", "KNeighborsClassifier")]
-        and pipe[0].func is add_interaction and pipe[0].validate is False and pipe[-1].n_neighbors == 7', under: substituted,
-      predicate: true}
+        and pipe[0].func.__name__ == "add_interaction" and pipe[0].validate is False and pipe[-1].n_neighbors ==
+        7', under: substituted, predicate: true}
     - {what: 'pipe (fitted on X_tr, with the interaction made inside it)', place: part, observe: 'np.sort(pipe[1].mean_)',
       under: substituted, invariant: true}
-    - {what: 'n_features_after, an `int`', place: checklist}
-    - {what: 'val_acc, a plain `float`', place: checklist}
+    - {what: 'n_features_after, an `int`', place: checklist, presence: {name: n_features_after, kind: number}}
+    - {what: 'val_acc, a plain `float`', place: checklist, presence: {name: val_acc, kind: number}}
     - {what: 'the bans that Check cannot see: no interaction added outside the pipeline, no preprocessing fitted
         on all rows, no validation rows transformed by hand', place: checklist}
     reviewed: 6555e2c9f239d298
-    review_digest: b99b0a0e7daa4cec
+    review_digest: deebd8abee9a5dff
   - id: C4-p22
     fingerprint: a7f0f8371fa400c9
     kind: code
@@ -5048,15 +5054,16 @@ units:
       predicate: true}
     - {what: pipe (scaling fitted on the selected columns of X_tr), place: part, observe: 'pipe[1].mean_', under: substituted}
     - {what: sel, place: part, observe: sel.scores_, under: substituted}
-    - {what: selected_idx, place: part, observe: 'isinstance(selected_idx, np.ndarray) and len(set(selected_idx))
-        == 7 and min(sel.scores_[selected_idx]) > max(np.delete(sel.scores_, selected_idx))', under: substituted,
-      predicate: true}
-    - {what: 'test_acc, a plain `float`', place: checklist}
-    - {what: 'selection_is_train_only, a `bool`', place: checklist}
+    - {what: selected_idx, place: part, observe: 'len(set(selected_idx)) == 7 and min(sel.scores_[np.asarray(selected_idx)])
+        > max(np.delete(sel.scores_, np.asarray(selected_idx)))', under: substituted, predicate: true, survives: {
+        selected_idx.reversed: The statement asks for no order of the seven indices.}}
+    - {what: 'selected_idx, as a NumPy array', place: checklist, presence: {name: selected_idx, kind: array}}
+    - {what: 'test_acc, a plain `float`', place: checklist, presence: {name: test_acc, kind: number}}
+    - {what: 'selection_is_train_only, a `bool`', place: checklist, presence: {name: selection_is_train_only, kind: bool}}
     - {what: 'the bans that Check cannot see: no selector fitted outside the pipeline or before the split, and selection_is_train_only
         computed, not typed in', place: checklist}
     reviewed: a7f0f8371fa400c9
-    review_digest: 8655e2707f929f9f
+    review_digest: 5cc319e25360bcc3
   - id: C4-p23
     fingerprint: 5f5126cc45a2c3f8
     kind: code
