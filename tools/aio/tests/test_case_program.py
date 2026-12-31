@@ -1089,3 +1089,30 @@ def test_arguments_and_setup_keep_the_real_builtins() -> None:
 def test_a_builtin_name_that_is_the_answer_is_the_students() -> None:
     assert one("hash = 12\n", "hash", starter={"hash": "..."}).text == "12"
     assert one("hash = ...\n", "hash", starter={"hash": "..."}).status == "not-set"
+
+
+@pytest.mark.parametrize("terms", [250, 600, 1500, 20000])
+def test_a_line_too_deep_to_read_is_a_problem_and_no_crash(terms: int) -> None:
+    editor = f"y = 1\nx = {'+'.join(['1'] * terms)}\nfor i in range(2):\n    pass\n"
+    given, replace = "a = 1\n", [cp.Replace("a", "1", "2")]
+    for found in (cp.input_problems(given, editor, []), cp.input_problems(given, editor, replace),
+                  cp.forbidden(given, editor, [{"banned": ["for"], "scope": "editor"}])):
+        assert [(problem.kind, problem.line) for problem in found] in ([("unreadable", 2)], [("unreadable", None)])
+        assert "too long to read" in found[0].message
+    with pytest.raises(cp.InputError):
+        list(cp.evaluate(submission(editor, given), [printed("x")]))
+    with pytest.raises(cp.InputError):  # nor when the question is not asked first
+        list(cp.Session(submission(editor, given)).case(cp.Case.read(printed("y"))))
+
+
+def test_ordinary_long_code_is_read() -> None:
+    chain = "x = 5\nif x == 0:\n    y = 0\n" + "".join(f"elif x == {n}:\n    y = {n}\n" for n in range(1, 60))
+    flat = f"z = [{', '.join(['1'] * 3000)}]\ns = {' + '.join(['x'] * 90)}\n"
+    assert cp.input_problems("", chain + flat, []) == []
+    assert one(chain + flat, "(y, s)").text == "number[2] [5, 450]"
+
+
+def test_a_part_that_recurses_too_deeply_has_an_outcome() -> None:
+    found = one("def f(n):\n    return f(n + 1)\nclass Q:\n    def __deepcopy__(self, memo):\n        return f(1)\nq = Q()\n",
+                "f(q and 1)")
+    assert found.status == "error" and "RecursionError" in found.detail

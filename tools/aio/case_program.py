@@ -201,6 +201,8 @@ from typing import Any
 
 PRINTED_SET = 1
 GIVEN_FILE = "<given>"
+#: How deeply code may be nested: the functions that walk a tree take up to five frames for a step.
+MAXIMUM_NESTING = 120
 #: The builtins, less the module's own names such as `__name__`.
 _BUILTINS = {name: value for name, value in vars(builtins).items() if not name.startswith("_")}
 EDITOR_FILE = "main.py"
@@ -472,9 +474,9 @@ class Replace:
 
 @dataclass(frozen=True)
 class Problem:
-    """Why a submission is not run (an input), or scores zero (a ban)."""
+    """Why a submission is not run (an input, or code that cannot be read), or scores zero (a ban)."""
 
-    kind: str  # changed-input | input-reassigned | forbidden
+    kind: str  # changed-input | input-reassigned | unreadable | forbidden
     name: str  # the input's target, or the banned word
     line: int | None  # in the editor
     message: str
@@ -539,11 +541,33 @@ def free_names(node: ast.AST, bound: frozenset[str] = frozenset()) -> set[str]:
     return {name for child in ast.iter_child_nodes(node) for name in free_names(child, bound)}
 
 
-def _tree(source: str) -> ast.Module | None:
+def _parsed(source: str) -> tuple[ast.Module | None, Problem | None]:
+    """A source's tree, or None; and the problem of code too deep for the functions that walk a tree."""
+    line = None
     try:
-        return ast.parse(source)
-    except (SyntaxError, ValueError, RecursionError, MemoryError):
-        return None
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return None, None
+    except (RecursionError, MemoryError):
+        tree = None
+    if tree is not None:
+        waiting: list[tuple[ast.AST, int, int | None]] = [(tree, 0, None)]
+        while waiting:
+            node, depth, line = waiting.pop()
+            line = node.lineno if isinstance(node, ast.stmt) else line
+            if depth > MAXIMUM_NESTING:
+                break
+            waiting += [(child, depth + 1, line) for child in ast.iter_child_nodes(node)]
+        else:
+            return tree, None
+    where = f"Line {line} is" if line else "A line of your code is"
+    return None, Problem("unreadable", "code", line, (
+        f"{where} too long to read: it has hundreds of steps inside one another. Split it into shorter "
+        "lines, or use a loop or `sum`."))
+
+
+def _tree(source: str) -> ast.Module | None:
+    return _parsed(source)[0]
 
 
 def _own_nodes(node: ast.AST) -> Iterator[ast.AST]:
@@ -574,11 +598,12 @@ def _binding_lines(body: Iterable[ast.stmt], name: str) -> list[int]:
 
 def input_problems(given: str, editor: str, replace: Iterable[Replace]) -> list[Problem]:
     """Why these inputs cannot be replaced; pass every set's `replace` at once, before a Check."""
-    regions = (_tree(given), _tree(editor))
+    own, unreadable = _parsed(editor)
+    regions = (_tree(given), own)
     if regions[0] is None:
         raise CaseError("the Given code does not parse")
     if regions[1] is None:
-        return []  # the run says so
+        return [unreadable] if unreadable else []  # a syntax error: the run says so
     problems: dict[tuple[str, str], Problem] = {}
     for item in replace:
         names = _names(item.target)
@@ -1529,9 +1554,10 @@ def forbidden(given: str, editor: str, forbid: Iterable[Mapping[str, Any]]) -> l
     forbid = list(forbid)
     if errors := forbid_errors(forbid):
         raise CaseError("; ".join(errors))
-    tree, panel = _tree(editor), _tree(given)
+    tree, unreadable = _parsed(editor)
+    panel = _tree(given)
     if tree is None:
-        return []  # the run says so
+        return [unreadable] if unreadable else []  # a syntax error: the run says so
     given_body = panel.body if panel else []
     module = _Scope.module(given_body, tree.body)
     usual = _Scope.module(given_body)
