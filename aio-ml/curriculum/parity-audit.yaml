@@ -186,7 +186,8 @@ units:
       value is observed.
     answers:
     - {what: SEED, place: part, observe: SEED, under: printed, scalar: true}
-    - {what: rng, place: part, observe: 'isinstance(rng, np.random.Generator)', under: printed, predicate: true}
+    - {what: 'rng, a seeded generator', place: part, observe: 'isinstance(rng, np.random.Generator) and rng.bit_generator.seed_seq.entropy
+        in (SEED, 7)', under: printed, predicate: true}
     - {what: 'rolls: whole faces, each about equally often, in no pattern', place: part, observe: 'np.shape(rolls)
         == (1000,) and np.issubdtype(np.asarray(rolls).dtype, np.integer) and np.array_equal(np.unique(rolls), np.arange(6)
         + 1) and abs(np.bincount(rolls)[1:] / 1000 - 1 / 6).max() < 0.06 and abs(np.mean(np.asarray(rolls)[1:] ==
@@ -212,9 +213,10 @@ units:
     - {what: shuffled, place: part, observe: 'np.array_equal(np.sort(shuffled), np.arange(10)) and not np.array_equal(shuffled,
         np.arange(10))', under: printed, predicate: true, survives: {shuffled.reversed: A shuffled deck in the opposite
           order is a shuffled deck too.}}
+    - {what: 'the shuffle uses a fresh generator built from `SEED`, not one that has already drawn', place: checklist}
     - {what: the check that `deck` is untouched and `shuffled` holds every value once, place: checklist}
     reviewed: 28bff7f1bee78f44
-    review_digest: c4c2e90650ba9b4b
+    review_digest: f4a85d56a725b5b1
   - id: F1-p06
     fingerprint: 388bb851282866b2
     kind: code
@@ -296,15 +298,19 @@ units:
     sets: 5
     answers:
     - {what: gaps, place: part, observe: gaps, under: substituted}
-    - {what: same_a, place: checklist, presence: {name: same_a, kind: bool}}
+    - {what: same_a, place: part, observe: 'same_a == np.array_equal(gaps_loop, gaps)', under: substituted, predicate: true}
     - {what: costs, place: part, observe: costs, under: substituted}
-    - {what: same_b, place: checklist, presence: {name: same_b, kind: bool}}
-    - {what: close_count, place: checklist, presence: {name: close_count, kind: number}}
-    - {what: cheap_fraction, place: checklist, presence: {name: cheap_fraction, kind: number}}
+    - {what: same_b, place: part, observe: 'same_b == np.array_equal(costs_loop, costs)', under: substituted, predicate: true}
+    - {what: 'close_count, counted on your own `gaps`', place: part, observe: close_count == np.count_nonzero(np.asarray(gaps)
+        < 2), under: substituted, predicate: true, scalar: true, survives: {gaps.reversed: The order of the entries
+          does not matter to a count.}}
+    - {what: 'cheap_fraction, taken from your own `costs`', place: part, observe: abs(len(costs) * cheap_fraction
+        - np.count_nonzero(np.asarray(costs) <= 6)) < 1e-6, under: substituted, predicate: true, scalar: true, survives: {
+        costs.reversed: The order of the parcels does not matter to a fraction.}}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 0616d98e31c1f738
-    review_digest: 21ea501e33392160
+    review_digest: 504ec2b7b5898f88
   - id: F1-p08
     fingerprint: dcc2a1d23df7e08c
     kind: mc
@@ -435,16 +441,19 @@ units:
     - {what: col_mean, place: part, observe: col_mean, under: substituted}
     - {what: col_max, place: part, observe: col_max, under: substituted}
     - {what: col_span, place: part, observe: col_span, under: substituted}
-    - {what: high_count, place: checklist, presence: {name: high_count, kind: array}}
+    - {what: high_count, place: part, observe: 'np.array_equal(high_count, high_count_loop)', under: substituted,
+      predicate: true}
     - {what: which axis disappears in Task A, place: checklist}
     - {what: row_top, place: part, observe: row_top, under: substituted}
-    - {what: all_match, place: checklist, presence: {name: all_match, kind: bool}}
+    - {what: all_match, place: part, observe: 'all_match == (np.allclose(col_mean, col_mean_loop) and np.allclose(col_max,
+        col_max_loop) and np.allclose(col_span, col_span_loop) and np.array_equal(high_count, high_count_loop) and
+        np.allclose(row_top, row_top_loop))', under: substituted, predicate: true}
     - {what: centered, place: part, observe: 'np.asarray(centered)[::25]', under: substituted}
     - {what: the check that `centered.mean(axis=0)` is essentially all zeros, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 4815adf8b1e57719
-    review_digest: 054a4afb8fa6a642
+    review_digest: 00f3369399ae08bc
   - id: F1-p11
     fingerprint: 75246b3114a56992
     kind: code
@@ -458,8 +467,8 @@ units:
     single_set: The statement fixes the seed, the generator and the shape, and gives no other data. It does not
       fix the call that draws, so every answer is tied to the `trials` of the student.
     answers:
-    - {what: '`SEED` and `rng`', place: part, observe: 'SEED == 20260804 and isinstance(rng, np.random.Generator)',
-      under: printed, predicate: true}
+    - {what: '`SEED` and `rng`', place: part, observe: 'SEED == 20260804 and isinstance(rng, np.random.Generator)
+        and rng.bit_generator.seed_seq.entropy == SEED', under: printed, predicate: true}
     - {what: 'trials: whole faces, each about equally often at every position, in no pattern over rows or columns',
       place: part, observe: 'np.shape(trials) == (2000, 5) and np.issubdtype(np.asarray(trials).dtype, np.integer)
         and np.array_equal(np.unique(trials), np.arange(6) + 1) and np.max([abs(np.mean(np.asarray(trials) == face,
@@ -484,7 +493,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 75246b3114a56992
-    review_digest: f08e200bef399128
+    review_digest: 73adbf3c12464978
   - id: F1-p12
     fingerprint: f80a682e7b14207e
     kind: code
@@ -497,14 +506,14 @@ units:
     answers:
     - {what: 'Part a: why the numbers change every run, the line at fault and the fix', place: checklist}
     - {what: 'Part b: which axis was collapsed and which it should have been', place: checklist}
-    - {what: '`SEED` and the seeded `rng`', place: part, observe: 'SEED == 20260804 and isinstance(rng, np.random.Generator)',
-      under: printed, predicate: true}
+    - {what: '`SEED` and the seeded `rng`', place: part, observe: 'SEED == 20260804 and isinstance(rng, np.random.Generator)
+        and rng.bit_generator.seed_seq.entropy == SEED', under: printed, predicate: true}
     - {what: data_fixed, place: part, observe: 'data_fixed[::3]', under: printed, combinations: 1000000000}
     - {what: student_avg_fixed, place: part, observe: student_avg_fixed, under: printed}
     - {what: 'the redraw from a second generator, shown to be identical', place: checklist}
     - {what: 'Part d: why seeding is the right practice instead', place: checklist}
     reviewed: f80a682e7b14207e
-    review_digest: 31c2b8192980637a
+    review_digest: a197610d7b829612
   - id: F1-p13
     fingerprint: 16cc629792452230
     kind: code
@@ -523,15 +532,18 @@ units:
         1:-1], grid) and np.sum(padded) == grid.sum()', under: printed, predicate: true}
     - {what: neighbor_counts, place: part, observe: neighbor_counts(seats), under: substituted, enumerable: true,
       strict: integer}
-    - {what: lonely, place: checklist, presence: {name: lonely, kind: number}}
-    - {what: crowded, place: checklist, presence: {name: crowded, kind: number}}
-    - {what: quiet_empty, place: checklist, presence: {name: quiet_empty, kind: number}}
+    - {what: 'lonely, counted on your own `neighbors`', place: part, observe: 'lonely == np.count_nonzero(np.asarray(neighbors)[grid
+        > 0] == 0)', under: printed, predicate: true, scalar: true}
+    - {what: 'crowded, counted on your own `neighbors`', place: part, observe: 'crowded == np.count_nonzero(np.asarray(neighbors)[grid
+        > 0] >= 4)', under: printed, predicate: true, scalar: true}
+    - {what: 'quiet_empty, counted on your own `neighbors`', place: part, observe: 'quiet_empty == np.count_nonzero(np.asarray(neighbors)[grid
+        < 1] == 0)', under: printed, predicate: true, scalar: true}
     - {what: 'no loop and no list comprehension in any of your cells, not only in `neighbor_counts`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [neighbor_counts]}}
     note: Each argument is a table of zeros and ones of the padded shape, with a border of zeros.
     reviewed: 16cc629792452230
-    review_digest: 3f60bf704a94eac1
+    review_digest: c1dea21b0e57cfe2
   - id: F1-p20
     fingerprint: afbec186cdbf6493
     kind: code

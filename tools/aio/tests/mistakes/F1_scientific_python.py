@@ -16,6 +16,9 @@ MISTAKES = {
          "with_fee = markup[:, None] * (base + fee)"),
     ],
     "F1-p03": [
+        ("a gap of exactly 2 is counted as close", "(gaps < 2).sum()", "(gaps <= 2).sum()"),
+        ("the cheap parcels are counted, not taken as a fraction", "(costs <= 6.0).mean()", "(costs <= 6.0).sum()"),
+        ("the comparison is written down as False", "same_a = np.array_equal(gaps_loop, gaps)", "same_a = False"),
         ("the sign is kept", "np.abs(a[:, None] - b[None, :])", "a[:, None] - b[None, :]"),
         ("the whole weight is charged, not the part above 2 kg", "2.0 * (weights - 2.0))", "2.0 * weights)"),
     ],
@@ -28,6 +31,8 @@ MISTAKES = {
          "share = scores / scores.sum(axis=0, keepdims=True)"),
     ],
     "F1-p05": [
+        ("the first generator has no seed", "rng = np.random.default_rng(SEED)\nrolls",
+         "rng = np.random.default_rng()\nrolls"),
         ("the upper end is thought to be included", "rolls = rng.integers(1, 7, size=1000)",
          "rolls = rng.integers(1, 6, size=1000)"),
         ("the second draw goes on with the first generator", "rng2 = np.random.default_rng(SEED)", "rng2 = rng"),
@@ -42,6 +47,9 @@ MISTAKES = {
         ("the sign of the middle term is lost", "y = x**2 - 4*x + 3\nplt", "y = x**2 + 4*x + 3\nplt"),
     ],
     "F1-p07": [
+        ("a value of exactly 90 is not counted", "high_count = (data >= 90).sum(axis=0)",
+         "high_count = (data > 90).sum(axis=0)"),
+        ("the agreement is left as False", "all_match = (\n    np.allclose", "all_match = False and (\n    np.allclose"),
         ("the average is taken over each row", "col_mean = data.mean(axis=0)", "col_mean = data.mean(axis=1)[:6]"),
         ("the span is the maximum alone", "col_span = data.max(axis=0) - data.min(axis=0)",
          "col_span = data.max(axis=0)"),
@@ -59,6 +67,8 @@ MISTAKES = {
         ("the busiest column is returned", "data.sum(axis=1).argmax()", "data.sum(axis=0).argmax()"),
     ],
     "F1-p11": [
+        ("the generator has no seed", "rng = np.random.default_rng(SEED)\ntrials",
+         "rng = np.random.default_rng()\ntrials"),
         ("the bins cover the observed totals only", "bins=np.arange(4.5, 31.5)", "bins=26"),
         ("the last edge is forgotten, so there are 25 bins", "np.arange(4.5, 31.5)", "np.arange(5, 31)"),
         ("a total of 20 is not counted as high", "high_fraction = (totals >= 20).mean()",
@@ -75,6 +85,10 @@ MISTAKES = {
          "data_fixed = rng.integers(50, 100, size=(30, 4))"),
     ],
     "F1-p13": [
+        ("the empty seats are counted for the lonely ones", "lonely = (taken &", "lonely = (~taken &"),
+        ("4 taken neighbors are not counted as crowded", "(neighbors >= 4)).sum()\nquiet", "(neighbors > 4)).sum()\nquiet"),
+        ("all seats without taken neighbors are counted", "quiet_empty = ((~taken) & (neighbors == 0)).sum()",
+         "quiet_empty = (neighbors == 0).sum()"),
         ("the seat itself is counted", "padded[1:13, 0:16] +                    padded[1:13, 2:18]",
          "padded[1:13, 0:16] + padded[1:13, 1:17] + padded[1:13, 2:18]"),
         ("the corners are left out",
