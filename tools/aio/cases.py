@@ -1103,34 +1103,49 @@ def _with_parts(case: cp.Case, parts: tuple[cp.Part, ...]) -> cp.Case:
 # --- running the items -------------------------------------------------------------------------------
 
 
-def check_item(task: Task, folder: str | Path) -> Result:
-    """One item's checks, in a disposable copy of its unit under `folder`; the process is put back."""
-    started = time.monotonic()
+@contextlib.contextmanager
+def disposable_process(task: Task, folder: str | Path) -> Iterator[None]:
+    """Work in a disposable copy of an item's unit under `folder`; the process is put back after it."""
     before, environment, filters = os.getcwd(), dict(os.environ), warnings.filters[:]
+    book, target = Path(task.book), Path(folder).resolve()
+    solution = audit.disposable_copy(book, Path(task.solution).relative_to(book).as_posix(), target)
     try:
-        book, target = Path(task.book), Path(folder).resolve()
-        solution = audit.disposable_copy(book, Path(task.solution).relative_to(book).as_posix(), target)
         os.chdir(solution.parent)
         os.environ.update({"AIO_BOOK_ROOT": str(target / book.name), "MPLBACKEND": "Agg"})
         warnings.simplefilter("ignore")
-        result = ItemCheck(task).run()
-    except (cp.CaseError, audit.AuditError, OSError) as exc:
-        result = Result(task.item, [str(exc)])
-    except Exception as exc:  # noqa: BLE001 - one item must not hide the others
-        result = Result(task.item, [f"the check itself failed: {cp._plain_message(exc)}"])
+        yield
     finally:
         os.chdir(before)
         os.environ.clear()
         os.environ.update(environment)
         warnings.filters[:] = filters
+
+
+def check_item(task: Task, folder: str | Path) -> Result:
+    """One item's checks, in a disposable copy of its unit under `folder`."""
+    started = time.monotonic()
+    try:
+        with disposable_process(task, folder):
+            result = ItemCheck(task).run()
+    except (cp.CaseError, audit.AuditError, OSError) as exc:
+        result = Result(task.item, [str(exc)])
+    except Exception as exc:  # noqa: BLE001 - one item must not hide the others
+        result = Result(task.item, [f"the check itself failed: {cp._plain_message(exc)}"])
     result.seconds = time.monotonic() - started
     return result
 
 
-def _work(task: Task, folder: str, answer: Connection) -> None:
+class Failed(str):
+    """Why a task's process gave no answer."""
+
+
+Work = Callable[[Task, str], Any]
+
+
+def _work(work: Work, task: Task, folder: str, answer: Connection) -> None:
     """A worker's whole life: it leads a process group, so that all it starts can be ended with it."""
     os.setsid()
-    answer.send(check_item(task, folder))
+    answer.send(work(task, folder))
     answer.close()
 
 
@@ -1144,11 +1159,11 @@ class _Worker:
     folder: str
     deadline: float
 
-    def finish(self, late: bool) -> Result:
-        """The item's result; afterwards its process group and its folder are gone."""
-        result = None
+    def finish(self, late: bool) -> Any:
+        """The work's answer, or a `Failed`; afterwards its process group and its folder are gone."""
+        found: Any = Failed("")
         with contextlib.suppress(EOFError, OSError):
-            result = None if late else self.answer.recv()
+            found = found if late else self.answer.recv()
         with contextlib.suppress(ProcessLookupError, PermissionError):
             os.killpg(self.process.pid, signal.SIGKILL)  # whatever the item left running
         if late:
@@ -1156,8 +1171,9 @@ class _Worker:
         self.process.join()
         self.answer.close()
         shutil.rmtree(self.folder, ignore_errors=True)
-        died = f"the check's process died (exit status {self.process.exitcode})"
-        return result or Result(self.task.item, [died])
+        if isinstance(found, Failed):
+            return Failed(f"process died (exit status {self.process.exitcode})")
+        return found
 
 
 def read_mistakes(path: Path) -> dict[str, list[tuple[str, str, str]]]:
@@ -1221,47 +1237,58 @@ def default_jobs() -> int:
         return min(MAXIMUM_JOBS, max(1, (os.cpu_count() or 2) // 2))
 
 
-def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT) -> list[Result]:
-    """Each item in a process of its own, `jobs` at a time, each with `timeout` seconds.
+def supervise(tasks: list[Task], work: Work, jobs: int, timeout: float = TIMEOUT) -> list[Any]:
+    """`work` on each item in a process of its own, `jobs` at a time, each with `timeout` seconds; a
+    `Failed` stands for an answer that never came. `work` is a module's own function.
 
     With `jobs` 0 they run in this process, one by one and without a deadline: for tests.
     """
     if not jobs:
-        results = []
+        found = []
         for task in tasks:
             with tempfile.TemporaryDirectory(prefix=f"{FOLDER_PREFIX}{os.getpid()}-") as folder:
-                results.append(check_item(task, folder))
-        return results
+                found.append(work(task, folder))
+        return found
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     context = multiprocessing.get_context("forkserver")
     context.set_forkserver_preload(["numpy", "pandas", "tools.aio.cases"])
-    waiting, running, found = list(tasks), [], {}
+    waiting, running, answers = list(enumerate(tasks)), {}, {}
     try:
         while waiting or running:
             while waiting and len(running) < jobs:
-                running.append(_start(context, waiting.pop(0), timeout))
-            left = min(worker.deadline for worker in running) - time.monotonic()
-            ready = wait([worker.answer for worker in running], max(0.0, left))
-            for worker in list(running):
+                number, task = waiting.pop(0)
+                running[number] = _start(context, work, task, timeout)
+            left = min(worker.deadline for worker in running.values()) - time.monotonic()
+            ready = wait([worker.answer for worker in running.values()], max(0.0, left))
+            for number, worker in list(running.items()):
                 late = worker.deadline <= time.monotonic() and worker.answer not in ready
                 if late or worker.answer in ready:
-                    running.remove(worker)
-                    result = worker.finish(late)
-                    if late:
-                        result = Result(worker.task.item, [f"the checks take longer than {timeout:g} s"],
-                                        seconds=timeout)
-                    found[worker.task.item] = result
+                    del running[number]
+                    answer = worker.finish(late)
+                    answers[number] = Failed(f"longer than {timeout:g} s") if late else answer
     finally:
-        for worker in running:  # after an interrupt
+        for worker in running.values():  # after an interrupt
             worker.finish(late=True)
-    return [found[task.item] for task in tasks]
+    return [answers[number] for number in range(len(tasks))]
 
 
-def _start(context: Any, task: Task, timeout: float) -> _Worker:
+def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT) -> list[Result]:
+    """Every item's checks (`supervise`)."""
+    results = []
+    for task, found in zip(tasks, supervise(tasks, check_item, jobs, timeout), strict=True):
+        if isinstance(found, Failed):
+            late = found.startswith("longer")
+            said = f"the checks take {found}" if late else f"the check's {found}"
+            found = Result(task.item, [said], seconds=timeout if late else 0.0)
+        results.append(found)
+    return results
+
+
+def _start(context: Any, work: Work, task: Task, timeout: float) -> _Worker:
     folder = tempfile.mkdtemp(prefix=f"{FOLDER_PREFIX}{os.getpid()}-")
     receive, send = context.Pipe(duplex=False)
-    process = context.Process(target=_work, args=(task, folder, send), daemon=False)
+    process = context.Process(target=_work, args=(work, task, folder, send), daemon=False)
     process.start()
     send.close()  # so that a dead worker ends the pipe
     return _Worker(task, process, receive, folder, time.monotonic() + timeout)
