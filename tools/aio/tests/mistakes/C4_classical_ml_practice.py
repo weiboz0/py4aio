@@ -1,4 +1,11 @@
-"""Mistakes that students make in C4; read by `cases-check`, never run."""
+"""Mistakes that students make in C4; read by `cases-check`, never run.
+
+Design 019 D5 leaves labels, votes, accuracies, counts and a chosen k of Sets B and C to the checklist,
+so no part sees a mistake that changes only these, and none is listed here: an accuracy measured on the
+training rows, a second split without stratify (p11), candidates that are not scaled or a refit on part
+of the rows (p11), a tie given to the largest k (p11), a vote on raw distances (p14, p16), or
+wrong selected columns (p22).
+"""
 
 MISTAKES = {
     "C4-p05": [
@@ -30,36 +37,11 @@ MISTAKES = {
     "C4-p09": [
         ("the split is not stratified", ", stratify=y", ""),
         ("the pipeline is fitted on all rows", "pipe.fit(X_tr, y_tr)", "pipe.fit(X, y)"),
-        ('the accuracy is measured on the training rows',
-         'pipe.score(X_te, y_te)',
-         'pipe.score(X_tr, y_tr)'),
-        ('the bare model is scored on the rows it was fitted on',
-         '.fit(X_tr, y_tr).score(X_te, y_te)',
-         '.fit(X_tr, y_tr).score(X_tr, y_tr)'),
-        ('both numbers come from the pipeline',
-         'float(KNeighborsClassifier(n_neighbors=5).fit(X_tr, y_tr).score(X_te, y_te))',
-         'test_acc'),
     ],
     "C4-p11": [
         ("the first split is not stratified", ", stratify=y\n", "\n"),
-        ("the largest k wins a tie", "ks[np.argmax(val_accs)]", "ks[::-1][np.argmax(val_accs[::-1])]"),
         ("the split's four results are unpacked in the wrong order", "X_tmp, X_te, y_tmp, y_te =",
          "X_te, X_tmp, y_te, y_tmp ="),
-        ('the second split is not stratified',
-         ', stratify=y_tmp',
-         ''),
-        ('the candidates are not scaled',
-         '        ("scaler", StandardScaler()),\n        ("knn", KNeighborsClassifier(n_neighbors=int(k))),',
-         '        ("knn", KNeighborsClassifier(n_neighbors=int(k))),'),
-        ('the last model is fitted on the 54 training rows only',
-         'best_pipe.fit(X_refit, y_refit)',
-         'best_pipe.fit(X_tr, y_tr)'),
-        ('the candidates are measured on their own training rows',
-         'candidate.score(X_val, y_val)',
-         'candidate.score(X_tr, y_tr)'),
-        ('the candidates are measured on the test rows',
-         'candidate.score(X_val, y_val)',
-         'candidate.score(X_te, y_te)'),
     ],
     "C4-p14": [
         ("the rows are not permuted", "X[perm[:70]], y[perm[:70]]", "X[:70], y[:70]"),
@@ -67,41 +49,12 @@ MISTAKES = {
         ("the test rows are scaled with their own statistics", "(X_te - mu) / sd",
          "(X_te - X_te.mean(axis=0)) / X_te.std(axis=0)"),
         ("sample instead of population standard deviation", "X_tr.std(axis=0)", "X_tr.std(axis=0, ddof=1)"),
-        ('the vote uses distances between raw rows',
-         'preds = np.array(scaled_votes)',
-         'preds = np.array(raw_votes)'),
-        ('the two accuracies are the same number',
-         '(preds_raw == y_te)',
-         '(preds == y_te)'),
-        ('three neighbors vote on the raw rows',
-         'np.argsort(d2_raw, axis=1)[:, :5]',
-         'np.argsort(d2_raw, axis=1)[:, :3]'),
     ],
-    "C4-p15": [
-        ("the split is not stratified", ", stratify=y", ""),
-        ("the largest k wins a tie", "ks[np.argmax(cv_means)]", "ks[::-1][np.argmax(cv_means[::-1])]"),
-        ("the candidates are compared on all rows", "cross_val_score(candidate, X_tr, y_tr, cv=5)",
-         "cross_val_score(candidate, X, y, cv=5)"),
-        ('the candidates are not scaled',
-         '        ("scaler", StandardScaler()),\n        ("knn", KNeighborsClassifier(n_neighbors=int(k))),',
-         '        ("knn", KNeighborsClassifier(n_neighbors=int(k))),'),
-        ('the last accuracy is measured on the training rows',
-         'best_pipe.score(X_te, y_te)',
-         'best_pipe.score(X_tr, y_tr)'),
-    ],
+    # C4-p15 is `self`: the parts left would score only the split, a line that its statement prints.
     "C4-p16": [
         ("machine 0 stays among the training rows", "X_rest, y_rest = Xs[1:], ys[1:]", "X_rest, y_rest = Xs, ys"),
         ("sample instead of population standard deviation", "X_rest.std(axis=0)", "X_rest.std(axis=0, ddof=1)"),
         ("the deviations include machine 0", "X_rest.std(axis=0)", "Xs.std(axis=0)"),
-        ('the scaled list is sorted by raw distances',
-         'np.argsort(scaled_d2)',
-         'np.argsort(raw_d2)'),
-        ('the query is not scaled',
-         'z_q = (q - mu) / col_stds',
-         'z_q = q'),
-        ('the raw vote takes the rarer label',
-         'raw_values[np.argmax(raw_counts)]',
-         'raw_values[np.argmin(raw_counts)]'),
     ],
     "C4-p18": [
         ("the square root is forgotten", "np.sqrt(num / den)", "num / den"),
@@ -109,9 +62,6 @@ MISTAKES = {
          "np.argmax(d2_A_grid < d2_B_grid) - 1"),
         ("the ratio is upside down", "sigma[1] / sigma[0]", "sigma[0] / sigma[1]"),
         ("the Manhattan threshold divides by a sum", "(B[0] - A[0])", "(B[0] + A[0])"),
-        ('the farther point is named',
-         '[np.argmin(d2_standardized)]',
-         '[np.argmax(d2_standardized)]'),
     ],
     "C4-p20": [
         ("the second condition is forgotten", '((beans["mass_g"] > 0.7) & (beans["species"] == "cava"))',
@@ -126,22 +76,8 @@ MISTAKES = {
          'derived["ridge_temp_c"] + derived["soil_moisture_pct"]'),
         ("the table that was passed in is changed", "derived = frame.copy()", "derived = frame"),
         ("the pipeline is fitted on all rows", "pipe.fit(X_tr, y_tr)", "pipe.fit(X, y)"),
-        ('the accuracy is measured on the training rows',
-         'pipe.score(X_val, y_val)',
-         'pipe.score(X_tr, y_tr)'),
-        ('rows are counted, not columns',
-         'derived_probe.shape[1]',
-         'derived_probe.shape[0]'),
     ],
     "C4-p22": [
         ("the pipeline is fitted on all rows", "pipe.fit(X_tr, y_tr)", "pipe.fit(X, y)"),
-        ("the first seven columns instead of the best seven", "sel.get_support(indices=True)", "np.arange(7)"),
-        ("the mask instead of the indices", "sel.get_support(indices=True)", "sel.get_support()"),
-        ('the accuracy is measured on the training rows',
-         'pipe.score(X_te, y_te)',
-         'pipe.score(X_tr, y_tr)'),
-        ('the audit compares the full table with a plain match',
-         'and not np.allclose(f_classif(X, y)',
-         'and np.allclose(f_classif(X, y)'),
     ],
 }

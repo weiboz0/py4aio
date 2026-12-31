@@ -77,16 +77,13 @@ items:
     - SEED: '19'
     - SEED: '20'
     - SEED: '30'
+    - SEED: '12'
   C4-p14:
     sets:
     - SEED: '3'
     - SEED: '19'
     - SEED: '38'
     require: ['abs(test_acc - test_acc_raw) > 0.01']
-  C4-p15:
-    rounding:
-      X_tr and y_tr: {digits: 8}
-      X_te and y_te: {digits: 8}
   C4-p16:
     rounding:
       q and X_rest: {digits: 8}
@@ -104,3 +101,4 @@ items:
     - SEED: '1'
     - SEED: '4'
     - SEED: '14'
+    - SEED: '16'
