@@ -1257,3 +1257,14 @@ def test_a_cached_import_works_in_every_set() -> None:
     cases = [{"set": number, "replace": [{"target": "n", "expected": "1", "source": str(number)}],
               "parts": [{"index": 0, "observe": "x"}]} for number in (2, 3, 4)]
     assert [outcome.text for outcome in grade(submission(code, "n = 1\n"), *cases).values()] == ["3", "4", "5"]
+
+
+def test_a_builtin_that_the_runner_replaced_is_kept(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Asks(cp.Hooks):
+        def module(self) -> Any:
+            monkeypatch.setattr("builtins.input", lambda prompt="": "typed")
+            return super().module()
+
+    sub = submission("import builtins\nx = input()\nbuiltins.input = None\ndef f():\n    return input()\n")
+    assert [outcome.text for outcome in grade(sub, printed("x", "input()", "f()"), hooks=Asks()).values()] == [
+        '"typed"'] * 3

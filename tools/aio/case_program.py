@@ -2131,6 +2131,7 @@ class Session:
 
         self.hooks.seed(case_set)
         self._clean = _State()
+        real = dict(vars(builtins))  # as the hooks may have changed them: a runner has its own `input`
         try:
             self.hooks.guard("run", module, program)
         except self.hooks.stops:
@@ -2141,7 +2142,7 @@ class Session:
                 run.error = exc
         except BaseException as exc:  # noqa: BLE001 - whatever a program raises is graded
             run.error = exc
-        vars(builtins).update(_BUILTINS)  # a program may have put its own in their place
+        vars(builtins).update(real)  # a program may have put its own in their place
         run.state = _State()
         self._clean.restore()
         self._refuse_restored(run, replace)
