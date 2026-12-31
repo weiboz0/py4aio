@@ -259,12 +259,22 @@ def test_a_small_number_that_only_the_solution_shows_needs_a_reason_too(book) ->
 
 @pytest.mark.parametrize(("test", "said"), [
     ("[str(width.dtype), width.ndim] == [\"float64\", 0]", "'float64'"), ("width.ndim in (0, 2)", "2"),
-    ("[round(float(width), 1)] == [[6.25]]", "6.25")])
+    ("[round(float(width), 1)] == [[6.25]]", "6.25"), ("bool(width > 6) == True", "True"),
+    ("bool(width > 9) is False", "False"), ("bool(width > 6) != False", "False"),
+    ("bool(width > 6) in (True,)", "True"), ("width.ndim == 0", "0"), ("centred.ndim == 1", "1")])
 def test_a_test_does_not_say_what_the_answer_is(book, test, said) -> None:
     """The page gets the text of a test: a result that it compares with must stand in the statement."""
     part = book.entries["t-centre"]["answers"][1]
     part |= {"observe": test, "predicate": True}
     assert any(f"compares with {said}, which the statement does not show" in error for error in book.cases().errors)
+
+
+def test_a_truth_value_in_the_statement_frees_no_test_for_it(book) -> None:
+    book.find("t-centre")["source"] += " `wide` is `True` when `width` is over 5."
+    book.entries["t-centre"]["answers"][1] |= {"observe": "bool(width > 5) == True", "predicate": True}
+    assert any("compares with True" in error for error in book.cases().errors)
+    book.entries["t-centre"]["discloses"] = {"compares with True": "the check asks for something else"}
+    assert not [error for error in book.cases().errors if "compares with" in error]
 
 
 def test_a_test_may_compare_with_what_the_statement_shows(book) -> None:

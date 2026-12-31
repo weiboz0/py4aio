@@ -331,5 +331,12 @@ day_fig = plt.figure(figsize=(6,4))
 plt.plot(forecast_hour, forecast_temp, label='forecast')
 plt.scatter(measured_hour, measured_temp, label='measured')
 plt.title('Forecast and measurements'); plt.xlabel('hour'); plt.ylabel('temperature (C)'); plt.legend()
+'''), ("the names go to the legend itself", '''\
+day_fig = plt.figure(figsize=(6, 4))
+ax = day_fig.gca()
+dots = ax.scatter(measured_hour, measured_temp)
+line, = ax.plot(forecast_hour, forecast_temp)
+ax.set(title='Forecast and measurements', xlabel='hour', ylabel='temperature (C)')
+ax.legend([dots, line], ['measured', 'forecast'])
 ''')],
 }

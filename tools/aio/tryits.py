@@ -611,7 +611,8 @@ def disclosure_errors(tryit: TryIt) -> list[str]:
 
 
 def _told_results(tryit: TryIt, observe: str) -> list[str]:
-    """The literals that `observe` tests an answer for equality with, and that the statement does not show."""
+    """The literals that `observe` tests an answer for equality with, and that the statement does not show; a
+    truth value always. That a comparison is only about the form (a length, a remainder) is for `discloses`."""
     def literals(node: ast.expr) -> list[ast.Constant] | None:
         if isinstance(node, ast.Constant):
             return [node]
@@ -626,13 +627,18 @@ def _told_results(tryit: TryIt, observe: str) -> list[str]:
     numbers = {float(text) for text in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", shown)}
     told = []
     for node in ast.walk(cp._expression(observe, "`observe`")):
-        if not isinstance(node, ast.Compare) or not any(isinstance(op, (ast.Eq, ast.In, ast.Is)) for op in node.ops):
+        if not isinstance(node, ast.Compare):
             continue
-        for one in (one for side in (node.left, *node.comparators) for one in literals(side) or []):
-            value = one.value
-            seen = (value is None or value in (0, 1) or value in numbers if not isinstance(value, str)
-                    else not value or audit._has_text(shown, value))
-            if not seen:
+        equal = any(isinstance(op, (ast.Eq, ast.In, ast.Is)) for op in node.ops)
+        unequal = any(isinstance(op, (ast.NotEq, ast.NotIn, ast.IsNot)) for op in node.ops)
+        for value in (one.value for side in (node.left, *node.comparators) for one in literals(side) or []):
+            if isinstance(value, bool):  # not the one is the other; and a statement names both in passing
+                tells = equal or unequal
+            elif isinstance(value, (int, float)):
+                tells = equal and value not in numbers
+            else:
+                tells = equal and not audit._has_text(shown, str(value))
+            if tells:
                 told.append(repr(value))
     return list(dict.fromkeys(told))
 

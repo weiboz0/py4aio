@@ -255,7 +255,9 @@ try-its:
     - {what: the scatter plot, place: part, observe: '[np.asarray(points.get_offsets()) for ax in day_fig.axes for points in ax.collections]', under: substituted}
     - {what: the title, place: part, observe: '[ax.get_title() for ax in day_fig.axes] == ["Forecast and measurements"]', under: substituted, predicate: true}
     - {what: the labels of the two axes, place: part, observe: '[(ax.get_xlabel(), ax.get_ylabel()) for ax in day_fig.axes] == [("hour", "temperature (C)")]', under: substituted, predicate: true}
-    # each name of the legend with the data of its own plot, whichever way the legend was made
+    # Each name of the legend with the data of the plots of its handle's kind. The right figure has one of each
+    # kind, so a second line makes this value wrong, whatever its name. The label of a plot cannot say it:
+    # `plt.legend(["forecast", "measured"])` is right too, and leaves the plots without one.
     - what: the legend, with each name at its own plot
       place: part
       observe: >-
