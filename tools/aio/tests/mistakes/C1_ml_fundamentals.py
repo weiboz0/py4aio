@@ -70,7 +70,8 @@ MISTAKES = {
         ("the labels are not shuffled", "X[order], y[order]", "X[order], y"),
         ("the data is not shuffled at all", "np.random.default_rng(seed).permutation(len(X))", "np.arange(len(X))"),
         ("the seed is fixed inside the function", "default_rng(seed)", "default_rng(20260804)"),
-        ("the pieces come back in another order", "return (X_shuf[:n_train], y_shuf[:n_train],\n            X_shuf[n_train:], y_shuf[n_train:])",
+        ("the pieces come back in another order",
+         "return (X_shuf[:n_train], y_shuf[:n_train],\n            X_shuf[n_train:], y_shuf[n_train:])",
          "return (X_shuf[:n_train], X_shuf[n_train:],\n            y_shuf[:n_train], y_shuf[n_train:])"),
     ],
     "C1-p17": [
