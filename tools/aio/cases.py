@@ -1112,7 +1112,7 @@ def _numbers(value: Any) -> int:
 def _wrong(value: Any, mutant: str, first: tuple) -> Any:
     """The wrong value, or `value` itself when the mutant does not apply."""
     if mutant == "first-argument":
-        fits = bool(first) and _kind(first[0]) == _kind(value) and not same_value(first[0], value)
+        fits = bool(first) and same_type(first[0], value) and not same_value(first[0], value)
         return first[0] if fits else value
     try:
         wrong = mutate(value, mutant)

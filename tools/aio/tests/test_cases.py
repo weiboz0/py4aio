@@ -847,3 +847,11 @@ def test_require_holds_on_the_printed_inputs_without_a_printed_part(book: Book) 
     assert book.errors("F1-p01") == []
     item["entry"]["require"] = ["len(a) < 9"]  # the printed `a` has nine numbers
     assert book.errors("F1-p01") == ["set 1 breaks a `require`: len(a) < 9"]
+
+
+def test_a_first_argument_of_another_type_is_no_mutant() -> None:
+    right = np.array([1.0, 2.0])
+    assert cc._wrong(right, "first-argument", ([3.0, 4.0],)) is right
+    assert cc._wrong(right, "first-argument", (np.array([3, 4]),)) is right
+    other = np.array([3.0, 4.0])
+    assert cc._wrong(right, "first-argument", (other,)) is other
