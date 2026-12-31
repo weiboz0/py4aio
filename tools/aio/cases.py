@@ -48,11 +48,11 @@ The file
 - `unreachable`: statements of the solution that no case can run, `cell:line` or `cell:line-line` in
   the solution notebook (cells counted from 0, lines from 1), each with a reason. A range may hold no
   statement that runs.
+- `same_number`: a reviewed reason why a small whole number in the sets may equal a named answer of the
+  printed problem. Without it that is an error in Sets B and C: the page would show the answer.
 
 `try-its:` and `try-its-complete:` hold the unit's in-class Try-its (plan aio-007). Their entries, and the
 rules beyond those below, are described in `tools/aio/tryits.py`; `--item` takes a Try-it's id too.
-- `same_number`: a reviewed reason why a small whole number in the sets may equal a named answer of the
-  printed problem. Without it that is an error in Sets B and C: the page would show the answer.
 
 `cases.yaml` is public like the table. Phase C keeps `require`, `unreachable`, `combinations` and
 `survives` out of the bundle.
@@ -1489,7 +1489,7 @@ def unit_tasks(book: Path, cases: UnitCases, table: dict[str, Any], mistakes: Pa
                               str(book), written.get(name, []), solved.get(name, [])))
     from tools.aio.tryits import tryit_tasks
 
-    more, wrong = tryit_tasks(book, cases, written, only)
+    more, wrong = tryit_tasks(book, cases, written, only, solved)
     return tasks + more, errors + wrong
 
 

@@ -48,8 +48,8 @@ The notebook stores no outputs. No bundle, page or student edition may hold anyt
   and `unreachable`, as an item's entry in `cases.yaml` has them (`cases.py`). Two fields of the audit
   row are read from `sets`: how many there are, and `vary`, the names of the first. Every answer is a
   `part`: a Try-it is right or wrong, with nothing to tick. The same code checks both. In `unreachable`
-  the solution's code cell is number 1. Its wrong answers stand in the unit's `mistakes` file, under the
-  Try-it's id.
+  the solution's code cell is number 1. Its wrong answers stand in the unit's `mistakes` file, and
+  solutions by other hands in its `independent` file, under the Try-it's id.
 - A **short answer** has `check: answer` and `answer_format`: `case` (`sensitive` or `insensitive`) and a
   `hint` that gives the form and not the answer. There are no aliases: the question has one accepted form.
 
@@ -556,9 +556,12 @@ def static_errors(tryit: TryIt) -> list[str]:
     return program_errors(tryit) or contract_errors(tryit)
 
 
-def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: str | None = None
-                ) -> tuple[list[Task], list[str]]:
-    """The program Try-its of a unit for `cases-check` to run, and what is wrong before that."""
+def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: str | None = None,
+                solved: dict[str, list] | None = None) -> tuple[list[Task], list[str]]:
+    """The program Try-its of a unit for `cases-check` to run, and what is wrong before that.
+
+    `written` are the unit's authored mistakes, and `solved` its independent solutions.
+    """
     from tools.aio.cases import Task
 
     try:
@@ -576,7 +579,8 @@ def tryit_tasks(book: Path, cases: UnitCases, written: dict[str, list], only: st
         place = str(cases.folder / tryit.part)  # it runs where the lesson part does
         tasks.append(Task(tryit.id, "", grading_row(tryit),
                           {key: tryit.entry[key] for key in CASE_KEYS if key in tryit.entry},
-                          place, place, str(book), written.get(tryit.id, []), cells=cells_of(tryit)))
+                          place, place, str(book), written.get(tryit.id, []),
+                          (solved or {}).get(tryit.id, []), cells_of(tryit)))
     return tasks, errors
 
 

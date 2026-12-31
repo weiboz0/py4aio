@@ -293,4 +293,43 @@ plt.xlabel("bin center")
 plt.ylabel("count")
 plt.show()
 ''')],
+    # The unit's in-class Try-its (plan aio-007), solved from the page's text alone.
+    "f1-try-numpy-arrays": [("opus", '''\
+by_tick = np.array(motion_log).reshape(-1, 3)
+by_tick_whole = by_tick.astype(np.int64)
+''')],
+    "f1-try-array-indexing-slicing": [("opus", '''\
+tall = plant_table[:, -1] > tall_limit
+tall_ids = plant_table[tall, 0]
+tall_heights = plant_table[tall][:, 1:]
+''')],
+    "f1-try-elementwise-ops": [("opus", '''\
+best_speed = track_m / np.minimum(first_s, second_s)
+much_faster = first_s - second_s >= 2
+''')],
+    "f1-try-broadcasting": [("opus", '''\
+clock_fixed = lap_times + clock_fix[:, None]
+fair_times = clock_fixed + lap_fix
+''')],
+    "f1-try-vectorization": [("opus", '''\
+keep = (in_stock != 0) & (unit_price <= price_cap)
+stock_value = (unit_price*in_stock)[keep].sum()
+n_skipped = (~keep).sum()
+''')],
+    "f1-try-aggregation-axis": [("opus", '''\
+peak_share = rain_mm.max(axis=1) / rain_mm.sum(axis=1)
+wettest_city = rain_mm.argmax(axis=0)
+''')],
+    "f1-try-random-seeding": [("opus", '''\
+rng = np.random.default_rng(dice_seed)
+rng.integers(1, 7, size=n_first)
+mia_second = rng.integers(1, 7, size=n_second)
+omar_batch = np.random.default_rng(dice_seed).integers(1, 7, size=n_second)
+''')],
+    "f1-try-matplotlib-basics": [("opus", '''\
+day_fig = plt.figure(figsize=(6,4))
+plt.plot(forecast_hour, forecast_temp, label='forecast')
+plt.scatter(measured_hour, measured_temp, label='measured')
+plt.title('Forecast and measurements'); plt.xlabel('hour'); plt.ylabel('temperature (C)'); plt.legend()
+''')],
 }

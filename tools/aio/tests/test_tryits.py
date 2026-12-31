@@ -204,6 +204,22 @@ def test_a_wrong_answer_must_be_caught(book) -> None:
     only(book.cases().errors, "t-centre: no authored mistake")
 
 
+@pytest.mark.parametrize(("code", "said"), [
+    ("centred = prices - sum(prices) / len(prices)\nwidth = max(centred) - min(centred)", None),
+    ("centred = prices - 1\nwidth = 0.5", "not the reference's value in the independent solution 1 (a tester)"),
+    ("centred = prices.oops", "in the independent solution 1 (a tester)"),
+])
+def test_an_independent_solution_of_a_tryit_runs(book, code, said) -> None:
+    folder = book.mistakes_folder.parent / "independent"
+    folder.mkdir()
+    (folder / "F2_beta.py").write_text(f"SOLUTIONS = {({'t-centre': [('a tester', code)]})!r}\n", encoding="utf-8")
+    errors = book.cases(independent=folder).errors
+    if said is None:
+        assert errors == []
+    else:
+        assert errors and all(error.startswith("t-centre: ") and said in error for error in errors), errors
+
+
 def test_a_ban_that_hits_the_reference(book) -> None:
     book.entries["t-centre"]["forbid"] = [{"banned": ["method:mean"], "scope": "editor"}]
     assert any("`forbid` hits the reference" in error for error in book.cases().errors)

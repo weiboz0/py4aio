@@ -361,4 +361,34 @@ full_scores, _ = f_classif(X, y)
 selection_is_train_only = bool((np.abs(sel.scores_ - train_scores) <= 1e-9).all()
                                and not (np.abs(sel.scores_ - full_scores) <= 1e-9).all())
 ''')],
+    # The unit's in-class Try-its (plan aio-007), solved from the page's text alone.
+    "c4-try-pandas-basics": [("opus", '''\
+trees = pd.DataFrame({'kind':[r[0] for r in tree_notes],'height_m':[r[1] for r in tree_notes],'age_years':[r[2] for r in tree_notes]})
+''')],
+    "c4-try-knn": [("opus", '''\
+d = np.abs(known_spots - new_spot).sum(axis=1)
+new_zone = known_zones[d.argmin()]
+blocks = d.min()
+''')],
+    "c4-try-feature-scaling": [("opus", '''\
+raw_row = scaled_row*kiln_train.std(axis=0)+kiln_train.mean(axis=0)
+oddest_col = np.abs(scaled_row).argmax()
+''')],
+    "c4-try-sklearn-pipelines": [("opus", '''\
+pump_model = Pipeline([('scaler', RobustScaler()), ('knn', KNeighborsClassifier(n_neighbors=3))])
+pump_model.fit(pump_train, pump_state)
+pump_labels = pump_model.predict(pump_query)
+''')],
+    "c4-try-cross-validation": [("opus", '''\
+def pipe(): return Pipeline([('s', StandardScaler()), ('k', KNeighborsClassifier(n_neighbors=5))])
+mean_two = cross_val_score(pipe(), part_train[:, :2], part_label, cv=5).mean()
+mean_three = cross_val_score(pipe(), part_train, part_label, cv=5).mean()
+keep_sensor = mean_three > mean_two
+''')],
+    "c4-try-tabular-feature-engineering": [("opus", '''\
+tr = parcel_table[~parcel_held]; lt = parcel_late[~parcel_held] == 1
+col_scores = np.abs(tr[lt].mean(axis=0) - tr[~lt].mean(axis=0)) / tr.std(axis=0)
+best_col = col_scores.argmax()
+held_feature = parcel_table[parcel_held, best_col]
+''')],
 }
