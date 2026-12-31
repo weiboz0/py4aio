@@ -190,9 +190,9 @@ units:
         in (SEED, 7)', under: printed, predicate: true}
     - {what: 'rolls: whole faces, each about equally often, in no pattern', place: part, observe: 'np.shape(rolls)
         == (1000,) and np.issubdtype(np.asarray(rolls).dtype, np.integer) and np.array_equal(np.unique(rolls), np.arange(6)
-        + 1) and abs(np.bincount(rolls)[1:] / 1000 - 1 / 6).max() < 0.06 and abs(np.mean(np.asarray(rolls)[1:] ==
-        np.asarray(rolls)[:-1]) - 1 / 6) < 0.06', under: printed, predicate: true, survives: {rolls.reversed: Fair
-          rolls in the opposite order are fair rolls too.}}
+        + 1) and np.max([abs(np.mean(np.asarray(rolls) == face) - 1 / 6) for face in np.unique(rolls)]) < 0.06 and
+        abs(np.mean(np.asarray(rolls)[1:] == np.asarray(rolls)[:-1]) - 1 / 6) < 0.06', under: printed, predicate: true,
+      survives: {rolls.reversed: Fair rolls in the opposite order are fair rolls too.}}
     - {what: six_fraction, place: part, observe: abs(1000 * six_fraction - np.count_nonzero(np.asarray(rolls) ==
         6)) < 1e-6, under: printed, scalar: true, predicate: true, survives: {rolls.reversed: The order of the rolls
           does not matter to a fraction.}}
@@ -202,12 +202,13 @@ units:
     - {what: '`same` predicted before running', place: checklist}
     - {what: 'rolls3: dice rolls that differ from `rolls`', place: part, observe: 'np.shape(rolls3) == (1000,) and
         np.issubdtype(np.asarray(rolls3).dtype, np.integer) and np.array_equal(np.unique(rolls3), np.arange(6) +
-        1) and abs(np.bincount(rolls3)[1:] / 1000 - 1 / 6).max() < 0.06 and abs(np.mean(np.asarray(rolls3)[1:] ==
-        np.asarray(rolls3)[:-1]) - 1 / 6) < 0.06 and not np.array_equal(rolls3, rolls)', under: printed, predicate: true,
-      survives: {rolls.zeros: The part scores the third draw; another part scores the first one., rolls.ones: The
-          part scores the third draw; another part scores the first one., rolls.shifted: The part scores the third
-          draw; another part scores the first one., rolls.reversed: The part scores the third draw; another part
-          scores the first one., rolls3.reversed: Fair rolls in the opposite order are fair rolls too.}}
+        1) and np.max([abs(np.mean(np.asarray(rolls3) == face) - 1 / 6) for face in np.unique(rolls3)]) < 0.06 and
+        abs(np.mean(np.asarray(rolls3)[1:] == np.asarray(rolls3)[:-1]) - 1 / 6) < 0.06 and not np.array_equal(rolls3,
+        rolls)', under: printed, predicate: true, survives: {rolls.zeros: The part scores the third draw; another
+          part scores the first one., rolls.ones: The part scores the third draw; another part scores the first
+          one., rolls.shifted: The part scores the third draw; another part scores the first one., rolls.reversed: The
+          part scores the third draw; another part scores the first one., rolls3.reversed: Fair rolls in the opposite
+          order are fair rolls too.}}
     - {what: differs, place: part, observe: differs, under: printed, enumerable: true}
     - {what: deck, place: part, observe: deck, under: printed}
     - {what: shuffled, place: part, observe: 'np.array_equal(np.sort(shuffled), np.arange(10)) and not np.array_equal(shuffled,
@@ -216,7 +217,7 @@ units:
     - {what: 'the shuffle uses a fresh generator built from `SEED`, not one that has already drawn', place: checklist}
     - {what: the check that `deck` is untouched and `shuffled` holds every value once, place: checklist}
     reviewed: 28bff7f1bee78f44
-    review_digest: f4a85d56a725b5b1
+    review_digest: f7f375e63d54cf26
   - id: F1-p06
     fingerprint: 388bb851282866b2
     kind: code
@@ -461,7 +462,7 @@ units:
     reviewed: 4815adf8b1e57719
     review_digest: 9a8340096b41c18e
   - id: F1-p11
-    fingerprint: 75246b3114a56992
+    fingerprint: 585e8453f9cc090b
     kind: code
     packages: [matplotlib, numpy]
     slots:
@@ -500,7 +501,7 @@ units:
     - {what: one sentence on why middle totals dominate the ends, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 75246b3114a56992
+    reviewed: 585e8453f9cc090b
     review_digest: 735c44b2d00d164c
   - id: F1-p12
     fingerprint: f80a682e7b14207e
