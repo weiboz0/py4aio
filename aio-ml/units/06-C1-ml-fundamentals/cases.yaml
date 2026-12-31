@@ -71,6 +71,7 @@ items:
     sets:
     - data_rng: 'np.random.default_rng(29)'
     - data_rng: 'np.random.default_rng(48)'
+    require: ['np.sum(np.isclose(f1s, np.max(f1s))) == 1']
   C1-p16:
     sets:
     - {values: 'np.array([8.3, 1.9, 4.6, 7.2, 3.8])', labels: 'np.array([1, 0, 0, 1, 1])', n_train: '3', seed: '7'}
@@ -120,8 +121,6 @@ items:
     - data_rng: 'np.random.default_rng(35)'
     - data_rng: 'np.random.default_rng(49)'
     - data_rng: 'np.random.default_rng(52)'
-    require:
-    - 'np.sum(np.isclose(np.cumsum(np.where(y_train[np.argsort(X_train)], -1, 1)) + np.sum(y_train), len(y_train) * train_acc)) == 1'
   C1-p22:
     sets:
     - readings: 'np.array([5.3, 1.2, 6.1, 1.9, 5.8, 1.6, 6.6, 11.7])'
