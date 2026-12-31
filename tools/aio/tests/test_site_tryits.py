@@ -14,7 +14,7 @@ from site_fixture import stream, write_yaml
 from test_site_cases import BOOK, UNIT, Book, valid
 from tryit_fixture import ANSWER, CENTRE, HIDDEN, RANK, SPREAD, cell, tryit, write_cells
 
-from tools.aio import case_runs, site_cases, site_outputs, site_runnable
+from tools.aio import case_runs, site_cases, site_outputs, site_runnable, tryits
 from tools.aio import cases as cc
 from tools.aio.site_export import AioExportError, AioSiteExporter
 from tools.export.bundle import ExportError, export_book, tryit_panel_findings
@@ -170,6 +170,18 @@ def test_a_tryit_has_nothing_to_tick_whatever_words_its_statement_has(book: TryI
     book.entries["t-centre"]["forbid"] = [{"banned": ["for", "while"], "scope": "editor"}]
     centre = by_key(book.document()["items"])["t-centre"]
     assert centre["program"]["bans"] and "also_check" not in centre
+
+
+@pytest.mark.parametrize(("written", "typed"), [
+    ("(90, 5)", "(90,5)"), ("(90,5)", "(90, 5)"), ("((5, 9), (5, 2))", "((5,9),(5, 2))"),
+    ("((5,9),(5,2))", "((5, 9), (5, 2))"), ("[1, 2]", "[1,2]")])
+def test_either_way_to_write_a_tuple_is_the_same_answer(written: str, typed: str) -> None:
+    """Whichever way the author wrote it (cases-check asks for one of them)."""
+    given = tryits.site_format(written, {"case": "insensitive", "hint": "A shape"})
+    rule = {"case": given["case"], "aliases": given["aliases"]}
+    assert answer_hash("k", written, **rule) == answer_hash("k", typed, **rule)
+    assert answer_hash("k", written, **rule) != answer_hash("k", typed.replace("5", "6").replace("2", "6"), **rule)
+    assert "aliases" not in tryits.site_format("7", {"case": "insensitive", "hint": "A number"})
 
 
 def test_the_spaces_in_a_tuple_do_not_count(book: TryItBook) -> None:
@@ -386,7 +398,25 @@ def test_a_short_answer_in_its_own_item_or_panel_is_a_leak(book: TryItBook, monk
 
 def test_a_number_that_the_statement_gives_is_no_leak(book: TryItBook) -> None:
     book.find("t-spread")["source"] = "#### Try it: a range by hand\n\nWhat is the range of 2, 9, 4 and 7?"
-    assert book.document()
+    with pytest.raises(AioExportError, match="t-spread is not well formed"):
+        book.document()
+    book.entries["t-spread"]["discloses"] = {tryits.STATEMENT_HOLDS: "REASONTEXT: 7 is one of the data"}
+    assert "REASONTEXT" not in json.dumps(book.document())
+
+
+@pytest.mark.parametrize(("where", "text"), [("hint", "Enter 7"), ("title", "a range of 7")])
+def test_a_hint_or_title_with_the_answer_stops_the_export_by_itself(book: TryItBook, monkeypatch, where: str,
+                                                                    text: str) -> None:
+    """The exporter's own look at what ships, were cases-check's rule not there."""
+    if where == "hint":
+        book.entries["t-spread"]["answer_format"]["hint"] = text
+    else:
+        for name in ("t-spread", "s3"):
+            book.find(name)["source"] = book.find(name)["source"].replace("a range by hand", text)
+    monkeypatch.setattr(tryits, "static_errors", lambda _tryit: [])
+    with pytest.raises(AioExportError) as raised:
+        book.document()
+    assert any("t-spread: leak" in line for line in raised.value.findings)
 
 
 def test_the_line_of_a_worked_answer_is_hidden_anywhere_in_the_book(book: TryItBook) -> None:
