@@ -2054,7 +2054,7 @@ units:
     reviewed: bfdb7af3922c217f
     review_digest: 47dbff84acb9c263
   - id: F4-p17
-    fingerprint: 380d1ed2ad171b57
+    fingerprint: b17a268a79d7482b
     kind: code
     packages: [numpy]
     slots:
@@ -2084,7 +2084,7 @@ units:
     - {what: (d) why fewer outer products cannot work, place: checklist}
     - {what: '`decomp_gap` is computed from `us`, `vs` and `S` by broadcasting only, not typed in', place: checklist}
     - {what: (b) uses no `np.linalg` call (the ban covers that part only), place: checklist}
-    reviewed: 380d1ed2ad171b57
+    reviewed: b17a268a79d7482b
     review_digest: d3f5edb8d3650ae3
   - id: F4-p18
     fingerprint: ea1a729d640e0ebc
