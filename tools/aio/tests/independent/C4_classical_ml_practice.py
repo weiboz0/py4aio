@@ -29,7 +29,7 @@ hot_faulty_frac = len(hot[hot["status"] == "faulty"]) / len(hot)
 X_sub = sensors[["temp_c", "vibration_mm_s"]].values
 '''), ("opus", '''\
 sensors = pd.read_csv("data/sensors.csv")
-n_faulty = sensors["status"].eq("faulty").sum()
+n_faulty = int(sensors["status"].eq("faulty").sum())
 pressure_mean = sensors["pressure_pa"].mean()
 hot_mask = sensors["temp_c"] > 67.0
 hot = sensors.loc[hot_mask]
@@ -244,7 +244,7 @@ for k in ks:
     pipe.set_params(knn__n_neighbors=k)
     rows.append(cross_val_score(pipe, X_tr, y_tr, cv=5, scoring="accuracy"))
 cv_means = np.mean(rows, axis=1)
-best_k = ks[np.argmax(cv_means)]
+best_k = int(ks[np.argmax(cv_means)])
 pipe.set_params(knn__n_neighbors=best_k)
 pipe.fit(X_tr, y_tr)
 test_acc = pipe.score(X_te, y_te)
@@ -277,13 +277,13 @@ rest = sensors.iloc[1:]
 X_rest, y_rest = rest[FEATURES], rest["status"]
 
 raw_d2 = ((X_rest - q) ** 2).sum(axis=1)
-nn5_raw_labels = y_rest.loc[raw_d2.nsmallest(5).index].tolist()
-vote_raw = "faulty" if nn5_raw_labels.count("faulty") >= 3 else "ok"
+nn5_raw_labels = y_rest.loc[raw_d2.nsmallest(5).index].to_numpy()
+vote_raw = "faulty" if (nn5_raw_labels == "faulty").sum() >= 3 else "ok"
 
 col_stds = X_rest.std(ddof=0)
 scaled_d2 = (((X_rest - q) / col_stds) ** 2).sum(axis=1)
-nn5_scaled_labels = y_rest.loc[scaled_d2.nsmallest(5).index].tolist()
-vote_scaled = "faulty" if nn5_scaled_labels.count("faulty") >= 3 else "ok"
+nn5_scaled_labels = y_rest.loc[scaled_d2.nsmallest(5).index].to_numpy()
+vote_scaled = "faulty" if (nn5_scaled_labels == "faulty").sum() >= 3 else "ok"
 ''')],
     "C4-p18": [("opus", '''\
 dA, dB = np.abs(A - q), np.abs(B - q)
