@@ -238,12 +238,15 @@ units:
     names: [table, positioned, X]
     functions: [sinusoidal_table]
     form: expression
-    note: The sets use several even widths and lengths above four. The first pair of columns is the same for every
-      width, so only the rows after the pinned ones are observed, and no printed row is given away.
+    note: The sets use several even widths above two that are not multiples of three, and lengths above four. The
+      first pair of columns is the same for every width, so in the pinned rows it is left out. No other frequency
+      of the pinned width returns, so no printed value is given away.
     sets: 5
     answers:
     - {what: 'sinusoidal_table: the rows after the first four, float64', place: part, observe: 'sinusoidal_table(length_new,
         width_new)[4:]', under: substituted, strict: float64}
+    - {what: 'sinusoidal_table: rows one to three, from the third column on, float64', place: part, observe: 'sinusoidal_table(length_new,
+        width_new)[1:4, 2:]', under: substituted, strict: float64}
     - {what: 'sinusoidal_table: the table alone, its shape, and the pattern of row zero', place: part, observe: '(lambda
         table: isinstance(table, np.ndarray) and table.shape == (length_new, width_new) and np.array_equal(table[:1],
         [np.arange(width_new) % 2]))(sinusoidal_table(length_new, width_new))', under: substituted, predicate: true}
@@ -265,7 +268,7 @@ units:
     forbid:
     - {banned: [torch], scope: editor}
     reviewed: c20c7cf33e4c0b77
-    review_digest: 1dbe7e2cc39a0d67
+    review_digest: 61f17facca70802d
   - id: B2-019-p10
     fingerprint: ba412384989fb8bb
     kind: code

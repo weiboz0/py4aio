@@ -795,3 +795,10 @@ def test_odd_files_are_reported(book: Book) -> None:
     with pytest.raises(cc.CasesError, match="cannot read the file"):
         cc.load_cases(path)
     assert "cannot read the file" in cc.check_cases(book.root, jobs=0).errors[0]
+
+
+def test_a_tuple_of_arrays_of_unequal_length_is_counted_and_compared() -> None:
+    value = (np.arange(4), np.arange(6), 1.5)
+    assert cc._numbers(value) == 11
+    assert cc._kind(value) == cc._kind([1, 2]) == "array"
+    assert cc._kind(np.array(3)) == "number"
