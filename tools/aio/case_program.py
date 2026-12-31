@@ -2136,6 +2136,7 @@ class Session:
         try:
             self.hooks.guard("run", module, program)
         except self.hooks.stops:
+            self._clean.restore()
             raise
         except SystemExit as exc:
             if exc.code not in (None, 0):

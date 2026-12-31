@@ -1239,3 +1239,11 @@ def test_a_run_keeps_what_its_hooks_prepared_for_it(monkeypatch: pytest.MonkeyPa
     cases = [{"set": number, "parts": parts, "replace": [{"target": "n", "expected": "1", "source": str(number)}]}
              for number in (2, 3)]
     assert [outcome.text for outcome in grade(sub, *cases, hooks=Numbered()).values()] == ['"1"', '"1x"', '"2"', '"2x"']
+
+
+def test_a_stop_during_a_run_leaves_the_process_as_it_was() -> None:
+    before = np.geterr()
+    with pytest.raises(KeyboardInterrupt):
+        one("import numpy as np\nnp.seterr(all='raise')\nraise KeyboardInterrupt\n", "1")
+    assert np.geterr() == before
+    assert one("import numpy as np\nx = np.divide(1.0, np.zeros(1))\n", "x").text == "number[1] [inf]"
