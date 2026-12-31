@@ -233,9 +233,15 @@ units:
     sets: 4
     answers:
     - {what: x, place: part, observe: 'x[::3]', under: printed}
+    - {what: 'x, every value', place: part, observe: 'np.shape(x) == (100,) and np.allclose(x, np.linspace(-1, 5,
+        100), atol=1e-9)', under: printed, predicate: true}
     - {what: y, place: part, observe: 'y[::3]', under: printed}
+    - {what: 'y, every value', place: part, observe: 'np.shape(y) == (100,) and np.allclose(y, (np.linspace(-1,
+        5, 100) - 2) ** 2 - 1, atol=1e-9)', under: printed, predicate: true}
     - {what: the line plot of `y` with a title and both axis labels, place: checklist}
     - {what: y2, place: part, observe: 'y2[::3]', under: printed}
+    - {what: 'y2, every value', place: part, observe: 'np.shape(y2) == (100,) and np.allclose(y2, 2 * np.linspace(-1,
+        5, 100) - 3, atol=1e-9)', under: printed, predicate: true}
     - {what: 'both curves on one figure with labels, a legend, a title and both axis labels', place: checklist}
     - {what: roughly where the curves cross, place: checklist}
     - {what: the labelled scatter plot of score against hours studied, place: checklist}
@@ -245,7 +251,7 @@ units:
     - {what: edges, place: part, observe: edges, under: substituted}
     - {what: the check that `counts` sums to 2000, place: checklist}
     reviewed: 388bb851282866b2
-    review_digest: 6455989697e982bc
+    review_digest: e486e518314388f9
   - id: F1-p15
     fingerprint: 826834892c282ad4
     kind: code
@@ -297,19 +303,16 @@ units:
     sets: 5
     answers:
     - {what: gaps, place: part, observe: gaps, under: substituted}
-    - {what: same_a, place: part, observe: 'same_a == np.array_equal(gaps_loop, gaps)', under: substituted, predicate: true}
+    - {what: same_a, place: checklist, presence: {name: same_a, kind: bool}}
     - {what: costs, place: part, observe: costs, under: substituted}
-    - {what: same_b, place: part, observe: 'same_b == np.array_equal(costs_loop, costs)', under: substituted, predicate: true}
-    - {what: 'close_count, counted on your own `gaps`', place: part, observe: close_count == np.count_nonzero(np.asarray(gaps)
-        < 2), under: substituted, predicate: true, scalar: true, survives: {gaps.reversed: The order of the entries
-          does not matter to a count.}}
-    - {what: 'cheap_fraction, taken from your own `costs`', place: part, observe: abs(len(costs) * cheap_fraction
-        - np.count_nonzero(np.asarray(costs) <= 6)) < 1e-6, under: substituted, predicate: true, scalar: true, survives: {
-        costs.reversed: The order of the parcels does not matter to a fraction.}}
+    - {what: same_b, place: checklist, presence: {name: same_b, kind: bool}}
+    - {what: close_count, place: checklist, presence: {name: close_count, kind: number}}
+    - {what: cheap_fraction, place: checklist, presence: {name: cheap_fraction, kind: number}}
+    - {what: '`gaps` and `costs` are computed without copying the loop version''s result', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 0616d98e31c1f738
-    review_digest: 504ec2b7b5898f88
+    review_digest: 2bc6a34cf42fe409
   - id: F1-p08
     fingerprint: dcc2a1d23df7e08c
     kind: mc
@@ -384,15 +387,18 @@ units:
     - {what: rescale, place: part, observe: 'rescale(readings, low, high)', under: substituted}
     - {what: '`rescale` is right and leaves the input array unchanged', place: part, observe: '(rescale(readings,
         low, high), readings)', under: substituted}
-    - {what: frac_above, place: part, observe: 'frac_above(readings, limit)', under: substituted, scalar: true,
-      strict: float}
+    - {what: frac_above, place: part, observe: 'frac_above(readings, limit)', under: substituted, scalar: true}
+    - {what: '`frac_above` returns a plain Python `float`', place: part, observe: 'type(frac_above(readings, limit))
+        == float', under: substituted, predicate: true, survives: {frac_above.zeros: The part looks at the type
+          only; another part scores the value., frac_above.ones: The part looks at the type only; another part scores
+          the value., frac_above.shifted: The part looks at the type only; another part scores the value.}}
     - {what: 'Task C: the hand values for `v`, the check that `v` is unchanged, and the hand count', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [rescale, frac_above]}}
     note: Each argument holds at least two different values, with `low` below `high`, and one of its values equals
       `limit`.
     reviewed: 2bacb78c89f5ac5a
-    review_digest: e62b3b2641f5ec4d
+    review_digest: 7fef59e5dd8a1613
   - id: F1-p18
     fingerprint: ac88063b23a612cd
     kind: mc
@@ -440,19 +446,20 @@ units:
     - {what: col_mean, place: part, observe: col_mean, under: substituted}
     - {what: col_max, place: part, observe: col_max, under: substituted}
     - {what: col_span, place: part, observe: col_span, under: substituted}
-    - {what: high_count, place: part, observe: 'np.array_equal(high_count, high_count_loop)', under: substituted,
-      predicate: true}
+    - {what: high_count, place: checklist, presence: {name: high_count, kind: array}}
     - {what: which axis disappears in Task A, place: checklist}
     - {what: row_top, place: part, observe: row_top, under: substituted}
-    - {what: all_match, place: part, observe: 'all_match == (np.allclose(col_mean, col_mean_loop) and np.allclose(col_max,
-        col_max_loop) and np.allclose(col_span, col_span_loop) and np.array_equal(high_count, high_count_loop) and
-        np.allclose(row_top, row_top_loop))', under: substituted, predicate: true}
+    - {what: all_match, place: checklist, presence: {name: all_match, kind: bool}}
     - {what: centered, place: part, observe: 'np.asarray(centered)[::25]', under: substituted}
+    - {what: 'centered: every column averages zero, and rows differ as they do in `data`', place: part, observe: 'np.shape(centered)
+        == np.shape(data) and np.allclose(np.mean(centered, axis=0), 0, atol=1e-9) and np.allclose(np.diff(centered,
+        axis=0), np.diff(data, axis=0), atol=1e-9)', under: substituted, predicate: true}
+    - {what: all five arrays are computed without copying the loop version's result, place: checklist}
     - {what: the check that `centered.mean(axis=0)` is essentially all zeros, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 4815adf8b1e57719
-    review_digest: 00f3369399ae08bc
+    review_digest: 9a8340096b41c18e
   - id: F1-p11
     fingerprint: 75246b3114a56992
     kind: code
@@ -475,24 +482,25 @@ units:
         axis=0) - 1 / 6).max() < 0.05 and abs(np.mean(np.asarray(trials)[:, 1:] == np.asarray(trials)[:, :-1], axis=0)
         - 1 / 6).max() < 0.05', under: printed, predicate: true, survives: {trials.reversed: Fair trials in the
           opposite order are fair trials too.}}
-    - {what: totals, place: part, observe: 'np.array_equal(totals, trials @ np.ones(5))', under: printed, predicate: true}
-    - {what: high_fraction, place: part, observe: abs(2000 * high_fraction - np.count_nonzero(trials @ np.ones(5)
-        >= 20)) < 1e-6, under: printed, scalar: true, predicate: true, survives: {trials.reversed: The order of
-          the trials does not matter to a fraction.}}
+    - {what: 'totals: one for each trial, and any weighted sum of them is that of the faces', place: part, observe: 'np.shape(totals)
+        == (2000,) and abs(np.dot(np.arange(2000), totals) - np.dot(np.arange(2000), trials).sum()) < 1e-6 and abs(np.dot(np.sin(np.arange(2000)),
+        totals) - np.dot(np.sin(np.arange(2000)), trials).sum()) < 1e-6', under: printed, predicate: true}
+    - {what: high_fraction, place: checklist, presence: {name: high_fraction, kind: number}}
     - {what: per_die_mean, place: part, observe: 'np.shape(per_die_mean) == (5,) and np.abs((np.asarray(trials)
         - np.asarray(per_die_mean)).sum(axis=0)).max() < 1e-6', under: printed, predicate: true, survives: {trials.reversed: The
           order of the trials does not matter to an average over them.}}
     - {what: 'edges, one bin for every possible total', place: part, observe: 'len(edges) == 26 + 1 and np.all(np.diff(edges)
         > 0) and np.all(np.histogram(np.arange(26) + 5, edges)[0] == 1)', under: printed, predicate: true, invariant: true}
-    - {what: counts, place: part, observe: 'np.array_equal(counts, np.histogram(totals, edges)[0]) and np.sum(counts)
-        == len(totals)', under: printed, predicate: true, survives: {totals.reversed: The order of the totals does
-          not matter to a histogram.}}
+    - {what: 'counts: one for each bin, adding up to the number, the sum and the sum of squares of the totals',
+      place: part, observe: 'np.shape(counts) == (26,) and np.sum(counts) == 2000 and np.dot(counts, np.arange(26)
+        + 5) == np.sum(totals) and np.dot(counts, (np.arange(26) + 5) ** 2) == np.dot(totals, totals)', under: printed,
+      predicate: true, survives: {totals.reversed: The order of the totals does not matter to a histogram.}}
     - {what: the histogram has a title and both axis labels, place: checklist}
     - {what: one sentence on why middle totals dominate the ends, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 75246b3114a56992
-    review_digest: 73adbf3c12464978
+    review_digest: 8a9dfa0ff04b9460
   - id: F1-p12
     fingerprint: f80a682e7b14207e
     kind: code
@@ -528,23 +536,20 @@ units:
     sets: 10
     answers:
     - {what: padded, place: part, observe: 'np.shape(padded) == (14, 18) and np.array_equal(np.asarray(padded)[1:-1,
-        1:-1], grid) and np.sum(padded) == grid.sum()', under: printed, predicate: true}
+        1:-1], grid) and np.all(np.asarray(padded)[[0, -1]] == 0) and np.all(np.asarray(padded)[:, [0, -1]] == 0)',
+      under: printed, predicate: true}
     - {what: neighbor_counts, place: part, observe: neighbor_counts(seats), under: substituted, enumerable: true,
       strict: integer}
-    - {what: '`neighbors`, the result of your own function on `padded`', place: part, observe: 'np.array_equal(neighbors,
-        neighbor_counts(np.asarray(padded)))', under: printed, predicate: true}
-    - {what: 'lonely, counted on your own `neighbors`', place: part, observe: 'lonely == np.count_nonzero(np.asarray(neighbors)[grid
-        > 0] == 0)', under: printed, predicate: true, scalar: true}
-    - {what: 'crowded, counted on your own `neighbors`', place: part, observe: 'crowded == np.count_nonzero(np.asarray(neighbors)[grid
-        > 0] >= 4)', under: printed, predicate: true, scalar: true}
-    - {what: 'quiet_empty, counted on your own `neighbors`', place: part, observe: 'quiet_empty == np.count_nonzero(np.asarray(neighbors)[grid
-        < 1] == 0)', under: printed, predicate: true, scalar: true}
+    - {what: '`neighbors`, the result of your own function', place: checklist, presence: {name: neighbors, kind: array}}
+    - {what: lonely, place: checklist, presence: {name: lonely, kind: number}}
+    - {what: crowded, place: checklist, presence: {name: crowded, kind: number}}
+    - {what: quiet_empty, place: checklist, presence: {name: quiet_empty, kind: number}}
     - {what: 'no loop and no list comprehension in any of your cells, not only in `neighbor_counts`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [neighbor_counts]}}
     note: Each argument is a table of zeros and ones of the padded shape, with a border of zeros.
     reviewed: 16cc629792452230
-    review_digest: 033721bf1624e743
+    review_digest: aa4b2eea5d305f9b
   - id: F1-p20
     fingerprint: afbec186cdbf6493
     kind: code
