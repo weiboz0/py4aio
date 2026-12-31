@@ -34,7 +34,8 @@ lines, so every line number stays. `input_problems` reports instead, for a stude
 
 - `changed-input`: the line is missing or was changed;
 - `input-reassigned`: the code binds the name again (an assignment, `+=`, a loop variable, an import, a
-  `def`, or a `global` in a function), so the replaced value would be lost.
+  `def`, or a `global` in a function) or deletes it, so the replaced value would be lost. Changing an
+  input in place (`X[0] = 9`) is allowed: a statement may ask for it.
 
 Such a program is **not scored**. An editor that does not parse has no problem here: it is run, and
 its parts say so. `input_sources` gives the printed right-hand sides, for `expected`.
@@ -98,12 +99,16 @@ scans the editor and never the Given panel. A violation scores zero.
 - a dotted call or a package (`np.dot`, `np.linalg`, `sklearn`), with everything under it. Mentioning
   it is using it, called or not, and so is importing it. Import aliases are followed
   (`from numpy import linalg as L`, `import numpy.linalg as nla`, `from numpy import *`,
-  `dot = np.dot`, `getattr(np, "dot")`, `importlib.import_module("scipy")`), and a name that the
-  student binds is not the builtin or module of that name;
+  `dot = np.dot`, `getattr(np, "dot")`), and a name that the student binds is not the builtin or
+  module of that name. A name may be bound more than once: a use counts when a banned meaning can reach
+  it, in the order the code runs, around a loop, or in a function that is called later;
 - a dotted name on a variable (`rng.choice`), by its text;
 - `matmul` (`@` and `@=`), `transpose` (`.T` and `.mT`), `method:<name>` (`x.sort`, on anything but a
   module) and `keyword:<name>=<value>` (`probability=True` in any call);
 - `allow` lists the only names permitted under the banned packages.
+
+The scan helps students who forget a rule. It does not stop one who hides a call on purpose, through
+`__import__`, `exec`, a dictionary of modules or a `global` rebinding: that is out of scope.
 
 The scope is `editor`, or `{functions: [names]}`: functions, classes or `Class.method`. The scan then
 follows the student's own functions, classes and lambdas that the named ones use, through any depth.
@@ -127,10 +132,13 @@ globals and grade it again. `scope` gives the names that a part of a case sees. 
   each part, so no part depends on another. The shared run is always seeded with 1.
 - Each part is evaluated in a scope of its own over the student's globals: `arguments` in order, then
   `setup`, then `observe`. A name bound there never reaches the student's code. Arguments are built
-  again for each part. When `observe` calls the student's code, the student's own data that it reads
-  are copied first, so a function that changes its argument cannot spoil a later part.
+  again for each part. A part runs on copies of the program's data (globals, default arguments,
+  attributes of the student's functions and classes), and everything is put back after it, so code that
+  changes its data cannot spoil a later part. Names for one object stay one object, and an array and
+  its views stay one memory.
 - **Shared calls.** The same call of a student's function in several parts of one set is made once,
-  and each part gets a copy of the result. A part calls for itself when it is `fresh`, when it makes
+  and each part gets a copy of the result. Calls are the same when their text, the values that they read
+  and the case's arguments and `setup` are. A part calls for itself when it is `fresh`, when it makes
   that call twice, or when it also reads one of the call's arguments: it may be testing that the
   function left it alone.
 - `raises: ValueError` observes the exception's class name; a subclass counts as the class.
@@ -144,6 +152,9 @@ globals and grade it again. `scope` gives the names that a part of a case sees. 
   function; or the call returned `...` or raised `NotImplementedError`;
 - `not-reached`: the program stopped before the name was bound;
 - `error`: the part raised, or its value is one that `n1` refuses.
+
+A `detail` may show a case's own inputs, arguments and `setup`, which the page shows as well (design 015
+D3). It cannot show anything of a reference, because a `Session` is given none.
 
 `Session.presence([{name, kind}])` answers the same way for a required answer that is not scored:
 `value` with the text `set` when the name is set and has the kind (`array`, `number`, `bool`, `text`,
@@ -164,6 +175,7 @@ import contextlib
 import copy
 import datetime
 import decimal
+import hashlib
 import importlib
 import io
 import json
@@ -171,6 +183,7 @@ import keyword
 import linecache
 import math
 import numbers
+import pickle
 import random
 import re
 import sys
@@ -484,6 +497,41 @@ def _expression(source: str, what: str) -> ast.expr:
     raise CaseError(f"{what} is not an expression: {source!r}")
 
 
+def free_names(node: ast.AST, bound: frozenset[str] = frozenset()) -> set[str]:
+    """The names that code reads from outside itself, by Python's own scopes."""
+    if isinstance(node, ast.Name):
+        return {node.id} - bound if isinstance(node.ctx, ast.Load) else set()
+    if isinstance(node, ast.Lambda):
+        inner = bound | {part.arg for part in ast.walk(node.args) if isinstance(part, ast.arg)}
+        return free_names(node.args, bound) | free_names(node.body, inner)
+    if isinstance(node, _COMPREHENSIONS):
+        found, inner = set(), bound
+        for number, part in enumerate(node.generators):
+            found |= free_names(part.iter, inner if number else bound)
+            inner |= frozenset(bindings(part.target))
+            found |= free_names(part.target, inner)
+            found |= {name for test in part.ifs for name in free_names(test, inner)}
+        parts = (node.key, node.value) if isinstance(node, ast.DictComp) else (node.elt,)
+        return found | {name for part in parts for name in free_names(part, inner)}
+    if isinstance(node, FUNCTIONS):
+        body = ast.Module(node.body, [])
+        shared = {name for part in ast.walk(body) if isinstance(part, (ast.Global, ast.Nonlocal))
+                  for name in part.names}
+        local = {name for part in node.body for name in bindings(part)} - shared
+        local |= {part.arg for part in ast.walk(node.args) if isinstance(part, ast.arg)}
+        outer = {name for part in (node.args, *node.decorator_list) for name in free_names(part, bound)}
+        return outer | {name for part in node.body for name in free_names(part, bound | local)}
+    if isinstance(node, ast.Module):  # a name is bound for the statements after it
+        found = set()
+        for part in node.body:
+            found |= free_names(part, bound)
+            bound |= frozenset(bindings(part))
+        return found
+    if isinstance(node, (ast.Expression, ast.expr)):
+        bound |= {part.target.id for part in _own_nodes(node) if isinstance(part, ast.NamedExpr)}
+    return {name for child in ast.iter_child_nodes(node) for name in free_names(child, bound)}
+
+
 def _tree(source: str) -> ast.Module | None:
     try:
         return ast.parse(source)
@@ -491,16 +539,26 @@ def _tree(source: str) -> ast.Module | None:
         return None
 
 
+def _own_nodes(node: ast.AST) -> Iterator[ast.AST]:
+    """A statement and what it holds, less the bodies of functions, lambdas and classes."""
+    yield node
+    if not isinstance(node, (*DEFINITIONS, ast.Lambda)):
+        for child in ast.iter_child_nodes(node):
+            yield from _own_nodes(child)
+
+
 def _binding_lines(body: Iterable[ast.stmt], name: str) -> list[int]:
-    """Where top-level code binds `name`, once for each binding; a `global` in a function counts."""
+    """Where top-level code binds or deletes `name`, once for each; a `global` in a function counts."""
     lines = []
     for node in body:
         lines += [node.lineno] * bindings(node)[name]
+        lines += [part.lineno for part in _own_nodes(node) if isinstance(part, ast.Name)
+                  and part.id == name and isinstance(part.ctx, ast.Del)]
         for part in ast.walk(node):
             if isinstance(part, FUNCTIONS) and any(
                     isinstance(item, ast.Global) and name in item.names for item in ast.walk(part)):
                 lines += [item.lineno for item in ast.walk(part) if isinstance(item, ast.Name)
-                          and item.id == name and isinstance(item.ctx, ast.Store)]
+                          and item.id == name and not isinstance(item.ctx, ast.Load)]
             elif isinstance(part, _COMPREHENSIONS) and not isinstance(node, DEFINITIONS):
                 lines += [item.lineno for item in ast.walk(part) if isinstance(item, ast.NamedExpr)
                           and item.target.id == name]
@@ -533,7 +591,7 @@ def input_problems(given: str, editor: str, replace: Iterable[Replace]) -> list[
             if others:
                 problems.setdefault(("input-reassigned", item.target), Problem(
                     "input-reassigned", item.target, min(others),
-                    f"Line {min(others)}: your code sets {shown} again. Check gives {shown} other "
+                    f"Line {min(others)}: your code sets {shown} again or deletes it. Check gives {shown} other "
                     "values, so only the line that came with the problem may set it."))
             continue
         line = next((node.lineno for region, node in found if region == 1), None)
@@ -626,8 +684,8 @@ def reference_program(solution: Iterable[str]) -> str:
             return True
         if not (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)):
             return False
-        used = names.chain(node.value.func)
-        return used is not None and used.text.startswith("numpy.testing.assert_")
+        return any(used.text.startswith("numpy.testing.assert_")
+                   for used in names.chains(node.value.func))
 
     return _without_statements(source, [node for node in body if checks(node)], body)
 
@@ -703,9 +761,11 @@ def _missing(value: object) -> bool:
 
 def _scalar(value: object) -> tuple[str, object] | None:
     """(class, plain Python value) of a single value, or None when it is not one."""
+    numpy = _module("numpy")
+    if numpy is not None and isinstance(value, numpy.ma.MaskedArray):
+        raise Unreadable("This is a masked array. Give a plain array instead.")
     if _missing(value):
         return "missing", None
-    numpy = _module("numpy")
     if numpy is not None:
         if isinstance(value, numpy.ndarray) and value.ndim == 0 and value.dtype.names is None:
             return _scalar(value[()])
@@ -757,8 +817,6 @@ def _sequence(value: object) -> list | None:
         return _sequence(list(value))
     numpy, pandas = _module("numpy"), _module("pandas")
     if numpy is not None and isinstance(value, numpy.ndarray) and value.ndim:
-        if isinstance(value, numpy.ma.MaskedArray):
-            raise Unreadable("This is a masked array. Give a plain array instead.")
         if value.dtype.names is not None:
             raise Unreadable("This is a structured array. Give a plain array instead.")
         if value.size > MAXIMUM_VALUES:
@@ -1021,8 +1079,10 @@ def _wrong_type(value: object, word: str, entry: bool = False) -> object:
     if numpy is not None and isinstance(value, numpy.ndarray) and value.dtype == object:
         return next((bad for item in value.ravel()
                      if (bad := _wrong_type(item, word, True)) is not _FINE), _FINE)
-    if _Writer.is_pandas(value) and value.ndim == 2:
-        return _FINE if all(_dtype_passes(dtype, word) for dtype in value.dtypes) else value
+    if _Writer.is_pandas(value) and (value.ndim == 2 or value.dtype == object):
+        columns = [value.iloc[:, at] for at in range(value.shape[1])] if value.ndim == 2 else list(value)
+        return next((bad for item in columns
+                     if (bad := _wrong_type(item, word, True)) is not _FINE), _FINE)
     if word == "float" and isinstance(value, float) or entry and isinstance(value, str):
         return _FINE
     if word in ("int", "integer") and isinstance(value, int) and not isinstance(value, bool):
@@ -1072,98 +1132,164 @@ class _Chain:
     text: str
 
 
-class _Scope:
-    """What the names of one scope mean: an imported dotted name, or None for a variable."""
+@dataclass(frozen=True)
+class _Meaning:
+    """One binding of a name: from `end` on it may mean any of `values`."""
 
-    def __init__(self, parent: _Scope | None = None) -> None:
+    end: tuple[int, int]
+    values: tuple[str | None, ...]  # an imported dotted name, or None for a variable
+    certain: bool  # not under a condition or in a loop
+    loops: tuple[tuple[tuple[int, int], tuple[int, int]], ...] = ()
+
+
+_REGION = 10_000_000  # lines of the Given panel count as before every line of the editor
+
+
+class _Scope:
+    """What the names of one scope may mean at each place in it."""
+
+    def __init__(self, parent: _Scope | None = None, node: ast.AST | None = None, *,
+                 later: bool = False) -> None:
         self.parent = parent
-        self.names: dict[str, str | None] = {}
+        self.base: int = parent.base if parent else 0
+        self.at = self.place(node) if node is not None else (0, 0)  # in the parent
+        self.later = later  # a function's body runs after its definition, at any time
+        self.names: dict[str, list[_Meaning]] = {}
         self.stars: list[str] = []
 
     @classmethod
     def module(cls, *bodies: list[ast.stmt]) -> _Scope:
-        return cls().fill([node for body in bodies for node in body])
+        """The scope of a program in regions; places in it are places in the last one."""
+        scope = cls()
+        for number, body in enumerate(bodies):
+            scope.base = number * _REGION
+            scope.read(body, True, ())
+        return scope
 
-    def fill(self, body: list[ast.stmt], arguments: ast.arguments | None = None) -> _Scope:
-        counts: Counter[str] = Counter()
-        aliases = []
-        imported: dict[str, str] = {}
-        for node in body:
-            counts += bindings(node)
-            if (names := target_names(node)) and len(names) == 1:
-                aliases.append((names[0], node.value))
-            for part in self.own_nodes(node):
-                if isinstance(part, ast.Import):
-                    for alias in part.names:
-                        top = alias.name.split(".")[0]
-                        imported[alias.asname or top] = alias.name if alias.asname else top
-                elif isinstance(part, ast.ImportFrom) and part.module and not part.level:
-                    for alias in part.names:
-                        if alias.name == "*":
-                            self.stars.append(part.module)
-                        else:
-                            imported[alias.asname or alias.name] = f"{part.module}.{alias.name}"
-        for name in counts:
-            self.names[name] = None
-        if arguments is not None:
-            for item in ast.walk(arguments):
-                if isinstance(item, ast.arg):
-                    self.names[item.arg] = None
-        self.names.pop("*", None)
-        self.names.update(imported)
-        for name, value in aliases:  # `dot = np.dot` is an alias too
-            if counts[name] == 1 and name not in imported:
-                used = self.chain(value)
-                if used is not None and used.kind != "variable" and used.text != name:
-                    self.names[name] = used.text
+    def place(self, node: ast.AST, *, end: bool = False) -> tuple[int, int]:
+        if end:
+            return self.base + node.end_lineno, node.end_col_offset
+        return self.base + node.lineno, node.col_offset
+
+    def variables(self, names: Iterable[str]) -> _Scope:
+        for name in names:
+            self.names[name] = [_Meaning((0, 0), (None,), True)]
         return self
 
-    @staticmethod
-    def own_nodes(node: ast.AST) -> Iterator[ast.AST]:
-        """A statement and what it holds, less the bodies of functions, lambdas and classes."""
-        yield node
-        if not isinstance(node, (*DEFINITIONS, ast.Lambda)):
-            for child in ast.iter_child_nodes(node):
-                yield from _Scope.own_nodes(child)
+    def function(self, node: ast.FunctionDef | ast.AsyncFunctionDef | ast.Lambda) -> _Scope:
+        """The scope inside a function."""
+        inner = _Scope(self, node, later=True)
+        inner.variables(part.arg for part in ast.walk(node.args) if isinstance(part, ast.arg))
+        if not isinstance(node, ast.Lambda):
+            inner.read(node.body, True, ())
+            for part in ast.walk(node):
+                if isinstance(part, (ast.Global, ast.Nonlocal)):
+                    for name in part.names:
+                        inner.names.pop(name, None)
+        return inner
 
-    def find(self, name: str) -> tuple[_Scope | None, str | None]:
+    def add(self, name: str, node: ast.AST, values: Iterable[str | None], certain: bool,
+            loops: tuple) -> None:
+        self.names.setdefault(name, []).append(
+            _Meaning(self.place(node, end=True), tuple(values), certain, loops))
+
+    def read(self, body: Iterable[ast.stmt], certain: bool, loops: tuple) -> None:
+        """Record every binding of a block, in order."""
+        for node in body:
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    self.add(alias.asname or top, node, [alias.name if alias.asname else top],
+                             certain, loops)
+            elif isinstance(node, ast.ImportFrom):
+                for alias in node.names:
+                    if alias.name == "*":
+                        self.stars += [node.module] if node.module and not node.level else []
+                    else:
+                        known = node.module and not node.level
+                        self.add(alias.asname or alias.name, node,
+                                 [f"{node.module}.{alias.name}" if known else None], certain, loops)
+            elif isinstance(node, DEFINITIONS):
+                self.add(node.name, node, [None], certain, loops)
+            elif (names := target_names(node)) and len(names) == 1:  # `dot = np.dot` is an alias too
+                used = self.chains(node.value)
+                self.add(names[0], node, dict.fromkeys(
+                    None if chain.kind == "variable" else chain.text for chain in used) or [None],
+                    certain, loops)
+            else:
+                self.block(node, certain, loops)
+
+    def block(self, node: ast.stmt, certain: bool, loops: tuple) -> None:
+        inside = [child for child in ast.iter_child_nodes(node)
+                  if isinstance(child, (ast.stmt, ast.ExceptHandler, ast.match_case))]
+        whole = isinstance(node, ast.With | ast.AsyncWith)
+        for child in ast.iter_child_nodes(node):
+            if child not in inside:
+                # A plain statement binds at its end; a header where it stands.
+                head = (node if not inside else child if hasattr(child, "lineno")
+                        else node.items[0].context_expr)
+                for name in bindings(child):
+                    self.add(name, head, [None], certain and (whole or not inside), loops)
+        if isinstance(node, (ast.For, ast.AsyncFor, ast.While)):
+            loops = (*loops, (self.place(node), self.place(node, end=True)))
+        for child in inside:
+            if isinstance(child, ast.stmt):
+                self.read([child], certain and whole, loops)
+                continue
+            if isinstance(child, ast.ExceptHandler):
+                names, head = [child.name] if child.name else [], child.type
+            else:
+                head = child.pattern
+                names = [name for part in ast.walk(head) for name in (
+                    getattr(part, "name", None), getattr(part, "rest", None)) if name]
+            for name in names:
+                self.add(name, head, [None], False, loops)
+            self.read(child.body, False, loops)
+
+    def find(self, name: str, place: tuple[int, int]) -> tuple[_Scope | None, list[str | None], bool]:
+        """(the scope that binds a name, what it may mean at a place, whether it may be unbound)."""
         scope: _Scope | None = self
+        later = False
         while scope is not None:
             if name in scope.names:
-                return scope, scope.names[name]
-            scope = scope.parent
-        return None, None
+                known = sorted(scope.names[name], key=lambda meaning: meaning.end)
+                before = [meaning for meaning in known if meaning.end <= place]
+                sure = max((at for at, meaning in enumerate(before) if meaning.certain), default=None)
+                reached = before[sure or 0:]
+                reached += [meaning for meaning in known if meaning.end > place and (
+                    later or any(first <= place <= last for first, last in meaning.loops))]
+                values = dict.fromkeys(value for meaning in reached for value in meaning.values)
+                return scope, list(values), sure is None
+            place, later, scope = scope.at, later or scope.later, scope.parent
+        return None, [], True
 
     def all_stars(self) -> list[str]:
         return self.stars + (self.parent.all_stars() if self.parent else [])
 
-    def chain(self, node: ast.expr) -> _Chain | None:
+    def chains(self, node: ast.expr) -> list[_Chain]:
+        """Everything that a dotted expression may refer to; empty for any other expression."""
         if isinstance(node, ast.Name):
-            scope, meaning = self.find(node.id)
-            if scope is None:
+            scope, values, unbound = self.find(node.id, self.place(node))
+            found = [_Chain("module", value) if value else _Chain("variable", node.id)
+                     for value in values]
+            if unbound and (scope is None or scope.parent is None):
                 stars = [] if hasattr(builtins, node.id) else self.all_stars()
-                for module in stars:
-                    return _Chain("module", f"{module}.{node.id}")
-                return _Chain("name", node.id)
-            return _Chain("module", meaning) if meaning else _Chain("variable", node.id)
+                found += [_Chain("module", f"{module}.{node.id}") for module in stars] or [
+                    _Chain("name", node.id)]
+            return found or [_Chain("variable", node.id)]
         if isinstance(node, ast.Attribute):
-            base = self.chain(node.value)
-            if base is None:
-                return None
-            return _Chain(base.kind, f"{base.text}.{node.attr}")
+            return [_Chain(base.kind, f"{base.text}.{node.attr}") for base in self.chains(node.value)]
         if isinstance(node, ast.Call):
             texts = [item.value for item in node.args
                      if isinstance(item, ast.Constant) and isinstance(item.value, str)]
-            called = self.chain(node.func)
-            if called is None or not texts:
-                return None
-            if called.text in _IMPORTERS and called.kind != "variable":
-                return _Chain("module", texts[0])
-            if called == _Chain("name", "getattr") and len(node.args) >= 2 and isinstance(
+            called = self.chains(node.func) if texts else []
+            if any(chain.text in _IMPORTERS and chain.kind != "variable" for chain in called):
+                return [_Chain("module", texts[0])]
+            if _Chain("name", "getattr") in called and len(node.args) >= 2 and isinstance(
                     node.args[1], ast.Constant):
-                base = self.chain(node.args[0])
-                return base and _Chain(base.kind, f"{base.text}.{texts[0]}")
-        return None
+                return [_Chain(base.kind, f"{base.text}.{texts[0]}")
+                        for base in self.chains(node.args[0])]
+        return []
 
 
 def _under(text: str, prefix: str) -> bool:
@@ -1189,7 +1315,8 @@ class _Ban:
 
 def _full_name(word: str, scope: _Scope) -> str:
     first, dot, rest = word.partition(".")
-    _found, meaning = scope.find(first)
+    _found, values, _unbound = scope.find(first, (_REGION, 0))
+    meaning = next(filter(None, values), None)
     return (meaning or _USUAL.get(first, first)) + dot + rest
 
 
@@ -1298,25 +1425,17 @@ class _Scan:
             self.call(node, scope)
         if isinstance(node, _COMPREHENSIONS):
             self.hit("comprehension", node)
-            inner = _Scope(scope)
-            for generator in node.generators:
-                for part in ast.walk(generator.target):
-                    if isinstance(part, ast.Name):
-                        inner.names[part.id] = None
-            self.children(node, inner)
+            inner = _Scope(scope, node)
+            self.children(node, inner.variables(
+                name for generator in node.generators for name in bindings(generator.target)))
         elif isinstance(node, FUNCTIONS):
             for part in (*node.decorator_list, *node.args.defaults, *filter(None, node.args.kw_defaults)):
                 self.visit(part, scope)
-            inner = _Scope(scope).fill(node.body, node.args)
-            for part in ast.walk(node):
-                if isinstance(part, (ast.Global, ast.Nonlocal)):
-                    for name in part.names:
-                        inner.names.pop(name, None)
+            inner = scope.function(node)
             for part in node.body:
                 self.visit(part, inner)
         elif isinstance(node, ast.Lambda):
-            inner = _Scope(scope).fill([], node.args)
-            self.children(node, inner)
+            self.children(node, scope.function(node))
         elif isinstance(node, ast.Attribute):
             self.attribute(node, scope)
         elif isinstance(node, ast.Name):
@@ -1330,15 +1449,16 @@ class _Scan:
             self.visit(child, scope)
 
     def name(self, node: ast.Name, scope: _Scope) -> None:
-        self.use(scope.chain(node), node, node.id)
-        if node.id in self.followed and scope.find(node.id)[0] is self.module:
+        for chain in scope.chains(node):
+            self.use(chain, node, node.id)
+        if node.id in self.followed and scope.find(node.id, scope.place(node))[0] is self.module:
             self.reached.append(node.id)
 
     def attribute(self, node: ast.Attribute, scope: _Scope) -> None:
-        chain = scope.chain(node)
-        if chain is not None:
+        chains = scope.chains(node)
+        for chain in chains:
             self.use(chain, node, ast.unparse(node))
-        if chain is None or chain.kind != "module":
+        if not chains or any(chain.kind != "module" for chain in chains):
             if isinstance(node.ctx, ast.Load):
                 self.hit(f"method:{node.attr}", node)
                 if node.attr in ("T", "mT"):
@@ -1346,7 +1466,7 @@ class _Scan:
             self.visit(node.value, scope)
 
     def call(self, node: ast.Call, scope: _Scope) -> None:
-        if (chain := scope.chain(node)) is not None:  # `getattr(np, "dot")`, `__import__("scipy")`
+        for chain in scope.chains(node):  # `getattr(np, "dot")`, `importlib.import_module("scipy")`
             self.use(chain, node, ast.unparse(node))
         given = [(item.arg, item.value) for item in node.keywords if item.arg]
         for item in node.keywords:
@@ -1376,7 +1496,7 @@ def _followed(body: list[ast.stmt]) -> dict[str, list[ast.AST]]:
     """The student's own top-level functions, classes and lambdas, and names for them."""
     found: dict[str, list[ast.AST]] = {}
     for node in body:
-        for part in _Scope.own_nodes(node):
+        for part in _own_nodes(node):
             if isinstance(part, DEFINITIONS):
                 found.setdefault(part.name, []).append(part)
             elif isinstance(part, (ast.Assign, ast.AnnAssign)) and len(target_names(part) or []) == 1:
@@ -1680,7 +1800,7 @@ def _untouched(tree: ast.Module | None, placeholders: Iterable[Placeholder]) -> 
                     unset[name] = name
     for node in tree.body:
         open_name = next((waits[name] for name in sorted(loaded_names(node)) if name in waits), None)
-        if open_name and not isinstance(node, DEFINITIONS):
+        if open_name and isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
             waits |= {name: open_name for name in bindings(node)
                       if counts[name] == 1 and name not in waits}
     return unset | waits
@@ -1713,10 +1833,6 @@ def _bound_within(node: ast.AST) -> set[str]:
                     if isinstance(part, ast.Name) and isinstance(part.ctx, ast.Store)}
 
 
-def _free_names(node: ast.AST) -> set[str]:
-    return loaded_names(node) - _bound_within(node)
-
-
 class _Calls(ast.NodeTransformer):
     """Finds the calls of the student's own code in an `observe` expression.
 
@@ -1726,11 +1842,23 @@ class _Calls(ast.NodeTransformer):
 
     HOOK = "__student_call__"
 
-    def __init__(self, root: ast.expr, namespace: Mapping[str, Any], own: set[str], fresh: bool) -> None:
+    def __init__(self, root: ast.expr, namespace: Mapping[str, Any], own: set[str], fresh: bool,
+                 context: str) -> None:
+        self.context = context  # the case's arguments and `setup`
         self.root, self.namespace, self.own, self.fresh = root, namespace, own, fresh
         self.inner = _bound_within(root)
         self.loads = Counter(node.id for node in ast.walk(root) if isinstance(node, ast.Name))
-        self.found = 0
+
+    def identity(self, call: str, names: list[str]) -> str | None:
+        """A call with the values that it reads; None when they cannot be told apart."""
+        values = [(name, self.namespace.get(name)) for name in names]
+        plain = [(name, value) for name, value in values
+                 if not callable(value) and not isinstance(value, types.ModuleType)]
+        try:
+            read = pickle.dumps(plain)
+        except Exception:  # noqa: BLE001 - whatever cannot be written down is not shared
+            return None
+        return f"{call}|{hashlib.sha256(self.context.encode() + read).hexdigest()}"
 
     def is_call(self, node: ast.Call) -> bool:
         if isinstance(node.func, ast.Name):
@@ -1744,7 +1872,6 @@ class _Calls(ast.NodeTransformer):
     def visit_Call(self, node: ast.Call) -> ast.AST:
         if not self.is_call(node):
             return self.generic_visit(node)
-        self.found += 1
         key: str | None = ast.dump(node)
         used = Counter(item.id for item in ast.walk(node) if isinstance(item, ast.Name))
         repeated = sum(isinstance(item, ast.Call) and ast.dump(item) == key
@@ -1754,6 +1881,8 @@ class _Calls(ast.NodeTransformer):
                          for name, count in used.items())
         if self.fresh or repeated or read_again or set(used) & self.inner:
             key = None
+        else:
+            key = self.identity(key, sorted(used))
         arguments = ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[])
         return ast.Call(ast.Name(self.HOOK, ast.Load()),
                         [ast.Constant(key), ast.Lambda(arguments, node)], [])
@@ -1890,10 +2019,10 @@ class Session:
         bound = {name for item in case.arguments for name in _names(item.target)}
         setup = ast.parse(case.setup)
         bound |= {name for node in setup.body for name in bindings(node)}
-        reads = _free_names(tree)
+        reads = free_names(tree)
         if reads & bound:  # what builds them may read the student's names as well
             sources = [_expression(item.source, "an argument") for item in case.arguments]
-            reads |= {name for node in (*sources, setup) for name in _free_names(node)}
+            reads |= {name for node in (*sources, setup) for name in free_names(node)}
         ordered = sorted(reads, key=lambda name: (part.observe.find(name) < 0, part.observe.find(name)))
         if (early := self._readiness(run, part.index, ordered, bound)) is not None:
             return early
@@ -1905,20 +2034,17 @@ class Session:
                 raise
             except BaseException as exc:
                 raise _Unbuilt from exc
-            calls = _Calls(tree, scope, set(run.own - bound), part.fresh)
+            calls = _Calls(tree, scope, set(run.own - bound), part.fresh,
+                           f"{case.arguments!r}{case.setup!r}")
             body = calls.visit(copy.deepcopy(tree))
-            if calls.found:
-                memo: dict[int, Any] = {}
-                for name in reads - bound:
-                    if name in scope:
-                        scope[name] = _copied(scope[name], memo)
             scope[_Calls.HOOK] = _sharing(shared, self.hooks.stops)
             code = ast.fix_missing_locations(ast.Expression(body))
             return eval(compile(code, "<observe>", "eval", dont_inherit=True), scope)
 
         self.hooks.seed(case.set)
         try:
-            return self.hooks.guard("part", run.module, lambda: self._written(case, part, observe))
+            with _isolated(run):
+                return self.hooks.guard("part", run.module, lambda: self._written(case, part, observe))
         except self.hooks.stops:
             raise
         except _NotSet:
@@ -1968,13 +2094,71 @@ def _own_names(namespace: Mapping[str, Any]) -> frozenset[str]:
         or (isinstance(value, type) and value.__module__ == namespace.get("__name__")))
 
 
+def _copies(space: Mapping[str, Any], memo: dict[int, Any]) -> dict[str, Any]:
+    """Copies of a program's data: one object under two names, and an array's views, stay so."""
+    numpy = _module("numpy")
+    if numpy is not None:
+        for value in space.values():
+            if type(value) is numpy.ndarray:
+                with contextlib.suppress(TypeError, ValueError):  # then the view is copied alone
+                    _copy_array(numpy, value, memo)
+    return {name: _copied(value, memo) for name, value in space.items()
+            if not name.startswith("__") and not isinstance(value, types.ModuleType)}
+
+
+def _copy_array(numpy: Any, array: Any, memo: dict[int, Any]) -> None:
+    """Put a copy of `array` in `memo`; a view becomes the same view of its base's copy."""
+    base = array.base
+    plain = type(base) is numpy.ndarray and not array.dtype.hasobject and not base.dtype.hasobject
+    if id(array) in memo or not plain or not (base.flags.c_contiguous or base.flags.f_contiguous):
+        return
+    if not array.size:
+        return
+    if id(base) not in memo:
+        memo[id(base)] = base.copy(order="K")
+    copied = memo[id(base)]
+    memory = (copied if copied.flags.c_contiguous else copied.T).reshape(-1).view("u1")
+    offset = array.__array_interface__["data"][0] - base.__array_interface__["data"][0]
+    view = numpy.ndarray(array.shape, array.dtype, memory, offset, array.strides)
+    view.flags.writeable = array.flags.writeable
+    memo[id(array)] = view
+
+
 def _copied(value: object, memo: dict[int, Any]) -> object:
-    if isinstance(value, (types.ModuleType, type)) or callable(value):
-        return value
     try:
         return copy.deepcopy(value, memo)
     except Exception:  # noqa: BLE001 - an open file, a generator: the part reads the original
         return value
+
+
+@contextlib.contextmanager
+def _isolated(run: Run) -> Iterator[None]:
+    """Let a part work on copies of the program's data, and put everything back after it."""
+    space, memo = run.namespace, {}
+    before = dict(space)
+    kept: list[tuple[Any, str, Any]] = []
+    try:
+        space.update(_copies(space, memo))
+        for name in run.own:
+            owner = space.get(name)
+            if isinstance(owner, types.FunctionType):
+                state = {"__defaults__": owner.__defaults__, "__kwdefaults__": owner.__kwdefaults__}
+                state |= owner.__dict__
+            elif isinstance(owner, type):
+                state = {key: value for key, value in vars(owner).items() if not key.startswith("__")
+                         and not callable(value) and not hasattr(value, "__get__")}
+            else:
+                continue
+            for key, value in state.items():
+                with contextlib.suppress(AttributeError, TypeError):  # a member of an Enum
+                    setattr(owner, key, _copied(value, memo))
+                    kept.append((owner, key, value))
+        yield
+    finally:
+        space.clear()
+        space.update(before)
+        for owner, key, value in kept:
+            setattr(owner, key, value)
 
 
 def _sharing(shared: dict[str, tuple[str, Any]], stops: tuple[type[BaseException], ...]

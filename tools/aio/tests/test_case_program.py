@@ -520,6 +520,18 @@ class Counting(cp.Hooks):
         self.namespace = namespace
 
 
+class Noting(cp.Hooks):
+    """Gives programs a `note` function that writes outside their own globals."""
+
+    def __init__(self) -> None:
+        self.notes: list[Any] = []
+
+    def module(self) -> Any:
+        module = super().module()
+        module.__dict__["note"] = self.notes.append
+        return module
+
+
 def test_an_argument_never_reaches_the_students_globals() -> None:
     editor = "labels = [1, 2]\ndef f(v):\n    return len(labels) + len(v)\nassert f([]) == 99"
     hooks = Counting()
@@ -548,12 +560,12 @@ def test_arguments_are_built_again_for_each_part() -> None:
 
 
 def test_identical_calls_are_made_once_a_set() -> None:
-    editor = "calls = []\ndef f(v):\n    calls.append(v)\n    return {'a': [v], 'b': len(calls)}"
-    hooks = Counting()
+    editor = "def f(v):\n    note(v)\n    return {'a': [v], 'b': v * 3}"
+    hooks = Noting()
     case = arguments(2, {"v": "5"}, "f(v)['a']", "f(v)['b']", "f(v)", "f( v )['b'] + 1")
     found = grade(submission(editor), case, {**case, "set": 3}, hooks=hooks)
-    assert len(hooks.namespace["calls"]) == 2
-    assert found[2, 1].text == "1" and found[3, 1].text == "2"
+    assert len(hooks.notes) == 2
+    assert found[2, 1].text == found[3, 1].text == "15"
 
 
 @pytest.mark.parametrize(("observe", "calls"), [
@@ -561,20 +573,21 @@ def test_identical_calls_are_made_once_a_set() -> None:
     ("(lambda w: f(w))(v)['a']", 3), ("[f(v)['a'] for _ in 'ab']", 1), ("[f(k)['a'] for k in 'ab']", 5),
 ])
 def test_a_part_calls_for_itself_when_sharing_would_hide_something(observe: str, calls: int) -> None:
-    editor = "calls = []\ndef f(v):\n    calls.append(v)\n    return {'a': [v]}"
-    hooks = Counting()
+    editor = "def f(v):\n    note(v)\n    return {'a': [v]}"
+    hooks = Noting()
     grade(submission(editor), arguments(2, {"v": "5"}, "f(v)", observe, observe), hooks=hooks)
-    assert len(hooks.namespace["calls"]) == calls
+    assert len(hooks.notes) == calls
 
 
 def test_fresh_and_failed_calls() -> None:
-    editor = "calls = []\ndef f(v):\n    calls.append(v)\n    return 1 / v"
-    hooks = Counting()
+    editor = "def f(v):\n    note(v)\n    return 1 / v"
+    hooks = Noting()
     grade(submission(editor), arguments(2, {"v": "5"}, "f(v)", "f(v)", fresh=True), hooks=hooks)
-    assert len(hooks.namespace["calls"]) == 2
+    assert len(hooks.notes) == 2
+    hooks = Noting()
     found = grade(submission(editor), arguments(2, {"v": "0"}, "f(v)", "f(v) + 1"), hooks=hooks)
-    assert len(hooks.namespace["calls"]) == 1
-    assert found[2, 0].detail == found[2, 1].detail == "ZeroDivisionError: division by zero (line 4)"
+    assert len(hooks.notes) == 1
+    assert found[2, 0].detail == found[2, 1].detail == "ZeroDivisionError: division by zero (line 3)"
 
 
 def test_a_shared_result_cannot_be_spoiled_by_a_part() -> None:
@@ -773,3 +786,175 @@ def test_a_real_item(name: str, rows: dict[str, dict[str, Any]], monkeypatch: py
     if item.as_lists:
         sub = cp.Submission(split.given, editor, split.placeholders)
         assert grade(sub, *cases, hooks=Lists()) == reference
+
+
+# --- the first code review (codex, gate 7) ---------------------------------------------------------
+
+
+@pytest.mark.parametrize("change", [
+    "X.append(9)", "X[0] = 9", "globals()['X'] = [9]", "kept.append(9)", "f.memo.append(9)", "Box.items.append(9)",
+    "arr[0] = 9", "model.w.append(9)"])
+def test_a_parts_call_leaves_no_trace_for_later_parts(change: str) -> None:
+    editor = ("import numpy as np\nX = [1, 2]\narr = np.arange(3)\nview = arr[:2]\n"
+              "class Box:\n    items = [1]\n    def __init__(self):\n        self.w = [1]\n"
+              "    def touch(self):\n        self.w.append(9)\n        X.append(9)\n        return len(self.w)\n"
+              "model = Box()\n"
+              f"def f(kept=[1]):\n    {change}\n    return 5\nf.memo = [1]\n"
+              "def look(kept=[1]):\n    return 1\n")
+    parts = ("X", "arr", "view", "Box.items", "model.w", "f.memo", "len(f.__defaults__[0])")
+    alone = grade(submission(editor), printed(*parts))
+    found = grade(submission(editor), printed("f()", "model.touch()", "f() + 1", *parts))
+    assert [found[1, index + 3] for index in range(len(parts))] == [
+        cp.Outcome(index + 3, alone[1, index].status, alone[1, index].text) for index in range(len(parts))]
+
+
+def test_a_view_still_shares_its_array_during_a_call() -> None:
+    editor = ("import numpy as np\ngrid = np.zeros((4, 4))\ninner = grid[1:-1, 1:-1]\nother = grid\n"
+              "def f():\n    grid[1:3, 1:3] = 7\n    other[0, 0] = 2\n    return inner.sum() + grid[0, 0]\n")
+    found = grade(submission(editor), printed("f()", "np.shares_memory(inner, grid) and other is grid",
+                                              "grid.sum()"))
+    assert [outcome.text for outcome in found.values()] == ["30", "True", "0"]
+
+
+def test_no_detail_holds_anything_but_the_students_own_and_the_shown_case() -> None:
+    """A Session is never given a reference, a table row or an expected value: it cannot tell one."""
+    for key in ("what", "note", "expected", "reference", "hash", "value"):
+        with pytest.raises(cp.CaseError):
+            cp.Case.read({"set": 1, "parts": [{"index": 0, "observe": "a", key: "73331"}]})
+    solution = ["def f(x):\n    secret_factor = 73331\n    return x * secret_factor"]
+    split = cp.split_statement(["def f(x):\n    # YOUR CODE HERE\n    ..."], solution)
+    case = arguments(2, {"v": "[1, 2]"}, "f(v)", "f(v)['a']", "f(missing)", "f(v).shape",
+                     setup="w = v")
+    broken = [split.editor, "def f(x):\n    return x", "def f(x):\n    raise ValueError(x)", "def f(:",
+              "def f(x):\n    return 1 / 0", "1 / 0", "def f(x):\n    return object()", "f = 3"]
+    right = grade(cp.Submission("", cp.reference_program(solution)), arguments(2, {"v": "2"}, "f(v)"))
+    for editor in broken:
+        for outcome in grade(cp.Submission(split.given, editor, split.placeholders), case).values():
+            for word in ("73331", "secret", right[2, 0].text):
+                assert word not in outcome.detail + outcome.text
+    shown = grade(submission(broken[2]), arguments(2, {"v": "41"}, "f(v)"))[2, 0]
+    assert shown.detail == "ValueError: 41 (line 2)"  # a case's inputs are shown to the student anyway
+
+
+@pytest.mark.parametrize(("editor", "word", "hit"), [
+    ("import numpy as np\nnp = other\nnp.dot(a, b)", "np.dot", False),
+    ("np.dot(a, b)\nnp = other", "np.dot", True),
+    ("np = other\nimport numpy as np\nnp.dot(a, b)", "np.dot", True),
+    ("if a:\n    np = other\nnp.dot(a, b)", "np.dot", True),
+    ("for i in a:\n    np.dot(a, b)\n    np = other", "np.dot", True),
+    ("np = other\nfor i in a:\n    np.dot(a, b)\n    import numpy as np", "np.dot", True),
+    ("def f():\n    return np.dot(a, b)\nnp = other", "np.dot", True),
+    ("np = other\ndef f():\n    return np.dot(a, b)", "np.dot", False),
+    ("def f(np):\n    return np.dot(a, b)", "np.dot", False),
+    ("dot = np.dot\ndot = other\ndot(a, b)", "np.linalg", False),
+    ("L = np.linalg\nL = other\nL.norm(a)", "np.linalg.norm", False),
+    ("L = other\nL = np.linalg\nL.norm(a)", "np.linalg.norm", True),
+    ("sorted(a)\nsorted = 3", "sorted", True), ("sorted = 3\nsorted(a)", "sorted", False),
+    ("getattr(np, 'linalg').norm(a)", "np.linalg", True),
+    ("getattr(np, 'linalg').norm(a)", "np.linalg.norm", True),
+    ("getattr(np.linalg, 'norm')(a)", "np.linalg", True),
+    ("getattr(getattr(np, 'linalg'), 'norm')(a)", "np.linalg.norm", True),
+    ("f(np.linalg).norm(a)", "np.linalg", True), ("getattr(np, 'random').norm(a)", "np.linalg", False),
+])
+def test_a_ban_follows_what_a_name_means_where_it_is_used(editor: str, word: str, hit: bool) -> None:
+    assert bool(banned(editor, word)) == hit
+
+
+def test_a_shared_call_is_bound_to_its_arguments_and_setup() -> None:
+    sub = submission("def f(x):\n    note(x)\n    return x * 2")
+    hooks = Noting()
+    session, shared = cp.Session(sub, hooks), {}
+    first = cp.Case.read(arguments(2, {"x": "1"}, "f(x)", "f(x) + 0"))
+    other = cp.Case.read(arguments(3, {"x": "5"}, "f(x)"))
+    third = cp.Case.read(arguments(3, {"x": "5"}, "f(x)", setup="x = x + 1"))
+    run = session.start(first)
+    texts = [outcome.text for case in (first, other, third) for outcome in session.grade(run, case, shared)]
+    assert texts == ["2", "2", "10", "12"]
+    assert hooks.notes == [1, 5, 6]
+
+
+@pytest.mark.parametrize(("editor", "starter", "observe", "text"), [
+    ("x = []\nx.append(3)\nresult = len(x)", {"x": "[]"}, "result", "1"),
+    ("S = ...\nif True:\n    print(S)\n    T = 3", {"S": "..."}, "T", "3"),
+    ("S = ...\nT = 0\nfor i in range(3):\n    S\n    U = i", {"S": "..."}, "U", "2"),
+])
+def test_only_a_value_computed_from_an_open_name_waits_for_it(
+        editor: str, starter: dict[str, str], observe: str, text: str) -> None:
+    assert one(editor, observe, starter=starter) == cp.Outcome(0, "value", text)
+
+
+@pytest.mark.parametrize("source", ["np.ma.array(3, mask=True)", "np.ma.array(3)", "np.ma.masked",
+                                    "[np.ma.array(3, mask=True)]"])
+def test_a_masked_scalar_is_refused(source: str) -> None:
+    with pytest.raises(cp.Unreadable, match="masked"):
+        cp.n1(value_of(source))
+
+
+@pytest.mark.parametrize(("source", "strict", "passes"), [
+    ("pd.Series([1, 2], dtype=object)", "int", True), ("pd.Series([1, np.int64(2)], dtype=object)", "int", False),
+    ("pd.Series([1, 2])", "int", False), ("pd.Series([1.5, 2], dtype=object)", "float", False),
+    ("pd.Series([1.5, 2.5], dtype=object)", "float", True), ("np.array([1, 2], dtype=object)", "int", True),
+    ("pd.DataFrame({'a': pd.Series([1], dtype=object), 'b': [2]})", "integer", True),
+    ("pd.DataFrame({'a': pd.Series([1], dtype=object), 'b': [2]})", "int", False),
+    ("np.array(['a'])", "int", False), ("np.datetime64('2024-01-01')", "int", False),
+])
+def test_strict_reads_the_entries_of_object_values(source: str, strict: str, passes: bool) -> None:
+    assert (cp.type_problem(value_of(source), strict) is None) == passes
+
+
+@pytest.mark.parametrize(("source", "text"), [
+    ("np.zeros((2, 0))", "empty[2, 0] []"), ("[[], []]", "empty[2, 0] []"),
+    ("np.zeros((2, 0, 3))", "empty[2, 0, 3] []"), ("[np.zeros((0, 3)), np.zeros((0, 3))]", "empty[2, 0, 3] []"),
+    ("[[np.zeros((0, 3))]]", "empty[1, 1, 0, 3] []"), ("np.zeros((0, 2))", "empty[0, 2] []"),
+])
+def test_an_empty_array_is_its_shape(source: str, text: str) -> None:
+    assert cp.n1(value_of(source)) == text
+
+
+@pytest.mark.parametrize(("editor", "problem"), [
+    ("def change():\n    global SEED\n    del SEED", True), ("del SEED", True),
+    ("if True:\n    del SEED", True), ("def f(SEED):\n    del SEED", False),
+    ("SEED[0] = 9", False), ("SEED.sort()", False), ("del SEED[0]", False),
+])
+def test_deleting_an_input_is_reported_and_changing_it_in_place_is_not(editor: str, problem: bool) -> None:
+    assert bool(cp.input_problems(GIVEN, editor, [SEED])) == problem
+
+
+@pytest.mark.parametrize(("text", "names"), [
+    ("(x, [x for x in values])", {"x", "values"}), ("[x for x in x]", {"x"}),
+    ("[y for x in a for y in x]", {"a"}), ("(lambda x: x + z)(x)", {"x", "z"}), ("(lambda x: x)(3)", set()),
+    ("lambda a=b: a", {"b"}), ("(n := len(v)) + n", {"len", "v"}), ("{k: v for k, v in d.items() if k in s}", {"d", "s"}),
+])
+def test_free_names_are_lexical(text: str, names: set[str]) -> None:
+    assert cp.free_names(ast.parse(text, mode="eval").body) == names
+
+
+def test_a_missing_name_beside_a_comprehension_is_not_set() -> None:
+    assert one("values = [1]", "(x, [x for x in values])").status == "not-set"
+    assert one("values = [1]\n1 / 0\nx = 1", "(x, [x for x in values])").status == "not-reached"
+
+
+@pytest.mark.parametrize("array", [
+    "np.asfortranarray(np.arange(12.0).reshape(3, 4))", "np.arange(12).reshape(3, 4)",
+    "np.arange(12).astype('datetime64[D]').reshape(3, 4)", "np.arange(12).reshape(3, 4) > 5"])
+def test_views_of_any_array_keep_their_place(array: str) -> None:
+    given = (f"import numpy as np\ngrid = {array}\nback = grid[::-1, 1:]\ncolumn = grid[:, 2]\n"
+             "wide = np.broadcast_to(grid[0], (2, 4))\n"
+             "def f():\n    grid[0, 2] = grid[2, 3]\n    return bool(back[2, 1] == column[0] == wide[1, 2] == grid[2, 3])")
+    found = grade(submission(given), printed("f()", "bool(grid[0, 2] == grid[2, 3])"))
+    assert found[1, 0].text == "True", found
+
+
+def test_a_class_that_guards_its_attributes_can_be_isolated() -> None:
+    editor = ("from enum import Enum\nclass Color(Enum):\n    RED = [1]\n"
+              "def f():\n    return Color.RED.value[0]\ndef g():\n    return Color.RED is Color['RED']")
+    assert [outcome.text for outcome in grade(submission(editor), printed("f()", "g()")).values()] == ["1", "True"]
+
+
+@pytest.mark.parametrize(("editor", "hit"), [
+    ("np, b = np.dot(a, a), 1", True), ("np = np.dot(a, a)\nnp.dot(b)", True),
+    ("np = 3; np.dot(b)", False), ("try:\n    a\nexcept E as np:\n    np.dot(b)", True),
+    ("with a as np:\n    np.dot(b)", False), ("match a:\n    case [np, *b]:\n        np.dot(b)", True),
+])
+def test_where_a_binding_begins(editor: str, hit: bool) -> None:
+    assert bool(banned(editor, "np.dot")) == hit

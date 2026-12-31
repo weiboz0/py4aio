@@ -619,7 +619,7 @@ class ItemCheck:
                           "shape or dtype")
         body = ast.parse(self.reference).body
         loads = {name for node in body for name in cp.loaded_names(node)}
-        observed = {name for part in self.parts for name in cp._free_names(
+        observed = {name for part in self.parts for name in cp.free_names(
             cp._expression(part["observe"], "`observe`"))}
         if self.row["form"] == "program":
             unread = [name for name in self.row.get("vary", []) if not set(cp._names(name)) & (
@@ -874,7 +874,7 @@ class ItemCheck:
     # variants of the reference's values
 
     def reads(self, index: int) -> set[str]:
-        return cp._free_names(cp._expression(self.parts[index]["observe"], "`observe`"))
+        return cp.free_names(cp._expression(self.parts[index]["observe"], "`observe`"))
 
     def functions(self, run: cp.Run) -> list[str]:
         """The student's functions that a part may call, less the ones the statement defines."""
