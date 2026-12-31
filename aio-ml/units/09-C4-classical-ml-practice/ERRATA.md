@@ -22,13 +22,11 @@ The seed is now 20260852.
 Each of the three other methods now gives different `preds`, and k = 5 gives a different training accuracy.
 The solution states the new answers.
 
-## Practice p16: the two protocols gave the same vote
+## Practice p16: another machine
 
 **Corrected:** 2026-12-30 (Plan aio-010)
 
-The problem asks students to compare the quality of the raw and the scaled vote.
-For machine 0 both votes were the same, so the comparison showed little.
+The problem asked about machine 0, which was a poor example for the comparison in part (d).
 
-The problem now asks about machine 7, with the other 59 machines as the training set and a given mask `rest` that selects them.
-The two votes now differ.
+It now asks about machine 7, with the other 59 machines as the training set and a given mask `rest` that selects them.
 The solution states the new neighbor labels, votes, `col_stds` and class means.

@@ -1,12 +1,12 @@
 # F3-multivar-calculus Errata
 
-## Practice p18: two flat points, only one accepted
+## Practice p18: a tie, and only one tied point accepted
 
 **Corrected:** 2026-12-30 (Plan aio-009)
 
-The statement asked for "the" flattest grid point, and the check accepted only $(-3, 0)$.
-The gradient size is the same at $(-3, 0)$ and $(3, 0)$, because $\tanh^2 x$ is even, so a correct answer of $(3, 0)$ failed.
+The statement asked for "the" flattest grid point, and the check accepted only one point.
+The smallest gradient size is tied, so another correct answer failed.
 
 The statement now asks for *a* point with the smallest gradient size and says that any tied point counts.
-The solution explains both points, and its check accepts either.
+The solution explains the tie, and its check accepts every tied point.
 `steep_norm` is unaffected.
