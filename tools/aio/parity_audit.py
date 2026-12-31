@@ -154,6 +154,8 @@ occur, so write it without digits. The check says which text it refuses.
 - `tryit`: `program` (a coding Try-it in portable code) or `answer` (a short answer that needs the
   concept).
 - `task`: one line that says what the Try-it asks.
+- `note`: only for a `program` Try-it of a concept whose practice all needs a package that no browser
+  Python has: why the idea itself is portable. Without it such a row is refused.
 
 **An `expression` item**
 
@@ -250,7 +252,7 @@ REVIEWED_ITEM = ("reviewed", "form", "fallback", "note", "vary", "sets", "single
 TABLE_KEYS = ("parity_audit_version", "book", "shipping_inventory", "shipping_excluded", "units")
 UNIT_KEYS = ("unit", "concepts", "items")
 ACCEPTANCE = ("reviewed", "review_digest")  # what `--accept` writes
-REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
+REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task", "note")
 PART_KEYS = ("observe", "under", *PART_FLAGS, "strict", "raises", "container", "combinations", "survives")
 ANSWER_KEYS = ("what", "place", *PART_KEYS, "presence")
 MUTANTS = ("zeros", "ones", "shifted", "reversed", "first-argument")
@@ -2087,7 +2089,7 @@ def _concept_errors(audit: Audit, unit: Unit, name: str, row: dict[str, Any],
                     rows: dict[str, dict[str, Any]]) -> list[str]:
     errors = [f"unknown field {key!r}" for key in row
               if key != "concept" and key not in REVIEWED_CONCEPT]
-    required = [key for key in REVIEWED_CONCEPT if key != "shares_cell_with"]
+    required = [key for key in REVIEWED_CONCEPT if key not in ("shares_cell_with", "note")]
     absent = [key for key in required if not _text(row.get(key))]
     if len(absent) == len(required):
         return [*errors, f"not reviewed: add {', '.join(required)}"]
@@ -2127,15 +2129,20 @@ def _concept_errors(audit: Audit, unit: Unit, name: str, row: dict[str, Any],
     if row["tryit"] not in TRYITS:
         errors.append(f"`tryit` must be {' or '.join(TRYITS)}")
     kinds = {item.row["kind"] for item in unit.items if name in item.concepts}
-    if (row["tryit"] == "program" and "package-bound" in kinds
-            and not kinds & {"code", "not-runnable"}):
-        errors.append("`tryit: program`, but the unit's only code for it is package-bound")
+    bound = "package-bound" in kinds and not kinds & {"code", "not-runnable"}
+    if row["tryit"] == "program" and bound:
+        if not _text(row.get("note")):
+            errors.append("`tryit: program`, but the unit's only code for it is package-bound: say in `note` "
+                          "why the idea is portable")
+    elif "note" in row:
+        errors.append("`note` is only for a program Try-it whose practice is all package-bound")
     if "\n" in row["task"].strip():
         errors.append("`task` must be one line")
     for item in unit.items:
         if item.set_ in ("B", "C"):
-            errors += [f"leak in task: {found} is in the solution of {item.id} and not in its "
-                       "statement" for found in find_leaks(row["task"], item.evidence)]
+            errors += [f"leak in {key}: {found} is in the solution of {item.id} and not in its statement"
+                       for key in ("task", "note") if _text(row.get(key))
+                       for found in find_leaks(row[key], item.evidence)]
     return errors
 
 

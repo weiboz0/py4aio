@@ -27,15 +27,15 @@ units:
     cell: b2s1010
     heading: 1. Transpose and shape ledger
     tryit: program
-    task: A batch of sensor tables is stored as day by channel by hour; return it as day by hour by channel in one
-      call, and show that one chosen reading keeps its day, hour and channel.
+    task: From a batch of sensor tables stored as day by sensor by hour, return for each day the dot products between
+      every two hours, with one matrix product.
   - concept: query-key-value-attention
     notebook: lessons/01-query-key-value-and-scaled-dot-product.ipynb
     cell: b2s1020
     heading: 2. Query, key, and value roles
     tryit: answer
-    task: For query, key and value tables of given shapes, name the rule that the numbers of key rows and value
-      rows break, correct the value table only, and give the output shape after the correction.
+    task: From the shapes of three unnamed tables, find out which is the query, key and value table, and give the
+      shapes of the attention weights and of the output.
   - concept: scaled-dot-product-attention
     notebook: lessons/01-query-key-value-and-scaled-dot-product.ipynb
     cell: b2s1030
@@ -48,8 +48,8 @@ units:
     cell: b2s2020
     heading: 2. Additive masks before softmax
     tryit: program
-    task: From scaled scores and a table that marks which sources each row may read, return the attention weights,
-      and raise an error when a row may read no source.
+    task: From a batch of scores and the number of real tokens in each sentence, return the scores ready for the
+      softmax, so that no destination reads a padded source.
   - concept: causal-self-attention
     notebook: lessons/02-self-attention-and-masks.ipynb
     cell: b2s2040
@@ -69,38 +69,38 @@ units:
     cell: b2s3030
     heading: 4. Sinusoidal positional encoding
     tryit: program
-    task: For a table of a given width, return how many positions each pair of coordinates needs to complete one
-      full turn.
+    task: For a table of a given length and width, return the angle of each coordinate pair at the last position,
+      and how many pairs have hardly moved by then.
   - concept: attention-complexity
     notebook: lessons/03-multi-head-position-and-cost.ipynb
     cell: b2s3040
     heading: 5. Exact time and score-memory cost
     tryit: answer
-    task: A model doubles its number of heads and halves its sequence length while its width stays the same; give
-      the factor by which the stored scores change and the factor by which the attention products change.
+    task: A model gets eight times as many heads and half the sequence length at the same width; give the factors
+      by which the stored scores, the attention products and the projections change.
   - concept: transformer-residual-layernorm
     notebook: lessons/05-transformer-blocks-and-architecture.ipynb
     cell: b2s5020
     heading: 2. Pre-norm residual ordering
     shares_cell_with: transformer-block
     tryit: answer
-    task: Take one token with two features and a pre-norm block whose attention and feed-forward sublayers both
-      return their input unchanged; ignoring the small constant in the normalization, work out the block's output.
+    task: Take one token with two features through a pre-norm block whose sublayers only multiply by a constant,
+      with the effect of the normalization stated, and give the block's output.
   - concept: position-wise-feed-forward
     notebook: lessons/05-transformer-blocks-and-architecture.ipynb
     cell: b2s5010
     heading: 1. Position-wise feed-forward sublayer
     tryit: answer
-    task: From the two widths of a feed-forward sublayer, count its weights and biases, and give the count again
-      for a sequence twice as long.
+    task: Say how many output numbers of a feed-forward sublayer can change after one input number is edited, and
+      how many parameters it has for sequences twice as long.
   - concept: transformer-block
     notebook: lessons/05-transformer-blocks-and-architecture.ipynb
     cell: b2s5020
     heading: 2. Pre-norm residual ordering
     shares_cell_with: transformer-residual-layernorm
     tryit: answer
-    task: One token row of a pre-norm block's input is edited; for each of the four named intermediate tensors,
-      say whether the rows of the other tokens can change, with no mask in use.
+    task: One token row of a causal pre-norm block's input is edited; for each of the four named intermediate tensors,
+      say how many token rows can change.
   items:
   - id: B2-019-p01
     fingerprint: 0ecede479e119efb
