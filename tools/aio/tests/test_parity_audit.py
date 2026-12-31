@@ -1216,7 +1216,24 @@ def test_a_bridge_notebook_does_not_shift_the_sessions(tmp_path) -> None:
 
 def test_a_program_tryit_needs_portable_code(table: Table) -> None:
     table.concept("gamma-idea")["tryit"] = "program"
-    only(table.errors(), "concept gamma-idea", "package-bound")
+    only(table.errors(), "concept gamma-idea", "package-bound", "`note`")
+
+
+def test_a_program_tryit_beside_package_bound_practice_needs_a_reason(table: Table) -> None:
+    """The practice needs torch, and the idea itself is plain Python (python-inheritance)."""
+    row = table.concept("gamma-idea")
+    row.update(tryit="program", note="Classes are plain Python; only the practice uses torch.")
+    assert table.errors() == []
+    for empty in ("", "  ", 3):
+        row["note"] = empty
+        assert any("concept gamma-idea" in error and "`note`" in error for error in table.errors()), empty
+    row["note"] = "Divide by 29."
+    only(table.errors(), "concept gamma-idea", "leak in note")
+
+
+def test_a_concept_note_is_only_for_that_case(table: Table) -> None:
+    table.concept("alpha-idea")["note"] = "Plain Python."  # its practice is portable already
+    only(table.errors(), "concept alpha-idea", "`note` is only for")
 
 
 # --- the file and the command line --------------------------------------------------------------
