@@ -5477,7 +5477,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/practice/p11_solution.ipynb
   kind: notebook
-  semantic_sha256: 934767cda63fe8ff64096f1f1629aea51baa52876e5a5060c4e26a9a29b89fc1
+  semantic_sha256: 178bb771f4787ff1d1877394b12442374948481416bfc3fd7bf2d8541ddf5497
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p11_solution.ipynb :: F1-scientific-python — Practice p11 — Solution ::
       cell 1'
@@ -5560,6 +5560,8 @@ notebooks:
   - np.all
   - np.arange
   - np.array_equal
+  - np.diff
+  - np.histogram
   - np.isclose
   - np.random.default_rng
   - np.unique
@@ -19571,7 +19573,7 @@ notebooks:
   - np.zeros
 - path: units/06-C1-ml-fundamentals/practice/p14_solution.ipynb
   kind: notebook
-  semantic_sha256: f0c30d913a2c88224c40e018bfd6568a2b69add75b76421153ce236cfe23f409
+  semantic_sha256: 4e4f0021d939c21d53e1bdd366a8d6eb94d0f3fa58e67ac2915df349356f0aa5
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p14_solution.ipynb :: C1-ml-fundamentals — Practice p14 — Solution :: cell
       1'
@@ -27104,7 +27106,7 @@ notebooks:
   - pd.read_csv
 - path: units/09-C4-classical-ml-practice/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: 67f6baea0daa894336868215a6d42645062bfbad08bf05561c088dcd8d131c26
+  semantic_sha256: ea0b3811d93a3899d4226955be711f369ab5bd60da7da9e8cc5d66f3e08dcdbc
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p16_solution.ipynb :: C4-classical-ml-practice — Practice p16 — Solution
       :: cell 1'

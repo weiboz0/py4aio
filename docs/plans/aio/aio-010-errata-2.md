@@ -76,4 +76,13 @@
 - C4 p07, the solution notebook's own answer check: 1-NN, 3-NN and Manhattan 5-NN, and `train_acc_k1` with k = 5, pass the old one and fail the new one (`[0, 1, 1, 0]` against `[0, 1, 0, 0]`; 0.95 against 1.0).
 - Old values are left only in `ERRATA.md` and in separate, correct examples (C4 lesson 01, `review.ipynb`, p01).
 
+### Round 1 (36ad11c)
+- **[codex] gpt-6.1-terra: REJECT.** **[opus] Opus 5.6: APPROVE WITH NITS.** All blind values match the solutions. The points of both, together:
+  1. `[FIXED]` Must Fix: C4 `ERRATA.md`, p16 (Set C) told how the two votes relate.
+  2. `[FIXED]` Must Fix: F1 `ERRATA.md`, p11 (from aio-009) printed the construction of the bins, a scored Set C answer.
+  3. `[FIXED]` Every `ERRATA.md` of both books searched for Set B and C answers: also F2 p20, F3 p18, F5 p21 to p24, F7 p06, p07 and p20, C9 p20, C11 p12 and C12 p20. None in `aio-dl`.
+  4. `[FIXED]` F1 p11 solution: the check asserts one bin for each possible total, not exact edges; integer edges 5 to 31 pass, `bins=26` fails.
+  5. `[FIXED]` C4 p16 solution: the scaled vote is right for this machine; which protocol is better in general needs more held-out machines.
+  6. `[FIXED]` C1 p14 solution: F1's denominator is never zero because the largest training reading belongs to a faulty part.
+
 ## Post-Execution Report

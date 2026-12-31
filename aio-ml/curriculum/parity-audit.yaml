@@ -462,7 +462,7 @@ units:
     reviewed: 4815adf8b1e57719
     review_digest: 9a8340096b41c18e
   - id: F1-p11
-    fingerprint: 8d606181dd0f72af
+    fingerprint: c24b32efef6df2f0
     kind: code
     packages: [matplotlib, numpy]
     slots:
@@ -501,7 +501,7 @@ units:
     - {what: one sentence on why middle totals dominate the ends, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 8d606181dd0f72af
+    reviewed: c24b32efef6df2f0
     review_digest: 735c44b2d00d164c
   - id: F1-p12
     fingerprint: f80a682e7b14207e
@@ -3126,7 +3126,7 @@ units:
     reviewed: e99903e68fbd3db5
     review_digest: f8ca82fdfcf7fd36
   - id: C1-p14
-    fingerprint: 1c27c69d936e6ed4
+    fingerprint: 8905e6409742d8a2
     kind: code
     packages: [matplotlib, numpy]
     slots:
@@ -3156,7 +3156,7 @@ units:
     - {what: the sentence on what the two curves do as the threshold rises, place: checklist}
     - {what: 'part (b) uses no for loop, while loop or list comprehension (they are banned in that part only)',
       place: checklist}
-    reviewed: 1c27c69d936e6ed4
+    reviewed: 8905e6409742d8a2
     review_digest: dc83b96c8f36195a
   - id: C1-p20
     fingerprint: 6135d6268eaaae5b
@@ -4869,7 +4869,7 @@ units:
     reviewed: 24a4e0b17ed65133
     review_digest: 75287a79b2698543
   - id: C4-p16
-    fingerprint: e2ed345165d80c6a
+    fingerprint: db770096e83c2fcf
     kind: code
     packages: [numpy, pandas]
     files: [units/09-C4-classical-ml-practice/practice/data/sensors.csv]
@@ -4903,7 +4903,7 @@ units:
     - {what: '(d) who is right, what is wrong with Vera''s claim, and the extra fact about pressure_pa', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
-    reviewed: e2ed345165d80c6a
+    reviewed: db770096e83c2fcf
     review_digest: 91a08501dc9fca18
   - id: C4-p17
     fingerprint: b7e2f5e4f80aea03
