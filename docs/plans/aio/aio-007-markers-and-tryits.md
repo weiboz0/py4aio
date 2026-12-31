@@ -101,3 +101,12 @@ Fresh Opus subagents write statements from the audit's `task` lines and the less
 ## Content Review
 
 ## Post-Execution Report
+
+## Rulings during implementation (for the content gate)
+
+1. Placement: "before the part's first answer region" counts only the answers after the concept's marker. Five `aio-dl` concepts are taught after an answered warm-up at the top of their part.
+2. A Try-it reads no file, because lessons and `lesson-solutions.ipynb` run in different folders.
+3. Against Sets B and C, sharing 60% or more of a practice solution fails; a smaller shared piece is a warning.
+4. Try-its follow Set A's rules in `cases-check`: their answers may be shown.
+5. `vary` and the number of sets are read from `sets`.
+6. `try_its_complete` requires `teaching_markers` and `test_cases`.
