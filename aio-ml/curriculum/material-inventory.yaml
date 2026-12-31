@@ -8564,7 +8564,7 @@ notebooks:
   - np.zeros
 - path: units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb
   kind: notebook
-  semantic_sha256: 2502bf10d0ebe624e300f318fbf6362b63df69ecb55c77cd9ee44e18153005f9
+  semantic_sha256: 9fe29de6654d18d8d05ec4420fa5c87675e7567f97926808042a1a5908e92cf1
   anchors:
   - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
       and Residuals :: cell 1'
@@ -14316,7 +14316,7 @@ notebooks:
   - time.perf_counter
 - path: units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb
   kind: notebook
-  semantic_sha256: f2f16fc7a7db09f27872ef6ebce42a70e70c6aa96f87a9df8f239e533eb3a6f3
+  semantic_sha256: 6c3e5957b703cb0065e35b8e1af0a4c91033c1133fe7e3a77c50a23de1274d8f
   anchors:
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products :: cell 1'
@@ -15114,7 +15114,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 3cd23cf5b03824a7cb570851a0c6b966cbf0143931cf59af6babe4dce3cf7d56
+  semantic_sha256: 4ea4fe8f804b974202565252879bbcb2ffc4aaf5b4120484e99a7eb9b5c697a1
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p09.ipynb :: F4-matrices — Practice p09 :: cell 1'
     heading_path:
@@ -15984,7 +15984,7 @@ notebooks:
   api_tokens: []
 - path: units/05-F5-probability/lesson-solutions.ipynb
   kind: notebook
-  semantic_sha256: 773bc9347730e24cec87d4d53e5ca9b8dcd7e946e1c976939b4fc71501a226e7
+  semantic_sha256: 6e1a5f3e871e68848bcfdc61720a6b64f65febf44263eaccb1f1c6911dd1034c
   anchors:
   - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions :: cell 1'
     heading_path:
@@ -18458,7 +18458,7 @@ notebooks:
   - rng.normal
 - path: units/05-F5-probability/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 01a32a2ce27b77b9012418a391c19b10431f09125e23338fde5b29a837d2a3da
+  semantic_sha256: 5f8e661d69c5ab191ba1c3b0f47de9f57654de0ec922e5efb384a8f1dc96941d
   anchors:
   - anchor: 'units/05-F5-probability/practice/p18.ipynb :: F5-probability — Practice p18 :: cell 1'
     heading_path:
@@ -18653,7 +18653,7 @@ notebooks:
   - math.gcd
 - path: units/05-F5-probability/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: f2ba37110833ea229b3c34ffca3d76f744f45a8e93bb645b57cb4728fe8396d0
+  semantic_sha256: 26da255016df5588cac1c47c77c6d69bad4b335211ed33b03faae7f59e8a3cad
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21.ipynb :: F5-probability — Practice p21 :: cell 1'
     heading_path:
@@ -18682,7 +18682,7 @@ notebooks:
   - rain.reshape
 - path: units/05-F5-probability/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: 4c35e2ccedd20fdcc613f7abd528bf26836d9e0b71b4ced7615ab7799c2239a2
+  semantic_sha256: e04ca4fe310f33b145fa49dbaae4c5066c9df227f78bd86be17b259afe9d2e72
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21_solution.ipynb :: F5-probability — Practice p21 — Solution :: cell 1'
     heading_path:
