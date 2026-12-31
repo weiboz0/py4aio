@@ -974,3 +974,17 @@ def test_an_answer_that_the_statement_sets_is_no_secret(book: Book) -> None:
     assert _disclosing(book, "seed > 0", more="\nseed = 12", shown="seed = 12") == []
     book.items = copy.deepcopy(fresh)
     assert any("reads `seed`" in text for text in _disclosing(book, "seed > 0", more="\nseed = 12", shown="seed = 13"))
+
+
+def test_a_unit_without_cases_is_read_for_leaks_on_request(book: Book) -> None:
+    item = book.items["F1-p01"]
+    item["set"] = "B"
+    flag(book, "F1-p01", 1, observe="np.allclose(gaps, np.abs(a - b))", predicate=True)
+    book.write()
+    (book.unit / cc.FILE).unlink()
+    assert cc.check_cases(book.root, jobs=0).warnings == []
+    report = cc.check_cases(book.root, jobs=0, every_unit=True)
+    assert report.ok and report.errors == []
+    assert [text for text in report.warnings if text.startswith("F1-alpha (no cases.yaml): F1-p01: ")
+            and "works out the answer `gaps`" in text]
+    assert not any("F1-p03" in text for text in report.warnings)  # Set A

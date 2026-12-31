@@ -12,6 +12,7 @@ hold up the check.
     py4kids-tools aio --book aio-ml cases-check                 every unit that has a cases.yaml
     py4kids-tools aio --book aio-ml cases-check --unit F1       one unit
     py4kids-tools aio --book aio-ml cases-check --item F1-p03   one item
+    py4kids-tools aio --book aio-ml cases-check --every-unit    also what the other units' rows give away
     AIO_CASES_JOBS=1 py4kids-tools aio ...                      one item at a time (default: up to 4)
 
 The file
@@ -1322,6 +1323,23 @@ def check_item(task: Task, folder: str | Path) -> Result:
     return result
 
 
+def check_disclosures(task: Task, folder: str | Path) -> Result:
+    """`ItemCheck.disclosures` alone, for an item that has no cases yet."""
+    result = Result(task.item)
+    try:
+        with disposable_process(task, folder):
+            check = ItemCheck(task)
+            code = audit._code(check.solution)
+            check.split, check.cases = cp.split_statement(audit._code(check.statement), code), []
+            check.reference = cp.reference_program(code)
+            check.main, hooks = check.session()
+            result.errors = check.disclosures()
+            result.errors += [f"the reference program stops: {text}" for text in hooks.failed]
+    except Exception as exc:  # noqa: BLE001 - one item must not hide the others
+        result.errors = [f"it could not be read: {cp._plain_message(exc)}"]
+    return result
+
+
 class Failed(str):
     """Why a task's process gave no answer."""
 
@@ -1470,10 +1488,10 @@ def supervise(tasks: list[Task], work: Work, jobs: int, timeout: float = TIMEOUT
     return [answers[number] for number in range(len(tasks))]
 
 
-def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT) -> list[Result]:
+def run_tasks(tasks: list[Task], jobs: int, timeout: float = TIMEOUT, work: Work = check_item) -> list[Result]:
     """Every item's checks (`supervise`)."""
     results = []
-    for task, found in zip(tasks, supervise(tasks, check_item, jobs, timeout), strict=True):
+    for task, found in zip(tasks, supervise(tasks, work, jobs, timeout), strict=True):
         if isinstance(found, Failed):
             late = found.startswith("longer")
             said = f"the checks take {found}" if late else f"the check's {found}"
@@ -1491,10 +1509,30 @@ def _start(context: Any, work: Work, task: Task, timeout: float) -> _Worker:
     return _Worker(task, process, receive, folder, time.monotonic() + timeout)
 
 
+def _other_units(book: Path, table: dict[str, Any] | None, done: set[str], unit: str | None, only: str | None,
+                 jobs: int, timeout: float) -> list[str]:
+    tasks, units = [], []
+    for path in sorted(book.glob("units/*/manifest.yaml")):
+        manifest = yaml.safe_load(path.read_text(encoding="utf-8"))
+        name = str(manifest.get("unit"))
+        if path.parent.name in done or unit is not None and not (name == unit or name.startswith(f"{unit}-")):
+            continue
+        rows = {item: row for where, item, row in audit._rows(table, "items", "id") if where == name}
+        for raw in manifest.get("practice") or []:
+            row, set_ = rows.get(str(raw["id"]), {}), str(raw.get("set", ""))
+            if row.get("form") in ("program", "expression") and set_ in ("B", "C") and only in (None, raw["id"]):
+                tasks.append(Task(str(raw["id"]), set_, row, {}, str(path.parent / raw["path"]),
+                                  str(path.parent / raw["solution_path"]), str(book), []))
+                units.append(name)
+    return [f"{name} (no cases.yaml): {result.item}: {error}" for name, result in zip(
+        units, run_tasks(tasks, jobs, timeout, check_disclosures), strict=True) for error in result.errors]
+
+
 def check_cases(root: str | Path, *, unit: str | None = None, item: str | None = None,
                 jobs: int | None = None, mistakes: str | Path | None = None,
-                independent: str | Path | None = None, timeout: float = TIMEOUT) -> Report:
-    """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`."""
+                independent: str | Path | None = None, every_unit: bool = False, timeout: float = TIMEOUT) -> Report:
+    """`cases-check`: every rule of the module's docstring, for each unit with a `cases.yaml`. With
+    `every_unit`, what the rows of the other units give away of Sets B and C, as warnings."""
     book = Path(root).resolve()
     report = Report(NAME, ok=True)
     folder = Path(mistakes) if mistakes is not None else book.parent / MISTAKES
@@ -1530,6 +1568,9 @@ def check_cases(root: str | Path, *, unit: str | None = None, item: str | None =
     for result in results:
         report.errors += [f"{result.item}: {error}" for error in result.errors]
         report.warnings += [f"{result.item}: {warning}" for warning in result.warnings]
+    if every_unit:
+        report.warnings += _other_units(book, table, {path.parent.name for path in paths}, unit, item,
+                                        default_jobs() if jobs is None else jobs, timeout)
     if paths and not book_flag(book.parent, book.name, "test_cases"):
         report.warnings.append("the book has cases, but no `test_cases: true` in books.yaml")
     units = len(list(book.glob("units/*/manifest.yaml")))
