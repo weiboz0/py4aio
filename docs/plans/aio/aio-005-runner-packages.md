@@ -1,6 +1,6 @@
 # Plan aio-005 — The runner: scientific packages, plots and data files; runnable aio code
 
-**Status:** content gate CLOSED (2026-12-30), full gate run pending. Plan gate CLOSED on v6 (2026-12-30; [codex] APPROVE, [opus] APPROVE WITH NITS). v2 folded round 1 (both REJECT); v3 folds round 2 ([opus] APPROVE WITH NITS, [codex] REJECT on one MUST).
+**Status:** content gate CLOSED (2026-12-31); full gate run green (2026-12-31). Plan gate CLOSED on v6 (2026-12-30; [codex] APPROVE, [opus] APPROVE WITH NITS). v2 folded round 1 (both REJECT); v3 folds round 2 ([opus] APPROVE WITH NITS, [codex] REJECT on one MUST).
 **Spec:** design 019 v6 D1, D2, D11, and §3 row aio-005 (it replaces design 014's aio-003b).
 **Repository:** py4kids (runner, site, export); the shared `tools/aio/` part is mirrored to py4aio.
 **Autopilot** per AGENTS.md. **Depends on:** aio-004 (the shipping inventory). Rebase on runner-001 (stop signal), which edits `runner/src/worker.ts`.
@@ -193,13 +193,21 @@ Then `[codex]` APPROVE (`2ae59567`), `[opus]` APPROVE WITH NITS. Its nit `[FIXED
 
 ## Post-Execution Report
 
-**Shipped** (2026-12-31, before the full CI):
+**Shipped** (2026-12-31):
 - **A, B.** The runner serves numpy, pandas, scipy, scikit-learn and matplotlib from its own origin, speaks envelope 4 (and 3), draws plots, mounts data files and runs a Check's cases in one worker.
 - **C.** A downloaded book holds its packages, and stays whole across releases, the first upgrade and an update cut off halfway included.
 - **D, E.** 514 lesson blocks and 245 practice items of the two aio books run on their pages, each proven in the browser's own Python; the rest say what is missing.
 - **F.** Verified as listed under "Results on the final code".
 
-**Not done:** the full CI, the deployment and the check of one block live.
+**Full CI:** `scripts/ci-local.sh --all-books` at `907dae57` (main `d1bcab09` merged, py4aio `488a919f` mirrored): **ALL GREEN**.
+Python tests 7,474 passed (2 skipped) and 82 passed; site vitest 847 and runner vitest 109; Playwright 477, offline 38, test-hooks build 10, reference solvers 5.
+The nine tests that the offline suite skips are those of the test-hooks build, which ran after it.
+A first run, at `ebaeb20f`, stopped at step 2: `site-check` took its own `findings.json` of an earlier run for a file of the bundle. Fixed in `907dae57`.
+
+**Run by hand on the same commit, because the CI does not include them:** `scripts/browser-runs.sh --check` (759 of 767 run, 31 solutions show no contamination, no row changed) and `test_site_runnable.py` (51 passed).
+aio content was taken out of this CI by plan ci-003; whether these checks may join it is the user's decision. Until then they are run by hand before each merge that touches the runner, the aio books or their tools.
+
+**Not done when this was merged:** the deployment and the check of one block live.
 Cases and scoring for these items are aio-006, Try-its aio-007.
 
 **Results on the final code** (`e1c2021f`: py4aio `488a919f` mirrored, runner-001 merged; one worker, no browser test retried; the browser run just before runner-001 was merged):
@@ -214,7 +222,7 @@ Cases and scoring for these items are aio-006, Try-its aio-007.
 | `scripts/browser-runs.sh --write` | 759 of 767 run; 31 solutions show no contamination |
 | `tools.aio_mirror` against `488a919f` | 1,618 files equal |
 
-The Python books' suites, the reference solvers and Lighthouse last ran on `3f953c2d` (below); the full CI runs them on the final code.
+The Python books' suites, the reference solvers and Lighthouse last ran on `3f953c2d` (below); the full CI above ran them on the final code.
 
 **Phases A and B: deviations** (confirmed by the coordinator, 2026-12-30):
 1. The worker checks each package file's SHA-256 itself, over the bytes it streams, instead of leaving it to `fetch`: a browser hands over a response with an `integrity` value only once it is complete, which rules out byte progress.
