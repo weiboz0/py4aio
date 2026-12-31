@@ -7,6 +7,7 @@ import yaml
 
 from tools.aio.books import resolve_contained_path
 from tools.aio.model import ROUND2_AIO_ROUND, Report, load_syllabus, load_unit_manifests
+from tools.aio.tryits import read_entries
 
 
 def check_coverage(root: str | Path) -> Report:
@@ -16,7 +17,10 @@ def check_coverage(root: str | Path) -> Report:
     vocabulary = set(syllabus.baseline) | set(syllabus.concepts)
     errors: list[str] = []
     warnings: list[str] = []
+    tryits = 0
     for manifest in manifests:
+        # Try-its are practice on top of the floor of three problems, and never count toward it.
+        tryits += len(read_entries(manifest.path.parent))
         if manifest.solution_policy == "deferred":
             warnings.append(
                 f"{manifest.path}: solution debt deferred to "
@@ -111,7 +115,8 @@ def check_coverage(root: str | Path) -> Report:
             for concept in problem.concepts:
                 if concept not in vocabulary:
                     errors.append(f"{manifest.path}: practice {problem.id} unknown concept {concept}")
-    return Report(name="coverage-check", ok=not errors, errors=errors, warnings=warnings)
+    notes = [f"{tryits} in-class Try-its, beside the practice problems"] if tryits else []
+    return Report(name="coverage-check", ok=not errors, errors=errors, warnings=warnings, notes=notes)
 
 
 def _estimated_practice_minutes(manifest_path: Path) -> object:

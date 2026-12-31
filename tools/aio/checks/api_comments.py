@@ -13,6 +13,9 @@ non-baseline callee. Four rules apply to non-harness code:
    outside the ladder. In a mock statement, `# Checks:` marks only paper-provided cells, which
    also appear byte-identically as code cells of the matching solution.
 
+A `verify` cell of `lesson-solutions.ipynb`, which proves a Try-it's short answer, is not read: no
+student sees it, so it neither needs a comment nor is anything's first use.
+
 Book 2 is scanned after its dependencies (Book 1), so a callee Book 1 explains is not new in
 Book 2. Cell indices in messages and waivers are 0-based (`nb.cells[i]`).
 
@@ -33,6 +36,7 @@ import re
 import sys
 import tokenize
 from collections import Counter, defaultdict
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -734,8 +738,46 @@ class _Scanner:
                         analysis.errors.append(
                             f"{ref.rel}:cell {index}:line {exc.lineno}: cannot parse code: {exc.msg}"
                         )
+        defs = self.definitions(tree for _source_text, tree in parsed.values())
+        required = required_identifiers(notebook) if ref.kind in STATEMENT_KINDS else set()
+        aliases: dict[str, str] = {}
+        vartypes: dict[str, str] = {}
+
+        def markdown(index: int) -> str:
+            if 0 <= index < len(cells) and cells[index].get("cell_type") == "markdown":
+                text = _source(cells[index])
+                # The unit card is evidence (d) for rule 3 only, never markdown evidence (c).
+                return "" if text.lstrip().startswith(CARD_MARKER) else text
+            return ""
+
+        for index in sorted(parsed):
+            if ref.path.name == "lesson-solutions.ipynb" and "verify" in cells[index].get("metadata", {}).get(
+                    "tags", []):
+                continue
+            source, tree = parsed[index]
+            comments = cell_comments(source)
+            self._check_markers(ref, index, source, comments)
+            aliases.update(
+                _import_aliases(tree, self.config.module_aliases, passthrough=True)
+            )
+            ctx = _Ctx(
+                ref=ref,
+                cell=index,
+                source=source,
+                lines=source.splitlines(),
+                comments=comments,
+                harness_lines=_checks_lines(source),
+                boilerplate_lines=_harness_lines(source, comments),
+                markdown="\n".join(markdown(j) for j in (index - 1, index + 1, index - 2)),
+                parents=_parents(tree),
+            )
+            for node, callee, written in self.library_calls(tree, aliases, vartypes, defs):
+                self._use(ctx, node, callee, written, required)
+
+    def definitions(self, trees: Iterable[ast.AST]) -> set[str]:
+        """The names a notebook defines itself: calls of these are no library calls."""
         defs: set[str] = set()
-        for _source_text, tree in parsed.values():
+        for tree in trees:
             for node in ast.walk(tree):
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                     defs.add(node.name)
@@ -754,54 +796,33 @@ class _Scanner:
                     node.level or (node.module or "").split(".", 1)[0] in self.local
                 ):
                     defs |= {alias.asname or alias.name for alias in node.names}
-        required = required_identifiers(notebook) if ref.kind in STATEMENT_KINDS else set()
-        aliases: dict[str, str] = {}
-        vartypes: dict[str, str] = {}
+        return defs
 
-        def markdown(index: int) -> str:
-            if 0 <= index < len(cells) and cells[index].get("cell_type") == "markdown":
-                text = _source(cells[index])
-                # The unit card is evidence (d) for rule 3 only, never markdown evidence (c).
-                return "" if text.lstrip().startswith(CARD_MARKER) else text
-            return ""
+    def library_calls(
+        self, tree: ast.AST, aliases: dict[str, str], vartypes: dict[str, str], defs: set[str]
+    ) -> Iterator[tuple[ast.Call, str, str]]:
+        """(call, callee key, written form) of each non-baseline library call, in execution order.
 
-        for index in sorted(parsed):
-            source, tree = parsed[index]
-            comments = cell_comments(source)
-            self._check_markers(ref, index, source, comments)
-            aliases.update(
-                _import_aliases(tree, self.config.module_aliases, passthrough=True)
-            )
-            ctx = _Ctx(
-                ref=ref,
-                cell=index,
-                source=source,
-                lines=source.splitlines(),
-                comments=comments,
-                harness_lines=_checks_lines(source),
-                boilerplate_lines=_harness_lines(source, comments),
-                markdown="\n".join(markdown(j) for j in (index - 1, index + 1, index - 2)),
-                parents=_parents(tree),
-            )
-            # Execution order: a call sees only the bindings made before it. An assignment
-            # binds after its value is evaluated, so it is ordered at its end position
-            # (`names = torch.tensor(names)` does not type the `names` of earlier calls).
-            events: list[tuple[tuple[int, int], int, ast.AST]] = []
-            for node in ast.walk(tree):
-                if isinstance(node, ast.Call):
-                    events.append(((node.lineno, node.col_offset), 0, node))
-                elif isinstance(node, ast.Assign):
-                    end = (node.end_lineno or node.lineno, node.end_col_offset or 0)
-                    events.append((end, 1, node))
-            events.sort(key=lambda event: (event[0], event[1]))
-            for _position, kind, node in events:
-                if kind == 1:
-                    self._bind(node, aliases, vartypes)
-                    continue
-                resolved = self.resolve(node, aliases, vartypes, defs)
-                if resolved is None:
-                    continue
-                self._use(ctx, node, resolved[0], resolved[1], required)
+        `aliases` and `vartypes` carry what the cells before this one bound, and are updated.
+        """
+        # Execution order: a call sees only the bindings made before it. An assignment
+        # binds after its value is evaluated, so it is ordered at its end position
+        # (`names = torch.tensor(names)` does not type the `names` of earlier calls).
+        events: list[tuple[tuple[int, int], int, ast.AST]] = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                events.append(((node.lineno, node.col_offset), 0, node))
+            elif isinstance(node, ast.Assign):
+                end = (node.end_lineno or node.lineno, node.end_col_offset or 0)
+                events.append((end, 1, node))
+        events.sort(key=lambda event: (event[0], event[1]))
+        for _position, kind, node in events:
+            if kind == 1:
+                self._bind(node, aliases, vartypes)
+                continue
+            resolved = self.resolve(node, aliases, vartypes, defs)
+            if resolved is not None:
+                yield node, *resolved
 
     def _bind(self, node: ast.Assign, aliases: dict[str, str], vartypes: dict[str, str]) -> None:
         """Type (or untype) the assigned names; the latest binding wins."""
@@ -992,11 +1013,11 @@ def _mirror_sources(statement: Path) -> set[str]:
 
 
 def _markdown_names(markdown: str, callee: str, written: str) -> bool:
-    if not markdown:
-        return False
-    spans = markdown_code_spans(markdown)
-    if not spans:
-        return False
+    return bool(markdown) and spans_name(markdown_code_spans(markdown), callee, written)
+
+
+def spans_name(spans: list[str], callee: str, written: str) -> bool:
+    """Whether a code span names a callee: `np.pad(a, 1)`, or `.sum()` for a method."""
     method = callee.rsplit(".", 1)[-1]
     is_method = written.startswith(".")
     patterns: list[str] = []

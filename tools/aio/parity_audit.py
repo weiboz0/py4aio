@@ -95,16 +95,34 @@ The computed `notes` of a row warn about given code that the solution writes dif
   - Flags, each `true` or absent: `predicate` (`observe` is a test whose reference value is True),
     `enumerable` (few plausible values: a choice, label, verdict, name or count, alone or in an
     array), `invariant` (observes a property because the answer is not unique), `scalar` (one number).
+  - `property`: a reviewed reason why a `predicate` of Set B or C may read an answer that has few
+    plausible values (a whole number, a label, a truth value, small whole numbers in an array): it states a property that a
+    wrong answer has too, or that the statement prints. `cases-check` fails such a predicate without it.
   - `strict`: the type that the statement demands. `float`: `isinstance(x, float)`, so `np.float64`
     passes, or a floating dtype for an array. `integer`: any Python or NumPy integer. `int`: a
     Python `int` only. `float64`, `int64` and the like: that exact dtype. `list`, `tuple`, `bool`:
     the container or truth type, its entries still compared by value. Demand a plain Python `float`
     only where the statement says so, with a predicate.
   - `raises`: the exception class that the statement demands, for example `ValueError`.
-- `forbid`: a list of `{banned: [...], scope: ...}`, where each banned entry is `for`, `while`,
-  `comprehension` or a dotted call (`np.histogram`), and `scope` is `editor` or
-  `{functions: [names]}`.
-  `functions` lists the row's functions, or others that the statement names and the solution defines.
+  - `container: array`: only a NumPy array passes. Give it only where the statement asks for an array, a
+    shape or a dtype. Without it a list must pass too, and `cases-check` tries one: write `np.asarray`
+    in `observe` where the expression needs an array.
+  - `combinations`: your estimate of how many values an answer of whole numbers could plausibly have,
+    all entries together, as a plain number (`1000000000`). Sets B and C need 1e9 or more to observe
+    such an array under the printed data, or one of fewer than eight numbers under other data.
+  - `survives`: `{<name>.<mutant>: reason}` for a wrong value of a result or function that the part cannot
+    reject, for example `resid_max.zeros`. The mutants are `zeros`, `ones`, `shifted`, `reversed` and
+    `first-argument`; `cases-check` says which survive.
+  - A `checklist` answer that the student writes in code has `presence: {name: preds, kind: array}`.
+    The kinds: `array` (a NumPy array and nothing else), `values` (an array, a Series or a flat list, for
+    a statement that names no container), `number`, `bool`, `text`, `list`, `tuple`, `dict`.
+    It is not scored, but the item is not finished while the name is unset or of another kind.
+- `forbid`: a list of `{banned: [...], scope: ..., allow: [...]}`. A banned word is `for`, `while`,
+  `comprehension`, a dotted call or package (`np.histogram`, `np.linalg`), `matmul` (`@`), `transpose`
+  (`.T`), `method:<name>` (`method:sort`) or `keyword:<name>=<value>` (`keyword:probability=True`).
+  `allow`, which may be absent, lists the only calls permitted under a banned package.
+  `scope` is `editor` or `{functions: [names]}`: the row's functions, or others that the statement
+  names and the solution defines. The full rules are in `case_program.py`.
   A `self` item has no `forbid`.
 - `reviewed` and `review_digest` are written by `--accept`, and cover every field above. Never write
   them by hand: a later edit or deletion of any field fails until the item is accepted again.
@@ -140,6 +158,8 @@ occur, so write it without digits. The check says which text it refuses.
 - `tryit`: `program` (a coding Try-it in portable code) or `answer` (a short answer that needs the
   concept).
 - `task`: one line that says what the Try-it asks.
+- `note`: only for a `program` Try-it of a concept whose practice all needs a package that no browser
+  Python has: why the idea itself is portable. Without it such a row is refused.
 
 **An `expression` item**
 
@@ -175,9 +195,7 @@ from __future__ import annotations
 import ast
 import builtins
 import contextlib
-import io
 import json
-import keyword
 import os
 import re
 import shutil
@@ -185,7 +203,6 @@ import signal
 import subprocess
 import sys
 import tempfile
-import tokenize
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -196,6 +213,7 @@ from typing import Any
 
 import yaml
 
+from tools.aio import case_program
 from tools.aio.audit_curriculum import (
     InventoryError,
     _canonical_json,
@@ -205,6 +223,15 @@ from tools.aio.audit_curriculum import (
     _sha256,
     notebook_record,
 )
+from tools.aio.case_program import DEFINITIONS as _DEFS
+from tools.aio.case_program import FUNCTIONS as _FUNCTIONS
+from tools.aio.case_program import Slot, assigned_values, slots_of
+from tools.aio.case_program import bindings as _bindings
+from tools.aio.case_program import is_placeholder as _is_placeholder
+from tools.aio.case_program import loaded_names as _loads
+from tools.aio.case_program import start_line as _start
+from tools.aio.case_program import target_names as _targets
+from tools.aio.case_program import without_magics as _without_magics
 from tools.aio.model import Report
 from tools.aio.site_export import COMMENT_LINE, MC_TYPES, mc_key
 from tools.guard import _AIO_IGNORED_FILES, aio_tracked_path_failures
@@ -220,7 +247,6 @@ FORMS = ("expression", "program", "self")
 PLACES = ("part", "checklist", "self")
 UNDER = ("printed", "substituted")
 TRYITS = ("program", "answer")
-CONSTRUCTS = frozenset({"for", "while", "comprehension"})
 PART_FLAGS = ("predicate", "enumerable", "invariant", "scalar")
 
 COMPUTED_ITEM = ("id", "fingerprint", "kind", "answer", "unsupported", "not_runnable", "packages",
@@ -230,8 +256,10 @@ REVIEWED_ITEM = ("reviewed", "form", "fallback", "note", "vary", "sets", "single
 TABLE_KEYS = ("parity_audit_version", "book", "shipping_inventory", "shipping_excluded", "units")
 UNIT_KEYS = ("unit", "concepts", "items")
 ACCEPTANCE = ("reviewed", "review_digest")  # what `--accept` writes
-REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
-ANSWER_KEYS = ("what", "place", "observe", "under", *PART_FLAGS, "strict", "raises")
+REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task", "note")
+PART_KEYS = ("observe", "under", *PART_FLAGS, "property", "strict", "raises", "container", "combinations", "survives")
+ANSWER_KEYS = ("what", "place", *PART_KEYS, "presence")
+MUTANTS = ("zeros", "ones", "shifted", "reversed", "first-argument")
 HEADER = """\
 # The parity audit (plan aio-004, design 019). Reviewer's guide: tools/aio/parity_audit.py.
 # Computed fields are rewritten by `py4kids-tools aio --book <id> parity-audit --write`.
@@ -262,41 +290,16 @@ def read_cells(path: Path) -> list[Cell]:
         raise AuditError(f"{path}: cannot read notebook: {exc}") from exc
 
 
-_MAGIC = re.compile(r"^\s*[%!]")
-_CAPTURE = re.compile(r"^(\s*[\w, ]+=\s*)([!%].*)$")  # `files = !ls`
 _RUN = re.compile(r"^\s*(?:%run|!\s*python3?)\s+(\S+\.py)\b")
 _SHELL = re.compile(r"^\s*(?:!|%%?(?:bash|sh|script|system|sx|python\d?|pypy|perl|ruby|writefile)\b)")
-_SHELL_CELL = re.compile(r"^\s*%%(?!time\b|timeit\b|capture\b|prun\b)")
-
-
-def _without_magics(source: str) -> tuple[str, list[str]]:
-    """A cell's Python with its IPython magics blanked, and the magic lines."""
-    try:
-        ast.parse(source)
-        return source, []  # `!ls` inside a string is no magic
-    except SyntaxError:
-        pass
-    lines = source.splitlines()
-    first = next((line for line in lines if line.strip()), "")
-    if _SHELL_CELL.match(first):
-        return "", [first]  # the rest of the cell is not Python
-    magics = []
-    for number, line in enumerate(lines):
-        if _MAGIC.match(line):
-            magics.append(line)
-            lines[number] = ""
-        elif captured := _CAPTURE.match(line):
-            magics.append(captured[2])
-            lines[number] = captured[1] + "None"
-    return "\n".join(lines), magics
 
 
 def parse_code(source: str) -> ast.Module:
     """A code cell's tree; IPython magic lines read as blank."""
     try:
-        return ast.parse(_without_magics(source)[0])
-    except SyntaxError as exc:
-        raise AuditError(f"code cell does not parse: {exc}") from exc
+        return case_program.parse_code(source)
+    except case_program.CaseError as exc:
+        raise AuditError(str(exc)) from exc
 
 
 def _code(cells: Iterable[Cell]) -> list[str]:
@@ -1044,88 +1047,10 @@ def _names_file(text: str, relative: str) -> bool:
 
 # --- slots, inputs, names and functions ---------------------------------------------------------
 
-_MARKER = re.compile(r"YOUR CODE|write (?:your|the required) implementation", re.IGNORECASE)
-_DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
-_FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 _SPAN = re.compile(r"```.*?```|``.+?``|`[^`\n]+(?:\n(?!\s*\n)[^`\n]+)*`", re.DOTALL)
 _BOLD = re.compile(r"\*\*([^*\n]+)\*\*")
 _IDENTIFIER = re.compile(r"[^\W\d]\w*")
 _CALL_FORM = re.compile(r"(?<![\w.])([^\W\d]\w*)\(")
-
-
-@dataclass(frozen=True)
-class Slot:
-    cell: int
-    line: int  # where the enclosing top-level statement starts
-    style: str  # marker | ellipsis | not-implemented | differs
-    name: str  # the slot's target names or function; "" for a comment alone
-
-
-def _is_ellipsis(node: ast.expr | None) -> bool:
-    if isinstance(node, (ast.Tuple, ast.List)):
-        return bool(node.elts) and all(_is_ellipsis(item) for item in node.elts)
-    return isinstance(node, ast.Constant) and node.value is ...
-
-
-def _stub_style(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str | None:
-    body = node.body[1:] if ast.get_docstring(node) is not None else node.body
-    if len(body) != 1:
-        return None
-    if isinstance(body[0], ast.Expr) and _is_ellipsis(body[0].value):
-        return "ellipsis"
-    if isinstance(body[0], ast.Raise) and body[0].exc is not None:
-        raised = body[0].exc.func if isinstance(body[0].exc, ast.Call) else body[0].exc
-        if isinstance(raised, ast.Name) and raised.id == "NotImplementedError":
-            return "not-implemented"
-    return None
-
-
-def _targets(node: ast.stmt) -> list[str] | None:
-    """The names a simple assignment binds (`X, y = …` binds two), or None."""
-    if isinstance(node, ast.Assign) and len(node.targets) == 1:
-        target = node.targets[0]
-    elif isinstance(node, ast.AnnAssign) and node.value is not None:
-        target = node.target
-    else:
-        return None
-    parts = target.elts if isinstance(target, (ast.Tuple, ast.List)) else [target]
-    return [part.id for part in parts] if all(isinstance(p, ast.Name) for p in parts) else None
-
-
-def _start(node: ast.stmt) -> int:
-    return min([node.lineno, *(item.lineno for item in getattr(node, "decorator_list", []))])
-
-
-def _qualified(node: ast.stmt, line: int, prefix: str = "") -> str:
-    """The innermost function (else class) of a definition that holds `line`: `Model.fit`."""
-    name = prefix + node.name
-    for child in node.body:
-        if isinstance(child, _DEFS) and _start(child) <= line <= child.end_lineno:
-            return _qualified(child, line, name + ".")
-    return name
-
-
-def _bindings(node: ast.AST) -> Counter[str]:
-    """The names a statement binds in its own scope, with their counts."""
-    found: Counter[str] = Counter()
-    if isinstance(node, _DEFS):
-        return Counter([node.name])
-    if isinstance(node, (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
-        return found
-    if isinstance(node, (ast.Import, ast.ImportFrom)):
-        return Counter(alias.asname or alias.name.split(".")[0] for alias in node.names)
-    if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-        found[node.id] += 1
-    if isinstance(node, ast.ExceptHandler) and node.name:
-        found[node.name] += 1
-    for child in ast.iter_child_nodes(node):
-        found += _bindings(child)
-    return found
-
-
-def _loads(node: ast.AST) -> set[str]:
-    return {item.id for item in ast.walk(node)
-            if isinstance(item, ast.Name) and isinstance(item.ctx, ast.Load)}
 
 
 @dataclass
@@ -1140,60 +1065,6 @@ class Shape:
     notes: list[str]
 
 
-def _is_placeholder(node: ast.expr) -> bool:
-    """A lone constant, or a value that holds a blank (`...`, `None`, `"?"`, `""`)."""
-    return isinstance(node, ast.Constant) or any(
-        isinstance(part, ast.Constant) and (part.value is None or part.value in (..., "?", ""))
-        for part in ast.walk(node))
-
-
-def _markers(source: str) -> Iterator[int]:
-    try:
-        for token in tokenize.generate_tokens(io.StringIO(source).readline):
-            if token.type == tokenize.COMMENT and _MARKER.search(token.string):
-                yield token.start[0]
-    except (tokenize.TokenError, IndentationError, SyntaxError):
-        for number, line in enumerate(source.splitlines(), 1):
-            if "#" in line and _MARKER.search(line.split("#", 1)[1]):
-                yield number
-
-
-def _slots_of(index: int, source: str, body: list[ast.stmt],
-              solution: dict[str, list[tuple[list[str], str]]]) -> list[Slot]:
-    found: list[Slot] = []
-
-    def add(line: int, style: str) -> None:
-        owner = next((node for node in body if _start(node) <= line <= node.end_lineno), None)
-        name = ""
-        if isinstance(owner, _DEFS):
-            name = _qualified(owner, line)
-        elif owner is not None:
-            name = ", ".join(_targets(owner) or [])
-        found.append(Slot(index, _start(owner) if owner else line, style, name))
-
-    for top in body:
-        for node in ast.walk(top):
-            if isinstance(node, _FUNCTIONS) and (style := _stub_style(node)):
-                add(node.lineno, style)
-            elif isinstance(node, (ast.Assign, ast.AnnAssign)) and _is_ellipsis(node.value):
-                add(node.lineno, "ellipsis")
-        if isinstance(top, ast.Expr) and _is_ellipsis(top.value):
-            add(top.lineno, "ellipsis")
-        names = _targets(top)
-        if names and not _is_ellipsis(top.value):
-            entry = (names, ast.dump(top.value))
-            bound = [item for name in names for item in solution.get(name, [])]
-            if bound and entry not in bound:
-                add(top.lineno, "differs")
-    for line in _markers(source):
-        add(line, "marker")
-    unique: dict[tuple, Slot] = {}
-    for slot in found:
-        # A named slot counts once; comments alone are one slot per line.
-        unique.setdefault((slot.name,) if slot.name else ("", slot.line), slot)
-    return sorted(unique.values(), key=lambda slot: (slot.line, slot.name))
-
-
 def shape(statement: list[Cell], solution: list[Cell], written: Iterable[str] = ()) -> Shape:
     """The computed `slots`, `inputs`, `derived`, `names`, `functions` and `notes` of an item.
 
@@ -1205,13 +1076,9 @@ def shape(statement: list[Cell], solution: list[Cell], written: Iterable[str] = 
     given = [(index, node) for index, _source, body in blocks for node in body]
     solved = [node for source in _code(solution) for node in parse_code(source).body]
 
-    assigned: dict[str, list[tuple[list[str], str]]] = {}
-    for node in solved:
-        names = _targets(node)
-        for name in names or []:
-            assigned.setdefault(name, []).append((names, ast.dump(node.value)))
+    assigned = assigned_values(solved)
     slots = [slot for index, source, body in blocks
-             for slot in _slots_of(index, source, body, assigned)]
+             for slot in slots_of(index, source, body, assigned)]
     first = min(((slot.cell, slot.line) for slot in slots), default=None)
     open_at = {(slot.cell, slot.line) for slot in slots}
 
@@ -1917,10 +1784,14 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
     if place == "part" and form == "self":
         errors.append(f"{label}: a `self` item has no scored part")
     if place != "part":
-        extra = [key for key in ANSWER_KEYS[2:] if key in answer]
+        extra = [key for key in PART_KEYS if key in answer]
         if extra:
             errors.append(f"{label}: {', '.join(extra)} only belong(s) to a `part`")
+        if "presence" in answer:
+            errors += [f"{label}: {error}" for error in _presence_errors(answer["presence"], place)]
         return errors
+    if "presence" in answer:
+        errors.append(f"{label}: `presence` is only for a `checklist` answer")
     observe = answer.get("observe")
     if not _text(observe):
         errors.append(f"{label}: a `part` needs `observe`")
@@ -1933,34 +1804,47 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
         errors.append(f"{label}: `under` must be {' or '.join(UNDER)}")
     errors += [f"{label}: `{flag}` must be true or absent" for flag in PART_FLAGS
                if flag in answer and answer[flag] is not True]
-    errors += [f"{label}: `{key}` must be text" for key in ("strict", "raises")
-               if key in answer and not _text(answer[key])]
+    if "strict" in answer:
+        try:
+            case_program.check_strict(answer["strict"])
+        except case_program.CaseError as exc:
+            errors.append(f"{label}: {exc}")
+    if "property" in answer and not (_text(answer["property"]) and answer.get("predicate")):
+        errors.append(f"{label}: `property` is the reason, in words, why a `predicate` gives nothing away")
+    if "raises" in answer and not _text(answer["raises"]):
+        errors.append(f"{label}: `raises` must be text")
+    if answer.get("container", "array") != "array":
+        errors.append(f"{label}: `container` is `array` or absent")
+    estimate = answer.get("combinations", 1)
+    if isinstance(estimate, bool) or not isinstance(estimate, (int, float)) or not estimate >= 1:
+        errors.append(f"{label}: `combinations` must be a number from 1 (write 1000000000, not 1e9)")
+    survives = answer.get("survives", {f"x.{MUTANTS[0]}": "none"})
+    if not isinstance(survives, dict) or not survives or not all(
+            str(key).partition(".")[0].isidentifier() and str(key).partition(".")[2] in MUTANTS
+            and _text(reason) for key, reason in survives.items()):
+        errors.append(f"{label}: `survives` maps <name>.<mutant> to a reason; the mutants are "
+                      f"{', '.join(MUTANTS)}")
     return errors
+
+
+def _presence_errors(value: object, place: str) -> list[str]:
+    if place != "checklist":
+        return ["`presence` is only for a `checklist` answer"]
+    if (not isinstance(value, dict) or set(value) != {"name", "kind"}
+            or not str(value["name"]).isidentifier() or value["kind"] not in case_program.KINDS):
+        return [f"`presence` is {{name, kind}}, the kind one of {', '.join(case_program.KINDS)}"]
+    return []
 
 
 def _forbid_errors(item: Item, value: object) -> list[str]:
     if not isinstance(value, list) or not value:
-        return ["`forbid` must be a list of {banned, scope}"]
-    errors = []
-    for entry in value:
-        if not isinstance(entry, dict) or set(entry) != {"banned", "scope"}:
-            errors.append("each `forbid` entry needs exactly `banned` and `scope`")
-            continue
-        banned, scope = entry["banned"], entry["scope"]
-        if not isinstance(banned, list) or not banned or not all(
-                isinstance(name, str) and (name in CONSTRUCTS or all(
-                    part.isidentifier() and not keyword.iskeyword(part)
-                    for part in name.split("."))) for name in banned):
-            errors.append("`forbid.banned` must list `for`, `while`, `comprehension` or dotted names")
-        functions = scope.get("functions") if isinstance(scope, dict) and len(scope) == 1 else None
-        if scope != "editor" and not (isinstance(functions, list) and functions
-                                      and all(_text(name) for name in functions)):
-            errors.append("`forbid.scope` must be `editor` or `{functions: [names]}`")
-        elif functions:
-            known = {*item.row.get("functions", []), *item.evidence.named_functions}
-            errors += [f"`forbid.scope` names {name!r}, which is not a function of the item"
-                       for name in functions if name not in known]
-    return errors
+        return ["`forbid` must be a list of {banned, scope, allow}"]
+    if errors := case_program.forbid_errors(value):
+        return errors
+    known = {*item.row.get("functions", []), *item.evidence.named_functions}
+    return [f"`forbid.scope` names {name!r}, which is not a function of the item"
+            for entry in value if entry["scope"] != "editor"
+            for name in entry["scope"]["functions"] if name not in known]
 
 
 def _parts(row: dict[str, Any]) -> list[dict[str, Any]]:
@@ -2013,9 +1897,13 @@ def _part_errors(item: Item, row: dict[str, Any]) -> list[str]:
     if not parts:
         return ["no scored part: an item whose answers are all `checklist` lines is `form: self`"]
     known = _student_names(item)
-    return [f"answer {part.get('what')!r}: `observe` reads no name that the student's code binds"
-            for part in parts if (tree := _expression(part.get("observe"))) is not None
-            and not _reads(tree) & known]
+    missing = [answer["presence"]["name"] for answer in row["answers"]
+               if isinstance(answer, dict) and isinstance(answer.get("presence"), dict)
+               and answer["presence"].get("name") not in known]
+    return [f"`presence` names {name!r}, which the student's code does not bind" for name in missing] + [
+        f"answer {part.get('what')!r}: `observe` reads no name that the student's code binds"
+        for part in parts if (tree := _expression(part.get("observe"))) is not None
+        and not _reads(tree) & known]
 
 
 def unflagged_parts(row: dict[str, Any]) -> list[str]:
@@ -2132,11 +2020,18 @@ def _item_texts(row: dict[str, Any]) -> Iterator[tuple[str, str, bool]]:
             for key in ("what", "observe", "strict", "raises"):
                 if _text(answer.get(key)):
                     yield f"answers.{key}", answer[key], test and key == "observe"
+            survives = answer.get("survives")
+            for name, reason in survives.items() if isinstance(survives, dict) else []:
+                yield "answers.survives", str(name).partition(".")[0], False
+                yield "answers.survives", str(reason), False
+            if isinstance(answer.get("presence"), dict):
+                yield "answers.presence", str(answer["presence"].get("name")), False
     for entry in row.get("forbid") if isinstance(row.get("forbid"), list) else []:
         if isinstance(entry, dict):
             scope = entry.get("scope")
             functions = scope.get("functions") if isinstance(scope, dict) else None
-            for key, names in (("banned", entry.get("banned")), ("scope", functions)):
+            for key, names in (("banned", entry.get("banned")), ("scope", functions),
+                               ("allow", entry.get("allow"))):
                 for name in names if isinstance(names, list) else []:
                     yield f"forbid.{key}", str(name), False
 
@@ -2200,7 +2095,7 @@ def _concept_errors(audit: Audit, unit: Unit, name: str, row: dict[str, Any],
                     rows: dict[str, dict[str, Any]]) -> list[str]:
     errors = [f"unknown field {key!r}" for key in row
               if key != "concept" and key not in REVIEWED_CONCEPT]
-    required = [key for key in REVIEWED_CONCEPT if key != "shares_cell_with"]
+    required = [key for key in REVIEWED_CONCEPT if key not in ("shares_cell_with", "note")]
     absent = [key for key in required if not _text(row.get(key))]
     if len(absent) == len(required):
         return [*errors, f"not reviewed: add {', '.join(required)}"]
@@ -2240,15 +2135,20 @@ def _concept_errors(audit: Audit, unit: Unit, name: str, row: dict[str, Any],
     if row["tryit"] not in TRYITS:
         errors.append(f"`tryit` must be {' or '.join(TRYITS)}")
     kinds = {item.row["kind"] for item in unit.items if name in item.concepts}
-    if (row["tryit"] == "program" and "package-bound" in kinds
-            and not kinds & {"code", "not-runnable"}):
-        errors.append("`tryit: program`, but the unit's only code for it is package-bound")
+    bound = "package-bound" in kinds and not kinds & {"code", "not-runnable"}
+    if row["tryit"] == "program" and bound:
+        if not _text(row.get("note")):
+            errors.append("`tryit: program`, but the unit's only code for it is package-bound: say in `note` "
+                          "why the idea is portable")
+    elif "note" in row:
+        errors.append("`note` is only for a program Try-it whose practice is all package-bound")
     if "\n" in row["task"].strip():
         errors.append("`task` must be one line")
     for item in unit.items:
         if item.set_ in ("B", "C"):
-            errors += [f"leak in task: {found} is in the solution of {item.id} and not in its "
-                       "statement" for found in find_leaks(row["task"], item.evidence)]
+            errors += [f"leak in {key}: {found} is in the solution of {item.id} and not in its statement"
+                       for key in ("task", "note") if _text(row.get(key))
+                       for found in find_leaks(row[key], item.evidence)]
     return errors
 
 
@@ -2537,12 +2437,12 @@ _parity_observe(%r)
 '''
 
 
-def _disposable_copy(root: Path, item: Item, target: Path) -> Path:
-    """Copy the item's unit under `target/<book>`; the copy of the solution notebook.
+def disposable_copy(root: Path, solution: str, target: Path) -> Path:
+    """Copy the unit of a solution notebook under `target/<book>`; the copy of the solution notebook.
 
     Files the guard keeps local-only or hidden stay behind.
     """
-    unit = Path(*Path(item.solution).parts[:2])
+    unit = Path(*Path(solution).parts[:2])
     book = target / root.name
 
     def ignored(folder: str, names: list[str]) -> set[str]:
@@ -2551,7 +2451,7 @@ def _disposable_copy(root: Path, item: Item, target: Path) -> Path:
                 or aio_tracked_path_failures([f"{root.name}/{inside}/{name}"], [root.name])}
 
     shutil.copytree(root / unit, book / unit, ignore=ignored)
-    return book / item.solution
+    return book / solution
 
 
 def observe_item(root: Path, item: Item, expressions: list[str],
@@ -2562,7 +2462,7 @@ def observe_item(root: Path, item: Item, expressions: list[str],
     from nbclient.exceptions import CellExecutionError, CellTimeoutError, DeadKernelError
 
     with tempfile.TemporaryDirectory(prefix="parity-audit-", ignore_cleanup_errors=True) as folder:
-        path = _disposable_copy(root, item, Path(folder).resolve())
+        path = disposable_copy(root, item.solution, Path(folder).resolve())
         notebook = nbformat.read(path, as_version=4)
         notebook.cells.insert(0, nbformat.v4.new_code_cell(_OFFLINE))
         notebook.cells.append(nbformat.v4.new_code_cell(_PROBE % (_SENTINEL, expressions)))

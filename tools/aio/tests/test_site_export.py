@@ -23,6 +23,7 @@ from site_fixture import (
     SEED_CELL,
     empty_outputs,
     site_book,
+    write_yaml,
 )
 
 from tools.aio import site_export, site_outputs
@@ -637,10 +638,11 @@ def _entries(out: Path) -> list[dict]:
 
 
 def test_real_requirement_routes(real):
-    assert real["aio-ml"][0].report["routes"] == {"1": 175, "2": 4, "3": 218}
+    assert real["aio-ml"][0].report["routes"] == {"1": 175, "2": 4, "3": 218, "4": 0}
     # aio-dl's 118/0/0 in plan D.4 counted the `**Program layer:**` metadata as a prompt; metadata
-    # never yields a requirement (coordinator decision, a recorded plan deviation).
-    assert real["aio-dl"][0].report["routes"] == {"1": 2, "2": 0, "3": 116}
+    # never yields a requirement (coordinator decision, a recorded plan deviation). Its prompts are
+    # under `## Task` (route 4, plan aio-005 Phase D); a multiple-choice one stays generic.
+    assert real["aio-dl"][0].report["routes"] == {"1": 2, "2": 0, "3": 11, "4": 105}
 
 
 def test_real_mc_answer_checks(real):
@@ -655,8 +657,8 @@ def test_real_mc_answer_checks(real):
                     total += 1
                     expected = "self-check" if item["label"] in fallbacks else "answer"
                     assert item["check"]["kind"] == expected, item["label"]
-                elif item["check"]["kind"] == "answer":
-                    raise AssertionError(f"{item['label']}: only Set A MC items are auto-checked")
+                elif item["check"]["kind"] == "answer":  # and a Try-it that is a short answer
+                    assert item["kind"] == "try-it", f"{item['label']}: only Set A MC items are auto-checked"
     assert total == 70
 
 
@@ -683,19 +685,26 @@ def test_real_answer_visibility(real):
     for book in ("aio-ml", "aio-dl"):
         for entry in _entries(real[book][1]):
             for item in entry["items"]:
-                if item["kind"] == "mocktest" or item["set"] in ("B", "C"):
-                    assert item["answer_visibility"] == "none", item["key"]
-                    assert "answer_md" not in item and item["check"]["kind"] == "self-check"
+                if item["kind"] in ("mocktest", "try-it") or item["set"] in ("B", "C"):
+                    assert item["answer_visibility"] == "none" and "answer_md" not in item, item["key"]
+                    if item["kind"] != "try-it":
+                        assert item["check"]["kind"] in (
+                            ("self-check",) if item["kind"] == "mocktest" else ("self-check", "program-cases"))
                 else:
                     assert item["answer_visibility"] == "after-attempt" and item["answer_md"]
 
 
-def test_real_files_come_only_from_outputs(real):
+def test_real_files_come_only_from_outputs_and_the_shipping_inventory(real):
+    from tools.aio.site_runnable import shipping_inventory
+
     for book in ("aio-ml", "aio-dl"):
         files = sorted(p.relative_to(real[book][1]).as_posix()
                        for p in (real[book][1] / "files").rglob("*") if p.is_file()) \
             if (real[book][1] / "files").is_dir() else []
-        assert all(re.fullmatch(r"files/[^/]+/_outputs/[0-9a-f]{64}\.png", f) for f in files), files
+        ships = {f"files/{name.removeprefix('units/')}" for name in shipping_inventory(ROOT / book)}
+        data = {f for f in files if not re.fullmatch(r"files/[^/]+/_outputs/[0-9a-f]{64}\.png", f)}
+        assert data <= ships
+        assert bool(data) == (ROOT / "runner" / "packages.json").is_file()  # py4aio runs no page
 
 
 def test_real_bundles_ship_no_notebook_links_or_provenance_lines(real):
@@ -708,7 +717,11 @@ def test_real_bundles_ship_no_notebook_links_or_provenance_lines(real):
         for entry in _entries(real[book][1]):
             text = json.dumps(entry, ensure_ascii=False)
             assert not re.search(r"\]\([^()\s]*\.ipynb\)", text), entry["entry"]["id"]
-            targets |= set(re.findall(r"\]\(/(aio-ml|aio-dl)/([^/()]+)/\)", text))
+            targets |= set(re.findall(r"\]\(/(aio-ml|aio-dl)/([^/()]+)/(?:review/|practice/|#part-\d+)?\)", text))
+            assert not re.search(r"\]\(\.", text), entry["entry"]["id"]
+            for part in (entry["lesson"] or {}).get("parts", []):
+                for block in part["blocks"]:
+                    assert "**Program layer:**" not in block.get("md", ""), block["key"]
             for item in entry["items"]:
                 assert not re.search(r"^\*\*(?:Concepts|Program layer|Set|Type):\*\*",
                                      item["statement_md"], re.MULTILINE) or item["kind"] == "mocktest", \
@@ -782,3 +795,37 @@ def test_real_entry_concepts_equal_the_manifests(real):
                 "practices": list(dict.fromkeys(manifest.get("concepts_used") or []))}
             qualified += sum(c.startswith("aio-ml:") for c in entry["entry"]["concepts"]["practices"])
     assert qualified > 0
+
+
+# --- in-class Try-its (plan aio-007): lesson-solutions.ipynb is always a hidden source ------------------------
+
+
+@pytest.mark.parametrize("hidden", ["program", "reasoning", "verify"])
+def test_a_tryit_solution_in_the_bundle_is_a_leak(repo, tmp_path, hidden) -> None:
+    from tryit_fixture import ANSWER, CENTRE, SPREAD, cell, tryit, write_cells
+
+    unit = repo / "aio-ml" / "units" / "01-F1-alpha"
+    path = unit / "lessons" / "01-first.ipynb"
+    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+    cells[2:2] = [tryit("t-c", "centre", "Set `centred` and `width`."), cell("t-cc", "code", CENTRE["starter"]),
+                  tryit("t-s", "a range", "What is the range?"), cell("t-sa", "markdown", ANSWER)]
+    write_cells(path, cells)
+    write_cells(unit / "lesson-solutions.ipynb", [
+        cell("s0", "markdown", "# F1-alpha — Lesson solutions"),
+        cell("s1", "markdown", "#### Try it: centre", tryit="t-c"), cell("s2", "code", CENTRE["solution"]),
+        cell("s3", "markdown", f"#### Try it: a range\n\n{SPREAD['heading']}", tryit="t-s"),
+        cell("s4", "code", SPREAD["verify"], tags=["verify"])])
+    write_yaml(unit / "cases.yaml", {"cases_version": 1, "unit": "F1-alpha", "items": {}, "try-its": {
+        "t-c": {**CENTRE["entry"], "concept": "alpha-idea"}, "t-s": {**SPREAD["entry"], "concept": "beta-idea"}}})
+    out = export(repo, tmp_path)
+    # This repository has no runner, so the program is a self-check, with the keys that it has where it runs.
+    made = {item["key"]: item["check"]["kind"] for item in load(out, "entries/01-F1-alpha.json")["items"][6:]}
+    assert made == {f"{BOOK}/01-F1-alpha/01-first/t-c": "self-check", f"{BOOK}/01-F1-alpha/01-first/t-s": "answer"}
+    assert "SENTINELSOLUTION" not in "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.json"))
+    leaked = {"program": CENTRE["solution"], "verify": SPREAD["verify"],
+              "reasoning": SPREAD["heading"].split("\n\n")[0]}[hidden]
+    exported = site_export.export_aio(repo, BOOK)
+    document = json.dumps({"entry": {"md": leaked}}).encode()  # as an exporter's bug would ship it
+    with pytest.raises(site_export.AioExportError) as caught:
+        exported.guard.check({"entries/x.json": document})
+    assert "lesson-solutions.ipynb" in str(caught.value)

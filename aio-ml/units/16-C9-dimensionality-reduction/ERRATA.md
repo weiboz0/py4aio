@@ -4,7 +4,7 @@
 
 **Corrected:** 2026-12-30 (Plan aio-009)
 
-The check cells of both statements contained the whole requested computation: the covariance, `eigh`, the SVD (p21) and the projectors.
+The check cells of both statements contained the whole requested computation: the covariance, its spectral decomposition, the SVD (p21) and the projectors.
 
 They now check shapes, the score-variance identity at fixed vectors, the relations that the claims state, and, in p20, that no sampled direction has a larger variance.
 Each solution keeps the full reference check in a separate last cell.

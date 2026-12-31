@@ -6,6 +6,7 @@ from collections.abc import Callable
 
 import tools.aio
 from tools.aio.books import load_book_catalog, validate_book_root
+from tools.aio.cases import check_cases
 from tools.aio.checks.answerkey import check_answerkey
 from tools.aio.checks.api_comments import check_api_comments
 from tools.aio.checks.blueprint import check_blueprint
@@ -21,6 +22,7 @@ from tools.aio.checks.tolerance import check_tolerance
 from tools.aio.checks.unit_order import check_unit_order
 from tools.aio.model import Report
 from tools.aio.parity_audit import check_parity_audit
+from tools.aio.teaching import check_teaching
 
 CheckFn = Callable[..., Report]
 
@@ -52,6 +54,14 @@ SUBCOMMANDS: dict[str, tuple[str, CheckFn | None]] = {
     "parity-audit": (
         "check how every practice item and concept will be checked (curriculum/parity-audit.yaml)",
         check_parity_audit,
+    ),
+    "cases-check": (
+        "run every unit's cases.yaml against its rules (plan aio-006)",
+        check_cases,
+    ),
+    "teaching-check": (
+        "check the teaching markers and the in-class Try-its of every lesson (plan aio-007)",
+        check_teaching,
     ),
     "new-mocktest": ("scaffold a mock test from the blueprint", None),
 }
@@ -118,6 +128,20 @@ def main(argv: list[str] | None = None) -> int:
             action.add_argument(
                 "--import", metavar="FILE", nargs="+", dest="import_files",
                 help="merge fragments into the table; accept every item that has no error",
+            )
+        if name == "teaching-check":
+            command_parser.add_argument("--unit", metavar="UNIT", help="check one unit (`F1`)")
+            command_parser.add_argument(
+                "--write-markers", action="store_true",
+                help="put the markers where the audit table says, and change nothing else",
+            )
+        if name == "cases-check":
+            command_parser.add_argument("--unit", metavar="UNIT", help="check one unit (`F1`)")
+            command_parser.add_argument("--item", metavar="ITEM", help="check one item (`F1-p03`), or a Try-it by its id")
+            command_parser.add_argument(
+                "--every-unit",
+                action="store_true",
+                help="also warn of what the rows of units without a cases.yaml give away",
             )
         if name == "overlap-scan":
             # py4kids aio-001 Phase D: the overlap gates' fail-closed modes.
@@ -213,6 +237,10 @@ def main(argv: list[str] | None = None) -> int:
                     book.root, write=args.write, observe=args.observe, accept_item=args.accept,
                     fragment=args.check_fragment, import_files=args.import_files,
                 )
+            elif args.command == "teaching-check":
+                report = check(book.root, unit=args.unit, write=args.write_markers)
+            elif args.command == "cases-check":
+                report = check(book.root, unit=args.unit, item=args.item, every_unit=args.every_unit)
             elif args.command == "answerkey-check":
                 report = check(book.root, book_number=book.number)
             elif args.command in {"schedule-check", "unit-order-check"}:

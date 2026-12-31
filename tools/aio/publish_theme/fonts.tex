@@ -33,6 +33,16 @@
 \newtcolorbox{pubanswers}{pubbase,colback=blue!3,colframe=blue!14,
   borderline west={1.5pt}{0pt}{SteelBlue},
   before upper={\textbf{\scriptsize\color{SteelBlue}Answers}\par\smallskip}}
+% An in-class Try-it (plan aio-007; the Python books' style): a heavier frame and a thick left rule, so it
+% reads as a box to do, not an example to read, in colour and in greyscale print. Its first line is its
+% bold "Try it: <title>"; its starter sits in an ordinary code frame inside it. The solution box sits
+% inside it in the Teacher's Edition only.
+\newtcolorbox{pubtryitbox}{pubbase,colback=Teal!4,colframe=Teal!70!black,boxrule=.9pt,
+  borderline west={3pt}{0pt}{Teal!80!black},left=10pt,
+  before upper={\setlength{\parskip}{.35\baselineskip}}}
+\newtcolorbox{pubtryitsolution}{pubbase,colback=white,colframe=Teal!35,
+  before upper={\setlength{\parskip}{.35\baselineskip}%
+    \textbf{\scriptsize\color{Teal!80!black}Solution (Teacher's Edition)}\par}}
 % Long display equations: let amsmath break them across pages rather than overflow.
 \allowdisplaybreaks
 % Latin Modern Math has no U+29F5, unicode-math's \setminus; use the small set minus (U+2216).

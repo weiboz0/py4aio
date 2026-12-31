@@ -1,0 +1,158 @@
+cases_version: 1
+unit: B2-019-attention-transformers
+items: {}
+try-its-complete: true
+try-its:
+  b2019-try-matrix-transpose:
+    concept: matrix-transpose
+    minutes: 4
+    form: program
+    answers:
+    - {what: hour_match, place: part, observe: hour_match, under: substituted}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}
+    sets:  # as many sensors as hours in some sets: there a comparison of sensors has the right shape
+    - {signals: 'np.array([[[1.5, -2.0], [0.5, 3.0]], [[2.0, 1.0], [-1.0, 4.5]]])'}
+    - {signals: 'np.array([[[1.0, 0.5, 2.0], [3.0, -1.0, 0.0], [0.5, 2.5, 1.0]]])'}
+    - {signals: 'np.random.default_rng(3).normal(size=(3, 5, 4)).round(1)'}
+    - {signals: 'np.random.default_rng(4).normal(size=(2, 1, 3)).round(1)'}
+    - {signals: 'np.random.default_rng(5).normal(size=(4, 3, 3)).round(1)'}
+    - {signals: 'np.random.default_rng(6).normal(size=(2, 2, 5)).round(1)'}
+    - {signals: 'np.random.default_rng(7).normal(size=(1, 6, 4)).round(1)'}
+    - {signals: 'np.random.default_rng(8).normal(size=(5, 4, 2)).round(1)'}
+    - {signals: 'np.random.default_rng(9).normal(size=(2, 4, 4)).round(1)'}
+    - {signals: 'np.random.default_rng(10).normal(size=(3, 7, 3)).round(1)'}
+  b2019-try-query-key-value:
+    concept: query-key-value-attention
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two shapes, written ((p, q), (r, s))'}
+  b2019-try-scaled-dot-product:
+    concept: scaled-dot-product-attention
+    minutes: 6
+    form: program
+    answers:
+    - {what: gaps, place: part, observe: gaps, under: substituted}
+    discloses:
+      'literal 2': A size in this set. In the solution it is a ratio of two weights, for the printed data.
+    sets:
+    - {row_weights: 'np.array([0.1, 0.6, 0.3])', key_width: '5'}
+    - {row_weights: 'np.array([0.05, 0.25, 0.15, 0.55])', key_width: '9'}
+    - {row_weights: 'np.array([0.2, 0.8])', key_width: '2'}
+    - {row_weights: 'np.array([0.35, 0.05, 0.1, 0.3, 0.2])', key_width: '64'}
+    - {row_weights: 'np.array([0.4, 0.4, 0.2])', key_width: '12'}
+    - {row_weights: 'np.array([0.001, 0.009, 0.99])', key_width: '25'}
+    - {row_weights: 'np.array([0.25, 0.3, 0.15, 0.1, 0.12, 0.08])', key_width: '3'}
+    - {row_weights: 'np.array([0.7, 0.2, 0.1])', key_width: '1'}
+    - {row_weights: 'np.array([0.02, 0.48, 0.13, 0.37])', key_width: '36'}
+    - {row_weights: 'np.array([0.45, 0.55])', key_width: '128'}
+  b2019-try-attention-mask:
+    concept: attention-mask
+    minutes: 5
+    form: program
+    answers:
+    # any score so low that its weight is exactly 0 will do, so no value is named for the masked ones
+    - what: the scores whose weight is exactly 0
+      place: part
+      observe: np.exp(masked_scores - np.max(masked_scores, axis=-1, keepdims=True)) == 0
+      under: substituted
+      survives: {masked_scores.shifted: The softmax does not change when every score moves by one amount. The next part sees it.}
+    - what: all the other scores
+      place: part
+      observe: >-
+        [row[np.exp(row - row.max()) > 0] for table in np.asarray(masked_scores) for row in table]
+      under: substituted
+    sets:
+    - pair_scores: 'np.array([[[0.5, 2.0], [1.5, -1.0]], [[3.0, 0.5], [0.0, 2.5]]])'
+      key_lengths: 'np.array([1, 2])'
+    - pair_scores: 'np.array([[[0.5, 1.0, 4.0], [2.0, -0.5, 1.5], [3.5, 0.0, 6.0]]])'
+      key_lengths: 'np.array([2])'
+    - {pair_scores: 'np.random.default_rng(3).normal(size=(3, 3, 3)).round(2)', key_lengths: 'np.array([2, 3, 1])'}
+    - {pair_scores: 'np.random.default_rng(4).normal(size=(2, 4, 4)).round(2)', key_lengths: 'np.array([3, 2])'}
+    - {pair_scores: 'np.random.default_rng(5).normal(size=(4, 2, 2)).round(2)', key_lengths: 'np.array([2, 1, 1, 2])'}
+    - {pair_scores: 'np.random.default_rng(6).normal(size=(3, 4, 4)).round(2)', key_lengths: 'np.array([1, 4, 2])'}
+    - {pair_scores: 'np.random.default_rng(7).normal(size=(2, 5, 5)).round(2)', key_lengths: 'np.array([4, 1])'}
+    - {pair_scores: 'np.random.default_rng(8).normal(size=(1, 6, 6)).round(2)', key_lengths: 'np.array([3])'}
+    - {pair_scores: '9 * np.random.default_rng(9).normal(size=(4, 3, 3)).round(2)', key_lengths: 'np.array([1, 1, 2, 3])'}
+    - {pair_scores: 'np.random.default_rng(10).normal(size=(5, 3, 3)).round(2)', key_lengths: 'np.array([3, 2, 1, 3, 2])'}
+  b2019-try-causal-self-attention:
+    concept: causal-self-attention
+    minutes: 5
+    form: program
+    answers:
+    - {what: leaks, place: part, observe: leaks, under: substituted, strict: list, enumerable: true}
+    - what: each pair is a tuple
+      place: part
+      observe: 'all(isinstance(pair, tuple) for pair in leaks)'
+      under: substituted
+      predicate: true
+      survives:
+        leaks.zeros: 'This part looks only at the kind of each pair. The part above it compares the values.'
+        leaks.ones: 'This part looks only at the kind of each pair. The part above it compares the values.'
+        leaks.shifted: 'This part looks only at the kind of each pair. The part above it compares the values.'
+        leaks.reversed: 'This part looks only at the kind of each pair. The part above it compares the values.'
+    sets:
+    - seen_weights: 'np.array([[1.0, 0.0, 0.0], [0.2, 0.5, 0.3], [0.0, 0.6, 0.4]])'
+    - seen_weights: 'np.array([[0.5, 0.25, 0.25], [0.0, 0.9, 0.1], [0.3, 0.3, 0.4]])'
+    # no leak
+    - seen_weights: 'np.array([[1.0, 0.0, 0.0], [0.35, 0.65, 0.0], [0.0, 0.0, 1.0]])'
+    # a very small weight is a leak too
+    - seen_weights: 'np.array([[1.0, 0.0, 0.0, 0.0], [0.3, 0.6999, 0.0, 0.0001], [0.5, 0.0, 0.5, 0.0], [0.25, 0.25, 0.0, 0.5]])'
+    - seen_weights: 'np.array([[0.0, 1.0], [0.6, 0.4]])'
+    # the order by i is not the order by j
+    - seen_weights: 'np.array([[0.4, 0.0, 0.0, 0.6], [0.1, 0.2, 0.7, 0.0], [0.3, 0.3, 0.4, 0.0], [0.0, 0.5, 0.0, 0.5]])'
+  b2019-try-multi-head:
+    concept: multi-head-attention
+    minutes: 5
+    form: program
+    answers:
+    - {what: picked, place: part, observe: picked, under: substituted}
+    - {what: one_head for the second of two heads, place: part, observe: 'one_head(projected, 2, 1)', under: substituted}
+    - {what: one_head for the first of six heads, place: part, observe: 'one_head(projected, 6, 0)', under: substituted}
+    - {what: one_head when d cannot be divided evenly, place: part, observe: 'one_head(projected, 5, 0)', under: substituted, raises: ValueError}
+    forbid:
+    - banned: [np.reshape, 'method:reshape', transpose, np.transpose, 'method:transpose', np.swapaxes,
+               'method:swapaxes', np.moveaxis, np.rollaxis, np.permute_dims, np.matrix_transpose,
+               np.split, np.array_split, np.dsplit, np.hsplit, np.vsplit]
+      scope: {functions: [one_head]}
+    sets:
+    - {projected: 'np.random.default_rng(1).normal(size=(1, 4, 6)).round(1)'}
+    - {projected: 'np.random.default_rng(2).normal(size=(2, 2, 12)).round(1)'}
+    - {projected: 'np.random.default_rng(3).normal(size=(3, 3, 6)).round(1)'}
+    - {projected: 'np.random.default_rng(4).normal(size=(2, 1, 18)).round(1)'}
+    - {projected: 'np.random.default_rng(5).normal(size=(4, 2, 6)).round(1)'}
+  b2019-try-sinusoidal:
+    concept: sinusoidal-positional-encoding
+    minutes: 5
+    form: program
+    answers:
+    - {what: last_angles, place: part, observe: last_angles, under: substituted}
+    - {what: n_slow, place: part, observe: n_slow, under: substituted, enumerable: true}
+    rounding: {digits: 8}
+    sets:
+    - {table_length: '30', table_width: '6'}
+    - {table_length: '200', table_width: '10'}
+    - {table_length: '12', table_width: '4'}
+    - {table_length: '700', table_width: '12'}
+    - {table_length: '5000', table_width: '8'}
+    - {table_length: '2', table_width: '14'}
+  b2019-try-attention-complexity:
+    concept: attention-complexity
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three factors, written (a, b, c); exact numbers, not rounded'}
+  b2019-try-feed-forward:
+    concept: position-wise-feed-forward
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2019-try-residual-layernorm:
+    concept: transformer-residual-layernorm
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2019-try-transformer-block:
+    concept: transformer-block
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four whole numbers, written (a, b, c, d)'}

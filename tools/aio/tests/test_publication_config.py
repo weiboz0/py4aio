@@ -102,6 +102,7 @@ def test_registry_rejects_missing_required_key(tmp_path: Path) -> None:
         ({"title": ""}, "needs a nonempty title"),
         ({"subtitle": ""}, "needs a nonempty subtitle"),
         ({"publication": "yes"}, "publication must be a boolean"),
+        ({"test_cases": 1}, "test_cases must be a boolean"),
         ({"title": " Padded"}, "single-line string"),
     ],
 )
@@ -256,3 +257,12 @@ def test_volumes_must_be_contiguous_and_cover_every_chapter(tmp_path: Path) -> N
 def test_output_pdf_name() -> None:
     assert output_pdf_name("aio-ml", "student") == "aio-ml-student.pdf"
     assert output_pdf_name("aio-ml", "teacher", 2) == "aio-ml-teacher-vol2.pdf"
+
+
+def test_a_book_may_have_test_cases(tmp_path: Path) -> None:
+    """Design 019 D3; plan aio-006."""
+    book = {"id": "aio-ml", "number": 4, "root": "aio-ml", "depends_on": [], "content_model": "aio",
+            "aio_round": 1, "test_cases": True}
+    (tmp_path / "aio-ml").mkdir()
+    _write_yaml(tmp_path / "books.yaml", {"books_version": 2, "books": [book]})
+    assert load_book_catalog(tmp_path).by_id("aio-ml").id == "aio-ml"

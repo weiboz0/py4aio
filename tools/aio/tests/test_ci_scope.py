@@ -225,6 +225,12 @@ def test_exec_parity_audit_table_touches_no_notebook() -> None:
     assert _exec([path, "aio-dl/curriculum/coverage-map.yaml"])["aio-dl"] == "full aio-dl"
 
 
+def test_exec_a_units_cases_touch_no_notebook() -> None:
+    path = "aio-dl/units/B2-019-x/cases.yaml"
+    assert _exec([path])["aio-dl"] == "none aio-dl"
+    assert _exec(["aio-dl/units/B2-019-x/data/cases.yaml"])["aio-dl"] == "scoped aio-dl --units B2-019-x"
+
+
 def test_exec_global_inputs_run_every_aio_book_in_full() -> None:
     for path in ("tools/aio/checks/scope.py", "tools/aio/tests/test_cli.py",
                  "scripts/aio/build-pdf.sh", "scripts/ci-local.sh", "books.yaml",

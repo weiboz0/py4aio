@@ -3,7 +3,7 @@
 This Teacher's Edition contains everything in the Student Book, plus three additions.
 
 - **Answers in place.** The checkpoint and self-quiz answers that the notebooks hide in collapsed blocks are printed where they occur, in panels labelled **Answers**.
-- **Full solutions.** Every practice problem, in all three sets, is followed by its complete solution.
+- **Full solutions.** Every practice problem, in all three sets, is followed by its complete solution, and so is every Try it box in a lesson.
 - **The mock test.** The final part reproduces mock test `r1-001`: the paper, the answer key, the scoring rubric, and the solution notebooks.
 
 The student books print worked solutions to Set A only.
@@ -41,6 +41,14 @@ Never cut a lesson session or a unit review: later units assume both.
 The unit reviews are formative checkpoints and are not graded.
 All summative weight belongs to the mock test.
 The course structure gives no numeric pass mark; read results against the test's difficulty bands instead, where solid intro and core work is the bar and advanced work shows strength beyond it.
+
+### Try it boxes in class
+
+Some sections hold a **Try it** box: a three-to-six-minute exercise that applies the section's idea to a new case.
+In this edition its solution is printed inside the box.
+The boxes are supplementary, so neither the session times nor the practice minutes of the schedule include them.
+To make room for one in class, let it replace the checkpoint of its section, and leave that checkpoint for homework.
+When a session runs late, assign the box instead; it needs nothing beyond the lesson up to that point.
 
 ## Grading practice and open-ended problems
 

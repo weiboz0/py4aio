@@ -14,7 +14,12 @@ Segment kinds:
 - `markdown`: a slice `span` of a markdown cell or Markdown file, headings shifted by `shift`;
 - `code`: a code cell's source in a fenced block (transform `fence`);
 - `details-name`: the display name derived from a `<details>` summary (transform `details-name`);
-- `details-body`: a `<details>` body slice, headings shifted by `shift`.
+- `details-body`: a `<details>` body slice, headings shifted by `shift`;
+- `tryit-title`, `tryit-solution`, `tryit-solution-code`: an in-class Try-it (plan aio-007). Its cells
+  in the lesson print as one `tryitbox` panel where they sit, in every edition with the lesson: the
+  title line, the statement, and the starter or the answer line. The Teacher's Edition adds the solution
+  from `lesson-solutions.ipynb` in a `tryitsolution` panel inside the box: the program's code, or a short
+  answer's worked reasoning. Its verify cell never prints, and cases are only for the site.
 
 Every non-scaffold segment names its `source` (book-relative path), `cell` (index, or -1 for a
 Markdown file) and `span` (character offsets into that cell's or file's text).
@@ -106,6 +111,10 @@ TEXT_IN_MATH = re.compile(r"(\\text(?:tt|rm|it|bf|sf)?\{)([^{}]*)\}")
 # An inline answer paragraph (Book 2 lessons): `**Collected answers.** ...` at a paragraph start.
 ANSWER_PARAGRAPH = re.compile(r"^\*\*Collected (?:checkpoint )?answers\.\*\*")
 FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
+
+# An in-class Try-it's title line, as `tools/tryits.py` HEADING reads it.
+TRYIT_TITLE = re.compile(r"#### Try it:[ \t]*(\S.*?)[ \t]*$")
+TRYIT_SOLUTIONS = "lesson-solutions.ipynb"
 
 # Fixed scaffolding text (the audit matches these exactly).
 POINTER_OPEN = "*Answers"
@@ -550,7 +559,9 @@ def read_notebook(path: Path) -> list[dict[str, Any]]:
         if isinstance(source, list):
             source = "".join(source)
         # Outputs are never read: the publisher strips every output (D3).
-        cells.append({"cell_type": cell.get("cell_type", ""), "source": source})
+        metadata = cell.get("metadata") or {}
+        cells.append({"cell_type": cell.get("cell_type", ""), "source": source, "id": cell.get("id"),
+                      "tags": list(metadata.get("tags") or []), "metadata": metadata})
     return cells
 
 
@@ -764,7 +775,10 @@ class Publisher:
             answer = open_units.pop(region_index)
             self._emit_units(chapter, [answer], ctx)
 
+        skip = -1  # the last cell of a Try-it that is already printed
         for index, cell in enumerate(cells):
+            if index <= skip:
+                continue
             # Sections that ended at the start of this cell.
             for number, region in enumerate(regions):
                 if number in open_units and region.end == (index, 0):
@@ -772,6 +786,10 @@ class Publisher:
             text = cell["source"]
             kind = cell["cell_type"]
             start = 0
+            if "try-it" in cell["tags"]:
+                self.emit_tryit(chapter, path, cells, index, shift)
+                skip = index + 1
+                continue
             if kind == "markdown" and first_markdown:
                 first_markdown = False
                 lead = len(text) - len(text.lstrip())
@@ -825,6 +843,48 @@ class Publisher:
         if first_markdown and title and not drop_title:
             chapter.scaffold("#" * level + " " + title)
         return ctx["section"]
+
+    def emit_tryit(self, chapter: Chapter, path: Path, cells: list[dict[str, Any]], index: int,
+                   shift: int) -> None:
+        """One Try-it as a box: the `try-it` cell, the cell after it, and for teachers the solution."""
+        source, text = self.rel(path), cells[index]["source"]
+        end = len(text.split("\n", 1)[0])
+        title = TRYIT_TITLE.fullmatch(text[:end])
+        if title is None or index + 1 >= len(cells):
+            raise PublishError(f"FAIL: {source} cell {index}: not the form of a Try-it")
+        chapter.scaffold("::: {.tryitbox}")
+        chapter.block("tryit-title", source, index, (0, end), f"**Try it: {title[1]}**")
+        self._emit_plain(chapter, text, source, index, shift, end, len(text))
+        after = cells[index + 1]
+        if after["cell_type"] == "code":
+            self.emit_code(chapter, after["source"], source, index + 1)
+        else:
+            self._emit_plain(chapter, after["source"], source, index + 1, shift, 0, len(after["source"]))
+        if not self.profile["student_family"]:
+            self._emit_tryit_solution(chapter, path, str(cells[index]["id"]),
+                                      after["cell_type"] == "code", shift)
+        chapter.scaffold(":::")
+
+    def _emit_tryit_solution(self, chapter: Chapter, path: Path, name: str, program: bool,
+                             shift: int) -> None:
+        folder = path.parent if path.name == "lesson.ipynb" else path.parent.parent
+        solutions = folder / TRYIT_SOLUTIONS
+        cells = read_notebook(solutions) if solutions.is_file() else []
+        at = next((number for number, cell in enumerate(cells) if cell["metadata"].get("tryit") == name), None)
+        if at is None or at + 1 >= len(cells):
+            raise PublishError(f"FAIL: {self.rel(path)}: Try-it {name} has no solution in {TRYIT_SOLUTIONS}")
+        source, text = self.rel(solutions), cells[at]["source"]
+        chapter.scaffold("::: {.tryitsolution}")
+        start = len(text.split("\n", 1)[0])
+        if body := text[start:].strip():
+            lead = start + len(text[start:]) - len(text[start:].lstrip())
+            chapter.block("tryit-solution", source, at, (lead, len(text.rstrip())),
+                          markdown_text(body, shift), shift=shift)
+        if program:
+            code = cells[at + 1]["source"]
+            chapter.block("tryit-solution-code", source, at + 1, (0, len(code)), fence_code(code),
+                          transform="fence")
+        chapter.scaffold(":::")
 
     def emit_markdown_file(self, chapter: Chapter, path: Path, shift: int,
                            details: str = "panel") -> None:

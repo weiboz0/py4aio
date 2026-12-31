@@ -27,6 +27,10 @@ If a bridge diagnostic shows a gap, follow the named link and review that Book 1
   Answer both before you read on.
 - **Collected answers:** The answers to a section's checkpoints, printed in the notebook right after them or gathered at the end of the session.
   Cover them until you have answered.
+- **Try it:** A framed exercise of three to six minutes, right after the idea it uses.
+  A checkpoint asks you to recall the section; a Try it box asks you to use the idea on a new case.
+  Do each one as you reach it, before you read on.
+  Some ask for a few lines of code, which you write in the starter cell and run; others ask for one short answer, in the form the question states.
 - **Worked example / Worked laboratory:** A problem or small experiment carried out in full, often with a recorded trace of shapes and losses.
 - **Common pitfalls:** Real mistakes, such as a mask applied after the softmax or targets that are not shifted, each with its repair.
 - **Exam connections:** How the unit's ideas tend to appear in Round 2 questions.

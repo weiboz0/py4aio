@@ -1,0 +1,61 @@
+cases_version: 1
+unit: C7-pytorch
+items: {}
+try-its-complete: true
+try-its:
+  c7-try-torch-tensors:
+    concept: torch-tensors
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c7-try-python-inheritance:
+    concept: python-inheritance
+    minutes: 6
+    form: program
+    answers:
+    # a subclass that gives this total itself, and overrides exactly one of the three methods it inherits
+    - what: NightFare
+      place: part
+      observe: >-
+        issubclass(NightFare, Fare)
+        and sum(getattr(NightFare, name).__qualname__ != getattr(Fare, name).__qualname__
+        for name in ("price", "ride", "total")) == 1
+        and abs(NightFare(base_price, night_extra).total(night_trips) - night_cost) < 1e-9
+      under: substituted
+      predicate: true
+    - {what: night_cost, place: part, observe: night_cost, under: substituted, scalar: true}
+    - {what: night_rides, place: part, observe: night_rides, under: substituted, enumerable: true}
+    discloses:
+      'literal 12.5': A length of a ride in this set. In the solution's text it is the price of a ride, for other numbers.
+      'expression `NightFare(base_price, night_extra)`': The statement asks for this object in words. The task is which method to replace.
+    sets:
+    - {base_price: '2.75', night_extra: '0.6', night_trips: '[3.2, 8.5, 1.4, 5.0]'}
+    - {base_price: '4.2', night_extra: '2.35', night_trips: '[12.5, 0.8]'}
+    - {base_price: '1.9', night_extra: '3.1', night_trips: '[6.3]'}
+    - {base_price: '5.5', night_extra: '0.85', night_trips: '[2.1, 2.1, 9.7, 4.6, 0.5]'}
+    - {base_price: '3.35', night_extra: '1.25', night_trips: '[7.7, 1.6, 3.9, 10.2, 5.8, 2.4]'}
+  c7-try-nn-module:
+    concept: nn-module
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: One whole number}
+  c7-try-custom-layers:
+    concept: custom-layers
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c7-try-requires-grad:
+    concept: requires-grad
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three truth values, written (a, b, c), each True or False'}
+  c7-try-manual-weights:
+    concept: manual-weights
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: One whole number}
+  c7-try-parameter-counting:
+    concept: parameter-counting
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}

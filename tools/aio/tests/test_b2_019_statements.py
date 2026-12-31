@@ -377,7 +377,7 @@ def test_b2_019_notebook_inventory_is_exact_after_task6() -> None:
     actual = {
         path.relative_to(UNIT).as_posix()
         for path in UNIT.rglob("*.ipynb")
-    }
+    } - {"lesson-solutions.ipynb"}  # the unit's Try-its, once it has them (plan aio-007)
 
     assert actual == expected
     assert len(actual) == 56
@@ -596,6 +596,8 @@ def test_every_relative_remediation_link_resolves_from_its_notebook() -> None:
             assert target.is_file(), (path, raw_target, target)
             assert target.is_relative_to(BOOK1_ROOT.resolve()), (path, target)
 
+    # lesson-solutions.ipynb (plan aio-007) opens with the unit's header, whose links are checked above.
+    remediation_links = [link for link in remediation_links if link[0].name != "lesson-solutions.ipynb"]
     assert len(remediation_links) == 241
     assert sum(path.parent == UNIT for path, _, _ in remediation_links) == 9
     assert sum(path.parent != UNIT for path, _, _ in remediation_links) == 232

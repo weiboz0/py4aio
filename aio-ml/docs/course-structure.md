@@ -12,6 +12,7 @@ The scheduled course adds the 180-minute `r1-001` mock and its 60-minute debrief
 The manifested division is 97 lesson hours and 213.58 independent practice/review hours.
 The scheduled division is 101 in-class hours, including the mock and debrief, and 213.58 independent hours.
 Across 40 weeks, that is about 2.52 in-class hours and 5.34 independent hours per week.
+The lessons also hold 23 in-class Try-its, 101 minutes in all: optional, and in no total or week of this schedule.
 The remaining planned extensions in `docs/curriculum-roadmap.md` are editorial estimates, not manifested time, and do not fit silently into this calendar.
 <!-- END GENERATED: course-model -->
 

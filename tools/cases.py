@@ -1115,9 +1115,12 @@ def cases_findings(root: Path, book: str, unit: str | None = None) -> list[str]:
     eight case rules. A `cases.yaml` in a book without the flag fails. In a `judge` book the
     opt-in list (`fixture-cases.yaml`) and the nine fixture case rules apply instead, and a
     `cases.yaml` fails (fixture rule 7)."""
-    from tools.books import book_flag
+    from tools.books import book_flag, content_model
     from tools.notebooks import checkpoint_dirs, unit_dirs
 
+    if content_model(root, book) == "aio":  # design 019: other files, other rules
+        return [_fail(book, f"an aio book's cases are checked by `py4kids-tools aio --book {book} "
+                            "cases-check`")]
     units, findings = unit_dirs(root, book, unit)
     if findings:
         return findings

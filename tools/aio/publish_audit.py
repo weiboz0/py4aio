@@ -16,6 +16,9 @@ Rules:
      allowed (edition, chapter, source class, segment kind) blocks. Answer bodies (`<details>`
      bodies and open answer sections) are located by this module's own parser, so a sidecar
      that labels an answer body as ordinary markdown is caught;
+   - Try-its (plan aio-007): every Try-it of a unit's lesson prints in its chapter as one box, and its
+     solution (`lesson-solutions.ipynb`) in the Teacher's Edition only, where every box has one. A verify
+     cell prints nowhere. Try-it solutions count as solutions in the fingerprints;
    - inventory: no student edition lists a non-selected solution or mock-test material;
    - fingerprints (defense in depth): normalized source lines of 40 or more characters from
      solutions, mock solutions and rubrics, and answer bodies may not appear where forbidden.
@@ -82,6 +85,8 @@ FRONT_FIRST = {"student-print": "preface.md", "student": "preface.md",
                "answer-key": "answer-key-intro.md", "teacher": "preface.md"}
 BACK_CHAPTERS = ("notation", "glossary")
 ANSWER_KINDS = frozenset({"details-body", "answer-body", "answer-code"})
+TRYIT_KINDS = frozenset({"tryit-solution", "tryit-solution-code"})
+AUDIT_TRYIT = re.compile(r"#### Try it:\s*(\S.*?)\s*")
 FINGERPRINT_MIN = 40
 
 AUDIT_FENCE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}|~{3,})")
@@ -103,7 +108,7 @@ LABEL = r"[\w.-]+"
 # Fixed scaffolding the publisher may write (exact strings and patterns).
 SCAFFOLD_EXACT = frozenset({
     "## Practice", "#### Solution", "## Answers", "*Answers", " (", ", ", "; ", ")", ".*", "**",
-    "*Answers: ", "::: {.answers}", ":::",
+    "*Answers: ", "::: {.answers}", ":::", "::: {.tryitbox}", "::: {.tryitsolution}",
     ": open this notebook, or see the answers appendix of the full Student Book.*",
     "```{=latex}\n\\pubchapterlabel{}\n\n\\printindex\n```",
     '# Answers to Checkpoints and Selected Practice {pub-label=""}',
@@ -231,7 +236,9 @@ def read_cells(path: Path) -> list[dict[str, Any]]:
     cells = []
     for cell in raw.get("cells", []):
         source = cell.get("source", "")
-        cells.append({"cell_type": cell.get("cell_type", ""),
+        metadata = cell.get("metadata") or {}
+        cells.append({"cell_type": cell.get("cell_type", ""), "id": cell.get("id"),
+                      "tags": list(metadata.get("tags") or []), "tryit": metadata.get("tryit"),
                       "source": "".join(source) if isinstance(source, list) else source})
     return cells
 
@@ -304,6 +311,8 @@ def classify(source: str) -> tuple[str, str]:
             if parts[3].endswith("_solution.ipynb"):
                 return "solution", unit
             return "statement", unit
+        if parts[2:] == ["lesson-solutions.ipynb"]:
+            return "tryit-solution", unit
         if parts[2:] in (["lesson.ipynb"], ["review.ipynb"]) or (
                 parts[2] == "lessons" and len(parts) == 4):
             return "lesson", unit
@@ -345,6 +354,10 @@ def allowed(edition: str, chapter_kind: str, chapter_owner: str, source_class: s
         return source_class == "back" and segment_kind == "markdown"
     if chapter_kind == "unit":
         if source_owner != chapter_owner:
+            return False
+        if source_class == "tryit-solution":
+            return edition == "teacher" and segment_kind in TRYIT_KINDS
+        if segment_kind in TRYIT_KINDS:
             return False
         if source_class == "lesson":
             return edition == "teacher" or not is_answer
@@ -559,6 +572,48 @@ def check_chapter(result: AuditResult, project: Path, file: str, edition: str,
             _check_segment(result, label, segment, source, source_class, edition, cache, kind)
         except (OSError, IndexError, ValueError, KeyError) as error:
             result.error(f"{label}: cannot re-derive from {source}: {error}")
+    if kind == "unit":
+        _check_boxes(result, where, segments, owner, edition, cache)
+
+
+def _check_boxes(result: AuditResult, where: str, segments: list[dict[str, Any]], unit: str, edition: str,
+                 cache: SourceCache) -> None:
+    """Every Try-it of the unit's lesson is one box here, with its solution for teachers only."""
+    root = unit_dir(cache.book.root, unit)
+    expected: list[list[str]] = []
+    for path in [root / "lesson.ipynb", *sorted((root / "lessons").glob("*.ipynb"))]:
+        if not path.is_file():
+            continue
+        source = path.relative_to(cache.book.root).as_posix()
+        expected += [[source, str(index), str(cell["id"])]
+                     for index, cell in enumerate(cache.cells(source)) if "try-it" in cell["tags"]]
+    boxes: list[list[str]] = []
+    solutions: list[str] = []
+    depth: list[str] = []
+    for segment in segments:
+        text, kind = str(segment.get("text", "")), segment.get("kind")
+        if kind == "scaffold" and text.startswith("::: {."):
+            depth.append(text)
+        elif kind == "scaffold" and text == ":::" and depth:
+            depth.pop()
+        elif kind == "tryit-title":
+            cell = cache.cells(str(segment["source"]))[int(segment["cell"])]
+            boxes.append([str(segment["source"]), str(segment["cell"]), str(cell["id"])])
+            if depth != ["::: {.tryitbox}"]:
+                result.error(f"{where}: Try-it {cell['id']} is not in a box")
+        elif kind in TRYIT_KINDS:
+            if depth != ["::: {.tryitbox}", "::: {.tryitsolution}"]:
+                result.error(f"{where}: a Try-it solution outside its panel")
+            cells, at = cache.cells(str(segment["source"])), int(segment["cell"])
+            name = str(cells[at - (kind == "tryit-solution-code")]["tryit"])
+            if boxes and name != boxes[-1][2]:
+                result.error(f"{where}: the box of Try-it {boxes[-1][2]} holds the solution of {name}")
+            solutions.append(name)
+    if boxes != expected:
+        result.error(f"{where}: the chapter has {len(boxes)} Try-it boxes, and the lesson {len(expected)}, or "
+                     "in another order")
+    if edition == "teacher" and list(dict.fromkeys(solutions)) != [box[2] for box in boxes]:
+        result.error(f"{where}: a Try-it box without its solution")
 
 
 def _check_segment(result: AuditResult, label: str, segment: dict[str, Any], source: str,
@@ -591,6 +646,19 @@ def _check_segment(result: AuditResult, label: str, segment: dict[str, Any], sou
             expected = "#" * level + " " + heading
         if text != expected:
             result.error(f"{label}: text does not match {source} cell {cell} span {start}:{end}")
+    elif seg_kind == "tryit-title":
+        title = AUDIT_TRYIT.fullmatch(piece)
+        if start != 0 or title is None or text != f"**Try it: {title[1]}**":
+            result.error(f"{label}: not the title of a Try-it in {source}")
+    elif seg_kind == "tryit-solution":
+        if cache.cells(source)[cell]["tryit"] is None or full[:start].strip().count("\n") or (
+                text != markdown_text(piece, int(segment.get("shift", 0)))):
+            result.error(f"{label}: text does not match {source} cell {cell} span {start}:{end}")
+    elif seg_kind == "tryit-solution-code":
+        if "verify" in cache.cells(source)[cell]["tags"]:
+            result.error(f"{label}: the verify cell {cell} of {source} never prints")
+        if cache.cells(source)[cell]["cell_type"] != "code" or text != fence_code(full):
+            result.error(f"{label}: code text does not match {source} cell {cell}")
     elif seg_kind in ("code", "answer-code"):
         if not may_print_answers and cell in answers.cells:
             result.error(f"{label}: code cell {cell} of {source} is inside an answer section")
@@ -644,8 +712,14 @@ def fingerprints(book: BookSpec, config: PublicationConfig, selected: set[str],
             key = "selected" if solution in selected else "solution"
             result[key] |= long_lines(text, minus)
         unit_root = unit_dir(book.root, unit)
-        for path in [unit_root / "lesson.ipynb", *sorted((unit_root / "lessons").glob("*.ipynb")),
-                     unit_root / "review.ipynb"]:
+        lesson = [unit_root / "lesson.ipynb", *sorted((unit_root / "lessons").glob("*.ipynb"))]
+        if (unit_root / "lesson-solutions.ipynb").is_file():
+            name = (unit_root / "lesson-solutions.ipynb").relative_to(book.root).as_posix()
+            minus = _lines("\n".join(cell["source"] for path in lesson if path.is_file()
+                                     for cell in cache.cells(path.relative_to(book.root).as_posix())))
+            result["solution"] |= long_lines(
+                "\n".join(cell["source"] for cell in cache.cells(name)[1:]), minus)
+        for path in [*lesson, unit_root / "review.ipynb"]:
             if not path.is_file():
                 continue
             source = path.relative_to(book.root).as_posix()

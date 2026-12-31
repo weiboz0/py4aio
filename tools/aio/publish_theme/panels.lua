@@ -1,7 +1,7 @@
 -- Plan 030 theme filter (ported from py4kids' panels.lua): chapter kickers, framed code,
--- the teacher "Answers" panel, inline-code break points, and the DejaVu fallback for glyphs the
+-- the teacher "Answers" panel, the Try-it box and its teacher's solution, inline-code break points, and the DejaVu fallback for glyphs the
 -- primary fonts lack.
-local names = {answers=true}
+local names = {answers=true, tryitbox=true, tryitsolution=true}
 local function fallback_glyph(cp)
   return (cp >= 0x2190 and cp <= 0x21ff) or (cp >= 0x0370 and cp <= 0x03ff) or
     (cp >= 0x2200 and cp <= 0x22ff) or (cp >= 0x2500 and cp <= 0x25ff) or

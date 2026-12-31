@@ -4,7 +4,7 @@ This Teacher's Edition contains everything in the Student Book, plus three addit
 
 - **Answers in place.** Any checkpoint or self-quiz answer that a notebook hides in a collapsed block is printed where it occurs, in a panel labelled **Answers**.
   Most Book 2 notebooks already print their checkpoint answers openly, under **Collected answers**.
-- **Full solutions.** Every practice problem, in all three sets, is followed by its complete solution.
+- **Full solutions.** Every practice problem, in all three sets, is followed by its complete solution, and so is every Try it box in a lesson.
 - **The mock test.** The final part reproduces mock test `r2-001`: the paper, the answer key, the scoring rubric, and the solution notebooks.
 
 The student books print worked solutions to Set A only.
@@ -42,6 +42,14 @@ Practice problems carry `set:` (A, B, or C), `difficulty:`, and compute-policy t
 
 When the calendar slips, trim Set C practice first.
 Never cut a bridge diagnostic, a lesson session, or a unit review.
+
+### Try it boxes in class
+
+Some sections hold a **Try it** box: a three-to-six-minute exercise that applies the section's idea to a new case.
+In this edition its solution is printed inside the box.
+The boxes are supplementary, so neither the session times nor the practice minutes of the schedule include them.
+To make room for one in class, let it replace the checkpoint of its section, and leave that checkpoint for homework.
+Many boxes in this book ask for a short answer, so they also work as a warm-up question on the board.
 
 ## Grading practice and open-ended problems
 

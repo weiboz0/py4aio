@@ -9,6 +9,7 @@ from tools.aio.model import (
     load_syllabus,
     load_unit_manifests,
 )
+from tools.aio.tryits import read_entries
 
 
 def transitive_prereqs(syllabus: Syllabus, unit_id: str) -> set[str]:
@@ -168,6 +169,11 @@ def check_prereq(root: str | Path) -> Report:
         for concept in manifest.concepts_used:
             if concept not in allowed:
                 errors.append(f"{manifest.path}: uses untaught concept {concept}")
+        errors += [
+            f"{manifest.path}: Try-it {name} is for {entry.get('concept')}, which unit {unit.id} does not "
+            "teach" for name, entry in read_entries(manifest.path.parent).items()
+            if entry.get("concept") not in unit.teaches
+        ]
         practice_allowed = allowed | set(unit.teaches)
         declared_used = set(manifest.concepts_used)
         for problem in manifest.practice:

@@ -4,8 +4,8 @@ counts:
   concepts: 149
   unit_practices: 437
   lesson_sessions: 69
-  unit_nonpractice_notebooks: 107
-  unit_notebooks: 981
+  unit_nonpractice_notebooks: 110
+  unit_notebooks: 984
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 18635
@@ -24,6 +24,7 @@ input_paths:
 - mocktests/r1-001/solutions/p08_solution.ipynb
 - mocktests/r1-001/solutions/p09_solution.ipynb
 - syllabus.md
+- units/01-F1-scientific-python/lesson-solutions.ipynb
 - units/01-F1-scientific-python/lesson.ipynb
 - units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb
 - units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb
@@ -423,6 +424,7 @@ input_paths:
 - units/08-C3-gradient-descent/practice/p19.ipynb
 - units/08-C3-gradient-descent/practice/p19_solution.ipynb
 - units/08-C3-gradient-descent/review.ipynb
+- units/09-C4-classical-ml-practice/lesson-solutions.ipynb
 - units/09-C4-classical-ml-practice/lesson.ipynb
 - units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb
 - units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb
@@ -631,6 +633,7 @@ input_paths:
 - units/12-F6-svd-spectral/practice/p25.ipynb
 - units/12-F6-svd-spectral/practice/p25_solution.ipynb
 - units/12-F6-svd-spectral/review.ipynb
+- units/13-C7-pytorch/lesson-solutions.ipynb
 - units/13-C7-pytorch/lesson.ipynb
 - units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb
 - units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb
@@ -1027,7 +1030,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 1537c797c9f1108f1779850218b65313c656254b28a54723095b0b5c842dfed6
+  semantic_sha256: 6f6f254fcdd7a24fbb0b0cf6173b4b2c5b9e9d23d6b564e4ff6195fa1d971819
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -2481,6 +2484,187 @@ notebooks:
   - tempfile.TemporaryDirectory
   - y.unique
   - y.value_counts
+- path: units/01-F1-scientific-python/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: d4ffb9981ad58343e3e7622f99bb24cdc222e49d02f78854c481cf8e47b1ae0a
+  anchors:
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: The better of two runs :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: The better of two runs'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: The better of two runs :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: The better of two runs'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: Two corrections for one table :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: Two corrections for one table'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: Two corrections for one table :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: Two corrections for one table'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: A shop loop without the loop :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: A shop loop without the loop'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: A shop loop without the loop :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: A shop loop without the loop'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: Rain by city and by month :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: Rain by city and by month'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: Rain by city and by month :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: Rain by city and by month'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: The second batch of dice :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: The second batch of dice'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: The second batch of dice :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: The second batch of dice'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: A forecast and the real thing :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: A forecast and the real thing'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: A forecast and the real thing :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: A forecast and the real thing'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: Draw it in the right place :: cell 1'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: Draw it in the right place'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lesson-solutions.ipynb :: F1-scientific-python — Lesson solutions > Try it: Three
+      numbers at every tick > Try it: Only the tall plants > Try it: Draw it in the right place :: cell 2'
+    heading_path:
+    - F1-scientific-python — Lesson solutions
+    - 'Try it: Three numbers at every tick'
+    - 'Try it: Only the tall plants'
+    - 'Try it: Draw it in the right place'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F1-scientific-python
+  declared_concept_ids:
+  - aggregation-axis
+  - array-indexing-slicing
+  - broadcasting
+  - elementwise-ops
+  - matplotlib-basics
+  - numpy-arrays
+  - random-seeding
+  - seaborn-programming
+  - vectorization
+  declared_problem_ids: []
+  api_tokens:
+  - by_tick.astype
+  - hits.append
+  - mia_rng.integers
+  - np.array
+  - np.array_equal
+  - np.minimum
+  - np.random.default_rng
+  - omar_rng.integers
+  - plt.figure
+  - plt.legend
+  - plt.plot
+  - plt.scatter
+  - plt.subplots
+  - plt.title
+  - plt.xlabel
+  - plt.ylabel
+  - rain_mm.argmax
+  - rain_mm.max
+  - rain_mm.sum
+  - skipped.sum
+  - sns.histplot
 - path: units/01-F1-scientific-python/lesson.ipynb
   kind: notebook
   semantic_sha256: 40ae841f4af164c904897ead8791696f076a08d3cc7d5d4c4606be8eff9ed768
@@ -2513,7 +2697,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb
   kind: notebook
-  semantic_sha256: 31f336245493d49bb51ad1354157454b38ebeb704caf5d8a156031cf1da5d0ff
+  semantic_sha256: 3d0357047a72b7e7aeadcb5069201e1f992b0ed1e91879e3f58f0e545610fe41
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
       and Indexing :: cell 1'
@@ -2634,6 +2818,22 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
+      and Indexing > 4. shape, ndim, size, reshape > Checkpoint 4 > Try it: Three numbers at every tick :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 01: Arrays and Indexing'
+    - 4. shape, ndim, size, reshape
+    - Checkpoint 4
+    - 'Try it: Three numbers at every tick'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
+      and Indexing > 4. shape, ndim, size, reshape > Checkpoint 4 > Try it: Three numbers at every tick :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 01: Arrays and Indexing'
+    - 4. shape, ndim, size, reshape
+    - Checkpoint 4
+    - 'Try it: Three numbers at every tick'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
       and Indexing > 5. Indexing and slicing basics :: cell 1'
     heading_path:
     - 'F1-scientific-python — Session 01: Arrays and Indexing'
@@ -2702,6 +2902,22 @@ notebooks:
     - 7. Integer-array indexing
     - Checkpoint 7
     cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
+      and Indexing > 7. Integer-array indexing > Checkpoint 7 > Try it: Only the tall plants :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 01: Arrays and Indexing'
+    - 7. Integer-array indexing
+    - Checkpoint 7
+    - 'Try it: Only the tall plants'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
+      and Indexing > 7. Integer-array indexing > Checkpoint 7 > Try it: Only the tall plants :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 01: Arrays and Indexing'
+    - 7. Integer-array indexing
+    - Checkpoint 7
+    - 'Try it: Only the tall plants'
+    cell_ordinal: 2
   - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
       and Indexing > 8. Common Pitfalls I :: cell 1'
     heading_path:
@@ -2914,7 +3130,7 @@ notebooks:
   - time.perf_counter
 - path: units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb
   kind: notebook
-  semantic_sha256: 3d16db0df83650df8072f260406e5ddc76550e47af4b3d37e16898b92aa8db6d
+  semantic_sha256: 1a70ffe84747eaedccea8c16fb8d8a180dd1a3835c2f9ab5e32d4597d8a5a99d
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
       02: Broadcasting, Vectorization, and Axis Aggregations :: cell 1'
@@ -2980,6 +3196,24 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 2. The elementwise toolkit: np.where and np.maximum > Checkpoint
+      2 > Try it: The better of two runs :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - '2. The elementwise toolkit: np.where and np.maximum'
+    - Checkpoint 2
+    - 'Try it: The better of two runs'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 2. The elementwise toolkit: np.where and np.maximum > Checkpoint
+      2 > Try it: The better of two runs :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - '2. The elementwise toolkit: np.where and np.maximum'
+    - Checkpoint 2
+    - 'Try it: The better of two runs'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
       02: Broadcasting, Vectorization, and Axis Aggregations > 3. Broadcasting: the shape-compatibility rules :: cell 1'
     heading_path:
     - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
@@ -3030,6 +3264,24 @@ notebooks:
     - 4. Building grids with size-1 axes
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 4. Building grids with size-1 axes > Checkpoint 4 > Try it:
+      Two corrections for one table :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - 4. Building grids with size-1 axes
+    - Checkpoint 4
+    - 'Try it: Two corrections for one table'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 4. Building grids with size-1 axes > Checkpoint 4 > Try it:
+      Two corrections for one table :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - 4. Building grids with size-1 axes
+    - Checkpoint 4
+    - 'Try it: Two corrections for one table'
+    cell_ordinal: 2
   - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
       02: Broadcasting, Vectorization, and Axis Aggregations > 5. Vectorization: replacing loops with array operations ::
       cell 1'
@@ -3103,6 +3355,24 @@ notebooks:
     - Checkpoint 6
     cell_ordinal: 1
   - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 6. Worked exam-style example: a constrained coding task > Checkpoint
+      6 > Try it: A shop loop without the loop :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - '6. Worked exam-style example: a constrained coding task'
+    - Checkpoint 6
+    - 'Try it: A shop loop without the loop'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 6. Worked exam-style example: a constrained coding task > Checkpoint
+      6 > Try it: A shop loop without the loop :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - '6. Worked exam-style example: a constrained coding task'
+    - Checkpoint 6
+    - 'Try it: A shop loop without the loop'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
       02: Broadcasting, Vectorization, and Axis Aggregations > 7. Aggregations along an axis :: cell 1'
     heading_path:
     - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
@@ -3153,6 +3423,24 @@ notebooks:
     - 8. keepdims and the row/column recipes
     - Checkpoint 8
     cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 8. keepdims and the row/column recipes > Checkpoint 8 > Try
+      it: Rain by city and by month :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - 8. keepdims and the row/column recipes
+    - Checkpoint 8
+    - 'Try it: Rain by city and by month'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
+      02: Broadcasting, Vectorization, and Axis Aggregations > 8. keepdims and the row/column recipes > Checkpoint 8 > Try
+      it: Rain by city and by month :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 02: Broadcasting, Vectorization, and Axis Aggregations'
+    - 8. keepdims and the row/column recipes
+    - Checkpoint 8
+    - 'Try it: Rain by city and by month'
+    cell_ordinal: 2
   - anchor: 'units/01-F1-scientific-python/lessons/02-broadcasting-and-vectorization.ipynb :: F1-scientific-python — Session
       02: Broadcasting, Vectorization, and Axis Aggregations > 9. Common Pitfalls II :: cell 1'
     heading_path:
@@ -3357,7 +3645,7 @@ notebooks:
   - wrong.mean
 - path: units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb
   kind: notebook
-  semantic_sha256: e81a7a5913aaa11d34e8b4183274444d9860303f2e166180d15486cd0bdcb430
+  semantic_sha256: 1db0ab1343e6d1866fe861f605b5865f1ba29c2a60a822c8913de90cbc94fded
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
       Random Numbers and Plotting :: cell 1'
@@ -3427,6 +3715,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
+      Random Numbers and Plotting > 3. A seeded experiment, end to end > Checkpoint 3 > Try it: The second batch of dice ::
+      cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 03: Random Numbers and Plotting'
+    - 3. A seeded experiment, end to end
+    - Checkpoint 3
+    - 'Try it: The second batch of dice'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
+      Random Numbers and Plotting > 3. A seeded experiment, end to end > Checkpoint 3 > Try it: The second batch of dice ::
+      cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 03: Random Numbers and Plotting'
+    - 3. A seeded experiment, end to end
+    - Checkpoint 3
+    - 'Try it: The second batch of dice'
+    cell_ordinal: 2
+  - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
       Random Numbers and Plotting > 4. Line plots :: cell 1'
     heading_path:
     - 'F1-scientific-python — Session 03: Random Numbers and Plotting'
@@ -3490,6 +3796,24 @@ notebooks:
     - 7. The figure-quality checklist
     - Checkpoint 7
     cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
+      Random Numbers and Plotting > 7. The figure-quality checklist > Checkpoint 7 > Try it: A forecast and the real thing
+      :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 03: Random Numbers and Plotting'
+    - 7. The figure-quality checklist
+    - Checkpoint 7
+    - 'Try it: A forecast and the real thing'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
+      Random Numbers and Plotting > 7. The figure-quality checklist > Checkpoint 7 > Try it: A forecast and the real thing
+      :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 03: Random Numbers and Plotting'
+    - 7. The figure-quality checklist
+    - Checkpoint 7
+    - 'Try it: A forecast and the real thing'
+    cell_ordinal: 2
   - anchor: 'units/01-F1-scientific-python/lessons/03-randomness-and-plotting.ipynb :: F1-scientific-python — Session 03:
       Random Numbers and Plotting > 8. Exam Connections :: cell 1'
     heading_path:
@@ -3686,7 +4010,7 @@ notebooks:
   - rng_c.random
 - path: units/01-F1-scientific-python/lessons/04-seaborn-with-arrays.ipynb
   kind: notebook
-  semantic_sha256: 99b35917db28129389d600278e8834a64253d363e1162dd68665bb4e40390b93
+  semantic_sha256: f4786fe5ba48b13ea36429f91ec691a4c65648cc30f2a14840cfe267b944b295
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/04-seaborn-with-arrays.ipynb :: F1-scientific-python — Session 04: Seaborn
       with Arrays :: cell 1'
@@ -3724,6 +4048,22 @@ notebooks:
     - 2. Histograms with fixed bins
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/04-seaborn-with-arrays.ipynb :: F1-scientific-python — Session 04: Seaborn
+      with Arrays > 2. Histograms with fixed bins > Checkpoint 2 > Try it: Draw it in the right place :: cell 1'
+    heading_path:
+    - 'F1-scientific-python — Session 04: Seaborn with Arrays'
+    - 2. Histograms with fixed bins
+    - Checkpoint 2
+    - 'Try it: Draw it in the right place'
+    cell_ordinal: 1
+  - anchor: 'units/01-F1-scientific-python/lessons/04-seaborn-with-arrays.ipynb :: F1-scientific-python — Session 04: Seaborn
+      with Arrays > 2. Histograms with fixed bins > Checkpoint 2 > Try it: Draw it in the right place :: cell 2'
+    heading_path:
+    - 'F1-scientific-python — Session 04: Seaborn with Arrays'
+    - 2. Histograms with fixed bins
+    - Checkpoint 2
+    - 'Try it: Draw it in the right place'
+    cell_ordinal: 2
   - anchor: 'units/01-F1-scientific-python/lessons/04-seaborn-with-arrays.ipynb :: F1-scientific-python — Session 04: Seaborn
       with Arrays > 3. Scatter plots, labels, and visual semantics :: cell 1'
     heading_path:
@@ -4069,7 +4409,7 @@ notebooks:
   - warm_mask.sum
 - path: units/01-F1-scientific-python/practice/p02.ipynb
   kind: notebook
-  semantic_sha256: 7bcc71c79b90854d535498cff9f624baafbac9832dca04193153a339a0d1834c
+  semantic_sha256: 6863a46a8c2b7e99459c913ebe3becd7380c600c35fe8d0c23403d4060dbf030
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p02.ipynb :: F1-scientific-python — Practice p02 :: cell 1'
     heading_path:
@@ -4254,7 +4594,7 @@ notebooks:
   - sale.round
 - path: units/01-F1-scientific-python/practice/p03.ipynb
   kind: notebook
-  semantic_sha256: 7dbc3c5cbd0620d93a0b23dea3f224203b18b4d2435d5b5e30766c36e45dce07
+  semantic_sha256: 0f27f27b795f55e516bc7865d425ae915708dff825c9e643eab4b69c26800704
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p03.ipynb :: F1-scientific-python — Practice p03 :: cell 1'
     heading_path:
@@ -4406,7 +4746,7 @@ notebooks:
   - np.zeros
 - path: units/01-F1-scientific-python/practice/p04.ipynb
   kind: notebook
-  semantic_sha256: 2cad6df40e885e8b7567eca4c5da2ecfdebf444413778f649c444cc11e5d46ce
+  semantic_sha256: 405bb18b9abd26999a91570932f9942bae29f5b968465aefa8e48ae9e7e27b7b
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p04.ipynb :: F1-scientific-python — Practice p04 :: cell 1'
     heading_path:
@@ -4571,7 +4911,7 @@ notebooks:
   - student_total.argmax
 - path: units/01-F1-scientific-python/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: 143a47ae1858828b81ff3e625a9bacd59ab9bd294ebe6165fd0106527d72f2ef
+  semantic_sha256: 58d47f2bded37fe6c862c9bfe92bd177b5b5deab4d81e2409b3b0e10e3d71c50
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p05.ipynb :: F1-scientific-python — Practice p05 :: cell 1'
     heading_path:
@@ -4630,7 +4970,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/practice/p05_solution.ipynb
   kind: notebook
-  semantic_sha256: 9c8444dd16160781918e2d8a29a9a97e18a6824fad25d4cb79ceecf1447d7ac0
+  semantic_sha256: bf2debe2ebf7b6336d2497a5b79cf63a4ef16ba2a0430571e544930fa81e044b
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p05_solution.ipynb :: F1-scientific-python — Practice p05 — Solution ::
       cell 1'
@@ -5107,7 +5447,7 @@ notebooks:
   - row_top_loop.append
 - path: units/01-F1-scientific-python/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: fda9fadb77c602730c966e91b9a1c3369b13f8a81fc19b10746617fe6563e87e
+  semantic_sha256: 9fa0a24ee6a5389224018a977fae4d855cc2eacacfebc827d40a71b17da92b77
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p08.ipynb :: F1-scientific-python — Practice p08 :: cell 1'
     heading_path:
@@ -5143,7 +5483,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/practice/p08_solution.ipynb
   kind: notebook
-  semantic_sha256: 452418b9b4a985314e6d924219a8d6a89dd2cc517d5ed741d3be1d73f5055366
+  semantic_sha256: 509a6f0a1cb5e3093eece8640b7ecf3edc93723a3c95549f1f4c3ff19d18c671
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p08_solution.ipynb :: F1-scientific-python — Practice p08 — Solution ::
       cell 1'
@@ -5432,7 +5772,7 @@ notebooks:
   - shares.sum
 - path: units/01-F1-scientific-python/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: adb4400008c6c11f7cd450e154cd86ab979843c910dc865f8c145253a87d4303
+  semantic_sha256: 615d7de8e417ef53001ab4bfd0158abb7c11ab5dbb2bdd53c62608de2713d3d7
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p11.ipynb :: F1-scientific-python — Practice p11 :: cell 1'
     heading_path:
@@ -5477,7 +5817,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/practice/p11_solution.ipynb
   kind: notebook
-  semantic_sha256: 52de6a21b3b65fbb7b3d67f2080af5726b85dd73e82caeefb9f35d5cd3af8256
+  semantic_sha256: 178bb771f4787ff1d1877394b12442374948481416bfc3fd7bf2d8541ddf5497
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p11_solution.ipynb :: F1-scientific-python — Practice p11 — Solution ::
       cell 1'
@@ -5560,9 +5900,11 @@ notebooks:
   - np.all
   - np.arange
   - np.array_equal
-  - np.bincount
+  - np.diff
+  - np.histogram
   - np.isclose
   - np.random.default_rng
+  - np.unique
   - per_die_mean.round
   - plt.figure
   - plt.hist
@@ -5733,7 +6075,7 @@ notebooks:
   - rng_again.integers
 - path: units/01-F1-scientific-python/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: e585cc2e190c0c300958d8c05e9473f6a24c153f4eefb846fe61d57c0d0b1f6b
+  semantic_sha256: d30132ac7fc19c43bb684129c28d7b52559c99e786076b94b21a62fc9bdf1ea0
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p13.ipynb :: F1-scientific-python — Practice p13 :: cell 1'
     heading_path:
@@ -5785,7 +6127,7 @@ notebooks:
   - rng.random
 - path: units/01-F1-scientific-python/practice/p13_solution.ipynb
   kind: notebook
-  semantic_sha256: ddc2f1813782dec8de8c169a870eff39f6ebbd129f676897b54b80e40bcdf791
+  semantic_sha256: d28e5792702e407fb315348ce33569b8b83df7e14c5ad93bd3b45dd4a409c52f
   anchors:
   - anchor: 'units/01-F1-scientific-python/practice/p13_solution.ipynb :: F1-scientific-python — Practice p13 — Solution ::
       cell 1'
@@ -18470,7 +18812,7 @@ notebooks:
   - rng.permutation
 - path: units/06-C1-ml-fundamentals/practice/p03.ipynb
   kind: notebook
-  semantic_sha256: 300b15cce59677d6490fc6d2470eea43aa0de4fe5ba3a65e94c0d06902c92023
+  semantic_sha256: 38c7f2d966d1af193d91d8fb11d3c8ab1acec53770c5a345dfa7eef050d2f7d9
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p03.ipynb :: C1-ml-fundamentals — Practice p03 :: cell 1'
     heading_path:
@@ -18516,7 +18858,7 @@ notebooks:
   - np.zeros
 - path: units/06-C1-ml-fundamentals/practice/p03_solution.ipynb
   kind: notebook
-  semantic_sha256: 327c674147aa04b2cd9da93e3ea190ab4949398af0b6b28b560e6273960703f6
+  semantic_sha256: a456d761e274994ae8ad24a1c2ea9a380fb3ed465ef172f768c90735c0700ad9
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p03_solution.ipynb :: C1-ml-fundamentals — Practice p03 — Solution :: cell
       1'
@@ -19517,7 +19859,7 @@ notebooks:
   - np.zeros
 - path: units/06-C1-ml-fundamentals/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: fb66bf153c6ebcfd1e2ad03701244987bc2d827719e08ea9620d3a6dab3b7ddb
+  semantic_sha256: 9d772e19afd93c0fd2c7c57df2fb10915aad620751db7728c06b1e530746ef36
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p14.ipynb :: C1-ml-fundamentals — Practice p14 :: cell 1'
     heading_path:
@@ -19571,7 +19913,7 @@ notebooks:
   - np.zeros
 - path: units/06-C1-ml-fundamentals/practice/p14_solution.ipynb
   kind: notebook
-  semantic_sha256: fe7f8409f6476c6eb2c3447a597c0982387eca16f19030e4098246e7cc0a59b0
+  semantic_sha256: 4e4f0021d939c21d53e1bdd366a8d6eb94d0f3fa58e67ac2915df349356f0aa5
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p14_solution.ipynb :: C1-ml-fundamentals — Practice p14 — Solution :: cell
       1'
@@ -20132,7 +20474,7 @@ notebooks:
   - table.get
 - path: units/06-C1-ml-fundamentals/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 4d8989dfc9197110d92d2a13da28555ec675a0c967f77b745717aef6fc06dc3e
+  semantic_sha256: ad4367f9a3836503d41a31eaa23377b01ceed492ca63f94942ca02eae4a80146
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p20.ipynb :: C1-ml-fundamentals — Practice p20 :: cell 1'
     heading_path:
@@ -20183,7 +20525,7 @@ notebooks:
   - np.zeros
 - path: units/06-C1-ml-fundamentals/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: 15934ac27f2283e81b9f5615135bcacbd248881cbfcc147a04c3aa75e3eee57f
+  semantic_sha256: 8bbd123dc693f7f0b0b55e73ead3842e495ee71ae211f178c97a694249912c36
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/practice/p20_solution.ipynb :: C1-ml-fundamentals — Practice p20 — Solution :: cell
       1'
@@ -25165,6 +25507,162 @@ notebooks:
   - stochastic-gd
   declared_problem_ids: []
   api_tokens: []
+- path: units/09-C4-classical-ml-practice/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: fb016fdf82134aa1abce50579ce1ba0679671ae831d9dfa0663bdbc3fae87c11
+  anchors:
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions :: cell
+      1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table :: cell 1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table :: cell 2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file :: cell 1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file :: cell 2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: A robot that cannot cut corners :: cell
+      1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: A robot that cannot cut corners'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: A robot that cannot cut corners :: cell
+      2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: A robot that cannot cut corners'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: Back to real units :: cell 1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: Back to real units'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: Back to real units :: cell 2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: Back to real units'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: A recipe for a table with a broken reading
+      :: cell 1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: A recipe for a table with a broken reading'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: A recipe for a table with a broken reading
+      :: cell 2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: A recipe for a table with a broken reading'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: Is the third sensor worth its price? ::
+      cell 1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: Is the third sensor worth its price?'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: Is the third sensor worth its price? ::
+      cell 2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: Is the third sensor worth its price?'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: Keep one column :: cell 1'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: Keep one column'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lesson-solutions.ipynb :: C4-classical-ml-practice — Lesson solutions > Try
+      it: From tree notes to a table > Try it: Three trips through a file > Try it: Keep one column :: cell 2'
+    heading_path:
+    - C4-classical-ml-practice — Lesson solutions
+    - 'Try it: From tree notes to a table'
+    - 'Try it: Three trips through a file'
+    - 'Try it: Keep one column'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C4-classical-ml-practice
+  declared_concept_ids:
+  - cross-validation
+  - csv-data-loading
+  - feature-scaling
+  - knn
+  - pandas-basics
+  - sklearn-pipelines
+  - tabular-feature-engineering
+  declared_problem_ids: []
+  api_tokens:
+  - col_scores.argmax
+  - drives.argmin
+  - io.StringIO
+  - kiln_train.mean
+  - kiln_train.std
+  - np.abs
+  - np.arange
+  - np.array
+  - np.column_stack
+  - np.random.default_rng
+  - other_pipe.predict
+  - part_rng.normal
+  - pd.DataFrame
+  - pd.read_csv
+  - pump_model.fit
+  - pump_model.predict
+  - sklearn.model_selection.cross_val_score
+  - sklearn.neighbors.KNeighborsClassifier
+  - sklearn.pipeline.Pipeline
+  - sklearn.preprocessing.RobustScaler
+  - sklearn.preprocessing.StandardScaler
+  - table.to_csv
+  - train_rows.std
 - path: units/09-C4-classical-ml-practice/lesson.ipynb
   kind: notebook
   semantic_sha256: 3ac94f387fd057815a02257ecd0717680d12dba05a17adafc72e3261233920f2
@@ -25201,7 +25699,7 @@ notebooks:
   api_tokens: []
 - path: units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb
   kind: notebook
-  semantic_sha256: 7f719f4979c5b7570e9e06752cc527d21583a7a5ee9c5a0648e1e7178bca5edd
+  semantic_sha256: 02673688fb99cc162ba576cea962dfd7d667721c1afaa56b6c53f1cec16197fb
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
       1: Pandas and Data Loading :: cell 1'
@@ -25233,6 +25731,22 @@ notebooks:
     - Checkpoint 1
     cell_ordinal: 1
   - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
+      1: Pandas and Data Loading > 1. From Arrays to Tables > Checkpoint 1 > Try it: From tree notes to a table :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 1: Pandas and Data Loading'
+    - 1. From Arrays to Tables
+    - Checkpoint 1
+    - 'Try it: From tree notes to a table'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
+      1: Pandas and Data Loading > 1. From Arrays to Tables > Checkpoint 1 > Try it: From tree notes to a table :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 1: Pandas and Data Loading'
+    - 1. From Arrays to Tables
+    - Checkpoint 1
+    - 'Try it: From tree notes to a table'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
       1: Pandas and Data Loading > 2. The CSV Round Trip :: cell 1'
     heading_path:
     - 'C4-classical-ml-practice — Session 1: Pandas and Data Loading'
@@ -25257,6 +25771,22 @@ notebooks:
     - 2. The CSV Round Trip
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
+      1: Pandas and Data Loading > 2. The CSV Round Trip > Checkpoint 2 > Try it: Three trips through a file :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 1: Pandas and Data Loading'
+    - 2. The CSV Round Trip
+    - Checkpoint 2
+    - 'Try it: Three trips through a file'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
+      1: Pandas and Data Loading > 2. The CSV Round Trip > Checkpoint 2 > Try it: Three trips through a file :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 1: Pandas and Data Loading'
+    - 2. The CSV Round Trip
+    - Checkpoint 2
+    - 'Try it: Three trips through a file'
+    cell_ordinal: 2
   - anchor: 'units/09-C4-classical-ml-practice/lessons/01-pandas-and-data-loading.ipynb :: C4-classical-ml-practice — Session
       1: Pandas and Data Loading > 3. Picking Columns :: cell 1'
     heading_path:
@@ -25457,7 +25987,7 @@ notebooks:
   - tempfile.mkdtemp
 - path: units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb
   kind: notebook
-  semantic_sha256: c2346030f7750f162a320c1755b7c72cd141ed7e7ae7827395d5ca20f5917e5c
+  semantic_sha256: db806e527c4f123a7925543bb88f8d5b9e2dbcc24b3b18ed78937065b692a3d1
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
       Neighbors and Feature Scaling :: cell 1'
@@ -25527,6 +26057,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
+      Neighbors and Feature Scaling > 3. kNN From First Principles > Checkpoint 3 > Try it: A robot that cannot cut corners
+      :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 2: k-Nearest Neighbors and Feature Scaling'
+    - 3. kNN From First Principles
+    - Checkpoint 3
+    - 'Try it: A robot that cannot cut corners'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
+      Neighbors and Feature Scaling > 3. kNN From First Principles > Checkpoint 3 > Try it: A robot that cannot cut corners
+      :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 2: k-Nearest Neighbors and Feature Scaling'
+    - 3. kNN From First Principles
+    - Checkpoint 3
+    - 'Try it: A robot that cannot cut corners'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
       Neighbors and Feature Scaling > 4. The Knob k: Memorizing versus Smoothing :: cell 1'
     heading_path:
     - 'C4-classical-ml-practice — Session 2: k-Nearest Neighbors and Feature Scaling'
@@ -25589,6 +26137,24 @@ notebooks:
     - '6. Standardization: F5''s Variance at Work'
     - Checkpoint 6
     cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
+      Neighbors and Feature Scaling > 6. Standardization: F5''s Variance at Work > Checkpoint 6 > Try it: Back to real units
+      :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 2: k-Nearest Neighbors and Feature Scaling'
+    - '6. Standardization: F5''s Variance at Work'
+    - Checkpoint 6
+    - 'Try it: Back to real units'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
+      Neighbors and Feature Scaling > 6. Standardization: F5''s Variance at Work > Checkpoint 6 > Try it: Back to real units
+      :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 2: k-Nearest Neighbors and Feature Scaling'
+    - '6. Standardization: F5''s Variance at Work'
+    - Checkpoint 6
+    - 'Try it: Back to real units'
+    cell_ordinal: 2
   - anchor: 'units/09-C4-classical-ml-practice/lessons/02-knn-and-scaling.ipynb :: C4-classical-ml-practice — Session 2: k-Nearest
       Neighbors and Feature Scaling > 7. Enter sklearn — a Wrapper You Can Verify :: cell 1'
     heading_path:
@@ -25749,7 +26315,7 @@ notebooks:
   - votes.mean
 - path: units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb
   kind: notebook
-  semantic_sha256: 1864de925cf0da65676f0c5550ca7ced1683cc63ff87c6b385a4a6b3aa3fa423
+  semantic_sha256: 8ec3f58307cc7dd5ca305b6bb3e64a1fdf647f4bc1494664831723080ed57c6a
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
       3: Pipelines and Honest Validation :: cell 1'
@@ -25819,6 +26385,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
+      3: Pipelines and Honest Validation > 3. Pipelines: the Whole Recipe as One Object > Checkpoint 3 > Try it: A recipe
+      for a table with a broken reading :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
+    - '3. Pipelines: the Whole Recipe as One Object'
+    - Checkpoint 3
+    - 'Try it: A recipe for a table with a broken reading'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
+      3: Pipelines and Honest Validation > 3. Pipelines: the Whole Recipe as One Object > Checkpoint 3 > Try it: A recipe
+      for a table with a broken reading :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
+    - '3. Pipelines: the Whole Recipe as One Object'
+    - Checkpoint 3
+    - 'Try it: A recipe for a table with a broken reading'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
       3: Pipelines and Honest Validation > 4. Cross-Validation: Averaging Away Split Luck :: cell 1'
     heading_path:
     - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
@@ -25849,6 +26433,24 @@ notebooks:
     - '4. Cross-Validation: Averaging Away Split Luck'
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
+      3: Pipelines and Honest Validation > 4. Cross-Validation: Averaging Away Split Luck > Checkpoint 4 > Try it: Is the
+      third sensor worth its price? :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
+    - '4. Cross-Validation: Averaging Away Split Luck'
+    - Checkpoint 4
+    - 'Try it: Is the third sensor worth its price?'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
+      3: Pipelines and Honest Validation > 4. Cross-Validation: Averaging Away Split Luck > Checkpoint 4 > Try it: Is the
+      third sensor worth its price? :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
+    - '4. Cross-Validation: Averaging Away Split Luck'
+    - Checkpoint 4
+    - 'Try it: Is the third sensor worth its price?'
+    cell_ordinal: 2
   - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
       3: Pipelines and Honest Validation > 5. Worked Exam-Style Example: Choosing k Honestly :: cell 1'
     heading_path:
@@ -25951,6 +26553,24 @@ notebooks:
     - Checkpoint 8
     cell_ordinal: 1
   - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
+      3: Pipelines and Honest Validation > 8. Tabular Feature Engineering: Build It into the Recipe > Checkpoint 8 > Try it:
+      Keep one column :: cell 1'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
+    - '8. Tabular Feature Engineering: Build It into the Recipe'
+    - Checkpoint 8
+    - 'Try it: Keep one column'
+    cell_ordinal: 1
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
+      3: Pipelines and Honest Validation > 8. Tabular Feature Engineering: Build It into the Recipe > Checkpoint 8 > Try it:
+      Keep one column :: cell 2'
+    heading_path:
+    - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
+    - '8. Tabular Feature Engineering: Build It into the Recipe'
+    - Checkpoint 8
+    - 'Try it: Keep one column'
+    cell_ordinal: 2
+  - anchor: 'units/09-C4-classical-ml-practice/lessons/03-pipelines-and-validation.ipynb :: C4-classical-ml-practice — Session
       3: Pipelines and Honest Validation > Exam Connections :: cell 1'
     heading_path:
     - 'C4-classical-ml-practice — Session 3: Pipelines and Honest Validation'
@@ -26008,6 +26628,7 @@ notebooks:
   - np.unique
   - np.vstack
   - p.score
+  - part_rng.normal
   - pipe.fit
   - pipe.predict
   - pipe.score
@@ -26260,7 +26881,7 @@ notebooks:
   - np.mean
 - path: units/09-C4-classical-ml-practice/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: c7a47239f37399bb2335b62b22b033871a494755b9c892f56b9b163ba801be72
+  semantic_sha256: d97c812d4d6b5c406c1ddc66eff03f4eadd3ff27975bef9fe805513b1957da3c
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p05.ipynb :: C4-classical-ml-practice — Practice p05 :: cell 1'
     heading_path:
@@ -26323,7 +26944,7 @@ notebooks:
   - pd.read_csv
 - path: units/09-C4-classical-ml-practice/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 7bf85d146efed0901f60878dff1339e97ea4e4c7913f686013f012b0eb8b4a18
+  semantic_sha256: b9bb4adb53430c4ba283cf46f2f279fa5ea6148b46f1d309c218a2ab671eed5c
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p06.ipynb :: C4-classical-ml-practice — Practice p06 :: cell 1'
     heading_path:
@@ -26342,7 +26963,7 @@ notebooks:
   api_tokens: []
 - path: units/09-C4-classical-ml-practice/practice/p06_solution.ipynb
   kind: notebook
-  semantic_sha256: 830400b28a5f7bcaba09ddc246f0e1aaded87142817eded40fad14a0a711fedb
+  semantic_sha256: 5e498a0d1038a618380f11fae2deb6b1630810a664c8331d80ad2d17a9df550e
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p06_solution.ipynb :: C4-classical-ml-practice — Practice p06 — Solution
       :: cell 1'
@@ -26383,7 +27004,7 @@ notebooks:
   - pd.read_csv
 - path: units/09-C4-classical-ml-practice/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 60a92873db3f57b64774f16f81d8b0d963601fc699e9d4075054f9d42629dc86
+  semantic_sha256: a324f49b85914ee7b3b8b9f749a7c92651d3d1d9d14f224910d55b676e42c740
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p07.ipynb :: C4-classical-ml-practice — Practice p07 :: cell 1'
     heading_path:
@@ -26414,7 +27035,7 @@ notebooks:
   - rng.normal
 - path: units/09-C4-classical-ml-practice/practice/p07_solution.ipynb
   kind: notebook
-  semantic_sha256: 1e785c7812efcbc4fd2a8e887a601330999b2e02b0bdc852dd6324e6f4982b81
+  semantic_sha256: 7b086c8e3f449cd50b80ba22bc740b679194909146c2ac1b356969152aabbfa7
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p07_solution.ipynb :: C4-classical-ml-practice — Practice p07 — Solution
       :: cell 1'
@@ -26465,7 +27086,7 @@ notebooks:
   - rng.normal
 - path: units/09-C4-classical-ml-practice/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 4da1871dc073fbbd1ef5ad26266cdeeb00264425acb9213dde5fb230e37f8355
+  semantic_sha256: e7e9e4c6828e7463175f19451d0fba74e2b88c1e78c389071caf71de6c11574a
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p08.ipynb :: C4-classical-ml-practice — Practice p08 :: cell 1'
     heading_path:
@@ -26535,7 +27156,7 @@ notebooks:
   - rng.normal
 - path: units/09-C4-classical-ml-practice/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: f207f7570280bb242d6829df51325374f06c7896f942265cc569e586904195fb
+  semantic_sha256: 5bf9bee1b7a773c79eb869cd1e1acb2678bde28e890decdd80f1120775800ca2
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p09.ipynb :: C4-classical-ml-practice — Practice p09 :: cell 1'
     heading_path:
@@ -26676,7 +27297,7 @@ notebooks:
   - sklearn.neighbors.KNeighborsClassifier
 - path: units/09-C4-classical-ml-practice/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: 06cf840309cca74cab66c898a33ee0cda7b99f923bd551724cd441f0cda1ef81
+  semantic_sha256: 7ad0a47b27dadbc6a32122119d62f5c4f3cd865c95500717dbcd51365e43e015
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p11.ipynb :: C4-classical-ml-practice — Practice p11 :: cell 1'
     heading_path:
@@ -26907,7 +27528,7 @@ notebooks:
   - unequal_sizes.sum
 - path: units/09-C4-classical-ml-practice/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: a2f6605bebd639d3088e1b110eaa25decf6bd35b249441936b3beb9ae34c7fac
+  semantic_sha256: f10555e91535ee5317da9f47d549966d4f3565e06a52aaef57cac31209a2a8ab
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p14.ipynb :: C4-classical-ml-practice — Practice p14 :: cell 1'
     heading_path:
@@ -26996,7 +27617,7 @@ notebooks:
   - scaled_votes.append
 - path: units/09-C4-classical-ml-practice/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: d6304a1963389cdaf292754c600870f17974a8ded1d0e758156337632663be5f
+  semantic_sha256: 387378ec01854f26d4d1d100a3f15e0efaa093350ef69197f54aa4f4461ddfac
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p15.ipynb :: C4-classical-ml-practice — Practice p15 :: cell 1'
     heading_path:
@@ -27078,7 +27699,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/09-C4-classical-ml-practice/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: c66f8696abac1a932e32dd1219053568855d5a0de10c3e1b6d6fde834c6bffa3
+  semantic_sha256: 69d8e019c1f09f3b628593be4ec47a3721aa4a3375de790834dcaa8eae6d4061
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p16.ipynb :: C4-classical-ml-practice — Practice p16 :: cell 1'
     heading_path:
@@ -27100,10 +27721,11 @@ notebooks:
   declared_problem_ids:
   - C4-p16
   api_tokens:
+  - np.arange
   - pd.read_csv
 - path: units/09-C4-classical-ml-practice/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: 412e885cd902f244723f761dc3cf1b9a521963ae90c8417c137f44b40307d2f4
+  semantic_sha256: ea0b3811d93a3899d4226955be711f369ab5bd60da7da9e8cc5d66f3e08dcdbc
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p16_solution.ipynb :: C4-classical-ml-practice — Practice p16 — Solution
       :: cell 1'
@@ -27143,6 +27765,7 @@ notebooks:
   - X_rest.mean
   - X_rest.std
   - np.allclose
+  - np.arange
   - np.argmax
   - np.argsort
   - np.array
@@ -27221,7 +27844,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/09-C4-classical-ml-practice/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: dcd766bcc6d74b6c2006c747d4a5bc1996116f1a86b92aa037306f5ea261b382
+  semantic_sha256: 2ad1fc282a1527e3035ce4fb56bbfe3682b08abd73d7d976cb5f29adc450fa18
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p18.ipynb :: C4-classical-ml-practice — Practice p18 :: cell 1'
     heading_path:
@@ -27383,7 +28006,7 @@ notebooks:
   - test_results.append
 - path: units/09-C4-classical-ml-practice/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 95012a2b61986dbf6462c3e6a8a746c3e1d5a5c104be8bbbb0ccf03c8b7218ed
+  semantic_sha256: 2f701f286f3322343e25e3f888dfdf10218b1f35f74fdfe202d693b9990dba39
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p20.ipynb :: C4-classical-ml-practice — Practice p20 :: cell 1'
     heading_path:
@@ -27403,7 +28026,7 @@ notebooks:
   api_tokens: []
 - path: units/09-C4-classical-ml-practice/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: 592de01efd3d8b6cf1bc51fdbef6c850c4780711430f227faf63902cb6cc4462
+  semantic_sha256: 2aa36b508c7a143ce68c9d01fc16f458042110d26abaadce111e3c1ab64839c2
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p20_solution.ipynb :: C4-classical-ml-practice — Practice p20 — Solution
       :: cell 1'
@@ -33614,7 +34237,7 @@ notebooks:
   - np.array_equal
 - path: units/12-F6-svd-spectral/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 501b5659f7adc01a85b3a56d2515f8a601f8f6e6bcfd1f7fcec1423960b566ae
+  semantic_sha256: 5f1e50299d8f3ef0bb19fa99c48ca56a0e7eeab9abd66b97308b45d29d1a663d
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p07.ipynb :: F6-svd-spectral — Practice p07 :: cell 1'
     heading_path:
@@ -33634,7 +34257,7 @@ notebooks:
   - np.array
 - path: units/12-F6-svd-spectral/practice/p07_solution.ipynb
   kind: notebook
-  semantic_sha256: b89bd40465863d941b2461c12b8b318c27f139991fe97ef49c60ce4f73328729
+  semantic_sha256: 8925ab84d853e613201066c1ed876dd2d2a956160df47cc91bfc8473632cb025
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p07_solution.ipynb :: F6-svd-spectral — Practice p07 — Solution :: cell 1'
     heading_path:
@@ -33674,7 +34297,7 @@ notebooks:
   - np.linalg.eig
 - path: units/12-F6-svd-spectral/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: ce63cbf263584317c0ba79401c6c9339fe48df9253bf18b04a2239faecd176bd
+  semantic_sha256: 757ab36b2d6261df3c94a10f3c3762cb142b397cfeda02f4d783c41abe13bd2e
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p08.ipynb :: F6-svd-spectral — Practice p08 :: cell 1'
     heading_path:
@@ -34855,7 +35478,7 @@ notebooks:
   - np.array_equal
 - path: units/12-F6-svd-spectral/practice/p25.ipynb
   kind: notebook
-  semantic_sha256: 27eaad05350c39edbbc6da2c57b23e94a372b2f19d58153f3552f3330d082769
+  semantic_sha256: d2beba3568b04d12bdbe69f1816392e50798925cf2021e4f3ace0ed59dfb59aa
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p25.ipynb :: F6-svd-spectral — Practice p25 :: cell 1'
     heading_path:
@@ -35013,6 +35636,156 @@ notebooks:
   - svd
   declared_problem_ids: []
   api_tokens: []
+- path: units/13-C7-pytorch/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: c1e29a26e33a31557b80995ee336654f7f06f99266af8f8d0d2badb36fd6f968
+  anchors:
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Which method runs? :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Which method runs?'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Which method runs? :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Which method runs?'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: A layer with a limit :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: A layer with a limit :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Three modules, one audit :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Three modules, one audit :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: The one input that fires :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: The one input that fires'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: The one input that fires :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: The one input that fires'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Used three times :: cell 1'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Used three times'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lesson-solutions.ipynb :: C7-pytorch — Lesson solutions > Try it: One write, two readers
+      > Try it: The night fare > Try it: Used three times :: cell 2'
+    heading_path:
+    - C7-pytorch — Lesson solutions
+    - 'Try it: One write, two readers'
+    - 'Try it: The night fare'
+    - 'Try it: Used three times'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C7-pytorch
+  declared_concept_ids:
+  - custom-layers
+  - manual-weights
+  - nn-module
+  - parameter-counting
+  - python-inheritance
+  - requires-grad
+  - torch-tensors
+  declared_problem_ids: []
+  api_tokens:
+  - flat.view
+  - late.peek
+  - limiter.parameters
+  - m.parameters
+  - module.parameters
+  - night.total
+  - nn.Parameter
+  - nn.Sequential
+  - p.numel
+  - self.first
+  - self.gate
+  - self.last
+  - self.middle
+  - self.middle1
+  - self.middle2
+  - self.middle3
+  - self.price
+  - self.ride
+  - torch.arange
+  - torch.ones
+  - torch.tensor
+  - torch.zeros
+  - turned.reshape
+  - y.sum
 - path: units/13-C7-pytorch/lesson.ipynb
   kind: notebook
   semantic_sha256: 36880eb8b424c0bb60fa19c1b35438fa53a88461477342b22812381489c68135
@@ -35049,7 +35822,7 @@ notebooks:
   api_tokens: []
 - path: units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb
   kind: notebook
-  semantic_sha256: c992a7d979d78900048717581573ac49630ea5bdebb6fdea19080c33974e4e53
+  semantic_sha256: 85eb3cb413567127a13f4bf32b22ddf289a601a3ad1b6d53d7dbc86c7d50e9b6
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance :: cell 1'
@@ -35200,6 +35973,22 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 4. Seeds and the NumPy Bridge > Checkpoint 4 > Try it: One write, two readers :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 4. Seeds and the NumPy Bridge
+    - Checkpoint 4
+    - 'Try it: One write, two readers'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 4. Seeds and the NumPy Bridge > Checkpoint 4 > Try it: One write, two readers :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 4. Seeds and the NumPy Bridge
+    - Checkpoint 4
+    - 'Try it: One write, two readers'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance > 5. Classes in Ten Minutes (Plain Python) :: cell 1'
     heading_path:
     - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
@@ -35250,6 +36039,22 @@ notebooks:
     - Checkpoint 6
     cell_ordinal: 1
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 6. Inheritance and `super()` > Checkpoint 6 > Try it: The night fare :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 6. Inheritance and `super()`
+    - Checkpoint 6
+    - 'Try it: The night fare'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 6. Inheritance and `super()` > Checkpoint 6 > Try it: The night fare :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 6. Inheritance and `super()`
+    - Checkpoint 6
+    - 'Try it: The night fare'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance > 7. The Payoff: `nn.Module` Is a Base Class :: cell 1'
     heading_path:
     - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
@@ -35280,6 +36085,22 @@ notebooks:
     - '7. The Payoff: `nn.Module` Is a Base Class'
     - Checkpoint 7
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 7. The Payoff: `nn.Module` Is a Base Class > Checkpoint 7 > Try it: Which method runs? :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - '7. The Payoff: `nn.Module` Is a Base Class'
+    - Checkpoint 7
+    - 'Try it: Which method runs?'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 7. The Payoff: `nn.Module` Is a Base Class > Checkpoint 7 > Try it: Which method runs? :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - '7. The Payoff: `nn.Module` Is a Base Class'
+    - Checkpoint 7
+    - 'Try it: Which method runs?'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance > 8. Common Pitfalls I :: cell 1'
     heading_path:
@@ -35360,7 +36181,9 @@ notebooks:
   - np.shares_memory
   - np.zeros
   - self.apply
+  - self.price
   - self.readings.append
+  - self.ride
   - sh.apply
   - sh.label
   - sh.twice
@@ -35379,7 +36202,7 @@ notebooks:
   - x32.item
 - path: units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb
   kind: notebook
-  semantic_sha256: a734ffa0f66779223dd4dd62af3c427b9020880f3a70555763ea18beb7e534e4
+  semantic_sha256: 2ab7c97982a55e3a6387fea65d81069a40c98cf70cc699af7e36ad10c3059729
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers :: cell 1'
@@ -35461,6 +36284,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 3. Registering Numbers: `nn.Parameter` and `DenseLayer` > Checkpoint 3 > Try it: A layer with a limit :: cell
+      1'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - '3. Registering Numbers: `nn.Parameter` and `DenseLayer`'
+    - Checkpoint 3
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 3. Registering Numbers: `nn.Parameter` and `DenseLayer` > Checkpoint 3 > Try it: A layer with a limit :: cell
+      2'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - '3. Registering Numbers: `nn.Parameter` and `DenseLayer`'
+    - Checkpoint 3
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers > 4. The `requires_grad` Flag, Up Close :: cell 1'
     heading_path:
     - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
@@ -35479,6 +36320,22 @@ notebooks:
     - 4. The `requires_grad` Flag, Up Close
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 4. The `requires_grad` Flag, Up Close > Checkpoint 4 > Try it: Three modules, one audit :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 4. The `requires_grad` Flag, Up Close
+    - Checkpoint 4
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 4. The `requires_grad` Flag, Up Close > Checkpoint 4 > Try it: Three modules, one audit :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 4. The `requires_grad` Flag, Up Close
+    - Checkpoint 4
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers > 5. Composing an Inference-Only MLP with Manual Weights :: cell 1'
     heading_path:
@@ -35510,6 +36367,24 @@ notebooks:
     - 5. Composing an Inference-Only MLP with Manual Weights
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 5. Composing an Inference-Only MLP with Manual Weights > Checkpoint 5 > Try it: The one input that fires ::
+      cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 5. Composing an Inference-Only MLP with Manual Weights
+    - Checkpoint 5
+    - 'Try it: The one input that fires'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 5. Composing an Inference-Only MLP with Manual Weights > Checkpoint 5 > Try it: The one input that fires ::
+      cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 5. Composing an Inference-Only MLP with Manual Weights
+    - Checkpoint 5
+    - 'Try it: The one input that fires'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers > 6. `nn.Sequential`: Composition as a One-Liner :: cell 1'
     heading_path:
@@ -35645,7 +36520,7 @@ notebooks:
   - x32.to
 - path: units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb
   kind: notebook
-  semantic_sha256: 210e9142e66e51e71c78a2331418d4eb2d43807b1a55b228b206300e7c089632
+  semantic_sha256: 677bfeaf461e56d91b13645e809f808732e4172741c7bccb88320cfa488e83dc
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
       and Inspection :: cell 1'
@@ -35695,6 +36570,22 @@ notebooks:
     - '2. Counting by Hand: the Layer Formula'
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
+      and Inspection > 2. Counting by Hand: the Layer Formula > Checkpoint 2 > Try it: Used three times :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 3: Parameter Counting and Inspection'
+    - '2. Counting by Hand: the Layer Formula'
+    - Checkpoint 2
+    - 'Try it: Used three times'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
+      and Inspection > 2. Counting by Hand: the Layer Formula > Checkpoint 2 > Try it: Used three times :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 3: Parameter Counting and Inspection'
+    - '2. Counting by Hand: the Layer Formula'
+    - Checkpoint 2
+    - 'Try it: Used three times'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
       and Inspection > 3. Counting in Code: `numel` — and Counting Without It :: cell 1'
     heading_path:
