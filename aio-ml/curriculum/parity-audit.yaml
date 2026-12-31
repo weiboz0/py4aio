@@ -6152,14 +6152,9 @@ units:
     - {what: 'the reorder is done in code, because `np.linalg.eig` promises no order (here the pairs may arrive
         in the right one)', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eigh,
-        np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
-        np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svd, np.linalg.svdvals,
-        np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
-      scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.eig]}
     reviewed: afa4cfe6ce7bbe25
-    review_digest: 15ccbe0b0e3f8c82
+    review_digest: a0ae4cc1162976ca
   - id: F6-p08
     fingerprint: 8bafaa59b0b607ac
     kind: code
@@ -6218,14 +6213,9 @@ units:
     - {what: '`sum_gap` comes from S rebuilt as a sum of outer products, not from the matrix product again', place: checklist}
     - {what: '`orth_gap` and `recon_gap` are computed from `vecs_desc`, `vals_desc` and `S`, not typed in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
-        np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svd, np.linalg.svdvals,
-        np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
-      scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.eigh]}
     reviewed: 24aeeca31029be54
-    review_digest: 1379c16dc386de88
+    review_digest: 857f9d24cdef9062
   - id: F6-p10
     fingerprint: 7cef1c36addeb70a
     kind: code
@@ -6261,14 +6251,9 @@ units:
     - {what: '`recon_gap`, `u_gap`, `v_gap`, `desc_ok` and `nonneg_ok` are computed from `U`, `s` and `Vt`, not
         typed in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigh, np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul,
-        np.linalg.matrix_norm, np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot,
-        np.linalg.norm, np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals,
-        np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
-      scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd]}
     reviewed: 7cef1c36addeb70a
-    review_digest: 254b8ff66eea486a
+    review_digest: a49262ba2625a224
   - id: F6-p11
     fingerprint: 0e01fdfe200e7ed1
     kind: code
@@ -6292,13 +6277,9 @@ units:
     - {what: tail_max, place: part, observe: 0 <= tail_max < 1e-10, under: substituted, predicate: true, scalar: true,
       survives: {tail_max.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
-        np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
-        np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd, np.linalg.eigh]}
     reviewed: 0e01fdfe200e7ed1
-    review_digest: b7ca7abb1f4277ab
+    review_digest: 98132ece966cdc88
   - id: F6-p12
     fingerprint: b5fe00f06c6b353e
     kind: code
@@ -6325,13 +6306,9 @@ units:
     - {what: err_r2, place: part, observe: err_r2, under: substituted, scalar: true}
     - {what: '`errs_formula` comes from the singular values alone, with no truncation built', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigh, np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul,
-        np.linalg.matrix_norm, np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
-        np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd, np.linalg.norm]}
     reviewed: b5fe00f06c6b353e
-    review_digest: dcb11fa36a1cd163
+    review_digest: 237003670e7c623d
   - id: F6-p13
     fingerprint: 1221ae8100b9e3ef
     kind: code
@@ -6364,13 +6341,9 @@ units:
     - {what: the tail eigenvector columns of the two routes are not compared entrywise, place: checklist}
     - {what: '`pad_gap` and `proj_gap` are computed from the arrays of the two routes, not typed in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
-        np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
-        np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd, np.linalg.eigh]}
     reviewed: 1221ae8100b9e3ef
-    review_digest: 0ff4d099fa3456bc
+    review_digest: 8408f59d68822541
   - id: F6-p14
     fingerprint: d22448cf29c9e0c7
     kind: code
@@ -6416,13 +6389,9 @@ units:
       presence: {name: raw_gap, kind: number}}
     - {what: '`fixed_gap` and `resid_max` are computed from the eigenvectors of both routes, not typed in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eigvals,
-        np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm, np.linalg.matrix_power,
-        np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm, np.linalg.outer,
-        np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svd, np.linalg.svdvals, np.linalg.tensordot,
-        np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.eig, np.linalg.eigh]}
     reviewed: d22448cf29c9e0c7
-    review_digest: d75b509517d64e51
+    review_digest: 1faddedc245b5744
   - id: F6-p15
     fingerprint: 41d52663cda54625
     kind: proof
@@ -6481,14 +6450,9 @@ units:
     - {what: 'k90, with the no-qualifier case guarded by an assert', place: checklist, presence: {name: k90, kind: number}}
     - {what: '`recon_gap` and `content_gap` are computed as described, not typed in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
-        np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svd, np.linalg.svdvals,
-        np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
-      scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.eigh]}
     reviewed: cdad9ab1922f1515
-    review_digest: 1fae615bc6876494
+    review_digest: f98f4d9b3689f9d5
   - id: F6-p18
     fingerprint: aef2264951f4633f
     kind: code
@@ -6524,13 +6488,9 @@ units:
     - {what: '`cross_gap` is computed from a truncation that is really built, and `desc_ok` from `s`, not typed
         in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigh, np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul,
-        np.linalg.matrix_norm, np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals, np.linalg.tensordot,
-        np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm], scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd, np.linalg.norm]}
     reviewed: aef2264951f4633f
-    review_digest: 31b00bab8a367a64
+    review_digest: 9199dd8ae6d945c4
   - id: F6-p19
     fingerprint: 53f4b586e92ad6ec
     kind: code
@@ -6565,14 +6525,9 @@ units:
     - {what: the one-sentence verdict on claim 3 with its evidence, place: checklist}
     - {what: the one-sentence verdict on claim 4 with its evidence, place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigh, np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul,
-        np.linalg.matrix_norm, np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot,
-        np.linalg.norm, np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svdvals,
-        np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
-      scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd]}
     reviewed: 53f4b586e92ad6ec
-    review_digest: d330985c5dddcb6f
+    review_digest: b4099724863b3570
   - id: F6-p20
     fingerprint: d05a58cb99546313
     kind: code
@@ -6630,14 +6585,9 @@ units:
       survives: {fro_gap.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '`recon_gap`, `u_orth_gap`, `fro_gap` and `desc_ok` are computed from the arrays, not typed in', place: checklist}
     forbid:
-    - {banned: [np.linalg.cholesky, np.linalg.cond, np.linalg.cross, np.linalg.det, np.linalg.diagonal, np.linalg.eig,
-        np.linalg.eigvals, np.linalg.eigvalsh, np.linalg.inv, np.linalg.lstsq, np.linalg.matmul, np.linalg.matrix_norm,
-        np.linalg.matrix_power, np.linalg.matrix_rank, np.linalg.matrix_transpose, np.linalg.multi_dot, np.linalg.norm,
-        np.linalg.outer, np.linalg.pinv, np.linalg.qr, np.linalg.slogdet, np.linalg.solve, np.linalg.svd, np.linalg.svdvals,
-        np.linalg.tensordot, np.linalg.tensorinv, np.linalg.tensorsolve, np.linalg.trace, np.linalg.vecdot, np.linalg.vector_norm],
-      scope: editor}
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.eigh]}
     reviewed: 44ed5d2c00f97c0d
-    review_digest: 563c58a4613e2b6f
+    review_digest: d229479721ee612b
   - id: F6-p22
     fingerprint: 3f51b3a31b96d792
     kind: code
