@@ -768,14 +768,14 @@ units:
     - {what: dot_3, place: part, observe: dot_3, under: printed, scalar: true, strict: float}
     - {what: angle_3, place: part, observe: angle_3, under: printed, enumerable: true}
     - {what: cosine_similarity, place: part, observe: 'cosine_similarity(np.array([1.0, -2.0, 4.0]), np.array([3.0,
-        5.0, 2.0]))', under: printed, scalar: true}
+        5.0, -2.0]))', under: printed, scalar: true}
     - {what: the check of `cosine_similarity` against the given value, place: checklist}
     - {what: sim_12, place: part, observe: sim_12, under: printed, scalar: true}
     - {what: sim_13, place: part, observe: sim_13, under: printed, scalar: true}
     - {what: sim_23, place: part, observe: sim_23, under: printed, scalar: true}
     - {what: most_alike, place: part, observe: most_alike, under: printed, enumerable: true}
     reviewed: 7e5b2665362d6789
-    review_digest: 223efab4793e0237
+    review_digest: a502eeaf7cdc961b
   - id: F2-p04
     fingerprint: 5f0253aa5954c914
     kind: code
@@ -862,16 +862,19 @@ units:
     sets: 2
     answers:
     - {what: project_rows, place: part, observe: 'project_rows(X, u)[5::13]', under: substituted}
-    - {what: P, place: part, observe: 'P[::13]', under: substituted}
+    - {what: 'P, all 200 rows', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(16, 200)), P)',
+      under: substituted}
     - {what: cosine_rows, place: part, observe: 'cosine_rows(X, u)[1::4]', under: substituted}
-    - {what: cos_all, place: part, observe: 'cos_all[::4]', under: substituted}
+    - {what: 'cos_all, all 200 entries', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        200)), cos_all)', under: substituted}
     - {what: 'check_range, a `bool`', place: checklist, presence: {name: check_range, kind: bool}}
-    - {what: R, place: part, observe: 'R[::13]', under: substituted}
+    - {what: 'R, all 200 rows', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(16, 200)), R)',
+      under: substituted}
     - {what: 'check_orth, a `bool`', place: checklist, presence: {name: check_orth, kind: bool}}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: d7f0b346a1f806cc
-    review_digest: 074b1a9c85b70254
+    review_digest: e84c14b751e8a3da
   - id: F2-p07
     fingerprint: 8df9dd5dd40194ed
     kind: proof
@@ -914,14 +917,16 @@ units:
     answers:
     - {what: euclidean_to_query, place: part, observe: 'euclidean_to_query(X, q)[1::4]', under: substituted}
     - {what: manhattan_to_query, place: part, observe: 'manhattan_to_query(X, q)[1::4]', under: substituted}
-    - {what: euclid_all, place: part, observe: 'euclid_all[::4]', under: substituted}
-    - {what: manhattan_all, place: part, observe: 'manhattan_all[::4]', under: substituted}
+    - {what: 'euclid_all, all 150 entries', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        150)), euclid_all)', under: substituted}
+    - {what: 'manhattan_all, all 150 entries', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        150)), manhattan_all)', under: substituted}
     - {what: 'check_dominance, a `bool`', place: checklist, presence: {name: check_dominance, kind: bool}}
     - {what: 'closest, an `int`', place: checklist, presence: {name: closest, kind: number}}
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: c6f50bee31cab7c0
-    review_digest: 8e8e2952f8ab6962
+    review_digest: 4052062ddd75366a
   - id: F2-p14
     fingerprint: 385e6cd28cace170
     kind: mc
@@ -954,19 +959,21 @@ units:
     sets: 4
     answers:
     - {what: unit_rows, place: part, observe: 'unit_rows(X)[5::13]', under: substituted}
-    - {what: U, place: part, observe: 'U[::13]', under: substituted}
+    - {what: 'U, all 120 rows', place: part, observe: 'np.dot(np.random.default_rng(8).normal(size=(10, 120)), U)',
+      under: substituted}
     - {what: max_err, place: part, observe: 0 <= max_err < 1e-9, under: substituted, predicate: true, scalar: true,
       survives: {max_err.zeros: 'The part only bounds the deviation, which is rounding error alone, and an exact
-          zero is allowed.'}}
+          zero is allowed.'}, property: 'Every right way to rescale the rows leaves only rounding error here. The
+        bound does not say how to rescale them, and the student still has to compute the deviation.'}
     - {what: 'max_err, a `float`', place: part, observe: 'isinstance(max_err, float)', under: substituted, predicate: true,
       survives: {max_err.zeros: The part looks at the type only. The part on the size of `max_err` allows an exact
           zero., max_err.ones: The part looks at the type only. The part on the size of `max_err` rejects it., max_err.shifted: The
           part looks at the type only. The part on the size of `max_err` rejects it.}}
-    - {what: '`max_err` is computed from the rows of `U`, not typed in', place: checklist}
+    - {what: '`max_err` is the largest absolute deviation, computed from the rows of `U`, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: 4f01d0045d9ba518
-    review_digest: 81a3ff366ce30b95
+    review_digest: f9805c95355500de
   - id: F2-p17
     fingerprint: ce857b4e9d0501ad
     kind: code
@@ -986,7 +993,8 @@ units:
     sets: 5
     answers:
     - {what: cosine_to_query, place: part, observe: 'cosine_to_query(rows, query)[::2]', under: substituted}
-    - {what: sims, place: part, observe: 'sims[::2]', under: printed}
+    - {what: 'sims, all 80 entries', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40, 80)),
+        sims)', under: printed}
     - {what: most_similar, place: part, observe: 'most_similar(rows, query)', under: substituted, enumerable: true,
       scalar: true, strict: int}
     - {what: '`most_similar` reuses `cosine_to_query` and `np.argmax`', place: checklist}
@@ -995,7 +1003,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: ce857b4e9d0501ad
-    review_digest: 732ecaf797268517
+    review_digest: ea24e6e641bf35d3
   - id: F2-p18
     fingerprint: 77659fc19703a1a2
     kind: proof
@@ -1085,13 +1093,14 @@ units:
         1e-9 and np.dot(u1, v1) > 0', under: printed, predicate: true}
     - {what: u2, place: part, observe: 'abs(np.dot(u2, u2) - 1) < 1e-9 and abs(np.dot(u1, u2)) < 1e-9 and np.dot(u2,
         v2) > 0', under: printed, predicate: true, survives: {u1.zeros: The part on `u1` rejects it.}}
+    - {what: 'the axes are built only from normalization, projection and residual', place: checklist}
     - {what: the numerical check of the three orthonormality conditions, place: checklist}
     - {what: why step 2 guarantees that the pair is orthogonal, place: checklist}
     - {what: '`t1` and `t2`, which rebuild `w`', place: part, observe: 'abs(np.multiply(t1, u1) + np.multiply(t2,
         u2) - w).max() < 1e-9', under: printed, predicate: true}
-    - {what: the check that the two pieces rebuild `w` exactly, place: checklist}
+    - {what: the check that the two pieces rebuild `w`, place: checklist}
     reviewed: a639072d66f7cef3
-    review_digest: 338b65953c5df0c6
+    review_digest: 6b6581eee0e79e29
   - id: F2-p19
     fingerprint: 781e6a9b78680387
     kind: code
@@ -1182,13 +1191,14 @@ units:
           rejects it., u1.ones: The part on `u1` rejects it., u1.shifted: The part on `u1` rejects it., u2.zeros: The
           part on `u2` rejects it., u2.ones: The part on `u2` rejects it., u2.shifted: The part on `u2` rejects
           it.}}
+    - {what: 'the axes are built only from normalization, projection and residual', place: checklist}
     - {what: the numerical check of all six orthonormality conditions, place: checklist}
     - {what: why $r_3$ is orthogonal to both earlier axes, place: checklist}
     - {what: '`t1`, `t2` and `t3`, which rebuild `w`', place: part, observe: 'abs(np.multiply(t1, u1) + np.multiply(t2,
         u2) + np.multiply(t3, u3) - w).max() < 1e-9', under: printed, predicate: true}
     - {what: the check that the three pieces rebuild `w`, place: checklist}
     reviewed: d208f51b3c06f57e
-    review_digest: 0922fe74ffd5162a
+    review_digest: 074db22e594c2dcb
 - unit: F3-multivar-calculus
   concepts:
   - concept: partial-derivatives
@@ -1355,12 +1365,12 @@ units:
         < 1e-9', under: printed, predicate: true}
     - {what: gap, place: part, observe: 0 <= gap < 1e-6, under: printed, predicate: true, scalar: true, survives: {
         gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
-    - {what: no loop but the listing one and no symbolic library, place: checklist}
+    - {what: no symbolic library, place: checklist}
     - {what: '`gap` compares the two functions at the three points, and is not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [chain_exact, chain_numeric]}}
     reviewed: 64edd7b45eec52fe
-    review_digest: e32eeb930feb2b70
+    review_digest: c67b257e3739434a
   - id: F3-p09
     fingerprint: 6cd658f75330a44a
     kind: code
@@ -1410,15 +1420,15 @@ units:
     - {what: reg_effect, place: part, observe: 'np.shape(reg_effect) == (3,) and abs(np.subtract(reg_effect, np.abs(np.subtract(g_reg,
         g_unreg)))).max() < 1e-9', under: printed, predicate: true}
     - {what: the one-line note with the exact formula that the difference should equal, place: checklist}
-    - {what: 'formula_gap, one number or one for each entry', place: part, observe: np.abs(formula_gap).max() <
-        1e-9, under: printed, predicate: true, survives: {formula_gap.zeros: 'The part only bounds the gap, and
-          an exact zero is allowed.'}}
+    - {what: 'formula_gap, the largest absolute difference', place: part, observe: np.ndim(formula_gap) == 0 and
+        0 <= formula_gap < 1e-9, under: printed, predicate: true, survives: {formula_gap.zeros: 'The part only bounds
+          the gap, and an exact zero is allowed.'}, scalar: true}
     - {what: '`formula_gap` is computed from `reg_effect` and the formula of the note, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           r_gradient]}}
     reviewed: 61d00dcaca45a4f4
-    review_digest: bf76768eb22d8bac
+    review_digest: 2d535f7f01c00d95
   - id: F3-p11
     fingerprint: 1f91eff29167fadb
     kind: proof
@@ -1441,7 +1451,7 @@ units:
     inputs: {t: given}
     names: [via_chain, via_subst, anchor_gap]
   - id: F3-p13
-    fingerprint: 153981477a1616f7
+    fingerprint: 66831215259961f9
     kind: code
     packages: [numpy]
     slots:
@@ -1467,7 +1477,7 @@ units:
     note: The statement asks for code that uses the names `hours` and `scores`, so a case may replace their values.
       Every substituted pair keeps five points, the hours are not all equal, and they are small enough for the nudges
       to settle down.
-    reviewed: 153981477a1616f7
+    reviewed: 66831215259961f9
     review_digest: 3daaeebd7d3ad1ef
   - id: F3-p14
     fingerprint: 7b4bf9f37f2eb20c
@@ -1552,6 +1562,11 @@ units:
     - {what: (a) all five partial derivatives derived by hand, place: checklist}
     - {what: m_gradients at other points, place: part, observe: 'np.array([np.hstack(m_gradients(s * u, 1.7 - s,
         s * b)) for s in (-0.6, 0.45, 2.3)])', under: printed}
+    - {what: m_gradients returns three pieces, place: part, observe: 'len(m_gradients(u, c, b)) == 3', under: printed,
+      predicate: true, survives: {m_gradients.ones: The part only counts the pieces. The part on other points rejects
+          it., m_gradients.reversed: The part only counts the pieces. The part on other points rejects it., m_gradients.shifted: The
+          part only counts the pieces. The part on other points rejects it., m_gradients.zeros: The part only counts
+          the pieces. The part on other points rejects it.}}
     - {what: '`grad_u`, `grad_c` and `grad_b`', place: part, observe: 'abs(np.hstack((grad_u, grad_c, grad_b)) -
         np.hstack(m_gradients(u, c, b))).max() < 1e-9', under: printed, predicate: true}
     - {what: max_check_gap, place: part, observe: 0 <= max_check_gap < 1e-6, under: printed, predicate: true, scalar: true,
@@ -1562,7 +1577,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           m_gradients]}}
     reviewed: 1921a1cf6fcea6c5
-    review_digest: f03c7a32c0ad0219
+    review_digest: efb63f008882e067
   - id: F3-p18
     fingerprint: c3b99936b154270b
     kind: code
@@ -1581,25 +1596,26 @@ units:
     - {what: (a) the gradient of $g$ derived by hand, place: checklist}
     - {what: g_grad_norm, place: part, observe: 'g_grad_norm(across, upward)', under: substituted}
     - {what: 'the coordinate grids `xx` and `yy` built by broadcasting, with no loop', place: checklist}
-    - {what: 'flat_point, any tied grid point', place: part, observe: 'np.isclose(xs, flat_point[0]).any() and np.isclose(ys,
-        flat_point[1]).any() and all(np.subtract(g_grad_norm(*np.reshape(flat_point, (2, 1))), g_grad_norm(xs, np.full_like(xs,
-        height))).max() < 1e-9 for height in ys)', under: printed, predicate: true, invariant: true, survives: {
-        g_grad_norm.first-argument: 'The part tests the point against the student''s own function, and the part
-          on `g_grad_norm` rejects a wrong one.', g_grad_norm.ones: 'The part tests the point against the student''s
-          own function, and the part on `g_grad_norm` rejects a wrong one.', g_grad_norm.shifted: 'The part tests
-          the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong one.', g_grad_norm.zeros: 'The
+    - {what: 'flat_point, any tied grid point', place: part, observe: 'np.isclose(xs, flat_point[0], rtol=0, atol=1e-12).any()
+        and np.isclose(ys, flat_point[1], rtol=0, atol=1e-12).any() and all(np.subtract(g_grad_norm(*np.reshape(flat_point,
+        (2, 1, 1))), g_grad_norm(np.array([xs, xs]), np.full_like(np.array([xs, xs]), height))).max() < 1e-9 for
+        height in ys)', under: printed, predicate: true, invariant: true, survives: {g_grad_norm.first-argument: 'The
           part tests the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong
-          one.'}}
-    - {what: steep_norm, place: part, observe: 'all(np.subtract(g_grad_norm(xs, np.full_like(xs, height)), steep_norm).max()
-        < 1e-9 for height in ys) and any(np.isclose(g_grad_norm(xs, np.full_like(xs, height)), steep_norm, rtol=0,
-        atol=1e-9).any() for height in ys)', under: printed, predicate: true, scalar: true}
+          one.', g_grad_norm.ones: 'The part tests the point against the student''s own function, and the part on
+          `g_grad_norm` rejects a wrong one.', g_grad_norm.shifted: 'The part tests the point against the student''s
+          own function, and the part on `g_grad_norm` rejects a wrong one.', g_grad_norm.zeros: 'The part tests
+          the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong one.'}}
+    - {what: steep_norm, place: part, observe: 'all(np.subtract(g_grad_norm(np.array([xs, xs]), np.full_like(np.array([xs,
+        xs]), height)), steep_norm).max() < 1e-9 for height in ys) and any(np.isclose(g_grad_norm(np.array([xs,
+        xs]), np.full_like(np.array([xs, xs]), height)), steep_norm, rtol=0, atol=1e-9).any() for height in ys)',
+      under: printed, predicate: true, scalar: true}
     - {what: '(c) why the gradient is smallest where it is, for every tied point', place: checklist}
     - {what: (c) why the steepest locations hug a particular edge, place: checklist}
     forbid:
     - {banned: [np.meshgrid], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [g_grad_norm]}}
     reviewed: c3b99936b154270b
-    review_digest: 77a1ee758249ed53
+    review_digest: 61221b319cdfd3ec
 - unit: F4-matrices
   concepts:
   - concept: matrices-as-linear-maps
