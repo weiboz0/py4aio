@@ -205,3 +205,16 @@ def empty_outputs(repo_root, book, path):
     """A `site_outputs.notebook_outputs` stand-in: one empty output list per code cell."""
     cells = json.loads(Path(path).read_text(encoding="utf-8"))["cells"]
     return [[] for cell in cells if cell["cell_type"] == "code"]
+
+
+def runner_files(repo: Path) -> None:
+    """The runner's package list and pin, and a git index: what decides which code runs."""
+    import shutil
+    import subprocess
+
+    root = Path(__file__).resolve().parents[3]
+    (repo / "runner").mkdir(exist_ok=True)
+    for name in ("packages.json", "package.json"):
+        shutil.copy(root / "runner" / name, repo / "runner" / name)
+    for command in (["init", "-q"], ["add", "-A"]):
+        subprocess.run(["git", "-C", str(repo), *command], check=True)

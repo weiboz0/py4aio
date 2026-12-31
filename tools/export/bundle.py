@@ -205,8 +205,10 @@ def tryit_panel_findings(entry_id: str, entry: dict) -> list[str]:
     """The Try-it item <-> panel association, both ways (plan tryit-001 "Keys and identity"): every
     `try-it` item's `block` is its own key plus `#panel` and names a `tryit-panel` block of the same
     entry's lesson, and every `tryit-panel` block is named by exactly one `try-it` item."""
-    panels = [block["key"] for block in (entry.get("lesson") or {}).get("blocks", [])
-              if block.get("type") == "tryit-panel"]
+    lesson = entry.get("lesson") or {}
+    blocks = [*lesson.get("blocks", []),  # an aio lesson has its blocks in parts
+              *(block for part in lesson.get("parts", []) for block in part["blocks"])]
+    panels = [block["key"] for block in blocks if block.get("type") == "tryit-panel"]
     named: dict[str, int] = {}
     findings = []
     for item in entry["items"]:

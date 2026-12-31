@@ -75,6 +75,7 @@ books:
   dependency_group: aio
   publication: true
   site: true
+  test_cases: true
 - id: aio-dl
   number: 4
   root: aio-dl
@@ -87,3 +88,4 @@ books:
   dependency_group: aio
   publication: true
   site: true
+  test_cases: true
