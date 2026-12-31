@@ -182,22 +182,32 @@ units:
     - {cell: 11, style: marker}
     names: [SEED, rng, rolls, six_fraction, rolls2, same, rolls3, differs, deck, shuffled]
     form: program
-    single_set: The statement fixes both seeds and every size, and the lesson is that these exact numbers come back.
+    single_set: The statement fixes both seeds and every size. It does not fix the call that draws, so no drawn
+      value is observed.
     answers:
     - {what: SEED, place: part, observe: SEED, under: printed, scalar: true}
     - {what: rng, place: part, observe: 'isinstance(rng, np.random.Generator)', under: printed, predicate: true}
-    - {what: rolls, place: part, observe: 'rolls[::5]', under: printed}
-    - {what: six_fraction, place: part, observe: six_fraction, under: printed, scalar: true}
-    - {what: rolls2, place: part, observe: 'rolls2[::5]', under: printed}
+    - {what: 'rolls: whole faces, each about equally often, in no pattern', place: part, observe: 'rolls.shape ==
+        (1000,) and np.issubdtype(rolls.dtype, np.integer) and np.array_equal(np.unique(rolls), np.arange(6) + 1)
+        and abs(np.bincount(rolls)[1:] / 1000 - 1 / 6).max() < 0.06 and abs(np.mean(rolls[1:] == rolls[:-1]) - 1
+        / 6) < 0.06', under: printed, predicate: true}
+    - {what: six_fraction, place: part, observe: abs(1000 * six_fraction - np.count_nonzero(rolls == 6)) < 1e-6,
+      under: printed, scalar: true, predicate: true}
+    - {what: rolls2, place: part, observe: 'np.array_equal(rolls2, rolls)', under: printed, predicate: true}
+    - {what: '`rolls2` comes from a second generator, not from a copy of `rolls`', place: checklist}
     - {what: same, place: part, observe: same, under: printed, enumerable: true}
     - {what: '`same` predicted before running', place: checklist}
-    - {what: rolls3, place: part, observe: 'rolls3[::5]', under: printed}
+    - {what: 'rolls3: dice rolls that differ from `rolls`', place: part, observe: 'rolls3.shape == (1000,) and np.issubdtype(rolls3.dtype,
+        np.integer) and np.array_equal(np.unique(rolls3), np.arange(6) + 1) and abs(np.bincount(rolls3)[1:] / 1000
+        - 1 / 6).max() < 0.06 and abs(np.mean(rolls3[1:] == rolls3[:-1]) - 1 / 6) < 0.06 and not np.array_equal(rolls3,
+        rolls)', under: printed, predicate: true}
     - {what: differs, place: part, observe: differs, under: printed, enumerable: true}
     - {what: deck, place: part, observe: deck, under: printed}
-    - {what: shuffled, place: part, observe: shuffled, under: printed}
+    - {what: shuffled, place: part, observe: 'np.array_equal(np.sort(shuffled), np.arange(10)) and not np.array_equal(shuffled,
+        np.arange(10))', under: printed, predicate: true}
     - {what: the check that `deck` is untouched and `shuffled` holds every value once, place: checklist}
     reviewed: 28bff7f1bee78f44
-    review_digest: 8377ed30d9740a62
+    review_digest: a5832132b43bfc05
   - id: F1-p06
     fingerprint: 388bb851282866b2
     kind: code
@@ -438,13 +448,19 @@ units:
     - {cell: 7, style: marker}
     names: [SEED, rng, trials, totals, high_fraction, per_die_mean, counts, edges]
     form: program
-    single_set: The statement fixes the seed, the generator, the draw and its shape, and gives no other data.
+    single_set: The statement fixes the seed, the generator and the shape, and gives no other data. It does not
+      fix the call that draws, so every answer is tied to the `trials` of the student.
     answers:
     - {what: '`SEED` and `rng`', place: part, observe: 'SEED == 20260804 and isinstance(rng, np.random.Generator)',
       under: printed, predicate: true}
-    - {what: trials, place: part, observe: 'trials[::200]', under: printed}
-    - {what: totals, place: part, observe: 'totals[::50]', under: printed}
-    - {what: high_fraction, place: checklist}
+    - {what: 'trials: whole faces, each about equally often at every position, in no pattern over rows or columns',
+      place: part, observe: 'trials.shape == (2000, 5) and np.issubdtype(trials.dtype, np.integer) and np.array_equal(np.unique(trials),
+        np.arange(6) + 1) and np.max([abs(np.mean(trials == face, axis=0) - 1 / 6) for face in np.unique(trials)])
+        < 0.05 and abs(np.mean(trials[1:] == trials[:-1], axis=0) - 1 / 6).max() < 0.05 and abs(np.mean(trials[:,
+        1:] == trials[:, :-1], axis=0) - 1 / 6).max() < 0.05', under: printed, predicate: true}
+    - {what: totals, place: part, observe: 'np.array_equal(totals, trials @ np.ones(5))', under: printed, predicate: true}
+    - {what: high_fraction, place: part, observe: abs(2000 * high_fraction - np.count_nonzero(trials @ np.ones(5)
+        >= 20)) < 1e-6, under: printed, scalar: true, predicate: true}
     - {what: per_die_mean, place: part, observe: 'per_die_mean.shape == (5,) and np.abs((trials - per_die_mean).sum(axis=0)).max()
         < 1e-6', under: printed, predicate: true}
     - {what: 'edges, one bin for every possible total', place: part, observe: 'len(edges) == 26 + 1 and np.all(np.diff(edges)
@@ -456,7 +472,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 75246b3114a56992
-    review_digest: b310f1dca5e1f4c5
+    review_digest: af4e81c3a01d2cdf
   - id: F1-p12
     fingerprint: f80a682e7b14207e
     kind: code
@@ -11111,8 +11127,9 @@ units:
         10, 100, 1e-10, "lloyd", 20260804))(sklearn_model_p30)', under: substituted, predicate: true}
     - {what: 'sklearn_inertia_p30, a Python float', place: part, observe: sklearn_inertia_p30, under: substituted,
       scalar: true, strict: float}
-    - {what: 'sklearn_centers_p30, float64 (each column sorted, because the cluster order is arbitrary)', place: part,
-      observe: 'np.sort(sklearn_centers_p30, axis=0)', under: substituted, invariant: true, strict: float64}
+    - {what: 'sklearn_centers_p30, float64 (whole rows in a fixed order, because the cluster order is arbitrary)',
+      place: part, observe: 'sklearn_centers_p30[np.lexsort(np.round(sklearn_centers_p30, 6).T)]', under: substituted,
+      invariant: true, strict: float64}
     - {what: 'robust_lloyd: ValueError for an `X` that is not float64', place: part, observe: 'robust_lloyd(np.asarray(X_p30,
         dtype=int), initializations_p30[1])', under: substituted, raises: ValueError}
     - {what: 'robust_lloyd: ValueError for a nonfinite entry', place: part, observe: 'robust_lloyd(X_p30 * np.nan,
@@ -11139,4 +11156,4 @@ units:
     - {what: 'no dropped cluster, no random repair, no update that is not a mean, and no raw cluster id compared
         across runs', place: checklist}
     reviewed: d222f1d4a86adb98
-    review_digest: 07d063d57b6818eb
+    review_digest: 0784e1c6703f47de
