@@ -22,7 +22,7 @@
 | 7b | C4 p16 | both protocols vote `ok`, so "comparing the two votes' quality" shows nothing | ask about machine **7** instead of 0, with the other 59 as training set, and a given line `rest = np.arange(60) != 7`; raw vote `ok` (4 to 1), scaled vote `faulty` (5 to 0), true status `faulty`; `col_stds` (2.4279, 1.1807, 1167.75), the scaffold comments, part (a)'s row numbers, the explanation and the checks follow. The explanation quotes the class means of the 59 training rows (100485 and 100774 Pa) and says so |
 | 8 | C4 p20 | "(int)" where NumPy integers are accepted, against the strict `int` elsewhere | "an integer (Python or NumPy)" for the four counts |
 | 9 | C4 p08, p11, p14, p16 | the containers of scored or required results are open; p11's check reads `X_tr`, `X_val`, `X_te`, which its text does not name | a tuple of four arrays; "a NumPy array" with the shape; the split's names in steps 1 and 2 |
-| 10 | F1 p02, p04, p11; F1 p03, C4 p05 to p09, p16, p18, p20 and F6 p08 | loops are banned with zero points, but the line saying so is missing; in the second group the line is there and does not name comprehensions, which the check counts | the line, or the word |
+| 10 | F1 p02, p04, p11; F1 p03, C4 p05 to p09, p16, p18, p20 and F6 p08 | loops are banned with zero points, but the line saying so is missing; in the second group the line is there and does not name comprehensions, which the check counts | the line, or the word, in the scaffold comments too (C4 p07, p08, F6 p08); in F6 p08 it stays inside "Banned inside `frob`" |
 | 11 | F1 p13 | `neighbors` is used but never defined | "Call your function on `padded` and store the result as `neighbors`" |
 | 12 | F1 p05 | that `SEED` stays unchanged, and that the rolls are integers, is only implied; "one generator, every draw from it" contradicts Tasks C to E | say both in Task D; "Normally one seeded generator; here you also make fresh ones, to test it" |
 | 13 | F1 lessons/01 cells `c4882dcc`, `43d92e38`, `82ff8512`; p08 solution, "`A` is `int64`" | says `int64`; the browser's Python has 32-bit integers | "`int32` or `int64`, depending on the platform"; explicit `astype(np.int64)` stays |
@@ -35,7 +35,7 @@
 - `ERRATA.md` entries for 1, 6, 7a, 7b, 11 and 14 (new files in C1 and C4). The others are clarifications and need none.
 - **Audit rows and cases.** Every row whose fingerprint changes is read and accepted again. Named, because no check would point to them:
   - F6 p07: a `survives` reason for `resid_max` (as `bridge_gap` in p25), and its checklist line "the pairs may arrive in the right one" goes.
-  - C4 p16: `np.array_equal(np.vstack([q, X_rest]), Xs)` holds for machine 0 only. It becomes a check of `q` against `Xs[7]` and of `X_rest` against `Xs[rest]`; `rest` joins the inputs; `single_set`, two mistakes and both independent solutions name row 0.
+  - C4 p16: `np.array_equal(np.vstack([q, X_rest]), Xs)` holds for machine 0 only. It becomes a check of `q` against `Xs[7]` and of `X_rest` against `np.delete(Xs, 7, axis=0)` (not `Xs[rest]`: a correct solution may use the name `rest` again); `rest` joins the inputs; `single_set`, two mistakes and both independent solutions name row 0.
   - C4 p15 and p11: `slots` and `names` change with `best_pipe`; p15 stays `self`.
 - **Wrong solutions** in `tools/aio/tests/mistakes/`: `>=` in C4 p06 and p20, and F6 p07 without the reorder.
   Not C4 p07: its `preds` and `train_acc_k1` are checklist lines (design 019 D5), so `cases-check` cannot see 1-NN or 3-NN there, and Manhattan distance is already listed and caught.
@@ -62,6 +62,9 @@
 - **[codex] gpt-6.3-astra: REJECT.** P1 `[FIXED]`: the before-and-after proof of 7a cannot be had from `cases-check`. P2 `[FIXED]`: p16's predicate holds for machine 0 only.
 - **[opus] Opus 5.6: REJECT.** All 15 diagnoses hold and every number of 1, 6, 7a and 7b reproduces. M1 `[FIXED]`: as P1. M2 `[FIXED]`: item 15's wording gave away a scored Set C answer.
   S1 to S4 and N1 to N5 `[FIXED]`: named rows and stale prose, cell ids, comprehensions in ten more statements.
+
+### Round 2 (5bbcd21, v2)
+- **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; item 10's list compared with every row that bans comprehensions: exactly these 13. Three nits `[FIXED]`: p16's predicate, scaffold comments, the scope in F6 p08.
 
 ## Content Review
 
