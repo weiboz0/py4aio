@@ -5101,14 +5101,23 @@ units:
         7', under: substituted, predicate: true}
     - {what: 'pipe (fitted on X_tr, with the interaction made inside it)', place: part, observe: 'np.sort(pipe[1].mean_)',
       under: substituted, invariant: true}
-    - {what: n_features_after, place: part, observe: 'type(n_features_after) is int and n_features_after == pipe[1].n_features_in_',
-      under: substituted, predicate: true, scalar: true}
-    - {what: val_acc, place: part, observe: 'type(val_acc) is float and np.isclose(val_acc, np.mean(pipe.predict(X_val)
-        == y_val))', under: substituted, predicate: true, scalar: true}
+    - {what: n_features_after, place: part, observe: 'n_features_after == pipe[1].n_features_in_', under: substituted,
+      predicate: true, scalar: true}
+    - {what: 'n_features_after is a plain Python `int`, not a NumPy integer', place: part, observe: type(n_features_after)
+        is int, under: substituted, predicate: true, survives: {n_features_after.zeros: This part reads only the
+          type; the part on `n_features_after` rejects the value., n_features_after.ones: This part reads only the
+          type; the part on `n_features_after` rejects the value., n_features_after.shifted: This part reads only
+          the type; the part on `n_features_after` rejects the value.}}
+    - {what: val_acc, place: part, observe: 'np.isclose(val_acc, np.mean(pipe.predict(X_val) == y_val))', under: substituted,
+      predicate: true, scalar: true}
+    - {what: 'val_acc is a plain Python `float`, not a NumPy number', place: part, observe: type(val_acc) is float,
+      under: substituted, predicate: true, survives: {val_acc.zeros: This part reads only the type; the part on
+          `val_acc` rejects the value., val_acc.ones: This part reads only the type; the part on `val_acc` rejects
+          the value., val_acc.shifted: This part reads only the type; the part on `val_acc` rejects the value.}}
     - {what: 'the bans that Check cannot see: no interaction added outside the pipeline, no preprocessing fitted
         on all rows, no validation rows transformed by hand', place: checklist}
     reviewed: 6555e2c9f239d298
-    review_digest: a220f1fb15aac3d7
+    review_digest: 3d32fc237b96cc36
   - id: C4-p22
     fingerprint: a7f0f8371fa400c9
     kind: code
@@ -5134,8 +5143,12 @@ units:
     - {what: selected_idx, place: part, observe: 'len(set(selected_idx)) == 7 and min(sel.scores_[np.asarray(selected_idx)])
         > max(np.delete(sel.scores_, np.asarray(selected_idx)))', under: substituted, predicate: true, survives: {
         selected_idx.reversed: The statement asks for no order of the seven indices.}}
-    - {what: test_acc, place: part, observe: 'type(test_acc) is float and np.isclose(test_acc, np.mean(pipe.predict(X_te)
-        == y_te))', under: substituted, predicate: true, scalar: true}
+    - {what: test_acc, place: part, observe: 'np.isclose(test_acc, np.mean(pipe.predict(X_te) == y_te))', under: substituted,
+      predicate: true, scalar: true}
+    - {what: 'test_acc is a plain Python `float`, not a NumPy number', place: part, observe: type(test_acc) is float,
+      under: substituted, predicate: true, survives: {test_acc.zeros: This part reads only the type; the part on
+          `test_acc` rejects the value., test_acc.ones: This part reads only the type; the part on `test_acc` rejects
+          the value., test_acc.shifted: This part reads only the type; the part on `test_acc` rejects the value.}}
     - {what: selection_is_train_only, place: part, observe: 'isinstance(selection_is_train_only, (bool, np.bool_))
         and selection_is_train_only == (np.abs(sel.scores_ - f_classif(X_tr, y_tr)[0]).max() <= 1e-9 < np.abs(sel.scores_
         - f_classif(X, y)[0]).max())', under: substituted, predicate: true}
@@ -5143,7 +5156,7 @@ units:
     - {what: 'the bans that Check cannot see: no selector fitted outside the pipeline or before the split, and selection_is_train_only
         computed, not typed in', place: checklist}
     reviewed: a7f0f8371fa400c9
-    review_digest: 3f337fc743501c2c
+    review_digest: 455e63e4cc93ab09
   - id: C4-p23
     fingerprint: 5f5126cc45a2c3f8
     kind: code
