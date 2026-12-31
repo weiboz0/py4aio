@@ -49,7 +49,7 @@ Some sections hold a **Try it** box: a three-to-six-minute exercise that applies
 In this edition its solution is printed inside the box.
 The boxes are supplementary, so neither the session times nor the practice minutes of the schedule include them.
 To make room for one in class, let it replace the checkpoint of its section, and leave that checkpoint for homework.
-Most boxes in this book ask for a short answer, so they also work as a warm-up question on the board.
+Many boxes in this book ask for a short answer, so they also work as a warm-up question on the board.
 
 ## Grading practice and open-ended problems
 
