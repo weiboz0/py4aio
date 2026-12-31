@@ -383,7 +383,8 @@ def _kind(value: Any) -> str:
     """The type of a value, as far as a mutant must keep it."""
     import numpy as np
 
-    if isinstance(value, (list, tuple, np.ndarray)) and np.ndim(value):
+    # Never np.ndim of a list or tuple: numpy refuses one that holds arrays of unequal length.
+    if isinstance(value, (list, tuple)) or isinstance(value, np.ndarray) and value.ndim:
         return "array"
     scalar = cp._scalar(value)
     return scalar[0] if scalar is not None and value is not None else type(value).__name__
@@ -1077,8 +1078,8 @@ def _numbers(value: Any) -> int:
         return value.size if value.dtype.kind in "iufc" else 0
     if isinstance(value, Mapping):
         return sum(map(_numbers, value.values()))
-    if isinstance(value, (list, tuple, np.ndarray, pd.Series, pd.Index, set, frozenset)) and np.ndim(
-            value) != 0 or isinstance(value, (set, frozenset)):
+    if isinstance(value, (list, tuple, pd.Series, pd.Index, set, frozenset)) or isinstance(
+            value, np.ndarray) and value.ndim:
         return sum(map(_numbers, value))
     scalar = cp._scalar(value)
     return int(scalar is not None and scalar[0] in ("number", "complex"))
