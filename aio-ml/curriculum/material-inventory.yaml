@@ -35049,7 +35049,7 @@ notebooks:
   api_tokens: []
 - path: units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb
   kind: notebook
-  semantic_sha256: c992a7d979d78900048717581573ac49630ea5bdebb6fdea19080c33974e4e53
+  semantic_sha256: c4dd151f7baa58a7000a6de645c54099b62b9f5a2ce0496c3859d09ba42f9368
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance :: cell 1'
@@ -35200,6 +35200,22 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 4. Seeds and the NumPy Bridge > Checkpoint 4 > Try it: One write, two readers :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 4. Seeds and the NumPy Bridge
+    - Checkpoint 4
+    - 'Try it: One write, two readers'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 4. Seeds and the NumPy Bridge > Checkpoint 4 > Try it: One write, two readers :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 4. Seeds and the NumPy Bridge
+    - Checkpoint 4
+    - 'Try it: One write, two readers'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance > 5. Classes in Ten Minutes (Plain Python) :: cell 1'
     heading_path:
     - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
@@ -35250,6 +35266,22 @@ notebooks:
     - Checkpoint 6
     cell_ordinal: 1
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 6. Inheritance and `super()` > Checkpoint 6 > Try it: The night fare :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 6. Inheritance and `super()`
+    - Checkpoint 6
+    - 'Try it: The night fare'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 6. Inheritance and `super()` > Checkpoint 6 > Try it: The night fare :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - 6. Inheritance and `super()`
+    - Checkpoint 6
+    - 'Try it: The night fare'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance > 7. The Payoff: `nn.Module` Is a Base Class :: cell 1'
     heading_path:
     - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
@@ -35280,6 +35312,22 @@ notebooks:
     - '7. The Payoff: `nn.Module` Is a Base Class'
     - Checkpoint 7
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 7. The Payoff: `nn.Module` Is a Base Class > Checkpoint 7 > Try it: Which method runs? :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - '7. The Payoff: `nn.Module` Is a Base Class'
+    - Checkpoint 7
+    - 'Try it: Which method runs?'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
+      Inheritance > 7. The Payoff: `nn.Module` Is a Base Class > Checkpoint 7 > Try it: Which method runs? :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 1: Torch Tensors and Python Inheritance'
+    - '7. The Payoff: `nn.Module` Is a Base Class'
+    - Checkpoint 7
+    - 'Try it: Which method runs?'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/01-tensors-and-inheritance.ipynb :: C7-pytorch — Session 1: Torch Tensors and Python
       Inheritance > 8. Common Pitfalls I :: cell 1'
     heading_path:
@@ -35360,7 +35408,9 @@ notebooks:
   - np.shares_memory
   - np.zeros
   - self.apply
+  - self.price
   - self.readings.append
+  - self.ride
   - sh.apply
   - sh.label
   - sh.twice
@@ -35379,7 +35429,7 @@ notebooks:
   - x32.item
 - path: units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb
   kind: notebook
-  semantic_sha256: a734ffa0f66779223dd4dd62af3c427b9020880f3a70555763ea18beb7e534e4
+  semantic_sha256: 18a8eb12de6a336477e1833a4b0bc9e81382541cf2fb52197dbde67a1fe53384
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers :: cell 1'
@@ -35461,6 +35511,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 3. Registering Numbers: `nn.Parameter` and `DenseLayer` > Checkpoint 3 > Try it: A layer with a limit :: cell
+      1'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - '3. Registering Numbers: `nn.Parameter` and `DenseLayer`'
+    - Checkpoint 3
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 3. Registering Numbers: `nn.Parameter` and `DenseLayer` > Checkpoint 3 > Try it: A layer with a limit :: cell
+      2'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - '3. Registering Numbers: `nn.Parameter` and `DenseLayer`'
+    - Checkpoint 3
+    - 'Try it: A layer with a limit'
+    cell_ordinal: 2
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers > 4. The `requires_grad` Flag, Up Close :: cell 1'
     heading_path:
     - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
@@ -35479,6 +35547,22 @@ notebooks:
     - 4. The `requires_grad` Flag, Up Close
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 4. The `requires_grad` Flag, Up Close > Checkpoint 4 > Try it: Three modules, one audit :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 4. The `requires_grad` Flag, Up Close
+    - Checkpoint 4
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 4. The `requires_grad` Flag, Up Close > Checkpoint 4 > Try it: Three modules, one audit :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 4. The `requires_grad` Flag, Up Close
+    - Checkpoint 4
+    - 'Try it: Three modules, one audit'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers > 5. Composing an Inference-Only MLP with Manual Weights :: cell 1'
     heading_path:
@@ -35510,6 +35594,24 @@ notebooks:
     - 5. Composing an Inference-Only MLP with Manual Weights
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 5. Composing an Inference-Only MLP with Manual Weights > Checkpoint 5 > Try it: The one input that fires ::
+      cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 5. Composing an Inference-Only MLP with Manual Weights
+    - Checkpoint 5
+    - 'Try it: The one input that fires'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
+      Layers > 5. Composing an Inference-Only MLP with Manual Weights > Checkpoint 5 > Try it: The one input that fires ::
+      cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 2: `nn.Module` and Custom Layers'
+    - 5. Composing an Inference-Only MLP with Manual Weights
+    - Checkpoint 5
+    - 'Try it: The one input that fires'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/02-nn-module-and-custom-layers.ipynb :: C7-pytorch — Session 2: `nn.Module` and Custom
       Layers > 6. `nn.Sequential`: Composition as a One-Liner :: cell 1'
     heading_path:
@@ -35645,7 +35747,7 @@ notebooks:
   - x32.to
 - path: units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb
   kind: notebook
-  semantic_sha256: 210e9142e66e51e71c78a2331418d4eb2d43807b1a55b228b206300e7c089632
+  semantic_sha256: 677bfeaf461e56d91b13645e809f808732e4172741c7bccb88320cfa488e83dc
   anchors:
   - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
       and Inspection :: cell 1'
@@ -35695,6 +35797,22 @@ notebooks:
     - '2. Counting by Hand: the Layer Formula'
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
+      and Inspection > 2. Counting by Hand: the Layer Formula > Checkpoint 2 > Try it: Used three times :: cell 1'
+    heading_path:
+    - 'C7-pytorch — Session 3: Parameter Counting and Inspection'
+    - '2. Counting by Hand: the Layer Formula'
+    - Checkpoint 2
+    - 'Try it: Used three times'
+    cell_ordinal: 1
+  - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
+      and Inspection > 2. Counting by Hand: the Layer Formula > Checkpoint 2 > Try it: Used three times :: cell 2'
+    heading_path:
+    - 'C7-pytorch — Session 3: Parameter Counting and Inspection'
+    - '2. Counting by Hand: the Layer Formula'
+    - Checkpoint 2
+    - 'Try it: Used three times'
+    cell_ordinal: 2
   - anchor: 'units/13-C7-pytorch/lessons/03-parameter-counting-and-inspection.ipynb :: C7-pytorch — Session 3: Parameter Counting
       and Inspection > 3. Counting in Code: `numel` — and Counting Without It :: cell 1'
     heading_path:
