@@ -1298,7 +1298,7 @@ units:
     reviewed: 157a3edaabee09b2
     review_digest: 6c145ab456271dbd
   - id: F3-p07
-    fingerprint: b7018ac15b17551e
+    fingerprint: b7c549c57adbb2d0
     kind: code
     packages: [numpy]
     slots:
@@ -1319,7 +1319,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           q_gradient]}}
-    reviewed: b7018ac15b17551e
+    reviewed: b7c549c57adbb2d0
     review_digest: f900c5774bc727ce
   - id: F3-p08
     fingerprint: c695a154fbd3f5a2
@@ -1348,7 +1348,7 @@ units:
     reviewed: c695a154fbd3f5a2
     review_digest: 00f4bfc8cbde83a4
   - id: F3-p09
-    fingerprint: cc42b25e4b5fc002
+    fingerprint: 6cd658f75330a44a
     kind: code
     packages: [numpy]
     slots:
@@ -1369,10 +1369,10 @@ units:
     - {what: '`check_gap` is measured against central differences, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot'], scope: {functions: [tanh_gradient]}}
-    reviewed: cc42b25e4b5fc002
+    reviewed: 6cd658f75330a44a
     review_digest: 98a1a03cb5ed7790
   - id: F3-p10
-    fingerprint: 07bee8847a296501
+    fingerprint: e5a2f5723a13b3e8
     kind: code
     packages: [numpy]
     slots:
@@ -1400,7 +1400,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           r_gradient]}}
-    reviewed: 07bee8847a296501
+    reviewed: e5a2f5723a13b3e8
     review_digest: ac9dc1a45f623c31
   - id: F3-p11
     fingerprint: 1f91eff29167fadb
@@ -1424,7 +1424,7 @@ units:
     inputs: {t: given}
     names: [via_chain, via_subst, anchor_gap]
   - id: F3-p13
-    fingerprint: 5364aa955b9539c2
+    fingerprint: 42a501662a0ec7dd
     kind: code
     packages: [numpy]
     slots:
@@ -1450,10 +1450,10 @@ units:
     note: The statement asks for code that uses the names `hours` and `scores`, so a case may replace their values.
       Every substituted pair keeps five points, the hours are not all equal, and they are small enough for the nudges
       to settle down.
-    reviewed: 5364aa955b9539c2
+    reviewed: 42a501662a0ec7dd
     review_digest: 3daaeebd7d3ad1ef
   - id: F3-p14
-    fingerprint: 4c0b18d80179a246
+    fingerprint: 7b4bf9f37f2eb20c
     kind: code
     packages: [numpy]
     slots:
@@ -1476,7 +1476,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           l_gradient]}}
-    reviewed: 4c0b18d80179a246
+    reviewed: 7b4bf9f37f2eb20c
     review_digest: 99d0d9acc03ac8b7
   - id: F3-p15
     fingerprint: 47ae452ab9412496
@@ -1518,7 +1518,7 @@ units:
     reviewed: dc4ccd0f0f586a1f
     review_digest: 3271bc8d066c002f
   - id: F3-p17
-    fingerprint: f4069c3dcb18a89c
+    fingerprint: db14ab712a3c7ce8
     kind: code
     packages: [numpy]
     slots:
@@ -1542,7 +1542,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           m_gradients]}}
-    reviewed: f4069c3dcb18a89c
+    reviewed: db14ab712a3c7ce8
     review_digest: e4d131b826a1a5d8
   - id: F3-p18
     fingerprint: 009686bc116e7624
@@ -1670,7 +1670,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: F4-p05
-    fingerprint: b4a58bdb70d0d41e
+    fingerprint: 52b9ab106a40cd28
     kind: code
     packages: [numpy]
     slots:
@@ -1696,10 +1696,10 @@ units:
     - {what: '`max_length_change` is computed from the two arrays of lengths, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: b4a58bdb70d0d41e
+    reviewed: 52b9ab106a40cd28
     review_digest: 2c3076dabb88bad3
   - id: F4-p06
-    fingerprint: df1b0c98645e09b4
+    fingerprint: 2f97deb244bd2b7a
     kind: code
     packages: [numpy]
     slots:
@@ -1723,10 +1723,10 @@ units:
     - {what: '`agreement_gap` is computed from the two products, not typed in', place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot'], scope: {functions: [matmul_manual]}}
-    reviewed: df1b0c98645e09b4
+    reviewed: 2f97deb244bd2b7a
     review_digest: 2dcad18309fd5138
   - id: F4-p07
-    fingerprint: e6844a522eda1a93
+    fingerprint: fc7cf288838c2fd2
     kind: code
     packages: [numpy]
     slots:
@@ -1752,7 +1752,7 @@ units:
     - {what: '`diag_check` and `sym_check` are computed from `G` and `W`, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: e6844a522eda1a93
+    reviewed: fc7cf288838c2fd2
     review_digest: ef3ea60b029dafa7
   - id: F4-p08
     fingerprint: d3475625d1efb667
@@ -1779,7 +1779,7 @@ units:
     reviewed: d3475625d1efb667
     review_digest: 00077de432ada827
   - id: F4-p09
-    fingerprint: 8113ee4515d40185
+    fingerprint: 22345b284192b457
     kind: code
     packages: [numpy]
     slots:
@@ -1805,7 +1805,7 @@ units:
     - {what: '`ratio_gap` is computed from `col_of_ratios` and `u`, not typed in', place: checklist}
     forbid:
     - {banned: [np.outer, np.matmul, np.dot, for, while, comprehension, matmul, 'method:dot'], scope: editor}
-    reviewed: 8113ee4515d40185
+    reviewed: 22345b284192b457
     review_digest: 8dc51ea38ec14c5f
   - id: F4-p10
     fingerprint: 6aebda675bae2e14
@@ -1951,7 +1951,7 @@ units:
     reviewed: 06c92fa3567d24a0
     review_digest: 5c988899450474b0
   - id: F4-p16
-    fingerprint: bd8e990d0b0c8618
+    fingerprint: bfdb7af3922c217f
     kind: code
     packages: [numpy]
     slots:
@@ -1973,7 +1973,7 @@ units:
     - {what: (c) why high cosine rather than high covariance is the right detector, place: checklist}
     - {what: '`Gc` keeps the p07 bans and has no transpose-style call (they cover part (a) only, so they have no
         scope to scan)', place: checklist}
-    reviewed: bd8e990d0b0c8618
+    reviewed: bfdb7af3922c217f
     review_digest: 47dbff84acb9c263
   - id: F4-p17
     fingerprint: 380d1ed2ad171b57
@@ -2391,7 +2391,7 @@ units:
     inputs: {values: given, probs: given}
     names: [lhs, rhs]
   - id: F5-p13
-    fingerprint: 4ec3e7b0bc3c28e4
+    fingerprint: a84824aaf18d69b0
     kind: code
     packages: [numpy]
     slots:
@@ -2428,7 +2428,7 @@ units:
     note: The statement asks for code that uses the names `values` and `probs`, and says that only `values` changes.
       The probabilities, the minutes and the simulations stay. No substituted answer of parts (a) and (b) is a whole
       number.
-    reviewed: 4ec3e7b0bc3c28e4
+    reviewed: a84824aaf18d69b0
     review_digest: 087ffea0ebae7471
   - id: F5-p14
     fingerprint: b1086cb9f0375de8
@@ -2684,7 +2684,7 @@ units:
     inputs: {_options: later}
     names: [choice, squared_width_sum, exponent_num, exponent_den, raw_bound]
   - id: F5-p24
-    fingerprint: 32d52f28df30e8d1
+    fingerprint: 8c3281f951f8b190
     kind: code
     packages: [numpy]
     slots:
@@ -2693,7 +2693,7 @@ units:
     - {cell: 1, style: ellipsis, name: raw_hoeffding}
     - {cell: 1, style: ellipsis, name: theoretical_envelope}
     inputs: {SEED: given, N_TRIALS: given, N: given, P: given, EPSILON: given, rng: given, bernoulli_draws: given,
-      _check_rng: later}
+      _check_rng: later, _weights: later}
     derived: [sample_means, empirical_tail]
     names: [success_counts, raw_hoeffding, theoretical_envelope]
     form: program
@@ -2720,10 +2720,10 @@ units:
         or comparison', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.random.seed, scipy], scope: editor}
-    reviewed: 32d52f28df30e8d1
+    reviewed: 8c3281f951f8b190
     review_digest: bb63941baca21925
   - id: F5-p25
-    fingerprint: 9ef369f0b5de2f95
+    fingerprint: 4bc869054945da75
     kind: code
     packages: [numpy]
     slots:
@@ -2770,7 +2770,7 @@ units:
       place: checklist}
     forbid:
     - {banned: [for, while, comprehension, scipy, pandas], scope: editor}
-    reviewed: 9ef369f0b5de2f95
+    reviewed: 4bc869054945da75
     review_digest: a3dd592e54901cc5
 - unit: C1-ml-fundamentals
   concepts:
