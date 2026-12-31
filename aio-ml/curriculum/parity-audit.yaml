@@ -5053,8 +5053,8 @@ units:
     vary: [SEED]
     sets: 3
     answers:
-    - {what: add_interaction (the new column), place: part, observe: 'add_interaction(X_val.head(10))[["ridge_temp_c",
-        "soil_moisture_pct", "slope_deg", "temp_x_moisture"]]', under: substituted}
+    - {what: add_interaction (the new column), place: part, observe: 'add_interaction(X_val.head(10))[["temp_x_moisture"]]',
+      under: substituted}
     - {what: add_interaction (returns a copy), place: part, observe: '(lambda table: add_interaction(table).drop(columns="temp_x_moisture").equals(table)
         and "temp_x_moisture" not in table)(X_val.copy())', under: substituted, predicate: true}
     - {what: pipe (its steps and their settings), place: part, observe: '[(name, type(step).__name__) for name,
@@ -5068,7 +5068,7 @@ units:
     - {what: 'the bans that Check cannot see: no interaction added outside the pipeline, no preprocessing fitted
         on all rows, no validation rows transformed by hand', place: checklist}
     reviewed: 6555e2c9f239d298
-    review_digest: deebd8abee9a5dff
+    review_digest: d897a22164697d52
   - id: C4-p22
     fingerprint: a7f0f8371fa400c9
     kind: code

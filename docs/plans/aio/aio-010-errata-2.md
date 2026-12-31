@@ -91,5 +91,6 @@
 
 ### Round 3
 - **[codex] gpt-6.1-terra: APPROVE.** CONSENSUS.
+- Afterwards [opus] read every shipped text of the 40 scored Set B and C items of the pilot units (plan aio-008, round 2). One hit, `[FIXED]` as it proposed: C4 p21's first part listed all four columns, and so gave the checklist answer `n_features_after`. It observes the new column only; the second part compares the others.
 
 ## Post-Execution Report
