@@ -289,14 +289,13 @@ units:
     reviewed: ba412384989fb8bb
     review_digest: 355d54a1f9e8e2a0
   - id: B2-019-p11
-    fingerprint: 002783dce66e2f7f
+    fingerprint: c42346a6c7374cc5
     kind: package-bound
     unsupported: [torch]
     packages: [numpy, torch]
     slots:
     - {cell: 2, style: marker}
-    inputs: {q: given, k: given, v: given, allowed: given, reject_allowed: given, 'q_np, k_np, v_np': given, allowed_np: given,
-      scores_np: given, masked_np: given, shifted_np: given, exp_np: given, expected_weights: given, expected_output: given}
+    inputs: {q: given, k: given, v: given, allowed: given, reject_allowed: given, expected_weights: given, expected_output: given}
     names: [weights, output]
     functions: [ScaledMaskedAttention]
   - id: B2-019-p12

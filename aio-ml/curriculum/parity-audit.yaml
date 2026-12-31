@@ -2512,21 +2512,20 @@ units:
     reviewed: 0f1fc83dfa6c91ea
     review_digest: 53636228c9b847ee
   - id: F5-p21
-    fingerprint: b7b4d91d18cb66aa
+    fingerprint: 62a1a37fe3d51751
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: ellipsis, name: conditional_rate}
     - {cell: 1, style: ellipsis, name: bayes_binary}
     - {cell: 1, style: ellipsis, name: empirical_p_rain_given_alert}
-    inputs: {rain: given, alert: given, _expected_empirical: later, _p_e_given_h: later, _p_h: later, _p_e_given_not_h: later,
-      _expected_evidence: later, _expected_bayes: later, _expected_reverse: later, _list_event: later, _list_given: later,
-      _list_event_bool: later, _list_given_bool: later, _expected_list_rate: later, _numeric_event: later, _numeric_given: later,
-      _numeric_event_bool: later, _numeric_given_bool: later, _expected_numeric_rate: later}
+    inputs: {rain: given, alert: given, _numeric_event: later, _numeric_given: later}
     derived: [bayes_p_rain_given_alert]
     names: [empirical_p_rain_given_alert]
     functions: [conditional_rate, bayes_binary]
     form: expression
+    note: '`prior` lies strictly between zero and one, and the valid masks have a positive conditioning count. The
+      two masks have different counts, so a reversed direction gives another value.'
     sets: 3
     answers:
     - {what: conditional_rate, place: part, observe: 'conditional_rate(late, wet)', under: substituted, scalar: true}
@@ -2549,28 +2548,28 @@ units:
       under: substituted, raises: ValueError}
     - {what: 'bayes_binary: evidence that has probability zero', place: part, observe: 'bayes_binary(0, prior, 0)',
       under: substituted, raises: ValueError}
-    - {what: empirical_p_rain_given_alert, place: part, observe: abs(empirical_p_rain_given_alert - _expected_empirical)
-        < 1e-12, under: printed, predicate: true, scalar: true}
-    - {what: bayes_p_rain_given_alert, place: part, observe: abs(bayes_p_rain_given_alert - _expected_bayes) < 1e-12,
-      under: printed, predicate: true, scalar: true}
+    - {what: empirical_p_rain_given_alert, place: part, observe: 'abs(empirical_p_rain_given_alert + conditional_rate(~rain,
+        alert) - 1) < 1e-12', under: printed, predicate: true, scalar: true}
+    - {what: bayes_p_rain_given_alert, place: part, observe: 'abs(bayes_p_rain_given_alert - bayes_binary(0.80,
+        0.25, 0.10)) < 1e-12', under: printed, predicate: true, scalar: true}
     - {what: no division by the full sample size, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.mean, np.average, pandas], scope: editor}
-    note: '`prior` lies strictly between zero and one, and the valid masks have a positive conditioning count.'
-    reviewed: b7b4d91d18cb66aa
-    review_digest: 2a49fe9d1fce77ef
+    reviewed: 62a1a37fe3d51751
+    review_digest: 9d2b73a2e0b388b1
   - id: F5-p22
-    fingerprint: 49ed2d5e0c855060
+    fingerprint: ea8ea395e8ddb537
     kind: proof
+    packages: [numpy]
     slots:
     - {cell: 2, style: differs, name: posterior_num}
     - {cell: 2, style: differs, name: posterior_den}
     - {cell: 2, style: differs, name: bayes_direction}
-    inputs: {_prior: later, _sensitivity: later, _false_positive_rate: later, _positive_route: later, _all_positive_routes: later}
+    inputs: {_rng: later, _affected: later, _positive: later}
     derived: [_candidate]
     names: [posterior_num, posterior_den, bayes_direction]
   - id: F5-p23
-    fingerprint: e111097797a84d7d
+    fingerprint: 43e8867ff5f940ad
     kind: mc
     packages: [numpy]
     slots:
@@ -2579,10 +2578,10 @@ units:
     - {cell: 2, style: differs, name: exponent_num}
     - {cell: 2, style: differs, name: exponent_den}
     - {cell: 2, style: ellipsis, name: raw_bound}
-    inputs: {_widths: later, _expected_squared_width_sum: later, _expected_exponent: later, _expected_raw: later}
+    inputs: {_options: later}
     names: [choice, squared_width_sum, exponent_num, exponent_den, raw_bound]
   - id: F5-p24
-    fingerprint: 03e22812a1542a9b
+    fingerprint: f4dc63c6dae7c35f
     kind: code
     packages: [numpy]
     slots:
@@ -2591,25 +2590,26 @@ units:
     - {cell: 1, style: ellipsis, name: raw_hoeffding}
     - {cell: 1, style: ellipsis, name: theoretical_envelope}
     inputs: {SEED: given, N_TRIALS: given, N: given, P: given, EPSILON: given, rng: given, bernoulli_draws: given,
-      _check_rng: later, _expected_draws: later, _expected_counts: later, _expected_means: later, _expected_tail: later,
-      _expected_raw: later, _expected_envelope: later}
+      _check_rng: later}
     derived: [sample_means, empirical_tail]
     names: [success_counts, raw_hoeffding, theoretical_envelope]
     form: program
-    single_set: The statement says to use exactly this seed, these sizes and this threshold, and its given checks
-      rebuild the stream.
+    note: The statement pins the seed, the sizes and the threshold for the student; a case replaces them in the
+      given lines, and the cell works from the names. The number of trials stays. One set has a raw bound above
+      one, so the cap acts.
+    vary: [SEED, N, P, EPSILON]
+    sets: 3
     answers:
     - {what: 'bernoulli_draws, the pinned draw, left as given', place: checklist}
-    - {what: success_counts, place: part, observe: 'np.issubdtype(success_counts.dtype, np.integer) and np.array_equal(success_counts,
-        _expected_counts)', under: printed, predicate: true}
-    - {what: sample_means, place: part, observe: 'np.allclose(sample_means, _expected_means, atol=0.0, rtol=0.0)',
-      under: printed, predicate: true}
-    - {what: empirical_tail, place: part, observe: abs(empirical_tail - _expected_tail) < 1e-12, under: printed,
-      predicate: true, scalar: true}
-    - {what: raw_hoeffding, place: part, observe: abs(raw_hoeffding - _expected_raw) < 1e-12, under: printed, predicate: true,
-      scalar: true}
-    - {what: theoretical_envelope, place: part, observe: abs(theoretical_envelope - _expected_envelope) < 1e-12,
-      under: printed, predicate: true, scalar: true}
+    - {what: 'success_counts, integer, at sampled rows', place: part, observe: 'success_counts[::997]', under: substituted,
+      strict: integer}
+    - {what: 'success_counts, how often each count occurs over all rows', place: part, observe: np.bincount(success_counts),
+      under: substituted}
+    - {what: sample_means, place: part, observe: 'np.array_equal(sample_means, success_counts / N)', under: substituted,
+      predicate: true}
+    - {what: empirical_tail, place: part, observe: empirical_tail, under: substituted, scalar: true}
+    - {what: raw_hoeffding, place: part, observe: raw_hoeffding, under: substituted, scalar: true}
+    - {what: theoretical_envelope, place: part, observe: theoretical_envelope, under: substituted, scalar: true}
     - {what: 'independence, boundedness and width stated', place: checklist}
     - {what: the exact lower and upper success-count boundaries, place: checklist}
     - {what: the empirical estimate distinguished from the theorem, place: checklist}
@@ -2618,10 +2618,10 @@ units:
         or comparison', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.random.seed, scipy], scope: editor}
-    reviewed: 03e22812a1542a9b
-    review_digest: e60b9ab8f06ce68a
+    reviewed: f4dc63c6dae7c35f
+    review_digest: e21b23c254d0581a
   - id: F5-p25
-    fingerprint: 3c698865ab529fb3
+    fingerprint: 97f8a59ba999393c
     kind: code
     packages: [numpy]
     slots:
@@ -2634,49 +2634,46 @@ units:
     - {cell: 1, style: ellipsis, name: raw_audit_bound}
     - {cell: 1, style: ellipsis, name: audit_envelope}
     - {cell: 1, style: differs, name: decision}
-    inputs: {N: given, EPSILON: given, SEED: given, N_TRIALS: given, rng: later, _need_and_alert: later, _need_total: later,
-      _not_need_and_alert: later, _not_need_total: later, _population: later, _expected_direct: later, _expected_alert_given_need: later,
-      _expected_need: later, _expected_alert_given_not_need: later, _expected_evidence: later, _expected_bayes: later,
-      _expected_raw: later, _expected_envelope: later, _expected_decision: later, _check_rng: later, _expected_counts: later,
-      _expected_means: later, _expected_empirical: later}
+    inputs: {N: given, EPSILON: given, SEED: given, N_TRIALS: given, rng: later, _check_rng: later}
     derived: [success_counts, sample_means, empirical_audit_tail]
     names: [p_need_given_alert, p_alert_given_need, p_need, p_alert_given_not_need, p_need_given_alert_bayes, raw_audit_bound,
       audit_envelope, decision]
     form: program
-    single_set: The statement gives the table, the sizes and the seed in its text, and its given checks rebuild
-      every target.
+    note: The table is in the text, so its rates are observed once and tied to its counts. A case replaces the audit
+      size, the threshold and the seed in the given lines. The number of trials stays. One set has a raw bound above
+      one, so the cap acts.
+    vary: [SEED, N, EPSILON]
+    sets: 3
     answers:
-    - {what: p_need_given_alert, place: part, observe: abs(p_need_given_alert - _expected_direct) < 1e-12, under: printed,
+    - {what: p_need_given_alert, place: part, observe: abs(148 * p_need_given_alert - 54) < 1e-9, under: printed,
       predicate: true, scalar: true}
-    - {what: p_alert_given_need, place: part, observe: abs(p_alert_given_need - _expected_alert_given_need) < 1e-12,
-      under: printed, predicate: true, scalar: true}
-    - {what: p_need, place: part, observe: abs(p_need - _expected_need) < 1e-12, under: printed, predicate: true,
-      scalar: true}
-    - {what: p_alert_given_not_need, place: part, observe: abs(p_alert_given_not_need - _expected_alert_given_not_need)
-        < 1e-12, under: printed, predicate: true, scalar: true}
-    - {what: p_need_given_alert_bayes, place: part, observe: abs(p_need_given_alert_bayes - _expected_bayes) < 1e-12,
-      under: printed, predicate: true, scalar: true}
+    - {what: p_alert_given_need, place: part, observe: abs(60 * p_alert_given_need - 54) < 1e-9, under: printed,
+      predicate: true, scalar: true}
+    - {what: p_need, place: part, observe: abs(1000 * p_need - 60) < 1e-9, under: printed, predicate: true, scalar: true}
+    - {what: p_alert_given_not_need, place: part, observe: abs(940 * p_alert_given_not_need - 94) < 1e-9, under: printed,
+      predicate: true, scalar: true}
+    - {what: p_need_given_alert_bayes, place: part, observe: abs(148 * p_need_given_alert_bayes - 54) < 1e-9, under: printed,
+      predicate: true, scalar: true}
     - {what: (a) denominator 148 versus 60, place: checklist}
     - {what: (a) the zero-denominator rule, place: checklist}
-    - {what: raw_audit_bound, place: part, observe: abs(raw_audit_bound - _expected_raw) < 1e-12, under: printed,
-      predicate: true, scalar: true}
-    - {what: audit_envelope, place: part, observe: abs(audit_envelope - _expected_envelope) < 1e-12, under: printed,
-      predicate: true, scalar: true}
+    - {what: raw_audit_bound, place: part, observe: raw_audit_bound, under: substituted, scalar: true}
+    - {what: audit_envelope, place: part, observe: audit_envelope, under: substituted, scalar: true}
     - {what: '(b) the assumptions, the width, the factor 2 and the vacuity', place: checklist}
     - {what: decision, place: checklist}
     - {what: (c) the justification of both conditions, place: checklist}
-    - {what: success_counts, place: part, observe: 'np.array_equal(success_counts, _expected_counts)', under: printed,
+    - {what: 'success_counts, at sampled trials', place: part, observe: 'success_counts[::997]', under: substituted,
+      strict: integer}
+    - {what: 'success_counts, how often each count occurs over all trials', place: part, observe: np.bincount(success_counts),
+      under: substituted}
+    - {what: sample_means, place: part, observe: 'np.array_equal(sample_means, success_counts / N)', under: substituted,
       predicate: true}
-    - {what: sample_means, place: part, observe: 'np.allclose(sample_means, _expected_means, atol=0.0, rtol=0.0)',
-      under: printed, predicate: true}
-    - {what: empirical_audit_tail, place: part, observe: abs(empirical_audit_tail - _expected_empirical) < 1e-12,
-      under: printed, predicate: true, scalar: true}
+    - {what: empirical_audit_tail, place: part, observe: empirical_audit_tail, under: substituted, scalar: true}
     - {what: 'nothing hard-coded, the given random call and order, and no mean-space subtraction for the tail',
       place: checklist}
     forbid:
     - {banned: [for, while, comprehension, scipy, pandas], scope: editor}
-    reviewed: 3c698865ab529fb3
-    review_digest: d6179686d71c6e28
+    reviewed: 97f8a59ba999393c
+    review_digest: 25157e8d33e74b37
 - unit: C1-ml-fundamentals
   concepts:
   - concept: supervised-vs-unsupervised
@@ -4406,7 +4403,7 @@ units:
     reviewed: 1e8fc006e1bfc563
     review_digest: 72108dc2843e1fc0
   - id: C3-p19
-    fingerprint: a89475902b858da4
+    fingerprint: 2051256db49052b2
     kind: code
     packages: [numpy]
     slots:
@@ -4415,8 +4412,8 @@ units:
     - {cell: 3, style: differs, name: diagnosis_c}
     - {cell: 3, style: differs, name: diagnosis_d}
     - {cell: 3, style: differs, name: diagnosis_e}
-    inputs: {transcripts: given, TRANSCRIPT_DIGEST: later, expected_count: later, diagnosis_codes: later, derived_codes: later}
-    derived: [committed_diagnoses, committed_codes, agreement]
+    inputs: {transcripts: given, TRANSCRIPT_DIGEST: later, expected_count: later, canonical: later}
+    derived: [committed_diagnoses]
     names: [diagnosis_a, diagnosis_e, diagnosis_b, diagnosis_c, diagnosis_d]
     form: self
     fallback: Every code answer is a choice from five given strings, the digest check pins the transcripts, and
@@ -4433,7 +4430,7 @@ units:
     - {what: 'the evidence sentence for transcript D, citing a trace field', place: self}
     - {what: 'the evidence sentence for transcript E, citing a trace field', place: self}
     - {what: '`step_over_eta_grad` cited explicitly for the two transcripts that need it', place: self}
-    reviewed: a89475902b858da4
+    reviewed: 2051256db49052b2
     review_digest: 844245887b65c03d
 - unit: C4-classical-ml-practice
   concepts:
@@ -7232,16 +7229,16 @@ units:
     reviewed: 3f8623d27be189e9
     review_digest: 9a022a265fb56e68
   - id: F7-p06
-    fingerprint: 710d4c6b109fa70d
+    fingerprint: 5f09221dc2ac008a
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: ellipsis, name: poly2_gram}
-    inputs: {ATOL: given, RTOL: given, _fixtures_p06: later, _invalid_p06: later}
+    inputs: {ATOL: given, RTOL: given, _fixtures_p06: later, _values_p06: later, _invalid_p06: later}
     functions: [poly2_gram]
     form: expression
-    sets: 3
     note: Each `X` has at most seven rows.
+    sets: 3
     answers:
     - {what: K, place: part, observe: poly2_gram(X), under: substituted, strict: float}
     - {what: the input is not mutated, place: part, observe: '(lambda given: poly2_gram(given) is not None and np.array_equal(given,
@@ -7254,15 +7251,15 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: poly2_gram(X_not_real), under: substituted,
       raises: ValueError}
-    reviewed: 710d4c6b109fa70d
+    reviewed: 5f09221dc2ac008a
     review_digest: ca6d68397abcdd8a
   - id: F7-p07
-    fingerprint: c79e6eff4e0d3bf0
+    fingerprint: 57ce8568e1bcb177
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: ellipsis, name: negative_eigen_witness}
-    inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _invalid_p07: later}
+    inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _smallest_p07: later, _invalid_p07: later}
     functions: [negative_eigen_witness]
     form: expression
     sets: 3
@@ -7286,8 +7283,9 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: negative_eigen_witness(K_not_real), under: substituted,
       raises: ValueError}
-    reviewed: c79e6eff4e0d3bf0
-    review_digest: c46c189b6a37e2b7
+    note: The argument sets include a matrix with two different negative eigenvalues.
+    reviewed: 57ce8568e1bcb177
+    review_digest: 8b52630f408fb734
   - id: F7-p08
     fingerprint: 4d6f932b27365738
     kind: code
@@ -7366,18 +7364,18 @@ units:
     reviewed: 11ac118085b9a913
     review_digest: 8fb2b7ad858a3f1e
   - id: F7-p10
-    fingerprint: 513f59541c4710a1
+    fingerprint: 04f98f3026874363
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: ellipsis, name: kkt_residuals}
-    inputs: {ATOL: given, RTOL: given, _KEYS_P10: later, _cases_p10: later, _base_p10: later, _invalid_p10: later,
-      _overflow_p10: later}
+    inputs: {ATOL: given, RTOL: given, _KEYS_P10: later, _cases_p10: later, _values_p10: later, _base_p10: later,
+      _invalid_p10: later, _overflow_p10: later}
     functions: [kkt_residuals]
     form: expression
-    sets: 3
     note: The sets include a case without inequalities and a case without equalities, and tuples that break each
       condition.
+    sets: 3
     answers:
     - {what: primal_inequality, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
         lam, nu)["primal_inequality"]', under: substituted, scalar: true, strict: float}
@@ -7400,7 +7398,7 @@ units:
         g_values, g_grads, h_values, h_grads, lam, nu)', under: substituted, raises: ValueError}
     - {what: ValueError when finite inputs overflow, place: part, observe: kkt_residuals(*finite_but_overflowing),
       under: substituted, raises: ValueError}
-    reviewed: 513f59541c4710a1
+    reviewed: 04f98f3026874363
     review_digest: 437966e3f91cdac7
   - id: F7-p11
     fingerprint: da5a887766c9d991
@@ -9887,7 +9885,7 @@ units:
     reviewed: 0e36f230ce8ed988
     review_digest: 2f82f3d52304d124
   - id: C11-p17
-    fingerprint: 315cf74bc18c40eb
+    fingerprint: 23cc13bb37c608b6
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -9905,11 +9903,9 @@ units:
     - {cell: 6, style: marker}
     - {cell: 6, style: ellipsis}
     inputs: {SEED: given, SIGNAL: given, sweep_ks: given, df: given, FEATURES: given, X: given, y: given, stage_trace: given,
-      probe: later, '_grader_X_tr, _grader_X_val, _grader_y_tr, _grader_y_val': later, _grader_all_features: later,
-      _grader_steps: later, _grader_changes: later}
+      probe: later, _steps: later, _changes: later}
     derived: [probe_predictions, direct_probe_predictions, contract_checks, final_scaler, final_knn, contract_ok,
-      _grader_baseline_f1, '_grader_iter1_k, _grader_iter1_f1', _grader_iter2_f1, _grader_iter2_accepted, _grader_pre_iter3_k,
-      '_grader_iter3_k, _grader_iter3_f1', _grader_iter3_accepted, _grader_scores, _grader_accepted, _grader_log,
+      _in_rows, '_baseline, _sweep, _signal, _repeat', '_is_baseline, _new_k, _keeps_signal, _new_k_again', _before_repeat,
       run_a, run_b, saved_log, saved_predictions]
     names: [final_val_f1, cell_plan, log_df, selected_features, selected_k, final_model]
     functions: [predict_labels, run_submission]
@@ -9920,13 +9916,20 @@ units:
     answers:
     - {what: 'log_df, val_f1', place: part, observe: 'log_df["val_f1"]', under: substituted}
     - {what: 'log_df, its columns, step and change', place: part, observe: 'list(log_df.columns) == ["step", "change",
-        "val_f1", "accepted"] and log_df["step"].tolist() == _grader_steps and log_df["change"].tolist() == _grader_changes',
+        "val_f1", "accepted"] and log_df["step"].tolist() == _steps and log_df["change"].tolist() == _changes',
       under: substituted, predicate: true}
-    - {what: 'log_df, accepted', place: part, observe: 'log_df["accepted"].tolist() == _grader_accepted', under: substituted,
-      predicate: true}
+    - {what: 'log_df, accepted: the first three rows follow from the scores, and the last agrees with them', place: part,
+      observe: 'log_df["accepted"].dtype == bool and log_df["accepted"].tolist()[:3] == [True, _sweep > _baseline,
+        _signal > _sweep] and (_new_k_again or _repeat == max(_sweep, _signal)) and (_keeps_signal or not _new_k_again)',
+      under: substituted, predicate: true}
     - {what: final_val_f1, place: part, observe: final_val_f1, under: substituted, scalar: true, strict: float}
-    - {what: selected_features and selected_k, place: part, observe: list(selected_features) == _grader_current_features
-        and int(selected_k) == _grader_current_k, under: substituted, predicate: true}
+    - {what: 'selected_features and selected_k: the features follow from the scores, and a separately scaled kNN
+        with that k earns final_val_f1 on the pinned carve', place: part, observe: 'list(selected_features) == (SIGNAL
+        if _signal > _sweep else FEATURES) and int(selected_k) in sweep_ks and (lambda fit, check, fit_y, check_y:
+        np.isclose(f1_score(check_y, KNeighborsClassifier(int(selected_k)).fit((fit - fit.mean(axis=0)) / fit.std(axis=0,
+        ddof=0), fit_y).predict((check - fit.mean(axis=0)) / fit.std(axis=0, ddof=0)), average="macro"), final_val_f1,
+        rtol=0, atol=1e-12))(*train_test_split(X.loc[:, list(selected_features)], y, test_size=150, random_state=SEED,
+        stratify=y))', under: substituted, predicate: true}
     - {what: 'final_model, fitted on all 600 scaled rows of the selected features and on their labels', place: part,
       observe: 'int(final_scaler.n_samples_seen_) == len(X) and final_knn.n_neighbors == int(selected_k) and np.allclose(final_scaler.mean_,
         X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) and np.allclose(final_scaler.scale_, X.loc[:,
@@ -9942,14 +9945,15 @@ units:
         and list(run_a[2]) == list(run_b[2]) == list(selected_features) and run_a[3] == run_b[3] == selected_k',
       under: substituted, predicate: true}
     - {what: p17_log.csv, place: part, observe: 'list(saved_log.columns) == ["step", "change", "val_f1", "accepted"]
-        and saved_log["step"].tolist() == _grader_steps and saved_log["change"].tolist() == _grader_changes and
-        np.allclose(saved_log["val_f1"], _grader_scores, atol=1e-12, rtol=0) and saved_log["accepted"].tolist()
-        == _grader_accepted', under: substituted, predicate: true}
+        and saved_log["step"].tolist() == _steps and saved_log["change"].tolist() == _changes and np.allclose(saved_log["val_f1"],
+        log_df["val_f1"], atol=1e-12, rtol=0) and saved_log["accepted"].tolist() == log_df["accepted"].tolist()',
+      under: substituted, predicate: true}
     - {what: p17_predictions.csv, place: part, observe: 'list(saved_predictions.columns) == ["row_id", "prediction"]
         and saved_predictions["row_id"].tolist() == probe.index.tolist() and saved_predictions["prediction"].tolist()
         == direct_probe_predictions.tolist()', under: substituted, predicate: true}
     - {what: the stage trace, place: part, observe: 'stage_trace == ["setup", "baseline", "iter-1", "iter-2", "iter-3",
         "refit", "package"]', under: substituted, predicate: true}
+    - {what: 'log_df, accepted in the last row: whether the repeated sweep changed k', place: checklist}
     - {what: 'row 1, Approach: the selected recipe, the pinned protocol and final_val_f1', place: checklist}
     - {what: 'row 1, Intuition', place: checklist}
     - {what: 'row 1, Alternatives: at least one logged alternative and an honest selection-on-validation limitation',
@@ -9962,10 +9966,10 @@ units:
     - {what: 'row 6, the rendered CPU/GPU declaration', place: checklist}
     - {what: 'the bans that Check cannot see: no supervised model but kNN, only the three pinned moves, the held-back
         split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
-    reviewed: 315cf74bc18c40eb
-    review_digest: 7b2716c23c7d7993
+    reviewed: 23cc13bb37c608b6
+    review_digest: 81864514bda06912
   - id: C11-p18
-    fingerprint: 84facdc4c298a4b2
+    fingerprint: f392161cfdc99e00
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -9987,51 +9991,59 @@ units:
     - {cell: 5, style: marker}
     - {cell: 5, style: ellipsis}
     inputs: {SEED: given, K_GRID: given, df: given, FEATURES: given, X: given, y: given, stage_trace: given, probe: later,
-      '_grader_X_tr, _grader_X_val, _grader_y_tr, _grader_y_val': later, _grader_raw_records: later, '_grader_claimed_score, _grader_raw_k, _grader_raw_model': later,
-      _grader_raw_macro_f1: later, _grader_grid_scores: later, _grader_best_score: later}
-    derived: [probe_predictions, direct_probe_predictions, contract_checks, contract_ok, raw_scaler, raw_knn, _grader_selected_k,
-      _grader_selected_flags, final_scaler, final_knn, saved_audit, saved_predictions]
+      _carve: later}
+    derived: [probe_predictions, direct_probe_predictions, contract_checks, contract_ok, _raw_input, _logged, _position,
+      saved_audit, saved_predictions]
     names: [final_model, cell_audit, cell_plan, k, raw_selected_model, raw_selected_k, claimed_score, raw_selected_macro_f1,
       selection_log, val_f1, selected_k, corrected_val_f1]
     functions: [predict_labels]
     notes: ['`claimed_score` is given, but the solution writes it differently: it counts as a slot, not an input',
       '`raw_selected_macro_f1` is given, but the solution writes it differently: it counts as a slot, not an input']
     form: program
-    note: The program writes p18_audit.csv and p18_predictions.csv in its own folder and reads them back.
-    single_set: The transcript of the raw submission fixes the seed and the carve, and the metric audit is about
-      that one draft.
+    note: The program writes p18_audit.csv and p18_predictions.csv in its own folder and reads them back. A case
+      replaces the seed, so the raw draft and the corrected grid are both run on another carve.
+    vary: [SEED]
+    sets: 2
     answers:
-    - {what: raw_selected_model and raw_selected_k, place: part, observe: 'raw_knn.n_neighbors == int(raw_selected_k)
-        == _grader_raw_k and np.array_equal(raw_selected_model.predict(raw_grader_input), _grader_raw_model.predict(_grader_X_val))',
-      under: printed, predicate: true}
-    - {what: claimed_score, place: part, observe: 'np.allclose(claimed_score, _grader_claimed_score, atol=1e-12,
-        rtol=0)', under: printed, predicate: true, scalar: true}
-    - {what: raw_selected_macro_f1, place: part, observe: 'np.allclose(raw_selected_macro_f1, _grader_raw_macro_f1,
-        atol=1e-12, rtol=0)', under: printed, predicate: true, scalar: true}
-    - {what: 'selection_log, its columns, k and val_f1', place: part, observe: 'list(selection_log.columns) == ["k",
-        "val_f1", "selected"] and selection_log["k"].tolist() == K_GRID.tolist() and np.allclose(selection_log["val_f1"],
-        _grader_grid_scores, atol=1e-12, rtol=0)', under: printed, predicate: true}
-    - {what: 'selection_log, selected', place: part, observe: 'selection_log["selected"].tolist() == _grader_selected_flags',
-      under: printed, predicate: true}
-    - {what: selected_k, place: part, observe: int(selected_k) == _grader_selected_k, under: printed, predicate: true,
-      scalar: true}
-    - {what: corrected_val_f1, place: part, observe: 'isinstance(corrected_val_f1, float) and np.allclose(corrected_val_f1,
-        _grader_best_score, atol=1e-12, rtol=0)', under: printed, predicate: true, scalar: true}
-    - {what: 'final_model, fitted on all 600 scaled rows and on their labels', place: part, observe: 'int(final_scaler.n_samples_seen_)
-        == len(X) and final_knn.n_neighbors == _grader_selected_k and np.allclose(final_scaler.mean_, X.to_numpy().mean(axis=0))
-        and np.allclose(final_knn._fit_X, (X.to_numpy() - X.to_numpy().mean(axis=0)) / X.to_numpy().std(axis=0))
-        and np.array_equal(final_knn.classes_[final_knn._y], y) and np.array_equal(final_knn.predict(final_knn._fit_X),
-        KNeighborsClassifier(n_neighbors=final_knn.n_neighbors).fit(final_knn._fit_X, y).predict(final_knn._fit_X))
-        and np.allclose(final_scaler.scale_, X.to_numpy().std(axis=0))', under: printed, predicate: true}
+    - {what: 'raw_selected_model, fitted on the scaled training rows of the pinned carve and on their labels, with
+        raw_selected_k neighbors', place: part, observe: 'all(map(np.array_equal, (X_train, X_val, y_train, y_val),
+        _carve)) and int(raw_selected_model.steps[0][1].n_samples_seen_) == len(X_train) and raw_selected_model.steps[1][1].n_neighbors
+        == int(raw_selected_k) and np.allclose(raw_selected_model.steps[0][1].mean_, X_train.to_numpy().mean(axis=0))
+        and np.allclose(raw_selected_model.steps[0][1].scale_, X_train.to_numpy().std(axis=0)) and np.allclose(raw_selected_model.steps[1][1]._fit_X,
+        (X_train.to_numpy() - X_train.to_numpy().mean(axis=0)) / X_train.to_numpy().std(axis=0)) and np.array_equal(raw_selected_model.steps[1][1].classes_[raw_selected_model.steps[1][1]._y],
+        y_train) and np.array_equal(raw_selected_model.steps[1][1].predict(raw_selected_model.steps[1][1]._fit_X),
+        KNeighborsClassifier(int(raw_selected_k)).fit(raw_selected_model.steps[1][1]._fit_X, y_train).predict(raw_selected_model.steps[1][1]._fit_X))',
+      under: substituted, predicate: true}
+    - {what: raw_selected_k, place: part, observe: 'max((KNeighborsClassifier(k).fit((X_train - X_train.mean(axis=0))
+        / X_train.std(axis=0, ddof=0), y_train).score((X_val - X_train.mean(axis=0)) / X_train.std(axis=0, ddof=0),
+        y_val), k) for k in range(1, 52, 2))[1] == int(raw_selected_k)', under: substituted, predicate: true, scalar: true}
+    - {what: claimed_score, place: part, observe: claimed_score, under: substituted, scalar: true}
+    - {what: raw_selected_macro_f1, place: part, observe: raw_selected_macro_f1, under: substituted, scalar: true}
+    - {what: 'selection_log, val_f1', place: part, observe: 'selection_log["val_f1"]', under: substituted}
+    - {what: 'selection_log, its columns and k', place: part, observe: 'list(selection_log.columns) == ["k", "val_f1",
+        "selected"] and selection_log["k"].tolist() == K_GRID.tolist()', under: substituted, predicate: true}
+    - {what: 'selection_log, selected: one row, the first with the best score', place: part, observe: 'selection_log["selected"].dtype
+        == bool and selection_log["selected"].sum() == 1 and np.argmax(selection_log["selected"]) == np.argmax(selection_log["val_f1"])',
+      under: substituted, predicate: true}
+    - {what: selected_k, place: part, observe: 'int(selected_k) == K_GRID[np.argmax(selection_log["val_f1"])]',
+      under: substituted, predicate: true, scalar: true}
+    - {what: corrected_val_f1, place: part, observe: corrected_val_f1, under: substituted, scalar: true, strict: float}
+    - {what: 'final_model, fitted on all 600 scaled rows and on their labels', place: part, observe: 'int(final_model.steps[0][1].n_samples_seen_)
+        == len(X) and final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
+        X.to_numpy().mean(axis=0)) and np.allclose(final_model.steps[0][1].scale_, X.to_numpy().std(axis=0)) and
+        np.allclose(final_model.steps[1][1]._fit_X, (X.to_numpy() - X.to_numpy().mean(axis=0)) / X.to_numpy().std(axis=0))
+        and np.array_equal(final_model.steps[1][1].classes_[final_model.steps[1][1]._y], y) and np.array_equal(final_model.steps[1][1].predict(final_model.steps[1][1]._fit_X),
+        KNeighborsClassifier(int(selected_k)).fit(final_model.steps[1][1]._fit_X, y).predict(final_model.steps[1][1]._fit_X))',
+      under: substituted, predicate: true}
     - {what: predict_labels, place: part, observe: 'predict_labels(probe).index.equals(probe.index) and np.array_equal(predict_labels(probe).to_numpy(),
-        direct_probe_predictions)', under: printed, predicate: true}
+        direct_probe_predictions)', under: substituted, predicate: true}
     - {what: 'p18_audit.csv, its schema, row order and submitted types', place: part, observe: 'list(saved_audit.columns)
         == ["cell_number", "submitted_type", "required_type", "defect", "repair"] and saved_audit["cell_number"].tolist()
         == [1, 2, 3, 4, 5, 6] and saved_audit["submitted_type"].tolist() == ["code", "text", "code", "text", "code",
-        "text"] and set(saved_audit["required_type"]) <= {"text", "code", "split"}', under: printed, predicate: true}
+        "text"] and set(saved_audit["required_type"]) <= {"text", "code", "split"}', under: substituted, predicate: true}
     - {what: p18_predictions.csv, place: part, observe: 'list(saved_predictions.columns) == ["row_id", "prediction"]
         and saved_predictions["row_id"].tolist() == probe.index.tolist() and saved_predictions["prediction"].tolist()
-        == direct_probe_predictions.tolist()', under: printed, predicate: true}
+        == direct_probe_predictions.tolist()', under: substituted, predicate: true}
     - {what: 'the stage trace is exact on a fresh run, and its given lines are unchanged', place: checklist}
     - {what: 'row 1, corrected Approach: bounded selection, pinned validation, macro-F1 and full refit', place: checklist}
     - {what: 'row 1, corrected Intuition', place: checklist}
@@ -10048,8 +10060,8 @@ units:
     - {what: 'row 6, the diagnosis of the GPU use and the exact round boundary', place: checklist}
     - {what: 'the bans that Check cannot see: no supervised model but kNN, no undeclared or unbounded search, the
         held-back split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
-    reviewed: 84facdc4c298a4b2
-    review_digest: 18ac84f0331be040
+    reviewed: f392161cfdc99e00
+    review_digest: adee94b7b6fd0a84
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code

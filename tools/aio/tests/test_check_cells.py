@@ -22,7 +22,8 @@ import yaml
 from tools.aio import parity_audit as pa
 
 ROOT = Path(__file__).resolve().parents[3]
-# The check cells as they were at the parent of 03b6db8, before the correction.
+# The check cells before their correction: at the parent of 03b6db8 for the first eleven problems, at
+# the parent of 9bb8c03 for the other twelve. For B2-019-p11 it is the scaffold cell.
 BEFORE = json.loads((Path(__file__).parent / "fixtures" / "check_cells_before_aio_009.json")
                     .read_text(encoding="utf-8"))
 SLOT = re.compile(r"YOUR CODE|write (?:your|the required)", re.IGNORECASE)
@@ -41,6 +42,23 @@ GIVEN_AWAY = {
     "F7-p20": "2.0 * (x_star_p20 - 3.0) + lambda_star_p20[0] - lambda_star_p20[1]",
     "C9-p20": "X_p20.shape[0] - 1",
     "C9-p21": "np.linalg.svd(Xc_p21, full_matrices=False)",
+    "F5-p24": "2.0 * np.exp(-2.0 * N * EPSILON ** 2)",
+    "F5-p25": "2.0 * np.exp(-2.0 * N * EPSILON ** 2)",
+    "C11-p17": "train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)",
+}
+# The same for the cells where the comparison finds nothing decisive, because the check uses its own names
+# or another route: text that reading found, which must be gone from the whole statement.
+READ = {
+    "F5-p21": ["_expected_evidence", "int((rain & alert).sum()) / int(alert.sum())"],
+    "F5-p22": ["_sensitivity * _prior", "_all_positive_routes"],
+    "F5-p23": ["Fraction(2 * 12 ** 2, 4 * _expected_squared_width_sum)", "[1] * 6 + [2] * 6"],
+    "F7-p06": ["(1.0 + _X_p06 @ _X_p06.T) ** 2"],
+    "F7-p07": ["np.linalg.eigvalsh(_S_p07)[0]"],
+    "F7-p10": ["def _reference_p10", "primal_ineq = 0.0 if g_values.size == 0"],
+    "C3-p19": ["def fault_signatures", "hits.add"],
+    "C11-p17": ["_grader_sweep", "_grader_accepted"],
+    "C11-p18": ["_grader_raw_records", "_grader_grid_scores"],
+    "B2-019-p11": ["np.where(allowed_np, scores_np, -np.inf)", "np.swapaxes(k_np, -1, -2)"],
 }
 # What still matches, and why the rule of plan aio-009 (item 4) allows it.
 REVIEWED = {
@@ -68,6 +86,33 @@ REVIEWED = {
         ["Phi_p17 @ Phi_p17.T", "np.max(np.abs(K_p17 - Phi_p17 @ Phi_p17.T))"],
         "the text and the scaffold spell out the relation and the gap; the features are not stated"),
     "C9-p20": {"X_p20 - mu_p20": "the text defines the centered data as this difference"},
+    "F5-p23": {
+        "2.0 * np.exp(-exponent_num / exponent_den)":
+            "the text prints the normal form with p/q; the numbers in it are the student's",
+    },
+    "F5-p24": {
+        "min(1.0, raw_hoeffding)": "the text says that the envelope is capped at 1",
+        "bernoulli_draws.sum": "one total over all draws, not the row sums; the text names the summing",
+    },
+    "F5-p25": {
+        "min(1.0, raw_audit_bound)": "the text asks for the capped bound, and p24 states the cap at 1",
+        "p_need_given_alert >= 0.35 and audit_envelope <= 0.05": "part (c) prints both conditions",
+    },
+    "F7-p10": dict.fromkeys(
+        ["np.errstate(over='ignore', invalid='ignore')", "literal 'ignore'"],
+        "it silences the warnings of the overflow probe and shows no residual"),
+    "C11-p17": {
+        "probe_predictions.to_numpy()": "the student's own answer, compared with the given direct prediction",
+        "int(selected_k)": "the student's own answer",
+        "['scaled 5-NN, all 12 features', 'k sweep [5, 7, 9, 11, 15]', 'try SIGNAL features', "
+        "'repeat k sweep [5, 7, 9, 11, 15]']": "the text prints the four strings",
+        "['step', 'change', 'val_f1', 'accepted']": "the text prints the columns",
+    },
+    "C11-p18": {
+        "probe_predictions.to_numpy()": "the student's own answer, compared with the given direct prediction",
+        "['k', 'val_f1', 'selected']": "the text prints the columns",
+        "['cell_number', 'submitted_type', 'required_type', 'defect', 'repair']": "the text prints the columns",
+    },
 }
 
 
@@ -130,7 +175,7 @@ def matches(statement: Path, solution: Path, checks: list[str] | None = None) ->
 
 @pytest.fixture(scope="module")
 def items() -> dict[str, tuple[str, Path, Path]]:
-    return practice("aio-ml")
+    return practice("aio-ml") | practice("aio-dl")
 
 
 @pytest.mark.parametrize("item", GIVEN_AWAY)
@@ -141,7 +186,21 @@ def test_the_old_check_cell_gave_the_answer_away(items, item) -> None:
     assert GIVEN_AWAY[item] not in REVIEWED.get(item, {})
 
 
-@pytest.mark.parametrize("item", GIVEN_AWAY)
+@pytest.mark.parametrize("item", READ)
+def test_what_reading_found_in_the_old_cell_is_gone(items, item) -> None:
+    _set, statement, _solution = items[item]
+    old = "".join("".join(BEFORE[item]).split())
+    now = "".join("".join(cell.source for cell in pa.read_cells(statement)).split())
+    for text in READ[item]:
+        written = "".join(text.split())
+        assert written in old and written not in now, text
+
+
+def test_every_old_cell_is_shown_to_give_something_away() -> None:
+    assert set(BEFORE) == set(GIVEN_AWAY) | set(READ)
+
+
+@pytest.mark.parametrize("item", BEFORE)
 def test_a_corrected_check_cell_holds_only_reviewed_relations(items, item) -> None:
     _set, statement, solution = items[item]
     assert split_checks(pa.read_cells(statement))[1], "the statement lost its check cell"
