@@ -58,10 +58,8 @@ MISTAKES = {
     ],
     "C1-p14": [
         ("the readings are not sorted", "s = np.sort(X_train)", "s = X_train"),
-        ("the counts run over the thresholds of the test labels' order",
-         "TPs = np.sum(preds & (y_train == 1)[None, :], axis=1)",
-         "TPs = np.sum(preds & (y_train == 1)[None, ::-1], axis=1)"),
-        ("a reading equal to or above the cutoff is not flagged", "X_train[None, :] >= thresholds[:, None]",
+        ("recall divides by the flagged parts", "TPs / (TPs + FNs)", "TPs / np.maximum(flagged, 1)"),
+        ("the readings below the cutoff are flagged", "X_train[None, :] >= thresholds[:, None]",
          "X_train[None, :] < thresholds[:, None]"),
         ("precision divides by all examples", "TPs / np.maximum(flagged, 1)", "TPs / len(X_train)"),
         ("F1 is the plain mean of precision and recall",

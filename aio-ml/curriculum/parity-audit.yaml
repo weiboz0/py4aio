@@ -2946,14 +2946,14 @@ units:
     form: expression
     sets: 10
     answers:
-    - {what: 'seeded_split returns the tuple (X_train, y_train, X_test, y_test)', place: part, observe: 'seeded_split(values,
-        labels, n_train, seed)', under: substituted, enumerable: true}
+    - {what: 'seeded_split returns the tuple (X_train, y_train, X_test, y_test)', place: part, observe: 'dict(enumerate(seeded_split(values,
+        labels, n_train, seed)))', under: substituted, enumerable: true}
     - {what: the four printed shapes for the given dataset, place: checklist}
     - {what: the two calls with the same seed that show an identical split, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [seeded_split]}}
     reviewed: eac8e3d7f4451962
-    review_digest: 90ca918910986ae7
+    review_digest: d3f30c99eb3b6db2
   - id: C1-p17
     fingerprint: 7fe448d46e1f19a4
     kind: code
@@ -2966,7 +2966,8 @@ units:
     note: Each argument has one largest gap, so the cut is unique.
     sets: 10
     answers:
-    - {what: 'gap_split returns the tuple (group_a, group_b)', place: part, observe: gap_split(readings), under: substituted}
+    - {what: 'gap_split returns the tuple (group_a, group_b)', place: part, observe: dict(enumerate(gap_split(readings))),
+      under: substituted}
     - {what: the printed groups for dataset A, place: checklist}
     - {what: the printed groups for dataset B, place: checklist}
     - {what: 'the sentence: what the function found in dataset A', place: checklist}
@@ -2974,7 +2975,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [gap_split]}}
     reviewed: 7fe448d46e1f19a4
-    review_digest: 3ffd756f94dc72c0
+    review_digest: 7ffecc8559077a53
   - id: C1-p18
     fingerprint: e760546549e04ce3
     kind: code
@@ -3180,16 +3181,16 @@ units:
     note: Each argument has one cut with the smallest total spread.
     sets: 10
     answers:
-    - {what: 'best_two_group_split returns the tuple (group_a, group_b, cost)', place: part, observe: best_two_group_split(readings),
+    - {what: 'best_two_group_split returns the tuple (group_a, group_b, cost)', place: part, observe: dict(enumerate(best_two_group_split(readings))),
       under: substituted}
-    - {what: 'cost, a float', place: part, observe: 'isinstance(best_two_group_split(readings)[-1], float)', under: substituted,
-      predicate: true}
+    - {what: 'cost, a float', place: part, observe: 'best_two_group_split(readings)[-1]', under: substituted, scalar: true,
+      strict: float}
     - {what: (a) the two printed groups of the biggest-gap rule, place: checklist}
     - {what: (b) the arithmetic inside each group uses array operations, place: checklist}
     - {what: (c) the printed result for the given data, place: checklist}
     - {what: (c) why minimizing within-group spread resists the stray point, place: checklist}
     reviewed: 980e78bf323543d4
-    review_digest: d9ad17481678d8e8
+    review_digest: d057f31fecb2b6b7
   - id: C1-p24
     fingerprint: 10da708dcd5efc05
     kind: code
