@@ -153,3 +153,5 @@ Cases are written by fresh Opus subagents, one per unit, from the table and stat
 7. **C4-p15 is `self`.** The parts that the leak rule leaves score only a line that its statement prints.
 8. **The other units' rows** still break ruling 1 (73 warnings in `aio-ml`). Each is corrected at its roll-out. aio-008 must name this as a condition: no unit gets cases while `cases-check` flags its rows.
 9. **`cases-check` grades the independent solutions** of each unit.
+10. **Known limit of the clean-up between parts.** A name that a student adds to a library stays when its value is that library's own object (`np.marker = np.linalg`), because it cannot be told from what a late import adds.
+    It is harmless: changed and deleted names are always put back, so every name that the library had keeps its value, and no part, reference or setup reads a name that the library does not have.
