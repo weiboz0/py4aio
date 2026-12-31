@@ -201,6 +201,8 @@ from typing import Any
 
 PRINTED_SET = 1
 GIVEN_FILE = "<given>"
+#: The builtins, less the module's own names such as `__name__`.
+_BUILTINS = {name: value for name, value in vars(builtins).items() if not name.startswith("_")}
 EDITOR_FILE = "main.py"
 
 
@@ -1958,6 +1960,7 @@ class Session:
         self.submission = submission
         self.hooks = hooks or Hooks()
         self._printed: Run | None = None
+        self._answers = {name for item in submission.placeholders for name in _names(item.target)}
 
     def problems(self, cases: Iterable[Case], forbid: Iterable[Mapping[str, Any]] = ()) -> list[Problem]:
         """Why a Check does not start: every set's inputs first, then the bans."""
@@ -1981,13 +1984,19 @@ class Session:
             yield self._part(run, case, part, shared)
 
     def scope(self, run: Run, case: Case) -> dict[str, Any]:
-        """The globals of a run with a case's arguments and `setup`: what `observe` sees."""
-        scope = dict(run.namespace)
+        """The globals of a run with a case's arguments and `setup`: what `observe` sees.
+
+        A builtin's name is the real builtin there, though a student may write `sum = 0`; the student's
+        own functions still see their own. Only a name with a placeholder is the student's answer."""
+        scope = {name: value for name, value in run.namespace.items() if not self._is_builtin(name)}
         build = "".join(f"{', '.join(_names(item.target))} = ({item.source.strip()}\n)\n"
                         for item in case.arguments)
         for name, source in (("<arguments>", build), ("<setup>", case.setup)):
             exec(compile(source, name, "exec", dont_inherit=True), scope)  # noqa: S102
         return scope
+
+    def _is_builtin(self, name: str) -> bool:
+        return name in _BUILTINS and name not in self._answers
 
     def presence(self, checks: Iterable[Mapping[str, str]]) -> list[Outcome]:
         """One outcome for each required answer that is not scored: is it set, and of its kind?"""
@@ -2036,6 +2045,7 @@ class Session:
                 run.error = exc
         except BaseException as exc:  # noqa: BLE001 - whatever a program raises is graded
             run.error = exc
+        vars(builtins).update(_BUILTINS)  # a program may have put its own in their place
         if run.error is not None:
             run.detail = self._stopped(run)
         run.own = _own_names(run.namespace)
@@ -2066,12 +2076,12 @@ class Session:
     def _readiness(self, run: Run, index: int, names: Iterable[str], bound: Iterable[str] = ()
                    ) -> Outcome | None:
         """The outcome of a part that reads a name with no value yet, or None."""
-        names = [name for name in names if name not in bound]
+        names = [name for name in names if name not in bound and not self._is_builtin(name)]
         for name in names:
             if name in run.unset or _is_unset(run.namespace.get(name)):
                 return Outcome(index, "not-set", "", f"`{run.unset.get(name, name)}` is not set yet.")
         for name in names:
-            if name not in run.namespace and not hasattr(builtins, name):
+            if name not in run.namespace:
                 if run.error is not None:
                     return Outcome(index, "not-reached", "", run.detail)
                 return Outcome(index, "not-set", "", f"`{name}` is not set yet.")
@@ -2100,7 +2110,7 @@ class Session:
                 raise
             except BaseException as exc:
                 raise _Unbuilt from exc
-            calls = _Calls(tree, scope, set(run.own - bound), part.fresh,
+            calls = _Calls(tree, scope, {name for name in run.own - bound if name in scope}, part.fresh,
                            f"{case.arguments!r}{case.setup!r}")
             body = calls.visit(copy.deepcopy(tree))
             scope[_Calls.HOOK] = _sharing(shared, self.hooks.stops)

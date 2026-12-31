@@ -1,0 +1,769 @@
+{
+ "F1-p01": {
+  "form": "program",
+  "vary": [
+   "temps"
+  ],
+  "answers": [
+   {
+    "what": "hours",
+    "place": "part",
+    "observe": "hours",
+    "under": "printed"
+   },
+   {
+    "what": "markers",
+    "place": "part",
+    "observe": "markers",
+    "under": "printed"
+   },
+   {
+    "what": "blank",
+    "place": "part",
+    "observe": "blank",
+    "under": "printed"
+   },
+   {
+    "what": "tuesday",
+    "place": "part",
+    "observe": "tuesday",
+    "under": "substituted"
+   },
+   {
+    "what": "noon",
+    "place": "part",
+    "observe": "noon",
+    "under": "substituted"
+   },
+   {
+    "what": "weekend_mornings",
+    "place": "part",
+    "observe": "weekend_mornings",
+    "under": "substituted"
+   },
+   {
+    "what": "the predicted and the printed shape of `weekend_mornings`",
+    "place": "checklist"
+   },
+   {
+    "what": "warm_mask",
+    "place": "part",
+    "observe": "warm_mask",
+    "under": "substituted",
+    "enumerable": true
+   },
+   {
+    "what": "warm_values",
+    "place": "part",
+    "observe": "warm_values",
+    "under": "substituted"
+   },
+   {
+    "what": "warm_count",
+    "place": "part",
+    "observe": "warm_count",
+    "under": "substituted",
+    "enumerable": true,
+    "scalar": true
+   },
+   {
+    "what": "mwf",
+    "place": "part",
+    "observe": "mwf",
+    "under": "substituted"
+   },
+   {
+    "what": "picked",
+    "place": "part",
+    "observe": "picked",
+    "under": "substituted"
+   }
+  ]
+ },
+ "F1-p03": {
+  "form": "program",
+  "vary": [
+   "a",
+   "b",
+   "weights"
+  ],
+  "forbid": [
+   {
+    "banned": [
+     "for",
+     "while",
+     "comprehension"
+    ],
+    "scope": "editor"
+   }
+  ],
+  "answers": [
+   {
+    "what": "gaps",
+    "place": "part",
+    "observe": "gaps",
+    "under": "substituted"
+   },
+   {
+    "what": "same_a",
+    "place": "checklist"
+   },
+   {
+    "what": "costs",
+    "place": "part",
+    "observe": "costs",
+    "under": "substituted"
+   },
+   {
+    "what": "same_b",
+    "place": "checklist"
+   },
+   {
+    "what": "close_count",
+    "place": "checklist"
+   },
+   {
+    "what": "cheap_fraction",
+    "place": "checklist"
+   }
+  ]
+ },
+ "F1-p13": {
+  "form": "expression",
+  "forbid": [
+   {
+    "banned": [
+     "for",
+     "while",
+     "comprehension"
+    ],
+    "scope": "editor"
+   }
+  ],
+  "answers": [
+   {
+    "what": "padded",
+    "place": "part",
+    "observe": "padded.shape == (14, 18) and np.array_equal(padded[1:-1, 1:-1], grid) and padded.sum() == grid.sum()",
+    "under": "printed",
+    "predicate": true
+   },
+   {
+    "what": "neighbor_counts",
+    "place": "part",
+    "observe": "neighbor_counts(seats)",
+    "under": "substituted",
+    "enumerable": true,
+    "strict": "integer"
+   },
+   {
+    "what": "lonely",
+    "place": "checklist"
+   },
+   {
+    "what": "crowded",
+    "place": "checklist"
+   },
+   {
+    "what": "quiet_empty",
+    "place": "checklist"
+   }
+  ]
+ },
+ "F1-p21": {
+  "form": "expression",
+  "forbid": [
+   {
+    "banned": [
+     "for",
+     "while",
+     "comprehension"
+    ],
+    "scope": "editor"
+   },
+   {
+    "banned": [
+     "np.histogram"
+    ],
+    "scope": {
+     "functions": [
+      "hist_counts"
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "what": "hist_counts",
+    "place": "part",
+    "observe": "hist_counts(readings, limits)",
+    "under": "substituted",
+    "enumerable": true,
+    "strict": "integer"
+   },
+   {
+    "what": "draws",
+    "place": "part",
+    "observe": "draws[::25]",
+    "under": "printed"
+   },
+   {
+    "what": "`mine` and `ref`, shown to be identical",
+    "place": "part",
+    "observe": "mine.sum() == 1000 and (mine == ref).all()",
+    "under": "printed",
+    "predicate": true
+   },
+   {
+    "what": "the right-edge test on the handmade array",
+    "place": "checklist"
+   },
+   {
+    "what": "the labelled `plt.hist` figure of `draws`",
+    "place": "checklist"
+   },
+   {
+    "what": "centers",
+    "place": "part",
+    "observe": "centers",
+    "under": "printed"
+   },
+   {
+    "what": "the labelled plot of `mine` against `centers`, agreeing with the histogram",
+    "place": "checklist"
+   }
+  ]
+ },
+ "C1-p03": {
+  "form": "program",
+  "vary": [
+   "data_rng"
+  ],
+  "answers": [
+   {
+    "what": "mem_train_acc",
+    "place": "part",
+    "observe": "mem_train_acc",
+    "under": "printed",
+    "scalar": true,
+    "enumerable": true
+   },
+   {
+    "what": "mem_test_acc",
+    "place": "part",
+    "observe": "mem_test_acc",
+    "under": "substituted",
+    "scalar": true,
+    "enumerable": true
+   },
+   {
+    "what": "the cutoff t with the best training accuracy",
+    "place": "part",
+    "observe": "t",
+    "under": "substituted",
+    "scalar": true
+   },
+   {
+    "what": "thr_train_acc",
+    "place": "part",
+    "observe": "thr_train_acc",
+    "under": "substituted",
+    "scalar": true,
+    "enumerable": true
+   },
+   {
+    "what": "thr_test_acc",
+    "place": "part",
+    "observe": "thr_test_acc",
+    "under": "substituted",
+    "scalar": true,
+    "enumerable": true
+   },
+   {
+    "what": "short answer: which classifier is the more flexible one",
+    "place": "checklist"
+   },
+   {
+    "what": "short answer: what happened to it between train and test",
+    "place": "checklist"
+   },
+   {
+    "what": "short answer: what the phenomenon is called",
+    "place": "checklist"
+   }
+  ]
+ },
+ "C1-p10": {
+  "form": "expression",
+  "forbid": [
+   {
+    "banned": [
+     "for",
+     "while",
+     "comprehension"
+    ],
+    "scope": {
+     "functions": [
+      "confusion_counts",
+      "precision_recall_f1"
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "what": "confusion_counts returns the tuple (TP, FP, FN, TN) as four Python ints",
+    "place": "part",
+    "observe": "confusion_counts(labels, calls)",
+    "under": "substituted",
+    "enumerable": true,
+    "strict": "int"
+   },
+   {
+    "what": "precision_recall_f1 returns the tuple (precision, recall, f1)",
+    "place": "part",
+    "observe": "precision_recall_f1(labels, calls)",
+    "under": "substituted",
+    "strict": "float"
+   },
+   {
+    "what": "precision_recall_f1 obtains its counts by calling confusion_counts",
+    "place": "checklist"
+   },
+   {
+    "what": "the printed results of both functions for datasets A and B",
+    "place": "checklist"
+   }
+  ]
+ },
+ "C4-p07": {
+  "form": "expression",
+  "forbid": [
+   {
+    "banned": [
+     "for",
+     "while",
+     "comprehension",
+     "sklearn",
+     "scipy",
+     "np.linalg"
+    ],
+    "scope": "editor"
+   }
+  ],
+  "answers": [
+   {
+    "what": "knn_predict",
+    "place": "part",
+    "observe": "knn_predict(X_tr, y_tr, X_q, k)",
+    "under": "substituted",
+    "enumerable": true,
+    "strict": "integer"
+   },
+   {
+    "what": "d2",
+    "place": "part",
+    "observe": "d2[:, ::4]",
+    "under": "printed"
+   },
+   {
+    "what": "preds, an integer array",
+    "place": "checklist"
+   },
+   {
+    "what": "train_acc_k1, a `float`",
+    "place": "checklist"
+   },
+   {
+    "what": "one sentence on why train_acc_k1 comes out as it does by construction",
+    "place": "checklist"
+   }
+  ]
+ },
+ "C4-p09": {
+  "form": "program",
+  "vary": [
+   "SEED"
+  ],
+  "forbid": [
+   {
+    "banned": [
+     "for",
+     "while",
+     "comprehension"
+    ],
+    "scope": "editor"
+   }
+  ],
+  "answers": [
+   {
+    "what": "X_tr and y_tr",
+    "place": "part",
+    "observe": "(y_tr + 1) @ X_tr / len(X_tr)",
+    "under": "substituted"
+   },
+   {
+    "what": "X_te and y_te",
+    "place": "part",
+    "observe": "(y_te + 1) @ X_te / len(X_te)",
+    "under": "substituted"
+   },
+   {
+    "what": "pipe (its steps and their settings)",
+    "place": "part",
+    "observe": "[(name, type(step).__name__) for name, step in pipe.steps] == [(\"scaler\", \"StandardScaler\"), (\"knn\", \"KNeighborsClassifier\")] and pipe[1].n_neighbors == 5",
+    "under": "substituted",
+    "predicate": true
+   },
+   {
+    "what": "pipe (fitted on the training rows only)",
+    "place": "part",
+    "observe": "pipe[0].mean_",
+    "under": "substituted"
+   },
+   {
+    "what": "test_acc, a `float`",
+    "place": "checklist"
+   },
+   {
+    "what": "bare_acc",
+    "place": "checklist"
+   },
+   {
+    "what": "one sentence naming the fact about the wine features that explains the gap",
+    "place": "checklist"
+   },
+   {
+    "what": "the bans that Check cannot see: no scaler fitted outside the pipeline, nothing fitted on test rows, no other model",
+    "place": "checklist"
+   }
+  ]
+ },
+ "C4-p14": {
+  "form": "program",
+  "vary": [
+   "SEED"
+  ],
+  "forbid": [
+   {
+    "banned": [
+     "sklearn"
+    ],
+    "scope": "editor"
+   }
+  ],
+  "answers": [
+   {
+    "what": "X",
+    "place": "part",
+    "observe": "np.asarray(X)[:10]",
+    "under": "printed"
+   },
+   {
+    "what": "y",
+    "place": "checklist"
+   },
+   {
+    "what": "X_tr",
+    "place": "part",
+    "observe": "np.asarray(X_tr)[:10]",
+    "under": "substituted"
+   },
+   {
+    "what": "y_tr (the training rows that share the first label)",
+    "place": "part",
+    "observe": "np.asarray(X_tr)[np.asarray(y_tr) == np.asarray(y_tr)[0]][:10]",
+    "under": "substituted"
+   },
+   {
+    "what": "X_te",
+    "place": "part",
+    "observe": "np.asarray(X_te)[:10]",
+    "under": "substituted"
+   },
+   {
+    "what": "y_te (the mean test row for each species)",
+    "place": "part",
+    "observe": "[np.asarray(X_te)[np.asarray(y_te) == name].mean(axis=0) for name in np.unique(y_te)]",
+    "under": "substituted"
+   },
+   {
+    "what": "Z_tr",
+    "place": "part",
+    "observe": "np.asarray(Z_tr)[:10]",
+    "under": "substituted"
+   },
+   {
+    "what": "Z_te",
+    "place": "part",
+    "observe": "np.asarray(Z_te)[:10]",
+    "under": "substituted"
+   },
+   {
+    "what": "preds",
+    "place": "checklist"
+   },
+   {
+    "what": "test_acc",
+    "place": "checklist"
+   },
+   {
+    "what": "test_acc_raw",
+    "place": "checklist"
+   },
+   {
+    "what": "one sentence on which feature's scale explains the direction of the gap",
+    "place": "checklist"
+   },
+   {
+    "what": "the bans that Check cannot see: no loop but the vote loop, and no statistic computed from test rows",
+    "place": "checklist"
+   }
+  ]
+ },
+ "F6-p22": {
+  "form": "program",
+  "vary": [
+   "SEED"
+  ],
+  "forbid": [
+   {
+    "banned": [
+     "np.linalg"
+    ],
+    "scope": "editor"
+   }
+  ],
+  "answers": [
+   {
+    "what": "power_iterate",
+    "place": "part",
+    "observe": "power_iterate(S, x0, 3)",
+    "under": "substituted"
+   },
+   {
+    "what": "q_top",
+    "place": "part",
+    "observe": "q_top",
+    "under": "substituted"
+   },
+   {
+    "what": "lam_est",
+    "place": "part",
+    "observe": "lam_est",
+    "under": "substituted",
+    "scalar": true
+   },
+   {
+    "what": "resid_max",
+    "place": "part",
+    "observe": "0 <= resid_max < 1e-8",
+    "under": "substituted",
+    "predicate": true,
+    "scalar": true
+   },
+   {
+    "what": "est_short",
+    "place": "part",
+    "observe": "est_short",
+    "under": "substituted",
+    "scalar": true
+   },
+   {
+    "what": "the comparison of `est_short` with `lam_est`",
+    "place": "checklist"
+   },
+   {
+    "what": "the sentence: why the iterate turns toward the top eigen-direction",
+    "place": "checklist"
+   },
+   {
+    "what": "the sentence: why PSD-ness removes the sign-flip complication",
+    "place": "checklist"
+   },
+   {
+    "what": "`resid_max` is computed from `S`, `q_top` and `lam_est`, not typed in",
+    "place": "checklist"
+   }
+  ]
+ },
+ "F6-p25": {
+  "form": "program",
+  "vary": [
+   "W_basis"
+  ],
+  "answers": [
+   {
+    "what": "S",
+    "place": "part",
+    "observe": "S",
+    "under": "substituted"
+   },
+   {
+    "what": "symmetry_ok",
+    "place": "part",
+    "observe": "isinstance(symmetry_ok, (bool, np.bool_)) and symmetry_ok",
+    "under": "substituted",
+    "predicate": true
+   },
+   {
+    "what": "lam_asc",
+    "place": "part",
+    "observe": "lam_asc",
+    "under": "substituted"
+   },
+   {
+    "what": "Q_asc (orthonormal columns, matched to lam_asc)",
+    "place": "part",
+    "observe": "np.allclose(np.einsum(\"ki,kj->ij\", Q_asc, Q_asc), np.identity(9)) and np.allclose(np.einsum(\"ik,k,jk->ij\", Q_asc, lam_asc, Q_asc), S)",
+    "under": "substituted",
+    "predicate": true,
+    "invariant": true
+   },
+   {
+    "what": "lam_desc",
+    "place": "part",
+    "observe": "lam_desc",
+    "under": "substituted"
+   },
+   {
+    "what": "Q_desc, the reversal of the columns of Q_asc",
+    "place": "part",
+    "observe": "np.array_equal(Q_desc, np.flip(Q_asc, axis=1))",
+    "under": "substituted",
+    "predicate": true
+   },
+   {
+    "what": "S_reconstructed",
+    "place": "part",
+    "observe": "np.shape(S_reconstructed) == (9, 9) and np.allclose(S_reconstructed, S)",
+    "under": "substituted",
+    "predicate": true
+   },
+   {
+    "what": "reconstruction_gap",
+    "place": "part",
+    "observe": "0 <= reconstruction_gap < 1e-9",
+    "under": "substituted",
+    "predicate": true,
+    "scalar": true
+   },
+   {
+    "what": "sigma",
+    "place": "part",
+    "observe": "sigma",
+    "under": "substituted"
+   },
+   {
+    "what": "bridge_gap",
+    "place": "part",
+    "observe": "bridge_gap == abs(sigma**2 - lam_desc[:4]).max() < 1e-9",
+    "under": "substituted",
+    "predicate": true,
+    "scalar": true
+   },
+   {
+    "what": "zero_block_energy",
+    "place": "part",
+    "observe": "0 <= zero_block_energy < 1e-9",
+    "under": "substituted",
+    "predicate": true,
+    "scalar": true
+   },
+   {
+    "what": "spectrum_for_tail",
+    "place": "part",
+    "observe": "spectrum_for_tail",
+    "under": "substituted"
+   },
+   {
+    "what": "tail_sq (its order is left open)",
+    "place": "part",
+    "observe": "np.sort(tail_sq)",
+    "under": "substituted",
+    "invariant": true
+   },
+   {
+    "what": "rel_err2",
+    "place": "part",
+    "observe": "rel_err2",
+    "under": "substituted"
+   },
+   {
+    "what": "rank3_rel_err2",
+    "place": "part",
+    "observe": "abs(rank3_rel_err2) < 1e-12",
+    "under": "substituted",
+    "predicate": true,
+    "scalar": true
+   },
+   {
+    "what": "rank4_rel_err2",
+    "place": "part",
+    "observe": "abs(rank4_rel_err2) < 1e-12",
+    "under": "substituted",
+    "predicate": true,
+    "scalar": true
+   },
+   {
+    "what": "rank4_buys_nothing",
+    "place": "part",
+    "observe": "isinstance(rank4_buys_nothing, (bool, np.bool_)) and rank4_buys_nothing",
+    "under": "substituted",
+    "predicate": true
+   },
+   {
+    "what": "predicted_zero_count, set above `S` and above any spectrum",
+    "place": "checklist"
+   },
+   {
+    "what": "observed_zero_count",
+    "place": "checklist"
+   },
+   {
+    "what": "rank_from_spectrum",
+    "place": "checklist"
+   },
+   {
+    "what": "part (a) builds `S` with broadcasting and one axis sum, without `@`, `np.matmul` or `np.dot`, in helpers too",
+    "place": "checklist"
+   },
+   {
+    "what": "(c) both counts, and why the shape argument gave only a lower bound",
+    "place": "checklist"
+   },
+   {
+    "what": "(c) the feature of the supplied `W` that creates the gap",
+    "place": "checklist"
+   },
+   {
+    "what": "(d) no eigenvector of the degenerate zero block is compared or sign-fixed",
+    "place": "checklist"
+   },
+   {
+    "what": "(e) exactly one `np.cumsum` call, no `S_r` built and no separate tail sums",
+    "place": "checklist"
+   },
+   {
+    "what": "(e) the assertion that both errors are zero to the stated tolerance",
+    "place": "checklist"
+   },
+   {
+    "what": "(f) the conclusion: the lower bound against the exact zero count",
+    "place": "checklist"
+   },
+   {
+    "what": "(f) the conclusion: what the zero-eigenvalue directions mean geometrically",
+    "place": "checklist"
+   },
+   {
+    "what": "(f) the conclusion: why the useful ceiling is the revealed rank",
+    "place": "checklist"
+   },
+   {
+    "what": "`symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and `rank4_buys_nothing` are computed from the arrays, not typed in",
+    "place": "checklist"
+   }
+  ]
+ }
+}

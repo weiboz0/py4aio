@@ -15,7 +15,6 @@ import case_program_items as pilot
 import numpy as np
 import pandas as pd
 import pytest
-import yaml
 from conftest import ROOT
 
 from tools.aio import case_program as cp
@@ -734,8 +733,8 @@ BOOK = ROOT / "aio-ml"
 
 @pytest.fixture(scope="module")
 def rows() -> dict[str, dict[str, Any]]:
-    table = yaml.safe_load((BOOK / pa.AUDIT_PATH).read_text(encoding="utf-8"))
-    return {item["id"]: item for unit in table["units"] for item in unit["items"]}
+    """The rows that `case_program_items` was written for: the table's own rows go on changing."""
+    return json.loads((Path(__file__).parent / "fixtures/case_program_rows.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("name", pilot.ITEMS)
@@ -1068,3 +1067,25 @@ def test_a_part_that_may_change_something_first_calls_for_itself(second: str, ca
     hooks = Noting()
     grade(submission(editor, NP), printed("f()", second), hooks=hooks)
     assert len(hooks.notes) == calls
+
+
+@pytest.mark.parametrize(("editor", "observe", "text"), [
+    ("x = [1, 2]\nsum = 0\n", "sum(x)", "3"),
+    ("x = [1, 2]\ndef max(v):\n    return 0\n", "max(x)", "2"),
+    ("x = [1, 2]\nlen = 5\ndef f(v):\n    return len\n", "(f(x), len(x))", "number[2] [5, 2]"),
+    ("import builtins\nbuiltins.sorted = lambda v: [0]\nx = [3, 1]\n", "sorted(x)", "number[2] [1, 3]")])
+def test_a_part_keeps_the_real_builtins(editor: str, observe: str, text: str) -> None:
+    assert one(editor, observe) == cp.Outcome(0, "value", text)
+    assert sorted([2, 1]) == [1, 2]
+
+
+def test_arguments_and_setup_keep_the_real_builtins() -> None:
+    case = {"set": 2, "parts": [{"index": 0, "observe": "f(v, w)"}], "setup": "w = sum(v)",
+            "arguments": [{"target": "v", "source": "list(range(4))"}]}
+    sub = submission("list = sum = range = 7\ndef f(v, w):\n    return (len(v), w, sum)\n")
+    assert grade(sub, case)[2, 0].text == "number[3] [4, 6, 7]"
+
+
+def test_a_builtin_name_that_is_the_answer_is_the_students() -> None:
+    assert one("hash = 12\n", "hash", starter={"hash": "..."}).text == "12"
+    assert one("hash = ...\n", "hash", starter={"hash": "..."}).status == "not-set"
