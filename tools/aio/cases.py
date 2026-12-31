@@ -49,6 +49,9 @@ The file
   the solution notebook (cells counted from 0, lines from 1), each with a reason. A range may hold no
   statement that runs.
 
+- `same_number`: a reviewed reason why a small whole number in the sets may equal a named answer of the
+  printed problem. Without it that is an error in Sets B and C: the page would show the answer.
+
 `cases.yaml` is public like the table. Phase C keeps `require`, `unreachable`, `combinations` and
 `survives` out of the bundle.
 
@@ -93,8 +96,8 @@ Sets B and C also:
   label, a truth value, whole numbers under 100 in an array), under the printed data or, in a `program`
   item, under any, unless the part gives the reviewed reason in `property`;
 - no field holds anything that is in the solution and not in the statement (`find_leaks`). A whole
-  number under 100 in `sets` is data, or a seed, and is let through; it is a warning when it equals a
-  named answer of the printed problem.
+  number under 100 in `sets` is data, or a seed, and is let through, unless it equals a named answer of
+  the printed problem.
 
 Three WARNINGs never fail: two results of an item, or two entries of a returned tuple or dict, that are
 equal in some set, because a program that swaps them would pass there; and a `checklist` answer that
@@ -139,7 +142,7 @@ VERSION = 1
 MISTAKES = Path("tools/aio/tests/mistakes")
 INDEPENDENT = Path("tools/aio/tests/independent")
 FILE_KEYS = {"cases_version", "unit", "complete", "items"}
-ENTRY_KEYS = {"sets", "rounding", "setup", "require", "unreachable"}
+ENTRY_KEYS = {"sets", "rounding", "setup", "require", "unreachable", "same_number"}
 MINIMUM_NUMBERS = 8
 MINIMUM_COMBINATIONS = 1e9
 JOBS_VARIABLE = "AIO_CASES_JOBS"
@@ -232,6 +235,8 @@ def entry_errors(entry: dict[str, Any], row: dict[str, Any]) -> list[str]:
                for name in cp.refused_names(part["observe"])]
     if isinstance(entry.get("setup"), str) and audit._parsed(entry["setup"]) is not None:
         errors += [f"`setup` may not use `{name}`" for name in cp.refused_names(entry["setup"])]
+    if "same_number" in entry and not audit._text(entry["same_number"]):
+        errors.append("`same_number` is a reason in words")
     unreachable = entry.get("unreachable", [])
     if not isinstance(unreachable, list) or not all(
             isinstance(item, dict) and set(item) == {"at", "reason"} and audit._text(item["reason"])
@@ -869,11 +874,15 @@ class ItemCheck:
         return trees
 
     def small_answers(self) -> None:
-        for where, number in self.small:
-            for name, value in self.printed_answers().items():
-                if (cp._scalar(value) or ("",))[0] == "number" and value == number:
-                    self.result.warnings.append(f"{where}: a number that is in the solution and not in the "
-                                                f"statement equals the answer `{name}`; choose another")
+        found = [f"{where}: a number that is in the solution and not in the statement equals the answer "
+                 f"`{name}`; choose another, or give the reason in `same_number`"
+                 for where, number in self.small for name, value in self.printed_answers().items()
+                 if (cp._scalar(value) or ("",))[0] == "number" and value == number]
+        if "same_number" not in self.entry:
+            for text in found:
+                self.fail(text)
+        elif not found:
+            self.fail("`same_number` excuses nothing: no such number is in the sets")
 
     # values
 

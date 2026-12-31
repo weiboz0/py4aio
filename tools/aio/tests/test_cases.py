@@ -858,20 +858,6 @@ def test_a_first_argument_of_another_type_is_no_mutant() -> None:
     assert cc._wrong(right, "first-argument", (other,)) is other
 
 
-def test_a_small_number_that_equals_an_answer_is_a_warning(book: Book) -> None:
-    solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)", "gaps = np.abs(a - b)\nchosen = 37 + 0")
-    item = book.items["F1-p01"]
-    item["row"]["names"] = [*item["row"]["names"], "chosen"]
-    item["entry"]["sets"][0]["limit"] = "37"
-    book.items = {"F1-p01": item}
-    report = book.check()
-    said = [text for text in report.warnings if "equals the answer" in text]
-    assert report.errors == [] and len(said) == 1
-    assert "set 2, limit" in said[0] and "`chosen`" in said[0] and "37" not in said[0]
-    item["entry"]["sets"][0]["limit"] = "38"  # in no solution
-    assert not any("equals the answer" in text for text in book.check().warnings)
-
-
 def test_a_part_is_graded_with_its_builtins_taken(book: Book, monkeypatch: pytest.MonkeyPatch) -> None:
     row = book.items["F1-p01"]["row"]
     row["answers"].append({"what": "the total gap", "place": "part", "observe": "sum(gaps) + max(gaps)",
@@ -988,3 +974,22 @@ def test_a_unit_without_cases_is_read_for_leaks_on_request(book: Book) -> None:
     assert [text for text in report.warnings if text.startswith("F1-alpha (no cases.yaml): F1-p01: ")
             and "works out the answer `gaps`" in text]
     assert not any("F1-p03" in text for text in report.warnings)  # Set A
+
+
+def test_a_small_number_that_equals_an_answer_needs_a_reason(book: Book) -> None:
+    solve(book.items["F1-p01"], 2, "gaps = np.abs(a - b)", "gaps = np.abs(a - b)\nchosen = 37 + 0")
+    item = book.items["F1-p01"]
+    item["row"]["names"] = [*item["row"]["names"], "chosen"]
+    item["entry"]["sets"][0]["limit"] = "37"
+    fresh = copy.deepcopy(item)
+    said = [text for text in book.errors("F1-p01") if "equals the answer" in text]
+    assert len(said) == 1 and "set 2, limit" in said[0] and "`chosen`" in said[0] and "37" not in said[0]
+    book.items["F1-p01"] = item = copy.deepcopy(fresh)
+    item["entry"]["same_number"] = "The limit is a weight, and the answer is a place in a list."
+    assert book.errors("F1-p01") == []
+    item["entry"]["same_number"] = ""
+    assert any("`same_number` is a reason in words" in text for text in book.errors("F1-p01"))
+    book.items["F1-p01"] = item = copy.deepcopy(fresh)
+    item["entry"]["sets"][0]["limit"] = "38"  # in no solution
+    item["entry"]["same_number"] = "Not needed."
+    assert any("`same_number` excuses nothing" in text for text in book.errors("F1-p01"))
