@@ -22,42 +22,43 @@ units:
     cell: 700e4ba1
     heading: 1. Why arrays beat lists
     tryit: program
-    task: Turn a list of lap times in minutes into an array and give every lap in seconds with one whole-array expression.
+    task: Turn one long list of sensor numbers, which repeats x, y, z, into a table with one row per tick for a
+      log of any length, and make a whole-number copy of it.
   - concept: array-indexing-slicing
     notebook: lessons/01-arrays-and-indexing.ipynb
     cell: 7206017d
     heading: 5. Indexing and slicing basics
     tryit: program
-    task: From a table of plant heights, slice out the last column and the block that drops the first row and the
-      first column.
+    task: From a table with the plant number first and weekly heights after it, pick the plants whose latest height
+      passes a limit; give their numbers and their heights apart.
   - concept: broadcasting
     notebook: lessons/02-broadcasting-and-vectorization.ipynb
     cell: 2a90b1fc
     heading: '3. Broadcasting: the shape-compatibility rules'
     tryit: program
-    task: Given a table with one row per runner and one column per lap, add a separate time penalty for each lap
-      to every row with one addition.
+    task: To a square table of lap times, add one correction for each runner and another for each lap, where a wrong
+      line-up gives no error.
   - concept: vectorization
     notebook: lessons/02-broadcasting-and-vectorization.ipynb
     cell: 2f8a9fc5
     heading: '5. Vectorization: replacing loops with array operations'
     tryit: program
-    task: Rewrite a given loop, which adds up only the withdrawals in an array of bank transactions, without any
-      loop.
+    task: Rewrite a given loop, which skips some products by an either-or condition and adds up price times stock
+      for the rest, without any loop.
   - concept: elementwise-ops
     notebook: lessons/02-broadcasting-and-vectorization.ipynb
     cell: 42ea844c
     heading: 1. Elementwise operations
     tryit: program
-    task: Given an array of distances and a matching array of times, build the array of speeds in one line and the
-      mask of speeds over a limit.
+    task: From each cyclist's track length and two run times, give the speed in the faster run and a mask of the
+      second runs that were shorter by a given margin.
   - concept: aggregation-axis
     notebook: lessons/02-broadcasting-and-vectorization.ipynb
     cell: 9c18a74b
     heading: 7. Aggregations along an axis
     tryit: program
-    task: From a table of rainfall with one row per city and one column per month, find the driest month's amount
-      for each city and the total for each month.
+    task: From a table of rainfall with one row per city and one column per month, find the wettest month's share
+      of each city's total and the wettest city of each month.
   - concept: random-seeding
     notebook: lessons/03-randomness-and-plotting.ipynb
     cell: 6113b29a
@@ -70,15 +71,15 @@ units:
     cell: 07fa56f4
     heading: 4. Line plots
     tryit: program
-    task: Draw the water levels of two tanks over the same hours on one figure, with a labelled line for each, a
-      legend, a title and both axis labels.
+    task: Show a forecast and a few separate measurements on one figure, choosing which is the line and which the
+      scatter, with a legend, a title and both axis labels.
   - concept: seaborn-programming
     notebook: lessons/04-seaborn-with-arrays.ipynb
     cell: 4cc6edeb
     heading: 1. The array-to-axes contract
     tryit: answer
-    task: A figure has two axes named `left` and `right`; give the keyword argument that makes a seaborn call draw
-      on `right`, and say which library owns that axes.
+    task: A program unpacks two calls of `plt.subplots()` under unusual names; give the keyword argument that makes
+      a histogram call draw in the first figure.
   items:
   - id: F1-p01
     fingerprint: 1c0f249f0d038480
@@ -4497,28 +4498,29 @@ units:
     cell: 02knnandscal-c02
     heading: 1. Classify by Similarity
     tryit: program
-    task: Label one new point with the label of the single training row that lies closest to it.
+    task: Give a new address the label of the single known address with the shortest drive along a square street
+      grid, and the length of that drive.
   - concept: feature-scaling
     notebook: lessons/02-knn-and-scaling.ipynb
     cell: 02knnandscal-c18
     heading: '6. Standardization: F5''s Variance at Work'
     tryit: program
     task: Given a raw training table and one row already standardized with its statistics, recover that row's original
-      measurements.
+      measurements and find its most unusual column.
   - concept: pandas-basics
     notebook: lessons/01-pandas-and-data-loading.ipynb
     cell: 01pandasandd-c02
     heading: 1. From Arrays to Tables
     tryit: program
-    task: From three equal-length lists, build a table with one text column and two number columns, and return its
-      column names and shape.
+    task: From a list with one short list per tree, build a table with one text column and two number columns that
+      stay numbers.
   - concept: csv-data-loading
     notebook: lessons/01-pandas-and-data-loading.ipynb
     cell: 01pandasandd-c05
     heading: 2. The CSV Round Trip
-    tryit: program
-    task: Write a small table to a CSV file without its row labels, read it back, and return the column names and
-      shape that come back.
+    tryit: answer
+    task: A table goes to a CSV file and back three times, sometimes with its row labels and sometimes without;
+      give the shape that comes back at the end.
   - concept: sklearn-pipelines
     notebook: lessons/03-pipelines-and-validation.ipynb
     cell: 03pipelinesa-c08
@@ -4531,16 +4533,16 @@ units:
     cell: 03pipelinesa-c11
     heading: '4. Cross-Validation: Averaging Away Split Luck'
     tryit: program
-    task: Compare a scaled and an unscaled nearest-neighbors recipe by their mean fold accuracy on the training
-      rows, and return the name of the better one.
+    task: By the mean fold accuracy of a scaled nearest-neighbors recipe on the training rows, decide whether a
+      third sensor column is worth keeping.
   - concept: tabular-feature-engineering
     notebook: lessons/03-pipelines-and-validation.ipynb
     cell: 03pipelinesa-c32
     heading: '8. Tabular Feature Engineering: Build It into the Recipe'
     tryit: program
-    task: To a table of parcels with side lengths, a mass and a late-or-on-time label, add a density column row
-      by row; from the training rows alone choose the column whose two class means lie furthest apart in units of
-      that column's own standard deviation, and return that column for the held-out rows.
+    task: From a table of parcels with a density column, a late-or-on-time label and a held-out mask, choose without
+      leakage the column whose two class means lie furthest apart in units of that column's own standard deviation,
+      and return that column for the held-out rows.
   items:
   - id: C4-p01
     fingerprint: bb496db4e6e875fd
