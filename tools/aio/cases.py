@@ -87,7 +87,7 @@ Sets B and C also:
 
 Three WARNINGs never fail: two results of an item, or two entries of a returned tuple or dict, that are
 equal in some set, because a program that swaps them would pass there; and a `checklist` answer that
-opens with a result's name and has no `presence`. A third says that the book's `test_cases` flag is off.
+opens with a result's name that no part reads and has no `presence`. A third says that the book's `test_cases` flag is off.
 """
 
 from __future__ import annotations
@@ -300,6 +300,24 @@ def direction_errors(entry: dict[str, Any], results: set[str]) -> list[str]:
 
 
 # --- cases from an entry and its row -----------------------------------------------------------------
+
+
+def identity_errors(observe: str, functions: set[str]) -> list[str]:
+    """An `observe` that asks whether a value is the student's function itself. The checks with lists and
+    wrong values put another function in its place, so its answer would say nothing of the program."""
+    found = []
+    for node in ast.walk(cp._expression(observe, "`observe`")):
+        if not isinstance(node, ast.Compare):
+            continue
+        sides = [node.left, *node.comparators]
+        for left, operator, right in zip(sides, node.ops, sides[1:], strict=False):
+            pair = (left, right)
+            if isinstance(operator, (ast.Is, ast.IsNot)) and not any(
+                    isinstance(side, ast.Constant) for side in pair):
+                found += [f"`observe` compares the function `{side.id}` with `is`; cases-check puts another "
+                          "function in its place to try wrong values. Observe what it returns"
+                          for side in pair if isinstance(side, ast.Name) and side.id in functions]
+    return found
 
 
 def build_cases(row: dict[str, Any], entry: dict[str, Any], split: cp.Split) -> list[cp.Case]:
@@ -682,6 +700,10 @@ class ItemCheck:
         loads = {name for node in body for name in cp.loaded_names(node)}
         observed = {name for part in self.parts for name in cp.free_names(
             cp._expression(part["observe"], "`observe`"))}
+        functions = {node.name for node in body if isinstance(node, cp.DEFINITIONS)}
+        for index, part in enumerate(self.parts):
+            for error in identity_errors(part["observe"], functions):
+                self.fail(f"{self.label(index)}: {error}")
         if self.row["form"] == "program":
             unread = [name for name in self.row.get("vary", []) if not set(cp._names(name)) & (
                 loads | observed)]
@@ -697,7 +719,7 @@ class ItemCheck:
         for answer in self.row["answers"]:
             named = re.match(r"`?([^\W\d]\w*)`?(?:$|[\s,(])", answer["what"])
             if (answer["place"] == "checklist" and named and named[1] in names
-                    and "presence" not in answer):
+                    and named[1] not in observed and "presence" not in answer):
                 self.result.warnings.append(f"the checklist answer `{named[1]}` has no `presence`")
 
     def results(self, *, derived: bool = True) -> list[str]:

@@ -802,3 +802,25 @@ def test_a_tuple_of_arrays_of_unequal_length_is_counted_and_compared() -> None:
     assert cc._numbers(value) == 11
     assert cc._kind(value) == cc._kind([1, 2]) == "array"
     assert cc._kind(np.array(3)) == "number"
+
+
+def test_a_checklist_answer_that_a_part_reads_needs_no_presence(book: Book) -> None:
+    item = book.items["F1-p01"]
+    name = item["row"]["names"][0]
+    assert any(name in part["observe"] for part in pa._parts(item["row"]))
+    unread = "the_note"
+    item["row"]["names"] = [*item["row"]["names"], unread]
+    item["row"]["answers"] += [{"what": f"{name}, and its shape", "place": "checklist"},
+                               {"what": f"{unread}, in words", "place": "checklist"}]
+    book.items = {"F1-p01": item}
+    warned = [text for text in book.check().warnings if "`presence`" in text]
+    assert len(warned) == 1 and f"`{unread}`" in warned[0]
+
+
+def test_an_observe_that_compares_a_function_with_is_says_so() -> None:
+    functions = {"score", "helper"}
+    said = cc.identity_errors("table['f'] is score and np.isclose(score(1), 2)", functions)
+    assert len(said) == 1 and "`score`" in said[0] and "what it returns" in said[0]
+    assert cc.identity_errors("helper is not made.func", functions)
+    for fine in ("score(x) is not x", "score is not None", "ok is True", "type(score(1)) is int", "score == made"):
+        assert cc.identity_errors(fine, functions) == [], fine
