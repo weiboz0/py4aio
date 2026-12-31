@@ -113,7 +113,7 @@ units:
     reviewed: 1c0f249f0d038480
     review_digest: bdb851f383b4684a
   - id: F1-p02
-    fingerprint: 11d4375315f0fca7
+    fingerprint: 2e9750db245823bf
     kind: code
     packages: [numpy]
     slots:
@@ -138,10 +138,10 @@ units:
     - {what: '`compat` decided from the rules first, then verified', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 11d4375315f0fca7
+    reviewed: 2e9750db245823bf
     review_digest: f8f5709039d26404
   - id: F1-p04
-    fingerprint: 48dc2dd8e0ecb42b
+    fingerprint: ccef1fd8ef9f1753
     kind: code
     packages: [numpy]
     slots:
@@ -169,10 +169,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     note: Each substituted table has one lowest quiz average and one highest total.
-    reviewed: 48dc2dd8e0ecb42b
+    reviewed: ccef1fd8ef9f1753
     review_digest: 95c7d79f390ddd1f
   - id: F1-p05
-    fingerprint: 28bff7f1bee78f44
+    fingerprint: be0361d11e438df8
     kind: code
     packages: [numpy]
     slots:
@@ -217,7 +217,7 @@ units:
           order is a shuffled deck too.}}
     - {what: 'the shuffle uses a fresh generator built from `SEED`, not one that has already drawn', place: checklist}
     - {what: the check that `deck` is untouched and `shuffled` holds every value once, place: checklist}
-    reviewed: 28bff7f1bee78f44
+    reviewed: be0361d11e438df8
     review_digest: f7f375e63d54cf26
   - id: F1-p06
     fingerprint: 388bb851282866b2
@@ -291,7 +291,7 @@ units:
     derived: [patches, drawn_counts]
     functions: [plot_score_hist]
   - id: F1-p03
-    fingerprint: 0616d98e31c1f738
+    fingerprint: 00653280c9879148
     kind: code
     packages: [numpy]
     slots:
@@ -313,10 +313,10 @@ units:
     - {what: '`gaps` and `costs` are computed without copying the loop version''s result', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 0616d98e31c1f738
+    reviewed: 00653280c9879148
     review_digest: 2bc6a34cf42fe409
   - id: F1-p08
-    fingerprint: dcc2a1d23df7e08c
+    fingerprint: 1fb9bdeb7be585a3
     kind: mc
     packages: [numpy]
     slots:
@@ -463,7 +463,7 @@ units:
     reviewed: 4815adf8b1e57719
     review_digest: 9a8340096b41c18e
   - id: F1-p11
-    fingerprint: 585e8453f9cc090b
+    fingerprint: c24b32efef6df2f0
     kind: code
     packages: [matplotlib, numpy]
     slots:
@@ -502,7 +502,7 @@ units:
     - {what: one sentence on why middle totals dominate the ends, place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 585e8453f9cc090b
+    reviewed: c24b32efef6df2f0
     review_digest: 735c44b2d00d164c
   - id: F1-p12
     fingerprint: f80a682e7b14207e
@@ -525,7 +525,7 @@ units:
     reviewed: f80a682e7b14207e
     review_digest: a197610d7b829612
   - id: F1-p13
-    fingerprint: 16cc629792452230
+    fingerprint: b34445d476d237b0
     kind: code
     packages: [numpy]
     slots:
@@ -552,7 +552,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [neighbor_counts]}}
     note: Each argument is a table of zeros and ones of the padded shape, with a border of zeros.
-    reviewed: 16cc629792452230
+    reviewed: b34445d476d237b0
     review_digest: d8df5e2d0125f50b
   - id: F1-p20
     fingerprint: afbec186cdbf6493
@@ -2825,7 +2825,7 @@ units:
     reviewed: 4647ddf72ff7ef6c
     review_digest: 7bf9281a0b123114
   - id: C1-p03
-    fingerprint: 513722c3b9466498
+    fingerprint: 7298bc144b5e9cae
     kind: code
     packages: [numpy]
     slots:
@@ -2847,7 +2847,7 @@ units:
     - {what: 'short answer: which classifier is the more flexible one', place: checklist}
     - {what: 'short answer: what happened to it between train and test', place: checklist}
     - {what: 'short answer: what the phenomenon is called', place: checklist}
-    reviewed: 513722c3b9466498
+    reviewed: 7298bc144b5e9cae
     review_digest: cb91f32095a3e5e2
   - id: C1-p04
     fingerprint: 10b093dbcb3d92cc
@@ -3127,7 +3127,7 @@ units:
     reviewed: e99903e68fbd3db5
     review_digest: f8ca82fdfcf7fd36
   - id: C1-p14
-    fingerprint: 172113a2bc9a1b40
+    fingerprint: 8905e6409742d8a2
     kind: code
     packages: [matplotlib, numpy]
     slots:
@@ -3157,10 +3157,10 @@ units:
     - {what: the sentence on what the two curves do as the threshold rises, place: checklist}
     - {what: 'part (b) uses no for loop, while loop or list comprehension (they are banned in that part only)',
       place: checklist}
-    reviewed: 172113a2bc9a1b40
+    reviewed: 8905e6409742d8a2
     review_digest: dc83b96c8f36195a
   - id: C1-p20
-    fingerprint: 23659fd76cd05877
+    fingerprint: 6135d6268eaaae5b
     kind: code
     packages: [numpy]
     slots:
@@ -3188,7 +3188,7 @@ units:
     - {what: (d) which single metric answers the manager's concern, place: checklist}
     - {what: (d) what value that metric took, place: checklist}
     - {what: (d) whether the gap in (b) is evidence of overfitting, place: checklist}
-    reviewed: 23659fd76cd05877
+    reviewed: 6135d6268eaaae5b
     review_digest: fadf9cc33b5366dc
   - id: C1-p21
     fingerprint: 66147bf4e8210fe5
@@ -4572,7 +4572,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C4-p05
-    fingerprint: 600cd7f346adec60
+    fingerprint: ac34b2aa76cdcc2d
     kind: code
     packages: [numpy, pandas]
     files: [units/09-C4-classical-ml-practice/practice/data/beans.csv]
@@ -4598,10 +4598,10 @@ units:
         by hand', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, open, csv, np.loadtxt, np.genfromtxt], scope: editor}
-    reviewed: 600cd7f346adec60
+    reviewed: ac34b2aa76cdcc2d
     review_digest: 62509056a8d25f51
   - id: C4-p06
-    fingerprint: 35142bff23162b23
+    fingerprint: fc6912d0c0706ade
     kind: code
     packages: [numpy, pandas]
     files: [units/09-C4-classical-ml-practice/practice/data/sensors.csv]
@@ -4628,10 +4628,10 @@ units:
       under: printed, predicate: true}
     forbid:
     - {banned: [for, while, comprehension, open, csv, np.loadtxt, np.genfromtxt], scope: editor}
-    reviewed: 35142bff23162b23
+    reviewed: fc6912d0c0706ade
     review_digest: 2ce17534b7009b6f
   - id: C4-p07
-    fingerprint: d939c44517a71718
+    fingerprint: 0a38ca66e2c34858
     kind: code
     packages: [numpy]
     slots:
@@ -4654,10 +4654,10 @@ units:
     - {what: one sentence on why train_acc_k1 comes out as it does by construction, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn, scipy, np.linalg], scope: editor}
-    reviewed: d939c44517a71718
+    reviewed: 0a38ca66e2c34858
     review_digest: 7c25d5bc0fd9528a
   - id: C4-p08
-    fingerprint: efd6a6828bf2aa97
+    fingerprint: 6ef458664e8681ab
     kind: code
     packages: [numpy]
     slots:
@@ -4688,10 +4688,10 @@ units:
     - {what: 'computed from `Z_train`, not typed in: `train_mean_max` and `train_std_gap`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
-    reviewed: efd6a6828bf2aa97
+    reviewed: 6ef458664e8681ab
     review_digest: e4cd865634e85336
   - id: C4-p09
-    fingerprint: ab5434963172a8e1
+    fingerprint: 241ac66dea7a2b19
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -4719,7 +4719,7 @@ units:
         no other model', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: ab5434963172a8e1
+    reviewed: 241ac66dea7a2b19
     review_digest: a82b3f9458914182
   - id: C4-p10
     fingerprint: 951f311658939d61
@@ -4743,7 +4743,7 @@ units:
     reviewed: 951f311658939d61
     review_digest: cf94db2b6d84eeb4
   - id: C4-p11
-    fingerprint: c9aa9604c014618a
+    fingerprint: 3be5af180f76f30a
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/09-C4-classical-ml-practice/practice/data/beans.csv]
@@ -4751,9 +4751,10 @@ units:
     - {cell: 1, style: marker}
     - {cell: 1, style: ellipsis, name: val_accs}
     - {cell: 1, style: ellipsis, name: best_k}
+    - {cell: 1, style: ellipsis, name: best_pipe}
     - {cell: 1, style: ellipsis, name: test_acc}
     inputs: {SEED: given, FEATURES: given, ks: given}
-    names: [beans, X, y, X_tmp, y_tmp, k, val_accs, best_k, test_acc]
+    names: [beans, X, y, X_tmp, X_te, y_tmp, y_te, X_tr, X_val, y_tr, y_val, k, val_accs, best_k, best_pipe, test_acc]
     form: program
     vary: [SEED]
     sets: 5
@@ -4767,11 +4768,12 @@ units:
     - {what: 'val_accs, as a NumPy array', place: checklist, presence: {name: val_accs, kind: array}}
     - {what: 'best_k, a Python `int`: the smallest k among the best', place: checklist, presence: {name: best_k,
         kind: number}}
+    - {what: the pipeline with best_k is refitted on the 72 train+validation rows, place: checklist}
     - {what: 'test_acc, a `float`', place: checklist, presence: {name: test_acc, kind: number}}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaler fitted outside a pipeline,
         no other model', place: checklist}
-    reviewed: c9aa9604c014618a
-    review_digest: 3339f032ac38aadb
+    reviewed: 3be5af180f76f30a
+    review_digest: d98f78431140317e
   - id: C4-p12
     fingerprint: af6a648e6b5dec4e
     kind: proof
@@ -4796,7 +4798,7 @@ units:
     inputs: {correct: given}
     names: [fold_accs, mean_acc, pooled_acc, mean_uneq, pooled_uneq]
   - id: C4-p14
-    fingerprint: c262fab55c8d36c4
+    fingerprint: 6f118263df4ce486
     kind: code
     packages: [numpy, pandas]
     files: [units/09-C4-classical-ml-practice/practice/data/beans.csv]
@@ -4838,19 +4840,20 @@ units:
       place: checklist}
     forbid:
     - {banned: [sklearn], scope: editor}
-    reviewed: c262fab55c8d36c4
+    reviewed: 6f118263df4ce486
     review_digest: 3c429ced3fe6e97b
   - id: C4-p15
-    fingerprint: 5cac33c95b677be4
+    fingerprint: 24a4e0b17ed65133
     kind: code
     packages: [numpy, sklearn]
     slots:
     - {cell: 1, style: marker}
     - {cell: 1, style: ellipsis, name: cv_means}
     - {cell: 1, style: ellipsis, name: best_k}
+    - {cell: 1, style: ellipsis, name: best_pipe}
     - {cell: 1, style: ellipsis, name: test_acc}
     inputs: {SEED: given, 'X, y': given, ks: given}
-    names: [X_tr, X_te, y_tr, y_te, k, cv_means, best_k, test_acc]
+    names: [X_tr, X_te, y_tr, y_te, k, cv_means, best_k, best_pipe, test_acc]
     form: self
     fallback: The means, the chosen k and the accuracy are counts of rows or a choice, so none may be scored in
       Set C. The parts left would score only the split, a line that the statement prints.
@@ -4859,15 +4862,16 @@ units:
     - {what: 'cv_means, as a NumPy array: each value is the mean 5-fold score that was measured, not typed in',
       place: self}
     - {what: 'best_k, a Python `int`: the smallest k among the best', place: self}
+    - {what: 'best_pipe, the pipeline with best_k refitted on all training rows', place: self}
     - {what: test_acc, place: self}
     - {what: (c) one sentence on which NumPy call implements the tie rule and why, place: self}
     - {what: (e) one sentence on what the tie rule chooses and why to prefer the smaller k, place: self}
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
         no other model', place: self}
-    reviewed: 5cac33c95b677be4
-    review_digest: 139bcbeedac39f71
+    reviewed: 24a4e0b17ed65133
+    review_digest: 75287a79b2698543
   - id: C4-p16
-    fingerprint: 3d5a36fcce196323
+    fingerprint: db770096e83c2fcf
     kind: code
     packages: [numpy, pandas]
     files: [units/09-C4-classical-ml-practice/practice/data/sensors.csv]
@@ -4879,15 +4883,15 @@ units:
     - {cell: 1, style: ellipsis, name: nn5_scaled_labels}
     - {cell: 1, style: ellipsis, name: vote_scaled}
     - {cell: 1, style: ellipsis, name: col_stds}
-    inputs: {SEED: given, FEATURES: given, sensors: given, Xs: given, ys: given}
+    inputs: {SEED: given, FEATURES: given, sensors: given, Xs: given, ys: given, rest: given}
     names: [q, X_rest, y_rest, nn5_raw_labels, vote_raw, nn5_scaled_labels, vote_scaled, col_stds]
     form: program
-    single_set: The statement is about machine 0 of the shipped file, its other 59 rows, and how sharply the two
+    single_set: The statement is about machine 7 of the shipped file, its other 59 rows, and how sharply the two
       lists differ there.
     answers:
     - {what: q and X_rest, place: part, observe: 'np.vstack([q, X_rest])[:10]', under: printed}
-    - {what: 'q and X_rest: every row', place: part, observe: 'np.array_equal(np.vstack([q, X_rest]), Xs)', under: printed,
-      predicate: true}
+    - {what: 'q and X_rest: every row', place: part, observe: 'np.array_equal(np.insert(np.asarray(X_rest), 7, q,
+        axis=0), Xs)', under: printed, predicate: true}
     - {what: col_stds, place: part, observe: 'np.shape(col_stds) == (3,) and min(col_stds) > 0 and np.allclose((np.asarray(X_rest)
         / np.asarray(col_stds)).var(axis=0), 1)', under: printed, predicate: true, survives: {X_rest.shifted: The
           spread of a column ignores this change; the parts on `X_rest` reject it., X_rest.reversed: The spread
@@ -4901,8 +4905,8 @@ units:
     - {what: '(d) who is right, what is wrong with Vera''s claim, and the extra fact about pressure_pa', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
-    reviewed: 3d5a36fcce196323
-    review_digest: ac104647c9ef5431
+    reviewed: db770096e83c2fcf
+    review_digest: 91a08501dc9fca18
   - id: C4-p17
     fingerprint: b7e2f5e4f80aea03
     kind: code
@@ -4928,7 +4932,7 @@ units:
     reviewed: b7e2f5e4f80aea03
     review_digest: a65d77c3db4d8d9f
   - id: C4-p18
-    fingerprint: 6867b49971958e9c
+    fingerprint: d2308ed3e84a8f69
     kind: code
     packages: [numpy]
     slots:
@@ -4959,7 +4963,7 @@ units:
     - {what: (e) one sentence on why standardizing does not flip this neighbor, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
-    reviewed: 6867b49971958e9c
+    reviewed: d2308ed3e84a8f69
     review_digest: 1b34d07c1fcf10b1
   - id: C4-p19
     fingerprint: dd8492b6e9285013
@@ -4993,7 +4997,7 @@ units:
     reviewed: dd8492b6e9285013
     review_digest: 90950e30bf5c42ed
   - id: C4-p20
-    fingerprint: adeb2648359ab7b6
+    fingerprint: 82db40b8f8ea90b4
     kind: code
     packages: [numpy, pandas]
     files: [units/09-C4-classical-ml-practice/practice/data/beans.csv]
@@ -5031,7 +5035,7 @@ units:
     - {what: y, place: part, observe: y, under: printed, enumerable: true}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: adeb2648359ab7b6
+    reviewed: 82db40b8f8ea90b4
     review_digest: 07755888b064fdc0
   - id: C4-p21
     fingerprint: 6555e2c9f239d298
@@ -6131,7 +6135,7 @@ units:
     - {cell: 1, style: differs, name: answer_p06}
     names: [answer_p06]
   - id: F6-p07
-    fingerprint: afa4cfe6ce7bbe25
+    fingerprint: a2111607a6f4d574
     kind: code
     packages: [numpy]
     slots:
@@ -6148,17 +6152,17 @@ units:
     - {what: 'vecs_desc (unit eigenvectors as columns, matched to vals_desc)', place: part, observe: 'np.shape(vecs_desc)
         == (2, 2) and np.allclose(np.asarray(M) @ vecs_desc, np.asarray(vecs_desc) * vals_desc) and np.allclose((np.asarray(vecs_desc)
         ** 2).sum(axis=0), 1)', under: printed, predicate: true, invariant: true}
-    - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-10, under: printed, predicate: true, scalar: true}
+    - {what: resid_max, place: part, observe: 0 <= resid_max < 1e-10, under: printed, predicate: true, scalar: true,
+      survives: {resid_max.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: quad_max, place: part, observe: 0 <= quad_max < 1e-10, under: printed, predicate: true, scalar: true}
     - {what: '`resid_max` and `quad_max` are computed from the eigenpairs, not typed in', place: checklist}
-    - {what: 'the reorder is done in code, because `np.linalg.eig` promises no order (here the pairs may arrive
-        in the right one)', place: checklist}
+    - {what: 'the reorder is done in code, because `np.linalg.eig` promises no order', place: checklist}
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.eig]}
-    reviewed: afa4cfe6ce7bbe25
-    review_digest: a0ae4cc1162976ca
+    reviewed: a2111607a6f4d574
+    review_digest: bf987913ef3408b1
   - id: F6-p08
-    fingerprint: 8bafaa59b0b607ac
+    fingerprint: 356e5711cf59680b
     kind: code
     packages: [numpy]
     slots:
@@ -6184,7 +6188,7 @@ units:
     - {what: '`check_gap` and `scale_gap` are computed as described, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.linalg], scope: {functions: [frob]}}
-    reviewed: 8bafaa59b0b607ac
+    reviewed: 356e5711cf59680b
     review_digest: 1b0dbbfb60ba0f5d
   - id: F6-p09
     fingerprint: 24aeeca31029be54
@@ -6671,7 +6675,7 @@ units:
     reviewed: 63cdc6b5210db248
     review_digest: 2088ec76a397d0e9
   - id: F6-p25
-    fingerprint: 7c0f945d98a8f1ba
+    fingerprint: 5535fd6afe507715
     kind: code
     packages: [numpy]
     slots:
@@ -6754,7 +6758,7 @@ units:
     - {what: '(f) the conclusion: why the useful ceiling is the revealed rank', place: checklist}
     - {what: '`symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and `rank4_buys_nothing` are computed from
         the arrays, not typed in', place: checklist}
-    reviewed: 7c0f945d98a8f1ba
+    reviewed: 5535fd6afe507715
     review_digest: 7f6eea5765fd43c7
 - unit: C7-pytorch
   concepts:

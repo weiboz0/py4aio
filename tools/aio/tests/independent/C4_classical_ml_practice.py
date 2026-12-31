@@ -24,14 +24,14 @@ sensors = pd.read_csv("data/sensors.csv")
 is_faulty = sensors["status"] == "faulty"
 n_faulty = int(np.count_nonzero(is_faulty))
 pressure_mean = float(np.mean(sensors["pressure_pa"]))
-hot = sensors.query("temp_c > 67.0")
+hot = sensors.query("temp_c > 66.92")
 hot_faulty_frac = len(hot[hot["status"] == "faulty"]) / len(hot)
 X_sub = sensors[["temp_c", "vibration_mm_s"]].values
 '''), ("opus", '''\
 sensors = pd.read_csv("data/sensors.csv")
 n_faulty = int(sensors["status"].eq("faulty").sum())
 pressure_mean = sensors["pressure_pa"].mean()
-hot_mask = sensors["temp_c"] > 67.0
+hot_mask = sensors["temp_c"] > 66.92
 hot = sensors.loc[hot_mask]
 hot_faulty_frac = (hot["status"] == "faulty").mean()
 X_sub = np.column_stack([sensors["temp_c"], sensors["vibration_mm_s"]])
@@ -132,29 +132,29 @@ for k in ks:
         best_k, best_acc = int(k), acc
 val_accs = np.array(val_accs)
 
-final = make_pipe(best_k).fit(pd.concat([X_tr, X_val]), pd.concat([y_tr, y_val]))
-test_acc = final.score(X_te, y_te)
+best_pipe = make_pipe(best_k).fit(pd.concat([X_tr, X_val]), pd.concat([y_tr, y_val]))
+test_acc = best_pipe.score(X_te, y_te)
 '''), ("opus", '''\
 from sklearn.pipeline import make_pipeline
 
 df = pd.read_csv("data/beans.csv")
 X = df[FEATURES].to_numpy()
 y = df["species"].to_numpy()
-X_tmp, X_test, y_tmp, y_test = train_test_split(
+X_tmp, X_te, y_tmp, y_te = train_test_split(
     X, y, test_size=18, random_state=SEED, stratify=y)
-X_train, X_val, y_train, y_val = train_test_split(
+X_tr, X_val, y_tr, y_val = train_test_split(
     X_tmp, y_tmp, test_size=18, random_state=SEED, stratify=y_tmp)
 
 val_accs = np.zeros(len(ks))
 for i, k in enumerate(ks):
     model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=int(k)))
-    model.fit(X_train, y_train)
+    model.fit(X_tr, y_tr)
     val_accs[i] = np.mean(model.predict(X_val) == y_val)
 
 best_k = int(ks[val_accs == val_accs.max()].min())
-final = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=best_k))
-final.fit(np.vstack([X_train, X_val]), np.concatenate([y_train, y_val]))
-test_acc = float(np.mean(final.predict(X_test) == y_test))
+best_pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=best_k))
+best_pipe.fit(np.vstack([X_tr, X_val]), np.concatenate([y_tr, y_val]))
+test_acc = float(np.mean(best_pipe.predict(X_te) == y_te))
 ''')],
     "C4-p14": [("opus", '''\
 # (a)
@@ -225,8 +225,8 @@ test_acc_raw = np.mean(knn5(X_tr, X_te) == y_te)
 ''')],
     # C4-p15 is `self`: the parts left would score only the split, a line that its statement prints.
     "C4-p16": [("opus", '''\
-q = Xs[0]
-X_rest, y_rest = Xs[1:], ys[1:]
+q = Xs[7]
+X_rest, y_rest = Xs[rest], ys[rest]
 
 
 def nearest5(train, query):
@@ -247,8 +247,8 @@ nn5_scaled_labels = nearest5((X_rest - col_means) / col_stds, (q - col_means) / 
 vote_scaled = majority(nn5_scaled_labels)
 # Pressure's std is in the thousands and the others' are below ten: raw distance is pressure alone.
 '''), ("opus", '''\
-q = sensors.loc[0, FEATURES].astype(float)
-rest = sensors.iloc[1:]
+q = sensors.loc[7, FEATURES].astype(float)
+rest = sensors.drop(index=7)
 X_rest, y_rest = rest[FEATURES], rest["status"]
 
 raw_d2 = ((X_rest - q) ** 2).sum(axis=1)
@@ -293,8 +293,8 @@ n_cols = len(beans.columns)
 class_counts = beans["species"].value_counts()
 mean_mass = beans.mass_g.mean()
 mass_by_species = beans.groupby("species").mass_g.mean()
-n_heavy = len(beans[beans.mass_g > 0.7])
-n_heavy_cava = len(beans.query("mass_g > 0.7 and species == 'cava'"))
+n_heavy = len(beans[beans.mass_g > 0.698])
+n_heavy_cava = len(beans.query("mass_g > 0.698 and species == 'cava'"))
 max_moisture = beans.moisture_pct.max()
 X = beans[["length_mm", "width_mm", "mass_g", "moisture_pct"]].values
 y = beans.species.values
@@ -304,8 +304,8 @@ n_rows, n_cols = beans.shape
 class_counts = beans.value_counts("species")
 mean_mass = float(np.mean(beans["mass_g"]))
 mass_by_species = beans.groupby("species")["mass_g"].agg("mean")
-n_heavy = int((beans["mass_g"] > 0.7).sum())
-n_heavy_cava = int(((beans["mass_g"] > 0.7) & (beans["species"] == "cava")).sum())
+n_heavy = int((beans["mass_g"] > 0.698).sum())
+n_heavy_cava = int(((beans["mass_g"] > 0.698) & (beans["species"] == "cava")).sum())
 max_moisture = float(beans["moisture_pct"].to_numpy().max())
 X = beans.drop(columns="species").to_numpy()
 y = np.asarray(beans["species"])

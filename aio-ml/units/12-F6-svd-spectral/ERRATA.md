@@ -8,3 +8,14 @@ The scaffold line `lam_asc, Q_asc = ...` raised `TypeError`, because Python cann
 It now reads `lam_asc, Q_asc = ..., ...`.
 
 The task, the solution and its answers are unaffected.
+
+## Practice p07: the reorder could be skipped
+
+**Corrected:** 2026-12-30 (Plan aio-010)
+
+The problem asks for the eigenvalues in descending order, and `np.linalg.eig` already returned those of the old matrix, `[[6, 2], [1, 5]]`, as 7 and then 4.
+A program without the reorder therefore passed.
+
+The matrix is now `[[5, 2], [1, 6]]`, whose eigenvalues are returned as 4 and then 7, and the quadratic in task 3 follows it.
+The statement now also says that the eigenvectors have unit length, which was checked but not said.
+The answers 7 and 4 stay.

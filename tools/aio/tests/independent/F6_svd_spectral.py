@@ -7,7 +7,7 @@ order = np.argsort(-raw_vals.real)
 vals_desc = raw_vals.real[order]
 vecs_desc = raw_vecs.real[:, order]
 resid_max = np.max(np.abs(M @ vecs_desc - vals_desc * vecs_desc))
-quad_max = max(abs((6 - lam) * (5 - lam) - 2 * 1) for lam in vals_desc)
+quad_max = max(abs((5 - lam) * (6 - lam) - 2 * 1) for lam in vals_desc)
 ''')],
     "F6-p08": [("opus", '''\
 def frob(A):

@@ -4,7 +4,7 @@
 
 **Corrected:** 2026-10-27 (Plan 033)
 
-The reasoning cell of `practice/p12_solution.ipynb` wrote six inline formulas with bare parentheses, such as `(A_j=\frac1{50}\sum_{i=1}^{50} I_{ji})`, where `\(…\)` was intended.
+The reasoning cell of `practice/p12_solution.ipynb` wrote six inline formulas with bare parentheses, where `\(…\)` was intended.
 Jupyter therefore showed the raw TeX, and the Plan 030 editions printed it literally.
 
 The six spans now use `\(…\)`, matching the cell's `\[…\]` display math.
