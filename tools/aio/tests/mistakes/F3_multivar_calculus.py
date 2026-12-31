@@ -59,8 +59,8 @@ MISTAKES = {
         ("one nudge too few", "range(2000)", "range(1999)"),
         ("the second coefficient moves with the first one already moved",
          "    w_final -= 0.01 * q2_gradient(w_final[0], w_final[1])",
-         "    w_final[0] -= 0.01 * q2_gradient(w_final[0], w_final[1])[0]\n"
-         "    w_final[1] -= 0.01 * q2_gradient(w_final[0], w_final[1])[1]"),
+         ("    w_final[0] -= 0.01 * q2_gradient(w_final[0], w_final[1])[0]\n"
+         "    w_final[1] -= 0.01 * q2_gradient(w_final[0], w_final[1])[1]")),
         ("the step is ten times smaller", "w_final -= 0.01", "w_final -= 0.001"),
         ("the closed solution in place of the nudges", "grad_norm_final = np.linalg.norm(",
          "w_final = np.polyfit(hours, scores, 1)[::-1]\ngrad_norm_final = np.linalg.norm("),
