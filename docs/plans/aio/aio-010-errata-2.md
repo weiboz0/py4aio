@@ -85,4 +85,7 @@
   5. `[FIXED]` C4 p16 solution: the scaled vote is right for this machine; which protocol is better in general needs more held-out machines.
   6. `[FIXED]` C1 p14 solution: F1's denominator is never zero because the largest training reading belongs to a faulty part.
 
+### Round 2 (f53f4f8)
+- **[codex] gpt-6.1-terra: REJECT.** Its four findings are closed. New: F7's ERRATA.md speaks of "the inactive constraint" of p20 → `[FIXED]`, although p20's own check says that there is at least one of each kind.
+
 ## Post-Execution Report

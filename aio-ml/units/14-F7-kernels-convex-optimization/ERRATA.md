@@ -14,7 +14,7 @@ The check cell in each of these statements computed what the student was asked t
 
 The statements now check shapes, types, the relations that the task itself states, and tests on sampled points: central differences for a gradient, and sampled feasible points for an optimum.
 These checks are weaker in places.
-For example, p20 accepts any negative value for the inactive constraint, and p14 and p18 accept a multiplier that is off by about 0.01.
+For example, p20 tests some constraint values by their sign only, and p14 and p18 accept a multiplier that is off by about 0.01.
 Each solution therefore keeps the full reference check, in a separate last cell, and pins the exact values.
 
 No answer changed.
