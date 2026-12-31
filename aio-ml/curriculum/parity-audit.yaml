@@ -4756,7 +4756,7 @@ units:
     - {what: X_tmp, place: part, observe: 'np.asarray(X_tmp)[:10]', under: substituted}
     - {what: y_tmp (the mean row for each species), place: part, observe: '[np.asarray(X_tmp)[np.asarray(y_tmp)
         == name].mean(axis=0) for name in np.unique(y_tmp)]', under: substituted}
-    - {what: y, place: checklist}
+    - {what: y, place: checklist, presence: {name: y, kind: values}}
     - {what: the second split into training and validation rows, place: checklist}
     - {what: 'val_accs, as a NumPy array', place: checklist, presence: {name: val_accs, kind: array}}
     - {what: 'best_k, a Python `int`: the smallest k among the best', place: checklist, presence: {name: best_k,
@@ -4765,7 +4765,7 @@ units:
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaler fitted outside a pipeline,
         no other model', place: checklist}
     reviewed: c9aa9604c014618a
-    review_digest: a44498d74b7bbd41
+    review_digest: 3339f032ac38aadb
   - id: C4-p12
     fingerprint: af6a648e6b5dec4e
     kind: proof
@@ -4823,7 +4823,7 @@ units:
         == name].mean(axis=0) for name in np.unique(y_te)]', under: substituted}
     - {what: Z_tr, place: part, observe: 'np.asarray(Z_tr)[:10]', under: substituted}
     - {what: Z_te, place: part, observe: 'np.asarray(Z_te)[:10]', under: substituted}
-    - {what: y, place: checklist}
+    - {what: y, place: checklist, presence: {name: y, kind: values}}
     - {what: 'preds, as a NumPy array', place: checklist, presence: {name: preds, kind: array}}
     - {what: test_acc, place: checklist, presence: {name: test_acc, kind: number}}
     - {what: test_acc_raw, place: checklist, presence: {name: test_acc_raw, kind: number}}
@@ -4833,7 +4833,7 @@ units:
     forbid:
     - {banned: [sklearn], scope: editor}
     reviewed: c262fab55c8d36c4
-    review_digest: 816a77b8fdeb48a0
+    review_digest: 3c429ced3fe6e97b
   - id: C4-p15
     fingerprint: 5cac33c95b677be4
     kind: code
@@ -4886,7 +4886,7 @@ units:
         / np.asarray(col_stds)).var(axis=0), 1)', under: printed, predicate: true, survives: {X_rest.shifted: The
           spread of a column ignores this change; the parts on `X_rest` reject it., X_rest.reversed: The spread
           of a column ignores this change; the parts on `X_rest` reject it.}}
-    - {what: y_rest, place: checklist}
+    - {what: y_rest, place: checklist, presence: {name: y_rest, kind: values}}
     - {what: 'nn5_raw_labels, as a NumPy array', place: checklist, presence: {name: nn5_raw_labels, kind: array}}
     - {what: vote_raw, place: checklist, presence: {name: vote_raw, kind: text}}
     - {what: 'nn5_scaled_labels, as a NumPy array', place: checklist, presence: {name: nn5_scaled_labels, kind: array}}
@@ -4896,7 +4896,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: 3d5a36fcce196323
-    review_digest: df04c26a5a6149a5
+    review_digest: ac104647c9ef5431
   - id: C4-p17
     fingerprint: b7e2f5e4f80aea03
     kind: code
