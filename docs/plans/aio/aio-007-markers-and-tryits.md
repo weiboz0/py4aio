@@ -153,6 +153,15 @@ All 18 were read and are coincidences.
 The legend of F1 stays as it is, for the reasons in round 2: swapped names fail already, and going by a plot's label would refuse two right programs.
 The gate of the site part is closed.
 
+### The merge for the common release (aio-005, aio-006, aio-007, aio-010), at py4kids `6dbe233a` and py4aio `098aad5`
+
+- [codex] (gpt-6.1-terra) APPROVE WITH NITS; nothing found.
+- [opus] (Opus 5.6) APPROVE WITH NITS, after a three-way comparison of every merge in both repositories: no further silent fault, and each envelope version works with the real clients of five releases.
+
+1. [self] [FIXED] aio-005's new `canCheck` did not know `program-cases`, and git merged it without a conflict: every aio item with test cases would have refused its Check. It is listed, with a test.
+2. [self] [FIXED] One merge had dropped ci-003's changes to py4kids' `tests/test_books.py`. They are back (`6dbe233a`).
+3. [opus] [FIXED] py4aio's copy of plan aio-005 still said that version 2 is no longer served. It is py4kids' text again, and it is copied once more when aio-005's report is complete.
+
 ## Post-Execution Report
 
 ## Rulings during implementation (for the content gate)

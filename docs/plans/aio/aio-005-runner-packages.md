@@ -1,6 +1,6 @@
 # Plan aio-005 — The runner: scientific packages, plots and data files; runnable aio code
 
-**Status:** plan gate CLOSED on v6 (2026-12-30; [codex] APPROVE, [opus] APPROVE WITH NITS). v2 folded round 1 (both REJECT); v3 folds round 2 ([opus] APPROVE WITH NITS, [codex] REJECT on one MUST).
+**Status:** content gate CLOSED (2026-12-30), full gate run pending. Plan gate CLOSED on v6 (2026-12-30; [codex] APPROVE, [opus] APPROVE WITH NITS). v2 folded round 1 (both REJECT); v3 folds round 2 ([opus] APPROVE WITH NITS, [codex] REJECT on one MUST).
 **Spec:** design 019 v6 D1, D2, D11, and §3 row aio-005 (it replaces design 014's aio-003b).
 **Repository:** py4kids (runner, site, export); the shared `tools/aio/` part is mirrored to py4aio.
 **Autopilot** per AGENTS.md. **Depends on:** aio-004 (the shipping inventory). Rebase on runner-001 (stop signal), which edits `runner/src/worker.ts`.
@@ -26,7 +26,11 @@ The Python books download nothing new and behave as before.
 
 ## Phase B — envelope 4 and workers
 
-- **Envelope 4** (N−1: version 3 is still served, version 2 no longer). The JSON schemas, the hand-written validators and their agreement test change together. The site client sends 4. New, all optional:
+- **Envelope 4** (versions 3 and 2 are still served).
+  **Ruling (2026-12-31):** a version may be dropped only when no saved book can still hold its pages. A saved book is served from the site's cache first, so its pages and their scripts are those of the release that saved it until the book is opened again online, however many releases ago that was.
+  Version 2 came with the first release that could save a book (`8d669409`, 2026-10-12), so version 1 never was in one. A request of any other version is answered with `version-mismatch`, never with silence.
+  The same holds for the files at fixed addresses that an older page may fetch from a newer release: check files, `run.json`, `deck.json` and `mastery.json`. They may gain fields and kinds, but an older page must go on doing with them what it did; one that meets a check of a kind it does not know still runs the program, and asks for a reload to check it.
+  The JSON schemas, the hand-written validators and their agreement test change together. The site client sends 4. New, all optional:
   - on `run`, `reset`, `ping`: `packages` (closed names, sorted, unique);
   - on `run`: `cwd` (a relative path, no dot segments), `echo`, `figures: false`, and `cases` (exclusive with `case`);
   - on `result`: `images: {png: base64, width, height}[]` and `ran`;
@@ -63,6 +67,7 @@ The Python books download nothing new and behave as before.
 - `precache` gains `packages`, the book's sets, sent by the site only for a book that has any. Its confirmed record stores them (records without the field mean none).
 - An installing worker completes the package files of the sets that confirmed records name, and no others.
   **Invariant: every installing, waiting or active worker holds the complete shell, Pyodide and package sets of every confirmed record.** A browser may activate a waiting worker by itself when the last tab closes, so nothing may depend on `prepare-activate` running.
+  The first upgrade is the one exception: the release live before this plan cannot be changed, and may confirm a book after this release's last scan; that is safe because this release then serves the book from the old release's caches, which cleanup keeps until this release's own files are complete, as the next visit online makes them.
   - *Install:* after completing the sets, the worker re-reads the records and repeats until none is new; if it cannot finish, the install fails and the old release stays.
   - *Download:* `precache` completes the files for the active worker, then asks any installing or waiting worker to complete its own, and only then writes the record. If the other worker cannot finish, the download reports failure and nothing is confirmed. Progress counts both.
   - **One lock.** The final record scan of an install, the "is another worker installing or waiting?" check plus the record write of a download, and cleanup each run under one exclusive Web Lock (`navigator.locks`, shared by every worker of the origin).
@@ -99,7 +104,7 @@ The Python books download nothing new and behave as before.
 
 ## Phase F — verification (named)
 
-- **Compatibility:** a version-3 client against this runner (runs, cases, observations, offline messages); this site against a version-3 runner gets `version-mismatch` and asks for a reload; `envelope-version.spec.ts` updated for the retired version 2.
+- **Compatibility:** the real clients of versions 2 and 3 against this runner (runs, Checks, Reset, Stop, offline messages); this site against an older runner gets `version-mismatch` and goes on in the highest version that both know; `envelope-version.spec.ts` covers versions 2, 3 and 4 and the answer to any other.
 - **Unit:** package closure and a wrong hash (in a browser); worker choice (superset, union, retire, limits); offline plans; the classification rule, with a negative fixture for each clause; the harness's images, `cwd` and `run_cases` resets.
 - **Contamination:** every runnable `aio-ml` solution of units 01 and 09 through `run_cases` in order, in reverse and alone gives the same observations.
 - **Both runtimes:** a CI script runs every runnable lesson block and item solution under Node with the same Pyodide and wheels. It writes `browser_runs.json`.
@@ -159,4 +164,140 @@ The Python books download nothing new and behave as before.
 
 ## Content Review
 
+`[codex]` is gpt-6.1-terra, `[opus]` is Opus 5.6. Five review steps before the last one carry the letters A to E; the numbered round 2 below is the second round on the offline fix.
+
+**A, the whole branch** (`a2aea528`): `[codex]` REJECT in three areas, `[opus]` APPROVE WITH NITS. All `[FIXED]`, or settled by a stated decision that `[codex]` accepted in B:
+a busy kept worker could be retired for a lesson's Run; lists such as `numpy.__all__` stayed changed between cases; the first upgrade, missing Web Locks, dropped package sets and a slow `ready` answer in the offline files; a stale record written by the page; Reset missed the sessions of an aio lesson's parts; a hidden solution's text could reach an error message; the browser run had no time limit, guessable digests, and wrote its report in `--check`.
+**B** (`00bb01e4`): `[codex]` REJECT on two SHOULD, `[opus]` APPROVE WITH NITS. `[FIXED]`: a waiting worker says itself that it can be asked whether it is ready; `--check` writes its report only when asked to; a browser test that the new import messages broke.
+**C** (`5607b38a`): `[codex]` REJECT on the wording of `--check`. `[FIXED]`: it says exactly what it leaves alone.
+**D** (`f3c53f9b`): `[codex]` APPROVE. `[opus]` read the commits since B in the next step and had no finding.
+**E, round 1 on the offline fix** (`3f953c2d`): `[codex]` REJECT, `[opus]` APPROVE WITH NITS. `[FIXED]`: a partly stored older shell could be served; a download in the half-updated state gave a wrong advice for ever, and now finishes the update or says to close every tab; an old runner page was counted as current; Stop during the switch to version 3; tests that could not tell the shells apart; `deploy/` in the browser run's scope.
+
+**Round 2, on `d379e264`** (2026-12-30): `[codex]` REJECT, `[opus]` APPROVE WITH NITS.
+1. `[WONTFIX]` `[codex]` MUST: taking over the waiting runner can interrupt another download in the same tab. → Shown not to happen, by tests with this release's and the deployed release's own workers (`site/test/offline-workers.test.ts`).
+   The page takes over only when the site is already of the new release, and then the old runner refuses every download its pages ask for, so none runs.
+   What can be cut off is a download that a page of the old release had begun before it was closed: finished books stay, and that one downloads again.
+   One queue for all downloads was considered and left out: "Try again" after a stalled download would wait behind it.
+2. `[WONTFIX]` `[codex]` MUST: a second tab can open between the count of the tabs and the takeover. → Shown harmless by a test: that tab's old runner page still gets its worker script, Python and packages, online and offline, and cleanup deletes nothing of its release until it closes.
+   The count is already the last step before the takeover; the skip itself is done by the old release's page, which cannot be changed.
+3. `[FIXED]` `[opus]` NIT: the runner gets 20 s to report its state, and "Reload this page" shows only when the runner is known to be of the site's release; otherwise the page asks to close every tab.
+4. `[FIXED]` `[opus]` NIT: a browser test with a second tab: the sentence shows, the runner's update goes on waiting, and closing both tabs finishes it.
+5. `[FIXED]` `[opus]` NIT: the lock test counts the waiting requests right before the install registers, and again after it has looked at the caches.
+
+**Round 3, on `2c536031`** (2026-12-30): `[codex]` APPROVE: both points of round 2 closed on the evidence of the tests. `[opus]` APPROVE WITH NITS stands from round 2, its nits fixed. CONSENSUS.
+Afterwards only the merge of runner-001 (reviewed in its own plan), the refreshed rows of the browser run, one pinned slide count and this plan changed.
+
+**Last delta, on `87014b97`** (2026-12-31): the runner serves version 2 again, for books saved between 2026-10-12 and 2026-12-08; Run works with a check file of a later kind; a Stop during the switch is remembered.
+`[codex]` REJECT, both `[FIXED]`: Run took the folder from a check file only together with packages; the browser test did not show that an unknown kind records nothing (now for a program and a typed answer).
+Then `[codex]` APPROVE (`2ae59567`), `[opus]` APPROVE WITH NITS. Its nit `[FIXED]`: a reload can show the same cached page, so the sentence for an unknown kind names what helps: accept the update, or close every tab. CONSENSUS.
+
 ## Post-Execution Report
+
+**Shipped** (2026-12-31, before the full CI):
+- **A, B.** The runner serves numpy, pandas, scipy, scikit-learn and matplotlib from its own origin, speaks envelope 4 (and 3), draws plots, mounts data files and runs a Check's cases in one worker.
+- **C.** A downloaded book holds its packages, and stays whole across releases, the first upgrade and an update cut off halfway included.
+- **D, E.** 514 lesson blocks and 245 practice items of the two aio books run on their pages, each proven in the browser's own Python; the rest say what is missing.
+- **F.** Verified as listed under "Results on the final code".
+
+**Not done:** the full CI, the deployment and the check of one block live.
+Cases and scoring for these items are aio-006, Try-its aio-007.
+
+**Results on the final code** (`e1c2021f`: py4aio `488a919f` mirrored, runner-001 merged; one worker, no browser test retried; the browser run just before runner-001 was merged):
+
+| Suite | Result |
+|---|---|
+| Runner vitest; site vitest | 100 passed; 835 passed, after one pinned slide count followed the errata |
+| `tests/test_site_*`, `test_ci_*`, `test_runner_*`, `test_aio_mirror.py` (without the slow ones) | 875 passed |
+| `test_site_export.py`, `test_site_outputs.py`, `test_site_runnable.py` | 133 passed |
+| Offline suites; the same on the test-hooks build | 38 passed; 10 passed |
+| `aio-runs`, `packages`, `runner`, `runner-unisolated`, `isolation`, `envelope-version`, `headers`, `aio` | 77 passed |
+| `scripts/browser-runs.sh --write` | 759 of 767 run; 31 solutions show no contamination |
+| `tools.aio_mirror` against `488a919f` | 1,618 files equal |
+
+The Python books' suites, the reference solvers and Lighthouse last ran on `3f953c2d` (below); the full CI runs them on the final code.
+
+**Phases A and B: deviations** (confirmed by the coordinator, 2026-12-30):
+1. The worker checks each package file's SHA-256 itself, over the bytes it streams, instead of leaving it to `fetch`: a browser hands over a response with an `integrity` value only once it is complete, which rules out byte progress.
+   `checkIntegrity: true` stays set, and a browser test proves that one changed byte is refused.
+2. A single `case` check with packages takes a fresh worker (design 019 D11, `isolate: true`).
+3. Stop answers at once during a boot only for a request with packages.
+4. "This exercise does not provide …" appears only when the request carries `packages`, even an empty list.
+5. Case checks return no images; images are cropped to their content; the note about plots not shown goes to stderr.
+6. When the union of a page's sets cannot load, the runner tries once more with the request's own set.
+7. The resets also cover `builtins`, `math`, `random`, the recursion limit and scikit-learn's configuration.
+8. A failed boot is answered with `boot-failed` to every version-4 request, the Python books' included.
+9. The first six commits carry a second trailer line, dropped since.
+
+**Phase C: decisions beyond the text** (confirmed by the coordinator, 2026-12-30):
+1. The site's own worker keeps the same rules for its shell.
+2. A release that waits while an older one confirms a book it knows nothing of reports itself as still installing, completes its files in the background, and only then takes part in the handshake. A worker of an older release (a rollback) is let through, because its answer to `release` does not name `ready`; one that is only slow is not ready yet.
+3. Cleanup copies a matching old Pyodide to its new name before it deletes the old cache.
+4. An install skips a package that its release no longer serves; cleanup keeps every package cache while a record names such a package.
+5. Records that cannot be read make an install fail and a cleanup do nothing.
+6. A package file whose hash does not match is fetched once more, past the cache.
+7. The download's ten-minute limit counts from its last progress.
+
+**Phase D: what runs** (rows of `tools/aio/browser_runs.json`, 2026-12-31, on the books of py4aio `488a919f`). The items that the rule passes are exactly the parity audit's `code` items.
+
+| | Candidates | Run in the browser |
+|---|---|---|
+| `aio-ml` lesson blocks | 507 | 502 |
+| `aio-ml` items | 241 | 238 |
+| `aio-dl` lesson blocks | 12 | 12 |
+| `aio-dl` items | 7 | 7 |
+
+**Read-only although they import nothing missing:** seven in C12 and one in F1.
+Two lesson blocks fail because `np.bincount` refuses the `int64` array they pass where the browser's integers have 32 bits (`04-decision-trees/1bef66a4`, `06-kmeans-and-model-comparison/2b294a4c`); three more need what those define (`04-decision-trees/810f7fae`, `b3ccf394`, `06-kmeans-and-model-comparison/5908c51d`).
+Items p13 and p30 fail too; an item's row says no more than that.
+Item p11 of F1 ran before the errata of aio-009 and does not since, for the same reason, in the solution's own check: what the item asks of a student would run.
+
+**Output that differs from the stored one:** 56 of the 502 `aio-ml` blocks, none of the 12 in `aio-dl`. The number of plots is the same everywhere. None changes what a lesson says, except where noted:
+- **Last digits** (35): residuals near 1e-15 and seventeenth digits, by unit C12 (1), C8 (1), C9 (2), F4 (2), F5 (7), F6 (22).
+  In `F6/02-spectral-decomposition/dd910211` the "raw eigenvector gap" is 1.89 stored and 3e-16 here: here the two routes choose the same signs, so the block no longer shows the sign flip that it is there to show. aio-009 added a sentence to the lesson, not a fixed example.
+- **Library versions** (11): the overviews print them (numpy 2.0.2, pandas 2.2.3, scikit-learn 1.6.1 and matplotlib 3.8.4 here).
+- **`int32` for `int64`** (4): `F1/01-arrays-and-indexing/43d92e38`, `C4/03-pipelines-and-validation/03pipelinesa-c23`, `C11/01-the-contract/01contract-c27`, `C11/02-metric-driven-iteration/02metric-c03`.
+- **`object` for `str`** as a pandas text dtype (3): `C4/01-pandas-and-data-loading/01pandasandd-c03`, `C4/01-pandas-and-data-loading/01pandasandd-c06`, `C11/01-the-contract/01contract-c09`.
+- **A real array for a complex one** (1): `F6/01-eigenvalues-and-eigenvectors/ae2a32ce`.
+- **Timings** (2): `F1/01-arrays-and-indexing/b6014f56`, `F4/02-multiplication-and-gram-matrices/3b745faf`.
+
+**Contamination** (design 019 D11): the 31 runnable solutions of units 01 and 09 give the same observations through `run_cases` in order, in reverse and alone, and again after all the others.
+`runner/scripts/browser-runs.ts` repeats this check on every run.
+
+**Phases D and E: decisions beyond the text**
+1. Multiple-choice, proof and prose items get no Run, whatever their code: there is no program to run. They no longer say that their code cannot run.
+2. A read-only block or item exports `needs`: what its own shipped text imports. An item whose reason lies in its solution gets the general sentence.
+3. A row's digest for an item covers every cell of both notebooks, as the audit's published fingerprint does, so that a short solution cannot be guessed from it.
+4. Where the runner is absent (py4aio), the exporter makes nothing runnable and reads no solution.
+5. aio-dl's opening provenance paragraph goes, but its links to the units it builds on stay, as "Before you start".
+6. The leak guard compares maths in the dollar form on both sides; otherwise a hidden sentence with maths could have passed.
+7. A `## Task` with multiple-choice options keeps the generic checklist line.
+8. Standard error from a program that finished is labelled "Warnings" on aio pages.
+9. A page's first Run shows a bar and the seconds, and Stop ends the wait at once while Python goes on loading.
+10. C4 lesson 01 looks upwards for the book's root, which the audit's resolver does not follow; `site_runnable.py` resolves it, not the shared audit.
+11. A runnable item's mounted data files enter its check revision, so that revision changes for the runnable items of the two units with data files (C4 and C11).
+12. `ci-local.sh` runs neither `scripts/browser-runs.sh --check` nor `tools/aio/tests/test_site_runnable.py`: aio content left this repository's gate with plan ci-003.
+    Both are run by hand before every merge that touches the runner, the aio books or their tools; `python -m tools.ci_scope --browser-runs` says whether a branch does.
+    The gate still notices results that are out of date: `site-check` fails on a missing or stale row of `browser_runs.json`.
+13. The job files and reports of that run lie in each book's own `build/browser-runs/`, since they hold solutions.
+14. Downloads and cleanup refuse to run in a browser without Web Locks.
+15. With pandas or scikit-learn the spare worker starts after the first result, not beside it.
+16. The two origins' workers are activated and completed separately, so a device cut off during an update can hold the new pages beside the old runner. Found by the browser test of the first upgrade: the earlier tests looked at each origin alone.
+    The page then speaks the highest version that both know, for the release before this one version 3, which is all that a Python book asks; package code is refused, and the page says how to finish the update.
+    A new runner shell that is only begun does not take the place of the old whole one offline.
+    A download then has the waiting runner take over when this is the only tab; otherwise the page asks to close every tab.
+
+**Latency** (design 019 D11; `site/e2e/packages.spec.ts` in Chromium, warm, 2026-12-31, on the final code):
+
+| | Target | numpy | All five packages |
+|---|---|---|---|
+| Boot | none | 2.3 s | 10.4 s |
+| Ten cases | under 5 s; under 10 s for all five | 0.08 s | 0.37 s |
+| Second practice Run | under 2 s | 0.01 s | 0.16 s |
+
+On 2026-12-30, with the machine under load, the boots took 4.2 s and 17.0 s; the targets held then too.
+
+**The Python books' browser suites** (2026-12-30, before the review's fixes): 262 tests in the `site` and `site-sw` projects passed, as did Lighthouse (4) and the offline suites (34 passed, then 10 of 10 on the test-hooks build).
+After the merge of main (`3f953c2d`), with one worker: 356 tests of the Python books, the reference solvers (`e2e:solvers`, 314 solvers and 1,682 cases), Lighthouse (4) and every offline suite (36, and 10 on the test-hooks build) passed.
+Of these suites' specs the plan changed only the ones about its own subject: the envelope version, the cache names, and the aio books.
+
+**The Python books' bundles** against the merge base (`2187c82d`): the same files in all four, byte-identical except `schema_version` and `release.content_hash`.
