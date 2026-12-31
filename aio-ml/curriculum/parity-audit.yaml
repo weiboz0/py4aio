@@ -6745,51 +6745,53 @@ units:
     notebook: lessons/01-tensors-and-inheritance.ipynb
     cell: 22fc64f9
     heading: 6. Inheritance and `super()`
-    tryit: answer
-    task: For a base class whose method calls a second method that the subclass replaces, trace the printed result,
-      and say which call fails if the subclass skips the base class's set-up.
+    tryit: program
+    task: Subclass a given fare calculator so that every night ride costs a fixed amount more, choosing the one
+      method to replace so that the inherited counting and summing still work.
+    note: Inheritance is a feature of Python itself, so the Try-it is plain Python; only the practice problems build
+      PyTorch modules.
   - concept: torch-tensors
     notebook: lessons/01-tensors-and-inheritance.ipynb
     cell: a60e8ec6
     heading: '1. Tensors: NumPy Arrays with a Passport'
     tryit: answer
-    task: State the shape of a reshaped tensor and of one column taken from it, and say what one entry of it is
-      and how to turn that entry into a plain Python number.
+    task: After one write into a tensor, give one entry of the transpose of its view and one entry of the reshaped
+      transpose, deciding which of them still reads the same memory.
   - concept: nn-module
     notebook: lessons/01-tensors-and-inheritance.ipynb
     cell: 89c06ecb
     heading: '7. The Payoff: `nn.Module` Is a Base Class'
     tryit: answer
-    task: For a small module class, say which class supplies the code that runs first when the object is called,
-      which method that code hands over to, and what the call returns.
+    task: For a module that inherits its `forward` and counts its calls, follow a call, an ordinary method and a
+      second call, and give the last returned value.
   - concept: custom-layers
     notebook: lessons/02-nn-module-and-custom-layers.ipynb
     cell: e8dfb47c
     heading: '2. First Custom Module: `ThresholdGate`'
     tryit: answer
-    task: Write the `forward` of a layer that keeps positive entries and turns the others to zero, state its output
-      for a given column, and say how many parameters it registers.
+    task: From the code of a layer that replaces entries under a limit for each column, give the sum of its output
+      for a small batch and the number of parameter tensors it registers.
   - concept: manual-weights
     notebook: lessons/02-nn-module-and-custom-layers.ipynb
     cell: 7b842e74
     heading: 5. Composing an Inference-Only MLP with Manual Weights
     tryit: answer
-    task: A hand-weighted gated unit fires on one side of a line; give weights and a bias that make it fire on the
-      other side, and state both outputs on the line itself.
+    task: From the weights and biases of a gated network with two inputs, one of them fixed, find the only value
+      of the other input for which the network fires.
   - concept: requires-grad
     notebook: lessons/02-nn-module-and-custom-layers.ipynb
     cell: b4d83021
     heading: 4. The `requires_grad` Flag, Up Close
     tryit: answer
-    task: A module holds one default parameter and one frozen one; give the result of the all-frozen audit, name
-      the entry responsible, and say whether freezing it changes the outputs.
+    task: Give the result of the all-frozen audit for three modules, one with a default parameter, one with a plain
+      tensor only, and one that wraps a given parameter again as frozen.
   - concept: parameter-counting
     notebook: lessons/03-parameter-counting-and-inspection.ipynb
     cell: 214e0984
     heading: '2. Counting by Hand: the Layer Formula'
     tryit: answer
-    task: Two gated stacks have the same input, the same output and the same two hidden widths in opposite orders;
-      count both by hand and name the cheaper one.
+    task: Count by hand the parameters of a network with three separate middle layers and of one that sends its
+      data through a single middle layer three times.
   items:
   - id: C7-p01
     fingerprint: 53b103db856159ee
