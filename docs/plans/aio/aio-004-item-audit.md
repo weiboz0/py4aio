@@ -149,9 +149,19 @@ Samples are drawn with recorded seeds (20261230, 20261231, 20270101) and never r
 **2026-12-30.** Shipped together with aio-009 in one pull request, because the errata change the rows of this table.
 
 - **Shipped:** `tools/aio/parity_audit.py` with its tests, wired into `ci-local.sh`, and the reviewed table of each book.
-@COUNTS@
+- **Counts, after the errata:**
+
+| | `aio-ml` | `aio-dl` |
+|---|---|---|
+| items | 437 | 148 |
+| code / multiple choice / package-bound / proof / prose | 241 / 83 / 58 / 48 / 7 | 7 / 30 / 75 / 23 / 13 |
+| code items: program / expression / self | 150 / 67 / 24 | 1 / 6 / 0 |
+| code items with a single input set | 52 | 0 |
+| checked parts | 1,188 | 40 |
+| concepts: program / answer Try-it | 102 / 47 | 6 / 31 |
+
 - **Verification:** `ci-local.sh --all-books` on 895a05b: ALL GREEN, no skip (1,278 and 2,250 tests; both books executed; all editions rendered; `overlap-scan --require-corpus` passed for both).
   A first full run failed on one test of aio-009 that opened a book by its path instead of through the registry; fixed, and the whole run repeated.
 - **Known and accepted:** the tool warns about nine items whose parts are all predicates tied to no data, and about shared names of enumerable answers. aio-006 and the roll-out plan look at both.
-- **Counts change:** the spec's §1 numbers come from before the errata. The table is the authority; design 019 lives in py4kids and is updated there with the mirror.
+- **Open:** design 019 §1 still shows the counts from before the errata. It lives in py4kids and is updated there with the mirror; until then this table is the authority.
 - **Follow-up:** the mirror pull request in py4kids travels with aio-005, as agreed with that repository's session.
