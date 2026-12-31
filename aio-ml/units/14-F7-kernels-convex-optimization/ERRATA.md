@@ -19,3 +19,30 @@ Each solution therefore keeps the full reference check, in a separate last cell,
 
 No answer changed.
 In the p20 solution, the term $\lambda_2 g_2'(1)$ of the stationarity line was written $-0(-1)$; it is $+0(-1)$, and the sum is still zero.
+
+## Practice p06: the check cell gave the answer away
+
+**Corrected:** 2026-12-30 (Plan aio-009)
+
+The check compared the student's matrix with `(1.0 + X @ X.T) ** 2`, which is the whole answer.
+It now compares every entry with a value worked out by hand.
+The solution's last cell keeps the comparison with the formula.
+No answer changed.
+
+## Practice p07: the check cell gave the answer away
+
+**Corrected:** 2026-12-30 (Plan aio-009)
+
+The check computed the requested `lam` with `np.linalg.eigvalsh`.
+It now compares `lam` with a smallest eigenvalue worked out by hand, and has one more fixture, `[[-3, 1], [1, -3]]`, whose two eigenvalues are both negative.
+The solution's last cell keeps the comparison with the eigenvalue solver.
+No answer changed.
+
+## Practice p10: the check cell gave the answer away
+
+**Corrected:** 2026-12-30 (Plan aio-009)
+
+The check contained a complete reference implementation of the five residuals.
+It now compares each residual with a value worked out by hand.
+The solution's last cell keeps the reference implementation and applies it to every case.
+No answer changed.
