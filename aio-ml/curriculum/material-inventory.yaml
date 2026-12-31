@@ -14316,7 +14316,7 @@ notebooks:
   - time.perf_counter
 - path: units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb
   kind: notebook
-  semantic_sha256: 6c3e5957b703cb0065e35b8e1af0a4c91033c1133fe7e3a77c50a23de1274d8f
+  semantic_sha256: 7988cacc3175a88bfced2e872babe113d097287b91d20305fe0ba5d4f5706ab5
   anchors:
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products :: cell 1'
@@ -15685,7 +15685,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 714dcd90696f9b6735978a9646ad6a6cc4fbc3b5ef04a6711f017e9410fcdb08
+  semantic_sha256: 31936d562b005683d27d9323eb05011832f2f62bf804bdf197347536c1d39c04
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p17.ipynb :: F4-matrices — Practice p17 :: cell 1'
     heading_path:
