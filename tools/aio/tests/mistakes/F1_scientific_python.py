@@ -84,9 +84,9 @@ MISTAKES = {
         ("the seat itself is counted", "padded[1:13, 0:16] +                    padded[1:13, 2:18]",
          "padded[1:13, 0:16] + padded[1:13, 1:17] + padded[1:13, 2:18]"),
         ("the corners are left out",
-         "(padded[0:12, 0:16] + padded[0:12, 1:17] + padded[0:12, 2:18]\n"
+         ("(padded[0:12, 0:16] + padded[0:12, 1:17] + padded[0:12, 2:18]\n"
          "            + padded[1:13, 0:16] +                    padded[1:13, 2:18]\n"
-         "            + padded[2:14, 0:16] + padded[2:14, 1:17] + padded[2:14, 2:18])",
+         "            + padded[2:14, 0:16] + padded[2:14, 1:17] + padded[2:14, 2:18])"),
          "(padded[0:12, 1:17] + padded[1:13, 0:16] + padded[1:13, 2:18] + padded[2:14, 1:17])"),
         ("the grid goes into the corner, not the middle", "padded[1:13, 1:17] = grid", "padded[0:12, 0:16] = grid"),
     ],
