@@ -1997,7 +1997,8 @@ class Session:
             forbidden(given, editor, forbid))
 
     def case(self, case: Case) -> Iterator[Outcome]:
-        """The outcome of each part, in order; raises `InputError` when an input was changed."""
+        """The outcome of each part, in order; raises `InputError` when an input was changed, before the
+        run, or after it when the program put the printed values back."""
         yield from self.grade(self.start(case), case)
 
     def start(self, case: Case) -> Run:
@@ -2078,12 +2079,37 @@ class Session:
                 run.error = exc
         except BaseException as exc:  # noqa: BLE001 - whatever a program raises is graded
             run.error = exc
+        self._refuse_restored(run, replace)
         vars(builtins).update(_BUILTINS)  # a program may have put its own in their place
         if run.error is not None:
             run.detail = self._stopped(run)
         run.own = _own_names(run.namespace)
         self.hooks.ran(case_set, run.namespace)
         return run
+
+    @staticmethod
+    def _refuse_restored(run: Run, replace: tuple[Replace, ...]) -> None:
+        """Raises `InputError` when a replaced input holds its printed value again after the run.
+
+        Only a value that can be changed in place, and whose printed source stands on its own (it reads
+        nothing but modules and builtins), can be compared. Work in place that ends elsewhere is fine."""
+        modules = {name: value for name, value in run.namespace.items() if isinstance(value, types.ModuleType)}
+        for item in replace:
+            names = _names(item.target)
+            sources = [_expression(text, "an input") for text in (item.expected, item.source)]
+            if any(free_names(node) - {*modules, *_BUILTINS} for node in sources):
+                continue
+            pairs: list[tuple[str, Any, Any]] = []
+            with contextlib.suppress(Exception):  # the run itself says what is wrong
+                printed, other = (eval(compile(ast.Expression(node), "<input>", "eval"), dict(modules))
+                                  for node in sources)
+                pairs = [(names[0], printed, other)] if len(names) == 1 else list(
+                    zip(names, printed, other, strict=True))
+            for name, old, new in pairs:
+                if name in run.namespace and _same_data(run.namespace[name], old) and not _same_data(new, old):
+                    raise InputError([Problem("input-reassigned", item.target, None, (
+                        f"Your code puts the printed values back into `{name}`. Check gives `{name}` other "
+                        "values, so work with the ones that your code finds there."))])
 
     @staticmethod
     def _stopped(run: Run) -> str:
@@ -2192,6 +2218,19 @@ class Session:
         if (wrong := type_problem(value, part.strict, part.container)) is not None:
             return Outcome(part.index, "value", f"!{wrong[0]} {text}", wrong[1])
         return Outcome(part.index, "value", text)
+
+
+def _same_data(one: object, two: object) -> bool:
+    """Whether two arrays, tables or containers hold the same; False when they cannot be compared."""
+    numpy, pandas = _module("numpy"), _module("pandas")
+    try:
+        if pandas is not None and isinstance(one, (pandas.DataFrame, pandas.Series)):
+            return type(one) is type(two) and bool(one.equals(two))
+        if numpy is not None and (isinstance(one, numpy.ndarray) or isinstance(two, numpy.ndarray)):
+            return bool(numpy.array_equal(one, two))
+        return bool(one == two)
+    except Exception:  # noqa: BLE001 - whatever does not compare is not the same
+        return False
 
 
 def _own_names(namespace: Mapping[str, Any]) -> frozenset[str]:
@@ -2338,7 +2377,7 @@ def _has_kind(value: object, kind: str) -> bool:
 
 def evaluate(submission: Submission, cases: Iterable[Case | Mapping[str, Any]],
              hooks: Hooks | None = None) -> Iterator[tuple[int, Outcome]]:
-    """(set, outcome) for every part of every case; raises `InputError` before the first run."""
+    """(set, outcome) for every part of every case; raises `InputError` as `Session.case` does."""
     session = Session(submission, hooks)
     read = [case if isinstance(case, Case) else Case.read(case) for case in cases]
     if problems := session.problems(read):

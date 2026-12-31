@@ -1136,3 +1136,43 @@ def test_an_array_and_a_list_have_the_same_depth_limit(depth: int) -> None:
         else:
             with pytest.raises(cp.Unreadable, match="nested too deeply"):
                 cp.n1(value)
+
+
+_POINTS = {"target": "X", "expected": "np.array([1.0, 2.0])", "source": "np.array([5.0, 6.0])"}
+
+
+@pytest.mark.parametrize(("change", "put_back"), [
+    ("X[:] = [1.0, 2.0]\n", True), ("np.copyto(X, [1.0, 2.0])\n", True),
+    ("def f(v):\n    v[...] = np.array([1.0, 2.0])\nf(X)\n", True),
+    ("Z = X\nfor i in range(2):\n    Z[i] = i + 1.0\n", True),
+    ("X[:] = X - X.mean()\n", False), ("X[0] = 1.0\n", False), ("X *= 2\n", None), ("X.sort()\n", False)])
+def test_printed_values_put_back_into_an_input(change: str, put_back: bool | None) -> None:
+    given = "import numpy as np\nX = np.array([1.0, 2.0])\n"
+    sub = submission(f"{change}y = X * 2\n", given)
+    case = {"set": 2, "replace": [_POINTS], "parts": [{"index": 0, "observe": "y"}]}
+    if put_back is False:
+        assert grade(sub, case)[2, 0].status == "value"
+        return
+    with pytest.raises(cp.InputError) as caught:
+        grade(sub, case)
+    problem, = caught.value.problems
+    assert (problem.kind, problem.name) == ("input-reassigned", "X")
+    if put_back:
+        assert "puts the printed values back into `X`" in problem.message
+    # On the printed data the same program is right.
+    assert put_back is None or grade(sub, printed("y"))[1, 0].text == "number[2] [2, 4]"
+
+
+def test_values_put_back_are_seen_in_tables_and_pairs_and_not_guessed_at() -> None:
+    given = "import pandas as pd\nt, k = pd.DataFrame({'a': [1, 2]}), [3, 4]\n"
+    pair = {"target": "t, k", "expected": "pd.DataFrame({'a': [1, 2]}), [3, 4]",
+            "source": "pd.DataFrame({'a': [7, 8]}), [3, 5]"}
+    case = {"set": 2, "replace": [pair], "parts": [{"index": 0, "observe": "x"}]}
+    for change in ("t['a'] = [1, 2]", "k[1] = 4"):
+        with pytest.raises(cp.InputError):
+            grade(submission(f"{change}\nx = 1\n", given), case)
+    # A set may leave one of a pair as it was printed, and an input made from other data is not known.
+    same = {**pair, "source": "pd.DataFrame({'a': [1, 2]}), [3, 5]"}
+    assert grade(submission("x = 1\n", given), {**case, "replace": [same]})[2, 0].text == "1"
+    made = {"target": "v", "expected": "[n, 2]", "source": "[n, 9]"}
+    assert grade(submission("v[1] = 2\nx = 1\n", "n = 1\nv = [n, 2]\n"), {**case, "replace": [made]})[2, 0].text == "1"
