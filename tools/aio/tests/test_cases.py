@@ -434,9 +434,10 @@ def test_predicates_may_use_a_printed_value(book: Book) -> None:
     item = book.items["F1-p01"]
     item["entry"]["sets"][0]["limit"] = "3.5"
     only(book.errors("F1-p01"), "`limit` equals its printed value")
-    observe = "np.allclose({0}, np.abs(np.subtract(a, b)){1}, atol=1e-9)"
-    flag(book, "F1-p01", 1, observe=observe.format("gaps", ""), predicate=True)
-    flag(book, "F1-p01", 2, observe=observe.format("share * limit", ".mean()"), predicate=True, scalar=None)
+    flag(book, "F1-p01", 1, observe="np.all(np.asarray(gaps) >= 0) and np.allclose(np.square(gaps), (a - b) ** 2)",
+         predicate=True)
+    flag(book, "F1-p01", 2, observe="np.isclose(share * limit, np.mean(gaps), atol=1e-9)", predicate=True, scalar=None,
+         survives={"gaps.reversed": "A mean has no order."})
     assert book.errors("F1-p01") == []
 
 
@@ -904,7 +905,7 @@ def _solutions(book: Book, code: str, item: str = "F1-p01") -> list[str]:
     ("float(sum(gaps))", "sum(g for g in gaps)", ""),
     ("limit = 3.5\n", "limit = 3.5\nfor g in a: pass\n", "Line 2"),
     ('verdict = "any"\n', "", "`verdict` is not set yet"), ('"any"', "3", "`verdict` must be text"),
-    ("limit = 3.5\n", "limit = 3.6\n", "The line that sets `limit` was changed" [4:]),
+    ("limit = 3.5\n", "limit = 3.6\n", "line that sets `limit` was changed"),
     ("gaps = abs", "open('data/none.csv')\ngaps = abs", "FileNotFoundError")])
 def test_an_independent_solution_passes_everything(book: Book, old: str, new: str, said: str) -> None:
     errors = _solutions(book, INDEPENDENT.replace(old, new) if old else INDEPENDENT)
@@ -918,3 +919,45 @@ def test_the_solutions_file_is_a_literal_for_items_with_cases(book: Book) -> Non
     (book.mistakes.parent / "independent" / "F1_alpha.py").write_text("SOLUTIONS = make()\n")
     assert any("must be a literal" in text for text in book.check(
         independent=book.mistakes.parent / "independent").errors)
+
+
+def _disclosing(book: Book, observe: str, *, under: str = "substituted", set_: str = "B", more: str = "",
+                shown: str = "", **fields: Any) -> list[str]:
+    item = book.items["F1-p01"]
+    item["set"] = set_
+    solve(item, 2, "gaps = np.abs(a - b)", f"gaps = np.abs(a - b)\nchosen = int(np.argmax(gaps)) + 1\n"
+          f"wide = [int(g > 4) for g in gaps]\nlabel = 'wide'{more}")
+    item["row"]["names"] = [*item["row"]["names"], "chosen", "wide", "label"]
+    item["row"]["answers"].append({"what": "a test", "place": "part", "observe": observe, "under": under,
+                                   "predicate": True, **fields})
+    if shown:
+        item["statement"][0] = (item["statement"][0][0], item["statement"][0][1] + f"\n\nNote `{shown}`.")
+    return [text for text in book.errors("F1-p01") if "a test" in text
+            and ("works out" in text or "few plausible" in text)]
+
+
+@pytest.mark.parametrize(("observe", "said"), [
+    ("np.allclose(gaps, np.abs(a - b))", "`np.abs(a - b)` in its `observe` works out the answer `gaps`"),
+    ("np.allclose(gaps, (lambda v: v)(np.abs(np.subtract(b, a))))", "works out the answer `gaps`"),
+    ("np.allclose(gaps - gaps[0], [g - gaps[0] for g in gaps])", ""), ("gaps.min() >= 0", ""),
+    ("chosen > 0", "reads `chosen`"), ("label == 'wide' or len(label) > 0", "reads `label`"),
+    ("len(wide) == len(gaps)", "reads `wide`")])
+def test_an_observe_may_not_give_an_answer_away(book: Book, observe: str, said: str) -> None:
+    errors = _disclosing(book, observe)
+    assert (len(errors) == 1 and said in errors[0]) if said else errors == [], errors
+
+
+def test_what_an_observe_may_say(book: Book) -> None:
+    fresh = copy.deepcopy(book.items)
+    assert _disclosing(book, "np.allclose(gaps, np.abs(a - b))", shown="np.abs(a - b)") == []
+    book.items = copy.deepcopy(fresh)
+    assert _disclosing(book, "chosen > 0", set_="A") == []
+    book.items = copy.deepcopy(fresh)
+    assert _disclosing(book, "chosen > 0", property="Every number from 1 passes.") == []
+
+
+def test_a_property_is_a_reason_on_a_predicate() -> None:
+    part = {"what": "x", "place": "part", "observe": "x > 0", "under": "printed"}
+    assert pa._answer_errors(0, {**part, "predicate": True, "property": "Any positive number."}, "program") == []
+    for bad in ({"property": "why"}, {"predicate": True, "property": True}, {"predicate": True, "property": " "}):
+        assert any("`property`" in text for text in pa._answer_errors(0, {**part, **bad}, "program"))

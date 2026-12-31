@@ -95,6 +95,9 @@ The computed `notes` of a row warn about given code that the solution writes dif
   - Flags, each `true` or absent: `predicate` (`observe` is a test whose reference value is True),
     `enumerable` (few plausible values: a choice, label, verdict, name or count, alone or in an
     array), `invariant` (observes a property because the answer is not unique), `scalar` (one number).
+  - `property`: a reviewed reason why a `predicate` of Set B or C may read an answer that has few
+    plausible values (a whole number, a label, a truth value, small whole numbers in an array): it states a property that a
+    wrong answer has too, or that the statement prints. `cases-check` fails such a predicate without it.
   - `strict`: the type that the statement demands. `float`: `isinstance(x, float)`, so `np.float64`
     passes, or a floating dtype for an array. `integer`: any Python or NumPy integer. `int`: a
     Python `int` only. `float64`, `int64` and the like: that exact dtype. `list`, `tuple`, `bool`:
@@ -252,7 +255,7 @@ TABLE_KEYS = ("parity_audit_version", "book", "shipping_inventory", "shipping_ex
 UNIT_KEYS = ("unit", "concepts", "items")
 ACCEPTANCE = ("reviewed", "review_digest")  # what `--accept` writes
 REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", "task")
-PART_KEYS = ("observe", "under", *PART_FLAGS, "strict", "raises", "container", "combinations", "survives")
+PART_KEYS = ("observe", "under", *PART_FLAGS, "property", "strict", "raises", "container", "combinations", "survives")
 ANSWER_KEYS = ("what", "place", *PART_KEYS, "presence")
 MUTANTS = ("zeros", "ones", "shifted", "reversed", "first-argument")
 HEADER = """\
@@ -1804,6 +1807,8 @@ def _answer_errors(number: int, answer: object, form: str) -> list[str]:
             case_program.check_strict(answer["strict"])
         except case_program.CaseError as exc:
             errors.append(f"{label}: {exc}")
+    if "property" in answer and not (_text(answer["property"]) and answer.get("predicate")):
+        errors.append(f"{label}: `property` is the reason, in words, why a `predicate` gives nothing away")
     if "raises" in answer and not _text(answer["raises"]):
         errors.append(f"{label}: `raises` must be text")
     if answer.get("container", "array") != "array":

@@ -87,6 +87,10 @@ Sets B and C also:
 - in every set each varied input, name by name, differs from its printed value, and each argument from
   every array, table or list that the statement gives. Values are compared, so a copy counts. An item
   whose substituted parts are all predicates is exempt;
+- no `observe` holds an expression over the statement's own names whose value is a named answer, unless
+  the statement prints it; and no predicate reads an answer with few plausible values (a whole number, a
+  label, a truth value, whole numbers under 100 in an array), under the printed data or, in a `program`
+  item, under any, unless the part gives the reviewed reason in `property`;
 - no field holds anything that is in the solution and not in the statement (`find_leaks`). A whole
   number under 100 in `sets` is data, or a seed, and is let through; it is a warning when it equals a
   named answer of the printed problem.
@@ -676,6 +680,8 @@ class ItemCheck:
             self.forward()
         if not self.result.errors:  # the rest needs a sound reference
             self.small_answers()
+            for error in self.disclosures():
+                self.fail(error)
             self.values()
             self.again()
             self.inputs()
@@ -790,6 +796,73 @@ class ItemCheck:
         """The named answers of the printed problem, by name."""
         space = self.main.start(cp.Case(cp.PRINTED_SET, ())).namespace
         return {name: space[name] for name in self.results() if name in space}
+
+    def disclosures(self) -> list[str]:
+        """Design 019 D5, for the printed problem of a Set B or C item: what its `observe` texts give away.
+
+        They ship with the page. So none may hold an expression, over the statement's own names alone, that
+        has the value of a named answer; and a predicate may not read an answer with few plausible values,
+        since a student could try them all, unless the row says in `property` why it gives nothing away."""
+        if not self.hidden:
+            return []
+        run = self.main.start(cp.Case(cp.PRINTED_SET, ()))
+        space, answers = run.namespace, self.printed_answers()
+        given = {name for node in ast.parse(self.split.given).body for name in cp.bindings(node)}
+        given |= {name for name, value in space.items() if isinstance(value, types.ModuleType)}
+        given |= {name for item in self.row.get("vary", []) for name in cp._names(item)}
+        given = (given | set(cp._BUILTINS)) - set(answers)
+        told = [space[name] for name in given if name in space and not callable(space[name])]
+        secret = {name: value for name, value in answers.items()
+                  if (cp._scalar(value) or ("",))[0] not in ("bool", "missing")
+                  and not any(same_value(value, other) for other in told)}
+        shown = self.shown_expressions()
+        own = set(self.functions(run))
+        scope = self.main.scope(run, cp.Case(cp.PRINTED_SET, ()))
+        found = []
+
+        def value_of(node: ast.expr) -> Any:
+            code = compile(ast.Expression(copy.deepcopy(node)), "<observe>", "eval")
+            with cp._isolated(run), contextlib.suppress(Exception), warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return self.main.hooks.guard("part", run.module, lambda: eval(code, dict(scope)))
+            return ...
+
+        for index, part in enumerate(self.parts):
+            tree = cp._expression(part["observe"], "`observe`")
+            nodes = [node for node in ast.walk(tree) if isinstance(node, ast.expr) and not isinstance(
+                node, (ast.Constant, ast.Name, ast.Starred, ast.Lambda)) and not isinstance(
+                    getattr(node, "ctx", None), ast.Store)]
+            told_of: set[int] = set()  # what is inside an expression that is reported already
+            for node in nodes:
+                if id(node) not in told_of and cp.free_names(node) <= given and ast.dump(node) not in shown:
+                    value = value_of(node)
+                    names = [name for name, answer in secret.items()
+                             if value is not ... and same_value(value, answer)]
+                    if names:
+                        told_of |= {id(inner) for inner in ast.walk(node)}
+                        found.append(f"{self.label(index)}: `{ast.unparse(node)}` in its `observe` works out the "
+                                     f"answer `{'`, `'.join(names)}` from the statement's own names")
+            if not part.get("predicate") or "property" in part or (
+                    part["under"] != "printed" and self.row["form"] != "program"):
+                continue
+            reads = self.reads(index)
+            few = [f"`{name}`" for name, value in answers.items() if name in reads and _is_few(value)]
+            if part["under"] == "printed":
+                few += [f"`{ast.unparse(node)}`" for node in nodes if isinstance(node, ast.Call) and isinstance(
+                    node.func, ast.Name) and node.func.id in own and cp.free_names(node) <= set(space) | given
+                    and _is_few(value_of(node))]
+            found += [f"{self.label(index)}: a predicate reads {name}, which has few plausible values; make the "
+                      "answer a checklist line, or give the reason in `property`" for name in few]
+        return list(dict.fromkeys(found))
+
+    def shown_expressions(self) -> set[str]:
+        """The expressions that the statement prints, in its code and in backquotes, as syntax trees."""
+        trees = [ast.parse(source) for source in (self.split.given, self.split.editor)]
+        for cell in self.statement:
+            if cell.kind != "code":
+                trees += [tree for text in re.findall(r"`+([^`]+)`+", cell.source)
+                          if (tree := audit._parsed(text.removeprefix("python").strip())) is not None]
+        return {ast.dump(node) for tree in trees for node in ast.walk(tree) if isinstance(node, ast.expr)}
 
     def small_answers(self) -> None:
         for where, number in self.small:
@@ -1153,6 +1226,22 @@ class ItemCheck:
                             self.fail(f"{who}: {outcome.detail}")
                 except cp.InputError as exc:
                     self.fail(f"{who}: {exc}")
+
+
+def _is_few(value: Any) -> bool:
+    """Whether an answer has few plausible values: a whole number, a label, a truth value, or an array of
+    labels, truth values or whole numbers under 100."""
+    import numpy as np
+
+    scalar = cp._scalar(value) if not callable(value) else None
+    if scalar is not None:
+        return scalar[0] in ("bool", "text") or scalar[0] == "number" and isinstance(scalar[1], int)
+    array = _as_array(value.to_numpy() if hasattr(value, "to_numpy") else value)
+    if array is None and hasattr(value, "to_numpy"):
+        array = np.asarray([str(item) for item in value.to_numpy().ravel()])  # labels
+    if array is None or not array.size or array.dtype.kind not in "biuUS":
+        return False
+    return array.dtype.kind in "bUS" or bool(np.abs(array.astype(float)).max() < 100)
 
 
 def _is_small_datum(found: str) -> bool:
