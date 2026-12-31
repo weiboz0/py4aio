@@ -41,8 +41,8 @@ items:
   F6-p17:
     sets:
     - {SEED: '14'}
-    - {SEED: '15'}
-    - {SEED: '16'}
+    - {SEED: '20'}
+    - {SEED: '86'}
   F6-p18:
     sets:
     - {SEED: '24'}
