@@ -1,6 +1,6 @@
 # Plan aio-008 — Roll-out 1: scored checks and Try-its for F2, F3, F4 and F5
 
-**Status:** plan gate CLOSED on v4 (2026-12-30). Branch rebuilt on `main` 24839b6 (2026-12-31); Phases A to C done; content gate CLOSED (2026-12-31).
+**Status:** plan gate CLOSED on v4 (2026-12-30). Branch rebuilt on `main` 24839b6 (2026-12-31); Phases A to C done; content gate CLOSED (2026-12-31); full gate green in py4aio.
 **Spec:** design 019 v6 D3 to D9 and §3 ("a few units per plan"); the audit tables of aio-004; the mechanisms of aio-006 (cases) and aio-007 (markers, Try-its).
 **Repositories:** py4aio, mirrored to py4kids; the browser run, the ledgers and the deployment are py4kids only.
 **Needs first:** aio-006, aio-010 and aio-007 merged in py4aio, in this order. The branch is then rebuilt on `main`, and the counts and warnings are listed again before Phase A.
@@ -158,3 +158,31 @@ Both reviewers solved every scored item and every Try-it blind, from the student
 - They go to an errata batch with its own diagnosis.
 
 ## Post-Execution Report
+
+**2026-12-31.**
+
+- **Shipped, py4aio:** cases for 49 practice items (F2 13, F3 10, F4 13, F5 13) and 32 Try-its (F2 8, F3 5, F4 8, F5 11; 27 programs, 5 short answers), each unit `complete` and `try-its-complete`.
+  F4 p15 became `self`: its examples stand in the text, and scoring one matrix would tell which style is linear. The other `self` items stayed.
+- **Errata:** F2 p20 and p21, F4 p14, F5 p13. No answer changed. 24 statements in all say more clearly what is asked or what may vary.
+- **The browser's Python:** all 149 items with cases of `aio-ml` and 6 of `aio-dl` give the verdicts of CPython; 790 and 25 programs run. F5 p10's product of two sums holds there. The slowest Check is F5 p13: 7.9 s on a new page, 2.4 s warm; a correct run needs about 0.8 GB, and no phone was tried.
+
+**Verification**
+
+- `ci-local.sh --all-books` in py4aio at `d870839`: **ALL GREEN**. The root suite 1,276 passed; `tools/aio/tests` 3,322 passed, 160 skipped (those that need py4kids' runner); both books' notebooks, checks, mutation verifiers, `overlap-scan --require-corpus` and all editions.
+  Two starts before it stopped early: two unparenthesized strings; a generated inventory and a pinned hash that had not followed the last wording.
+- Both reviewers solved everything blind, and graded trial programs for every scored item and program Try-it.
+- Leak scan of the export: marks in 413 cells of 68 solution notebooks, none ships; 4,139 distinctive values, none stands in its own item.
+- Editions: boxes looked at in the student and teacher volumes; no line of the Try-its' solutions in the student editions or the answer key.
+- Site: 64 new keys, none lost; one Try-it and one scored item of each unit worked in a browser, one unit at 375 px; axe clean on one lesson.
+- **Not done when this was written:** py4kids' full gate, its merge, the deployment and the live checks. They are recorded in py4kids' copy.
+
+**Deviations**
+
+1. The coordinator applied the decided wording by script, by cell id, instead of a statements and a solutions author: the exact words were written down, without answers.
+2. Three Try-its went back to their author before the gate, because the independent solver could answer them without their section.
+3. The site's phone-width test found long formulas wider than a phone's screen in F2, F4 and F5, an old fault of 54 pages. It has its own plan, aio-014.
+
+**For later**
+
+- Pages of the PDF stretch between paragraphs before a box (`\raggedbottom` is to be tried).
+- A lesson of F3 and one of F6 print a number that F3 p11 and F4 p14 ask for. They join the follow-ups under Content Review.
