@@ -2156,7 +2156,10 @@ def _isolated(run: Run) -> Iterator[None]:
             if id(owner) in seen:
                 continue
             seen.add(id(owner))
-            if isinstance(owner, types.FunctionType):
+            if (isinstance(owner, types.FunctionType)
+                    and owner.__code__.co_filename not in (EDITOR_FILE, GIVEN_FILE)):
+                waiting.append(getattr(owner, "__wrapped__", None))  # a wrapper keeps its own state
+            elif isinstance(owner, types.FunctionType):
                 for key in ("__defaults__", "__kwdefaults__"):
                     swap(owner, key, getattr(owner, key))
                 for key, value in list(owner.__dict__.items()):

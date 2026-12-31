@@ -963,6 +963,27 @@ def test_where_a_binding_begins(editor: str, hit: bool) -> None:
 # --- the second code review ------------------------------------------------------------------------
 
 
+def test_a_hooks_own_wrapper_keeps_its_state_and_the_student_does_not() -> None:
+    class Wrapping(cp.Hooks):
+        def ran(self, case_set: int, namespace: dict[str, Any]) -> None:
+            function, count = namespace["f"], 0
+
+            def wrapper() -> Any:
+                nonlocal count
+                count += 1
+                seen.append(count)
+                return function()
+
+            wrapper.__wrapped__ = function
+            namespace["f"] = wrapper
+
+    seen: list[int] = []
+    editor = "def make():\n    kept = []\n    def f():\n        kept.append(1)\n        return len(kept)\n    return f\nf = make()"
+    found = grade(submission(editor), printed("f()", "f() + 0", fresh=True), hooks=Wrapping())
+    assert [outcome.text for outcome in found.values()] == ["1", "1"]
+    assert seen == [1, 2]
+
+
 def test_what_a_closure_holds_is_isolated() -> None:
     editor = ("X = [1]\ndef make(log, start):\n    count = start\n    def step(more=[1]):\n        nonlocal count\n"
               "        count += 1\n        log.append(count)\n        more.append(count)\n"

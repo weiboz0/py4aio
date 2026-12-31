@@ -483,6 +483,7 @@ class _Outermost:
             finally:
                 self.depth -= 1
 
+        call.__wrapped__ = function  # so that a part's isolation still finds the student's code
         return call
 
 
