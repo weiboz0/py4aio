@@ -1,0 +1,233 @@
+cases_version: 1
+unit: F2-vectors
+complete: true
+items:
+  F2-p01:
+    sets:
+    - v: 'np.array([1.7, -0.4, 2.3, 0.9, -3.1])'
+    - v: 'np.array([-5.2, 6.1, 0.3, -2.8, 4.4])'
+    - v: 'np.array([0.15, 0.62, -0.38, 0.07, 0.91])'
+    - v: 'np.array([12.5, -7.3, 3.6, 0.0, 8.8])'
+    - v: 'np.array([-1.1, -2.6, -0.7, -4.9, -3.3])'
+    - v: 'np.array([0.0, 0.0, -6.45, 0.0, 2.35])'
+    - v: 'np.array([21.0, 34.5, -13.7, 5.8, -8.2])'
+    - v: 'np.array([-0.55, 1.45, 7.25, -9.65, 0.85])'
+  F2-p02:
+    sets:
+    - points: 'np.array([[-6.0, 4.0], [1.0, 6.0], [8.0, -3.0], [5.0, 9.0], [3.0, 5.0], [-2.0, -7.0]])'
+    - points: 'np.array([[7.0, 5.0], [-3.0, 8.0], [-1.5, 4.5], [1.0, -1.8], [-8.0, 0.0], [4.0, -9.0]])'
+    require:
+    - 'np.sum(np.isclose(euclid_all, np.min(euclid_all))) == 1'
+    - 'np.sum(np.isclose(manhattan_all, np.min(manhattan_all))) == 1'
+  F2-p03: {}
+  F2-p04: {}
+  F2-p05:
+    sets:
+    - {a: 'np.array([2.4, -1.3, 0.6, 3.7])', b: 'np.array([1.1, 0.8, -2.2, 1.9])'}
+    - {a: 'np.array([-0.9, 4.2, 1.5, -2.6])', b: 'np.array([3.4, -0.7, 2.1, 0.5])'}
+    require:
+    - 'np.any(b != 0)'
+    - 'abs(a @ b) > 0.05'
+    - 'np.max(np.abs(resid_c)) > 0.05'
+  F2-p06:
+    sets:
+    - {X: 'np.random.default_rng(31).normal(size=(200, 3))', u: 'np.array([6.0, -2.0, 3.0]) / 7.0'}
+    - {X: 'np.random.default_rng(58).uniform(-4, 9, size=(200, 3))', u: 'np.array([-4.0, 4.0, 7.0]) / 9.0'}
+    require:
+    - 'np.isclose(np.sum(u * u), 1)'
+    - 'np.all(np.any(X != 0, axis=1))'
+    - 'np.all(np.abs(cos_all) < 0.9999)'
+  F2-p10:
+    sets:
+    - {X: 'np.random.default_rng(17).normal(size=(150, 4))', q: 'np.array([0.4, -1.2, 0.9, 0.3])'}
+    - {X: 'np.random.default_rng(44).uniform(-6, 11, size=(150, 4))', q: 'np.array([2.6, 7.1, -3.4, 1.8])'}
+    - {X: 'np.random.default_rng(73).normal(size=(150, 4)) * 5', q: 'np.array([-4.7, 0.6, 3.2, -8.9])'}
+    require:
+    - 'np.sum(np.isclose(euclid_all, np.min(euclid_all))) == 1'
+    - 'np.all(np.abs(manhattan_all - euclid_all) > 0.05)'
+  F2-p11:
+    sets:
+    - Y: 'np.array([[2.3, -1.6], [-4.7, 5.2], [0.9, 6.4], [7.1, 3.8], [-2.9, -8.3]])'
+    - Y: 'np.array([[-6.7, 1.9], [3.6, 9.4], [5.8, -7.3], [-0.7, -2.1], [8.9, 2.2]])'
+    - Y: 'np.array([[0.4, 8.6], [-9.1, -3.7], [6.6, 4.9], [1.3, -5.4], [-3.2, 2.7]])'
+    require:
+    - 'np.sum(np.isclose(res_norms, np.min(res_norms))) == 1'
+    - 'np.sum(np.isclose(res_norms, np.max(res_norms))) == 1'
+  F2-p13: {}
+  F2-p16:
+    sets:
+    - X: 'np.random.default_rng(23).normal(size=(120, 5))'
+    - X: 'np.random.default_rng(39).uniform(-7, 12, size=(120, 5))'
+    - X: 'np.random.default_rng(64).normal(size=(120, 5)) * 0.07'
+    - X: 'np.random.default_rng(87).normal(size=(120, 5)) - 3'
+    require:
+    - 'np.all(np.any(X != 0, axis=1))'
+  F2-p17:
+    sets:
+    - {rows: 'np.random.default_rng(13).normal(size=(80, 3))', query: 'np.array([1.4, -0.6, 2.2])'}
+    - {rows: 'np.random.default_rng(29).uniform(-5, 8, size=(80, 3))', query: 'np.array([-3.1, 4.3, 0.7])'}
+    - {rows: 'np.random.default_rng(49).normal(size=(80, 3)) * 6', query: 'np.array([0.2, 0.5, -0.3])'}
+    - {rows: 'np.random.default_rng(68).normal(size=(80, 3)) + 2', query: 'np.array([5.6, 1.9, -7.4])'}
+    - {rows: 'np.random.default_rng(92).uniform(-9, 3, size=(80, 3))', query: 'np.array([-0.8, -2.7, -1.3])'}
+    require:
+    - 'np.all(np.any(rows != 0, axis=1)) and np.any(query != 0)'
+    - 'np.sum(np.isclose(cosine_to_query(rows, query), np.max(cosine_to_query(rows, query)))) == 1'
+    - 'np.all(np.abs(cosine_to_query(rows, query)) < 0.9999)'
+  F2-p19:
+    sets:
+    - S: 'np.array([[2.0, 6.0, 4.0], [5.0, 1.0, 3.0], [3.0, 9.0, 6.0], [1.0, 2.0, 7.0]])'
+    - S: 'np.array([[3.0, 5.0, 1.0], [2.0, 1.0, 4.0], [8.0, 2.0, 3.0], [6.0, 10.0, 2.0]])'
+    require:
+    - 'np.sum(np.isclose([sim_12, sim_13, sim_14], 1)) == 1'
+    - 'np.all(np.any(S != 0, axis=1))'
+  F2-p21: {}
+try-its-complete: true
+try-its:
+  f2-try-vectors-and-norms:
+    concept: vectors-and-norms
+    minutes: 4
+    form: program
+    answers:
+    - {what: longer_by, place: part, observe: 'longer_by(flight_one, flight_two)', under: substituted, scalar: true}
+    - {what: longer_by with the two flights exchanged, place: part, observe: 'longer_by(flight_two, flight_one)', under: substituted, scalar: true}
+    discloses:
+      'expression `longer_by(flight_one, flight_two)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+      'expression `longer_by(flight_two, flight_one)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    sets:
+    - {flight_one: 'np.array([35.0, 12.5, -8.0])', flight_two: 'np.array([-21.0, 47.0, 16.5])'}
+    - {flight_one: 'np.array([-64.0, -18.0, 27.0])', flight_two: 'np.array([15.5, -22.0, 9.0])'}
+    - {flight_one: 'np.array([7.0, 81.0, 0.0])', flight_two: 'np.array([-7.0, 33.0, -52.0])'}
+    - {flight_one: 'np.array([-11.0, 24.0, 6.5])', flight_two: 'np.array([-90.0, -14.0, 31.0])'}
+    - {flight_one: 'np.array([48.5, -36.0, -13.0])', flight_two: 'np.array([28.0, 19.0, -41.5])'}
+    forbid:
+    - {banned: [np.linalg.norm], scope: editor}
+  f2-try-distance-metrics:
+    concept: distance-metrics
+    minutes: 5
+    form: program
+    answers:
+    - {what: extra_manhattan, place: part, observe: extra_manhattan, under: substituted, scalar: true}
+    - {what: extra_euclid, place: part, observe: extra_euclid, under: substituted, scalar: true}
+    sets:
+    - {start_pos: 'np.array([-3.0, 5.25])', stop_pos: 'np.array([0.75, 9.0])', goal_pos: 'np.array([8.5, -1.25])'}
+    - {start_pos: 'np.array([6.5, -2.0, 3.25])', stop_pos: 'np.array([-1.25, 0.75, 7.5])', goal_pos: 'np.array([2.25, 4.5, -5.0])'}
+    - {start_pos: 'np.array([11.0, 8.25])', stop_pos: 'np.array([3.5, 12.75])', goal_pos: 'np.array([-4.5, 6.75])'}
+    - {start_pos: 'np.array([0.25, -7.5, 1.75, 9.5])', stop_pos: 'np.array([5.75, -3.25, -2.5, 12.0])', goal_pos: 'np.array([3.75, 8.0, -6.25, 0.75])'}
+    - {start_pos: 'np.array([-9.0, -4.75, 2.75])', stop_pos: 'np.array([-12.25, 3.5, 0.75])', goal_pos: 'np.array([-5.5, -8.25, 7.75])'}
+  f2-try-dot-product:
+    concept: dot-product
+    minutes: 5
+    form: program
+    answers:
+    - {what: dot_uw, place: part, observe: dot_uw, under: substituted, scalar: true}
+    - {what: length_u, place: part, observe: length_u, under: substituted, scalar: true}
+    require:
+    - 'dot_ab ** 2 < dot_aa * dot_bb'
+    sets:
+    - {dot_aa: '14.25', dot_ab: '-6.5', dot_bb: '8.75'}
+    - {dot_aa: '3.75', dot_ab: '7.25', dot_bb: '21.5'}
+    - {dot_aa: '30.5', dot_ab: '0.0', dot_bb: '12.25'}
+    - {dot_aa: '8.25', dot_ab: '-11.25', dot_bb: '26.75'}
+    - {dot_aa: '19.25', dot_ab: '10.75', dot_bb: '6.75'}
+  f2-try-cosine-similarity:
+    concept: cosine-similarity
+    minutes: 5
+    form: program
+    answers:
+    - {what: new_sim, place: part, observe: new_sim, under: substituted, scalar: true}
+    - {what: new_dot, place: part, observe: new_dot, under: substituted, scalar: true}
+    require:
+    - 'abs(sim_ab) <= 1 and scale_a * scale_b != 0'
+    sets:
+    - {len_a: '3.2', len_b: '7.5', sim_ab: '0.65', scale_a: '1.7', scale_b: '2.4'}
+    - {len_a: '1.25', len_b: '6.4', sim_ab: '-0.45', scale_a: '-2.2', scale_b: '0.35'}
+    - {len_a: '8.6', len_b: '0.9', sim_ab: '0.85', scale_a: '-1.3', scale_b: '-0.7'}
+    - {len_a: '5.5', len_b: '3.1', sim_ab: '-0.72', scale_a: '0.15', scale_b: '4.6'}
+    - {len_a: '2.3', len_b: '9.4', sim_ab: '0.28', scale_a: '6.5', scale_b: '-3.4'}
+  f2-try-unit-vectors:
+    concept: unit-vectors
+    minutes: 4
+    form: program
+    answers:
+    - {what: motor_force, place: part, observe: 'motor_force(wind_force, motor_strength)', under: substituted}
+    - {what: motor_force for another wind and strength, place: part, observe: 'motor_force(wind_force + 5.0, motor_strength + 1.7)', under: substituted}
+    discloses:
+      'expression `motor_force(wind_force, motor_strength)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    require:
+    - 'np.any(wind_force != 0) and np.any(wind_force + 5.0 != 0) and motor_strength > 0'
+    sets:
+    - {wind_force: 'np.array([3.5, 7.25])', motor_strength: '4.4'}
+    - {wind_force: 'np.array([-1.5, 4.0, 8.5])', motor_strength: '0.75'}
+    - {wind_force: 'np.array([0.3, -0.2])', motor_strength: '9.5'}
+    - {wind_force: 'np.array([12.0, 0.0, -7.5, 3.25])', motor_strength: '6.8'}
+    - {wind_force: 'np.array([-9.25, -4.5, 1.75])', motor_strength: '13.5'}
+  f2-try-orthogonality-orthonormality:
+    concept: orthogonality-orthonormality
+    minutes: 6
+    form: program
+    answers:
+    - {what: axes_kind, place: part, observe: axes_kind(axes_table), under: substituted, scalar: true, enumerable: true}
+    - {what: axes_kind for the first two rows alone, place: part, observe: 'axes_kind(axes_table[:2])', under: substituted, scalar: true, enumerable: true}
+    discloses:
+      'expression `axes_kind(axes_table)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    sets:
+    - {axes_table: 'np.array([[0.6, 0.8], [-0.8, 0.6]])'}
+    # unit rows, and the last two are not orthogonal
+    - {axes_table: 'np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.6, 0.8]])'}
+    # only the first and the last row are not orthogonal
+    - {axes_table: 'np.array([[1.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.5]])'}
+    - {axes_table: 'np.array([[0.0, 1.0, 0.0], [0.0, 0.0, -1.0], [-0.8, 0.6, 0.0]])'}
+    # unit rows with a negative dot product
+    - {axes_table: 'np.array([[1.0, 0.0], [-0.6, 0.8]])'}
+    - {axes_table: 'np.array([[2.0, 0.0, 0.0, 1.0], [0.0, 4.0, 0.0, 0.0], [-1.0, 0.0, 0.0, 2.0]])'}
+    - {axes_table: 'np.array([[0.0, 0.6, 0.8], [1.0, 0.0, 0.0]])'}
+    - {axes_table: 'np.array([[0.5, 0.0, 0.0], [0.0, 0.0, -0.5], [0.0, 0.5, 0.0]])'}
+    # only the last row is not of length 1
+    - {axes_table: 'np.array([[0.0, 0.0, 1.0], [0.0, -1.0, 0.0], [4.0, 0.0, 0.0]])'}
+    # two dot products that cancel
+    - {axes_table: 'np.array([[1.0, 1.0, 0.0], [1.0, 0.0, 1.0], [-1.0, 0.0, 1.0]])'}
+    - {axes_table: 'np.array([[0.5, 0.5, 0.5, 0.5], [0.5, -0.5, 0.5, -0.5], [0.5, 0.5, -0.5, -0.5]])'}
+    # No length lies near the limit of 1e-9: it only absorbs rounding, and a length and its square
+    # are equal to 1 together, so a test of either is right.
+    # lengths that computers round
+    - {axes_table: 'np.array([[1.0, 1.0], [1.0, -1.0]]) / np.sqrt(2)'}
+    # only the second and the fourth row are not orthogonal
+    - {axes_table: 'np.array([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 1.0, 0.0, 1.0]])'}
+    # two wrong lengths whose squares have the mean 1
+    - {axes_table: 'np.array([[1.4, 0.0], [0.0, 0.2]])'}
+    # dot products that computers round
+    - {axes_table: 'np.array([[4.0, 6.0, 12.0], [6.0, -12.0, 4.0], [12.0, 4.0, -6.0]]) / 14'}
+  f2-try-projection:
+    concept: projection
+    minutes: 5
+    form: program
+    answers:
+    - {what: road_point, place: part, observe: road_point, under: substituted, container: array}
+    sets:
+    - {hiker_pos: 'np.array([4.5, -2.0])', road_arrow: 'np.array([1.0, 4.0])'}
+    - {hiker_pos: 'np.array([-3.5, 6.0])', road_arrow: 'np.array([5.0, 2.0])'}
+    - {hiker_pos: 'np.array([7.25, 2.5])', road_arrow: 'np.array([-1.0, 3.5])'}
+    - {hiker_pos: 'np.array([-6.0, -4.25])', road_arrow: 'np.array([0.4, 0.7])'}
+    - {hiker_pos: 'np.array([8.0, 9.5])', road_arrow: 'np.array([6.0, -2.5])'}
+    - {hiker_pos: 'np.array([0.75, -8.5])', road_arrow: 'np.array([-3.5, -4.5])'}
+    - {hiker_pos: 'np.array([-2.25, 0.5])', road_arrow: 'np.array([0.0, 7.0])'}
+    - {hiker_pos: 'np.array([11.0, -5.75])', road_arrow: 'np.array([-0.3, 0.2])'}
+    - {hiker_pos: 'np.array([5.25, 12.0])', road_arrow: 'np.array([8.0, 3.25])'}
+    - {hiker_pos: 'np.array([-9.5, 7.75])', road_arrow: 'np.array([4.0, -6.5])'}
+  f2-try-residuals:
+    concept: residuals
+    minutes: 6
+    form: program
+    answers:
+    - {what: after_bounce, place: part, observe: after_bounce, under: substituted, container: array}
+    sets:
+    - {ball_velocity: 'np.array([3.5, 2.0])', wall_arrow: 'np.array([4.0, -1.0])'}
+    - {ball_velocity: 'np.array([-6.0, 4.5])', wall_arrow: 'np.array([2.0, 5.0])'}
+    - {ball_velocity: 'np.array([0.75, -7.0])', wall_arrow: 'np.array([-3.5, 1.5])'}
+    - {ball_velocity: 'np.array([8.0, 1.25])', wall_arrow: 'np.array([0.3, 0.8])'}
+    - {ball_velocity: 'np.array([-2.5, -9.0])', wall_arrow: 'np.array([6.0, 1.0])'}
+    - {ball_velocity: 'np.array([4.25, 6.5])', wall_arrow: 'np.array([0.0, 2.0])'}
+    - {ball_velocity: 'np.array([-1.75, 3.0])', wall_arrow: 'np.array([-5.0, -4.0])'}
+    - {ball_velocity: 'np.array([9.5, -3.25])', wall_arrow: 'np.array([0.6, -0.2])'}
+    - {ball_velocity: 'np.array([-7.5, -0.5])', wall_arrow: 'np.array([1.5, 7.0])'}
+    - {ball_velocity: 'np.array([2.75, 11.0])', wall_arrow: 'np.array([-8.0, 3.0])'}

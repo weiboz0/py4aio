@@ -1,5 +1,14 @@
 # F5-probability Errata
 
+## Practice p13: how to sample unequal probabilities
+
+**Corrected:** 2026-12-31 (Plan aio-008)
+
+Part (c) said to sample "as in p06", but p06 has equally likely sectors and this problem does not.
+It now says that the lookup table must be adapted to the probabilities.
+The data and the answers are unchanged.
+
+
 ## Practice p21: the check cell gave the answer away
 
 **Corrected:** 2026-12-30 (Plan aio-009)

@@ -636,21 +636,22 @@ units:
     cell: 32cef490
     heading: 4. Distance Between Points
     tryit: program
-    task: Write a function that takes two points and returns their Manhattan distance minus their Euclidean distance.
+    task: For a start, a stop and a goal, return how much longer the way through the stop is than the direct way,
+      once with the Manhattan and once with the Euclidean distance.
   - concept: dot-product
     notebook: lessons/02-dot-product-and-similarity.ipynb
     cell: 47717f05
     heading: 1. The Dot Product, Algebraically
     tryit: program
-    task: Compute the squared length of the difference of two vectors from three dot products, without subtracting
-      the vectors.
+    task: From only the three dot products of two lost vectors, compute the dot product of two given mixtures of
+      them, and the length of the first mixture.
   - concept: cosine-similarity
     notebook: lessons/02-dot-product-and-similarity.ipynb
     cell: 525b5e8b
     heading: 4. Cosine Similarity
     tryit: program
-    task: Write a function that takes the lengths of two vectors and their cosine similarity, and returns their
-      dot product.
+    task: From the lengths of two vectors and their cosine similarity, return the cosine similarity and the dot
+      product after each vector is multiplied by its own number, which may be negative.
   - concept: projection
     notebook: lessons/03-orthogonality-and-projection.ipynb
     cell: 676d7229
@@ -663,8 +664,8 @@ units:
     cell: 3e06545b
     heading: 4. The Residual, and Why It Is Orthogonal
     tryit: program
-    task: Split a force vector into the part along a ramp's direction and the part perpendicular to the ramp, and
-      return the perpendicular part.
+    task: A ball bounces off a straight wall; keep the part of its velocity along the wall, reverse the perpendicular
+      part, and return the new velocity.
   - concept: unit-vectors
     notebook: lessons/02-dot-product-and-similarity.ipynb
     cell: fc4fb09f
@@ -702,10 +703,12 @@ units:
     - {what: euclidean_norm, place: part, observe: euclidean_norm(v), under: substituted, scalar: true}
     - {what: the check that `euclidean_norm` reproduces both part (a) answers, place: checklist}
     - {what: 'the norm of `v` computed both ways, and the two confirmed equal with `np.isclose`', place: checklist}
+    - {what: both norms of part (a) are worked out by hand, place: checklist}
+    - {what: '`euclidean_norm` is built from `np.sqrt` and `np.sum`', place: checklist}
     forbid:
     - {banned: [np.linalg.norm], scope: {functions: [euclidean_norm]}}
     reviewed: b0e377f20398e04d
-    review_digest: 6db4dbc9f8fd7777
+    review_digest: 0559c6a5285ead32
   - id: F2-p02
     fingerprint: 29fadb10b83c8aaf
     kind: code
@@ -739,9 +742,10 @@ units:
       strict: int}
     - {what: whether the two rulers pick the same closest point here, place: checklist}
     - {what: 'part (c) uses a single broadcasting expression of each kind, with no `for`, `while` or comprehension
-        (the ban does not cover part (b), so it has no scope to scan)', place: checklist}
+        (the ban does not cover part (b))', place: checklist}
+    - {what: both distances of part (a) are worked out by hand, place: checklist}
     reviewed: 29fadb10b83c8aaf
-    review_digest: 9362012af80f0791
+    review_digest: 5d6ae5b7f00c9235
   - id: F2-p03
     fingerprint: 7e5b2665362d6789
     kind: code
@@ -767,14 +771,16 @@ units:
     - {what: dot_3, place: part, observe: dot_3, under: printed, scalar: true, strict: float}
     - {what: angle_3, place: part, observe: angle_3, under: printed, enumerable: true}
     - {what: cosine_similarity, place: part, observe: 'cosine_similarity(np.array([1.0, -2.0, 4.0]), np.array([3.0,
-        5.0, 2.0]))', under: printed, scalar: true}
+        5.0, -2.0]))', under: printed, scalar: true}
     - {what: the check of `cosine_similarity` against the given value, place: checklist}
     - {what: sim_12, place: part, observe: sim_12, under: printed, scalar: true}
     - {what: sim_13, place: part, observe: sim_13, under: printed, scalar: true}
     - {what: sim_23, place: part, observe: sim_23, under: printed, scalar: true}
     - {what: most_alike, place: part, observe: most_alike, under: printed, enumerable: true}
+    - {what: 'part (a) is worked out by hand, and each angle is read from the sign alone', place: checklist}
+    - {what: the three similarities come from `cosine_similarity`, place: checklist}
     reviewed: 7e5b2665362d6789
-    review_digest: 223efab4793e0237
+    review_digest: 33aecb6e8619a181
   - id: F2-p04
     fingerprint: 5f0253aa5954c914
     kind: code
@@ -799,11 +805,13 @@ units:
     - {what: the two checks of `normalize`, place: checklist}
     - {what: orth_ab, place: part, observe: orth_ab, under: printed, enumerable: true}
     - {what: orth_cd, place: part, observe: orth_cd, under: printed, enumerable: true}
-    - {what: u2, place: part, observe: 'u2.shape == (2,) and abs(u2 @ u1) < 1e-9 and abs(u2 @ u2 - 1) < 1e-9', under: printed,
-      predicate: true, invariant: true}
+    - {what: u2, place: part, observe: 'np.shape(u2) == (2,) and abs(np.dot(u2, u1)) < 1e-9 and abs(np.dot(u2, u2)
+        - 1) < 1e-9', under: printed, predicate: true, invariant: true}
     - {what: the three dot products that verify the orthonormal pair, place: checklist}
+    - {what: '`u_by_hand` and `u2` are found by hand', place: checklist}
+    - {what: '`orth_ab` and `orth_cd` are decided with dot products', place: checklist}
     reviewed: 5f0253aa5954c914
-    review_digest: 10d655d124b9f084
+    review_digest: 599b6c6ed4b96594
   - id: F2-p05
     fingerprint: 524355273d5ae702
     kind: code
@@ -837,9 +845,10 @@ units:
       predicate: true, enumerable: true}
     - {what: check_pyth, place: part, observe: 'isinstance(check_pyth, (bool, np.bool_)) and check_pyth', under: substituted,
       predicate: true, enumerable: true}
-    - {what: '`check_orth` and `check_pyth` are computed from the arrays, not typed in', place: checklist}
+    - {what: '`check_orth` and `check_pyth` are computed from the arrays with `np.isclose`, not typed in', place: checklist}
+    - {what: part (a) is worked out by hand, place: checklist}
     reviewed: 524355273d5ae702
-    review_digest: 13f273a390d27b48
+    review_digest: f418f034f53217ed
   - id: F2-p06
     fingerprint: d7f0b346a1f806cc
     kind: code
@@ -860,17 +869,25 @@ units:
     vary: [X, u]
     sets: 2
     answers:
-    - {what: project_rows, place: part, observe: 'project_rows(X, u)[5::13]', under: substituted}
-    - {what: P, place: part, observe: 'P[::13]', under: substituted}
-    - {what: cosine_rows, place: part, observe: 'cosine_rows(X, u)[1::4]', under: substituted}
-    - {what: cos_all, place: part, observe: 'cos_all[::4]', under: substituted}
-    - {what: 'check_range, a `bool`', place: checklist}
-    - {what: R, place: part, observe: 'R[::13]', under: substituted}
-    - {what: 'check_orth, a `bool`', place: checklist}
+    - {what: 'project_rows, all 200 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(16,
+        200)), project_rows(X, u))', under: substituted}
+    - {what: 'P, all 200 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(16,
+        200)), P)', under: substituted}
+    - {what: 'cosine_rows, all 200 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(11).normal(size=(40,
+        200)), cosine_rows(X, u))', under: substituted}
+    - {what: 'cos_all, all 200 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        200)), cos_all)', under: substituted}
+    - {what: 'check_range, a `bool` that `np.all` gives', place: checklist, presence: {name: check_range, kind: bool}}
+    - {what: 'R, all 200 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(16,
+        200)), R)', under: substituted}
+    - {what: 'check_orth, a `bool` from one expression: an axis sum of `R * u` inside `np.allclose`', place: checklist,
+      presence: {name: check_orth, kind: bool}}
+    - {what: 'everything is built from elementwise operations, broadcasting and axis aggregations, with no hidden
+        loop', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: d7f0b346a1f806cc
-    review_digest: a59c1e54b2fab217
+    review_digest: cf4b2a7d48331f6c
   - id: F2-p07
     fingerprint: 8df9dd5dd40194ed
     kind: proof
@@ -911,16 +928,23 @@ units:
     vary: [X, q]
     sets: 3
     answers:
-    - {what: euclidean_to_query, place: part, observe: 'euclidean_to_query(X, q)[1::4]', under: substituted}
-    - {what: manhattan_to_query, place: part, observe: 'manhattan_to_query(X, q)[1::4]', under: substituted}
-    - {what: euclid_all, place: part, observe: 'euclid_all[::4]', under: substituted}
-    - {what: manhattan_all, place: part, observe: 'manhattan_all[::4]', under: substituted}
-    - {what: 'check_dominance, a `bool`', place: checklist}
-    - {what: 'closest, an `int`', place: checklist}
+    - {what: 'euclidean_to_query, all 150 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(12).normal(size=(40,
+        150)), euclidean_to_query(X, q))', under: substituted}
+    - {what: 'manhattan_to_query, all 150 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(12).normal(size=(40,
+        150)), manhattan_to_query(X, q))', under: substituted}
+    - {what: 'euclid_all, all 150 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        150)), euclid_all)', under: substituted}
+    - {what: 'manhattan_all, all 150 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        150)), manhattan_all)', under: substituted}
+    - {what: 'check_dominance, a `bool` that `np.all` gives', place: checklist, presence: {name: check_dominance,
+        kind: bool}}
+    - {what: 'closest, an `int`', place: checklist, presence: {name: closest, kind: number}}
+    - {what: 'everything is built from elementwise operations, broadcasting and axis aggregations, with no hidden
+        loop', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: c6f50bee31cab7c0
-    review_digest: df65e51e44ebdd4d
+    review_digest: 424ff61fae5c017d
   - id: F2-p14
     fingerprint: 385e6cd28cace170
     kind: mc
@@ -952,15 +976,23 @@ units:
     vary: [X]
     sets: 4
     answers:
-    - {what: unit_rows, place: part, observe: 'unit_rows(X)[5::13]', under: substituted}
-    - {what: U, place: part, observe: 'U[::13]', under: substituted}
-    - {what: max_err, place: part, observe: 'isinstance(max_err, float) and 0 <= max_err < 1e-9', under: substituted,
-      predicate: true, scalar: true}
-    - {what: '`max_err` is computed from the rows of `U`, not typed in', place: checklist}
+    - {what: 'unit_rows, all 120 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(11).normal(size=(10,
+        120)), unit_rows(X))', under: substituted}
+    - {what: 'U, all 120 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(8).normal(size=(10,
+        120)), U)', under: substituted}
+    - {what: max_err, place: part, observe: 0 <= max_err < 1e-9, under: substituted, predicate: true, scalar: true,
+      survives: {max_err.zeros: 'The part only bounds the deviation, which is rounding error alone, and an exact
+          zero is allowed.'}, property: 'Every right way to rescale the rows leaves only rounding error here. The
+        bound does not say how to rescale them, and the student still has to compute the deviation.'}
+    - {what: 'max_err, a `float`', place: part, observe: 'isinstance(max_err, float)', under: substituted, predicate: true,
+      survives: {max_err.zeros: The part looks at the type only. The part on the size of `max_err` allows an exact
+          zero., max_err.ones: The part looks at the type only. The part on the size of `max_err` rejects it., max_err.shifted: The
+          part looks at the type only. The part on the size of `max_err` rejects it.}}
+    - {what: '`max_err` is the largest absolute deviation, computed from the rows of `U`, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: 4f01d0045d9ba518
-    review_digest: c96436c26d3ce997
+    review_digest: b715666ae2bafb02
   - id: F2-p17
     fingerprint: ce857b4e9d0501ad
     kind: code
@@ -979,17 +1011,19 @@ units:
     note: No argument row is zero, the query is nonzero, and one row alone has the largest similarity.
     sets: 5
     answers:
-    - {what: cosine_to_query, place: part, observe: 'cosine_to_query(rows, query)[::2]', under: substituted}
-    - {what: sims, place: part, observe: 'sims[::2]', under: printed}
+    - {what: 'cosine_to_query, all 80 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        80)), cosine_to_query(rows, query))', under: substituted}
+    - {what: 'sims, all 80 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        80)), sims)', under: printed}
     - {what: most_similar, place: part, observe: 'most_similar(rows, query)', under: substituted, enumerable: true,
       scalar: true, strict: int}
     - {what: '`most_similar` reuses `cosine_to_query` and `np.argmax`', place: checklist}
-    - {what: 'best_row, an `int`', place: checklist}
-    - {what: 'check_range, a `bool`', place: checklist}
+    - {what: 'best_row, an `int`', place: checklist, presence: {name: best_row, kind: number}}
+    - {what: 'check_range, a `bool` that `np.all` gives', place: checklist, presence: {name: check_range, kind: bool}}
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: ce857b4e9d0501ad
-    review_digest: 5c5306020d4b3e50
+    review_digest: 33732d23b01a8a83
   - id: F2-p18
     fingerprint: 77659fc19703a1a2
     kind: proof
@@ -1016,17 +1050,17 @@ units:
     vary: [Y]
     sets: 3
     answers:
-    - {what: u, place: part, observe: 'abs(u @ u - 1) < 1e-9 and abs(u[0] * d[1] - u[1] * d[0]) < 1e-9 and u @ d
-        > 0', under: printed, predicate: true}
+    - {what: u, place: part, observe: 'abs(np.dot(u, u) - 1) < 1e-9 and abs(u[0] * d[1] - u[1] * d[0]) < 1e-9 and
+        np.dot(u, d) > 0', under: printed, predicate: true}
     - {what: reach, place: part, observe: reach, under: substituted}
     - {what: P, place: part, observe: P, under: substituted}
     - {what: R, place: part, observe: R, under: substituted}
     - {what: res_norms, place: part, observe: res_norms, under: substituted}
-    - {what: 'best, an `int`', place: checklist}
-    - {what: 'worst, an `int`', place: checklist}
+    - {what: 'best, an `int`', place: checklist, presence: {name: best, kind: number}}
+    - {what: 'worst, an `int`', place: checklist, presence: {name: worst, kind: number}}
     - {what: what a residual norm of exactly 0 means geometrically, place: checklist}
     reviewed: ae538c952d55b60d
-    review_digest: 7d9250bac425fd0f
+    review_digest: 71c0a43a9cfacdfb
   - id: F2-p12
     fingerprint: 1baf77e1a8cd3240
     kind: code
@@ -1058,7 +1092,7 @@ units:
     reviewed: 1baf77e1a8cd3240
     review_digest: 91897c4d14376d35
   - id: F2-p13
-    fingerprint: 288038721211fcb0
+    fingerprint: a639072d66f7cef3
     kind: code
     packages: [numpy]
     slots:
@@ -1075,17 +1109,18 @@ units:
     single_set: The statement gives `v1`, `v2` and `w` in its text, and says that the hand values come out exactly.
     answers:
     - {what: every intermediate value of part (a) by hand, place: checklist}
-    - {what: u1, place: part, observe: 'abs(u1 @ u1 - 1) < 1e-9 and abs(u1[0] * v1[1] - u1[1] * v1[0]) < 1e-9 and
-        u1 @ v1 > 0', under: printed, predicate: true}
-    - {what: u2, place: part, observe: abs(u2 @ u2 - 1) < 1e-9 and abs(u1 @ u2) < 1e-9 and u2 @ v2 > 0, under: printed,
-      predicate: true}
+    - {what: u1, place: part, observe: 'abs(np.dot(u1, u1) - 1) < 1e-9 and abs(u1[0] * v1[1] - u1[1] * v1[0]) <
+        1e-9 and np.dot(u1, v1) > 0', under: printed, predicate: true}
+    - {what: u2, place: part, observe: 'abs(np.dot(u2, u2) - 1) < 1e-9 and abs(np.dot(u1, u2)) < 1e-9 and np.dot(u2,
+        v2) > 0', under: printed, predicate: true, survives: {u1.zeros: The part on `u1` rejects it.}}
+    - {what: 'the axes are built only from normalization, projection and residual', place: checklist}
     - {what: the numerical check of the three orthonormality conditions, place: checklist}
     - {what: why step 2 guarantees that the pair is orthogonal, place: checklist}
-    - {what: '`t1` and `t2`, which rebuild `w`', place: part, observe: abs(t1 * u1 + t2 * u2 - w).max() < 1e-9,
-      under: printed, predicate: true}
-    - {what: the check that the two pieces rebuild `w` exactly, place: checklist}
-    reviewed: 288038721211fcb0
-    review_digest: 1cf379ed38428873
+    - {what: '`t1` and `t2`, which rebuild `w`', place: part, observe: 'abs(np.multiply(t1, u1) + np.multiply(t2,
+        u2) - w).max() < 1e-9', under: printed, predicate: true}
+    - {what: the check that the two pieces rebuild `w`, place: checklist}
+    reviewed: a639072d66f7cef3
+    review_digest: 6b6581eee0e79e29
   - id: F2-p19
     fingerprint: 781e6a9b78680387
     kind: code
@@ -1103,22 +1138,23 @@ units:
     inputs: {S: given}
     names: [row_norms, U, sim_12, sim_13, sim_14, most_alike]
     form: program
-    vary: [S]
-    sets: 2
     note: Every substituted `S` keeps a winning pair with different counts and a perfect similarity, as the last
       question says. No row is zero.
+    vary: [S]
+    sets: 2
     answers:
     - {what: row_norms, place: part, observe: row_norms, under: substituted}
     - {what: U, place: part, observe: U, under: substituted}
     - {what: sim_12, place: part, observe: sim_12, under: substituted, scalar: true}
     - {what: sim_13, place: part, observe: sim_13, under: substituted, scalar: true}
     - {what: sim_14, place: part, observe: sim_14, under: substituted, scalar: true}
-    - {what: most_alike, place: checklist}
+    - {what: most_alike, place: checklist, presence: {name: most_alike, kind: text}}
     - {what: why the winning pair still scores a perfect similarity, place: checklist}
+    - {what: 'the row norms use an axis sum, and the three similarities are dot products of rows of `U`', place: checklist}
     reviewed: 781e6a9b78680387
-    review_digest: d4d2ee0ec358aecc
+    review_digest: 7815d76ff400afc6
   - id: F2-p20
-    fingerprint: d86c89918997a103
+    fingerprint: 6ae8c53856b23948
     kind: code
     packages: [numpy]
     slots:
@@ -1145,10 +1181,10 @@ units:
     - {what: s3_euclid, place: self}
     - {what: scenario_3, place: self}
     - {what: the discussion of when the Manhattan and Euclidean tools disagree, place: self}
-    reviewed: d86c89918997a103
+    reviewed: 6ae8c53856b23948
     review_digest: 1bd7e97e9420a135
   - id: F2-p21
-    fingerprint: ceb979c04944f177
+    fingerprint: d208f51b3c06f57e
     kind: code
     packages: [numpy]
     slots:
@@ -1166,19 +1202,24 @@ units:
     form: program
     single_set: The statement gives `v1`, `v2`, `v3` and `w` in its text.
     answers:
-    - {what: u1, place: part, observe: 'abs(u1 @ u1 - 1) < 1e-9 and abs(np.cross(u1, v1)).max() < 1e-9 and u1 @
-        v1 > 0', under: printed, predicate: true}
-    - {what: u2, place: part, observe: 'abs(u2 @ u2 - 1) < 1e-9 and abs(u2 @ u1) < 1e-9 and abs(u2 @ np.cross(v1,
-        v2)) < 1e-9 and u2 @ v2 > 0', under: printed, predicate: true}
-    - {what: u3, place: part, observe: abs(u3 @ u3 - 1) < 1e-9 and abs(u3 @ u1) < 1e-9 and abs(u3 @ u2) < 1e-9 and
-        u3 @ v3 > 0, under: printed, predicate: true}
+    - {what: u1, place: part, observe: 'abs(np.dot(u1, u1) - 1) < 1e-9 and abs(np.cross(u1, v1)).max() < 1e-9 and
+        np.dot(u1, v1) > 0', under: printed, predicate: true}
+    - {what: u2, place: part, observe: 'abs(np.dot(u2, u2) - 1) < 1e-9 and abs(np.dot(u2, u1)) < 1e-9 and np.dot(u2,
+        v2) > 0 and abs(np.multiply(np.dot(v2, u1), u1) + np.multiply(np.dot(v2, u2), u2) - v2).max() < 1e-9', under: printed,
+      predicate: true}
+    - {what: u3, place: part, observe: 'abs(np.dot(u3, u3) - 1) < 1e-9 and abs(np.dot(u3, u1)) < 1e-9 and abs(np.dot(u3,
+        u2)) < 1e-9 and np.dot(u3, v3) > 0', under: printed, predicate: true, survives: {u1.zeros: The part on `u1`
+          rejects it., u1.ones: The part on `u1` rejects it., u1.shifted: The part on `u1` rejects it., u2.zeros: The
+          part on `u2` rejects it., u2.ones: The part on `u2` rejects it., u2.shifted: The part on `u2` rejects
+          it.}}
+    - {what: 'the axes are built only from normalization, projection and residual', place: checklist}
     - {what: the numerical check of all six orthonormality conditions, place: checklist}
     - {what: why $r_3$ is orthogonal to both earlier axes, place: checklist}
-    - {what: '`t1`, `t2` and `t3`, which rebuild `w`', place: part, observe: abs(t1 * u1 + t2 * u2 + t3 * u3 - w).max()
-        < 1e-9, under: printed, predicate: true}
+    - {what: '`t1`, `t2` and `t3`, which rebuild `w`', place: part, observe: 'abs(np.multiply(t1, u1) + np.multiply(t2,
+        u2) + np.multiply(t3, u3) - w).max() < 1e-9', under: printed, predicate: true}
     - {what: the check that the three pieces rebuild `w`, place: checklist}
-    reviewed: ceb979c04944f177
-    review_digest: 04259831090dfdba
+    reviewed: d208f51b3c06f57e
+    review_digest: 074db22e594c2dcb
 - unit: F3-multivar-calculus
   concepts:
   - concept: partial-derivatives
@@ -1186,21 +1227,23 @@ units:
     cell: 5b442aa1
     heading: '2. Partial Derivatives: Freeze, Then Differentiate'
     tryit: program
-    task: Differentiate a given polynomial in two variables by hand, and write a function that returns its partial
-      with respect to the second variable.
+    task: For a profit that is a polynomial in two variables, write a function for its partial with respect to the
+      second, and one for the value of the first that gives the largest profit while the second is fixed.
   - concept: gradient
     notebook: lessons/01-partials-and-the-gradient.ipynb
     cell: 09aa1d81
     heading: '4. The Gradient: All Partials in One Vector'
     tryit: program
-    task: Write a function that takes a vector and returns the gradient there of the sum of the cubes of its entries.
+    task: Write a function that takes a vector and returns the gradient there of the square of the sum of its entries
+      minus the sum of their cubes.
   - concept: multivar-chain-rule
     notebook: lessons/02-chain-rule-and-sums-of-squares.ipynb
     cell: 4ca7f185
     heading: '2. The Multivariable Chain Rule: Every Route Contributes'
     tryit: program
-    task: The width and the height of a rectangular screen both change with time; return the rate of change of its
-      area from the current sizes and their two rates.
+    task: The air temperature depends on position, height and time; from its three partials and a balloon's two
+      speeds, return the rate of change of the balloon's thermometer, and the vertical speed that would hold the
+      reading constant.
   - concept: sum-of-squares-gradients
     notebook: lessons/02-chain-rule-and-sums-of-squares.ipynb
     cell: 98edfa3a
@@ -1213,8 +1256,8 @@ units:
     cell: 00589a71
     heading: 3. tanh, Fully Worked
     tryit: program
-    task: Write a function that is given only the output of tanh at some input, and returns the slope of tanh at
-      that input.
+    task: Given only outputs of tanh and a smallest allowed slope, return the largest output where tanh is still
+      that steep, and say which outputs pass.
   items:
   - id: F3-p01
     fingerprint: 049aa0044665566c
@@ -1264,13 +1307,14 @@ units:
     - {what: partial_v, place: part, observe: 'partial_v(surface, left, right, step)', under: substituted, scalar: true}
     - {what: est, place: part, observe: est, under: printed, scalar: true}
     - {what: exact, place: part, observe: exact, under: printed, scalar: true}
-    - {what: gap, place: part, observe: gap == abs(est - exact) and gap < 1e-6, under: printed, predicate: true,
+    - {what: gap, place: part, observe: abs(gap - abs(est - exact)) < 1e-12 and gap < 1e-6, under: printed, predicate: true,
       scalar: true}
     - {what: no library beyond NumPy, place: checklist}
+    - {what: '`exact` is derived by hand', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 2d85252532ce275f
-    review_digest: 6e1a0aa320bcb947
+    review_digest: af504c34a15cbc59
   - id: F3-p06
     fingerprint: 157a3edaabee09b2
     kind: code
@@ -1287,14 +1331,19 @@ units:
     sets: 8
     answers:
     - {what: num_gradient, place: part, observe: 'num_gradient(surface, start, step)', under: substituted}
-    - {what: grad_est, place: part, observe: grad_est, under: printed}
+    - {what: grad_est, place: part, observe: grad_est, under: printed, survives: {grad_est.reversed: 'The printed
+          point makes the two entries equal, so their order does not show here; the part on `num_gradient` rejects
+          a wrong order.'}}
     - {what: grad_exact, place: part, observe: grad_exact, under: printed}
-    - {what: max_gap, place: part, observe: max_gap == np.abs(grad_est - grad_exact).max() and max_gap < 1e-6, under: printed,
-      predicate: true, scalar: true}
+    - {what: max_gap, place: part, observe: 'abs(max_gap - np.abs(np.subtract(grad_est, grad_exact)).max()) < 1e-12
+        and max_gap < 1e-6', under: printed, predicate: true, scalar: true, survives: {grad_est.reversed: 'The printed
+          point makes the two entries equal, so their order does not show here; the part on `num_gradient` rejects
+          a wrong order.'}}
+    - {what: '`grad_exact` is derived by hand', place: checklist}
     reviewed: 157a3edaabee09b2
-    review_digest: 67fad5e3ecc81976
+    review_digest: a4cd183c2ae4577f
   - id: F3-p07
-    fingerprint: b7018ac15b17551e
+    fingerprint: b7c549c57adbb2d0
     kind: code
     packages: [numpy]
     slots:
@@ -1310,15 +1359,17 @@ units:
     answers:
     - {what: q_gradient on a smaller grid, place: part, observe: 'q_gradient(X[:20, :2], y[:20], w[:2])', under: substituted}
     - {what: g, place: part, observe: g, under: substituted}
-    - {what: check_gap, place: part, observe: 0 <= check_gap < 1e-6, under: substituted, predicate: true, scalar: true}
-    - {what: no `@` and no `.T` in `q_gradient` (the scan has no name for either), place: checklist}
+    - {what: check_gap, place: part, observe: 0 <= check_gap < 1e-6, under: substituted, predicate: true, scalar: true,
+      survives: {check_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
     - {what: '`check_gap` is measured against central differences, not typed in', place: checklist}
+    - {what: '`q_gradient` uses elementwise multiplication, broadcasting and axis sums only', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot], scope: {functions: [q_gradient]}}
-    reviewed: b7018ac15b17551e
-    review_digest: 3cc9e1f5f9752638
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
+          q_gradient]}}
+    reviewed: b7c549c57adbb2d0
+    review_digest: 73dc7fda9f038959
   - id: F3-p08
-    fingerprint: c695a154fbd3f5a2
+    fingerprint: 64edd7b45eec52fe
     kind: code
     packages: [numpy]
     slots:
@@ -1336,15 +1387,16 @@ units:
     - {what: chain_numeric, place: part, observe: 'chain_numeric(moment, step)', under: substituted, scalar: true}
     - {what: vals, place: part, observe: 'abs(vals - np.array([chain_exact(t) for t in (0.5, 1.0, 2.0)])).max()
         < 1e-9', under: printed, predicate: true}
-    - {what: gap, place: part, observe: 'abs(gap - max(abs(chain_numeric(t, 1e-6) - chain_exact(t)) for t in (0.5,
-        1.0, 2.0))) < 1e-14 and gap < 1e-6', under: printed, predicate: true, scalar: true}
-    - {what: no loop but the listing one and no symbolic library, place: checklist}
+    - {what: gap, place: part, observe: 0 <= gap < 1e-6, under: printed, predicate: true, scalar: true, survives: {
+        gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
+    - {what: no symbolic library, place: checklist}
+    - {what: '`gap` compares the two functions at the three points, and is not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [chain_exact, chain_numeric]}}
-    reviewed: c695a154fbd3f5a2
-    review_digest: e2b35210ccbcb668
+    reviewed: 64edd7b45eec52fe
+    review_digest: c67b257e3739434a
   - id: F3-p09
-    fingerprint: cc42b25e4b5fc002
+    fingerprint: 6cd658f75330a44a
     kind: code
     packages: [numpy]
     slots:
@@ -1359,16 +1411,17 @@ units:
     answers:
     - {what: the partial derivative of $g$ derived by hand, place: checklist}
     - {what: tanh_gradient, place: part, observe: 'tanh_gradient(coeffs, inputs)', under: substituted}
-    - {what: grad, place: part, observe: 'abs(grad - tanh_gradient(a, w)).max() < 1e-9', under: printed, predicate: true}
-    - {what: check_gap, place: part, observe: 0 <= check_gap < 1e-6, under: printed, predicate: true, scalar: true}
-    - {what: no `@` in `tanh_gradient` (the scan has no name for it), place: checklist}
+    - {what: grad, place: part, observe: 'abs(np.subtract(grad, tanh_gradient(a, w))).max() < 1e-9', under: printed,
+      predicate: true}
+    - {what: check_gap, place: part, observe: 0 <= check_gap < 1e-6, under: printed, predicate: true, scalar: true,
+      survives: {check_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
     - {what: '`check_gap` is measured against central differences, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot], scope: {functions: [tanh_gradient]}}
-    reviewed: cc42b25e4b5fc002
-    review_digest: 93700c1a1da5be74
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot'], scope: {functions: [tanh_gradient]}}
+    reviewed: 6cd658f75330a44a
+    review_digest: 99ce1d736e953062
   - id: F3-p10
-    fingerprint: 07bee8847a296501
+    fingerprint: 61d00dcaca45a4f4
     kind: code
     packages: [numpy]
     slots:
@@ -1384,20 +1437,23 @@ units:
     sets: 10
     answers:
     - {what: r_gradient, place: part, observe: 'r_gradient(table, targets, coeffs, strength)', under: substituted}
-    - {what: g_reg, place: part, observe: 'abs(g_reg - r_gradient(X, y, w, 0.1)).max() < 1e-9', under: printed,
+    - {what: g_reg, place: part, observe: 'abs(np.subtract(g_reg, r_gradient(X, y, w, 0.1))).max() < 1e-9', under: printed,
       predicate: true}
-    - {what: g_unreg, place: part, observe: 'abs(g_unreg - r_gradient(X, y, w, 0.0)).max() < 1e-9', under: printed,
-      predicate: true}
-    - {what: reg_effect, place: part, observe: 'np.shape(reg_effect) == (3,) and abs(reg_effect - np.abs(g_reg -
-        g_unreg)).max() < 1e-9', under: printed, predicate: true}
+    - {what: g_unreg, place: part, observe: 'abs(np.subtract(g_unreg, r_gradient(X, y, w, 0.0))).max() < 1e-9',
+      under: printed, predicate: true}
+    - {what: reg_effect, place: part, observe: 'np.shape(reg_effect) == (3,) and abs(np.subtract(reg_effect, np.abs(np.subtract(g_reg,
+        g_unreg)))).max() < 1e-9', under: printed, predicate: true}
     - {what: the one-line note with the exact formula that the difference should equal, place: checklist}
-    - {what: formula_gap, place: part, observe: 0 <= formula_gap < 1e-9, under: printed, predicate: true, scalar: true}
-    - {what: no `@` and no `.T` in `r_gradient` (the scan has no name for either), place: checklist}
+    - {what: 'formula_gap, the largest absolute difference', place: part, observe: np.ndim(formula_gap) == 0 and
+        0 <= formula_gap < 1e-9, under: printed, predicate: true, survives: {formula_gap.zeros: 'The part only bounds
+          the gap, and an exact zero is allowed.'}, scalar: true}
     - {what: '`formula_gap` is computed from `reg_effect` and the formula of the note, not typed in', place: checklist}
+    - {what: '`r_gradient` works by pure broadcasting', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot], scope: {functions: [r_gradient]}}
-    reviewed: 07bee8847a296501
-    review_digest: dc7bed2ffef53163
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
+          r_gradient]}}
+    reviewed: 61d00dcaca45a4f4
+    review_digest: d25bba289b928c5c
   - id: F3-p11
     fingerprint: 1f91eff29167fadb
     kind: proof
@@ -1420,7 +1476,7 @@ units:
     inputs: {t: given}
     names: [via_chain, via_subst, anchor_gap]
   - id: F3-p13
-    fingerprint: 5364aa955b9539c2
+    fingerprint: 66831215259961f9
     kind: code
     packages: [numpy]
     slots:
@@ -1432,25 +1488,25 @@ units:
     names: [w_final, grad_norm_final]
     functions: [q2_gradient]
     form: program
-    single_set: The statement gives `hours`, `scores`, the start and the nudges in its text.
     answers:
     - {what: (a) both partial derivatives derived by hand, place: checklist}
     - {what: q2_gradient at six points, place: part, observe: 'np.array([q2_gradient(s, 3.7 - s) for s in np.linspace(0.3,
-        4.9, 6)])', under: printed}
-    - {what: 'w_final: where exactly 2,000 nudges of 0.01 from `(0, 0)` end', place: part, observe: '(lambda start,
-        slopes: np.allclose(w_final, np.linalg.solve(slopes, (np.linalg.matrix_power(np.eye(2) - 0.01 * slopes,
-        2000) - np.eye(2)) @ start), rtol=0, atol=1e-6))(np.array(q2_gradient(0, 0)), np.stack([np.subtract(q2_gradient(1,
-        0), q2_gradient(0, 0)), np.subtract(q2_gradient(0, 1), q2_gradient(0, 0))], axis=1))', under: printed, predicate: true}
-    - {what: grad_norm_final, place: part, observe: abs(grad_norm_final - np.hypot(*q2_gradient(*w_final))) < 1e-9,
-      under: printed, predicate: true, scalar: true}
+        4.9, 6)])', under: substituted}
+    - {what: 'w_final: where exactly 2,000 nudges of 0.01 from `(0, 0)` end', place: part, observe: w_final, under: substituted}
+    - {what: grad_norm_final, place: part, observe: grad_norm_final, under: substituted, scalar: true}
     - {what: (d) what the final coefficients mean for the relationship, place: checklist}
-    - {what: '`w_final` comes from the 2,000 nudges from the start `(0, 0)`, not from another method', place: checklist}
+    - {what: '(b) `q2_gradient` uses the formulas of (a), by broadcasting only', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: {functions: [q2_gradient]}}
-    reviewed: 5364aa955b9539c2
-    review_digest: 98acde4646b3c34a
+    vary: [hours, scores]
+    sets: 4
+    note: The statement asks for code that uses the names `hours` and `scores`, so a case may replace their values.
+      Every substituted pair keeps five points, the hours are not all equal, and they are small enough for the nudges
+      to settle down.
+    reviewed: 66831215259961f9
+    review_digest: 071b1045ffd2883f
   - id: F3-p14
-    fingerprint: 4c0b18d80179a246
+    fingerprint: 7b4bf9f37f2eb20c
     kind: code
     packages: [numpy]
     slots:
@@ -1465,15 +1521,17 @@ units:
     answers:
     - {what: (a) the partial derivative derived by hand, place: checklist}
     - {what: l_gradient, place: part, observe: 'l_gradient(table, targets, coeffs)', under: substituted}
-    - {what: grad, place: part, observe: 'abs(grad - l_gradient(X, y, w)).max() < 1e-9', under: printed, predicate: true}
-    - {what: check_gap, place: part, observe: 0 <= check_gap < 1e-6, under: printed, predicate: true, scalar: true}
+    - {what: grad, place: part, observe: 'abs(np.subtract(grad, l_gradient(X, y, w))).max() < 1e-9', under: printed,
+      predicate: true}
+    - {what: check_gap, place: part, observe: 0 <= check_gap < 1e-6, under: printed, predicate: true, scalar: true,
+      survives: {check_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
     - {what: '(d) which factor shrinks the contribution, and why that makes sense', place: checklist}
-    - {what: no `@` and no `.T` in `l_gradient` (the scan has no name for either), place: checklist}
     - {what: '`check_gap` is measured against central differences, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot], scope: {functions: [l_gradient]}}
-    reviewed: 4c0b18d80179a246
-    review_digest: 2f99947999458a71
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
+          l_gradient]}}
+    reviewed: 7b4bf9f37f2eb20c
+    review_digest: eb8df69dd7fc9d26
   - id: F3-p15
     fingerprint: 47ae452ab9412496
     kind: code
@@ -1514,7 +1572,7 @@ units:
     reviewed: dc4ccd0f0f586a1f
     review_digest: 3271bc8d066c002f
   - id: F3-p17
-    fingerprint: f4069c3dcb18a89c
+    fingerprint: 1921a1cf6fcea6c5
     kind: code
     packages: [numpy]
     slots:
@@ -1530,18 +1588,24 @@ units:
     - {what: (a) all five partial derivatives derived by hand, place: checklist}
     - {what: m_gradients at other points, place: part, observe: 'np.array([np.hstack(m_gradients(s * u, 1.7 - s,
         s * b)) for s in (-0.6, 0.45, 2.3)])', under: printed}
+    - {what: m_gradients returns three pieces, place: part, observe: 'len(m_gradients(u, c, b)) == 3', under: printed,
+      predicate: true, survives: {m_gradients.ones: The part only counts the pieces. The part on other points rejects
+          it., m_gradients.reversed: The part only counts the pieces. The part on other points rejects it., m_gradients.shifted: The
+          part only counts the pieces. The part on other points rejects it., m_gradients.zeros: The part only counts
+          the pieces. The part on other points rejects it.}}
     - {what: '`grad_u`, `grad_c` and `grad_b`', place: part, observe: 'abs(np.hstack((grad_u, grad_c, grad_b)) -
         np.hstack(m_gradients(u, c, b))).max() < 1e-9', under: printed, predicate: true}
-    - {what: max_check_gap, place: part, observe: 0 <= max_check_gap < 1e-6, under: printed, predicate: true, scalar: true}
+    - {what: max_check_gap, place: part, observe: 0 <= max_check_gap < 1e-6, under: printed, predicate: true, scalar: true,
+      survives: {max_check_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
     - {what: (d) the role of the factor $c$, place: checklist}
-    - {what: no `@` and no `.T` in `m_gradients` (the scan has no name for either), place: checklist}
     - {what: '`max_check_gap` is measured against central differences, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot], scope: {functions: [m_gradients]}}
-    reviewed: f4069c3dcb18a89c
-    review_digest: f6c04cc25fd52f93
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
+          m_gradients]}}
+    reviewed: 1921a1cf6fcea6c5
+    review_digest: efb63f008882e067
   - id: F3-p18
-    fingerprint: 009686bc116e7624
+    fingerprint: c3b99936b154270b
     kind: code
     packages: [numpy]
     slots:
@@ -1558,18 +1622,27 @@ units:
     - {what: (a) the gradient of $g$ derived by hand, place: checklist}
     - {what: g_grad_norm, place: part, observe: 'g_grad_norm(across, upward)', under: substituted}
     - {what: 'the coordinate grids `xx` and `yy` built by broadcasting, with no loop', place: checklist}
-    - {what: 'flat_point, any tied grid point', place: part, observe: 'np.isclose(xs, flat_point[0]).any() and np.isclose(ys,
-        flat_point[1]).any() and np.isclose(g_grad_norm(*np.array(flat_point)), g_grad_norm(*np.broadcast_arrays(xs,
-        ys.reshape(-1, 1))).min(), rtol=0, atol=1e-9)', under: printed, predicate: true, invariant: true}
-    - {what: steep_norm, place: part, observe: 'np.isclose(steep_norm, g_grad_norm(*np.broadcast_arrays(xs, ys.reshape(-1,
-        1))).max(), rtol=0, atol=1e-9)', under: printed, predicate: true, scalar: true}
+    - {what: 'flat_point, any tied grid point', place: part, observe: 'np.isclose(xs, flat_point[0], rtol=0, atol=1e-12).any()
+        and np.isclose(ys, flat_point[1], rtol=0, atol=1e-12).any() and all(np.subtract(g_grad_norm(*np.reshape(flat_point,
+        (2, 1, 1))), g_grad_norm(np.array([xs, xs]), np.full_like(np.array([xs, xs]), height))).max() < 1e-9 for
+        height in ys)', under: printed, predicate: true, invariant: true, survives: {g_grad_norm.first-argument: 'The
+          part tests the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong
+          one.', g_grad_norm.ones: 'The part tests the point against the student''s own function, and the part on
+          `g_grad_norm` rejects a wrong one.', g_grad_norm.shifted: 'The part tests the point against the student''s
+          own function, and the part on `g_grad_norm` rejects a wrong one.', g_grad_norm.zeros: 'The part tests
+          the point against the student''s own function, and the part on `g_grad_norm` rejects a wrong one.'}}
+    - {what: steep_norm, place: part, observe: 'all(np.subtract(g_grad_norm(np.array([xs, xs]), np.full_like(np.array([xs,
+        xs]), height)), steep_norm).max() < 1e-9 for height in ys) and any(np.isclose(g_grad_norm(np.array([xs,
+        xs]), np.full_like(np.array([xs, xs]), height)), steep_norm, rtol=0, atol=1e-9).any() for height in ys)',
+      under: printed, predicate: true, scalar: true}
     - {what: '(c) why the gradient is smallest where it is, for every tied point', place: checklist}
     - {what: (c) why the steepest locations hug a particular edge, place: checklist}
+    - {what: '(b) both answers are found with argmin, argmax and index arithmetic', place: checklist}
     forbid:
     - {banned: [np.meshgrid], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [g_grad_norm]}}
-    reviewed: 009686bc116e7624
-    review_digest: f20060f31eb74225
+    reviewed: c3b99936b154270b
+    review_digest: 2089760eea5dc7b3
 - unit: F4-matrices
   concepts:
   - concept: matrices-as-linear-maps
@@ -1577,22 +1650,22 @@ units:
     cell: edfc963a
     heading: 1. A Machine That Eats Vectors
     tryit: program
-    task: A table has one row per nutrient and one column per ingredient; apply it as a matrix to a vector of ingredient
-      amounts to get the total of each nutrient.
+    task: Apply a square nutrient-by-ingredient table as a matrix to the spoons of each ingredient in a soup, and
+      name the ingredient that brings the most of each nutrient into it.
   - concept: matrix-multiplication
     notebook: lessons/02-multiplication-and-gram-matrices.ipynb
     cell: 22d960c3
     heading: 1. Row Times Column, By Hand
     tryit: program
-    task: Write a function that returns only the last column of the product of two matrices, without forming the
-      rest of the product.
+    task: Compute only the last column of the product of two tables, without the rest of the product, and count
+      from the shapes the multiplications that this takes.
   - concept: rank
     notebook: lessons/03-rank-independence-and-outer-products.ipynb
     cell: 145b51aa
     heading: '3. Rank: Counting Independent Directions'
     tryit: answer
-    task: Give the rank of a small matrix whose last row is the sum of the rows above it, some of which are multiples
-      of each other.
+    task: Give the rank of a matrix with a multiple row and a sum row, and its rank again after one row, and then
+      two rows, are deleted.
   - concept: invertibility-via-rank
     notebook: lessons/03-rank-independence-and-outer-products.ipynb
     cell: 7c030efd
@@ -1605,15 +1678,15 @@ units:
     cell: 922e7573
     heading: '5. Outer Products: The Rank-1 Atoms'
     tryit: program
-    task: Write a function that adds a multiple of the outer product of two vectors to a given table, with one broadcast
-      and no loop.
+    task: A table was the outer product of two lost vectors without zeros; rebuild all of it from one surviving
+      row and one surviving column, without a loop.
   - concept: matrix-from-action
     notebook: lessons/01-matrices-as-maps.ipynb
     cell: 65f6c71d
     heading: 5. Reading the Matrix Off a Formula
     tryit: program
-    task: Build the matrix, with the right shape, of the map that takes a three-entry vector and returns its last
-      entry and its first entry minus its last.
+    task: For any number of tanks, build the matrix, with the right shape, of the map that gives the level of every
+      tank but the last minus the level of the last.
   - concept: gram-matrices
     notebook: lessons/02-multiplication-and-gram-matrices.ipynb
     cell: f4a338d4
@@ -1659,7 +1732,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: F4-p05
-    fingerprint: b4a58bdb70d0d41e
+    fingerprint: 52b9ab106a40cd28
     kind: code
     packages: [numpy]
     slots:
@@ -1675,21 +1748,25 @@ units:
     vary: [points]
     sets: 2
     answers:
-    - {what: apply_map with another matrix, place: part, observe: 'apply_map(np.array([[1.0, 2.0], [-3.0, 0.5]]),
-        points)[3::8]', under: substituted}
-    - {what: turned, place: part, observe: 'turned[::8]', under: substituted}
-    - {what: lengths_before, place: part, observe: 'lengths_before[::4]', under: substituted}
-    - {what: lengths_after, place: part, observe: 'lengths_after[::4]', under: substituted}
-    - {what: max_length_change, place: part, observe: max_length_change == abs(lengths_after - lengths_before).max()
-        < 1e-9, under: substituted, predicate: true, scalar: true}
-    - {what: no `@` and no `.T` anywhere (the scan has no name for either), place: checklist}
+    - {what: 'apply_map with another matrix, all 200 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(11).normal(size=(24,
+        200)), apply_map(np.array([[1.0, 2.0], [-3.0, 0.5]]), points))', under: substituted}
+    - {what: '`apply_map` works by broadcasting and an axis sum only, with no ready-made product function', place: checklist}
+    - {what: 'turned, all 200 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(24,
+        200)), turned)', under: substituted}
+    - {what: 'lengths_before, all 200 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        200)), lengths_before)', under: substituted}
+    - {what: 'lengths_after, all 200 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        200)), lengths_after)', under: substituted}
+    - {what: max_length_change, place: part, observe: 0 <= max_length_change < 1e-9, under: substituted, predicate: true,
+      scalar: true}
     - {what: '`max_length_change` is computed from the two arrays of lengths, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot], scope: editor}
-    reviewed: b4a58bdb70d0d41e
-    review_digest: 8e51cebced0b71c4
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
+          apply_map]}}
+    reviewed: 52b9ab106a40cd28
+    review_digest: f3188e2306616a85
   - id: F4-p06
-    fingerprint: df1b0c98645e09b4
+    fingerprint: 2f97deb244bd2b7a
     kind: code
     packages: [numpy]
     slots:
@@ -1705,18 +1782,19 @@ units:
     sets: 3
     answers:
     - {what: matmul_manual on another pair of shapes, place: part, observe: 'matmul_manual(B.T, A.T)', under: substituted}
-    - {what: two nested loops over the output entries in `matmul_manual`, place: checklist}
+    - {what: 'two nested loops over the output entries in `matmul_manual`, and each entry an explicit sum of products',
+      place: checklist}
     - {what: C_manual, place: part, observe: C_manual, under: substituted}
     - {what: C_fast, place: part, observe: C_fast, under: substituted}
-    - {what: agreement_gap, place: part, observe: agreement_gap == abs(C_fast - C_manual).max() < 1e-9, under: substituted,
-      predicate: true, scalar: true}
-    - {what: no `@` in `matmul_manual` (the scan has no name for it), place: checklist}
+    - {what: agreement_gap, place: part, observe: 0 <= agreement_gap < 1e-9, under: substituted, predicate: true,
+      scalar: true, survives: {agreement_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
+    - {what: '`agreement_gap` is computed from the two products, not typed in', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot], scope: {functions: [matmul_manual]}}
-    reviewed: df1b0c98645e09b4
-    review_digest: 32313cd777a0e6b1
+    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot'], scope: {functions: [matmul_manual]}}
+    reviewed: 2f97deb244bd2b7a
+    review_digest: 7f946b4f8102ad63
   - id: F4-p07
-    fingerprint: e6844a522eda1a93
+    fingerprint: fc7cf288838c2fd2
     kind: code
     packages: [numpy]
     slots:
@@ -1732,19 +1810,22 @@ units:
     sets: 3
     answers:
     - {what: gram on fewer rows, place: part, observe: 'gram(W[1:4])', under: substituted}
+    - {what: '`gram` works by broadcasting and an axis sum only, with no ready-made product function', place: checklist}
     - {what: G, place: part, observe: G, under: substituted}
     - {what: diag_check, place: part, observe: 0 <= diag_check < 1e-9, under: substituted, predicate: true, scalar: true}
-    - {what: '`I` and `J`', place: part, observe: 'I.shape == (6, 1) and J.shape == (1, 6) and (G[I, J] == G).all()',
-      under: printed, predicate: true}
+    - {what: '`I` and `J`', place: part, observe: 'np.shape(I) == (6, 1) and np.shape(J) == (1, 6) and np.array_equal(np.ravel(I),
+        np.arange(6)) and np.array_equal(np.ravel(J), np.arange(6))', under: printed, predicate: true, property: 'The
+        statement prints both shapes and the `np.arange(6)` that fills them, so the part repeats only what it says.'}
     - {what: sym_check, place: part, observe: 0 <= sym_check < 1e-9, under: substituted, predicate: true, scalar: true}
-    - {what: 'no `@` and no `.T` anywhere, and no transpose-style call in the symmetry check', place: checklist}
+    - {what: no transpose-style call in the symmetry check (this ban covers that step only), place: checklist}
     - {what: '`diag_check` and `sym_check` are computed from `G` and `W`, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: e6844a522eda1a93
-    review_digest: 881e7e1eeb775335
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
+        functions: [gram]}}
+    reviewed: fc7cf288838c2fd2
+    review_digest: 3070b2820ac8673e
   - id: F4-p08
-    fingerprint: d3475625d1efb667
+    fingerprint: 3817b9fb44301af4
     kind: code
     packages: [numpy]
     slots:
@@ -1760,15 +1841,16 @@ units:
     answers:
     - {what: reconstruct on another linear map, place: part, observe: 'reconstruct(lambda x: v[:3] * x[::-1] + x.sum(),
         3)', under: substituted}
-    - {what: M, place: part, observe: 'M.shape == (4, 4) and all(abs(M @ x - mystery(x)).max() < 1e-9 for x in np.eye(4))',
-      under: printed, predicate: true}
+    - {what: M, place: part, observe: 'np.shape(M) == (4, 4) and all(abs(np.dot(M, x) - mystery(x)).max() < 1e-9
+        for x in np.tri(4))', under: printed, predicate: true}
     - {what: probe_gap, place: part, observe: 0 <= probe_gap < 1e-9, under: substituted, predicate: true, scalar: true}
     - {what: 'no `@`, `np.matmul` or `np.dot` in the verification, and no loop but the one over the probes', place: checklist}
     - {what: '`probe_gap` compares `mystery(v)` with the product, and is not typed in', place: checklist}
-    reviewed: d3475625d1efb667
-    review_digest: cd361de2aec911b7
+    - {what: '`reconstruct` takes its probes from `np.eye` and calls `fn` on each of them', place: checklist}
+    reviewed: 3817b9fb44301af4
+    review_digest: 6f271a4cc73e320d
   - id: F4-p09
-    fingerprint: 8113ee4515d40185
+    fingerprint: e0901d3e87a2af30
     kind: code
     packages: [numpy]
     slots:
@@ -1784,19 +1866,20 @@ units:
     sets: 6
     answers:
     - {what: outer, place: part, observe: 'outer(left, top)', under: substituted}
-    - {what: P, place: part, observe: 'np.shape(P) == (3, 4) and abs(P - np.outer(u, v)).max() < 1e-9', under: printed,
-      predicate: true}
-    - {what: row_ratios, place: part, observe: 'np.shape(row_ratios) == (3, 4) and abs((row_ratios * v - P)[:, abs(v)
-        > 0]).max() < 1e-9', under: printed, predicate: true}
-    - {what: col_of_ratios, place: part, observe: 'np.shape(col_of_ratios) == (3,) and np.allclose(col_of_ratios,
-        u)', under: printed, predicate: true}
+    - {what: '`outer` works by pure broadcasting, with no ready-made product function', place: checklist}
+    - {what: P, place: part, observe: 'np.shape(P) == (3, 4) and abs(np.subtract(P, outer(u, v))).max() < 1e-9',
+      under: printed, predicate: true}
+    - {what: row_ratios, place: part, observe: 'np.shape(row_ratios) == (3, 4) and abs(np.multiply(row_ratios, v)
+        - P)[:, abs(np.asarray(v)) > 0].max() < 1e-9', under: printed, predicate: true}
+    - {what: col_of_ratios, place: part, observe: 'np.shape(col_of_ratios) == (3,) and abs(np.subtract(np.transpose(row_ratios),
+        col_of_ratios))[abs(np.asarray(v)) > 0].max() < 1e-9', under: printed, predicate: true}
     - {what: ratio_gap, place: part, observe: 0 <= ratio_gap < 1e-9, under: printed, predicate: true, scalar: true}
-    - {what: no `@` anywhere (the scan has no name for it), place: checklist}
     - {what: '`ratio_gap` is computed from `col_of_ratios` and `u`, not typed in', place: checklist}
     forbid:
-    - {banned: [np.outer, np.matmul, np.dot, for, while, comprehension], scope: editor}
-    reviewed: 8113ee4515d40185
-    review_digest: a0e9c9e9c7486dcf
+    - {banned: [np.outer, np.matmul, np.dot, for, while, comprehension, matmul, 'method:dot'], scope: {functions: [
+          outer]}}
+    reviewed: e0901d3e87a2af30
+    review_digest: 95299644b9019b9e
   - id: F4-p10
     fingerprint: 6aebda675bae2e14
     kind: code
@@ -1811,20 +1894,24 @@ units:
     names: [G, C, family_of_row0, n_families]
     functions: [gram]
     form: program
+    note: No two rows of a substituted `base` are close to parallel, and every scale is nonzero.
     vary: [base, scales]
     sets: 4
     answers:
     - {what: gram on another set of rows, place: part, observe: gram(base), under: substituted}
-    - {what: G, place: part, observe: 'G[:6]', under: substituted}
-    - {what: C, place: part, observe: 'C[:6]', under: substituted}
-    - {what: family_of_row0, place: checklist}
-    - {what: n_families, place: checklist}
-    - {what: 'no `@` and no `.T` in `gram`, and no loop for `C`', place: checklist}
+    - {what: 'G, all 8 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(9).normal(size=(6,
+        8)), G)', under: substituted}
+    - {what: 'C, all 8 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(9).normal(size=(6,
+        8)), C)', under: substituted}
+    - {what: 'family_of_row0, found with `np.where`', place: checklist, presence: {name: family_of_row0, kind: values}}
+    - {what: n_families, place: checklist, presence: {name: n_families, kind: number}}
+    - {what: '`C` is built by broadcasting from `np.diagonal(G)`, with no loop there, nor for anything else but
+        the count of the families', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum], scope: {functions: [gram]}}
-    note: No two rows of a substituted `base` are close to parallel, and every scale is nonzero.
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
+        functions: [gram]}}
     reviewed: 6aebda675bae2e14
-    review_digest: e4af06f236a1337e
+    review_digest: 5eb652177fcb5ecf
   - id: F4-p11
     fingerprint: 72b6151c93f926d3
     kind: proof
@@ -1862,12 +1949,14 @@ units:
     form: program
     single_set: The statement gives the action of the map in its text.
     answers:
-    - {what: T, place: part, observe: 'T.shape == (3, 3) and all(abs(T @ x - np.array([x[0] + x[1] + x[1], 3*x[0]
-        + 3*x[1] + 3*x[1], -x[0] - x[1] - x[1]])).max() < 1e-9 for x in np.eye(3))', under: printed, predicate: true}
+    - {what: T, place: part, observe: 'np.shape(T) == (3, 3) and all(abs(np.dot(T, x) - np.array([x[0] + x[1] +
+        x[1], 3*x[0] + 3*x[1] + 3*x[1], -x[0] - x[1] - x[1]])).max() < 1e-9 for x in np.tri(3))', under: printed,
+      predicate: true}
     - {what: (a) the method used to reconstruct `T`, place: checklist}
-    - {what: 'rank_T, an integer', place: checklist}
+    - {what: 'rank_T, an integer', place: checklist, presence: {name: rank_T, kind: number}}
     - {what: (b) the independent-direction reasoning, place: checklist}
-    - {what: '`u3` and `v3`', place: part, observe: 'abs(np.outer(u3, v3) - T).max() < 1e-9', under: printed, predicate: true,
+    - {what: '`u3` and `v3`', place: part, observe: 'np.size(u3) == np.size(v3) == 3 and all(abs(np.ravel(u3)[i]
+        * np.ravel(v3)[j] - T[i][j]) < 1e-9 for i in range(3) for j in range(3))', under: printed, predicate: true,
       invariant: true}
     - {what: decomp_gap, place: part, observe: 0 <= decomp_gap < 1e-9, under: printed, predicate: true, scalar: true}
     - {what: (d) how the single-outer-product form connects to the rank answer, place: checklist}
@@ -1875,9 +1964,9 @@ units:
     - {what: '`decomp_gap` is computed from `u3`, `v3` and `T`, not typed in', place: checklist}
     - {what: (c) uses broadcasting only and no `np.outer` (the ban covers that part only), place: checklist}
     reviewed: dc8534884c2c8fa5
-    review_digest: 1b4a99ec9d417371
+    review_digest: dad58197d0ed6aaf
   - id: F4-p14
-    fingerprint: 9584d17a5e4354eb
+    fingerprint: c5a49a45277ca1f8
     kind: code
     packages: [numpy]
     slots:
@@ -1899,18 +1988,22 @@ units:
     - {what: gram on fewer rows, place: part, observe: 'gram(W[1:4])', under: substituted}
     - {what: G, place: part, observe: G, under: substituted}
     - {what: C, place: part, observe: C, under: substituted}
-    - {what: 'dependent_pair, a tuple', place: checklist}
-    - {what: alpha, place: part, observe: 'abs(alpha * W[dependent_pair[0]] - W[dependent_pair[1]]).max() < 1e-9',
-      under: substituted, predicate: true, scalar: true}
+    - {what: 'dependent_pair, a tuple', place: checklist, presence: {name: dependent_pair, kind: tuple}}
+    - {what: alpha, place: part, observe: 'dependent_pair[0] < dependent_pair[1] and abs(np.multiply(alpha, W[dependent_pair[0]])
+        - W[dependent_pair[1]]).max() < 1e-9', under: substituted, predicate: true, scalar: true, property: 'The
+        statement prints this relation, i < j included, and its own line after `W` makes the dependent row. The
+        part tests the relation for the student''s own pair.'}
     - {what: dependence_gap, place: part, observe: 0 <= dependence_gap < 1e-9, under: substituted, predicate: true,
-      scalar: true}
-    - {what: (d) what (c) certifies about the independence of the rows, place: checklist}
-    - {what: no `@` and no `.T` in `gram` (the scan has no name for either), place: checklist}
+      scalar: true, survives: {dependence_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
+    - {what: '(d) what (c) certifies about the independence of the rows, and a limit on their number with its reason',
+      place: checklist}
     - {what: '`dependence_gap` is computed from the two rows and `alpha`, not typed in', place: checklist}
+    - {what: (b) the pair is found from your `C` with index grids, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum], scope: {functions: [gram]}}
-    reviewed: 9584d17a5e4354eb
-    review_digest: a5081d400d2a3a65
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
+        functions: [gram]}}
+    reviewed: c5a49a45277ca1f8
+    review_digest: 6b6d3d17eb00323b
   - id: F4-p15
     fingerprint: 06c92fa3567d24a0
     kind: code
@@ -1922,21 +2015,21 @@ units:
     - {cell: 2, style: ellipsis, name: L}
     - {cell: 2, style: ellipsis, name: check_L}
     names: [K, L, check_K, check_L]
-    form: program
-    single_set: The statement gives every documented example in its text.
+    form: self
+    fallback: The statement fixes every example in its text, and whether an example fits a linear map is itself
+      an answer. A test of a matrix or of a deviation would tell it, and there is no other data to test on.
     answers:
-    - {what: '(a) whether Style-K is consistent with a linear map, with the reasoning', place: checklist}
-    - {what: K, place: part, observe: 'K.shape == (2, 2) and abs(K @ np.array([1, 0]) - np.array([2, 0])).max()
-        < 1e-9 and abs(K @ np.array([0, 1]) - np.array([0, 3])).max() < 1e-9', under: printed, predicate: true}
-    - {what: '(b) whether Style-L is consistent with linearity, with the explanation', place: checklist}
-    - {what: L, place: checklist}
-    - {what: '(c) why two basis examples suffice, and the role of the third example in each case', place: checklist}
-    - {what: check_K by broadcasting only, place: checklist}
-    - {what: check_L by broadcasting only, place: checklist}
+    - {what: '(a) whether Style-K is consistent with a linear map, with the reasoning', place: self}
+    - {what: K, place: self}
+    - {what: '(b) whether Style-L is consistent with linearity, with the explanation', place: self}
+    - {what: L, place: self}
+    - {what: '(c) why two basis examples suffice, and the role of the third example in each case', place: self}
+    - {what: check_K by broadcasting only, place: self}
+    - {what: check_L by broadcasting only, place: self}
     reviewed: 06c92fa3567d24a0
-    review_digest: d940b3eda858f77a
+    review_digest: 5c988899450474b0
   - id: F4-p16
-    fingerprint: bd8e990d0b0c8618
+    fingerprint: bfdb7af3922c217f
     kind: code
     packages: [numpy]
     slots:
@@ -1952,16 +2045,15 @@ units:
     answers:
     - {what: Gc, place: part, observe: Gc, under: substituted}
     - {what: Cc, place: part, observe: Cc, under: substituted}
-    - {what: suspect_pairs, place: checklist}
+    - {what: suspect_pairs, place: checklist, presence: {name: suspect_pairs, kind: list}}
     - {what: (c) the effective number of independent channels, place: checklist}
     - {what: (c) the wiring fault that each suspect pair suggests, place: checklist}
     - {what: (c) why high cosine rather than high covariance is the right detector, place: checklist}
-    - {what: '`Gc` keeps the p07 bans and has no transpose-style call (they cover part (a) only, so they have no
-        scope to scan)', place: checklist}
-    reviewed: bd8e990d0b0c8618
-    review_digest: 51dbaaf8da6cf329
+    - {what: '`Gc` keeps the p07 bans and has no transpose-style call (they cover part (a) only)', place: checklist}
+    reviewed: bfdb7af3922c217f
+    review_digest: 7eb0ee6e2f548479
   - id: F4-p17
-    fingerprint: 380d1ed2ad171b57
+    fingerprint: b17a268a79d7482b
     kind: code
     packages: [numpy]
     slots:
@@ -1975,19 +2067,24 @@ units:
     form: program
     single_set: The statement gives the action of the map in its text.
     answers:
-    - {what: S, place: part, observe: 'S.shape == (4, 4) and all(abs(S @ x - np.array([x[0] - x[2], 2*x[0] - 2*x[2]
-        + x[1], x[1], x[0] + x[0] + x[0] - x[2] - x[2] - x[2]])).max() < 1e-9 for x in np.eye(4))', under: printed,
+    - {what: S, place: part, observe: 'np.shape(S) == (4, 4) and all(abs(np.dot(S, x) - np.array([x[0] - x[2], 2*x[0]
+        - 2*x[2] + x[1], x[1], x[0] + x[0] + x[0] - x[2] - x[2] - x[2]])).max() < 1e-9 for x in np.tri(4))', under: printed,
       predicate: true}
-    - {what: I_min, place: checklist}
+    - {what: I_min, place: checklist, presence: {name: I_min, kind: number}}
     - {what: (b) the reasoning on the independent directions of the columns, place: checklist}
-    - {what: '`us` and `vs`', place: part, observe: 'len(us) == len(vs) == I_min and abs(np.tensordot(us, vs, (0,
-        0)) - S).max() < 1e-9', under: printed, predicate: true, invariant: true}
+    - {what: '`us` and `vs`', place: part, observe: 'len(us) == len(vs) and all(np.linalg.det(np.inner(rows, rows))
+        > 3e-14 * np.prod(np.sum(np.square(rows), axis=1)) for rows in (us, vs)) and min(np.sum(np.square(us), axis=1)
+        * np.sum(np.square(vs), axis=1)) > 1e-12 and all(abs(sum(np.multiply(left, np.dot(right, x)) for left, right
+        in zip(us, vs)) - np.dot(S, x)).max() < 1e-9 for x in np.tri(4))', under: printed, predicate: true, invariant: true,
+      property: 'The part states what the statement asks: the outer products add up to `S`, and no row of either
+        array is a combination of the others, so none is wasted, nor is any outer product mere rounding error. It
+        does not say how many there are.'}
     - {what: decomp_gap, place: part, observe: 0 <= decomp_gap < 1e-9, under: printed, predicate: true, scalar: true}
     - {what: (d) why fewer outer products cannot work, place: checklist}
     - {what: '`decomp_gap` is computed from `us`, `vs` and `S` by broadcasting only, not typed in', place: checklist}
     - {what: (b) uses no `np.linalg` call (the ban covers that part only), place: checklist}
-    reviewed: 380d1ed2ad171b57
-    review_digest: 3bcfb3cff8fee18c
+    reviewed: b17a268a79d7482b
+    review_digest: d3f5edb8d3650ae3
   - id: F4-p18
     fingerprint: ea1a729d640e0ebc
     kind: code
@@ -2004,19 +2101,18 @@ units:
     - {what: (a) why the first probe set can never determine `Z`, place: checklist}
     - {what: (b) the check that the second probes are independent, place: checklist}
     - {what: (b) each standard basis vector as a combination of the probes, place: checklist}
-    - {what: Z, place: part, observe: 'Z.shape == (3, 3) and abs(Z @ (1, 1, 0) - (2, 0, 1)).max() < 1e-9 and abs(Z
-        @ (0, 1, 1) - (1, 1, 0)).max() < 1e-9 and abs(Z @ (1, 0, 1) - (3, 1, 1)).max() < 1e-9', under: printed,
-      predicate: true}
+    - {what: Z, place: part, observe: 'np.shape(Z) == (3, 3) and abs(np.dot(Z, (1, 1, 0)) - (2, 0, 1)).max() < 1e-9
+        and abs(np.dot(Z, (0, 1, 1)) - (1, 1, 0)).max() < 1e-9 and abs(np.dot(Z, (1, 0, 1)) - (3, 1, 1)).max() <
+        1e-9', under: printed, predicate: true}
     - {what: (c) whether the columns of `Z` are independent, place: checklist}
-    - {what: rank_Z, place: checklist}
+    - {what: rank_Z, place: checklist, presence: {name: rank_Z, kind: number}}
     - {what: '(c) whether $Z$ is invertible, from the rank alone', place: checklist}
     - {what: recon_gap, place: part, observe: 0 <= recon_gap < 1e-9, under: printed, predicate: true, scalar: true}
     - {what: '`recon_gap` is computed from `Z`, the probes and the outputs by broadcasting only, with no `@`, and
         is not typed in', place: checklist}
-    forbid:
-    - {banned: [np.linalg.solve], scope: editor}
+    - {what: (b) uses no `np.linalg.solve` (the ban covers that part only), place: checklist}
     reviewed: ea1a729d640e0ebc
-    review_digest: 8272fe15ca0d03fe
+    review_digest: ac1f177d69f07bc3
   - id: F4-p19
     fingerprint: 9ae3dd0b96fc0cfd
     kind: code
@@ -2035,8 +2131,9 @@ units:
     - {what: r_c, place: part, observe: r_c, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: r_d, place: part, observe: r_d, under: printed, enumerable: true, scalar: true, strict: integer}
     - {what: why three 2-D vectors can never be independent, place: checklist}
+    - {what: the four ranks are read by inspection, place: checklist}
     reviewed: 9ae3dd0b96fc0cfd
-    review_digest: 28db2ee52451eae8
+    review_digest: ab7a757234c414a9
   - id: F4-p20
     fingerprint: 10cedfe49e77047b
     kind: code
@@ -2055,8 +2152,9 @@ units:
     - {what: inv_c, place: part, observe: inv_c, under: printed, enumerable: true}
     - {what: inv_d, place: part, observe: inv_d, under: printed, enumerable: true}
     - {what: why the answer to 4 holds for every choice of the two factors, place: checklist}
+    - {what: the four answers come from rank reasoning, place: checklist}
     reviewed: 10cedfe49e77047b
-    review_digest: ad740658d2a00551
+    review_digest: c14367e9db0780a4
 - unit: F5-probability
   concepts:
   - concept: random-variables
@@ -2064,34 +2162,36 @@ units:
     cell: ab8cc1c3
     heading: 2. Random variables
     tryit: answer
-    task: Roll two dice and take the larger face minus the smaller one; list every value that this random variable
-      can take.
+    task: Roll two dice and take the larger face minus the smaller one; say how many values this random variable
+      can take, which value is the most likely, and how many of the 36 outcomes give it.
   - concept: expectation
     notebook: lessons/01-random-variables-and-expectation.ipynb
     cell: c429a173
     heading: 4. Expectation
     tryit: program
-    task: From a table of raffle prizes, a table of their probabilities and the price of a ticket, compute the expected
-      profit of the person who buys one.
+    task: From the prizes of a raffle, the number of tickets that win each one, the number of all tickets and the
+      price, compute the expected prize and the expected profit of the person who buys one ticket.
   - concept: variance
     notebook: lessons/02-variance-and-independence.ipynb
     cell: 1fea226c
     heading: '1. Measuring spread: variance'
     tryit: program
-    task: From the payout and probability tables of a game, return its standard deviation, in the same units as
-      the payouts.
+    task: From the payout and probability tables of a game, return its standard deviation and the probability that
+      the payout lies within one standard deviation of its expectation.
   - concept: independence
     notebook: lessons/02-variance-and-independence.ipynb
     cell: 3ba940bd
     heading: 4. Independence
     tryit: program
-    task: Given the joint probability table of two random variables, return whether they are independent.
+    task: Given the joint probability table of two random variables, return the table that they would have if they
+      were independent, and whether they are.
   - concept: variance-of-sums
     notebook: lessons/02-variance-and-independence.ipynb
     cell: 05cce1dd
     heading: 6. Variance of a sum
     tryit: program
-    task: Two independent delays have known standard deviations; return the standard deviation of the total delay.
+    task: From the standard deviations of two kinds of waits, return that of a delay with two separate waits of
+      one kind, and that of a delay in which one such wait counts double.
   - concept: gaussian-distribution
     notebook: lessons/03-gaussian-simulation-covariance.ipynb
     cell: f0ef5646
@@ -2104,36 +2204,37 @@ units:
     cell: 2e809e42
     heading: '5. Monte Carlo: simulation as a measuring instrument'
     tryit: program
-    task: Estimate with one seeded, loop-free simulation the probability that the highest of three dice shows more
-      than the other two added together.
+    task: From given dice rolls of several equal studies, make the most reliable estimate of the probability that
+      the highest of three dice beats the other two together, and find how far the worst study misses it with all
+      its rolls and with only its first few.
   - concept: covariance
     notebook: lessons/03-gaussian-simulation-covariance.ipynb
     cell: d7390b7c
     heading: 6. Covariance
     tryit: program
-    task: Given paired samples, return how far the variance of their sum lies above the two variances added together,
-      without computing any variance.
+    task: Given paired samples, return how far the variance of their sum, and that of their difference, lies above
+      the two variances added together, without computing any variance.
   - concept: conditional-probability
     notebook: lessons/04-conditional-probability-and-bayes.ipynb
     cell: 04-conditional-probability-and-bayes-c3
     heading: 2. Conditioning changes the denominator
     tryit: program
-    task: From a table of counts with one row per kind of weather and one column per bus result, return the probability
-      of each bus result given each kind of weather.
+    task: From a square table of counts with one row per kind of weather and one column per bus result, return the
+      probability of each result given each weather, and the weather in which the bus is most likely late.
   - concept: bayes-rule
     notebook: lessons/04-conditional-probability-and-bayes.ipynb
     cell: 04-conditional-probability-and-bayes-c6
     heading: 5. Bayes reverses the direction
     tryit: program
-    task: Several machines make known shares of all parts and have known fault rates; return the probability of
-      each machine given that a part is faulty.
+    task: Several machines make known shares of all parts and have known fault rates; return the probability that
+      a part is faulty, and the probability of each machine given that a part is faulty.
   - concept: hoeffding-inequality
     notebook: lessons/05-hoeffding-inequality.ipynb
     cell: 05-hoeffding-inequality-c6
     heading: 3. One-sided Hoeffding
     tryit: program
-    task: From arrays of lower and upper limits of independent scores and a margin, return the bound on the probability
-      that their mean exceeds its expectation by at least the margin.
+    task: Scores lie between two known limits; for a list of panel sizes, bound the probability that the mean score
+      is too high by a margin, and pick the smallest size whose bound is under a given risk.
   items:
   - id: F5-p01
     fingerprint: 7d948ebfc355a61c
@@ -2177,21 +2278,27 @@ units:
     form: expression
     sets: 3
     answers:
-    - {what: 'simulate_sums: shape and range', place: part, observe: '(lambda s: s.shape == (trials,) and s.min()
-        == 2 and s.max() == 12)(simulate_sums(trials, start))', under: substituted, predicate: true, invariant: true}
-    - {what: 'simulate_sums: how often each sum occurs', place: part, observe: 'abs(np.bincount(simulate_sums(trials,
-        start), minlength=13)[2:] / trials - (6 - abs(np.arange(-5, 6))) / 36).max() < 0.02', under: substituted,
-      predicate: true, invariant: true}
+    - {what: 'simulate_sums: shape and range', place: part, observe: '(lambda s: np.shape(s) == (trials,) and np.min(s)
+        == 2 and np.max(s) == 12)(simulate_sums(trials, start))', under: substituted, predicate: true, invariant: true,
+      survives: {simulate_sums.reversed: 'The order of the rolls is free, so the part does not look at it.'}}
+    - {what: 'simulate_sums: how often each sum occurs', place: part, observe: 'abs(np.bincount(np.asarray(simulate_sums(trials,
+        start), np.intp), minlength=13)[2:] / trials - (6 - abs(np.arange(-5, 6))) / 36).max() < 0.02', under: substituted,
+      predicate: true, invariant: true, survives: {simulate_sums.reversed: 'The order of the rolls is free, so the
+          part does not look at it.'}}
     - {what: 'simulate_sums: the seed inside the function decides the rolls', place: part, observe: 'np.array_equal(simulate_sums(trials,
         start), simulate_sums(trials, start)) and not np.array_equal(simulate_sums(trials, start), simulate_sums(trials,
-        start + 1))', under: substituted, predicate: true, invariant: true}
-    - {what: frac_seven, place: part, observe: 'abs(frac_seven - (simulate_sums(100_000, 20260804) == 7).mean())
-        < 1e-12 and abs(frac_seven - 1 / 6) < 0.006', under: printed, predicate: true, invariant: true, scalar: true}
-    - {what: only `rng.integers` is used for randomness, place: checklist}
+        start + 1))', under: substituted, predicate: true, invariant: true, survives: {simulate_sums.reversed: 'The
+          order of the rolls is free, so the part does not look at it.', simulate_sums.shifted: Every sum is one
+          too large. The parts on the range and on how often each sum occurs reject it.}}
+    - {what: frac_seven, place: part, observe: 'abs(frac_seven - np.equal(simulate_sums(100_000, 20260804), 7).mean())
+        < 1e-12 and abs(frac_seven - 1 / 6) < 0.006', under: printed, predicate: true, invariant: true, scalar: true,
+      survives: {simulate_sums.reversed: 'The order of the rolls is free, so the part does not look at it.'}}
+    - {what: 'the sums come from simulated rolls of two dice, one for each of `n_trials`, and only `rng.integers`
+        is used for randomness', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 934f945309d2a660
-    review_digest: 59666eab03f4b121
+    review_digest: 14b56315882f7ec9
   - id: F5-p06
     fingerprint: ae92943fbb135ca6
     kind: code
@@ -2212,16 +2319,19 @@ units:
         4) < 0.15', under: substituted, predicate: true, invariant: true, scalar: true}
     - {what: 'estimate_mean: the seed decides the estimate', place: part, observe: 'estimate_mean(spins, start)
         == estimate_mean(spins, start) != estimate_mean(spins, start + 1)', under: substituted, predicate: true,
-      invariant: true}
+      invariant: true, survives: {estimate_mean.shifted: The part only tests the seed. The part on closeness to
+          the expectation rejects it.}}
     - {what: est, place: part, observe: 'abs(est - estimate_mean(200_000, 20260804)) < 1e-12 and abs(est - 4) <
         0.05', under: printed, predicate: true, invariant: true, scalar: true}
     - {what: gap, place: part, observe: abs(gap - abs(est - exact_mean)) < 1e-12, under: printed, predicate: true,
       invariant: true, scalar: true}
+    - {what: '`exact_mean` is worked out from the definition', place: checklist}
+    - {what: 'the payouts come from sampled sector indices, one for each of `n_spins` spins', place: checklist}
     forbid:
     - {banned: [rng.choice], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [estimate_mean]}}
     reviewed: ae92943fbb135ca6
-    review_digest: 62daa988cc78a608
+    review_digest: 267d8171125bf229
   - id: F5-p07
     fingerprint: 5a655bff524b4d2d
     kind: code
@@ -2236,12 +2346,13 @@ units:
     answers:
     - {what: my_variance, place: part, observe: 'my_variance(outcomes, chances)', under: substituted, scalar: true}
     - {what: v, place: part, observe: v, under: printed, scalar: true}
+    - {what: '`my_variance` uses elementwise multiplication and `.sum()` only', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     - {banned: [np.var, np.average, np.mean], scope: {functions: [my_variance]}}
     note: The chances of each argument set sum to one.
     reviewed: 5a655bff524b4d2d
-    review_digest: 31d152cff1c90a34
+    review_digest: 5a96ce8c9baa3503
   - id: F5-p08
     fingerprint: d5cfeea4656585f7
     kind: code
@@ -2257,23 +2368,41 @@ units:
     form: program
     single_set: The statement fixes the generator, the seed, both draws and their size.
     answers:
-    - {what: x, place: part, observe: 'x.shape == (500_000,) and x.min() == 1 and x.max() == 6 and abs(np.bincount(x)[1:]
-        / x.size - 1 / 6).max() < 0.01', under: printed, predicate: true, invariant: true}
-    - {what: y, place: part, observe: 'y.shape == (500_000,) and max(abs((y == k).mean() - 1 / 3) for k in (5, 2,
-        0)) < 0.01', under: printed, predicate: true, invariant: true}
-    - {what: var_x, place: part, observe: abs(var_x - ((x - x.mean())**2).mean()) < 1e-3, under: printed, predicate: true,
-      scalar: true}
-    - {what: var_y, place: part, observe: abs(var_y - ((y - y.mean())**2).mean()) < 1e-3, under: printed, predicate: true,
-      scalar: true}
-    - {what: var_sum, place: part, observe: abs(var_sum - ((x + y - x.mean() - y.mean())**2).mean()) < 1e-3, under: printed,
-      predicate: true, scalar: true}
+    - {what: x, place: part, observe: 'np.shape(x) == (500_000,) and np.array_equal(np.unique(x), np.arange(6) +
+        1) and np.ptp([np.equal(x, k).mean() for k in np.arange(6) + 1]) < 0.01', under: printed, predicate: true,
+      invariant: true, property: 'The part tests only what the statement says of the draw: its shape, its values
+        and that they are equally likely. Half a million random draws cannot be guessed, and any fair sample passes.',
+      survives: {x.reversed: The order of these draws is free.}}
+    - {what: y, place: part, observe: 'np.shape(y) == (500_000,) and set(np.unique(y).tolist()) == {0, 2, 5} and
+        np.ptp([np.equal(y, k).mean() for k in {0, 2, 5}]) < 0.01', under: printed, predicate: true, invariant: true,
+      property: 'The part tests only what the statement says of the draw: its shape, its values and that they are
+        equally likely. Half a million random draws cannot be guessed, and any fair sample passes.', survives: {
+        y.reversed: The order of these draws is free.}}
+    - {what: var_x, place: part, observe: 'abs(var_x - (np.subtract(x, np.mean(x))**2).mean()) < 1e-3', under: printed,
+      predicate: true, scalar: true, property: 'The statement itself names the ready-made call and the three arrays,
+        so the part shows nothing new. The part ties the variance to the student''s own 500,000 draws by its definition.
+        It gives no draw away, and a wrong sample has a variance that passes too.', survives: {x.reversed: The order
+          of these draws is free., x.shifted: The part on `x` rejects it.}}
+    - {what: var_y, place: part, observe: 'abs(var_y - (np.subtract(y, np.mean(y))**2).mean()) < 1e-3', under: printed,
+      predicate: true, scalar: true, property: 'The statement itself names the ready-made call and the three arrays,
+        so the part shows nothing new. The part ties the variance to the student''s own 500,000 draws by its definition.
+        It gives no draw away, and a wrong sample has a variance that passes too.', survives: {y.reversed: The order
+          of these draws is free., y.shifted: The part on `y` rejects it.}}
+    - {what: var_sum, place: part, observe: 'abs(var_sum - ((np.subtract(x, np.mean(x)) + np.subtract(y, np.mean(y)))**2).mean())
+        < 1e-3', under: printed, predicate: true, scalar: true, property: 'The statement itself names the ready-made
+        call and the three arrays, so the part shows nothing new. The part ties the variance to the student''s own
+        500,000 draws by its definition. It gives no draw away, and a wrong sample has a variance that passes too.',
+      survives: {x.reversed: The order of these draws is free., x.shifted: The part on `x` rejects it., y.reversed: The
+          order of these draws is free., y.shifted: The part on `y` rejects it.}}
     - {what: additivity_gap, place: part, observe: abs(additivity_gap - abs(var_sum - (var_x + var_y))) < 1e-9 and
         additivity_gap < 0.05, under: printed, predicate: true, scalar: true}
     - {what: 'one sentence on why the gap should be small, naming the property of `x` and `y`', place: checklist}
+    - {what: '`x` and `y` are separate draws; neither is worked out from the other', place: checklist}
+    - {what: '`y` is looked up with random indices', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, rng.choice], scope: editor}
     reviewed: d5cfeea4656585f7
-    review_digest: 44f09c69a4ecd9d9
+    review_digest: b9a5a8220cc9290f
   - id: F5-p09
     fingerprint: 152dc719df27f488
     kind: code
@@ -2289,17 +2418,23 @@ units:
     form: program
     single_set: The statement fixes the generator, the seed, the coin flips and their number.
     answers:
-    - {what: sums, place: part, observe: 'sums.shape == (100_000,) and sums.min() >= 0 and sums.max() <= 40 and
-        abs(2 * sums.mean() - 40) < 0.2 and abs(4 * sums.var() - 40) < 1', under: printed, predicate: true, invariant: true}
-    - {what: z, place: part, observe: abs(z * sums.std() + sums.mean() - sums).max() < 1e-6, under: printed, predicate: true,
-      invariant: true}
-    - {what: inside_1sd, place: checklist}
-    - {what: inside_2sd, place: checklist}
+    - {what: sums, place: part, observe: 'np.shape(sums) == (100_000,) and np.min(sums) >= 0 and np.max(sums) <=
+        40 and abs(2 * np.mean(sums) - 40) < 0.2 and abs(4 * np.var(sums) - 40) < 1', under: printed, predicate: true,
+      invariant: true, property: 'The part tests the shape, the range, the center and the spread that 40 fair flips
+        must have. The 100,000 sums cannot be guessed, and any fair sample passes.', survives: {sums.reversed: The
+          order of these draws is free.}}
+    - {what: the flips are drawn with `rng.integers` and summed for each row, place: checklist}
+    - {what: z, place: part, observe: 'abs(np.multiply(z, np.std(sums)) + np.mean(sums) - sums).max() < 1e-6', under: printed,
+      predicate: true, invariant: true, property: 'The statement prints the formula that ties `z` to `sums`, and
+        the 100,000 sums are the student''s own.', survives: {sums.ones: The part on `sums` rejects it., sums.shifted: The
+          part on `sums` rejects it., sums.zeros: The part on `sums` rejects it.}}
+    - {what: inside_1sd, place: checklist, presence: {name: inside_1sd, kind: number}}
+    - {what: inside_2sd, place: checklist, presence: {name: inside_2sd, kind: number}}
     - {what: the 30-bin histogram of `z` with a title and axis labels, place: checklist}
     - {what: one sentence comparing both fractions with the Gaussian facts, place: checklist}
-    - {what: 'no loop to create `sums` (the ban covers one step only, so it has no scope to scan)', place: checklist}
+    - {what: no loop to create `sums` (the ban covers one step only), place: checklist}
     reviewed: 152dc719df27f488
-    review_digest: f7170af62fecf7a6
+    review_digest: 38c1044e197ab865
   - id: F5-p10
     fingerprint: afc2dcf918f0af30
     kind: code
@@ -2319,20 +2454,27 @@ units:
     answers:
     - {what: my_cov, place: part, observe: 'my_cov(first, second)', under: substituted, scalar: true}
     - {what: my_cov_shortcut, place: part, observe: 'my_cov_shortcut(first, second)', under: substituted, scalar: true}
-    - {what: u, place: part, observe: 'u[::2500]', under: printed}
-    - {what: w, place: part, observe: 'w[::2500]', under: printed}
-    - {what: q, place: part, observe: 'q[::2500]', under: printed}
-    - {what: cov_uw, place: part, observe: 'abs(cov_uw - my_cov(u, w)) < 1e-9', under: printed, predicate: true,
-      scalar: true}
-    - {what: cov_uq, place: part, observe: 'abs(cov_uq - my_cov(u, q)) < 1e-9', under: printed, predicate: true,
-      scalar: true}
-    - {what: shortcut_gap, place: part, observe: 'shortcut_gap == abs(my_cov(u, w) - my_cov_shortcut(u, w)) and
-        shortcut_gap < 1e-9', under: printed, predicate: true, scalar: true}
+    - {what: 'u, all 100,000 draws (mixed together)', place: part, observe: 'np.dot(np.reshape(u, (50, 2000)), np.random.default_rng(5).normal(size=2000))',
+      under: printed}
+    - {what: 'w, all 100,000 draws (mixed together)', place: part, observe: 'np.dot(np.reshape(w, (50, 2000)), np.random.default_rng(5).normal(size=2000))',
+      under: printed}
+    - {what: 'q, all 100,000 draws (mixed together)', place: part, observe: 'np.dot(np.reshape(q, (50, 2000)), np.random.default_rng(5).normal(size=2000))',
+      under: printed}
+    - {what: cov_uw, place: part, observe: 'abs(cov_uw - my_cov(np.asarray(u), np.asarray(w))) < 1e-9', under: printed,
+      predicate: true, scalar: true, survives: {u.shifted: The part on `u` rejects it., w.shifted: The part on `w`
+          rejects it.}}
+    - {what: cov_uq, place: part, observe: 'abs(cov_uq - my_cov(np.asarray(u), np.asarray(q))) < 1e-9', under: printed,
+      predicate: true, scalar: true, survives: {q.shifted: The part on `q` rejects it., u.shifted: The part on `u`
+          rejects it.}}
+    - {what: shortcut_gap, place: part, observe: 0 <= shortcut_gap < 1e-9, under: printed, predicate: true, scalar: true,
+      survives: {shortcut_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
+    - {what: '`shortcut_gap` is computed from the two functions, not typed in', place: checklist}
     - {what: one sentence on the sign and size of both covariances and why, place: checklist}
+    - {what: '`my_cov` uses the definition, and `my_cov_shortcut` the shortcut form with its own formula', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.cov, np.corrcoef], scope: {functions: [my_cov, my_cov_shortcut]}}
     reviewed: afc2dcf918f0af30
-    review_digest: dbf5747a4407fde9
+    review_digest: a58e727d3f732235
   - id: F5-p11
     fingerprint: 19498ebb3432dca5
     kind: proof
@@ -2353,7 +2495,7 @@ units:
     inputs: {values: given, probs: given}
     names: [lhs, rhs]
   - id: F5-p13
-    fingerprint: 4ec3e7b0bc3c28e4
+    fingerprint: a074f60c9dd0df6e
     kind: code
     packages: [numpy]
     slots:
@@ -2369,26 +2511,31 @@ units:
     - {cell: 1, style: ellipsis, name: mu_gap}
     - {cell: 1, style: ellipsis, name: var_gap}
     inputs: {values: given, probs: given, SEED: later}
-    names: [mu, var_p, mu_T, var_T, sim_mu_T, sim_var_T, mu_gap, var_gap]
+    names: [mu, var_p, mu_T, var_T, rng, sim_mu_T, sim_var_T, mu_gap, var_gap]
     form: program
-    single_set: The statement gives the values, the probabilities and the number of minutes in its text.
     answers:
-    - {what: mu, place: part, observe: abs(((values - mu) * probs).sum()) < 1e-9, under: printed, predicate: true,
-      scalar: true}
-    - {what: var_p, place: checklist}
-    - {what: mu_T, place: checklist}
-    - {what: var_T, place: checklist}
-    - {what: sim_mu_T, place: checklist}
-    - {what: sim_var_T, place: checklist}
+    - {what: mu, place: part, observe: mu, under: substituted, scalar: true}
+    - {what: var_p, place: part, observe: var_p, under: substituted, scalar: true}
+    - {what: mu_T, place: part, observe: mu_T, under: substituted, scalar: true}
+    - {what: var_T, place: part, observe: var_T, under: substituted, scalar: true}
+    - {what: sim_mu_T, place: checklist, presence: {name: sim_mu_T, kind: number}}
+    - {what: sim_var_T, place: checklist, presence: {name: sim_var_T, kind: number}}
     - {what: mu_gap, place: part, observe: abs(mu_gap - abs(mu_T - sim_mu_T)) < 1e-9, under: printed, predicate: true,
       scalar: true}
     - {what: var_gap, place: part, observe: abs(var_gap - abs(var_T - sim_var_T)) < 1e-9, under: printed, predicate: true,
       scalar: true}
     - {what: (d) one sentence on whether (c) confirms (b), place: checklist}
-    - {what: 'no `np.var` or `np.average` in (a) and no loop in (c) (each ban covers one part only, so it has no
-        scope to scan)', place: checklist}
-    reviewed: 4ec3e7b0bc3c28e4
-    review_digest: c32c5480fee239ce
+    - {what: no `np.var` or `np.average` in (a) and no loop in (c) (each ban covers one part only), place: checklist}
+    - {what: '(a) and (b) use the tables and the two rules, and no simulation', place: checklist}
+    - {what: '(c) the parcels come from one `(50_000, 900)` array, looked up with `rng.integers` in a table that
+        matches `probs`', place: checklist}
+    vary: [values]
+    sets: 2
+    note: The statement asks for code that uses the names `values` and `probs`, and says that only `values` changes.
+      The probabilities, the minutes and the simulations stay. No substituted answer of parts (a) and (b) is a whole
+      number.
+    reviewed: a074f60c9dd0df6e
+    review_digest: 35710cb795ec928d
   - id: F5-p14
     fingerprint: b1086cb9f0375de8
     kind: code
@@ -2414,10 +2561,9 @@ units:
     - {what: frac_inside, place: self}
     - {what: (c) whether the Gaussian approximation held, place: self}
     - {what: (c) why a sum of many independent pieces should look Gaussian, place: self}
-    - {what: 'no `np.var` in (a) and no loop in (c) (each ban covers one part only, so it has no scope to scan)',
-      place: self}
+    - {what: no `np.var` in (a) and no loop in (c) (each ban covers one part only), place: self}
     reviewed: b1086cb9f0375de8
-    review_digest: dedc2e42566bcd7c
+    review_digest: 7f2f576da8fe7ef4
   - id: F5-p15
     fingerprint: c99b627d416304cf
     kind: code
@@ -2436,11 +2582,11 @@ units:
     - {what: '`sd_avg` and `sim_sd`, which must agree', place: self}
     - {what: (c) how much the spread actually shrinks, place: self}
     - {what: (c) what it would take to shrink it fourfold, place: self}
-    - {what: 'no loop in (b) (the ban covers one part only, so it has no scope to scan)', place: self}
+    - {what: no loop in (b) (the ban covers one part only), place: self}
     - {what: '`sd_avg` is worked out from the rules, and `sim_sd` is measured on the seeded simulated averages',
       place: self}
     reviewed: c99b627d416304cf
-    review_digest: 1aed18e20841fc35
+    review_digest: 77e9c640c60ba827
   - id: F5-p16
     fingerprint: e77fdbeb8e259861
     kind: code
@@ -2454,22 +2600,31 @@ units:
     form: program
     single_set: The statement prints the data cell and asks for exactly that data.
     answers:
-    - {what: temp, place: part, observe: 'temp[::50]', under: printed}
-    - {what: drinks, place: part, observe: 'drinks[::50]', under: printed}
-    - {what: pastries, place: part, observe: 'pastries[::50]', under: printed}
-    - {what: my_cov on ten stretches of the data, place: part, observe: 'np.array([my_cov(temp[k:k + 50], pastries[k:k
-        + 50]) for k in range(0, 500, 50)])', under: printed}
-    - {what: cov_dt, place: part, observe: 'abs(cov_dt - my_cov(temp, drinks)) < 1e-6', under: printed, predicate: true,
-      scalar: true}
-    - {what: cov_pt, place: part, observe: 'abs(cov_pt - my_cov(temp, pastries)) < 1e-6', under: printed, predicate: true,
-      scalar: true}
+    - {what: 'temp, all 2,000 hours (mixed together)', place: part, observe: 'np.dot(np.reshape(temp, (50, 40)),
+        np.random.default_rng(5).normal(size=40))', under: printed}
+    - {what: 'drinks, all 2,000 hours (mixed together)', place: part, observe: 'np.dot(np.reshape(drinks, (50, 40)),
+        np.random.default_rng(5).normal(size=40))', under: printed}
+    - {what: 'pastries, all 2,000 hours (mixed together)', place: part, observe: 'np.dot(np.reshape(pastries, (50,
+        40)), np.random.default_rng(5).normal(size=40))', under: printed}
+    - {what: my_cov on ten stretches of the data, place: part, observe: 'np.array([my_cov(np.asarray(temp)[k:k +
+        50], np.asarray(pastries)[k:k + 50]) for k in range(0, 500, 50)])', under: printed, survives: {pastries.shifted: The
+          part on `pastries` rejects it., temp.shifted: The part on `temp` rejects it.}}
+    - {what: cov_dt, place: part, observe: 'abs(cov_dt - my_cov(np.asarray(temp), np.asarray(drinks))) < 1e-6',
+      under: printed, predicate: true, scalar: true, survives: {drinks.shifted: The part on `drinks` rejects it.,
+        temp.shifted: The part on `temp` rejects it.}, property: 'The statement asks for exactly this call of the
+        student''s own `my_cov` on this pair, so the part shows nothing new.'}
+    - {what: cov_pt, place: part, observe: 'abs(cov_pt - my_cov(np.asarray(temp), np.asarray(pastries))) < 1e-6',
+      under: printed, predicate: true, scalar: true, survives: {pastries.shifted: The part on `pastries` rejects
+          it., temp.shifted: The part on `temp` rejects it.}, property: 'The statement asks for exactly this call
+        of the student''s own `my_cov` on this pair, so the part shows nothing new.'}
     - {what: (b) which pair behaves as independent and which not, place: checklist}
     - {what: (b) what the sign says about hot-drink sales, place: checklist}
     - {what: (b) one caution about magnitudes across variables with different units, place: checklist}
+    - {what: '`my_cov` is written from the definition', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.cov], scope: {functions: [my_cov]}}
     reviewed: e77fdbeb8e259861
-    review_digest: feeb3c9c4337a8af
+    review_digest: 2088b70c9475a11a
   - id: F5-p17
     fingerprint: 59b0dc6c04760138
     kind: code
@@ -2492,12 +2647,12 @@ units:
     - {what: (d) both variances computed by hand, place: self}
     - {what: '`var_equal` and `sim_var_equal`, which must agree', place: self}
     - {what: '`var_skewed` and `sim_var_skewed`, which must agree', place: self}
-    - {what: 'no loop in the simulation (the ban covers one step only, so it has no scope to scan)', place: self}
+    - {what: no loop in the simulation (the ban covers one step only), place: self}
     - {what: '`sim_var_equal` and `sim_var_skewed` are measured on the seeded draws, not typed in', place: self}
     reviewed: 59b0dc6c04760138
-    review_digest: 0cc1c279a19a34e5
+    review_digest: 9e1b6543c44d2202
   - id: F5-p18
-    fingerprint: 26787b870b8e38e7
+    fingerprint: 22e0e8cef6f3f93f
     kind: code
     packages: [numpy]
     slots:
@@ -2510,27 +2665,34 @@ units:
     inputs: {rng: given}
     names: [a, b, cov_ab, b_shuffled, permutation, cov_ab_shuffled, cov_same_perm, var_b, var_b_shuffled]
     form: program
-    single_set: The statement prints the draws of `a` and `b` with their seed.
     answers:
-    - {what: a, place: part, observe: 'a[::1250]', under: printed}
-    - {what: b, place: part, observe: 'b[::1250]', under: printed}
-    - {what: cov_ab, place: part, observe: 'abs(cov_ab - np.cov(a, b)[0, 1]) < 0.01', under: printed, predicate: true,
-      scalar: true}
-    - {what: b_shuffled, place: part, observe: 'np.array_equal(np.sort(b_shuffled), np.sort(b)) and not np.array_equal(b_shuffled,
-        b)', under: printed, predicate: true, invariant: true}
-    - {what: cov_ab_shuffled, place: part, observe: 'abs(cov_ab_shuffled - np.cov(a, b_shuffled)[0, 1]) < 0.01',
-      under: printed, predicate: true, scalar: true}
-    - {what: var_b, place: part, observe: abs(var_b - b.var()) < 0.01, under: printed, predicate: true, scalar: true}
-    - {what: var_b_shuffled, place: part, observe: abs(var_b_shuffled - b_shuffled.var()) < 0.01, under: printed,
-      predicate: true, scalar: true}
+    - {what: 'a, all 50,000 draws (mixed together)', place: part, observe: 'np.dot(np.reshape(a, (50, 1000)), np.random.default_rng(11).normal(size=1000))',
+      under: substituted}
+    - {what: 'b, all 50,000 draws (mixed together)', place: part, observe: 'np.dot(np.reshape(b, (50, 1000)), np.random.default_rng(11).normal(size=1000))',
+      under: substituted}
+    - {what: cov_ab, place: part, observe: cov_ab, under: substituted, scalar: true}
+    - {what: b_shuffled, place: part, observe: 'np.array_equal(np.sort(b_shuffled), np.sort(b)) and abs(np.corrcoef([b_shuffled,
+        b, b[::-1], np.roll(b, 1), np.arange(50_000)])[0, 1:]).max() < 0.03', under: substituted, predicate: true,
+      invariant: true, survives: {b.reversed: The part on `b` rejects it., b_shuffled.reversed: The order of these
+          draws is free.}}
+    - {what: '`b_shuffled` is made with `rng.permutation`', place: checklist}
+    - {what: 'cov_ab_shuffled, close to zero', place: part, observe: abs(cov_ab_shuffled) < 1, under: substituted,
+      predicate: true, scalar: true, survives: {cov_ab_shuffled.zeros: 'The part only bounds the size, and the statement
+          says that it collapses toward zero.'}}
+    - {what: '`cov_ab_shuffled` is computed from `a` and `b_shuffled`', place: checklist}
+    - {what: var_b, place: part, observe: var_b, under: substituted, scalar: true}
+    - {what: var_b_shuffled, place: part, observe: var_b_shuffled, under: substituted, scalar: true}
     - {what: (d) why (b) collapses while (c) shows identical variances, place: checklist}
     - {what: '(d) the general principle: what covariance measures that variance cannot', place: checklist}
     - {what: (d) the prediction made without running, place: checklist}
-    - {what: cov_same_perm, place: checklist}
-    - {what: 'a definition-based covariance, with no `np.cov` and no loop (the ban covers (a) only, so it has no
-        scope to scan)', place: checklist}
-    reviewed: 26787b870b8e38e7
-    review_digest: 90d33256cff3cdab
+    - {what: cov_same_perm, place: checklist, presence: {name: cov_same_perm, kind: number}}
+    - {what: 'a definition-based covariance, with no `np.cov` and no loop (the ban covers (a) only)', place: checklist}
+    reviewed: 22e0e8cef6f3f93f
+    review_digest: b20d4ec088631c29
+    vary: [rng]
+    sets: 4
+    note: The statement asks for code that draws from the given `rng`, so a case may give it another seed. It fixes
+      the order of the draws of `a` and `b`; the shuffle comes after them and is free.
   - id: F5-p19
     fingerprint: 6ec8779a398f2ba1
     kind: proof
@@ -2565,7 +2727,7 @@ units:
     reviewed: 0f1fc83dfa6c91ea
     review_digest: 53636228c9b847ee
   - id: F5-p21
-    fingerprint: 62a1a37fe3d51751
+    fingerprint: 851e64b8ae38f862
     kind: code
     packages: [numpy]
     slots:
@@ -2576,40 +2738,51 @@ units:
     derived: [bayes_p_rain_given_alert]
     names: [empirical_p_rain_given_alert]
     functions: [conditional_rate, bayes_binary]
-    form: expression
-    note: '`prior` lies strictly between zero and one, and the valid masks have a positive conditioning count. The
-      two masks have different counts, so a reversed direction gives another value.'
-    sets: 3
+    form: program
+    note: The arrays are names in the given cell, so a case may replace them. Every substituted pair keeps twelve
+      days, as the given checks need, with some rain and some alerts. The three rates are numbers in the text, so
+      `bayes_p_rain_given_alert` is ticked, and `bayes_binary` is scored on other rates.
+    sets: 4
     answers:
-    - {what: conditional_rate, place: part, observe: 'conditional_rate(late, wet)', under: substituted, scalar: true}
-    - {what: 'conditional_rate: inputs that are not Boolean are coerced', place: part, observe: 'conditional_rate([3,
-        0, 0, 7], counts)', under: substituted, scalar: true}
-    - {what: 'conditional_rate: masks of different lengths', place: part, observe: 'conditional_rate(late[1:], wet)',
-      under: substituted, raises: ValueError}
-    - {what: 'conditional_rate: masks that are not one-dimensional', place: part, observe: 'conditional_rate(late[None],
-        wet[None])', under: substituted, raises: ValueError}
-    - {what: 'conditional_rate: zero conditioning count', place: part, observe: 'conditional_rate(late, wet & ~wet)',
-      under: substituted, raises: ValueError}
-    - {what: bayes_binary, place: part, observe: 'bayes_binary(hit, prior, false_alarm)', under: substituted, scalar: true}
-    - {what: 'bayes_binary: a rate above one', place: part, observe: 'bayes_binary(hit, prior, false_alarm + 1)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: a rate below zero', place: part, observe: 'bayes_binary(hit - 1, prior, false_alarm)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: a prior above one', place: part, observe: 'bayes_binary(hit, prior + 1, false_alarm)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: a prior below zero', place: part, observe: 'bayes_binary(hit, prior - 1, false_alarm)',
-      under: substituted, raises: ValueError}
-    - {what: 'bayes_binary: evidence that has probability zero', place: part, observe: 'bayes_binary(0, prior, 0)',
-      under: substituted, raises: ValueError}
-    - {what: empirical_p_rain_given_alert, place: part, observe: 'abs(empirical_p_rain_given_alert + conditional_rate(~rain,
-        alert) - 1) < 1e-12', under: printed, predicate: true, scalar: true}
-    - {what: bayes_p_rain_given_alert, place: part, observe: 'abs(bayes_p_rain_given_alert - bayes_binary(0.80,
-        0.25, 0.10)) < 1e-12', under: printed, predicate: true, scalar: true}
+    - {what: conditional_rate, place: part, observe: 'conditional_rate(alert[::-1], rain)', under: substituted,
+      scalar: true}
+    - {what: 'conditional_rate: inputs that are not Boolean are coerced', place: part, observe: 'conditional_rate((-7
+        * rain[::-1]).tolist(), np.where(alert, -0.5, 0))', under: substituted, scalar: true}
+    - {what: 'conditional_rate: masks of different lengths', place: part, observe: 'conditional_rate(rain[1:], alert)',
+      under: printed, raises: ValueError}
+    - {what: 'conditional_rate: masks that are not one-dimensional', place: part, observe: 'conditional_rate(rain[None],
+        alert[None])', under: printed, raises: ValueError}
+    - {what: 'conditional_rate: zero conditioning count', place: part, observe: 'conditional_rate(rain, alert &
+        ~alert)', under: printed, raises: ValueError}
+    - {what: bayes_binary, place: part, observe: 'bayes_binary(0.9, np.dot(alert, np.arange(12)) / 67, 0.15)', under: substituted,
+      scalar: true}
+    - {what: 'bayes_binary: evidence that is likelier without the hypothesis', place: part, observe: 'bayes_binary(0.35,
+        np.dot(rain, np.arange(12)) / 67, 0.65)', under: substituted, scalar: true}
+    - {what: 'bayes_binary: a hit rate above one', place: part, observe: 'bayes_binary(1.2, 0.6, 0.15)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a hit rate below zero', place: part, observe: 'bayes_binary(-0.2, 0.15, 0.9)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a prior above one', place: part, observe: 'bayes_binary(0.9, 1.2, 0.15)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a prior below zero', place: part, observe: 'bayes_binary(0.15, -0.2, 0.9)', under: printed,
+      raises: ValueError}
+    - {what: 'bayes_binary: a false-alarm rate above one', place: part, observe: 'bayes_binary(0.9, 0.6, 1.2)',
+      under: printed, raises: ValueError}
+    - {what: 'bayes_binary: a false-alarm rate below zero', place: part, observe: 'bayes_binary(0.9, 0.6, -0.2)',
+      under: printed, raises: ValueError}
+    - {what: 'bayes_binary: evidence that has probability zero', place: part, observe: 'bayes_binary(0, 0.6, 0)',
+      under: printed, raises: ValueError}
+    - {what: 'bayes_binary: a prior of exactly one is allowed', place: part, observe: 'abs(bayes_binary(0.9, 1,
+        0.15) - 1) < 1e-12', under: printed, predicate: true}
+    - {what: empirical_p_rain_given_alert, place: part, observe: empirical_p_rain_given_alert, under: substituted,
+      scalar: true}
+    - {what: bayes_p_rain_given_alert, place: checklist, presence: {name: bayes_p_rain_given_alert, kind: number}}
     - {what: no division by the full sample size, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.mean, np.average, pandas], scope: editor}
-    reviewed: 62a1a37fe3d51751
-    review_digest: 9d2b73a2e0b388b1
+    reviewed: 851e64b8ae38f862
+    review_digest: 31b85f3b0176ebd6
+    vary: [rain, alert]
   - id: F5-p22
     fingerprint: 20ec9d52ec2d385e
     kind: proof
@@ -2634,7 +2807,7 @@ units:
     inputs: {_options: later}
     names: [choice, squared_width_sum, exponent_num, exponent_den, raw_bound]
   - id: F5-p24
-    fingerprint: 32d52f28df30e8d1
+    fingerprint: 06812290c156d2a0
     kind: code
     packages: [numpy]
     slots:
@@ -2643,23 +2816,21 @@ units:
     - {cell: 1, style: ellipsis, name: raw_hoeffding}
     - {cell: 1, style: ellipsis, name: theoretical_envelope}
     inputs: {SEED: given, N_TRIALS: given, N: given, P: given, EPSILON: given, rng: given, bernoulli_draws: given,
-      _check_rng: later}
+      _check_rng: later, _weights: later}
     derived: [sample_means, empirical_tail]
     names: [success_counts, raw_hoeffding, theoretical_envelope]
     form: program
-    note: The statement pins the seed, the sizes and the threshold for the student; a case replaces them in the
-      given lines, and the cell works from the names. The number of trials stays. One set has a raw bound above
-      one, so the cap acts. Every seed is one for which the reference passes the notebook's given checks.
     vary: [SEED, N, P, EPSILON]
     sets: 3
     answers:
     - {what: 'bernoulli_draws, the pinned draw, left as given', place: checklist}
     - {what: 'success_counts, integer, at sampled rows', place: part, observe: 'success_counts[::997]', under: substituted,
       strict: integer}
-    - {what: 'success_counts, how often each count occurs over all rows', place: part, observe: np.bincount(success_counts),
-      under: substituted}
-    - {what: sample_means, place: part, observe: 'np.array_equal(sample_means, success_counts / N)', under: substituted,
-      predicate: true}
+    - {what: 'success_counts, how often each count occurs over all rows', place: part, observe: 'np.bincount(np.asarray(success_counts,
+        np.intp))', under: substituted, survives: {success_counts.reversed: The part does not look at the order.
+          The part on sampled rows rejects it.}}
+    - {what: 'sample_means, all 50,000 rows (mixed together)', place: part, observe: 'np.dot(np.reshape(sample_means,
+        (50, 1000)), np.random.default_rng(5).normal(size=1000))', under: substituted}
     - {what: empirical_tail, place: part, observe: empirical_tail, under: substituted, scalar: true}
     - {what: raw_hoeffding, place: part, observe: raw_hoeffding, under: substituted, scalar: true}
     - {what: theoretical_envelope, place: part, observe: theoretical_envelope, under: substituted, scalar: true}
@@ -2671,10 +2842,13 @@ units:
         or comparison', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.random.seed, scipy], scope: editor}
-    reviewed: 32d52f28df30e8d1
-    review_digest: 55376fd74896e36a
+    note: The statement asks for code that uses the names, so a case may replace the seed, the size, the mean and
+      the threshold in the given lines. The number of trials stays. One set has a raw bound above one, so the cap
+      acts. Every seed is one for which the reference passes the notebook's given checks.
+    reviewed: 06812290c156d2a0
+    review_digest: 4dffc785b0054a8c
   - id: F5-p25
-    fingerprint: 9ef369f0b5de2f95
+    fingerprint: 6cf5a10661b8c88d
     kind: code
     packages: [numpy]
     slots:
@@ -2692,41 +2866,40 @@ units:
     names: [p_need_given_alert, p_alert_given_need, p_need, p_alert_given_not_need, p_need_given_alert_bayes, raw_audit_bound,
       audit_envelope, decision]
     form: program
-    note: The table is in the text, so its rates are observed once and tied to its counts. A case replaces the audit
-      size, the threshold and the seed in the given lines. The number of trials stays. One set has a raw bound above
-      one, so the cap acts. Every seed is one for which the reference passes the notebook's given checks.
     vary: [SEED, N, EPSILON]
     sets: 3
     answers:
-    - {what: p_need_given_alert, place: part, observe: abs(148 * p_need_given_alert - 54) < 1e-9, under: printed,
-      predicate: true, scalar: true}
-    - {what: p_alert_given_need, place: part, observe: abs(60 * p_alert_given_need - 54) < 1e-9, under: printed,
-      predicate: true, scalar: true}
-    - {what: p_need, place: part, observe: abs(1000 * p_need - 60) < 1e-9, under: printed, predicate: true, scalar: true}
-    - {what: p_alert_given_not_need, place: part, observe: abs(940 * p_alert_given_not_need - 94) < 1e-9, under: printed,
-      predicate: true, scalar: true}
-    - {what: p_need_given_alert_bayes, place: part, observe: abs(148 * p_need_given_alert_bayes - 54) < 1e-9, under: printed,
-      predicate: true, scalar: true}
+    - {what: p_need_given_alert, place: checklist, presence: {name: p_need_given_alert, kind: number}}
+    - {what: p_alert_given_need, place: checklist, presence: {name: p_alert_given_need, kind: number}}
+    - {what: p_need, place: checklist, presence: {name: p_need, kind: number}}
+    - {what: p_alert_given_not_need, place: checklist, presence: {name: p_alert_given_not_need, kind: number}}
+    - {what: 'p_need_given_alert_bayes, through total probability', place: checklist, presence: {name: p_need_given_alert_bayes,
+        kind: number}}
     - {what: (a) denominator 148 versus 60, place: checklist}
     - {what: (a) the zero-denominator rule, place: checklist}
     - {what: raw_audit_bound, place: part, observe: raw_audit_bound, under: substituted, scalar: true}
     - {what: audit_envelope, place: part, observe: audit_envelope, under: substituted, scalar: true}
     - {what: '(b) the assumptions, the width, the factor 2 and the vacuity', place: checklist}
-    - {what: decision, place: checklist}
+    - {what: decision, place: checklist, presence: {name: decision, kind: text}}
     - {what: (c) the justification of both conditions, place: checklist}
     - {what: 'success_counts, at sampled trials', place: part, observe: 'success_counts[::997]', under: substituted,
       strict: integer}
-    - {what: 'success_counts, how often each count occurs over all trials', place: part, observe: np.bincount(success_counts),
-      under: substituted}
-    - {what: sample_means, place: part, observe: 'np.array_equal(sample_means, success_counts / N)', under: substituted,
-      predicate: true}
+    - {what: 'success_counts, how often each count occurs over all trials', place: part, observe: 'np.bincount(np.asarray(success_counts,
+        np.intp))', under: substituted, survives: {success_counts.reversed: The part does not look at the order.
+          The part on sampled trials rejects it.}}
+    - {what: 'sample_means, all 30,000 trials (mixed together)', place: part, observe: 'np.dot(np.reshape(sample_means,
+        (50, 600)), np.random.default_rng(5).normal(size=600))', under: substituted}
     - {what: empirical_audit_tail, place: part, observe: empirical_audit_tail, under: substituted, scalar: true}
     - {what: 'nothing hard-coded, the given random call and order, and no mean-space subtraction for the tail',
       place: checklist}
     forbid:
     - {banned: [for, while, comprehension, scipy, pandas], scope: editor}
-    reviewed: 9ef369f0b5de2f95
-    review_digest: a518be412b9efab4
+    note: The table is in the text, so its rates cannot be scored safely and are ticked. The statement asks for
+      code that uses the names, so a case may replace the audit size, the threshold and the seed in the given lines.
+      The number of trials stays. One set has a raw bound above one, so the cap acts. Every seed is one for which
+      the reference passes the notebook's given checks.
+    reviewed: 6cf5a10661b8c88d
+    review_digest: 207de87dc7748a36
 - unit: C1-ml-fundamentals
   concepts:
   - concept: supervised-vs-unsupervised

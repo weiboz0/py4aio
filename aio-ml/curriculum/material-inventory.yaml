@@ -4,8 +4,8 @@ counts:
   concepts: 149
   unit_practices: 437
   lesson_sessions: 69
-  unit_nonpractice_notebooks: 110
-  unit_notebooks: 984
+  unit_nonpractice_notebooks: 114
+  unit_notebooks: 988
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 18635
@@ -80,6 +80,7 @@ input_paths:
 - units/01-F1-scientific-python/practice/p24.ipynb
 - units/01-F1-scientific-python/practice/p24_solution.ipynb
 - units/01-F1-scientific-python/review.ipynb
+- units/02-F2-vectors/lesson-solutions.ipynb
 - units/02-F2-vectors/lesson.ipynb
 - units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb
 - units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb
@@ -128,6 +129,7 @@ input_paths:
 - units/02-F2-vectors/practice/p21.ipynb
 - units/02-F2-vectors/practice/p21_solution.ipynb
 - units/02-F2-vectors/review.ipynb
+- units/03-F3-multivar-calculus/lesson-solutions.ipynb
 - units/03-F3-multivar-calculus/lesson.ipynb
 - units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb
 - units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb
@@ -169,6 +171,7 @@ input_paths:
 - units/03-F3-multivar-calculus/practice/p18.ipynb
 - units/03-F3-multivar-calculus/practice/p18_solution.ipynb
 - units/03-F3-multivar-calculus/review.ipynb
+- units/04-F4-matrices/lesson-solutions.ipynb
 - units/04-F4-matrices/lesson.ipynb
 - units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb
 - units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb
@@ -215,6 +218,7 @@ input_paths:
 - units/04-F4-matrices/practice/p20.ipynb
 - units/04-F4-matrices/practice/p20_solution.ipynb
 - units/04-F4-matrices/review.ipynb
+- units/05-F5-probability/lesson-solutions.ipynb
 - units/05-F5-probability/lesson.ipynb
 - units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb
 - units/05-F5-probability/lessons/02-variance-and-independence.ipynb
@@ -1030,7 +1034,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 6f6f254fcdd7a24fbb0b0cf6173b4b2c5b9e9d23d6b564e4ff6195fa1d971819
+  semantic_sha256: 5a90e25f643c6b889356149f6567e2dc478380d287593e658fe9434bc04be41c
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -7905,6 +7909,153 @@ notebooks:
   - np.isclose
   - np.ones
   - np.where
+- path: units/02-F2-vectors/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: fdd29daffcb544ea29df9a698bbb8cc5e83d90438dd32a32077401cd829d891a
+  anchors:
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight :: cell
+      1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight :: cell
+      2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: The vectors are lost :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: The vectors are lost :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: Stretch both vectors :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: Stretch both vectors'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: Stretch both vectors :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: Stretch both vectors'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: Push against the wind :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: Push against the wind'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: Push against the wind :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: Push against the wind'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: What kind of axes are these? :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: What kind of axes are these?'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: What kind of axes are these? :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: What kind of axes are these?'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: The shortest way back to the road :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: The shortest way back to the road'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: The shortest way back to the road :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: The shortest way back to the road'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: A ball meets a wall :: cell 1'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: A ball meets a wall'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lesson-solutions.ipynb :: F2-vectors — Lesson solutions > Try it: The longer flight > Try
+      it: The price of a stop > Try it: A ball meets a wall :: cell 2'
+    heading_path:
+    - F2-vectors — Lesson solutions
+    - 'Try it: The longer flight'
+    - 'Try it: The price of a stop'
+    - 'Try it: A ball meets a wall'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F2-vectors
+  declared_concept_ids:
+  - cosine-similarity
+  - distance-metrics
+  - dot-product
+  - orthogonality-orthonormality
+  - projection
+  - residuals
+  - unit-vectors
+  - vectors-and-norms
+  declared_problem_ids: []
+  api_tokens:
+  - np.abs
+  - np.array
+  - np.sqrt
+  - np.sum
 - path: units/02-F2-vectors/lesson.ipynb
   kind: notebook
   semantic_sha256: a14b0c4b57aaac1a03174488abbfefddaf84a00abca682c408b1db740a27fbd6
@@ -7942,7 +8093,7 @@ notebooks:
   api_tokens: []
 - path: units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb
   kind: notebook
-  semantic_sha256: 71bbfcb2072fc56e77cca0acaa98be0f909009ea8ab3b4c06b49220df78d3c9b
+  semantic_sha256: b4c13e72a0bc43b66f1b4570b4f6100bab5c2137154a8b17ca732dde4f313e42
   anchors:
   - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
       :: cell 1'
@@ -7999,6 +8150,22 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
+      > 2. The Euclidean Norm > Checkpoint 2 > Try it: The longer flight :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 1: Vectors, Norms, and Distance'
+    - 2. The Euclidean Norm
+    - Checkpoint 2
+    - 'Try it: The longer flight'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
+      > 2. The Euclidean Norm > Checkpoint 2 > Try it: The longer flight :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 1: Vectors, Norms, and Distance'
+    - 2. The Euclidean Norm
+    - Checkpoint 2
+    - 'Try it: The longer flight'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
       > 3. The Manhattan Norm :: cell 1'
     heading_path:
     - 'F2-vectors — Session 1: Vectors, Norms, and Distance'
@@ -8042,6 +8209,22 @@ notebooks:
     - 4. Distance Between Points
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
+      > 4. Distance Between Points > Checkpoint 4 > Try it: The price of a stop :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 1: Vectors, Norms, and Distance'
+    - 4. Distance Between Points
+    - Checkpoint 4
+    - 'Try it: The price of a stop'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
+      > 4. Distance Between Points > Checkpoint 4 > Try it: The price of a stop :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 1: Vectors, Norms, and Distance'
+    - 4. Distance Between Points
+    - Checkpoint 4
+    - 'Try it: The price of a stop'
+    cell_ordinal: 2
   - anchor: 'units/02-F2-vectors/lessons/01-vectors-norms-distance.ipynb :: F2-vectors — Session 1: Vectors, Norms, and Distance
       > 5. Row Norms: Many Vectors at Once :: cell 1'
     heading_path:
@@ -8147,7 +8330,7 @@ notebooks:
   - plt.ylim
 - path: units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb
   kind: notebook
-  semantic_sha256: ad8f5107e4e92e77ba39113fb1a9b6d5f5428ef2800b9317da63efe720368a6f
+  semantic_sha256: 9dbef5475413152a1003e71d7d93a5683c84ba4e8635e9d97b76e7944b36bca9
   anchors:
   - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
       Cosine Similarity :: cell 1'
@@ -8178,6 +8361,22 @@ notebooks:
     - 1. The Dot Product, Algebraically
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
+      Cosine Similarity > 1. The Dot Product, Algebraically > Checkpoint 1 > Try it: The vectors are lost :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
+    - 1. The Dot Product, Algebraically
+    - Checkpoint 1
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
+      Cosine Similarity > 1. The Dot Product, Algebraically > Checkpoint 1 > Try it: The vectors are lost :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
+    - 1. The Dot Product, Algebraically
+    - Checkpoint 1
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 2
   - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
       Cosine Similarity > 2. The Dot Product, Geometrically :: cell 1'
     heading_path:
@@ -8242,6 +8441,22 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
+      Cosine Similarity > 4. Cosine Similarity > Checkpoint 4 > Try it: Stretch both vectors :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
+    - 4. Cosine Similarity
+    - Checkpoint 4
+    - 'Try it: Stretch both vectors'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
+      Cosine Similarity > 4. Cosine Similarity > Checkpoint 4 > Try it: Stretch both vectors :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
+    - 4. Cosine Similarity
+    - Checkpoint 4
+    - 'Try it: Stretch both vectors'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
       Cosine Similarity > 5. Unit Vectors and Normalization :: cell 1'
     heading_path:
     - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
@@ -8260,6 +8475,22 @@ notebooks:
     - 5. Unit Vectors and Normalization
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
+      Cosine Similarity > 5. Unit Vectors and Normalization > Checkpoint 5 > Try it: Push against the wind :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
+    - 5. Unit Vectors and Normalization
+    - Checkpoint 5
+    - 'Try it: Push against the wind'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
+      Cosine Similarity > 5. Unit Vectors and Normalization > Checkpoint 5 > Try it: Push against the wind :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 2: The Dot Product and Cosine Similarity'
+    - 5. Unit Vectors and Normalization
+    - Checkpoint 5
+    - 'Try it: Push against the wind'
+    cell_ordinal: 2
   - anchor: 'units/02-F2-vectors/lessons/02-dot-product-and-similarity.ipynb :: F2-vectors — Session 2: The Dot Product and
       Cosine Similarity > 6. Worked Exam-Style Example :: cell 1'
     heading_path:
@@ -8333,7 +8564,7 @@ notebooks:
   - np.zeros
 - path: units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb
   kind: notebook
-  semantic_sha256: 53bf793d2b94c79c502802066b902c23a326e34e62c48a02e5b71e8245a3dbe8
+  semantic_sha256: 9fe29de6654d18d8d05ec4420fa5c87675e7567f97926808042a1a5908e92cf1
   anchors:
   - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
       and Residuals :: cell 1'
@@ -8384,6 +8615,22 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
+      and Residuals > 2. Orthonormal Sets: Custom Axes > Checkpoint 2 > Try it: What kind of axes are these? :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
+    - '2. Orthonormal Sets: Custom Axes'
+    - Checkpoint 2
+    - 'Try it: What kind of axes are these?'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
+      and Residuals > 2. Orthonormal Sets: Custom Axes > Checkpoint 2 > Try it: What kind of axes are these? :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
+    - '2. Orthonormal Sets: Custom Axes'
+    - Checkpoint 2
+    - 'Try it: What kind of axes are these?'
+    cell_ordinal: 2
+  - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
       and Residuals > 3. Projection onto a Direction :: cell 1'
     heading_path:
     - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
@@ -8402,6 +8649,22 @@ notebooks:
     - 3. Projection onto a Direction
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
+      and Residuals > 3. Projection onto a Direction > Checkpoint 3 > Try it: The shortest way back to the road :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
+    - 3. Projection onto a Direction
+    - Checkpoint 3
+    - 'Try it: The shortest way back to the road'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
+      and Residuals > 3. Projection onto a Direction > Checkpoint 3 > Try it: The shortest way back to the road :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
+    - 3. Projection onto a Direction
+    - Checkpoint 3
+    - 'Try it: The shortest way back to the road'
+    cell_ordinal: 2
   - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
       and Residuals > 4. The Residual, and Why It Is Orthogonal :: cell 1'
     heading_path:
@@ -8427,6 +8690,22 @@ notebooks:
     - 4. The Residual, and Why It Is Orthogonal
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
+      and Residuals > 4. The Residual, and Why It Is Orthogonal > Checkpoint 4 > Try it: A ball meets a wall :: cell 1'
+    heading_path:
+    - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
+    - 4. The Residual, and Why It Is Orthogonal
+    - Checkpoint 4
+    - 'Try it: A ball meets a wall'
+    cell_ordinal: 1
+  - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
+      and Residuals > 4. The Residual, and Why It Is Orthogonal > Checkpoint 4 > Try it: A ball meets a wall :: cell 2'
+    heading_path:
+    - 'F2-vectors — Session 3: Orthogonality, Projection, and Residuals'
+    - 4. The Residual, and Why It Is Orthogonal
+    - Checkpoint 4
+    - 'Try it: A ball meets a wall'
+    cell_ordinal: 2
   - anchor: 'units/02-F2-vectors/lessons/03-orthogonality-and-projection.ipynb :: F2-vectors — Session 3: Orthogonality, Projection,
       and Residuals > 5. Many Points at Once: Batch Projection :: cell 1'
     heading_path:
@@ -10171,7 +10450,7 @@ notebooks:
   - np.sum
 - path: units/02-F2-vectors/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 5662af63493207f201827d1f9c934bc934c9af83df7753aa313e17da45912da1
+  semantic_sha256: 3a5ded2b9a3e2c9c619f07891fcb73a36fe750827d5964136d26532a9ce8b788
   anchors:
   - anchor: 'units/02-F2-vectors/practice/p13.ipynb :: F2-vectors — Practice p13 :: cell 1'
     heading_path:
@@ -11017,7 +11296,7 @@ notebooks:
   - np.sum
 - path: units/02-F2-vectors/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 4a7f4df16ef3b836a3fc5908948e266dea990aa4d60fe22a910cb0a869b1e017
+  semantic_sha256: e2bc680b2768915313b8b6848aec06d3520c2ae10e01e7aa028d982ae4503760
   anchors:
   - anchor: 'units/02-F2-vectors/practice/p20.ipynb :: F2-vectors — Practice p20 :: cell 1'
     heading_path:
@@ -11076,7 +11355,7 @@ notebooks:
   api_tokens: []
 - path: units/02-F2-vectors/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: fd2a3e4e8da4d7fa6b56f6baf89ebc2a8179695a9ac6d3a1b120c58f0d9e46e4
+  semantic_sha256: 34c9d663615cb5a8d7dbb239f7f3f1a84333963348ea0919e582b8442be41f1b
   anchors:
   - anchor: 'units/02-F2-vectors/practice/p20_solution.ipynb :: F2-vectors — Practice p20 — Solution :: cell 1'
     heading_path:
@@ -11172,7 +11451,7 @@ notebooks:
   - np.sum
 - path: units/02-F2-vectors/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: 4eeae66e2b266501e66969768e030ada17d54cd2dc0efb684fb70e4646748bdd
+  semantic_sha256: afd85b26ce64f3522d57b4e1f2ab2ef51406b65755c0487554efbb170f05cc00
   anchors:
   - anchor: 'units/02-F2-vectors/practice/p21.ipynb :: F2-vectors — Practice p21 :: cell 1'
     heading_path:
@@ -11352,6 +11631,102 @@ notebooks:
   - vectors-and-norms
   declared_problem_ids: []
   api_tokens: []
+- path: units/03-F3-multivar-calculus/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 0c83aa8b05da0e9f51898bccd0019358e5d0478f6405bb24845e4d0b23720212
+  anchors:
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions :: cell 1'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs :: cell 1'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs :: cell 2'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    cell_ordinal: 2
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient :: cell 1'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient :: cell 2'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    cell_ordinal: 2
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient > Try it: A balloon in warming air :: cell 1'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    - 'Try it: A balloon in warming air'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient > Try it: A balloon in warming air :: cell 2'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    - 'Try it: A balloon in warming air'
+    cell_ordinal: 2
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient > Try it: Which readings can we trust? :: cell 1'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    - 'Try it: Which readings can we trust?'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient > Try it: Which readings can we trust? :: cell 2'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    - 'Try it: Which readings can we trust?'
+    cell_ordinal: 2
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient > Try it: How far does a car slide? :: cell 1'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    - 'Try it: How far does a car slide?'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lesson-solutions.ipynb :: F3-multivar-calculus — Lesson solutions > Try it: Lamps
+      and chairs > Try it: Two sums, one gradient > Try it: How far does a car slide? :: cell 2'
+    heading_path:
+    - F3-multivar-calculus — Lesson solutions
+    - 'Try it: Lamps and chairs'
+    - 'Try it: Two sums, one gradient'
+    - 'Try it: How far does a car slide?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F3-multivar-calculus
+  declared_concept_ids:
+  - gradient
+  - multivar-chain-rule
+  - partial-derivatives
+  - sum-of-squares-gradients
+  - tanh-derivative
+  declared_problem_ids: []
+  api_tokens:
+  - np.abs
+  - np.array
+  - np.sqrt
+  - np.sum
 - path: units/03-F3-multivar-calculus/lesson.ipynb
   kind: notebook
   semantic_sha256: d51602ed4f8dc1087f56d6f1816a0dd8764480025393f45bb77c0b8c26708345
@@ -11386,7 +11761,7 @@ notebooks:
   api_tokens: []
 - path: units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb
   kind: notebook
-  semantic_sha256: a93c473debfb48638c64b9ab8c9563f9368ef731b265c5a7b939fc1ece153d96
+  semantic_sha256: 206cc36cd4515e0676941b93eb966a224093ab6ee2372b886c61c81cb48a0f1c
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
       Partial Derivatives and the Gradient :: cell 1'
@@ -11462,6 +11837,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
+      Partial Derivatives and the Gradient > 3. Every Calc AB Rule Still Works > Checkpoint 3 > Try it: Lamps and chairs ::
+      cell 1'
+    heading_path:
+    - 'F3-multivar-calculus — Session 1: Partial Derivatives and the Gradient'
+    - 3. Every Calc AB Rule Still Works
+    - Checkpoint 3
+    - 'Try it: Lamps and chairs'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
+      Partial Derivatives and the Gradient > 3. Every Calc AB Rule Still Works > Checkpoint 3 > Try it: Lamps and chairs ::
+      cell 2'
+    heading_path:
+    - 'F3-multivar-calculus — Session 1: Partial Derivatives and the Gradient'
+    - 3. Every Calc AB Rule Still Works
+    - Checkpoint 3
+    - 'Try it: Lamps and chairs'
+    cell_ordinal: 2
+  - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
       Partial Derivatives and the Gradient > 4. The Gradient: All Partials in One Vector :: cell 1'
     heading_path:
     - 'F3-multivar-calculus — Session 1: Partial Derivatives and the Gradient'
@@ -11480,6 +11873,24 @@ notebooks:
     - '4. The Gradient: All Partials in One Vector'
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
+      Partial Derivatives and the Gradient > 4. The Gradient: All Partials in One Vector > Checkpoint 4 > Try it: Two sums,
+      one gradient :: cell 1'
+    heading_path:
+    - 'F3-multivar-calculus — Session 1: Partial Derivatives and the Gradient'
+    - '4. The Gradient: All Partials in One Vector'
+    - Checkpoint 4
+    - 'Try it: Two sums, one gradient'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
+      Partial Derivatives and the Gradient > 4. The Gradient: All Partials in One Vector > Checkpoint 4 > Try it: Two sums,
+      one gradient :: cell 2'
+    heading_path:
+    - 'F3-multivar-calculus — Session 1: Partial Derivatives and the Gradient'
+    - '4. The Gradient: All Partials in One Vector'
+    - Checkpoint 4
+    - 'Try it: Two sums, one gradient'
+    cell_ordinal: 2
   - anchor: 'units/03-F3-multivar-calculus/lessons/01-partials-and-the-gradient.ipynb :: F3-multivar-calculus — Session 1:
       Partial Derivatives and the Gradient > 5. Which Way Is Steepest? The Direction Property :: cell 1'
     heading_path:
@@ -11624,7 +12035,7 @@ notebooks:
   - rates.max
 - path: units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb
   kind: notebook
-  semantic_sha256: 2a3324e821a1c6f78f4914e4f320b336105f323cf72f5c365cf4bb2dd19acc03
+  semantic_sha256: 57a4521e29631e53d650dfaf749e7391bf7e85cbd193c7d57932614c887c44c5
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
       2: The Chain Rule, tanh, and Sums of Squares :: cell 1'
@@ -11677,6 +12088,24 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
+      2: The Chain Rule, tanh, and Sums of Squares > 2. The Multivariable Chain Rule: Every Route Contributes > Checkpoint
+      2 > Try it: A balloon in warming air :: cell 1'
+    heading_path:
+    - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
+    - '2. The Multivariable Chain Rule: Every Route Contributes'
+    - Checkpoint 2
+    - 'Try it: A balloon in warming air'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
+      2: The Chain Rule, tanh, and Sums of Squares > 2. The Multivariable Chain Rule: Every Route Contributes > Checkpoint
+      2 > Try it: A balloon in warming air :: cell 2'
+    heading_path:
+    - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
+    - '2. The Multivariable Chain Rule: Every Route Contributes'
+    - Checkpoint 2
+    - 'Try it: A balloon in warming air'
+    cell_ordinal: 2
+  - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
       2: The Chain Rule, tanh, and Sums of Squares > 3. tanh, Fully Worked :: cell 1'
     heading_path:
     - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
@@ -11701,6 +12130,24 @@ notebooks:
     - 3. tanh, Fully Worked
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
+      2: The Chain Rule, tanh, and Sums of Squares > 3. tanh, Fully Worked > Checkpoint 3 > Try it: Which readings can we
+      trust? :: cell 1'
+    heading_path:
+    - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
+    - 3. tanh, Fully Worked
+    - Checkpoint 3
+    - 'Try it: Which readings can we trust?'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
+      2: The Chain Rule, tanh, and Sums of Squares > 3. tanh, Fully Worked > Checkpoint 3 > Try it: Which readings can we
+      trust? :: cell 2'
+    heading_path:
+    - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
+    - 3. tanh, Fully Worked
+    - Checkpoint 3
+    - 'Try it: Which readings can we trust?'
+    cell_ordinal: 2
   - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
       2: The Chain Rule, tanh, and Sums of Squares > 4. Chaining Through tanh: Squashed Weighted Sums :: cell 1'
     heading_path:
@@ -11740,6 +12187,24 @@ notebooks:
     - 5. Sums of Squares, Component Form
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
+      2: The Chain Rule, tanh, and Sums of Squares > 5. Sums of Squares, Component Form > Checkpoint 5 > Try it: How far does
+      a car slide? :: cell 1'
+    heading_path:
+    - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
+    - 5. Sums of Squares, Component Form
+    - Checkpoint 5
+    - 'Try it: How far does a car slide?'
+    cell_ordinal: 1
+  - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
+      2: The Chain Rule, tanh, and Sums of Squares > 5. Sums of Squares, Component Form > Checkpoint 5 > Try it: How far does
+      a car slide? :: cell 2'
+    heading_path:
+    - 'F3-multivar-calculus — Session 2: The Chain Rule, tanh, and Sums of Squares'
+    - 5. Sums of Squares, Component Form
+    - Checkpoint 5
+    - 'Try it: How far does a car slide?'
+    cell_ordinal: 2
   - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
       2: The Chain Rule, tanh, and Sums of Squares > 6. Worked Exam-Style Example I: Normal-Form Multiple Choice :: cell 1'
     heading_path:
@@ -12225,7 +12690,7 @@ notebooks:
   - np.zeros_like
 - path: units/03-F3-multivar-calculus/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: b867843905a3b02c8af1def1073f8974c95084d5874ffec8394ab5209c52f17f
+  semantic_sha256: dbaebce8e57268fa605e68aa35f5c74a52c854e46a4194e819ffd46421144b4f
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p07.ipynb :: F3-multivar-calculus — Practice p07 :: cell 1'
     heading_path:
@@ -12294,7 +12759,7 @@ notebooks:
   - rng.normal
 - path: units/03-F3-multivar-calculus/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 1a7e584ee495ca711849ac429119e491f4cb2ac519ef0ea0b61d82a6527f7738
+  semantic_sha256: 690e02f92241034860af0c48d51a6b7149a1695f1cbdf6a01cae88c7c0eb764d
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p08.ipynb :: F3-multivar-calculus — Practice p08 :: cell 1'
     heading_path:
@@ -12356,7 +12821,7 @@ notebooks:
   - np.sin
 - path: units/03-F3-multivar-calculus/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 9f152c16eec4267bbeb4048c72bb4e13b77564b8a102291aea307833185098ab
+  semantic_sha256: 930f3a3d7240133f0a5af2dfafa631d7ef45ac5edef8816a47d5a66a2b3957c8
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p09.ipynb :: F3-multivar-calculus — Practice p09 :: cell 1'
     heading_path:
@@ -12420,7 +12885,7 @@ notebooks:
   - np.tanh
 - path: units/03-F3-multivar-calculus/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: ad1d89cf0cb4127b94a989e5fcfb354d3d3dc6a65d53b15670b6e5465160e7cf
+  semantic_sha256: e3391648a7ab3cc4f0f01f7175344cfd13d8e91e67375a0c77cb3e57d0b85172
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p10.ipynb :: F3-multivar-calculus — Practice p10 :: cell 1'
     heading_path:
@@ -12637,7 +13102,7 @@ notebooks:
   - np.isclose
 - path: units/03-F3-multivar-calculus/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: fc5b3549fbc34a60e259bc3cbe3ac877034b667141ffe46f4426540b4e2b3551
+  semantic_sha256: 05762102bb501109a5bd03c10707be91cf9bdb802854132817c26c01647f75e0
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p13.ipynb :: F3-multivar-calculus — Practice p13 :: cell 1'
     heading_path:
@@ -12717,7 +13182,7 @@ notebooks:
   - residual.mean
 - path: units/03-F3-multivar-calculus/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: d4e82fce5ba27f182996872e67cf497a92e038fd102eae8e6093eddb9dd7a116
+  semantic_sha256: 3c509967b7c92c72e89069c196ca475c121204760564a0eaf04643b53a85acd3
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p14.ipynb :: F3-multivar-calculus — Practice p14 :: cell 1'
     heading_path:
@@ -12942,7 +13407,7 @@ notebooks:
   - np.tanh
 - path: units/03-F3-multivar-calculus/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 386e7e73f7fbe351f3c7fdfb4eb04c448ee7abcf403bbe54ffa23fd013e91d22
+  semantic_sha256: 497875b3456061bec3d401375cb8d3a037cad010c42a58e6831992ea262146e5
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p17.ipynb :: F3-multivar-calculus — Practice p17 :: cell 1'
     heading_path:
@@ -13026,7 +13491,7 @@ notebooks:
   - rng.normal
 - path: units/03-F3-multivar-calculus/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 96f0e2e40fa5885cf96ff8be17c787f75f71d4a3a2a43ec9d1941b04e6ebaa36
+  semantic_sha256: 4f088492a10dfbec0a1f573f13e16f14f0fca6e59f8453d4dbad18776406fc79
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/practice/p18.ipynb :: F3-multivar-calculus — Practice p18 :: cell 1'
     heading_path:
@@ -13142,6 +13607,158 @@ notebooks:
   - tanh-derivative
   declared_problem_ids: []
   api_tokens: []
+- path: units/04-F4-matrices/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 6a1b3a9f24fe44c1b9f4de68d34c4dc11744de01bb5bf6b9038bb3798dc95810
+  anchors:
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: Only the last day :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: Only the last day'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: Only the last day :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: Only the last day'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: The vectors are lost :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: The vectors are lost :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: One list has a copycat :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: One list has a copycat'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: One list has a copycat :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: One list has a copycat'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: Which rows can go? :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: Which rows can go?'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: Which rows can go? :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: Which rows can go?'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: One number breaks the machine :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: One number breaks the machine'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: One number breaks the machine :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: One number breaks the machine'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: One row and one column survive :: cell 1'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: One row and one column survive'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lesson-solutions.ipynb :: F4-matrices — Lesson solutions > Try it: What is in the soup?
+      > Try it: Every tank against the last one > Try it: One row and one column survive :: cell 2'
+    heading_path:
+    - F4-matrices — Lesson solutions
+    - 'Try it: What is in the soup?'
+    - 'Try it: Every tank against the last one'
+    - 'Try it: One row and one column survive'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F4-matrices
+  declared_concept_ids:
+  - gram-matrices
+  - invertibility-via-rank
+  - linear-independence-span
+  - matrices-as-linear-maps
+  - matrix-from-action
+  - matrix-multiplication
+  - outer-products
+  - rank
+  declared_problem_ids: []
+  api_tokens:
+  - brought.argmax
+  - brought.sum
+  - kept.append
+  - lists.items
+  - np.abs
+  - np.array
+  - np.eye
+  - np.sqrt
+  - rows.astype
 - path: units/04-F4-matrices/lesson.ipynb
   kind: notebook
   semantic_sha256: 1539a39f60b3956ba91e9d2972d66acbd096e028c35893a36018dc12f445b6aa
@@ -13179,7 +13796,7 @@ notebooks:
   api_tokens: []
 - path: units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb
   kind: notebook
-  semantic_sha256: 611195e16e8a4f4682c673522524e6256a941ef5da6dea0c4d3b5c339915590a
+  semantic_sha256: e01236531b678db3b764759c55bdec07e63b0dcbff0ddea05ec8c3848c8b4953
   anchors:
   - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps :: cell 1'
     heading_path:
@@ -13208,6 +13825,22 @@ notebooks:
     - 1. A Machine That Eats Vectors
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps > 1. A Machine
+      That Eats Vectors > Checkpoint 1 > Try it: What is in the soup? :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 1: Matrices as Maps'
+    - 1. A Machine That Eats Vectors
+    - Checkpoint 1
+    - 'Try it: What is in the soup?'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps > 1. A Machine
+      That Eats Vectors > Checkpoint 1 > Try it: What is in the soup? :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 1: Matrices as Maps'
+    - 1. A Machine That Eats Vectors
+    - Checkpoint 1
+    - 'Try it: What is in the soup?'
+    cell_ordinal: 2
   - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps > 2. A Gallery
       of 2-D Machines :: cell 1'
     heading_path:
@@ -13290,6 +13923,22 @@ notebooks:
     - 5. Reading the Matrix Off a Formula
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps > 5. Reading
+      the Matrix Off a Formula > Checkpoint 5 > Try it: Every tank against the last one :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 1: Matrices as Maps'
+    - 5. Reading the Matrix Off a Formula
+    - Checkpoint 5
+    - 'Try it: Every tank against the last one'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps > 5. Reading
+      the Matrix Off a Formula > Checkpoint 5 > Try it: Every tank against the last one :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 1: Matrices as Maps'
+    - 5. Reading the Matrix Off a Formula
+    - Checkpoint 5
+    - 'Try it: Every tank against the last one'
+    cell_ordinal: 2
   - anchor: 'units/04-F4-matrices/lessons/01-matrices-as-maps.ipynb :: F4-matrices — Session 1: Matrices as Maps > 6. Probing
       a Mystery Machine :: cell 1'
     heading_path:
@@ -13419,7 +14068,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb
   kind: notebook
-  semantic_sha256: fb1e44d4293936fa09e1072c13d1eebaebe04f63d599ca614296c1f5f8d615b6
+  semantic_sha256: 6152f538238cfa4ffe7eb8f75e7d886e23408dc03fe4491ed3200624b2f2b29d
   anchors:
   - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
       and Gram Matrices :: cell 1'
@@ -13475,6 +14124,22 @@ notebooks:
     - 2. `@` in NumPy
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
+      and Gram Matrices > 2. `@` in NumPy > Checkpoint 2 > Try it: Only the last day :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 2: Multiplication and Gram Matrices'
+    - 2. `@` in NumPy
+    - Checkpoint 2
+    - 'Try it: Only the last day'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
+      and Gram Matrices > 2. `@` in NumPy > Checkpoint 2 > Try it: Only the last day :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 2: Multiplication and Gram Matrices'
+    - 2. `@` in NumPy
+    - Checkpoint 2
+    - 'Try it: Only the last day'
+    cell_ordinal: 2
   - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
       and Gram Matrices > 3. Multiplication Is Composition :: cell 1'
     heading_path:
@@ -13532,6 +14197,22 @@ notebooks:
     - 5. The Gram Matrix
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
+      and Gram Matrices > 5. The Gram Matrix > Checkpoint 5 > Try it: The vectors are lost :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 2: Multiplication and Gram Matrices'
+    - 5. The Gram Matrix
+    - Checkpoint 5
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
+      and Gram Matrices > 5. The Gram Matrix > Checkpoint 5 > Try it: The vectors are lost :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 2: Multiplication and Gram Matrices'
+    - 5. The Gram Matrix
+    - Checkpoint 5
+    - 'Try it: The vectors are lost'
+    cell_ordinal: 2
   - anchor: 'units/04-F4-matrices/lessons/02-multiplication-and-gram-matrices.ipynb :: F4-matrices — Session 2: Multiplication
       and Gram Matrices > 6. Cosines: Normalizing the Gram Matrix :: cell 1'
     heading_path:
@@ -13635,7 +14316,7 @@ notebooks:
   - time.perf_counter
 - path: units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb
   kind: notebook
-  semantic_sha256: f298a4469cc4c46387b1f03a87500bd614d12140c582827ff0a69cc461a651c8
+  semantic_sha256: 7988cacc3175a88bfced2e872babe113d097287b91d20305fe0ba5d4f5706ab5
   anchors:
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products :: cell 1'
@@ -13666,6 +14347,24 @@ notebooks:
     - 1. Building One Vector From Others
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 1. Building One Vector From Others > Checkpoint 1 > Try it: One list has a copycat
+      :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - 1. Building One Vector From Others
+    - Checkpoint 1
+    - 'Try it: One list has a copycat'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 1. Building One Vector From Others > Checkpoint 1 > Try it: One list has a copycat
+      :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - 1. Building One Vector From Others
+    - Checkpoint 1
+    - 'Try it: One list has a copycat'
+    cell_ordinal: 2
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products > 2. The Span: Every Vector You Can Reach :: cell 1'
     heading_path:
@@ -13705,6 +14404,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 3. Rank: Counting Independent Directions > Checkpoint 3 > Try it: Which rows can
+      go? :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - '3. Rank: Counting Independent Directions'
+    - Checkpoint 3
+    - 'Try it: Which rows can go?'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 3. Rank: Counting Independent Directions > Checkpoint 3 > Try it: Which rows can
+      go? :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - '3. Rank: Counting Independent Directions'
+    - Checkpoint 3
+    - 'Try it: Which rows can go?'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products > 4. Invertibility Through the Rank Lens :: cell 1'
     heading_path:
     - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
@@ -13724,6 +14441,24 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 4. Invertibility Through the Rank Lens > Checkpoint 4 > Try it: One number breaks
+      the machine :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - 4. Invertibility Through the Rank Lens
+    - Checkpoint 4
+    - 'Try it: One number breaks the machine'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 4. Invertibility Through the Rank Lens > Checkpoint 4 > Try it: One number breaks
+      the machine :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - 4. Invertibility Through the Rank Lens
+    - Checkpoint 4
+    - 'Try it: One number breaks the machine'
+    cell_ordinal: 2
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products > 5. Outer Products: The Rank-1 Atoms :: cell 1'
     heading_path:
     - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
@@ -13742,6 +14477,24 @@ notebooks:
     - '5. Outer Products: The Rank-1 Atoms'
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 5. Outer Products: The Rank-1 Atoms > Checkpoint 5 > Try it: One row and one column
+      survive :: cell 1'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - '5. Outer Products: The Rank-1 Atoms'
+    - Checkpoint 5
+    - 'Try it: One row and one column survive'
+    cell_ordinal: 1
+  - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
+      Independence, and Outer Products > 5. Outer Products: The Rank-1 Atoms > Checkpoint 5 > Try it: One row and one column
+      survive :: cell 2'
+    heading_path:
+    - 'F4-matrices — Session 3: Rank, Independence, and Outer Products'
+    - '5. Outer Products: The Rank-1 Atoms'
+    - Checkpoint 5
+    - 'Try it: One row and one column survive'
+    cell_ordinal: 2
   - anchor: 'units/04-F4-matrices/lessons/03-rank-independence-and-outer-products.ipynb :: F4-matrices — Session 3: Rank,
       Independence, and Outer Products > 6. Minimal Decompositions: How Few Atoms Suffice? :: cell 1'
     heading_path:
@@ -14091,7 +14844,7 @@ notebooks:
   - np.array
 - path: units/04-F4-matrices/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: 63081c4c89ff2f3f4f8e193310a9ed632bbce3c026f17f9ba33fbed564ecc64c
+  semantic_sha256: 86ae50354126a36667a84895baf6656fd6f4b11c422f93de9b25afa2f204529b
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p05.ipynb :: F4-matrices — Practice p05 :: cell 1'
     heading_path:
@@ -14160,7 +14913,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 49a7e794205ecb1664037bcbfaf4856044ae3e054e7f7b71b9fa2c5915850bac
+  semantic_sha256: 70522babf9419488cfd80c4a795e70477005c96650583d28364bad35606a69b0
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p06.ipynb :: F4-matrices — Practice p06 :: cell 1'
     heading_path:
@@ -14223,7 +14976,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 5219676bd88ca1e6d63b1ff59c5ede587ef23c519fac1d4bfe2b938b19b8c70d
+  semantic_sha256: 33d7c66e3aeed0476235b36d30b893b90a0eb9a830d674592d425d48007bfa74
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p07.ipynb :: F4-matrices — Practice p07 :: cell 1'
     heading_path:
@@ -14292,7 +15045,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 0b985da33e6173ba567bd21b8ed4cffba081ed3993a3ba9d4ae856a22d8e7713
+  semantic_sha256: f72fdcae80ee71a1e25f4af416141ac53c9776240673fafcd004e7143de59e6a
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p08.ipynb :: F4-matrices — Practice p08 :: cell 1'
     heading_path:
@@ -14361,7 +15114,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 619d0598a7892dad3254454cfeccd30a443010978436340d11c9c036290cae05
+  semantic_sha256: 4ea4fe8f804b974202565252879bbcb2ffc4aaf5b4120484e99a7eb9b5c697a1
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p09.ipynb :: F4-matrices — Practice p09 :: cell 1'
     heading_path:
@@ -14382,7 +15135,7 @@ notebooks:
   - np.array
 - path: units/04-F4-matrices/practice/p09_solution.ipynb
   kind: notebook
-  semantic_sha256: 709a4a58ca2ddd58eb5c1c933f8ea92a6198d147fa4ef3b2c6109e44b2103661
+  semantic_sha256: 91547e3e4a76a867ffadcf19d83c1787342b394f4840a33e4331f61c35e2a894
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p09_solution.ipynb :: F4-matrices — Practice p09 — Solution :: cell 1'
     heading_path:
@@ -14714,7 +15467,7 @@ notebooks:
   - np.zeros
 - path: units/04-F4-matrices/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: b5708cc0db410a9792c3fff274e9499bc363d155097c7fdfd7058afcd83a0dce
+  semantic_sha256: 178f0f47e0d34dc0869e983e5e905eb5b466771d487146853b2994c8c4eacd83
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p14.ipynb :: F4-matrices — Practice p14 :: cell 1'
     heading_path:
@@ -14861,7 +15614,7 @@ notebooks:
   - np.array_equal
 - path: units/04-F4-matrices/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: 43a30380990be4ea72a168c1042395d5e2431b976f3e6323b36f28c2f4196084
+  semantic_sha256: 1a7fcfa7e1b2f3bbd4960ab36764b25db1a2a6a0930e576f7eb9aa28685bd9fb
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p16.ipynb :: F4-matrices — Practice p16 :: cell 1'
     heading_path:
@@ -14932,7 +15685,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 714dcd90696f9b6735978a9646ad6a6cc4fbc3b5ef04a6711f017e9410fcdb08
+  semantic_sha256: 31936d562b005683d27d9323eb05011832f2f62bf804bdf197347536c1d39c04
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p17.ipynb :: F4-matrices — Practice p17 :: cell 1'
     heading_path:
@@ -15229,6 +15982,220 @@ notebooks:
   - rank
   declared_problem_ids: []
   api_tokens: []
+- path: units/05-F5-probability/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 6e1a5f3e871e68848bcfdc61720a6b64f65febf44263eaccb1f1c6911dd1034c
+  anchors:
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: A normal day at the game :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: A normal day at the game'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: A normal day at the game :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: A normal day at the game'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Does the first cell tell it all? :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Does the first cell tell it all?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Does the first cell tell it all? :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Does the first cell tell it all?'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Two waits or one wait twice :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Two waits or one wait twice'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Two waits or one wait twice :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Two waits or one wait twice'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: The tall seedlings :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: The tall seedlings'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: The tall seedlings :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: The tall seedlings'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Twenty small studies :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Twenty small studies'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Twenty small studies :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Twenty small studies'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: What the pairing adds :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: What the pairing adds'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: What the pairing adds :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: What the pairing adds'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: The bus and the weather :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: The bus and the weather'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: The bus and the weather :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: The bus and the weather'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Which machine made it? :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Which machine made it?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: Which machine made it? :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: Which machine made it?'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: How many judges are enough? :: cell 1'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: How many judges are enough?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lesson-solutions.ipynb :: F5-probability — Lesson solutions > Try it: Many outcomes,
+      few values > Try it: Is the raffle worth it? > Try it: How many judges are enough? :: cell 2'
+    heading_path:
+    - F5-probability — Lesson solutions
+    - 'Try it: Many outcomes, few values'
+    - 'Try it: Is the raffle worth it?'
+    - 'Try it: How many judges are enough?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F5-probability
+  declared_concept_ids:
+  - bayes-rule
+  - conditional-probability
+  - covariance
+  - expectation
+  - gaussian-distribution
+  - hoeffding-inequality
+  - independence
+  - random-variables
+  - sampling-simulation
+  - variance
+  - variance-of-sums
+  declared_problem_ids: []
+  api_tokens:
+  - both_sold.mean
+  - bus_counts.sum
+  - bus_given_weather.sum
+  - counts.count
+  - counts.index
+  - dice.max
+  - dice.sum
+  - dice_rng.integers
+  - fault_routes.sum
+  - gaps.tolist
+  - ice_sold.mean
+  - joint_probs.sum
+  - made_by.sum
+  - np.abs
+  - np.array
+  - np.exp
+  - np.random.default_rng
+  - np.sqrt
+  - solo_wins.mean
+  - tea_sold.mean
 - path: units/05-F5-probability/lesson.ipynb
   kind: notebook
   semantic_sha256: cb1eda2d5695b5d934c1577f52920a4a493f8d858d535b8417c580bba4fbc2e7
@@ -15261,7 +16228,7 @@ notebooks:
   api_tokens: []
 - path: units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb
   kind: notebook
-  semantic_sha256: 0bc29325a418f0947c2f6785bf39e9d4f52bfb3a5eb22119e64a7b6c7150a4af
+  semantic_sha256: bebfb5981b79b48cae004c249e334ebee6130f8ac81fa1f923c254e0bed4158f
   anchors:
   - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
       Variables and Expectation :: cell 1'
@@ -15331,6 +16298,22 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
+      Variables and Expectation > 3. Distribution tables > Checkpoint 3 > Try it: Many outcomes, few values :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 01: Random Variables and Expectation'
+    - 3. Distribution tables
+    - Checkpoint 3
+    - 'Try it: Many outcomes, few values'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
+      Variables and Expectation > 3. Distribution tables > Checkpoint 3 > Try it: Many outcomes, few values :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 01: Random Variables and Expectation'
+    - 3. Distribution tables
+    - Checkpoint 3
+    - 'Try it: Many outcomes, few values'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
       Variables and Expectation > 4. Expectation :: cell 1'
     heading_path:
     - 'F5-probability — Session 01: Random Variables and Expectation'
@@ -15349,6 +16332,22 @@ notebooks:
     - 4. Expectation
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
+      Variables and Expectation > 4. Expectation > Checkpoint 4 > Try it: Is the raffle worth it? :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 01: Random Variables and Expectation'
+    - 4. Expectation
+    - Checkpoint 4
+    - 'Try it: Is the raffle worth it?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
+      Variables and Expectation > 4. Expectation > Checkpoint 4 > Try it: Is the raffle worth it? :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 01: Random Variables and Expectation'
+    - 4. Expectation
+    - Checkpoint 4
+    - 'Try it: Is the raffle worth it?'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/01-random-variables-and-expectation.ipynb :: F5-probability — Session 01: Random
       Variables and Expectation > 5. Functions of a random variable :: cell 1'
     heading_path:
@@ -15457,7 +16456,7 @@ notebooks:
   - y.mean
 - path: units/05-F5-probability/lessons/02-variance-and-independence.ipynb
   kind: notebook
-  semantic_sha256: 94c359dfb9c2631564a58fcc6b87e7b4819be3b3eac94be65883cbdb388c61ac
+  semantic_sha256: 2436e9372291845355bc9a90c03c2fcd10098ec91459e7d1fd1727b5bcf3d18f
   anchors:
   - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
       Independence :: cell 1'
@@ -15488,6 +16487,22 @@ notebooks:
     - '1. Measuring spread: variance'
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
+      Independence > 1. Measuring spread: variance > Checkpoint 1 > Try it: A normal day at the game :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 02: Variance and Independence'
+    - '1. Measuring spread: variance'
+    - Checkpoint 1
+    - 'Try it: A normal day at the game'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
+      Independence > 1. Measuring spread: variance > Checkpoint 1 > Try it: A normal day at the game :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 02: Variance and Independence'
+    - '1. Measuring spread: variance'
+    - Checkpoint 1
+    - 'Try it: A normal day at the game'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
       Independence > 2. The shortcut: Var[X] = E[X²] − E[X]² :: cell 1'
     heading_path:
@@ -15558,6 +16573,22 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
+      Independence > 4. Independence > Checkpoint 4 > Try it: Does the first cell tell it all? :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 02: Variance and Independence'
+    - 4. Independence
+    - Checkpoint 4
+    - 'Try it: Does the first cell tell it all?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
+      Independence > 4. Independence > Checkpoint 4 > Try it: Does the first cell tell it all? :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 02: Variance and Independence'
+    - 4. Independence
+    - Checkpoint 4
+    - 'Try it: Does the first cell tell it all?'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
       Independence > 5. Products of independent variables: E[XY] = E[X]E[Y] :: cell 1'
     heading_path:
     - 'F5-probability — Session 02: Variance and Independence'
@@ -15595,6 +16626,22 @@ notebooks:
     - 6. Variance of a sum
     - Checkpoint 6
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
+      Independence > 6. Variance of a sum > Checkpoint 6 > Try it: Two waits or one wait twice :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 02: Variance and Independence'
+    - 6. Variance of a sum
+    - Checkpoint 6
+    - 'Try it: Two waits or one wait twice'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
+      Independence > 6. Variance of a sum > Checkpoint 6 > Try it: Two waits or one wait twice :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 02: Variance and Independence'
+    - 6. Variance of a sum
+    - Checkpoint 6
+    - 'Try it: Two waits or one wait twice'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/02-variance-and-independence.ipynb :: F5-probability — Session 02: Variance and
       Independence > 7. Scaled sums of independent factors :: cell 1'
     heading_path:
@@ -15675,7 +16722,7 @@ notebooks:
   - y.mean
 - path: units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb
   kind: notebook
-  semantic_sha256: 613364c761b058a69bd3c7b9101970e9b17aee369b4c23506893dfece6024fc7
+  semantic_sha256: 294a40c5c9d8181fb1b5e05af8e885e20953ddbd58a81106c593894a7b3648db
   anchors:
   - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
       Simulation, and Covariance :: cell 1'
@@ -15725,6 +16772,22 @@ notebooks:
     - 2. The Gaussian, stated
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
+      Simulation, and Covariance > 2. The Gaussian, stated > Checkpoint 2 > Try it: The tall seedlings :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
+    - 2. The Gaussian, stated
+    - Checkpoint 2
+    - 'Try it: The tall seedlings'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
+      Simulation, and Covariance > 2. The Gaussian, stated > Checkpoint 2 > Try it: The tall seedlings :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
+    - 2. The Gaussian, stated
+    - Checkpoint 2
+    - 'Try it: The tall seedlings'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
       Simulation, and Covariance > 3. Drawing Gaussians and standardizing :: cell 1'
     heading_path:
@@ -15795,6 +16858,24 @@ notebooks:
     - Checkpoint 5
     cell_ordinal: 1
   - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
+      Simulation, and Covariance > 5. Monte Carlo: simulation as a measuring instrument > Checkpoint 5 > Try it: Twenty small
+      studies :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
+    - '5. Monte Carlo: simulation as a measuring instrument'
+    - Checkpoint 5
+    - 'Try it: Twenty small studies'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
+      Simulation, and Covariance > 5. Monte Carlo: simulation as a measuring instrument > Checkpoint 5 > Try it: Twenty small
+      studies :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
+    - '5. Monte Carlo: simulation as a measuring instrument'
+    - Checkpoint 5
+    - 'Try it: Twenty small studies'
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
       Simulation, and Covariance > 6. Covariance :: cell 1'
     heading_path:
     - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
@@ -15825,6 +16906,22 @@ notebooks:
     - 6. Covariance
     - Checkpoint 6
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
+      Simulation, and Covariance > 6. Covariance > Checkpoint 6 > Try it: What the pairing adds :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
+    - 6. Covariance
+    - Checkpoint 6
+    - 'Try it: What the pairing adds'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
+      Simulation, and Covariance > 6. Covariance > Checkpoint 6 > Try it: What the pairing adds :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 03: The Gaussian, Simulation, and Covariance'
+    - 6. Covariance
+    - Checkpoint 6
+    - 'Try it: What the pairing adds'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/03-gaussian-simulation-covariance.ipynb :: F5-probability — Session 03: The Gaussian,
       Simulation, and Covariance > 7. Exam Connections :: cell 1'
     heading_path:
@@ -15897,6 +16994,7 @@ notebooks:
   - ax.set_title
   - ax.set_xlabel
   - b.mean
+  - dice_rng.integers
   - g.mean
   - np.abs
   - np.array
@@ -15928,7 +17026,7 @@ notebooks:
   - z.mean
 - path: units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb
   kind: notebook
-  semantic_sha256: 7ae5bc4521196699b3e202348bdbaf5baeb3bc34e1b8c55c424fe02233bb1349
+  semantic_sha256: 07f5731dca7638de5ff9017a1fb013f874a3df8e7a5e146e601c5c1db1b797c2
   anchors:
   - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
       Probability and Bayes :: cell 1'
@@ -15954,6 +17052,24 @@ notebooks:
     - 2. Conditioning changes the denominator
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
+      Probability and Bayes > 2. Conditioning changes the denominator > Checkpoint 2 > Try it: The bus and the weather ::
+      cell 1'
+    heading_path:
+    - 'F5-probability — Session 04: Conditional Probability and Bayes'
+    - 2. Conditioning changes the denominator
+    - Checkpoint 2
+    - 'Try it: The bus and the weather'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
+      Probability and Bayes > 2. Conditioning changes the denominator > Checkpoint 2 > Try it: The bus and the weather ::
+      cell 2'
+    heading_path:
+    - 'F5-probability — Session 04: Conditional Probability and Bayes'
+    - 2. Conditioning changes the denominator
+    - Checkpoint 2
+    - 'Try it: The bus and the weather'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
       Probability and Bayes > 3. Multiplication and chain rules > Checkpoint 3 :: cell 1'
     heading_path:
@@ -15981,6 +17097,22 @@ notebooks:
     - 'F5-probability — Session 04: Conditional Probability and Bayes'
     - 5. Bayes reverses the direction
     - Checkpoint 5
+    cell_ordinal: 2
+  - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
+      Probability and Bayes > 5. Bayes reverses the direction > Checkpoint 5 > Try it: Which machine made it? :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 04: Conditional Probability and Bayes'
+    - 5. Bayes reverses the direction
+    - Checkpoint 5
+    - 'Try it: Which machine made it?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
+      Probability and Bayes > 5. Bayes reverses the direction > Checkpoint 5 > Try it: Which machine made it? :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 04: Conditional Probability and Bayes'
+    - 5. Bayes reverses the direction
+    - Checkpoint 5
+    - 'Try it: Which machine made it?'
     cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/04-conditional-probability-and-bayes.ipynb :: F5-probability — Session 04: Conditional
       Probability and Bayes > 6. Empirical conditionals with Boolean masks :: cell 1'
@@ -16048,7 +17180,7 @@ notebooks:
   - np.asarray
 - path: units/05-F5-probability/lessons/05-hoeffding-inequality.ipynb
   kind: notebook
-  semantic_sha256: 78b528cd24b3d5b0caaa013aeb721007d3a26621876d4cfe35dac0680b45cfda
+  semantic_sha256: e62e2e1e41f6bf602fd276a3b846949e63329afe151fa15eb9bd600774f225b7
   anchors:
   - anchor: 'units/05-F5-probability/lessons/05-hoeffding-inequality.ipynb :: F5-probability — Session 05: Hoeffding''s Inequality
       :: cell 1'
@@ -16112,6 +17244,22 @@ notebooks:
     - 4. Equal widths and vacuous bounds
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/05-hoeffding-inequality.ipynb :: F5-probability — Session 05: Hoeffding''s Inequality
+      > 4. Equal widths and vacuous bounds > Checkpoint 4 > Try it: How many judges are enough? :: cell 1'
+    heading_path:
+    - 'F5-probability — Session 05: Hoeffding''s Inequality'
+    - 4. Equal widths and vacuous bounds
+    - Checkpoint 4
+    - 'Try it: How many judges are enough?'
+    cell_ordinal: 1
+  - anchor: 'units/05-F5-probability/lessons/05-hoeffding-inequality.ipynb :: F5-probability — Session 05: Hoeffding''s Inequality
+      > 4. Equal widths and vacuous bounds > Checkpoint 4 > Try it: How many judges are enough? :: cell 2'
+    heading_path:
+    - 'F5-probability — Session 05: Hoeffding''s Inequality'
+    - 4. Equal widths and vacuous bounds
+    - Checkpoint 4
+    - 'Try it: How many judges are enough?'
+    cell_ordinal: 2
   - anchor: 'units/05-F5-probability/lessons/05-hoeffding-inequality.ipynb :: F5-probability — Session 05: Hoeffding''s Inequality
       > 5. Event subadditivity: the union bound > Checkpoint 5 :: cell 1'
     heading_path:
@@ -16946,7 +18094,7 @@ notebooks:
   - np.array
 - path: units/05-F5-probability/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 059a424ece8657183d7a7b38f1bed054535f9cbb860cfae0a0af7cea66626ab3
+  semantic_sha256: 23283b6e602ff292ddd9dd81419ffbb1d467d8263e663aa29b9d14a0599fcda6
   anchors:
   - anchor: 'units/05-F5-probability/practice/p13.ipynb :: F5-probability — Practice p13 :: cell 1'
     heading_path:
@@ -17310,7 +18458,7 @@ notebooks:
   - rng.normal
 - path: units/05-F5-probability/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 01a32a2ce27b77b9012418a391c19b10431f09125e23338fde5b29a837d2a3da
+  semantic_sha256: 5f8e661d69c5ab191ba1c3b0f47de9f57654de0ec922e5efb384a8f1dc96941d
   anchors:
   - anchor: 'units/05-F5-probability/practice/p18.ipynb :: F5-probability — Practice p18 :: cell 1'
     heading_path:
@@ -17505,7 +18653,7 @@ notebooks:
   - math.gcd
 - path: units/05-F5-probability/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: e3ad03b365bb853e9104a7210703c76f41574c34cdcb1fb03932780c9972cc6f
+  semantic_sha256: 26da255016df5588cac1c47c77c6d69bad4b335211ed33b03faae7f59e8a3cad
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21.ipynb :: F5-probability — Practice p21 :: cell 1'
     heading_path:
@@ -17534,7 +18682,7 @@ notebooks:
   - rain.reshape
 - path: units/05-F5-probability/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: 5559c6154eeea973db0d6f55d7f25b5559dd0c1d110a02dfce7a2a25addb7b68
+  semantic_sha256: e04ca4fe310f33b145fa49dbaae4c5066c9df227f78bd86be17b259afe9d2e72
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21_solution.ipynb :: F5-probability — Practice p21 — Solution :: cell 1'
     heading_path:
@@ -17727,7 +18875,7 @@ notebooks:
   - np.isclose
 - path: units/05-F5-probability/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: 1d119d7e7aac62c2ee14cec0fd15f897d69b43f6a54170f6fd080bf328a58ab6
+  semantic_sha256: 93548ec86598e0a3ba81ac7588ca040cb8c390b81575d3887d56feb95904c412
   anchors:
   - anchor: 'units/05-F5-probability/practice/p24.ipynb :: F5-probability — Practice p24 :: cell 1'
     heading_path:
@@ -17753,11 +18901,12 @@ notebooks:
   - F5-p24
   api_tokens:
   - _check_rng.binomial
+  - _check_rng.random
   - bernoulli_draws.sum
   - np.abs
   - np.all
   - np.array_equal
-  - np.count_nonzero
+  - np.dot
   - np.isclose
   - np.isfinite
   - np.issubdtype
@@ -17766,7 +18915,7 @@ notebooks:
   - success_counts.sum
 - path: units/05-F5-probability/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 0b34050a2454c3a470f35d70b4d17447900d002219971ce4c09a1273a31951b2
+  semantic_sha256: bdc4ada1477689466c041c0a07d164891bdd7d8782798ce7fdc09a66e3779774
   anchors:
   - anchor: 'units/05-F5-probability/practice/p24_solution.ipynb :: F5-probability — Practice p24 — Solution :: cell 1'
     heading_path:
@@ -17808,6 +18957,7 @@ notebooks:
   - F5-p24
   api_tokens:
   - _check_rng.binomial
+  - _check_rng.random
   - _expected_draws.sum
   - _reference_rng.binomial
   - bernoulli_draws.sum
@@ -17815,7 +18965,7 @@ notebooks:
   - np.all
   - np.allclose
   - np.array_equal
-  - np.count_nonzero
+  - np.dot
   - np.exp
   - np.isclose
   - np.isfinite
@@ -17825,7 +18975,7 @@ notebooks:
   - success_counts.sum
 - path: units/05-F5-probability/practice/p25.ipynb
   kind: notebook
-  semantic_sha256: 78baf666191d9a3cd0435cb93d221d0ec8f01559b9f015e81a4e510cbbe03acb
+  semantic_sha256: 49746d6d7223a8ccc373099ea34e142bec9cd05e7aab27b2a6a496d2c701a151
   anchors:
   - anchor: 'units/05-F5-probability/practice/p25.ipynb :: F5-probability — Practice p25 :: cell 1'
     heading_path:
@@ -17862,7 +19012,7 @@ notebooks:
   - rng.binomial
 - path: units/05-F5-probability/practice/p25_solution.ipynb
   kind: notebook
-  semantic_sha256: eff12a7f35418e82465719a947e01e5fc1a763413537b7fe8d19b72bb25a17fd
+  semantic_sha256: fe081c54ffd2eee33860c7e4e6882cef67f56c8ad1832e8fe243e063d3dcdd6f
   anchors:
   - anchor: 'units/05-F5-probability/practice/p25_solution.ipynb :: F5-probability — Practice p25 — Solution :: cell 1'
     heading_path:

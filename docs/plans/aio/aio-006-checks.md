@@ -179,7 +179,12 @@ Reloading the page clears it, and so does any fresh worker.
 
 **Changed on the way:** the runner serves every envelope that a saved book's pages may still speak (ruling 12), found by the delta reviews.
 
-**Not done when this was written:** py4kids' own full CI on the release branch, its merge, the deployment and the live check. They are recorded in py4kids' copy of this plan, and copied back.
+**py4kids, 2026-12-31.** `scripts/ci-local.sh --all-books` at `236fa8ae` (py4aio `24839b61` mirrored): **ALL GREEN**. Python tests 7,505 passed (2 skipped) and 85; site vitest 928, runner vitest 144; Playwright 500, offline 40, test-hooks build 10, reference solvers 5.
+A first run, at `e6623dc9`, failed one offline test: the audit counted a runner frame's document that the browser dropped with its page as not answered from the caches. It could not be brought back in 22 repeats. The audit now excuses exactly that case (`236fa8ae`; [codex] gpt-6.1-terra APPROVE in round 3, [opus] Opus 5.6 APPROVE WITH NITS, folded).
+By hand on the same commit, because the CI leaves aio content out: `browser-runs.sh --check` (all 763 and 25 programs run; all 73 and 6 items with cases agree in both runtimes) and the six site suites of `tools/aio/tests` (245 passed).
+The Python, contest and ACSL bundles equal those of schema 3.4.0, stamps aside.
+
+**Not done when this was merged:** the deployment and the live check.
 
 ## Rulings during implementation (for the content gate)
 

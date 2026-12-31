@@ -1,0 +1,172 @@
+cases_version: 1
+unit: F4-matrices
+complete: true
+items:
+  F4-p05:
+    sets:
+    - points: 'np.random.default_rng(51).normal(1.5, 2.5, (200, 2))'
+    - points: 'np.random.default_rng(53).uniform(-6, 11, (200, 2))'
+  F4-p06:
+    sets:
+    - {A: 'np.random.default_rng(61).normal(0.4, 1.3, (4, 3))', B: 'np.random.default_rng(62).normal(-0.3, 1.6, (3, 5))'}
+    - {A: 'np.random.default_rng(63).uniform(-3, 5, (4, 3))', B: 'np.random.default_rng(64).uniform(-6, 2, (3, 5))'}
+    - {A: 'np.random.default_rng(65).normal(2, 0.7, (4, 3))', B: 'np.random.default_rng(66).uniform(-1, 1, (3, 5))'}
+  F4-p07:
+    sets:
+    - W: 'np.random.default_rng(71).normal(0.5, 1.4, (6, 4))'
+    - W: 'np.random.default_rng(72).uniform(-4, 3, (6, 4))'
+    - W: 'np.random.default_rng(73).normal(-1, 2.2, (6, 4))'
+  F4-p08:
+    sets:
+    - v: 'np.array([1.37, -0.62, 2.45, 0.83])'
+    - v: 'np.array([-2.18, 3.71, 0.54, -1.29])'
+    - v: 'np.array([0.46, 1.93, -3.32, 2.67])'
+    - v: 'np.array([4.15, 0.28, 1.76, -5.43])'
+    - v: 'np.array([-0.91, -2.74, -1.58, 0.35])'
+  F4-p09:
+    sets:
+    - {left: 'np.array([1.7, -0.4, 2.3])', top: 'np.array([0.6, -1.9, 3.2, 0.8])'}
+    - {left: 'np.array([-2.6, 0.7])', top: 'np.array([1.3, 4.1, -0.9, 2.2, -3.7])'}
+    - {left: 'np.array([0.3, 5.2, -1.1, 2.9])', top: 'np.array([-0.8, 1.6, 0.9, 2.7])'}
+    - {left: 'np.array([3.4, 0.0, -1.7, 0.2, 6.3])', top: 'np.array([2.1, -4.6])'}
+    - {left: 'np.array([-5.3, 1.4, 0.9])', top: 'np.array([0.7, 3.8, -2.4])'}
+    - {left: 'np.array([0.55, -3.15, 1.85, 4.45])', top: 'np.array([7.3, 0.0, -0.35])'}
+  F4-p10:
+    sets:
+    - base: 'np.random.default_rng(101).normal(0, 1.2, (3, 5))'
+      scales: 'np.array([[1.3], [-0.7], [1.8], [0.6], [1.1], [-1.6], [-0.9], [1.4]])'
+    - base: 'np.random.default_rng(102).uniform(-2, 2, (3, 5))'
+      scales: 'np.array([[-0.8], [1.7], [0.9], [-1.2], [0.7], [1.9], [1.5], [-0.6]])'
+    - base: 'np.random.default_rng(103).normal(0, 0.9, (3, 5))'
+      scales: 'np.array([[1.6], [0.8], [-1.1], [1.9], [-0.7], [-1.3], [0.9], [1.2]])'
+    - base: 'np.random.default_rng(104).uniform(-1.5, 2.5, (3, 5))'
+      scales: 'np.array([[0.7], [-1.4], [-1.9], [0.8], [1.6], [1.2], [-1.7], [-1.1]])'
+    require:
+    - 'np.max(np.abs(np.corrcoef(base) - np.eye(3))) < 0.95'
+    - 'np.sum((np.abs(C) > 0.9) != (np.abs(C) > 0.999)) == 0'
+    - 'np.all(scales != 0)'
+  F4-p13: {}
+  F4-p14:
+    sets:
+    - W: 'np.random.default_rng(141).normal(0, 1.3, (5, 3))'
+    - W: 'np.random.default_rng(142).uniform(-3, 3, (5, 3))'
+    require:
+    - 'np.sum(C * C > 0.94) == 7'
+  F4-p16:
+    sets:
+    - D: 'np.random.default_rng(161).normal(0.3, 1.0, (400, 6))'
+    - D: 'np.random.default_rng(162).uniform(-2, 3, (400, 6))'
+    - D: 'np.random.default_rng(163).normal(-0.4, 0.8, (400, 6))'
+    - D: 'np.random.default_rng(164).normal(0.2, 1.5, (400, 6))'
+    - D: 'np.random.default_rng(165).uniform(-4, 1, (400, 6))'
+    rounding:
+      Gc: {digits: 8}
+    require:
+    - 'np.sum(Cc * Cc > 0.94) == 10'
+  F4-p17: {}
+  F4-p18: {}
+  F4-p19: {}
+  F4-p20: {}
+try-its-complete: true
+try-its:
+  f4-try-matrices-as-linear-maps:
+    concept: matrices-as-linear-maps
+    minutes: 5
+    form: program
+    answers:
+    - {what: soup_totals, place: part, observe: soup_totals, under: substituted, container: array}
+    - {what: main_source, place: part, observe: main_source, under: substituted, container: array}
+    sets:
+    - {nutrient_table: 'np.array([[12.0, 7.5], [2.0, 9.0]])', soup_spoons: 'np.array([3.0, 6.0])'}
+    - {nutrient_table: 'np.array([[6.0, 2.5, 1.0], [15.0, 40.0, 8.0], [1.5, 9.0, 22.0]])', soup_spoons: 'np.array([1.0, 4.0, 7.0])'}
+    - {nutrient_table: 'np.array([[25.0, 3.0, 14.0], [2.0, 11.0, 5.5], [30.0, 18.0, 45.0]])', soup_spoons: 'np.array([2.0, 9.0, 1.5])'}
+    - {nutrient_table: 'np.array([[5.0, 8.0, 2.0, 13.0], [0.5, 3.5, 17.0, 6.0], [21.0, 4.0, 9.0, 1.0], [7.0, 16.0, 10.0, 32.0]])', soup_spoons: 'np.array([6.0, 3.0, 8.0, 1.0])'}
+    - {nutrient_table: 'np.array([[9.0, 0.0, 33.0], [4.0, 28.0, 6.5], [50.0, 12.0, 19.0]])', soup_spoons: 'np.array([0.5, 2.5, 5.0])'}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}
+  f4-try-matrix-from-action:
+    concept: matrix-from-action
+    minutes: 5
+    form: program
+    answers:
+    - {what: gauge_matrix, place: part, observe: gauge_matrix, under: substituted, container: array}
+    sets:
+    - {n_tanks: '2'}
+    - {n_tanks: '3'}
+    - {n_tanks: '5'}
+    - {n_tanks: '6'}
+    - {n_tanks: '7'}
+    - {n_tanks: '8'}
+    - {n_tanks: '9'}
+    - {n_tanks: '10'}
+    - {n_tanks: '11'}
+    - {n_tanks: '12'}
+  f4-try-matrix-multiplication:
+    concept: matrix-multiplication
+    minutes: 5
+    form: program
+    answers:
+    - {what: last_day_kg, place: part, observe: last_day_kg, under: substituted, container: array}
+    - {what: n_products, place: part, observe: n_products, under: substituted, scalar: true, enumerable: true}
+    sets:
+    - {flour_use: 'np.array([[0.75, 0.2, 0.4], [0.1, 0.6, 0.35]])', cake_orders: 'np.array([[3, 7, 5], [6, 1, 4], [2, 9, 8]])'}
+    - {flour_use: 'np.array([[0.3, 0.45], [0.8, 0.15], [0.05, 0.7], [0.6, 0.25], [0.55, 0.9]])', cake_orders: 'np.array([[5, 2, 9], [4, 8, 7]])'}
+    - {flour_use: 'np.array([[0.2, 0.0, 0.65, 0.35], [0.5, 0.85, 0.1, 0.4], [0.15, 0.3, 0.0, 0.95]])', cake_orders: 'np.array([[1, 6], [7, 3], [0, 5], [4, 11]])'}
+    - {flour_use: 'np.array([[0.4], [0.9], [0.25], [0.7]])', cake_orders: 'np.array([[12, 5, 10, 8, 13]])'}
+    - {flour_use: 'np.array([[0.35, 0.8, 0.5, 0.1, 0.6]])', cake_orders: 'np.array([[2, 5, 1, 9], [8, 0, 4, 3], [6, 7, 10, 12], [3, 3, 5, 1], [1, 4, 2, 7]])'}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}
+  f4-try-gram-matrices:
+    concept: gram-matrices
+    minutes: 5
+    form: program
+    answers:
+    - {what: gap_length, place: part, observe: gap_length, under: substituted, scalar: true}
+    discloses:
+      'literal 2': A row number in these sets. In the solution it is a factor of the expansion.
+      'literal 2.0': An entry of these Gram matrices. In the solution it is a factor of the expansion.
+    sets:
+    - {kept_gram: 'np.array([[26.0, -23.0, 2.0, 9.0], [-23.0, 23.0, -6.0, -7.0], [2.0, -6.0, 19.0, -2.0], [9.0, -7.0, -2.0, 6.0]])', row_a: '0', row_b: '2'}
+    - {kept_gram: 'np.array([[17.0, -5.0, 9.0, 6.0], [-5.0, 13.0, 13.0, -10.0], [9.0, 13.0, 26.0, -8.0], [6.0, -10.0, -8.0, 8.0]])', row_a: '3', row_b: '1'}
+    - {kept_gram: 'np.array([[6.25, -6.0, 0.25, 0.0], [-6.0, 6.5, -1.75, 0.0], [0.25, -1.75, 3.75, 0.5], [0.0, 0.0, 0.5, 9.0]])', row_a: '0', row_b: '3'}
+    - {kept_gram: 'np.array([[17.0, -6.0, 10.0, 1.0], [-6.0, 9.0, -12.0, 0.0], [10.0, -12.0, 17.0, 2.0], [1.0, 0.0, 2.0, 5.0]])', row_a: '1', row_b: '0'}
+    - {kept_gram: 'np.array([[5.25, 3.5, 1.5, 3.5], [3.5, 12.25, -8.5, 3.5], [1.5, -8.5, 10.25, 0.5], [3.5, 3.5, 0.5, 3.0]])', row_a: '1', row_b: '2'}
+    - {kept_gram: 'np.array([[9.0, -4.0, 1.0, 10.0], [-4.0, 13.0, 8.0, -3.0], [1.0, 8.0, 22.0, 6.0], [10.0, -3.0, 6.0, 26.0]])', row_a: '3', row_b: '0'}
+    - {kept_gram: 'np.array([[10.25, -3.25, 3.0, 2.5], [-3.25, 6.5, 2.75, 0.5], [3.0, 2.75, 3.5, 1.0], [2.5, 0.5, 1.0, 5.0]])', row_a: '2', row_b: '1'}
+    - {kept_gram: 'np.array([[14.0, 11.0, 5.0, 5.0], [11.0, 14.0, -1.0, 11.0], [5.0, -1.0, 14.0, 2.0], [5.0, 11.0, 2.0, 17.0]])', row_a: '0', row_b: '3'}
+    - {kept_gram: 'np.array([[22.0, -21.0, -7.0, 3.0], [-21.0, 30.0, 5.0, -12.0], [-7.0, 5.0, 17.0, 8.0], [3.0, -12.0, 8.0, 14.0]])', row_a: '2', row_b: '3'}
+    - {kept_gram: 'np.array([[7.0, 3.0, 6.0, -6.0], [3.0, 18.0, -8.0, 4.0], [6.0, -8.0, 25.0, -6.0], [-6.0, 4.0, -6.0, 15.0]])', row_a: '2', row_b: '0'}
+  f4-try-linear-independence-span:
+    concept: linear-independence-span
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three integers, written (list, a, b)'}
+  f4-try-rank:
+    concept: rank
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  f4-try-invertibility-via-rank:
+    concept: invertibility-via-rank
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'One whole number, without the letter t'}
+  f4-try-outer-products:
+    concept: outer-products
+    minutes: 5
+    form: program
+    answers:
+    - {what: full_table, place: part, observe: full_table, under: substituted, container: array}
+    sets:
+    - {kept_row: 'np.array([6.0, 10.0, 3.0])', kept_col: 'np.array([10.0, -5.0])', row_at: '0', col_at: '1'}
+    - {kept_row: 'np.array([3.0, 7.5])', kept_col: 'np.array([4.0, 0.5, 3.0])', row_at: '2', col_at: '0'}
+    - {kept_row: 'np.array([-6.0, -12.0, 15.0])', kept_col: 'np.array([-5.0, 15.0, -10.0])', row_at: '1', col_at: '2'}
+    - {kept_row: 'np.array([0.75, -3.0])', kept_col: 'np.array([3.0, 0.75])', row_at: '1', col_at: '0'}
+    - {kept_row: 'np.array([5.0, 2.5, 10.0])', kept_col: 'np.array([3.0, 7.0, 1.0, 2.5])', row_at: '3', col_at: '1'}
+    - {kept_row: 'np.array([6.0, -20.0, 10.0, 15.0])', kept_col: 'np.array([15.0])', row_at: '0', col_at: '3'}
+    - {kept_row: 'np.array([9.0, -3.0])', kept_col: 'np.array([7.5, -6.0, 12.0, 3.0, 9.0])', row_at: '4', col_at: '0'}
+    - {kept_row: 'np.array([-10.5, -1.5, -3.0, -0.75])', kept_col: 'np.array([-3.0, 8.0, 4.0])', row_at: '0', col_at: '2'}
+    - {kept_row: 'np.array([0.75, 1.0, -1.5, 2.5])', kept_col: 'np.array([6.0, 16.0, 1.0, -12.0])', row_at: '2', col_at: '1'}
+    - {kept_row: 'np.array([8.0])', kept_col: 'np.array([36.0, 8.0, 20.0])', row_at: '1', col_at: '0'}
+    forbid:
+    - {banned: [for, while, comprehension], scope: editor}

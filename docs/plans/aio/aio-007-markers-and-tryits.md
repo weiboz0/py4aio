@@ -186,7 +186,7 @@ The gate of the site part is closed.
 - Before the release runs, on py4aio `0b79ea3`: the root suite 1,276 passed; `tools/aio/tests` 3,320 passed, with one failure that waits for the ledgers; all 755 solution and lesson notebooks ran clean; `overlap-scan --require-corpus` passed for both books.
 - The two-runtime run: all 21 programs, their authored mistakes and the independent solutions give the same verdicts in CPython and in the browser's Python. The last `browser-runs.sh --write`, on py4kids `76b0012f`: all 763 programs of `aio-ml` and 25 of `aio-dl` ran, and all 73 and 6 items with cases agreed; 42 new rows, none lost.
 - Playwright, on the release build of 2026-12-31, one worker: `aio-tryits.spec.ts` 12 of 12 (one of them after a fix of the test), `program-cases` 13, `aio-runs` 12, `envelope-version` 1, and offline 19 (every book end to end, and `packages.spec.ts`). Then on py4kids `2d6cdcc8` (with sav-007..009), one worker, all passed: `aio-tryits` and `aio` 22 in one run, `runner` 12, `variants` 21, `answer-variants` 118, `isolation` 8, `headers` 26, `acsl-tryits` 30, `acsl-cases` 35, `build-audit` and `runner-unisolated` 3, the service-worker project 8, and of `e2e-pwa` `ui` 7, `update` 5, `answer-variants` 1 and `pwa` 7. Not run there: the `@hooks` tests and lighthouse.
-- The Python and ACSL bundles are identical to those of schema 3.4.0, stamps aside. To be repeated on the release commit.
+- The Python and ACSL bundles are identical to those of schema 3.4.0, stamps aside. Repeated on the release commit: the same.
 
 **Deviations from the plan**
 
@@ -215,7 +215,12 @@ The gate of the site part is closed.
 - aio-008: Try-its for the other 21 units; then the two book flags.
 - The user's decision whether py4kids' CI runs the four aio suites that need the runner (`test_site_tryits`, `test_site_cases`, `test_case_runs`, `test_site_runnable`; about 70 seconds). Today neither repository's gate runs them.
 
-**Not done when this was written:** py4kids' own full CI on the release branch, its merge, the deployment and the live check. They are recorded in py4kids' copy of this plan, and copied back.
+**py4kids, 2026-12-31.** `scripts/ci-local.sh --all-books` at `236fa8ae` (py4aio `24839b61` mirrored): **ALL GREEN**. Python tests 7,505 passed (2 skipped) and 85; site vitest 928, runner vitest 144; Playwright 500, offline 40, test-hooks build 10, reference solvers 5.
+A first run, at `e6623dc9`, failed one offline test: the audit counted a runner frame's document that the browser dropped with its page as not answered from the caches. It could not be brought back in 22 repeats. The audit now excuses exactly that case (`236fa8ae`; [codex] gpt-6.1-terra APPROVE in round 3, [opus] Opus 5.6 APPROVE WITH NITS, folded).
+By hand on the same commit, because the CI leaves aio content out: `browser-runs.sh --check` (all 763 and 25 programs run; all 73 and 6 items with cases agree in both runtimes) and the six site suites of `tools/aio/tests` (245 passed).
+The Python, contest and ACSL bundles equal those of schema 3.4.0, stamps aside.
+
+**Not done when this was merged:** the deployment and the live check.
 
 ## Rulings during implementation (for the content gate)
 

@@ -426,7 +426,7 @@ def test_the_split_needs_no_solution(name: str) -> None:
             assert (without.given, without.editor, without.placeholders) == (
                 with_solution.given, with_solution.editor, with_solution.placeholders), raw["id"]
             checked += 1
-    assert checked == {"aio-ml": 216, "aio-dl": 7}[name]
+    assert checked == {"aio-ml": 215, "aio-dl": 7}[name]
 
 
 # --- the bundle and the runner agree -------------------------------------------------------------
