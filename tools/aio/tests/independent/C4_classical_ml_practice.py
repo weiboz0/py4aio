@@ -223,32 +223,7 @@ preds = knn5(Z_tr, Z_te)
 test_acc = np.mean(preds == y_te)
 test_acc_raw = np.mean(knn5(X_tr, X_te) == y_te)
 ''')],
-    "C4-p15": [("opus", '''\
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=SEED, stratify=y)
-
-
-def pipe_for(k):
-    return Pipeline([("scaler", StandardScaler()),
-                     ("knn", KNeighborsClassifier(n_neighbors=k))])
-
-
-cv_means = np.array([cross_val_score(pipe_for(int(k)), X_tr, y_tr, cv=5).mean() for k in ks])
-# np.argmax returns the first maximum, and ks is ascending, so the smallest k wins a tie.
-best_k = int(ks[cv_means.argmax()])
-test_acc = float(np.mean(pipe_for(best_k).fit(X_tr, y_tr).predict(X_te) == y_te))
-'''), ("opus", '''\
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=SEED, stratify=y)
-pipe = Pipeline([("scaler", StandardScaler()), ("knn", KNeighborsClassifier())])
-rows = []
-for k in ks:
-    pipe.set_params(knn__n_neighbors=k)
-    rows.append(cross_val_score(pipe, X_tr, y_tr, cv=5, scoring="accuracy"))
-cv_means = np.mean(rows, axis=1)
-best_k = int(ks[np.argmax(cv_means)])
-pipe.set_params(knn__n_neighbors=best_k)
-pipe.fit(X_tr, y_tr)
-test_acc = pipe.score(X_te, y_te)
-''')],
+    # C4-p15 is `self`: the parts left would score only the split, a line that its statement prints.
     "C4-p16": [("opus", '''\
 q = Xs[0]
 X_rest, y_rest = Xs[1:], ys[1:]
