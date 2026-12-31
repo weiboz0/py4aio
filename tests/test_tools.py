@@ -1584,6 +1584,7 @@ def test_ci_local_has_exact_six_real_steps():
         'step "4/6 curriculum + assets"',
         "site-check",
         "prereq-check coverage-check scope-check",
+        "parity-audit teaching-check cases-check; do",
         "overlap-scan --require-corpus",
         "scripts/aio/verify-register.py",
         "tools.aio.audit_curriculum",
@@ -1605,7 +1606,9 @@ def test_ci_local_has_exact_six_real_steps():
     for removed in ("site-env.sh", "build-site.sh", "pnpm", "bash scripts/build-pdf.sh",
                     "bash scripts/build-book.sh", "tools.ci_scope", "publish-audit",
                     "lesson-outputs-check", "judge-check", "source-policy", "technique-spiral",
-                    "acsl-check", "teaching-check", "cases-check", "lab-check", "turtle-check",
+                    "acsl-check", "lab-check", "turtle-check",
+                    # The aio books have checks of their own by these names (plans aio-006, aio-007).
+                    'book_run "$book" teaching-check', 'book_run "$book" cases-check',
                     "exec-solutions", "exec-lessons", "glove_integrity", "recsys", "roar"):
         assert removed not in text, removed
 
@@ -1618,7 +1621,8 @@ def test_ci_local_reads_books_from_registry():
     for book in registry["books"]:
         assert book["id"] not in text
     assert 'yaml.safe_load(open("books.yaml"' in text
-    assert 'SUPPORTED = ("publication", "site")' in text
+    assert ('SUPPORTED = ("publication", "site", "test_cases", "teaching_markers", "try_its_complete")\n'
+            'UNSUPPORTED = ("judge", "patterns", "acsl", "labs")') in text
     assert 'if book.get("content_model") != "aio":' in text
     for flag, gated in (
         ("site", ('book_run "$book" site-check',)),
