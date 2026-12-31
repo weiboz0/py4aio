@@ -110,3 +110,6 @@ Fresh Opus subagents write statements from the audit's `task` lines and the less
 4. Try-its follow Set A's rules in `cases-check`: their answers may be shown.
 5. `vary` and the number of sets are read from `sets`.
 6. `try_its_complete` requires `teaching_markers` and `test_cases`.
+7. **Keys.** As in design 015 D4, a Try-it has two keys: its item `<book>/<unit>/<part>/<id>` (the `try-it` cell's id, in its lesson part) and its panel block, the same with `#panel`. Its starter has no key.
+   The ledgers in `site/ids/` are rebuilt only with the site export of Try-its, never before: a ledger written now would give the starters keys that must be retired later.
+   So this branch merges after that export exists; until then `test_real_ledgers_match` fails by design.
