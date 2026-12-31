@@ -22,6 +22,7 @@ from tools.aio.checks.tolerance import check_tolerance
 from tools.aio.checks.unit_order import check_unit_order
 from tools.aio.model import Report
 from tools.aio.parity_audit import check_parity_audit
+from tools.aio.teaching import check_teaching
 
 CheckFn = Callable[..., Report]
 
@@ -57,6 +58,10 @@ SUBCOMMANDS: dict[str, tuple[str, CheckFn | None]] = {
     "cases-check": (
         "run every unit's cases.yaml against its rules (plan aio-006)",
         check_cases,
+    ),
+    "teaching-check": (
+        "check the teaching markers and the in-class Try-its of every lesson (plan aio-007)",
+        check_teaching,
     ),
     "new-mocktest": ("scaffold a mock test from the blueprint", None),
 }
@@ -124,9 +129,15 @@ def main(argv: list[str] | None = None) -> int:
                 "--import", metavar="FILE", nargs="+", dest="import_files",
                 help="merge fragments into the table; accept every item that has no error",
             )
+        if name == "teaching-check":
+            command_parser.add_argument("--unit", metavar="UNIT", help="check one unit (`F1`)")
+            command_parser.add_argument(
+                "--write-markers", action="store_true",
+                help="put the markers where the audit table says, and change nothing else",
+            )
         if name == "cases-check":
             command_parser.add_argument("--unit", metavar="UNIT", help="check one unit (`F1`)")
-            command_parser.add_argument("--item", metavar="ITEM", help="check one item (`F1-p03`)")
+            command_parser.add_argument("--item", metavar="ITEM", help="check one item (`F1-p03`), or a Try-it by its id")
         if name == "overlap-scan":
             # py4kids aio-001 Phase D: the overlap gates' fail-closed modes.
             command_parser.add_argument(
@@ -221,6 +232,8 @@ def main(argv: list[str] | None = None) -> int:
                     book.root, write=args.write, observe=args.observe, accept_item=args.accept,
                     fragment=args.check_fragment, import_files=args.import_files,
                 )
+            elif args.command == "teaching-check":
+                report = check(book.root, unit=args.unit, write=args.write_markers)
             elif args.command == "cases-check":
                 report = check(book.root, unit=args.unit, item=args.item)
             elif args.command == "answerkey-check":

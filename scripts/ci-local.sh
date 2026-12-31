@@ -102,10 +102,11 @@ from pathlib import Path
 import yaml
 
 # The flags this gate runs: `publication` (the aio editions, step 5), `site` (the aio site-check,
-# step 4; the site itself is built in py4kids) and `test_cases` (the aio cases-check, step 4). Every other py4kids flag needs its steps restored
-# from py4kids first.
-SUPPORTED = ("publication", "site", "test_cases")
-UNSUPPORTED = ("judge", "patterns", "acsl", "labs", "teaching_markers", "try_its_complete")
+# step 4; the site itself is built in py4kids), `test_cases` (the aio cases-check, step 4), and
+# `teaching_markers` and `try_its_complete` (the aio teaching-check, step 4). Every other py4kids
+# flag needs its steps restored from py4kids first.
+SUPPORTED = ("publication", "site", "test_cases", "teaching_markers", "try_its_complete")
+UNSUPPORTED = ("judge", "patterns", "acsl", "labs")
 
 catalog = yaml.safe_load(open("books.yaml", encoding="utf-8"))
 if catalog.get("books_version") != 2:
@@ -316,6 +317,11 @@ for index in "${!AIO_IDS[@]}"; do
     relative=${notebook#"$book_root"/}
     aio_in_exec_scope "$relative" || continue
     echo "executing [$book]: $relative"
+    if grep -q '"try-it"' "$notebook"; then
+      # A lesson runs without its Try-it starters, and each starter runs alone (plan aio-007).
+      AIO_BOOK_ROOT="$book_root" uv run --group aio python -m tools.aio.tryits run-lesson "$notebook"
+      continue
+    fi
     (cd "$book_root" && AIO_BOOK_ROOT="$book_root" uv run --project .. --group aio jupyter execute "$relative")
   done
 done
@@ -334,7 +340,7 @@ if ((${#AIO_IDS[@]})); then
   # aio per-book checks (usaaio step 5; hygiene-check ran in step 3). Exit 3 is the printed SKIP,
   # tolerated here exactly as usaaio does; --all-books then runs the fail-closed overlap scan.
   for book in "${AIO_IDS[@]}"; do
-    for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check parity-audit cases-check; do
+    for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check parity-audit teaching-check cases-check; do
       echo "running [$book]: $c"
       aio_tools --book "$book" "$c" || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
     done

@@ -23,7 +23,9 @@ books_version: 2
 #                labs/real-sim.ipynb, curriculum/labs.yaml and the lab-check.
 #   teaching_markers: lesson.ipynb `teaches: [concept-id, ...]` cell markers (design 015 D4):
 #                each `introduces:` id is marked once on its teaching section's heading cell,
-#                enforced by teaching-check. Not allowed on an `aio` book.
+#                enforced by teaching-check. On an `aio` book each `concepts_taught` id is marked in
+#                the ordered lesson, where the audit table says (`py4kids-tools aio teaching-check`,
+#                tools/aio/teaching.py; design 019 D7).
 #   test_cases:  ten test cases per exercise (design 015 D1-D3), enforced by cases-check.
 #                An `aio` book's cases follow design 019 D3-D5 and are checked by
 #                `py4kids-tools aio cases-check` (tools/aio/cases.py). In a py4kids book without `judge`, a unit's cases.yaml
@@ -39,7 +41,7 @@ books_version: 2
 #   try_its_complete: book-wide Try-it completeness (plan tryit-004): every unit's every
 #                `introduces:` id has its Try-it, including a unit with no cases.yaml, whatever
 #                a unit's `try-its-complete` key says; enforced by cases-check. Requires
-#                test_cases and teaching_markers. Not allowed on an `aio` book.
+#                test_cases and teaching_markers. On an `aio` book, teaching-check enforces it.
 #
 # `dependency_group` (string, not a boolean flag): the name of the `pyproject.toml`
 # [dependency-groups] entry a book's heavy commands must run under (design 011 §7). When set,

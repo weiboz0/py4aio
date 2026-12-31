@@ -22,11 +22,12 @@ _REGISTRY_REQUIRED_KEYS = frozenset({"books_version", "books"})
 _AIO_CONTENT_MODEL = "aio"
 _BOOK_KEYS = frozenset({"id", "number", "root", "depends_on", "content_model", "aio_round"})
 # Optional keys of an aio record. A `publication: true` book must carry a title and a subtitle;
-# tools key on the `publication` flag, never on book ids. `test_cases` (design 019 D3) is read with
-# `tools.books.book_flag`. `dependency_group`, `site` and `lesson_budget` are py4kids registry keys
+# tools key on the `publication` flag, never on book ids. `test_cases` (design 019 D3),
+# `teaching_markers` and `try_its_complete` (D7, D8) are read with `tools.books.book_flag`. `dependency_group`, `site` and `lesson_budget` are py4kids registry keys
 # the aio tools do not read.
+_BOOK_FLAGS = ("test_cases", "teaching_markers", "try_its_complete")
 _BOOK_OPTIONAL_KEYS = frozenset(
-    {"title", "subtitle", "publication", "dependency_group", "site", "lesson_budget", "test_cases"}
+    {"title", "subtitle", "publication", "dependency_group", "site", "lesson_budget", *_BOOK_FLAGS}
 )
 # Undeclared top-level folders with this prefix are refused (the aio book-root namespace).
 _AIO_ROOT_PREFIX = "aio-"
@@ -170,8 +171,11 @@ def _publication_fields(raw: dict[str, Any], *, label: str) -> tuple[str, str, b
     publication = raw.get("publication", False)
     if type(publication) is not bool:
         raise ValueError(f"{label}.publication must be a boolean")
-    if type(raw.get("test_cases", False)) is not bool:
-        raise ValueError(f"{label}.test_cases must be a boolean")
+    for flag in _BOOK_FLAGS:
+        if type(raw.get(flag, False)) is not bool:
+            raise ValueError(f"{label}.{flag} must be a boolean")
+    if raw.get("try_its_complete") and not (raw.get("teaching_markers") and raw.get("test_cases")):
+        raise ValueError(f"{label}.try_its_complete requires teaching_markers and test_cases")
     texts: list[str] = []
     for key in ("title", "subtitle"):
         value = raw.get(key, "")
