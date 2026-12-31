@@ -157,6 +157,9 @@ Reloading the page clears it, and so does any fresh worker.
 - `[FIXED]` A saved book's old pages (version 3) beside this runner, after a complete update, got no answer at all. This is the common case.
 - `[FIXED]` A stopped or unscored "Check these values" started the practice line.
 
+**Round 2 (ae309166 to 8c081bfa): [codex] gpt-6.1-terra: REJECT**; the first finding is closed, one new.
+- `[FIXED]` With two requests on their way to an older runner, a Stop pressed after the first was refused and before the run was did not reach the run. A run now remembers its Stop, which goes again after the run.
+
 ## Post-Execution Report
 
 ## Rulings during implementation (for the content gate)
