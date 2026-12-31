@@ -1,0 +1,12 @@
+# F4-matrices Errata
+
+## Practice p14: the words could shut out the pair that is asked for
+
+**Corrected:** 2026-12-31 (Plan aio-008)
+
+Part (b) asked for the largest |cosine| "below the exact-1 diagonal".
+Two rows that lie on one line also have a |cosine| of 1, and with rounding it can come out as exactly 1.0.
+Read word for word, the limit then left out the very pair that the problem looks for.
+
+The statement now compares all pairs with i < j and leaves out only the diagonal.
+The data, the solution and its answers are unchanged.

@@ -1723,16 +1723,21 @@ units:
     answers:
     - {what: apply_map with another matrix, place: part, observe: 'apply_map(np.array([[1.0, 2.0], [-3.0, 0.5]]),
         points)[3::8]', under: substituted}
-    - {what: turned, place: part, observe: 'turned[::8]', under: substituted}
-    - {what: lengths_before, place: part, observe: 'lengths_before[::4]', under: substituted}
-    - {what: lengths_after, place: part, observe: 'lengths_after[::4]', under: substituted}
+    - {what: '`apply_map` works by broadcasting and an axis sum only, with no ready-made product function', place: checklist}
+    - {what: 'turned, all 200 rows', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(24, 200)),
+        turned)', under: substituted}
+    - {what: 'lengths_before, all 200 entries', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        200)), lengths_before)', under: substituted}
+    - {what: 'lengths_after, all 200 entries', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(40,
+        200)), lengths_after)', under: substituted}
     - {what: max_length_change, place: part, observe: 0 <= max_length_change < 1e-9, under: substituted, predicate: true,
       scalar: true}
     - {what: '`max_length_change` is computed from the two arrays of lengths, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
+          apply_map]}}
     reviewed: 52b9ab106a40cd28
-    review_digest: 2c3076dabb88bad3
+    review_digest: e48f1aa688a7d573
   - id: F4-p06
     fingerprint: 2f97deb244bd2b7a
     kind: code
@@ -1750,7 +1755,8 @@ units:
     sets: 3
     answers:
     - {what: matmul_manual on another pair of shapes, place: part, observe: 'matmul_manual(B.T, A.T)', under: substituted}
-    - {what: two nested loops over the output entries in `matmul_manual`, place: checklist}
+    - {what: 'two nested loops over the output entries in `matmul_manual`, and each entry an explicit sum of products',
+      place: checklist}
     - {what: C_manual, place: part, observe: C_manual, under: substituted}
     - {what: C_fast, place: part, observe: C_fast, under: substituted}
     - {what: agreement_gap, place: part, observe: 0 <= agreement_gap < 1e-9, under: substituted, predicate: true,
@@ -1759,7 +1765,7 @@ units:
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot'], scope: {functions: [matmul_manual]}}
     reviewed: 2f97deb244bd2b7a
-    review_digest: d2a95586c542d5ae
+    review_digest: 7f946b4f8102ad63
   - id: F4-p07
     fingerprint: fc7cf288838c2fd2
     kind: code
@@ -1777,6 +1783,7 @@ units:
     sets: 3
     answers:
     - {what: gram on fewer rows, place: part, observe: 'gram(W[1:4])', under: substituted}
+    - {what: '`gram` works by broadcasting and an axis sum only, with no ready-made product function', place: checklist}
     - {what: G, place: part, observe: G, under: substituted}
     - {what: diag_check, place: part, observe: 0 <= diag_check < 1e-9, under: substituted, predicate: true, scalar: true}
     - {what: '`I` and `J`', place: part, observe: 'np.shape(I) == (6, 1) and np.shape(J) == (1, 6) and np.array_equal(np.ravel(I),
@@ -1786,9 +1793,10 @@ units:
     - {what: no transpose-style call in the symmetry check (this ban covers that step only), place: checklist}
     - {what: '`diag_check` and `sym_check` are computed from `G` and `W`, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
+        functions: [gram]}}
     reviewed: fc7cf288838c2fd2
-    review_digest: b38870c9425a9ce3
+    review_digest: 3070b2820ac8673e
   - id: F4-p08
     fingerprint: 3817b9fb44301af4
     kind: code
@@ -1814,7 +1822,7 @@ units:
     reviewed: 3817b9fb44301af4
     review_digest: 00077de432ada827
   - id: F4-p09
-    fingerprint: 9408977f5f388795
+    fingerprint: 319c9c8d56e9d571
     kind: code
     packages: [numpy]
     slots:
@@ -1830,6 +1838,7 @@ units:
     sets: 6
     answers:
     - {what: outer, place: part, observe: 'outer(left, top)', under: substituted}
+    - {what: '`outer` works by pure broadcasting, with no ready-made product function', place: checklist}
     - {what: P, place: part, observe: 'np.shape(P) == (3, 4) and abs(np.subtract(P, outer(u, v))).max() < 1e-9',
       under: printed, predicate: true}
     - {what: row_ratios, place: part, observe: 'np.shape(row_ratios) == (3, 4) and abs(np.multiply(row_ratios, v)
@@ -1839,9 +1848,10 @@ units:
     - {what: ratio_gap, place: part, observe: 0 <= ratio_gap < 1e-9, under: printed, predicate: true, scalar: true}
     - {what: '`ratio_gap` is computed from `col_of_ratios` and `u`, not typed in', place: checklist}
     forbid:
-    - {banned: [np.outer, np.matmul, np.dot, for, while, comprehension, matmul, 'method:dot'], scope: editor}
-    reviewed: 9408977f5f388795
-    review_digest: 6968758dcdec0939
+    - {banned: [np.outer, np.matmul, np.dot, for, while, comprehension, matmul, 'method:dot'], scope: {functions: [
+          outer]}}
+    reviewed: 319c9c8d56e9d571
+    review_digest: 95299644b9019b9e
   - id: F4-p10
     fingerprint: 6aebda675bae2e14
     kind: code
@@ -1861,8 +1871,8 @@ units:
     sets: 4
     answers:
     - {what: gram on another set of rows, place: part, observe: gram(base), under: substituted}
-    - {what: G, place: part, observe: 'G[:6]', under: substituted}
-    - {what: C, place: part, observe: 'C[:6]', under: substituted}
+    - {what: 'G, all 8 rows', place: part, observe: 'np.dot(np.random.default_rng(9).normal(size=(6, 8)), G)', under: substituted}
+    - {what: 'C, all 8 rows', place: part, observe: 'np.dot(np.random.default_rng(9).normal(size=(6, 8)), C)', under: substituted}
     - {what: family_of_row0, place: checklist, presence: {name: family_of_row0, kind: values}}
     - {what: n_families, place: checklist, presence: {name: n_families, kind: number}}
     - {what: 'no loop for `C`, nor for anything else but the count of the families', place: checklist}
@@ -1870,7 +1880,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
         functions: [gram]}}
     reviewed: 6aebda675bae2e14
-    review_digest: a58336c91f40ddc8
+    review_digest: ac444c2065402c0b
   - id: F4-p11
     fingerprint: 72b6151c93f926d3
     kind: proof
@@ -1954,13 +1964,14 @@ units:
         part tests the relation for the student''s own pair.'}
     - {what: dependence_gap, place: part, observe: 0 <= dependence_gap < 1e-9, under: substituted, predicate: true,
       scalar: true, survives: {dependence_gap.zeros: 'The part only bounds the gap, and an exact zero is allowed.'}}
-    - {what: (d) what (c) certifies about the independence of the rows, place: checklist}
+    - {what: '(d) what (c) certifies about the independence of the rows; a limit from (c) alone is a right answer,
+        and so is one that also uses the number of columns', place: checklist}
     - {what: '`dependence_gap` is computed from the two rows and `alpha`, not typed in', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
         functions: [gram]}}
     reviewed: c5a49a45277ca1f8
-    review_digest: 07ca086e21156b8e
+    review_digest: b64fc076192a77b1
   - id: F4-p15
     fingerprint: 06c92fa3567d24a0
     kind: code
@@ -2030,17 +2041,18 @@ units:
       predicate: true}
     - {what: I_min, place: checklist, presence: {name: I_min, kind: number}}
     - {what: (b) the reasoning on the independent directions of the columns, place: checklist}
-    - {what: '`us` and `vs`', place: part, observe: 'np.linalg.matrix_rank(us) == len(us) == len(vs) == np.linalg.matrix_rank(vs)
-        and all(abs(sum(np.multiply(left, np.dot(right, x)) for left, right in zip(us, vs)) - np.dot(S, x)).max()
-        < 1e-9 for x in np.tri(4))', under: printed, predicate: true, invariant: true, property: 'The part states
-        what the statement asks: the outer products add up to `S`, and no row of either array is a combination of
-        the others, so none is wasted. It does not say how many there are.'}
+    - {what: '`us` and `vs`', place: part, observe: 'len(us) == len(vs) and all(np.linalg.det(np.inner(rows, rows))
+        > 1e-9 * np.prod(np.sum(np.square(rows), axis=1)) for rows in (us, vs)) and all(abs(sum(np.multiply(left,
+        np.dot(right, x)) for left, right in zip(us, vs)) - np.dot(S, x)).max() < 1e-9 for x in np.tri(4))', under: printed,
+      predicate: true, invariant: true, property: 'The part states what the statement asks: the outer products add
+        up to `S`, and no row of either array is a combination of the others, so none is wasted. It does not say
+        how many there are.'}
     - {what: decomp_gap, place: part, observe: 0 <= decomp_gap < 1e-9, under: printed, predicate: true, scalar: true}
     - {what: (d) why fewer outer products cannot work, place: checklist}
     - {what: '`decomp_gap` is computed from `us`, `vs` and `S` by broadcasting only, not typed in', place: checklist}
     - {what: (b) uses no `np.linalg` call (the ban covers that part only), place: checklist}
     reviewed: 380d1ed2ad171b57
-    review_digest: fc0dd19ad0da77ef
+    review_digest: 90c71e142ba9f14f
   - id: F4-p18
     fingerprint: ea1a729d640e0ebc
     kind: code

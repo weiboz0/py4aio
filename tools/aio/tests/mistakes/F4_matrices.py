@@ -6,8 +6,11 @@ MISTAKES = {
          "(M[None, :, :] * points[:, :, None]).sum(axis=1)"),
         ("the square root of the lengths is forgotten", "lengths_after = np.sqrt((turned * turned).sum(axis=1))",
          "lengths_after = (turned * turned).sum(axis=1)"),
-        ("lengths of the columns, not of the points", "np.sqrt((points * points).sum(axis=1))",
-         "np.sqrt((points * points).sum(axis=0))"),
+        ("the Manhattan length is taken", "np.sqrt((points * points).sum(axis=1))", "np.abs(points).sum(axis=1)"),
+        ("one length for all the points together", "np.sqrt((points * points).sum(axis=1))",
+         "np.full(200, np.sqrt((points * points).sum()))"),
+        ("the last points are not turned", "turned = apply_map(M, points)",
+         "turned = apply_map(M, points)\nturned[-7:] = points[-7:]"),
     ],
     "F4-p06": [
         ("the products are averaged, not summed", "np.sum(A[i, :] * B[:, j])", "np.mean(A[i, :] * B[:, j])"),
