@@ -1,5 +1,6 @@
 cases_version: 1
 unit: F6-svd-spectral
+complete: true
 items:
   F6-p07: {}
   F6-p08:
