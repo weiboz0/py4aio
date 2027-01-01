@@ -129,3 +129,20 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 - Opus also ran the scratch program of every item that the errata entries name: each was refused before.
 
 ## Post-Execution Report
+
+**Done (2027-01-01):** all five phases, for F1 to F6, C2 to C4, C11, C12 and the capstone units that the plan names. 11 units have new entries in `ERRATA.md`.
+
+- **Full gate:** `scripts/ci-local.sh --all-books` at `624d962`, **ALL GREEN** at the first run: 1,276 and 3,357 tests (160 skipped, as in the run before: they need the code runner, which is in py4kids), register 437/437, the three mutation verifiers 5/5, all editions of both books, guard. Later commits change only this report.
+- **Numbers in prose (E 2):** everything in the changed notebooks was compared with fresh runs by someone who had not written it. That found four older errors and nine unclear wordings, all repaired.
+- **Blind solving (E 7):** both reviewers solved the 22 problems whose statement, data or contract changed; all answers agree.
+- **Weak checks (phase B):** of 56 planted mistakes, 55 passed the old checks, and all fail the new ones. 59 rows of the audit were reviewed and accepted.
+- **Browser's Python (E 5):** 47 blocks and solutions and 40 items run again in the site's Python, without a mismatch; C12 p21 on the site's older scikit-learn too. This is the runner in Node. **No page was opened in a browser.**
+
+**Deviations**
+- The plan's own number for C2 p16 (8.9, v2) was impossible as well; it is 11.5.
+- After the gate closed, F5 p21's example changed once more (`624d962`), because its value was a step of the answer. Codex approved that change by itself.
+- The message of commit `aa3ba31` says that the audit rows were accepted. They were not; `244c440` did it.
+
+**Not live.** The website still shows the old texts. py4kids takes nothing of this; students get it with the first release of this repository's own bundles (design 020, step 8).
+
+**Follow-ups:** lessons that write out what an item asks, aio-017; given data that a program uses as scratch, for the rows outside B 4's list, by a general repair in `case_program.py`; errors that NumPy does not raise in the browser.
