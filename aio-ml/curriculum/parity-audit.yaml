@@ -10026,7 +10026,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [accuracy, answer_p04]
   - id: C11-p05
-    fingerprint: 4b7b9e7def007952
+    fingerprint: fe7119c6cf2c129a
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10072,7 +10072,7 @@ units:
         the held-back split neither read nor printed, and no import but the four named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 4b7b9e7def007952
+    reviewed: fe7119c6cf2c129a
     review_digest: c6188063ad65b3bc
   - id: C11-p06
     fingerprint: 8e234ee4d9c45c5b
@@ -10119,7 +10119,7 @@ units:
     reviewed: 8e234ee4d9c45c5b
     review_digest: 095863220725da87
   - id: C11-p07
-    fingerprint: 3e8c704057916e70
+    fingerprint: 5512d94b287fbe9a
     kind: code
     packages: [numpy]
     slots:
@@ -10151,10 +10151,10 @@ units:
     - {what: 'the bans that Check cannot see: boolean masks and NumPy only', place: checklist}
     forbid:
     - {banned: [sklearn, for, while], scope: editor}
-    reviewed: 3e8c704057916e70
+    reviewed: 5512d94b287fbe9a
     review_digest: 30770794d7df36ef
   - id: C11-p08
-    fingerprint: 4f680e282343edb7
+    fingerprint: e1e691b19252bc81
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10192,10 +10192,10 @@ units:
         but the four named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 4f680e282343edb7
+    reviewed: e1e691b19252bc81
     review_digest: f028904389f2a3e1
   - id: C11-p09
-    fingerprint: e6ac142f560021b8
+    fingerprint: 250a9bdc9c4a4ff7
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10231,10 +10231,10 @@ units:
         the four named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: e6ac142f560021b8
+    reviewed: 250a9bdc9c4a4ff7
     review_digest: 0c489fabb006d949
   - id: C11-p10
-    fingerprint: 21cc14a4963347b8
+    fingerprint: 05c2cea584e06a53
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10266,7 +10266,7 @@ units:
     forbid:
     - {banned: [np.random.seed, np.random.permutation, sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network,
         sklearn.tree], scope: editor}
-    reviewed: 21cc14a4963347b8
+    reviewed: 05c2cea584e06a53
     review_digest: c40546ea0e4ade02
   - id: C11-p11
     fingerprint: acbf6cd6f3cd5794
@@ -10288,7 +10288,7 @@ units:
     inputs: {SEED: given, rng: given, flips: given, val_accs: given, fresh: later}
     names: [mean_selected, mean_fresh]
   - id: C11-p13
-    fingerprint: 40752293cbf2409d
+    fingerprint: 8fb478b60f46e384
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10345,10 +10345,10 @@ units:
         the held-back split neither read nor printed, and no import but the four named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 40752293cbf2409d
+    reviewed: 8fb478b60f46e384
     review_digest: 2f9732b1f0321602
   - id: C11-p14
-    fingerprint: 5ea2b15e6efa0c03
+    fingerprint: 10e3728d011905b7
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10399,10 +10399,10 @@ units:
     sets: 3
     note: Use seeds that do not all choose the same k. The audit of the dead cells is about the transcript, whatever
       the seed.
-    reviewed: 5ea2b15e6efa0c03
+    reviewed: 10e3728d011905b7
     review_digest: f7c499512bf5b9a9
   - id: C11-p15
-    fingerprint: 0e26d9dd5a7a9b27
+    fingerprint: 76fae338b3dd690e
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10446,7 +10446,7 @@ units:
     - {what: 'row 4, the explanation that classes receive equal weight', place: checklist}
     - {what: 'row 5, the notebook named C11-p15.ipynb, downloaded and run from a fresh runtime', place: checklist}
     - {what: 'row 6, the diagnosis of the Round 1 GPU claim and the exact corrected boundary', place: checklist}
-    reviewed: 0e26d9dd5a7a9b27
+    reviewed: 76fae338b3dd690e
     review_digest: 6b0dc62bb1e5d12b
   - id: C11-p16
     fingerprint: 0e36f230ce8ed988
@@ -10480,7 +10480,7 @@ units:
     reviewed: 0e36f230ce8ed988
     review_digest: 2f82f3d52304d124
   - id: C11-p17
-    fingerprint: 2a002c798b5917a0
+    fingerprint: fc29f25dc83182d8
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10588,10 +10588,10 @@ units:
         packages, and no Round 1 GPU', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 2a002c798b5917a0
+    reviewed: fc29f25dc83182d8
     review_digest: 9a1aca33b640ece4
   - id: C11-p18
-    fingerprint: eac3a2d98491e86a
+    fingerprint: 2e913fa4a57aac57
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10647,6 +10647,8 @@ units:
         rows.to_numpy())), average="macro"), rtol=0, atol=1e-12))(*train_test_split(X, y, test_size=150, random_state=SEED,
         stratify=y)[1::2])', under: substituted, predicate: true, property: The statement prints both lines. They
         are applied to the model of the student.}
+    - {what: 'raw_selected_macro_f1, by value', place: part, observe: float(raw_selected_macro_f1), under: substituted,
+      scalar: true}
     - {what: 'selection_log, val_f1', place: part, observe: 'np.asarray(selection_log["val_f1"])', under: substituted}
     - {what: 'selection_log, its columns and k', place: part, observe: 'list(selection_log.columns) == ["k", "val_f1",
         "selected"] and selection_log["k"].tolist() == K_GRID.tolist()', under: substituted, predicate: true, property: The
@@ -10707,8 +10709,8 @@ units:
         named packages, and no Round 1 GPU', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: eac3a2d98491e86a
-    review_digest: c2527ae3211db3c1
+    reviewed: 2e913fa4a57aac57
+    review_digest: 9fcbf93a05bdb332
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
@@ -11377,7 +11379,7 @@ units:
     kind: proof
     packages: [numpy]
   - id: C12-p18
-    fingerprint: dab24019135738f2
+    fingerprint: 681ef6ad126af8ca
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11449,10 +11451,10 @@ units:
     - {what: 'no tuning on validation, and no SVM score passed through a sigmoid', place: checklist}
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
-    reviewed: dab24019135738f2
+    reviewed: 681ef6ad126af8ca
     review_digest: 4b68254d9398a748
   - id: C12-p19
-    fingerprint: 83d40bed0f3426f5
+    fingerprint: 2e8b0874d0b5092c
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11503,10 +11505,10 @@ units:
         on the same outer resample', place: checklist}
     - {what: 'no reused fitted model, no draw without replacement, no evaluation on training rows, and no altered
         label', place: checklist}
-    reviewed: 83d40bed0f3426f5
+    reviewed: 2e8b0874d0b5092c
     review_digest: 30a0277687a84e5c
   - id: C12-p20
-    fingerprint: 6fbecdda90ed9353
+    fingerprint: 447e474c0ffc0144
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11561,10 +11563,10 @@ units:
     - {what: 'interpretation_p20: geometry', place: checklist}
     - {what: 'no cluster sorted or relabeled with the hidden groups, and no raw cluster number compared across runs',
       place: checklist}
-    reviewed: 6fbecdda90ed9353
+    reviewed: 447e474c0ffc0144
     review_digest: c4e4fc0619fac30d
   - id: C12-p21
-    fingerprint: 00f612251f480733
+    fingerprint: 16b4278386735ca0
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11666,7 +11668,7 @@ units:
     - {what: agreements_to_primary is computed from the three co-clustering matrices, place: checklist}
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
-    reviewed: 00f612251f480733
+    reviewed: 16b4278386735ca0
     review_digest: 89fb5434e182e76a
   - id: C12-p22
     fingerprint: 13614d27433a317d
@@ -11682,7 +11684,7 @@ units:
     fingerprint: 86d13e87586a4cdc
     kind: prose
   - id: C12-p26
-    fingerprint: e17b3bd1a30286ac
+    fingerprint: 13363b024eceb3cb
     kind: code
     packages: [numpy]
     slots:
@@ -11726,10 +11728,10 @@ units:
     - {what: 'no clipping by any means, no epsilon, no overflow-prone loss and no optimizer package', place: checklist}
     forbid:
     - {banned: [np.clip, scipy.optimize, torch.optim], scope: editor}
-    reviewed: e17b3bd1a30286ac
+    reviewed: 13363b024eceb3cb
     review_digest: 98aad1c39ac89c82
   - id: C12-p27
-    fingerprint: 1f4c10bfbb125e9b
+    fingerprint: 7b5831969d6437cc
     kind: code
     packages: [numpy]
     slots:
@@ -11769,7 +11771,7 @@ units:
     - {what: no sigmoid and no hard-coded score, place: checklist}
     forbid:
     - {banned: [sklearn], scope: editor}
-    reviewed: 1f4c10bfbb125e9b
+    reviewed: 7b5831969d6437cc
     review_digest: 67f508c29d16f048
   - id: C12-p28
     fingerprint: 24b27f010229535a
@@ -11819,7 +11821,7 @@ units:
     reviewed: 24b27f010229535a
     review_digest: 8237eaded050deea
   - id: C12-p29
-    fingerprint: 36cde6e14e489ba3
+    fingerprint: c643544789019d48
     kind: code
     packages: [numpy]
     slots:
@@ -11860,10 +11862,10 @@ units:
         name: interpretation_p29, kind: text}}
     forbid:
     - {banned: [sklearn], scope: editor}
-    reviewed: 36cde6e14e489ba3
+    reviewed: c643544789019d48
     review_digest: 493a033804f4aff5
   - id: C12-p30
-    fingerprint: d222f1d4a86adb98
+    fingerprint: 0ee18c9515f643bb
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11964,5 +11966,5 @@ units:
     - {what: 'comparison_p30: the partitions', place: checklist}
     - {what: 'no dropped cluster, no random repair, no update that is not a mean, and no raw cluster id compared
         across runs', place: checklist}
-    reviewed: d222f1d4a86adb98
+    reviewed: 0ee18c9515f643bb
     review_digest: fce8b7c8889c1614
