@@ -1,0 +1,19 @@
+cases_version: 1
+unit: C5-embeddings
+complete: true
+items:
+  C5-p21:
+    sets:
+    - {similarities: 'np.where(np.arange(44) == 20, 1.0, np.random.default_rng(211).integers(-1, 7, 44) / 7)', query_index: '20', k: '11'}
+    - {similarities: 'np.where(np.arange(47) == 9, 1.0, np.random.default_rng(212).integers(0, 8, 47) / 8)', query_index: '9', k: '14'}
+    - {similarities: 'np.where(np.arange(41) == 33, 1.0, np.random.default_rng(213).integers(2, 10, 41) / 10)', query_index: '33', k: '12'}
+    - {similarities: 'np.where(np.arange(50) == 27, 1.0, np.random.default_rng(214).integers(-3, 5, 50) / 6)', query_index: '27', k: '23'}
+    - {similarities: 'np.where(np.arange(45) == 16, 1.0, np.random.default_rng(215).integers(1, 9, 45) / 11)', query_index: '16', k: '17'}
+    - {similarities: 'np.where(np.arange(48) == 38, 1.0, np.random.default_rng(216).integers(-2, 6, 48) / 7)', query_index: '38', k: '19'}
+    - {similarities: 'np.where(np.arange(43) == 12, 1.0, np.random.default_rng(217).integers(0, 8, 43) / 9)', query_index: '12', k: '13'}
+    # the query's own score is shared by other words
+    - {similarities: 'np.where(np.arange(46) == 24, 1.0, np.random.default_rng(218).integers(1, 9, 46) / 8)', query_index: '24', k: '16'}
+    - {similarities: 'np.where(np.arange(49) == 41, 1.0, np.random.default_rng(219).integers(-1, 7, 49) / 6)', query_index: '41', k: '21'}
+    - {similarities: 'np.where(np.arange(42) == 30, 1.0, np.random.default_rng(220).integers(3, 11, 42) / 10)', query_index: '30', k: '15'}
+    require:
+    - 'len(similarities) >= 40'

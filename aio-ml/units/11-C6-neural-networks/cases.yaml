@@ -1,0 +1,170 @@
+cases_version: 1
+unit: C6-neural-networks
+complete: true
+items:
+  C6-p05:
+    # each set: the inserted point has a pre-activation of exactly zero
+    sets:
+    - X: 'np.insert(np.random.default_rng(51).normal(0, 1.5, (7, 3)), 2, [1.5, -0.25, -2.0], axis=0)'
+      w: 'np.array([2.5, -1.0, 0.75])'
+      b: '-2.5'
+    - X: 'np.insert(np.random.default_rng(52).normal(0, 1.5, (7, 3)), 6, [2.0, -1.0, 0.5], axis=0)'
+      w: 'np.array([-0.75, 1.25, 2.0])'
+      b: '1.75'
+    - X: 'np.insert(np.random.default_rng(53).normal(0, 1.5, (7, 3)), 0, [-3.0, 0.5, 1.0], axis=0)'
+      w: 'np.array([0.5, 3.25, -1.5])'
+      b: '1.375'
+    - X: 'np.insert(np.random.default_rng(54).normal(0, 1.5, (7, 3)), 4, [0.5, -1.5, 1.0], axis=0)'
+      w: 'np.array([-1.25, -0.5, 2.75])'
+      b: '-2.875'
+    require:
+    - '0 < frac_on < 1'
+  C6-p06:
+    sets:
+    - z_vec: 'np.array([1.3, 0.0, -0.8, 2.6, -3.1])'
+      Z: 'np.vstack([np.random.default_rng(61).normal(0, 1.4, (3, 5)), [[0.0, -1.5, 2.25, 0.3, -0.7]]])'
+    - z_vec: 'np.array([0.0, -1.2, 0.45, -0.05, 1.9])'
+      Z: 'np.vstack([[[-0.4, 1.15, 0.0, -2.3, 0.85]], np.random.default_rng(62).normal(0.4, 1, (3, 5))])'
+    - z_vec: 'np.array([-2.4, 2.2, -0.3, 0.9, 0.0])'
+      Z: 'np.vstack([np.random.default_rng(63).normal(-0.3, 1.2, (3, 5)), [[-0.9, 1.6, -0.2, 2.7, 0.0]]])'
+    require:
+    - 'np.any(z_vec == 0)'
+  C6-p07:
+    sets:
+    - {grid: 'np.linspace(-1.3, 7.1, 501)', probes: 'np.array([1.3, -0.4, 2.6, 5.7, 4.7])'}
+    - {grid: 'np.linspace(-2.7, 6.4, 501)', probes: 'np.array([3.9, 0.35, 7.2, 4.2, -1.1])'}
+    - {grid: 'np.linspace(-0.9, 9.2, 501)', probes: 'np.array([4.85, 1.85, -0.2, 2.2, 6.3])'}
+    - {grid: 'np.linspace(-3.17, 5.93, 501)', probes: 'np.array([-2.1, 5.2, 4.35, 0.6, 3.1])'}
+  C6-p08:
+    # each set: one zero in X, and one hidden pre-activation that is exactly zero
+    sets:
+    - X: 'np.array([[-0.5, 0.75, 0.0], [-2.75, -0.25, -0.75], [-0.5, -1.0, 0.75]])'
+      W1: 'np.array([[2.25, -1.25, -3.0], [0.75, -3.0, 0.25]])'
+      b1: 'np.array([2.0625, -1.75])'
+      W2: 'np.array([[0.75, -3.0]])'
+      b2: 'np.array([-2.25])'
+    - X: 'np.array([[-2.25, 0.0, -2.75], [-0.5, 0.5, 0.25], [0.25, 3.0, 1.0]])'
+      W1: 'np.array([[1.25, -2.0, -3.0], [2.25, -3.0, -1.75]])'
+      b1: 'np.array([-1.75, 3.0625])'
+      W2: 'np.array([[-0.75, 3.0]])'
+      b2: 'np.array([1.25])'
+    - X: 'np.array([[1.0, -1.75, -0.75], [-1.25, 3.0, 0.0], [-2.75, 0.25, 1.75]])'
+      W1: 'np.array([[1.75, 2.75, 2.75], [-1.0, -0.75, 0.25]])'
+      b1: 'np.array([2.0, -0.125])'
+      W2: 'np.array([[-1.0, -1.75]])'
+      b2: 'np.array([-0.75])'
+    - X: 'np.array([[2.75, 1.25, -2.75], [-2.0, -1.0, 1.25], [-0.75, 0.0, -0.5]])'
+      W1: 'np.array([[1.0, -1.75, -0.5], [3.0, -2.25, 3.0]])'
+      b1: 'np.array([0.5, 3.0])'
+      W2: 'np.array([[-1.0, -3.0]])'
+      b2: 'np.array([2.75])'
+    require:
+    - 'np.any(X == 0)'
+  C6-p09:
+    sets:
+    - {rng: 'np.random.default_rng(91)'}
+    - {rng: 'np.random.default_rng(92)'}
+    - {rng: 'np.random.default_rng(93)'}
+    - {rng: 'np.random.default_rng(94)'}
+    - {rng: 'np.random.default_rng(95)'}
+    - {rng: 'np.random.default_rng(96)'}
+    - {rng: 'np.random.default_rng(97)'}
+    - {rng: 'np.random.default_rng(98)'}
+  C6-p10:
+    sets:
+    - {sigma: '0.05'}
+    - {sigma: '0.12'}
+    - {sigma: '0.02'}
+    - {sigma: '0.2'}
+    - {sigma: '0.09'}
+    - {sigma: '0.15'}
+    - {sigma: '0.07'}
+    rounding: {digits: 9}
+  C6-p13:
+    sets:
+    - {rng: 'np.random.default_rng(31)'}
+    - {rng: 'np.random.default_rng(32)'}
+    - {rng: 'np.random.default_rng(33)'}
+    - {rng: 'np.random.default_rng(34)'}
+    - {rng: 'np.random.default_rng(35)'}
+    - {rng: 'np.random.default_rng(36)'}
+    - {rng: 'np.random.default_rng(37)'}
+    - {rng: 'np.random.default_rng(38)'}
+  C6-p14:
+    sets:
+    - {rng: 'np.random.default_rng(41)'}
+    - {rng: 'np.random.default_rng(42)'}
+    - {rng: 'np.random.default_rng(43)'}
+    - {rng: 'np.random.default_rng(44)'}
+    - {rng: 'np.random.default_rng(45)'}
+    - {rng: 'np.random.default_rng(46)'}
+  C6-p16:
+    sets:
+    - {SEED: '61', sigma: '0.34', C: '75'}
+    - {SEED: '62', sigma: '0.72', C: '50'}
+    - {SEED: '63', sigma: '0.17', C: '130'}
+    rounding: {digits: 9}
+  C6-p17:
+    sets:
+    - verts: 'np.array([[1.0, -2.0], [5.0, -1.0], [7.0, 3.0], [3.0, 5.0], [-1.0, 2.0]])'
+      rng: 'np.random.default_rng(71)'
+    - verts: 'np.array([[-2.0, 1.0], [1.0, -2.0], [5.0, 0.0], [6.0, 4.0], [0.0, 5.0]])'
+      rng: 'np.random.default_rng(74)'
+    require:
+    - 'np.array_equal(verts, np.round(verts))'
+    - '0.05 < frac_in < 0.95'
+  C6-p18:
+    sets:
+    - x: 'np.random.default_rng(181).normal(0, 2, (6, 1))'
+      W1: 'np.random.default_rng(201).normal(0, 1.3, (2, 1))'
+      b1: 'np.random.default_rng(221).normal(0, 1, 2)'
+      w2: 'np.random.default_rng(251).normal(0, 1.5, (1, 2))'
+      b2: 'np.random.default_rng(261).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(182).normal(0, 2, (8, 1))'
+      W1: 'np.random.default_rng(202).normal(0, 1.3, (3, 1))'
+      b1: 'np.random.default_rng(222).normal(0, 1, 3)'
+      w2: 'np.random.default_rng(252).normal(0, 1.5, (1, 3))'
+      b2: 'np.random.default_rng(262).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(183).normal(0, 2, (7, 1))'
+      W1: 'np.random.default_rng(203).normal(0, 1.3, (4, 1))'
+      b1: 'np.random.default_rng(223).normal(0, 1, 4)'
+      w2: 'np.random.default_rng(253).normal(0, 1.5, (1, 4))'
+      b2: 'np.random.default_rng(263).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(194).normal(0, 2, (9, 1))'
+      W1: 'np.random.default_rng(204).normal(0, 1.3, (5, 1))'
+      b1: 'np.random.default_rng(224).normal(0, 1, 5)'
+      w2: 'np.random.default_rng(254).normal(0, 1.5, (1, 5))'
+      b2: 'np.random.default_rng(264).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(185).normal(0, 2, (5, 1))'
+      W1: 'np.random.default_rng(205).normal(0, 1.3, (2, 1))'
+      b1: 'np.random.default_rng(225).normal(0, 1, 2)'
+      w2: 'np.random.default_rng(255).normal(0, 1.5, (1, 2))'
+      b2: 'np.random.default_rng(265).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(186).normal(0, 2, (8, 1))'
+      W1: 'np.random.default_rng(206).normal(0, 1.3, (3, 1))'
+      b1: 'np.random.default_rng(226).normal(0, 1, 3)'
+      w2: 'np.random.default_rng(256).normal(0, 1.5, (1, 3))'
+      b2: 'np.random.default_rng(266).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(187).normal(0, 2, (6, 1))'
+      W1: 'np.random.default_rng(207).normal(0, 1.3, (4, 1))'
+      b1: 'np.random.default_rng(227).normal(0, 1, 4)'
+      w2: 'np.random.default_rng(257).normal(0, 1.5, (1, 4))'
+      b2: 'np.random.default_rng(267).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(188).normal(0, 2, (7, 1))'
+      W1: 'np.random.default_rng(208).normal(0, 1.3, (1, 1))'
+      b1: 'np.random.default_rng(228).normal(0, 1, 1)'
+      w2: 'np.random.default_rng(258).normal(0, 1.5, (1, 1))'
+      b2: 'np.random.default_rng(268).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(189).normal(0, 2, (10, 1))'
+      W1: 'np.random.default_rng(209).normal(0, 1.3, (5, 1))'
+      b1: 'np.random.default_rng(229).normal(0, 1, 5)'
+      w2: 'np.random.default_rng(259).normal(0, 1.5, (1, 5))'
+      b2: 'np.random.default_rng(269).normal(0, 1, 1)'
+    - x: 'np.random.default_rng(190).normal(0, 2, (8, 1))'
+      W1: 'np.random.default_rng(210).normal(0, 1.3, (3, 1))'
+      b1: 'np.random.default_rng(230).normal(0, 1, 3)'
+      w2: 'np.random.default_rng(260).normal(0, 1.5, (1, 3))'
+      b2: 'np.random.default_rng(270).normal(0, 1, 1)'
+  C6-p19: {}
+  C6-p20: {}
+  C6-p21: {}
