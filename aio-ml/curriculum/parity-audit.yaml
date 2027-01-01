@@ -7522,12 +7522,17 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p05: later, _invalid_p05: later}
     functions: [psd_report]
     form: expression
-    sets: 3
-    note: '`A` takes a definite, an indefinite and a slightly asymmetric matrix, and `A_nonsymmetric` is outside
-      the tolerance.'
+    note: '`A` takes a definite and two indefinite matrices and a slightly asymmetric one. `A_nonsymmetric` is outside
+      the tolerance, twice by little. `A_inside` and `A_outside` lie close to the limits of the two tests, on either
+      side.'
+    sets: 4
     answers:
     - {what: '"min_eigenvalue" for a symmetric matrix', place: part, observe: 'psd_report(A)["min_eigenvalue"]',
       under: substituted, scalar: true, strict: float}
+    - {what: '"symmetric" and "psd" just inside the tolerance', place: part, observe: 'psd_report(A_inside)["symmetric"]
+        is True and psd_report(A_inside)["psd"] is True', under: substituted, predicate: true}
+    - {what: '"psd" just outside the tolerance', place: part, observe: 'psd_report(A_outside)["psd"] is False and
+        psd_report(A_outside)["min_eigenvalue"] < -1e-10', under: substituted, predicate: true}
     - {what: '"min_eigenvalue" is None for a nonsymmetric matrix', place: part, observe: 'psd_report(A_nonsymmetric)["min_eigenvalue"]
         is None', under: substituted, predicate: true}
     - {what: '"symmetric"', place: part, observe: 'psd_report(A)["symmetric"] is True and psd_report(A_nonsymmetric)["symmetric"]
@@ -7549,7 +7554,7 @@ units:
     - {what: ValueError for complex or text entries, place: part, observe: psd_report(A_not_real), under: substituted,
       raises: ValueError}
     reviewed: 3f8623d27be189e9
-    review_digest: 9a022a265fb56e68
+    review_digest: ea0b75215dea9b30
   - id: F7-p06
     fingerprint: d923aacde8187cc4
     kind: code
@@ -7584,14 +7589,17 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _smallest_p07: later, _invalid_p07: later}
     functions: [negative_eigen_witness]
     form: expression
-    note: The argument sets include a matrix with two different negative eigenvalues.
-    sets: 3
+    note: The argument sets include a matrix with two different negative eigenvalues. `K_barely` and one of the
+      `K_nonnegative` lie close to the limit, on either side.
+    sets: 4
     answers:
     - {what: lam, place: part, observe: 'negative_eigen_witness(K)[0]', under: substituted, scalar: true, strict: float}
     - {what: 'v (a unit eigenvector for lam, of either sign)', place: part, observe: '(lambda lam, v: np.shape(v)
-        == (len(K),) and np.issubdtype(v.dtype, np.floating) and np.isclose((v ** 2).sum(), 1, atol=ATOL, rtol=RTOL)
-        and np.allclose((K + K.T) / 2 @ v, lam * v, atol=ATOL, rtol=RTOL))(*negative_eigen_witness(K))', under: substituted,
-      predicate: true, invariant: true}
+        == (len(K),) and np.issubdtype(np.asarray(v).dtype, np.floating) and np.isclose(np.sum(np.square(v)), 1,
+        atol=1e-10, rtol=0) and np.allclose((K + K.T) / 2 @ np.asarray(v), lam * np.asarray(v), atol=1e-10, rtol=0))(*negative_eigen_witness(K))',
+      under: substituted, predicate: true, invariant: true}
+    - {what: lam just below the limit, place: part, observe: 'negative_eigen_witness(K_barely)[0] < -1e-10', under: substituted,
+      predicate: true}
     - {what: the input is not mutated, place: part, observe: '(lambda given: negative_eigen_witness(given) is not
         None and np.array_equal(given, K))(K.copy())', under: substituted, predicate: true}
     - {what: ValueError when no eigenvalue is below `-ATOL`, place: part, observe: negative_eigen_witness(K_nonnegative),
@@ -7607,7 +7615,7 @@ units:
     - {what: ValueError for complex or text entries, place: part, observe: negative_eigen_witness(K_not_real), under: substituted,
       raises: ValueError}
     reviewed: f49d9da01bb3728a
-    review_digest: 8b52630f408fb734
+    review_digest: 6373801f2cc4c9b3
   - id: F7-p08
     fingerprint: 4d6f932b27365738
     kind: code
@@ -7618,8 +7626,10 @@ units:
       _invalid_p08: later}
     functions: [halfspace_combinations]
     form: expression
-    note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float.'
-    sets: 3
+    note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float. In one set a row
+      lies on the limit. The bad calls go through the four arrays, one in each set; the wrong shapes include some
+      that NumPy broadcasts.'
+    sets: 4
     answers:
     - {what: Z, place: part, observe: 'halfspace_combinations(A, b, X, Y, theta)[0]', under: substituted, strict: float}
     - {what: slack, place: part, observe: 'halfspace_combinations(A, b, X, Y, theta)[1]', under: substituted, strict: float}
@@ -7634,14 +7644,20 @@ units:
         theta_outside)', under: substituted, raises: ValueError}
     - {what: ValueError for `theta` that is not finite, place: part, observe: 'halfspace_combinations(A, b, X, Y,
         theta_nonfinite)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for `theta` given as a boolean, text, bytes or a container', place: part, observe: 'halfspace_combinations(A,
+    - {what: ValueError for `theta` given as a boolean, place: part, observe: 'halfspace_combinations(A, b, X, Y,
+        theta_boolean)', under: substituted, raises: ValueError}
+    - {what: 'ValueError for `theta` given as text, bytes or a container', place: part, observe: 'halfspace_combinations(A,
         b, X, Y, theta_not_number)', under: substituted, raises: ValueError}
-    - {what: ValueError for shapes that do not match, place: part, observe: 'halfspace_combinations(A, b_misshapen,
-        X, Y, theta)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for an array input that is not an array, not finite or not real', place: part, observe: 'halfspace_combinations(A_invalid,
-        b, X, Y, theta)', under: substituted, raises: ValueError}
+    - {what: ValueError for shapes that do not match, place: part, observe: halfspace_combinations(*args_misshapen),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an array input that is not an array, place: part, observe: halfspace_combinations(*args_list),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an array input with a non-finite entry, place: part, observe: halfspace_combinations(*args_nonfinite),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an array input with complex entries, place: part, observe: halfspace_combinations(*args_complex),
+      under: substituted, raises: ValueError}
     reviewed: 4d6f932b27365738
-    review_digest: f3126b2ea9895162
+    review_digest: 9b7a8aa3fddf151b
   - id: F7-p09
     fingerprint: 11ac118085b9a913
     kind: code
@@ -7654,12 +7670,15 @@ units:
     derived: [_mut_gaps_p09]
     functions: [jensen_gaps]
     form: expression
-    note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float. `f` is convex in
-      some sets and not in others.'
-    sets: 3
+    note: '`theta` is an interior number and `theta_end` an endpoint, given as an integer or a NumPy scalar. `f`
+      is convex in some sets and not in others. The bad inputs differ between the sets.'
+    sets: 4
     answers:
     - {what: the array of Jensen gaps, place: part, observe: 'jensen_gaps(f, X, Y, theta)', under: substituted,
       strict: float}
+    - {what: the gaps at an endpoint given as an integer or a NumPy scalar, place: part, observe: 'np.shape(jensen_gaps(f,
+        X, Y, theta_end)) == np.shape(X) and np.all(np.abs(jensen_gaps(f, X, Y, theta_end)) <= 1e-10)', under: substituted,
+      predicate: true}
     - {what: the gaps when `f` mutates the array it receives, place: part, observe: 'jensen_gaps(f_mutating, X,
         Y, theta)', under: substituted, strict: float}
     - {what: '`X` and `Y` are not mutated, even by such an `f`', place: part, observe: '(lambda given: jensen_gaps(f_mutating,
@@ -7671,20 +7690,24 @@ units:
       predicate: true}
     - {what: ValueError for `X` or `Y` that is empty or of another shape, place: part, observe: 'jensen_gaps(f,
         X_misshapen, Y, theta)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for `X` or `Y` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
+    - {what: 'ValueError for an `X` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
+        X_invalid, Y, theta)', under: substituted, raises: ValueError}
+    - {what: 'ValueError for a `Y` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
         X, Y_invalid, theta)', under: substituted, raises: ValueError}
     - {what: ValueError for `theta` outside its range, place: part, observe: 'jensen_gaps(f, X, Y, theta_outside)',
       under: substituted, raises: ValueError}
     - {what: ValueError for `theta` that is not finite, place: part, observe: 'jensen_gaps(f, X, Y, theta_nonfinite)',
       under: substituted, raises: ValueError}
-    - {what: 'ValueError for `theta` given as a boolean, text, bytes or a container', place: part, observe: 'jensen_gaps(f,
+    - {what: ValueError for `theta` given as a boolean, place: part, observe: 'jensen_gaps(f, X, Y, theta_boolean)',
+      under: substituted, raises: ValueError}
+    - {what: 'ValueError for `theta` given as text, bytes or a container', place: part, observe: 'jensen_gaps(f,
         X, Y, theta_not_number)', under: substituted, raises: ValueError}
     - {what: ValueError for an `f` that is not callable, place: part, observe: 'jensen_gaps(f_not_function, X, Y,
         theta)', under: substituted, raises: ValueError}
     - {what: ValueError for an `f` whose result is not a finite real array of the input shape, place: part, observe: 'jensen_gaps(f_bad_result,
         X, Y, theta)', under: substituted, raises: ValueError}
     reviewed: 11ac118085b9a913
-    review_digest: 8fb2b7ad858a3f1e
+    review_digest: 9e218b88999dd4e9
   - id: F7-p10
     fingerprint: 6c89e7d8543f0091
     kind: code
@@ -7697,7 +7720,8 @@ units:
     form: expression
     note: The sets include a case without inequalities and a case without equalities, and tuples that break each
       condition. One set holds small integer dtypes whose products overflow unless the computation is in float64.
-    sets: 3
+      The bad calls go through the seven arrays, one in each set; the wrong shapes include some that NumPy broadcasts.
+    sets: 7
     answers:
     - {what: primal_inequality, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
         lam, nu)["primal_inequality"]', under: substituted, scalar: true, strict: float}
@@ -7714,14 +7738,16 @@ units:
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: kkt_residuals(*given) is not None
         and all(map(np.array_equal, given, (grad_f, g_values, g_grads, h_values, h_grads, lam, nu))))([item.copy()
         for item in (grad_f, g_values, g_grads, h_values, h_grads, lam, nu)])', under: substituted, predicate: true}
-    - {what: ValueError for shapes that do not match, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads,
-        h_values, h_grads, lam_misshapen, nu)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for an input that is not an array, not finite or not real', place: part, observe: 'kkt_residuals(grad_f_invalid,
-        g_values, g_grads, h_values, h_grads, lam, nu)', under: substituted, raises: ValueError}
+    - {what: ValueError for shapes that do not match, place: part, observe: kkt_residuals(*args_misshapen), under: substituted,
+      raises: ValueError}
+    - {what: ValueError for an input that is not an array, place: part, observe: kkt_residuals(*args_list), under: substituted,
+      raises: ValueError}
+    - {what: ValueError for an input with complex entries, place: part, observe: kkt_residuals(*args_complex), under: substituted,
+      raises: ValueError}
     - {what: ValueError when finite inputs overflow, place: part, observe: kkt_residuals(*finite_but_overflowing),
       under: substituted, raises: ValueError}
     reviewed: 6c89e7d8543f0091
-    review_digest: 8d41f4ad941f2bd7
+    review_digest: f94cf1f66de82636
   - id: F7-p11
     fingerprint: da5a887766c9d991
     kind: proof
@@ -7755,22 +7781,17 @@ units:
     inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: later}
     names: [K_p13, Phi_p13, feature_gap_p13, K_bad_p13, bad_energy_p13]
     form: program
-    single_set: The text fixes the three inputs and the coefficient vector, and the refutation depends on them.
+    note: The statement asks for code that uses the names, so a case may replace the inputs. The coefficient vector
+      stays, and so does the sign that the text states for the energy of part C.
+    vary: [x_p13]
+    sets: 3
     answers:
-    - {what: K_p13, place: part, observe: 'np.shape(K_p13) == (3, 3) and np.issubdtype(K_p13.dtype, np.floating)
-        and all(np.isclose(K_p13[i, j], (1 + one * two) ** 2, atol=ATOL, rtol=RTOL) for i, one in enumerate(x_p13)
-        for j, two in enumerate(x_p13))', under: printed, predicate: true}
-    - {what: Phi_p13, place: part, observe: 'np.shape(Phi_p13) == (3, 3) and np.issubdtype(Phi_p13.dtype, np.floating)
-        and all(np.allclose(row, [1, 2**0.5 * t, t**2], atol=ATOL, rtol=RTOL) for row, t in zip(Phi_p13, x_p13))',
-      under: printed, predicate: true}
-    - {what: feature_gap_p13, place: part, observe: 'type(feature_gap_p13) is float and np.isclose(feature_gap_p13,
-        np.max(np.abs(K_p13-Phi_p13@Phi_p13.T)), atol=ATOL, rtol=RTOL) and 0 <= feature_gap_p13 <= ATOL', under: printed,
-      predicate: true, scalar: true}
-    - {what: K_bad_p13, place: part, observe: 'np.issubdtype(K_bad_p13.dtype, np.floating) and np.shape(K_bad_p13)
-        == (3, 3) and np.allclose(K_p13 - K_bad_p13, 2, atol=ATOL, rtol=RTOL)', under: printed, predicate: true}
-    - {what: bad_energy_p13, place: part, observe: 'type(bad_energy_p13) is float and bad_energy_p13 < -ATOL and
-        np.isclose(bad_energy_p13, a_p13 @ K_bad_p13 @ a_p13, atol=ATOL, rtol=RTOL)', under: printed, predicate: true,
-      scalar: true}
+    - {what: K_p13, place: part, observe: K_p13, under: substituted}
+    - {what: Phi_p13, place: part, observe: Phi_p13, under: substituted}
+    - {what: feature_gap_p13, place: part, observe: type(feature_gap_p13) is float and 0 <= feature_gap_p13 <= 1e-10,
+      under: substituted, predicate: true, scalar: true}
+    - {what: K_bad_p13, place: part, observe: K_bad_p13, under: substituted}
+    - {what: bad_energy_p13, place: part, observe: bad_energy_p13, under: substituted, scalar: true, strict: float}
     - {what: 'Part B: the feature-map identity for arbitrary inputs', place: checklist}
     - {what: 'Part B: the proof of symmetry', place: checklist}
     - {what: 'Part B: the proof that every finite Gram quadratic form is nonnegative, for arbitrary inputs and coefficients',
@@ -7779,7 +7800,7 @@ units:
       place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
     reviewed: 2bfe33c250273672
-    review_digest: ecb69fd7378db5dd
+    review_digest: 1fa3118dd6d52405
   - id: F7-p14
     fingerprint: 44c67ecf6e7a5572
     kind: code
@@ -7795,22 +7816,26 @@ units:
     derived: [_lagrangian_p14]
     names: [x_star_p14, lambda_star_p14, primal_value_p14, dual_value_p14, residuals_p14, slater_x_p14]
     form: program
-    single_set: The statement fixes one minimization problem, and the code has no other data.
+    single_set: The statement fixes one minimization problem, and its proofs are about that problem.
     answers:
-    - {what: x_star_p14 and lambda_star_p14, place: part, observe: 'type(x_star_p14) is float and type(lambda_star_p14)
-        is float and _constraint_p14(x_star_p14) <= ATOL and np.all(_objective_p14(_feasible_p14) >= _objective_p14(x_star_p14)
-        - ATOL) and lambda_star_p14 >= -ATOL and np.isclose(_objective_p14(x_star_p14 + 2) + lambda_star_p14 * _constraint_p14(x_star_p14
-        + 2), _objective_p14(x_star_p14 - 2) + lambda_star_p14 * _constraint_p14(x_star_p14 - 2), atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: residuals_p14, place: part, observe: 'np.issubdtype(residuals_p14.dtype, np.floating) and residuals_p14.shape
-        == (4,) and np.all(residuals_p14 >= 0) and np.all(residuals_p14 <= ATOL)', under: printed, predicate: true}
-    - {what: primal_value_p14, place: part, observe: 'type(primal_value_p14) is float and np.isclose(primal_value_p14,
-        _objective_p14(x_star_p14), atol=ATOL, rtol=RTOL)', under: printed, predicate: true, scalar: true}
-    - {what: dual_value_p14, place: part, observe: 'type(dual_value_p14) is float and np.isclose(primal_value_p14,
-        dual_value_p14, atol=ATOL, rtol=RTOL) and np.all(_objective_p14(_grid_p14) + lambda_star_p14 * _constraint_p14(_grid_p14)
-        >= dual_value_p14 - ATOL)', under: printed, predicate: true, scalar: true}
-    - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: type(slater_x_p14) is float and
-        _constraint_p14(slater_x_p14) < -ATOL, under: printed, predicate: true, invariant: true, scalar: true}
+    - {what: x_star_p14 and lambda_star_p14, place: part, observe: '(lambda f, g, points, x, lam: g(x) <= 1e-10
+        and np.all(f(points[g(points) <= 0]) >= f(x) - 1e-10) and lam >= -1e-10 and np.isclose(f(x + 1) + lam *
+        g(x + 1), f(x - 1) + lam * g(x - 1), atol=1e-10, rtol=0))(lambda x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000,
+        1001) / 100, x_star_p14, lambda_star_p14)', under: printed, predicate: true, property: 'It states conditions
+        that the text asks for, and the derivation and the solution of them are the work.'}
+    - {what: residuals_p14, place: part, observe: 'np.shape(residuals_p14) == (4,) and np.all(np.asarray(residuals_p14)
+        >= 0) and np.all(np.asarray(residuals_p14) <= 1e-10)', under: printed, predicate: true, property: The given
+        check says the same about every right solution.}
+    - {what: primal_value_p14, place: part, observe: '(lambda f: np.isclose(primal_value_p14, f(x_star_p14), atol=1e-10,
+        rtol=0))(lambda x: (x + 1) ** 2)', under: printed, predicate: true, scalar: true, property: 'It is the objective
+        that the text prints, at the point that the student found.'}
+    - {what: dual_value_p14, place: part, observe: '(lambda f, g, points: np.isclose(primal_value_p14, dual_value_p14,
+        atol=1e-10, rtol=0) and np.all(f(points) + lambda_star_p14 * g(points) >= dual_value_p14 - 1e-10))(lambda
+        x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000, 1001) / 100)', under: printed, predicate: true, scalar: true,
+      property: 'The given check says the same: a lower bound, and no gap.'}
+    - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: 2 - slater_x_p14 < -1e-10, under: printed,
+      predicate: true, invariant: true, scalar: true, property: 'Many points have this property, which the text
+        prints.'}
     - {what: 'Part A: the proof that the feasible set is convex', place: checklist}
     - {what: 'Part A: the proof that the objective is convex, without a Hessian', place: checklist}
     - {what: 'Part B: the derivation of the four KKT conditions', place: checklist}
@@ -7821,7 +7846,7 @@ units:
     - {what: '`residuals_p14` and `dual_value_p14` are computed from `x_star_p14` and `lambda_star_p14`, not typed
         in', place: checklist}
     reviewed: 44c67ecf6e7a5572
-    review_digest: 98070fe42f902a80
+    review_digest: 2726c1c178d9527e
   - id: F7-p15
     fingerprint: c37d7da5df3cfc82
     kind: code
@@ -7835,14 +7860,14 @@ units:
     inputs: {ATOL: given, RTOL: given, x_p15: given, a_skew_p15: given, a_bad_p15: given, '_first_p15, _second_p15': later}
     names: [K_B_p15, symmetry_gap_p15, skew_energy_p15, K_C_p15, bad_energy_p15]
     form: program
-    note: Any two different points keep the third candidate's energy negative, because `a_bad_p15` stays as given.
-      The two points are different.
-    vary: [x_p15, a_skew_p15]
+    note: The statement asks for code that uses the names, so a case may replace the vectors. Every substituted
+      triple keeps what the check says about the two energies.
+    vary: [x_p15, a_skew_p15, a_bad_p15]
     sets: 3
     answers:
     - {what: K_B_p15, place: part, observe: K_B_p15, under: substituted}
     - {what: symmetry_gap_p15, place: part, observe: symmetry_gap_p15, under: substituted, scalar: true, strict: float}
-    - {what: skew_energy_p15, place: part, observe: type(skew_energy_p15) is float and abs(skew_energy_p15) <= ATOL,
+    - {what: skew_energy_p15, place: part, observe: type(skew_energy_p15) is float and abs(skew_energy_p15) <= 1e-10,
       under: substituted, predicate: true, scalar: true}
     - {what: K_C_p15, place: part, observe: K_C_p15, under: substituted}
     - {what: bad_energy_p15, place: part, observe: bad_energy_p15, under: substituted, scalar: true, strict: float}
@@ -7853,7 +7878,7 @@ units:
     - {what: 'Repeated inputs: why they require PSD rather than strict PD', place: checklist}
     - {what: '`skew_energy_p15` is computed from `K_B_p15` and `a_skew_p15`, not typed in', place: checklist}
     reviewed: c37d7da5df3cfc82
-    review_digest: daf4d758c12c1f7f
+    review_digest: c109ccaa46a43e6d
   - id: F7-p16
     fingerprint: c13ed23ef9e76c76
     kind: code
@@ -7867,15 +7892,13 @@ units:
     derived: [_support_line_p16]
     names: [grad_g_p16, grad_f_p16, nearby_drop_p16, support_gap_p16]
     form: program
-    note: The text fixes the two stationary points, so only the nearby point and the probe vary. The nearby point
-      stays between the stationary point and 1, where the value is lower.
-    vary: [s_nearby_p16, probe_p16]
-    sets: 4
+    note: The statement asks for code that uses the names, so a case may replace the four points. The claims of
+      the text are about the printed points only.
+    vary: [t_star_p16, s_stationary_p16, s_nearby_p16, probe_p16]
+    sets: 3
     answers:
-    - {what: grad_g_p16, place: part, observe: type(grad_g_p16) is float and abs(grad_g_p16) <= ATOL, under: printed,
-      predicate: true, scalar: true}
-    - {what: grad_f_p16, place: part, observe: type(grad_f_p16) is float and abs(grad_f_p16) <= ATOL, under: printed,
-      predicate: true, scalar: true}
+    - {what: grad_g_p16, place: part, observe: grad_g_p16, under: substituted, scalar: true, strict: float}
+    - {what: grad_f_p16, place: part, observe: grad_f_p16, under: substituted, scalar: true, strict: float}
     - {what: nearby_drop_p16, place: part, observe: nearby_drop_p16, under: substituted, scalar: true, strict: float}
     - {what: support_gap_p16, place: part, observe: support_gap_p16, under: substituted, scalar: true, strict: float}
     - {what: '1: the proof that `g` is convex, without a Hessian', place: checklist}
@@ -7885,7 +7908,7 @@ units:
     - {what: '3: the premise missing from the second report', place: checklist}
     - {what: '`grad_g_p16` and `grad_f_p16` are evaluated from the derivatives, not typed in', place: checklist}
     reviewed: c13ed23ef9e76c76
-    review_digest: f6247a9110f3550b
+    review_digest: 076798fec5e24ba3
   - id: F7-p17
     fingerprint: 815352ea9be0e850
     kind: code
@@ -7897,14 +7920,15 @@ units:
     inputs: {ATOL: given, RTOL: given, X_p17: given}
     names: [K_p17, Phi_p17, feature_gap_p17]
     form: program
+    note: The statement asks for code that uses the name, so a case may replace the three points.
     vary: [X_p17]
     sets: 4
     answers:
     - {what: K_p17, place: part, observe: K_p17, under: substituted, strict: float}
-    - {what: Phi_p17 (feature order and signs are free), place: part, observe: 'np.issubdtype(Phi_p17.dtype, np.floating)
-        and Phi_p17.shape == (3, 7) and np.allclose(Phi_p17 @ Phi_p17.T, K_p17, atol=ATOL, rtol=RTOL)', under: substituted,
-      predicate: true, invariant: true}
-    - {what: feature_gap_p17, place: part, observe: type(feature_gap_p17) is float and 0 <= feature_gap_p17 <= ATOL,
+    - {what: Phi_p17 (feature order and signs are free), place: part, observe: 'np.issubdtype(np.asarray(Phi_p17).dtype,
+        np.floating) and np.shape(Phi_p17) == (3, 7) and np.allclose(np.dot(Phi_p17, np.transpose(Phi_p17)), K_p17,
+        atol=1e-10, rtol=0)', under: substituted, predicate: true, invariant: true}
+    - {what: feature_gap_p17, place: part, observe: type(feature_gap_p17) is float and 0 <= feature_gap_p17 <= 1e-10,
       under: substituted, predicate: true, scalar: true}
     - {what: 'the closure proof, with every rule and nonnegative coefficient named', place: checklist}
     - {what: the explicit feature map with all scale factors, place: checklist}
@@ -7914,7 +7938,7 @@ units:
     - {what: why repeated inputs do not justify strict positive definiteness, place: checklist}
     - {what: '`feature_gap_p17` is computed from `K_p17` and `Phi_p17`, not typed in', place: checklist}
     reviewed: 815352ea9be0e850
-    review_digest: fe5b18d4857cd825
+    review_digest: c70143cc3073cb7e
   - id: F7-p18
     fingerprint: 84c331dc29d282c2
     kind: code
@@ -7929,22 +7953,27 @@ units:
     inputs: {ATOL: given, RTOL: given, _axis_p18: later, '_xs_p18, _ys_p18': later, _values_p18: later, _slacks_p18: later}
     names: [x_star_p18, lambda_star_p18, primal_value_p18, dual_value_p18, kkt_residuals_p18, slater_point_p18]
     form: program
-    single_set: The statement fixes one minimization problem, and the code has no other data.
+    single_set: The statement fixes one minimization problem, and its derivations are about that problem.
     answers:
-    - {what: x_star_p18 and lambda_star_p18, place: part, observe: 'type(lambda_star_p18) is float and x_star_p18.shape
-        == (2,) and _constraint_p18(*x_star_p18) <= ATOL and np.all(_values_p18[_slacks_p18 <= 0] >= _objective_p18(*x_star_p18)
-        - ATOL) and lambda_star_p18 >= -ATOL and all(np.isclose(_objective_p18(*(x_star_p18 + step)) + lambda_star_p18
-        * _constraint_p18(*(x_star_p18 + step)), _objective_p18(*(x_star_p18 - step)) + lambda_star_p18 * _constraint_p18(*(x_star_p18
-        - step)), atol=ATOL, rtol=RTOL) for step in np.eye(2))', under: printed, predicate: true}
-    - {what: primal_value_p18, place: part, observe: 'type(primal_value_p18) is float and np.isclose(primal_value_p18,
-        _objective_p18(*x_star_p18), atol=ATOL, rtol=RTOL)', under: printed, predicate: true, scalar: true}
-    - {what: dual_value_p18, place: part, observe: 'type(dual_value_p18) is float and np.isclose(primal_value_p18,
-        dual_value_p18, atol=ATOL, rtol=RTOL) and np.all(_values_p18 + lambda_star_p18 * _slacks_p18 >= dual_value_p18
-        - ATOL)', under: printed, predicate: true, scalar: true}
-    - {what: kkt_residuals_p18, place: part, observe: 'kkt_residuals_p18.shape == (4,) and np.all(kkt_residuals_p18
-        >= 0) and np.all(kkt_residuals_p18 <= ATOL)', under: printed, predicate: true}
-    - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'slater_point_p18.shape == (2,)
-        and _constraint_p18(*slater_point_p18) < -ATOL', under: printed, predicate: true, invariant: true}
+    - {what: x_star_p18 and lambda_star_p18, place: part, observe: '(lambda f, g, x, lam: np.shape(x) == (2,) and
+        g(x) <= 1e-10 and lam >= -1e-10 and np.isclose(lam * g(x), 0, atol=1e-10, rtol=0) and all(np.isclose(f(x
+        + step) + lam * g(x + step), f(x - step) + lam * g(x - step), atol=1e-10, rtol=0) for step in np.eye(2)))(lambda
+        p: p[0] ** 2 + p[1] ** 2, lambda p: 2 - p[0] - p[1], np.asarray(x_star_p18), lambda_star_p18)', under: printed,
+      predicate: true, property: 'It states conditions that the text asks for, and the derivation and the solution
+        of them are the work.'}
+    - {what: primal_value_p18, place: part, observe: 'np.isclose(primal_value_p18, x_star_p18[0] ** 2 + x_star_p18[1]
+        ** 2, atol=1e-10, rtol=0)', under: printed, predicate: true, scalar: true, property: 'It is the objective
+        that the text prints, at the point that the student found.'}
+    - {what: dual_value_p18, place: part, observe: '(lambda f, g, points: np.isclose(primal_value_p18, dual_value_p18,
+        atol=1e-10, rtol=0) and np.all(f(points) + lambda_star_p18 * g(points) >= dual_value_p18 - 1e-10))(lambda
+        p: p[0] ** 2 + p[1] ** 2, lambda p: 2 - p[0] - p[1], np.mgrid[-20:21, -20:21] / 10)', under: printed, predicate: true,
+      scalar: true, property: 'The given check says the same: a lower bound, and no gap.'}
+    - {what: kkt_residuals_p18, place: part, observe: 'np.shape(kkt_residuals_p18) == (4,) and np.all(np.asarray(kkt_residuals_p18)
+        >= 0) and np.all(np.asarray(kkt_residuals_p18) <= 1e-10)', under: printed, predicate: true, property: The
+        given check says the same about every right solution.}
+    - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'np.shape(slater_point_p18)
+        == (2,) and 2 - np.sum(slater_point_p18) < -1e-10', under: printed, predicate: true, invariant: true, property: 'Many
+        points have this property, which the text prints.'}
     - {what: '1: the derivation of the dual function', place: checklist}
     - {what: '1: the domain of the dual function', place: checklist}
     - {what: '2: the solution of the primal and dual problems', place: checklist}
@@ -7953,7 +7982,7 @@ units:
     - {what: '4: the assumptions that justify a zero gap', place: checklist}
     - {what: '`kkt_residuals_p18` and `dual_value_p18` are computed from the candidate pair, not typed in', place: checklist}
     reviewed: 84c331dc29d282c2
-    review_digest: bcb86a63c34460d8
+    review_digest: 81ec9839bf9e22f4
   - id: F7-p19
     fingerprint: d811720df482b84b
     kind: code
@@ -7992,15 +8021,16 @@ units:
     inputs: {ATOL: given, RTOL: given, x_star_p20: given, lambda_star_p20: given}
     names: [g_values_p20, active_p20, stationarity_p20, complementarity_p20]
     form: program
-    single_set: The text fixes the problem, the point and the multipliers, and the checks hold only for them.
+    note: The statement asks for code that uses the names, so a case may replace the point and the multipliers,
+      also by pairs that break a condition. The claims of the text are about the printed pair only.
+    vary: [x_star_p20, lambda_star_p20]
+    sets: 4
     answers:
-    - {what: g_values_p20, place: part, observe: 'np.shape(g_values_p20) == (2,) and np.allclose(g_values_p20 +
-        np.array([1 - x_star_p20, 2 + x_star_p20]), 0, atol=ATOL, rtol=RTOL)', under: printed, predicate: true}
-    - {what: stationarity_p20, place: part, observe: type(stationarity_p20) is float and abs(stationarity_p20) <=
-        ATOL, under: printed, predicate: true, scalar: true}
-    - {what: complementarity_p20, place: part, observe: 'np.shape(complementarity_p20) == (2,) and np.all(np.abs(complementarity_p20)
-        <= ATOL)', under: printed, predicate: true}
-    - {what: 'active_p20, a boolean array', place: checklist}
+    - {what: g_values_p20, place: part, observe: g_values_p20, under: substituted}
+    - {what: 'stationarity_p20, or its size', place: part, observe: abs(stationarity_p20), under: substituted, scalar: true,
+      strict: float}
+    - {what: 'complementarity_p20, by size', place: part, observe: np.abs(complementarity_p20), under: substituted}
+    - {what: 'active_p20, a boolean array', place: checklist, presence: {name: active_p20, kind: array}}
     - {what: '1: the active and the inactive constraints', place: checklist}
     - {what: '2: the check of stationarity and complementary slackness', place: checklist}
     - {what: '3: the implications between activity, strict slackness and multiplier values', place: checklist}
@@ -8008,7 +8038,7 @@ units:
     - {what: '`stationarity_p20` and `complementarity_p20` are computed from `x_star_p20` and `lambda_star_p20`,
         not typed in', place: checklist}
     reviewed: 56535ebf477a2cbb
-    review_digest: 14bfea4ed60d5771
+    review_digest: 664b129b3050efdd
 - unit: C8-neural-training
   concepts:
   - concept: softmax
