@@ -176,7 +176,7 @@ units:
     reviewed: 2ffc16a2326a4fb9
     review_digest: 269e785ec4388955
   - id: B2-019-p07
-    fingerprint: 707eeffdc155cc66
+    fingerprint: b832fe9d92d3ed72
     kind: code
     packages: [numpy]
     slots:
@@ -208,7 +208,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     - {banned: [for, while, comprehension, transpose], scope: {functions: [batched_self_attention_np]}}
-    reviewed: 707eeffdc155cc66
+    reviewed: b832fe9d92d3ed72
     review_digest: d1db6259e031768d
   - id: B2-019-p08
     fingerprint: 8998deb4daf7ae1d
@@ -292,7 +292,7 @@ units:
     reviewed: c20c7cf33e4c0b77
     review_digest: b88e4c4db46d76df
   - id: B2-019-p10
-    fingerprint: ba412384989fb8bb
+    fingerprint: 03338b62cf980b65
     kind: code
     packages: [numpy]
     slots:
@@ -313,7 +313,7 @@ units:
     forbid:
     - {banned: [np.split, np.array_split, np.concatenate, torch], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [split_heads, concat_heads]}}
-    reviewed: ba412384989fb8bb
+    reviewed: 03338b62cf980b65
     review_digest: 538f1f416f4c2b36
   - id: B2-019-p11
     fingerprint: c42346a6c7374cc5
@@ -388,7 +388,7 @@ units:
     kind: prose
     packages: [numpy]
   - id: B2-019-p23
-    fingerprint: 6c497815edb1683c
+    fingerprint: 81057f4ea120c58d
     kind: code
     packages: [numpy]
     inputs: {H0: given, H1: given, heads: given, 'B, N, D, h': given, BUDGET: given}
@@ -406,7 +406,7 @@ units:
     - {what: whether that count is at most `BUDGET=20`, place: checklist}
     - {what: 'the score count for `B=1,h=4,N=3,D=4`', place: checklist}
     - {what: why D changes the head width but not this score count when h and N are fixed, place: checklist}
-    reviewed: 6c497815edb1683c
+    reviewed: 81057f4ea120c58d
     review_digest: ab1b4acb59fb2d2c
   - id: B2-019-p24
     fingerprint: 6e3237d6d66b09a1
@@ -420,58 +420,58 @@ units:
     cell: 0376e78a
     heading: 2. A learned table is a model parameter
     tryit: answer
-    task: Given a small learned table, the IDs that one batch looks up, the loss gradient for each looked-up row
-      and a learning rate, write out every row of the table after one plain gradient step.
+    task: From a small learned table, the IDs of one batch in mixed order and the gradients of the batch's mean
+      loss, give named entries of the table after one plain gradient step.
   - concept: learned-token-embedding
     notebook: lessons/01-train-token-embeddings.ipynb
     cell: 31ef0851
     heading: 1. One-hot lookup and shapes
     tryit: answer
-    task: From a small embedding table and a short row of token IDs in which one ID repeats, write out the matrix
-      that the lookup returns and give its shape.
+    task: From a small table and the output of a lookup, tell for each of four matrices whether it can have been
+      the input of this lookup.
   - concept: language-transformer
     notebook: lessons/02-causal-transformer-language-model.ipynb
     cell: 40b9a7da
     heading: 1. Language Transformer input contract
     tryit: answer
-    task: For a batch size, a sequence length, a width and a vocabulary size that all differ, give the shape after
-      the embedding, after the position table is added, after the block and after the final projection to the vocabulary.
+    task: From the shape of the logits and the number of values in the token table, work back to the batch size,
+      the sequence length, the width, the vocabulary size and the number of parameters of the final projection.
   - concept: causal-language-modeling
     notebook: lessons/02-causal-transformer-language-model.ipynb
     cell: 11e93559
     heading: 3. Shift-right labels
     tryit: answer
-    task: From one row of token IDs, list for every logit position the tokens that it may read and the token that
-      it must predict.
+    task: A long text is cut into rows without overlap and each row is shifted as taught; list the places of the
+      text that are never a target.
   - concept: masked-language-modeling
     notebook: lessons/03-pretraining-objectives.ipynb
     cell: cffed552
     heading: 2. Masked-token corruption
     tryit: answer
-    task: Given the corrupted input row and the label row of one example, rebuild the original row and say which
-      positions enter the loss.
+    task: In the original row, the corrupted input row and the label row of one example some entries are unreadable;
+      give the missing entries asked for and the number of positions that enter the loss.
   - concept: nlp-pretraining-objectives
     notebook: lessons/03-pretraining-objectives.ipynb
     cell: 663ca69f
     heading: 1. Two pretraining objectives
     tryit: answer
-    task: For one word inside a short sentence, list the words that next-token pretraining may use to predict it
-      and the words that masked-token pretraining may use.
+    task: For one word of a sentence in which masked-token pretraining hides two words, count the other words that
+      only one of the two objectives may use to predict it, and those that both may use.
   - concept: nlp-fine-tuning-protocol
     notebook: lessons/04-fine-tune-a-language-transformer.ipynb
     cell: ba63b70b
     heading: 2. Attach a task head
     tryit: answer
-    task: A new linear head with a bias joins an encoder whose trained tensors were loaded; from the input width
-      of the head, the number of classes and the parameter count of the encoder, count the values that start trained
-      and the values that start random.
+    task: An encoder is loaded without the head of its pretraining and gets a new head; count the values that arrive
+      trained, those that the right optimizer holds after unfreezing, and those that can change when the optimizer
+      of the frozen stage is kept instead.
   - concept: transformer-nlp-task-design
     notebook: lessons/05-language-task-design-and-audit.ipynb
     cell: 327fb415
     heading: 5. Architecture, loss, and metric matrix
     tryit: answer
-    task: One encoder returns a vector for every token of a batch; give the shapes of the logits and of the targets
-      when each token gets a label, and again when each whole sequence gets one.
+    task: For one padded batch of messages of different lengths, give the number of loss terms when a model classifies
+      the messages, when it tags their tokens and when it learns to generate them.
   items:
   - id: B2-020-p01
     fingerprint: 2d8d6f5c35cf8822
@@ -650,8 +650,8 @@ units:
     cell: 668367901a975f92
     heading: 1. Images become non-overlapping patch tokens
     tryit: answer
-    task: For a color picture and a patch side, give the number of patch tokens, the length of one flattened patch,
-      and the grid row and column of the patch that a chosen token index holds.
+    task: For one number of a color picture, given by channel, row and column, find the patch token in which it
+      lands and its place in the flattened patch.
   - concept: object-detection
     notebook: lessons/02-detection-grids-and-set-prediction.ipynb
     cell: e40585afa789533c
@@ -664,15 +664,15 @@ units:
     cell: 9a17b3240e67f419
     heading: 2. Encoder resolution ledger
     tryit: answer
-    task: For a one-down encoder with another input side and other channel counts, give the shape of the stored
-      skip feature and the shape of the bottleneck.
+    task: The first convolution of a one-down encoder has lost its padding and the bottleneck convolution has not;
+      give the side of the stored skip feature and of the bottleneck.
   - concept: graph-neural-network-transformer-applications
     notebook: lessons/04-graphs-cross-modal-attention.ipynb
     cell: 10172ecbd6ae6e78
     heading: 2. Neighbor aggregation with explicit axes
     tryit: answer
     task: In a directed graph with the course's receiver convention, work out by hand the mean message of a node
-      that hears from fewer nodes than it speaks to.
+      that hears from other nodes than it speaks to.
   items:
   - id: B2-021-p01
     fingerprint: 5f7b0234807a1255
@@ -834,7 +834,7 @@ units:
     packages: [torch]
     names: [eps]
   - id: B2-021-p24
-    fingerprint: 6f1ea386c21e4979
+    fingerprint: 49f1612a4d3d1788
     kind: code
     slots:
     - {cell: 2, style: marker}
@@ -911,7 +911,7 @@ units:
     - {what: 'heldout-optimizer-id: the exact repair', place: checklist}
     - {what: 'reversed-qkv: the affected semantics', place: checklist}
     - {what: 'reversed-qkv: the exact repair', place: checklist}
-    reviewed: 6f1ea386c21e4979
+    reviewed: 49f1612a4d3d1788
     review_digest: fef51001f71920a7
 - unit: B2-022-probabilistic-latent-models
   concepts:
@@ -920,36 +920,36 @@ units:
     cell: 9a6850a62d75498e
     heading: 1. Mean vector and covariance matrix
     tryit: answer
-    task: From the covariance matrix of two correlated measurements, work out the variance of the first minus the
-      second.
+    task: For five vectors of the same length and one covariance matrix of three correlated measurements, find the
+      vector whose product with a row varies least, and give that variance.
   - concept: kl-divergence
     notebook: lessons/02-kl-divergence.ipynb
     cell: ebeb4e0d738f62d7
     heading: 1. Discrete KL and the $0\cdot\log 0$ convention
     tryit: answer
-    task: Rank three forecasts of one loaded die by their divergence from its true probabilities, when one forecast
-      rules out a face that can come up and another wastes probability on a face that can not.
+    task: Rank four forecasts of one loaded die by the divergence of its true probabilities from each of them, when
+      one forecast rules out a face that can come up and others waste probability on a face that can not.
   - concept: autoencoder
     notebook: lessons/03-autoencoders.ipynb
     cell: 47563461b7028646
     heading: 1. Encoder, bottleneck, decoder
     tryit: answer
-    task: For a batch shape and a code width, give the shapes of the code, the reconstruction and the training target,
-      and say how many times smaller a code is than its input row.
+    task: From the layers of an encoder and a decoder, decide what must be kept to rebuild the rows of a table later,
+      and give the smallest number of rows for which this takes strictly less room than the table.
   - concept: gaussian-reparameterization
     notebook: lessons/04-reparameterization-and-the-elbo.ipynb
     cell: 673b98639d6dfee1
     heading: 6. Reparameterization $z=\mu+\sigma\odot\varepsilon$ and the log-variance head
     tryit: answer
     task: Given a mean, a log-variance and the latent value that was produced, recover the noise that was drawn,
-      and give the latent for the same noise after the mean moves.
+      and give the latent for the same noise after the mean and the log-variance have changed.
   - concept: variational-autoencoder
     notebook: lessons/04-reparameterization-and-the-elbo.ipynb
     cell: 64b6f8353ab926f0
     heading: 4. The ELBO from Jensen's inequality
     tryit: answer
-    task: A latent has two values with given joint probabilities with one observation; find the encoder probabilities
-      that make the lower bound equal the log-evidence, and give that value.
+    task: For one observation, the log-evidence, the lower bounds of two encoders and their divergences from the
+      prior are given; find the reconstruction term of each encoder and its divergence from the true posterior.
   items:
   - id: B2-022-p01
     fingerprint: 328c3ab8833a774e
@@ -1151,22 +1151,23 @@ units:
     cell: 435b2b121d1689e8
     heading: '1. Implicit generative models: the generator and the discriminator'
     tryit: answer
-    task: A generator turns noise of one width into rows of another width; give the input and output shapes of both
-      networks when the discriminator judges a batch of real rows stacked on a batch of generated rows.
+    task: Five simple generators turn the same kind of noise into rows with two numbers; decide which of the last
+      four have exactly the output distribution of the first.
   - concept: denoising-diffusion-probabilistic-models
     notebook: lessons/03-diffusion-forward-process.ipynb
     cell: b2cfcf3038bf08bc
     heading: '1. Destroying data slowly: the idea of a diffusion model'
     tryit: answer
-    task: For a short chain, put the listed states in the order in which sampling visits them, and count the steps
-      of each process that use learned parameters.
+    task: Count the noise draws that take one data row step by step to a middle state, and the network calls for
+      several new rows that are made one after the other when the last one is still unfinished.
   - concept: stable-diffusion
     notebook: lessons/05-latent-and-conditional-diffusion.ipynb
     cell: 327e3369e9cbd916
     heading: 1. Why diffuse in a latent space
     tryit: answer
-    task: From a picture's shape and a latent shape, give the factor by which each denoising step gets smaller,
-      and say which of the encoder, the denoiser and the decoder receive gradients in diffusion training.
+    task: From a picture's shape and a latent shape, give the factor by which the latent is smaller, and say how
+      often the encoder and the decoder run for one new picture, and how often the decoder runs while the denoiser
+      is trained.
   items:
   - id: B2-023-p01
     fingerprint: 5996bfe49b88339e
@@ -1366,22 +1367,23 @@ units:
     cell: f56e94d788800339
     heading: 1. Devices and device-agnostic code
     tryit: answer
-    task: A short script moves a model with one plain tensor attribute, and calls `.to(device)` on a batch without
-      keeping the result; name the device of each tensor when the script ends on a GPU machine.
+    task: In a short script with a second name for the model, a second name for the batch from before the move,
+      a registered tensor and two tensors made while the model runs, decide which tensors are on the GPU at the
+      end.
   - concept: open-ended-experiment-design
     notebook: lessons/02-experiment-design-under-budget.ipynb
     cell: 474c731910a3a5bc
     heading: 1. From a question to a falsifiable hypothesis
     tryit: answer
-    task: Given a hypothesis with a smallest effect that matters and the mean errors of its two runs, compute the
-      relative change and say whether the runs refute the hypothesis.
+    task: Five planned comparisons are given with their change, expectation, smallest effect, moment of choice and
+      protocol; decide which of them are complete, testable hypotheses.
   - concept: open-ended-model-evaluation
     notebook: lessons/03-evaluating-open-ended-models.ipynb
     cell: 89a941429b784c1d
     heading: 1. Choosing the metric
     tryit: answer
-    task: From the per-example errors of two models, name the model that the mean prefers and the model that has
-      fewer errors above a given tolerance.
+    task: From true and predicted triples of a few sources, compute the score of two models with the metric of the
+      inverse problem.
   - concept: semi-supervised-pseudo-labeling
     notebook: lessons/04-semi-supervised-pseudo-labeling.ipynb
     cell: bb11210e69bd40cb
@@ -1401,8 +1403,8 @@ units:
     cell: 848a43a9b1b6654e
     heading: 1. Mixture functions
     tryit: answer
-    task: From three bumps listed in no particular order, write their parameter vector in the canonical layout,
-      and give the approximate height of the function at the center of the middle bump.
+    task: Four parameter lists are given for one three-bump function; decide which of them describe it, and which
+      one is its vector in the canonical layout.
   items:
   - id: B2-024-p01
     fingerprint: 8c92293b84f2496d
