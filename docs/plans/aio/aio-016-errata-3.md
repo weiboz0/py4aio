@@ -1,6 +1,6 @@
 # Plan aio-016 — Errata batch 3: wrong numbers, blind checks, answers given away
 
-**Status:** v2 (2027-01-01), after round 1 of the plan gate.
+**Status:** v3 (2027-01-01), after round 2 of the plan gate.
 **Repository:** py4aio only. Nothing goes to py4kids: design 020 lets only wrong answers that could mark a student wrong go there, and these repairs are of wrong teaching and of checks. They reach students with the first release from the new setup.
 **Diagnosis, 2-way (AGENTS.md, Errata):** [codex] gpt-6.3-astra on all items, with its own computations; Claude inline, the numbers of phase A by another method (proximal gradient against its coordinate descent). Both agree on every number below.
 **Autopilot** per AGENTS.md.
@@ -16,17 +16,17 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 | Place | Wrong | Repair |
 |---|---|---|
 | C2 p10 | both tables are called models trained on the seeded data; except for the zero row of L1, no row is | both tables computed on the same seed, bias 1, two decimals; asserts follow. The text says that the weights are rounded. The solution no longer says that L2 "shrinks every coordinate": one weight grows |
-| C2 p14 | only the first row is a fit. The true path of this seed has its best held-out error at strength 0, so question (d) asks for something that is not there | seed 20260830: the interior minimum, its strength and its support are as the question says. New weights, biases and errors. The solution says that L1 found exactly the true features in this sample and often keeps extra ones (in about 13% of 300 seeds both hold) |
-| C2 p16 | the two training losses are impossible for two models of the same training data | model B's total becomes 8.9, which is possible; the held-out errors do not change |
-| C2 lesson 03, Section 6, Checkpoint 6 | the tables of p10 on another dataset | its own tables on its own seed. The text follows the true numbers: L1 is best at 0.1, L2 at 0; one L2 weight changes its sign; a strong L1 also drops a true feature |
+| C2 p14 | only the first row is a fit. The true path of this seed has its best held-out error at strength 0, so question (d) asks for something that is not there | seed 20260830: the interior minimum, its strength and its support are as the question says. New weights, biases and errors. The solution limits its claim on the kept features to this sample |
+| C2 p16 | the two training losses are impossible for two models of the same training data | model B's total becomes 11.5, in the model line and in the teammate's words. Two exact ridge fits of the same data with a free bias fix it: total_B − total_S = (λ_B − λ_S) w_B·w_S. The held-out errors do not change |
+| C2 lesson 03, Section 6, Checkpoint 6 | the tables of p10 on another dataset | its own tables on its own seed. The text follows the true numbers: L1 is best at 0.1, L2 at 0; two L2 weights change their sign; a strong L1 also drops a true feature. Checkpoint 6 no longer says that the theorem for one weight predicts this path |
 | C2 lesson 03, Section 8, Pitfall 1 | the plain candidate is called "a strong run at 1"; it is the "modest guess" of Section 1 | it is called a guess |
-| C2 p14, lesson 03 | the strength is chosen on the "test" rows, against C1 and C4 | the rows are validation rows; one sentence on the separate final test |
+| C2 p14, lesson 03 | the strength is chosen on the "test" rows, against C1 and C4 | one sentence says what validation rows are, that these rows serve as such, and that a final test needs rows of its own. The names `X_test` and `mse_test` stay. The checklist of p14 follows |
 | C2 lesson 01; C3 p15 (c) with solution, lesson 01, review | the mean makes losses comparable, without limits | it removes the factor of the number of rows; units and data still matter |
 | F3 lesson 02, Checkpoint 8, answer 2 | the two ratios in brackets are upside down | 1/2 and 40 |
 | C3 p17 (c) and solution | "requires" a strict condition; at the boundary small errors still shrink, slowly | the condition that the linearization guarantees. (b) asks about these four starts: a start of 2.5 reaches the other minimum |
 | C12 p12 | `predict` "returns an average of probabilities" | it returns the class with the highest averaged probability |
 
-**So that it stays right:** a test for every table or weight vector that C2 calls fitted, in statements, solutions, the lesson and the sets in `cases.yaml`. It fits from the printed seed by the rule of its place (bias fixed at 1 in p10 and Section 6; fitted without penalty in p14), wants each entry within half a unit of the last printed digit, and wants a printed zero to be a zero of the fit. From the rounded tables it computes errors, zero counts, the chosen row and its support again and compares them with the solution's asserts. p15 and p16 print no data and are named exceptions; p16's losses are tested for being possible. Twin: p10's old table fails. The planted mistakes that hold old tables and biases are renewed.
+**So that it stays right:** a test for every table or weight vector that C2 calls fitted, in statements, solutions, the lesson and the sets in `cases.yaml`. It fits from the printed seed by the rule of its place (bias fixed at 1 in p10 and Section 6; fitted without penalty in p14), wants each entry within half a unit of the last digit that its table prints (the number of digits is named for each table, because YAML drops zeros at the end), and wants a printed zero to be a zero of the fit. From the rounded tables it computes errors, zero counts, the chosen row and its support again. The printed seed's results are compared with the solution's asserts; each set of `cases.yaml` is judged by its own results. p15 and p16 print no data and are named exceptions; p16's losses must meet the equation above, with room for rounding. Twins: p10's old table fails, and so do 8.1 and 8.9 in p16. The planted mistakes that hold old tables and biases are renewed.
 
 ## Phase B — checks that accept wrong work
 
@@ -40,7 +40,7 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 ## Phase C — answers given away by statements, and use before teaching
 
 - F4 p16 (c) compares with covariance, which F5 teaches: it compares the absolute cosine with the absolute dot product instead, which F4 has taught.
-- C3 p10: the critical rate stands in the starter and at the same place of all ten grids. It leaves the printed grid and the other nine; 0.335 takes its place, and its final iterate is new. The student runs the boundary on its own, at the rate derived in (c). Starter comment, audit note and both independent solutions, which read that place, change together.
+- C3 p10: the critical rate stands in the starter and at the same place of all eleven grids, the printed one and the ten of `cases.yaml`. It leaves all of them. In the printed grid 0.335 takes its place, with a new final iterate; the seventh of the ten has 0.335 already and gets another rate, and every grid keeps ten different rates. Part (c) runs the boundary on its own, at the rate derived in (b). Starter comment, audit note and both independent solutions, which read that place, change together.
 - C3 p13 and the unit's overview ("the blow-up"), p14 (d) (the reason in brackets): removed.
 - Conditions in `cases.yaml` that tell something of the printed answer: F4 p14 p16 and F6 p22 go; weak bounds (F2 p06 p10 p11, F4 p10, F5 p21, C4 p09 p14) go where the sets keep their strength without them.
 - F5 p21: the check cells use other example values. F5 p20: the two products that hold the answers move to the solution; form and range checks stay.
@@ -89,6 +89,12 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 - `[FIXED]` [codex] F5 p06 needs a probe of the sample count; F4 p05 another number of rows; right programs that are refused count too.
 - `[FIXED]` [codex] The content gate covers B and D too.
 - `[FIXED]` All nits: validation rows, the L1 and L2 sentences, checklists, rules of the fit test, F5 p20, the C3 overview.
+
+### Round 2 (87190f1, v2)
+- **[codex] gpt-6.3-astra: REJECT,** four findings. **[opus] Opus 5.6: REJECT,** one finding, five nits. The findings of round 1 are closed but for p16 and the grids of C3 p10.
+- `[FIXED]` [both] C2 p16: 8.9 is impossible too. Each derived 11.53 and built data that give both models; the author computed it again.
+- `[FIXED]` [both] Two L2 weights change their sign; the grids of C3 p10 are eleven, one of them has 0.335 already, and (b) derives the rate; the row on p14 told a Set C answer.
+- `[FIXED]` [codex] The fit test names the digits of each table and judges each set by its own results. [both] "Validation rows" is explained, and the checklist follows.
 
 ## Content Review
 
