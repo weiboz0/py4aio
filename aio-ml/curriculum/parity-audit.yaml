@@ -9916,84 +9916,84 @@ units:
     cell: 03craft-c02
     heading: '1. Notebook Discipline: Four Rules'
     tryit: answer
-    task: Given the names that each numbered cell defines and needs, name the first cell that fails in a fresh top-to-bottom
-      run, and the one move that repairs the order.
+    task: Two fresh runs of a notebook are compared cell by cell. Given which cells read which and which ones make
+      random draws, list the cells that certainly draw without a fixed seed.
   - concept: hidden-test-protocol
     notebook: lessons/01-the-contract.ipynb
     cell: 01contract-c11
     heading: 4. The Hidden-Test Protocol, Honestly
     tryit: answer
-    task: From a list of numbers in a report, pick out those that need the held-back rows, and name the honest number
-      that stands in for the graded score.
+    task: For six numbers that a report could print, decide which ones the notebook can compute exactly without
+      the held-back rows.
   - concept: prediction-function-contract
     notebook: lessons/01-the-contract.ipynb
     cell: 01contract-c07
     heading: 3. The Prediction-Function Contract
     tryit: program
-    task: Write `predict_labels` around a rule that compares one column with a threshold, so that it honors the
-      contract for shuffled rows with gaps in their index.
+    task: Write `predict_labels` around two rules, each for a part of the rows and each giving codes, so that what
+      it returns keeps all five clauses for any order of the row labels.
   - concept: metric-driven-iteration
     notebook: lessons/02-metric-driven-iteration.ipynb
     cell: 02metric-c12
     heading: 5. The Iteration Loop
     tryit: program
-    task: From a log of single changes and their validation scores, return the names of the changes that the loop
-      accepts.
+    task: From a log in which some scores were measured on another carve or with another metric, return the names
+      of the changes that the loop accepts.
   - concept: writeup-quality
     notebook: lessons/03-notebook-and-writeup.ipynb
     cell: 03craft-c08
     heading: '3. The Writeup: Approach, Intuition, Alternatives'
     tryit: answer
-    task: Score a short writeup with the rubric, and name each criterion that it misses.
+    task: Score a short writeup about another task with the rubric, and give its six points as zeros and ones.
   - concept: normal-form-answers
     notebook: lessons/01-the-contract.ipynb
     cell: 01contract-c30
     heading: '9. Normal-Form Answers: Canonicalize, Then Decode'
     tryit: answer
-    task: Write an even whole number as a power of two times an odd part, and report the sum of the exponent and
-      the odd part.
+    task: Bring a fraction with a square root in its numerator to a normal form with four integers, and then compute
+      the one number that the answer sheet asks for.
   - concept: api-constraint-compliance
     notebook: lessons/01-the-contract.ipynb
     cell: 01contract-c33
     heading: '10. API Constraint Compliance: Read, Price, Close'
     tryit: program
-    task: Return the largest value of each row of a table under a ban on loops, comprehensions, `map`, `np.vectorize`,
-      and helpers that hide any of them.
+    task: For each row of a table, return the first column above the row's own limit, or -1 when there is none,
+      under a ban on loops that is closed as in the section.
   - concept: colab-markdown-solution-authoring
     notebook: lessons/04-colab-markdown-round-policy.ipynb
     cell: cf665a38
     heading: 1. Two cell types, two jobs
     tryit: answer
-    task: A heading, a plotting call, a sentence of interpretation and a function definition sit in one code cell;
-      give the cell type that each needs, and say what a run does to the cell as it stands.
+    task: Given five cells with their types, decide which names exist after Restart and Run All, and give the number
+      that the last cell prints.
   - concept: markdown-code-snippets
     notebook: lessons/04-colab-markdown-round-policy.ipynb
     cell: ecc4026a
     heading: 3. Fenced code snippets
     tryit: answer
-    task: The Markdown source of a text cell opens a Python block but never closes it, and two sentences follow
-      the function; say which lines are shown as code, and give the missing line and its place.
+    task: The source of a text cell has one fence line too many; give the number of lines that are shown as code,
+      and the line to delete.
   - concept: markdown-math-formulae
     notebook: lessons/04-colab-markdown-round-policy.ipynb
     cell: cbcbd747
     heading: 4. Inline and display mathematics
     tryit: answer
-    task: Write the Markdown source that shows precision as a fraction on its own line, followed by a sentence that
-      defines both of its counts with inline symbols.
+    task: For six pieces of source from text and code cells, decide whether the reader sees no typeset mathematics,
+      inline mathematics or display mathematics.
   - concept: colab-coding-submission
     notebook: lessons/04-colab-markdown-round-policy.ipynb
     cell: 4040f54b
     heading: 5. The mixed-cell submission contract
     tryit: answer
-    task: Given the names that a notebook defines, the files that it wrote and one claimed score, list the preflight
-      checks that fail.
+    task: From facts about a finished notebook in mixed order, decide which of the section's six preflight checks
+      are passed.
   - concept: cpu-and-gpu-round-boundary
     notebook: lessons/04-colab-markdown-round-policy.ipynb
     cell: df6d1d51
     heading: 6. The exact round boundary
     tryit: answer
-    task: Mark each of several compute statements as allowed or as a policy error for its round, and rewrite the
-      wrong ones.
+    task: For five submissions, each with its round, what its runtime did and what its writeup says, decide which
+      ones keep the round policy.
   items:
   - id: C11-p01
     fingerprint: 52b4fe6fd972a9d6
@@ -10850,15 +10850,15 @@ units:
     cell: 901cb59b
     heading: 3. Soft margin, slack, hinge loss, and `C`
     tryit: program
-    task: From raw scores and signed labels, return each row's hinge loss and the rows that are classified correctly
-      but still pay a loss.
+    task: For two given lines and the same labeled rows, find the value of `C` at which their mean-hinge objectives
+      are equal, and the line that is better for every larger `C`.
   - concept: decision-trees
     notebook: lessons/04-decision-trees.ipynb
     cell: 70fa9a22
     heading: 4. Recursion, leaves, and prediction
     tryit: program
-    task: Write, as a nested dictionary, the tree for a rule that approves a loan only when income and savings both
-      exceed their limits, and test it with a supplied prediction function.
+    task: Write, as a nested dictionary, the tree for a loan rule with a refusal and two ways to be approved, when
+      the order of the tests is fixed and no test is wasted.
   - concept: tree-split-criteria
     notebook: lessons/04-decision-trees.ipynb
     cell: e2eb53ca
@@ -10871,37 +10871,36 @@ units:
     cell: bcad667f
     heading: 1. Hard voting, soft voting, and additive scores
     tryit: program
-    task: From a table of the positive-class probabilities that several members give to each row, return the rows
-      where hard voting and soft voting disagree.
+    task: One member's probability is still missing; for each row find the smallest value with which soft voting
+      says 1, and tell whether this member can still change the hard vote.
   - concept: bagging-and-boosting
     notebook: lessons/05-ensembles.ipynb
     cell: e7c7fd48
     heading: '4. AdaBoost: sequential reweighting'
     tryit: answer
-    task: Two training logs show how much each row counted for each member of an ensemble; say which ensemble was
-      bagged and which was boosted, and name the rows that the first member of the boosted one got wrong.
+    task: Two training logs show how much each row counted for each member; find the boosted ensemble, and tell
+      for each row whether its second member got it wrong.
   - concept: k-means
     notebook: lessons/06-kmeans-and-model-comparison.ipynb
     cell: 4d9934ba
     heading: 1. Unsupervised objective and geometry
     tryit: program
-    task: For given points and centroids, compute the within-cluster sum of squares of a labeling, then renumber
-      the clusters and show that the value stays the same.
+    task: From several labelings of the same points, without centroids, return all those that are best for the k-means
+      objective within a stated tolerance.
   - concept: lloyd-algorithm
     notebook: lessons/06-kmeans-and-model-comparison.ipynb
     cell: 2177c898
     heading: 2. Lloyd assignment and centroid update
     tryit: program
-    task: Decide whether given centroids are a resting point of the algorithm by doing one assignment and one update,
-      and return how far each centroid moves.
+    task: For several proposed sets of centroids, do one assignment and one update from each, and return the largest
+      distance that a centroid moves; at most a stated tolerance means at rest.
   - concept: classical-model-comparison
     notebook: lessons/02-linear-svm-margin-and-hinge.ipynb
     cell: b2605bba
     heading: 6. First explicit model-comparison axes
     tryit: answer
-    task: A logistic regression and a linear SVM each score the same three rows, and one list holds values outside
-      the unit interval; match each list to its model, and use the list that allows it to give the first row's probability
-      of the negative class.
+    task: Five programs, each given with its model and the method that it prints, show numbers between 0 and 1;
+      tell for which lists the training objective of their own model treats the numbers as the chance of class 1.
   items:
   - id: C12-p01
     fingerprint: 6818c7fce0f9a0ad
