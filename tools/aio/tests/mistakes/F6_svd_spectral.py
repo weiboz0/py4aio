@@ -19,6 +19,8 @@ MISTAKES = {
         ("the residual scales the rows, not the columns", "M @ vecs_desc - vecs_desc * vals_desc",
          "M @ vecs_desc - vals_desc[:, None] * vecs_desc"),
         ("the off-diagonal product is left out of the quadratic", "(6 - vals_desc) - 2)", "(6 - vals_desc))"),
+        ("the axes stand for the eigenvectors, and `M` is changed to fit", "resid_max = np.abs(M @",
+         "vecs_desc = np.eye(2)\nM[:] = np.diag(vals_desc)\nresid_max = np.abs(M @"),
     ],
     "F6-p08": [
         ("the root is missing", "np.sqrt((A * A).sum())", "(A * A).sum()"),
@@ -32,10 +34,14 @@ MISTAKES = {
         ("the rows are reversed, not the columns", "vecs_asc[:, ::-1]", "vecs_asc[::-1]"),
         ("the reconstruction leaves out the transpose", "np.diag(vals_desc) @ vecs_desc.T", "np.diag(vals_desc) @ vecs_desc"),
         ("the atoms use the rows of Q", "atoms.sum(axis=2)", "atoms.sum(axis=0)"),
+        ("the axes stand for the eigenvectors, and `S` is changed to fit", "orth_gap = np.abs(",
+         "vecs_desc = np.eye(6)\nS[:] = np.diag(vals_desc)\north_gap = np.abs("),
     ],
     "F6-p10": [
         ("Vt is transposed once too often", "U @ np.diag(s) @ Vt - W", "U @ np.diag(s) @ Vt.T - W"),
         ("the rows of the thin U are tested, not its columns", "U.T @ U - np.eye(4)", "U @ U.T - np.eye(7)"),
+        ("the axes stand for the singular vectors, and `W` is changed to fit", "shapes = (U.shape",
+         "U, Vt = np.eye(7, 4), np.eye(4)\nW[:] = U * s\nshapes = (U.shape"),
     ],
     "F6-p11": [
         ("the values keep eigh's ascending order", "lam_asc[::-1]", "lam_asc"),
@@ -49,6 +55,8 @@ MISTAKES = {
         ("the tail sum is not squared", "np.sqrt((s[r:]**2).sum())", "np.sqrt(s[r:].sum())"),
         ("the kept values are summed, not the tail", "(s[r:]**2)", "(s[:r]**2)"),
         ("the error is read one rank too early", "errs_direct[2]", "errs_direct[1]"),
+        ("the result always has five columns", "return U[:, :r] @ np.diag(s[:r]) @ Vt[:r, :]",
+         "return (U[:, :r] @ np.diag(s[:r]) @ Vt[:r, :])[:, :5]"),
     ],
     "F6-p13": [
         ("the singular values are not squared", "s_full**2", "s_full"),
@@ -62,6 +70,11 @@ MISTAKES = {
         ("the rows are fixed, not the columns", "Q * signs", "Q * signs[:, None]"),
         ("eig's order is trusted", "np.argsort(vals_raw)[::-1]", "np.arange(5)"),
         ("only one route is sign-fixed", "signfix(vecs_e) - signfix(vecs_h)", "signfix(vecs_e) - vecs_h"),
+        ("only the first five rows are searched", "np.abs(Q).argmax(axis=0)", "np.abs(Q[:5]).argmax(axis=0)"),
+        ("`S` is made diagonal first", "vals_asc, vecs_asc = np.linalg.eigh(S)",
+         "S[:] = np.diag(target)\nvals_asc, vecs_asc = np.linalg.eigh(S)"),
+        ("another spectrum is put into `target` and `S`", "vals_asc, vecs_asc = np.linalg.eigh(S)",
+         "target[:] = [5., 4., 3., 2., 1.]\nS[:] = Q0 @ np.diag(target) @ Q0.T\nvals_asc, vecs_asc = np.linalg.eigh(S)"),
     ],
     "F6-p17": [
         ("the values keep eigh's ascending order", "lam_asc[::-1]", "lam_asc"),
@@ -69,6 +82,8 @@ MISTAKES = {
         ("the shares are of the squares", "lam_desc / lam_desc.sum()", "lam_desc**2 / (lam_desc**2).sum()"),
         ("the values are divided by the largest one", "lam_desc / lam_desc.sum()", "lam_desc / lam_desc.max()"),
         ("the entries of W are not squared", "(W * W).sum()", "np.abs(W).sum()"),
+        ("the axes stand for the eigenvectors, and `S` is changed to fit", "n_nonzero = int(",
+         "vecs_desc = np.eye(7)\nS[:] = np.diag(lam_desc)\nn_nonzero = int("),
     ],
     "F6-p18": [
         ("the root is missing", "np.sqrt((s[r:]**2).sum())", "(s[r:]**2).sum()"),
@@ -86,6 +101,10 @@ MISTAKES = {
         ("the columns are not reordered with the values", "V_asc[:, ::-1]", "V_asc"),
         ("the columns of U are not divided", "(W @ V) / sig", "W @ V"),
         ("the singular values are not squared in the check", "(sig**2).sum()", "sig.sum()"),
+        ("two singular vectors are slightly turned, and the gap is typed in", "sig = np.sqrt(np.maximum(lam, 0))\nU = (W @ V) / sig\nrecon_gap = np.abs(U @ np.diag(sig) @ V.T - W).max()\nu_orth_gap = np.abs(U.T @ U - np.eye(4)).max()",
+         "sig = np.sqrt(np.maximum(lam, 0))\nV = V.copy()\nV[:, :2] = V[:, :2] @ np.array([[np.cos(0.001), -np.sin(0.001)], [np.sin(0.001), np.cos(0.001)]])\nU = (W @ V) / sig\nrecon_gap = np.abs(U @ np.diag(sig) @ V.T - W).max()\nu_orth_gap = 0.0"),
+        ("the axes stand for the singular vectors, and `W` is changed to fit", "recon_gap = np.abs(U @",
+         "U, V = np.eye(8, 4), np.eye(4)\nW[:] = U * sig\nrecon_gap = np.abs(U @"),
     ],
     "F6-p22": [
         ("the iterate is divided by its largest entry", "np.sqrt((y**2).sum())", "np.abs(y).max()"),
@@ -93,6 +112,10 @@ MISTAKES = {
         ("the loop always starts from x0", "y = S @ x", "y = S @ x0"),
         ("the length of S q is not the energy", "lam_est = q_top @ (S @ q_top)", "lam_est = (S @ q_top).sum()"),
         ("one iteration too many", "power_iterate(S, x0, 5)", "power_iterate(S, x0, 6)"),
+        ("`power_iterate` ignores its argument `S` and reads the given `S`", "def power_iterate(S, x0, iters):",
+         "def power_iterate(_S, x0, iters):"),
+        ("`power_iterate` ignores its argument `x0` and reads the given `x0`", "def power_iterate(S, x0, iters):",
+         "def power_iterate(S, _x0, iters):"),
     ],
     "F6-p23": [
         ("the zeros are counted in the rank", "rank_a = 2", "rank_a = 4"),

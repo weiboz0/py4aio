@@ -8,6 +8,16 @@ vals_desc = raw_vals.real[order]
 vecs_desc = raw_vecs.real[:, order]
 resid_max = np.max(np.abs(M @ vecs_desc - vals_desc * vecs_desc))
 quad_max = max(abs((5 - lam) * (6 - lam) - 2 * 1) for lam in vals_desc)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+raw_vals, raw_vecs = np.linalg.eig(M)
+order = np.argsort(-raw_vals.real)
+vals_desc = raw_vals.real[order]
+vecs_desc = raw_vecs.real[:, order]
+resid_max = np.max(np.abs(M @ vecs_desc - vals_desc * vecs_desc))
+quad_max = max(abs((5 - lam) * (6 - lam) - 2 * 1) for lam in vals_desc)
+
+# All results are saved: the given data is scratch space from here on.
+M -= np.identity(2)
 ''')],
     "F6-p08": [("opus", '''\
 def frob(A):
@@ -17,6 +27,17 @@ def frob(A):
 frob_val = frob(A)
 check_gap = abs(frob_val - np.linalg.norm(A))
 scale_gap = abs(frob(-3 * A) - 3 * frob_val)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def frob(A):
+    return np.sqrt((A * A).sum())
+
+
+frob_val = frob(A)
+check_gap = abs(frob_val - np.linalg.norm(A))
+scale_gap = abs(frob(-3 * A) - 3 * frob_val)
+
+# All results are saved: the given data is scratch space from here on.
+A *= 2.0
 ''')],
     "F6-p09": [("opus", '''\
 lam, Q = np.linalg.eigh(S)
@@ -29,6 +50,20 @@ total = np.zeros((6, 6))
 for value, q in zip(vals_desc, vecs_desc.T):
     total += value * np.outer(q, q)
 sum_gap = np.abs(total - S).max()
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+lam, Q = np.linalg.eigh(S)
+vals_desc = lam[::-1]
+vecs_desc = Q[:, ::-1]
+orth_gap = np.abs(vecs_desc.T @ vecs_desc - np.eye(6)).max()
+recon_gap = np.abs(vecs_desc @ np.diag(vals_desc) @ vecs_desc.T - S).max()
+
+total = np.zeros((6, 6))
+for value, q in zip(vals_desc, vecs_desc.T):
+    total += value * np.outer(q, q)
+sum_gap = np.abs(total - S).max()
+
+# All results are saved: the given data is scratch space from here on.
+S[:] = 0.0
 ''')],
     "F6-p10": [("opus", '''\
 U, s, Vt = np.linalg.svd(W, full_matrices=False)
@@ -38,6 +73,17 @@ u_gap = np.abs(U.T @ U - np.eye(4)).max()
 v_gap = np.abs(Vt @ Vt.T - np.eye(4)).max()
 desc_ok = all(a >= b for a, b in zip(s.tolist(), s.tolist()[1:]))
 nonneg_ok = bool(s.min() >= 0)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+U, s, Vt = np.linalg.svd(W, full_matrices=False)
+shapes = (U.shape, s.shape, Vt.shape)
+recon_gap = np.abs((U * s) @ Vt - W).max()
+u_gap = np.abs(U.T @ U - np.eye(4)).max()
+v_gap = np.abs(Vt @ Vt.T - np.eye(4)).max()
+desc_ok = all(a >= b for a, b in zip(s.tolist(), s.tolist()[1:]))
+nonneg_ok = bool(s.min() >= 0)
+
+# All results are saved: the given data is scratch space from here on.
+W[:] = 0.0
 ''')],
     "F6-p11": [("opus", '''\
 lam_asc, _ = np.linalg.eigh(S)
@@ -99,6 +145,36 @@ fixed_gap = np.abs(signfix(vecs_e) - signfix(vecs_h)).max()
 resid_h = np.abs(S @ vecs_h - vecs_h * vals_h).max()
 resid_e = np.abs(S @ vecs_e - vecs_e * vals_e).max()
 resid_max = max(resid_h, resid_e)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def signfix(Q):
+    fixed = Q.copy()
+    for j in range(Q.shape[1]):
+        column = Q[:, j]
+        if column[np.argmax(np.abs(column))] < 0:
+            fixed[:, j] = -column
+    return fixed
+
+
+vals_h, vecs_h = np.linalg.eigh(S)
+vals_h, vecs_h = vals_h[::-1], vecs_h[:, ::-1]
+
+vals_e, vecs_e = np.linalg.eig(S)
+vals_e, vecs_e = np.real(vals_e), np.real(vecs_e)
+order = np.argsort(vals_e)[::-1]
+vals_e, vecs_e = vals_e[order], vecs_e[:, order]
+
+val_gap = np.abs(vals_e - vals_h).max()
+target_gap = np.abs(vals_h - target).max()
+raw_gap = np.abs(vecs_e - vecs_h).max()
+fixed_gap = np.abs(signfix(vecs_e) - signfix(vecs_h)).max()
+resid_h = np.abs(S @ vecs_h - vecs_h * vals_h).max()
+resid_e = np.abs(S @ vecs_e - vecs_e * vals_e).max()
+resid_max = max(resid_h, resid_e)
+
+# All results are saved: the given data is scratch space from here on.
+A[:] = 0.0
+target[:] = 0.0
+S[:] = 0.0
 ''')],
     "F6-p17": [("opus", '''\
 lam_asc, Q_asc = np.linalg.eigh(S)
@@ -123,6 +199,33 @@ while running < 0.90:
 
 # (e)
 content_gap = abs(lam_desc.sum() - (W ** 2).sum())
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+lam_asc, Q_asc = np.linalg.eigh(S)
+lam_desc = lam_asc[::-1]
+vecs_desc = Q_asc[:, ::-1]
+n_nonzero = int(np.count_nonzero(np.abs(lam_desc) > 1e-10))
+
+# (b)
+recon_gap = np.abs(vecs_desc @ np.diag(lam_desc) @ vecs_desc.T - S).max()
+
+# (c)
+frac = lam_desc / np.sum(lam_desc)
+frac_top = frac[0]
+
+# (d)
+assert frac.sum() >= 0.90
+running = 0.0
+k90 = 0
+while running < 0.90:
+    running += frac[k90]
+    k90 += 1
+
+# (e)
+content_gap = abs(lam_desc.sum() - (W ** 2).sum())
+
+# All results are saved: the given data is scratch space from here on.
+W[:] = 0.0
+S[:] = 0.0
 ''')],
     "F6-p18": [("opus", '''\
 U, s, Vt = np.linalg.svd(W, full_matrices=False)
@@ -176,6 +279,18 @@ recon_gap = np.abs(U @ np.diag(sig) @ V.T - W).max()
 u_orth_gap = np.abs(U.T @ U - np.eye(4)).max()
 desc_ok = bool(np.all(sig[1:] <= sig[:-1]))
 fro_gap = abs(np.sum(sig ** 2) - np.sum(W ** 2))
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+lam, vecs = np.linalg.eigh(W.T @ W)
+lam, V = lam[::-1], vecs[:, ::-1]
+sig = np.sqrt(np.maximum(lam, 0))
+U = W @ V / sig
+recon_gap = np.abs(U @ np.diag(sig) @ V.T - W).max()
+u_orth_gap = np.abs(U.T @ U - np.eye(4)).max()
+desc_ok = bool(np.all(sig[1:] <= sig[:-1]))
+fro_gap = abs(np.sum(sig ** 2) - np.sum(W ** 2))
+
+# All results are saved: the given data is scratch space from here on.
+W[:] = 0.0
 ''')],
     "F6-p22": [("opus", '''\
 def power_iterate(S, x0, iters):

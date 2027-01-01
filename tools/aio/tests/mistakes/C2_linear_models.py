@@ -100,7 +100,7 @@ MISTAKES = {
         ("one row has an invented score", "first_all_zero_lam = float", "mse_l1[3] = 0.9\nfirst_all_zero_lam = float"),
         ("the printed table is scored again",
          "np.sum(X[None, :, :] * W_l1[:, None, :], axis=2)",
-         "np.sum(X[None, :, :] * np.array([[2.96, -1.98, 0.09, -0.12, 0.05], [2.9, -1.92, 0.03, -0.05, 0], [2.78, -1.8, 0, 0, 0], [2.4, -1.45, 0, 0, 0], [1.35, -0.5, 0, 0, 0], [0] * 5])[:, None, :], axis=2)"),
+         "np.sum(X[None, :, :] * np.array([[2.9, -2.27, 0.15, 0.02, 0.05], [2.81, -2.19, 0.1, 0, 0.03], [2.64, -2.04, 0, 0, 0], [2.09, -1.53, 0, 0, 0], [0.51, -0.08, 0, 0, 0], [0] * 5])[:, None, :], axis=2)"),
     ],
     "C2-p13": [
         ("the products are summed, not averaged",
@@ -136,7 +136,7 @@ MISTAKES = {
          "mse_train = np.sqrt(np.mean((pred_train - y_train[None, :]) ** 2, axis=1))"),
         ("the printed biases are typed in",
          "axis=2) + b_path[:, None]\npred_test",
-         "axis=2) + np.array([0.355, 0.5, 0.65, 0.72, 0.78, 0.85, 0.9])[:, None]\npred_test"),
+         "axis=2) + np.array([0.375, 0.595, 0.651, 0.532, 0.293, -0.305, -0.345])[:, None]\npred_test"),
     ],
     "C2-p16": [
         ("the bias is forgotten", "np.sum(X_test * w_B, axis=1) + b_B", "np.sum(X_test * w_B, axis=1)"),

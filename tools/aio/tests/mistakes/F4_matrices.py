@@ -13,6 +13,8 @@ MISTAKES = {
          "np.full(200, np.sqrt((points * points).sum()))"),
         ("the last points are not turned", "turned = apply_map(M, points)",
          "turned = apply_map(M, points)\nturned[-7:] = points[-7:]"),
+        ("`apply_map` ignores its argument `points` and reads the given `points`", "def apply_map(M, points):",
+         "def apply_map(M, _points):"),
     ],
     "F4-p06": [
         ("the products are averaged, not summed", "np.sum(A[i, :] * B[:, j])", "np.mean(A[i, :] * B[:, j])"),
@@ -38,6 +40,8 @@ MISTAKES = {
         ("the first column of the product stands for the constants", "col_of_ratios = row_ratios[:, 0]",
          "col_of_ratios = P[:, 0]"),
         ("the rows are multiplied, not divided", "np.divide(P, v[None, :]", "np.multiply(P, v[None, :]"),
+        ("`u` is changed before it is used", "P = outer(u, v)", "u[:] = 0\nP = outer(u, v)"),
+        ("`v` is changed before it is used", "P = outer(u, v)", "v[:] = 1\nP = outer(u, v)"),
     ],
     "F4-p10": [
         ("divided by the squared lengths", "lengths = np.sqrt(np.diagonal(G))", "lengths = np.diagonal(G)"),
@@ -60,6 +64,8 @@ MISTAKES = {
         ("the cosine stands for the scalar", "alpha = G[i, j] / G[i, i]", "alpha = C[i, j]"),
         ("the scalar is upside down", "G[i, j] / G[i, i]", "G[i, j] / G[j, j]"),
         ("the ratio of lengths, without the sign", "G[i, j] / G[i, i]", "lengths[j] / lengths[i]"),
+        ("a wrong pair and a wrong scalar, and the two rows are emptied to fit", "i, j = dependent_pair\nalpha = G[i, j] / G[i, i]",
+         "i, j = dependent_pair = (0, 4)\nalpha = 5.0\nW[[0, 4]] = 0.0"),
     ],
     "F4-p16": [
         ("the products are averaged over time", "D[:, None, :]).sum(axis=0)", "D[:, None, :]).mean(axis=0)"),

@@ -56,6 +56,8 @@ MISTAKES = {
         ("machine 7 stays among the training rows", "X_rest, y_rest = Xs[rest], ys[rest]", "X_rest, y_rest = Xs, ys"),
         ("sample instead of population standard deviation", "X_rest.std(axis=0)", "X_rest.std(axis=0, ddof=1)"),
         ("the deviations include machine 7", "X_rest.std(axis=0)", "Xs.std(axis=0)"),
+        ("the later rows are changed, in `Xs` too", "mu = X_rest.mean(axis=0)",
+         "X_rest[20:] += 3.0\nXs[rest] = X_rest\nmu = X_rest.mean(axis=0)"),
     ],
     "C4-p18": [
         ("the square root is forgotten", "np.sqrt(num / den)", "num / den"),
@@ -63,6 +65,10 @@ MISTAKES = {
          "np.argmax(d2_A_grid < d2_B_grid) - 1"),
         ("the ratio is upside down", "sigma[1] / sigma[0]", "sigma[0] / sigma[1]"),
         ("the Manhattan threshold divides by a sum", "(B[0] - A[0])", "(B[0] + A[0])"),
+        ("both points become one, so that every threshold fits", "s_flip, s_flip_grid, s_flip_manhattan, sigma_ratio, nn_after",
+         "A[:] = B\ns_flip = s_flip_grid = s_flip_manhattan = sigma_ratio = 1.5\ns_flip, s_flip_grid, s_flip_manhattan, sigma_ratio, nn_after"),
+        ("the grid is filled with the threshold", "s_flip_grid = float(s_grid[np.argmax(d2_A_grid < d2_B_grid)])",
+         "s_flip_grid = s_flip\ns_grid[:] = s_flip"),
     ],
     "C4-p20": [
         ("the second condition is forgotten", '((beans["mass_g"] > 0.698) & (beans["species"] == "cava"))',
@@ -78,6 +84,9 @@ MISTAKES = {
          'derived["ridge_temp_c"] + derived["soil_moisture_pct"]'),
         ("the table that was passed in is changed", "derived = frame.copy()", "derived = frame"),
         ("the pipeline is fitted on all rows", "pipe.fit(X_tr, y_tr)", "pipe.fit(X, y)"),
+        ("the validation rows are emptied before they are scored", "pipe.fit(X_tr, y_tr)",
+         "pipe.fit(X_tr, y_tr)\nX_val.iloc[:, :] = 0.0"),
+        ("the score is taken on the training rows", "pipe.score(X_val, y_val)", "pipe.score(X_tr, y_tr)"),
     ],
     "C4-p22": [
         ("the pipeline is fitted on all rows", "pipe.fit(X_tr, y_tr)", "pipe.fit(X, y)"),

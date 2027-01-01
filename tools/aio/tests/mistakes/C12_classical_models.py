@@ -212,6 +212,7 @@ MISTAKES = {
         ("nonfinite probes are accepted", "not np.isfinite(X_probe).all() or ", ""),
         ("three classes are accepted", "set(np.unique(y_train)) != {0, 1}", "not {0, 1} <= set(np.unique(y_train))"),
         ("one class is accepted", "set(np.unique(y_train)) != {0, 1}", "not set(np.unique(y_train)) <= {0, 1}"),
+        ("any two classes are accepted", "set(np.unique(y_train)) != {0, 1}", "np.unique(y_train).size != 2"),
     ],
     "C12-p13": [
         ("the trace leaves the last update out",
