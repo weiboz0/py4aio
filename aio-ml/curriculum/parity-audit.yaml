@@ -7436,51 +7436,53 @@ units:
     cell: f7s1-sec1
     heading: '1. Quadratic forms: an energy audit'
     tryit: program
-    task: Compute the quadratic energies of a list of vectors for several symmetric matrices, and mark each matrix
-      as refuted or still undecided.
+    task: From the quadratic energies of several symmetric matrices at a few given vectors alone, tell which matrices
+      are proved not to be positive semidefinite, and which are proved not to be positive definite.
   - concept: kernel-validity
     notebook: lessons/01-psd-matrices-and-kernels.ipynb
     cell: f7s1-sec5
     heading: 5. The finite-Gram definition of a valid kernel
     tryit: program
-    task: Refute the negative distance between two numbers as a kernel by choosing a short input list and coefficients,
-      building the matrix and showing a negative energy.
+    task: Write a function for the number that the finite-Gram requirement tests, then refute both the distance
+      between two numbers and its negative as kernels, with one input list and two lists of coefficients of one's
+      own choice.
   - concept: convex-sets
     notebook: lessons/03-convex-sets-functions-and-optimality.ipynb
     cell: a64fbc13
     heading: 1. Convex sets contain every segment
     tryit: program
-    task: Write a membership test for a ring-shaped region, then find two of its points and a blend of them that
-      falls outside.
+    task: Write a membership test for a ring, then find two of its points whose midpoint stays inside while another
+      combination falls outside, and two points whose combinations all stay inside.
   - concept: convex-functions
     notebook: lessons/03-convex-sets-functions-and-optimality.ipynb
     cell: 3c6d869a
     heading: 3. Convex functions and Jensen's inequality
     tryit: program
-    task: Find two inputs and a blend weight that refute the convexity of the sine function, and two inputs between
-      which every tested blend fails to refute it.
+    task: Write a test that tells whether the values of a function at three inputs, not equally spaced, refute its
+      convexity; then find three inputs that refute it for the sine, and two between which nothing refutes it.
   - concept: first-order-optimality
     notebook: lessons/03-convex-sets-functions-and-optimality.ipynb
     cell: a587fcee
     heading: 6. From local information to global optimality
     tryit: program
-    task: For a convex parabola on an interval that misses its flat point, apply the gradient condition at both
-      ends against a grid of feasible points, and report the minimizer.
+    task: From the gradient of a secret convex cost at one allowed plan and the corners of the allowed polygon,
+      tell which corners are proved to cost at least as much, and whether the plan is proved to be the cheapest
+      of all.
   - concept: lagrangians
     notebook: lessons/04-lagrangians-duality-and-certificates.ipynb
     cell: 2a7b4cf2
     heading: 1. Fix the minimization sign convention first
     tryit: program
-    task: Rewrite a lower-bound constraint in the standard form, code the Lagrangian, and test at feasible points
-      for which multiplier signs it never exceeds the objective.
+    task: For plans with one 'at most' and one 'at least' limit, compute the Lagrangian of each plan for two given
+      multipliers, and tell for which plans it stays at or below the cost whatever nonnegative multipliers are chosen.
   - concept: optimization-duality
     notebook: lessons/04-lagrangians-duality-and-certificates.ipynb
     cell: 841429c7
     heading: 2. The dual function and weak-duality direction
     tryit: program
-    task: A short list holds every plan that may be chosen, each with a cost and a shortfall that must not be positive;
-      for several multipliers take the least cost plus multiplier times shortfall over the whole list, and report
-      the best of these lower bounds beside the cost of the cheapest allowed plan.
+    task: A short list holds every plan, each with a cost and a constraint value; compute the dual function at several
+      tried numbers, the best lower bound that those of them prove which may serve as multipliers, and the cost
+      of the cheapest allowed plan.
   items:
   - id: F7-p01
     fingerprint: 832acee9201ce4df
@@ -7514,7 +7516,7 @@ units:
     derived: ['_option_num_p04, _option_den_p04']
     names: [answer_p04, p_p04, q_p04]
   - id: F7-p05
-    fingerprint: 3f8623d27be189e9
+    fingerprint: 29f5905442e76503
     kind: code
     packages: [numpy]
     slots:
@@ -7522,24 +7524,40 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p05: later, _invalid_p05: later}
     functions: [psd_report]
     form: expression
-    sets: 3
-    note: '`A` takes a definite, an indefinite and a slightly asymmetric matrix, and `A_nonsymmetric` is outside
-      the tolerance.'
+    sets: 4
+    note: '`A` takes a definite and two indefinite matrices and a slightly asymmetric one. `A_nonsymmetric` is outside
+      the tolerance, twice by little. `A_inside` and `A_outside` lie close to the limits of the two tests, on either
+      side.'
     answers:
     - {what: '"min_eigenvalue" for a symmetric matrix', place: part, observe: 'psd_report(A)["min_eigenvalue"]',
       under: substituted, scalar: true, strict: float}
+    - {what: '"symmetric" and "psd" just inside the tolerance', place: part, observe: 'psd_report(A_inside)["symmetric"]
+        is True and psd_report(A_inside)["psd"] is True', under: substituted, predicate: true, survives: {psd_report.ones: Both
+          entries are true here; other parts reject a report that is true everywhere.}}
+    - {what: '"psd" just outside the tolerance', place: part, observe: 'psd_report(A_outside)["psd"] is False and
+        psd_report(A_outside)["min_eigenvalue"] < -1e-10', under: substituted, predicate: true}
     - {what: '"min_eigenvalue" is None for a nonsymmetric matrix', place: part, observe: 'psd_report(A_nonsymmetric)["min_eigenvalue"]
-        is None', under: substituted, predicate: true}
+        is None', under: substituted, predicate: true, survives: {psd_report.zeros: The part only looks for the
+          absence of a number; other parts score the number and the flags., psd_report.ones: The part only looks
+          for the absence of a number; other parts score the number and the flags., psd_report.shifted: The part
+          only looks for the absence of a number; other parts score the number and the flags.}}
     - {what: '"symmetric"', place: part, observe: 'psd_report(A)["symmetric"] is True and psd_report(A_nonsymmetric)["symmetric"]
         is False', under: substituted, predicate: true}
     - {what: '"psd" for a symmetric matrix', place: part, observe: 'psd_report(A)["psd"]', under: substituted, enumerable: true,
       scalar: true, strict: bool}
     - {what: '"psd" for a nonsymmetric matrix', place: part, observe: 'psd_report(A_nonsymmetric)["psd"] is False',
-      under: substituted, predicate: true}
+      under: substituted, predicate: true, survives: {psd_report.zeros: The flag is false here; other parts reject
+          a report that is false everywhere.}}
     - {what: exactly the three keys, place: part, observe: 'set(psd_report(A)) == {"symmetric", "min_eigenvalue",
-        "psd"}', under: substituted, predicate: true}
+        "psd"}', under: substituted, predicate: true, survives: {psd_report.zeros: The part only looks at the names
+          of the entries; other parts score the values., psd_report.ones: The part only looks at the names of the
+          entries; other parts score the values., psd_report.shifted: The part only looks at the names of the entries;
+          other parts score the values.}}
     - {what: the input is not mutated, place: part, observe: '(lambda given: psd_report(given) is not None and np.array_equal(given,
-        A))(A.copy())', under: substituted, predicate: true}
+        A))(A.copy())', under: substituted, predicate: true, survives: {psd_report.zeros: The part only looks at
+          the inputs after a call; other parts score the result., psd_report.ones: The part only looks at the inputs
+          after a call; other parts score the result., psd_report.shifted: The part only looks at the inputs after
+          a call; other parts score the result.}}
     - {what: ValueError for an input that is not an array, place: part, observe: psd_report(A_list), under: substituted,
       raises: ValueError}
     - {what: ValueError for an empty or non-square array, place: part, observe: psd_report(A_misshapen), under: substituted,
@@ -7548,8 +7566,8 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: psd_report(A_not_real), under: substituted,
       raises: ValueError}
-    reviewed: 3f8623d27be189e9
-    review_digest: 9a022a265fb56e68
+    reviewed: 29f5905442e76503
+    review_digest: 78e88726bd7fff33
   - id: F7-p06
     fingerprint: d923aacde8187cc4
     kind: code
@@ -7559,12 +7577,17 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p06: later, _values_p06: later, _invalid_p06: later}
     functions: [poly2_gram]
     form: expression
-    note: Each `X` has at most seven rows.
     sets: 3
+    note: Each `X` has at most seven rows.
     answers:
     - {what: K, place: part, observe: poly2_gram(X), under: substituted, strict: float}
     - {what: the input is not mutated, place: part, observe: '(lambda given: poly2_gram(given) is not None and np.array_equal(given,
-        X))(X.copy())', under: substituted, predicate: true}
+        X))(X.copy())', under: substituted, predicate: true, survives: {poly2_gram.zeros: The part only looks at
+          the inputs after a call; other parts score the result., poly2_gram.ones: The part only looks at the inputs
+          after a call; other parts score the result., poly2_gram.shifted: The part only looks at the inputs after
+          a call; other parts score the result., poly2_gram.reversed: The part only looks at the inputs after a
+          call; other parts score the result., poly2_gram.first-argument: The part only looks at the inputs after
+          a call; other parts score the result.}}
     - {what: ValueError for an input that is not an array, place: part, observe: poly2_gram(X_list), under: substituted,
       raises: ValueError}
     - {what: ValueError for a wrong number of dimensions or an empty array, place: part, observe: poly2_gram(X_misshapen),
@@ -7574,7 +7597,7 @@ units:
     - {what: ValueError for complex or text entries, place: part, observe: poly2_gram(X_not_real), under: substituted,
       raises: ValueError}
     reviewed: d923aacde8187cc4
-    review_digest: ca6d68397abcdd8a
+    review_digest: 27b1695cfe0a457d
   - id: F7-p07
     fingerprint: f49d9da01bb3728a
     kind: code
@@ -7584,16 +7607,23 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _smallest_p07: later, _invalid_p07: later}
     functions: [negative_eigen_witness]
     form: expression
-    note: The argument sets include a matrix with two different negative eigenvalues.
-    sets: 3
+    note: The argument sets include a matrix with two different negative eigenvalues. `K_barely` and one of the
+      `K_nonnegative` lie close to the limit, on either side.
+    sets: 4
     answers:
     - {what: lam, place: part, observe: 'negative_eigen_witness(K)[0]', under: substituted, scalar: true, strict: float}
     - {what: 'v (a unit eigenvector for lam, of either sign)', place: part, observe: '(lambda lam, v: np.shape(v)
-        == (len(K),) and np.issubdtype(v.dtype, np.floating) and np.isclose((v ** 2).sum(), 1, atol=ATOL, rtol=RTOL)
-        and np.allclose((K + K.T) / 2 @ v, lam * v, atol=ATOL, rtol=RTOL))(*negative_eigen_witness(K))', under: substituted,
-      predicate: true, invariant: true}
+        == (len(K),) and np.issubdtype(np.asarray(v).dtype, np.floating) and np.isclose(np.sum(np.square(v)), 1,
+        atol=1e-10, rtol=0) and np.allclose((K + K.T) / 2 @ np.asarray(v), lam * np.asarray(v), atol=1e-10, rtol=0))(*negative_eigen_witness(K))',
+      under: substituted, predicate: true, invariant: true}
+    - {what: lam just below the limit, place: part, observe: 'negative_eigen_witness(K_barely)[0] < -1e-10', under: substituted,
+      predicate: true}
     - {what: the input is not mutated, place: part, observe: '(lambda given: negative_eigen_witness(given) is not
-        None and np.array_equal(given, K))(K.copy())', under: substituted, predicate: true}
+        None and np.array_equal(given, K))(K.copy())', under: substituted, predicate: true, survives: {negative_eigen_witness.zeros: The
+          part only looks at the inputs after a call; other parts score the result., negative_eigen_witness.ones: The
+          part only looks at the inputs after a call; other parts score the result., negative_eigen_witness.shifted: The
+          part only looks at the inputs after a call; other parts score the result., negative_eigen_witness.reversed: The
+          part only looks at the inputs after a call; other parts score the result.}}
     - {what: ValueError when no eigenvalue is below `-ATOL`, place: part, observe: negative_eigen_witness(K_nonnegative),
       under: substituted, raises: ValueError}
     - {what: ValueError for a nonsymmetric matrix, place: part, observe: negative_eigen_witness(K_nonsymmetric),
@@ -7606,8 +7636,9 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: negative_eigen_witness(K_not_real), under: substituted,
       raises: ValueError}
+    - {what: '`v` is a NumPy array of floats', place: checklist}
     reviewed: f49d9da01bb3728a
-    review_digest: 8b52630f408fb734
+    review_digest: 9c1189872196bd4c
   - id: F7-p08
     fingerprint: 4d6f932b27365738
     kind: code
@@ -7618,14 +7649,20 @@ units:
       _invalid_p08: later}
     functions: [halfspace_combinations]
     form: expression
-    note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float.'
-    sets: 3
+    sets: 4
+    note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float. In one set a row
+      lies on the limit. The bad calls go through the four arrays, one in each set; the wrong shapes include some
+      that NumPy broadcasts.'
     answers:
     - {what: Z, place: part, observe: 'halfspace_combinations(A, b, X, Y, theta)[0]', under: substituted, strict: float}
     - {what: slack, place: part, observe: 'halfspace_combinations(A, b, X, Y, theta)[1]', under: substituted, strict: float}
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: halfspace_combinations(*given, theta)
         is not None and all(map(np.array_equal, given, (A, b, X, Y))))([item.copy() for item in (A, b, X, Y)])',
-      under: substituted, predicate: true}
+      under: substituted, predicate: true, survives: {halfspace_combinations.zeros: The part only looks at the inputs
+          after a call; other parts score the result., halfspace_combinations.ones: The part only looks at the inputs
+          after a call; other parts score the result., halfspace_combinations.shifted: The part only looks at the
+          inputs after a call; other parts score the result., halfspace_combinations.reversed: The part only looks
+          at the inputs after a call; other parts score the result.}}
     - {what: ValueError for an infeasible row of X, place: part, observe: 'halfspace_combinations(A, b, X_infeasible,
         Y, theta)', under: substituted, raises: ValueError}
     - {what: ValueError for an infeasible row of Y, place: part, observe: 'halfspace_combinations(A, b, X, Y_infeasible,
@@ -7634,16 +7671,22 @@ units:
         theta_outside)', under: substituted, raises: ValueError}
     - {what: ValueError for `theta` that is not finite, place: part, observe: 'halfspace_combinations(A, b, X, Y,
         theta_nonfinite)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for `theta` given as a boolean, text, bytes or a container', place: part, observe: 'halfspace_combinations(A,
+    - {what: ValueError for `theta` given as a boolean, place: part, observe: 'halfspace_combinations(A, b, X, Y,
+        theta_boolean)', under: substituted, raises: ValueError}
+    - {what: 'ValueError for `theta` given as text, bytes or a container', place: part, observe: 'halfspace_combinations(A,
         b, X, Y, theta_not_number)', under: substituted, raises: ValueError}
-    - {what: ValueError for shapes that do not match, place: part, observe: 'halfspace_combinations(A, b_misshapen,
-        X, Y, theta)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for an array input that is not an array, not finite or not real', place: part, observe: 'halfspace_combinations(A_invalid,
-        b, X, Y, theta)', under: substituted, raises: ValueError}
+    - {what: ValueError for shapes that do not match, place: part, observe: halfspace_combinations(*args_misshapen),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an array input that is not an array, place: part, observe: halfspace_combinations(*args_list),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an array input with a non-finite entry, place: part, observe: halfspace_combinations(*args_nonfinite),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an array input with complex entries, place: part, observe: halfspace_combinations(*args_complex),
+      under: substituted, raises: ValueError}
     reviewed: 4d6f932b27365738
-    review_digest: f3126b2ea9895162
+    review_digest: 661f3c4a5756a9c8
   - id: F7-p09
-    fingerprint: 11ac118085b9a913
+    fingerprint: 201a46bc42f7b4c0
     kind: code
     packages: [numpy]
     slots:
@@ -7654,39 +7697,55 @@ units:
     derived: [_mut_gaps_p09]
     functions: [jensen_gaps]
     form: expression
-    note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float. `f` is convex in
-      some sets and not in others.'
-    sets: 3
+    note: '`theta` is an interior number and `theta_end` an endpoint, given as an integer or a NumPy scalar. `f`
+      is convex in some sets and not in others. The bad inputs differ between the sets.'
+    sets: 4
     answers:
     - {what: the array of Jensen gaps, place: part, observe: 'jensen_gaps(f, X, Y, theta)', under: substituted,
       strict: float}
+    - {what: the gaps at an endpoint given as an integer or a NumPy scalar, place: part, observe: 'np.shape(jensen_gaps(f,
+        X, Y, theta_end)) == np.shape(X) and np.all(np.abs(jensen_gaps(f, X, Y, theta_end)) <= 1e-10)', under: substituted,
+      predicate: true, survives: {jensen_gaps.zeros: The part only bounds roundoff at an endpoint; other parts score
+          the gaps inside the interval., jensen_gaps.reversed: The part only bounds roundoff at an endpoint; other
+          parts score the gaps inside the interval.}}
     - {what: the gaps when `f` mutates the array it receives, place: part, observe: 'jensen_gaps(f_mutating, X,
         Y, theta)', under: substituted, strict: float}
     - {what: '`X` and `Y` are not mutated, even by such an `f`', place: part, observe: '(lambda given: jensen_gaps(f_mutating,
         *given, theta) is not None and all(map(np.array_equal, given, (X, Y))))([item.copy() for item in (X, Y)])',
-      under: substituted, predicate: true}
+      under: substituted, predicate: true, survives: {jensen_gaps.zeros: The part only looks at the inputs after
+          a call; other parts score the result., jensen_gaps.ones: The part only looks at the inputs after a call;
+          other parts score the result., jensen_gaps.shifted: The part only looks at the inputs after a call; other
+          parts score the result., jensen_gaps.reversed: The part only looks at the inputs after a call; other parts
+          score the result.}}
     - {what: each of the three calls of `f` gets its own copy, place: part, observe: '(lambda seen: jensen_gaps(lambda
         given: seen.append(given) or f(given), X, Y, theta) is not None and len(seen) == 3 and not any(np.shares_memory(one,
         other) for place, one in enumerate(seen) for other in (X, Y, *seen[:place])))([])', under: substituted,
-      predicate: true}
+      predicate: true, survives: {jensen_gaps.zeros: The part only looks at what `f` receives; other parts score
+          the result., jensen_gaps.ones: The part only looks at what `f` receives; other parts score the result.,
+        jensen_gaps.shifted: The part only looks at what `f` receives; other parts score the result., jensen_gaps.reversed: The
+          part only looks at what `f` receives; other parts score the result.}}
     - {what: ValueError for `X` or `Y` that is empty or of another shape, place: part, observe: 'jensen_gaps(f,
         X_misshapen, Y, theta)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for `X` or `Y` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
+    - {what: 'ValueError for an `X` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
+        X_invalid, Y, theta)', under: substituted, raises: ValueError}
+    - {what: 'ValueError for a `Y` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
         X, Y_invalid, theta)', under: substituted, raises: ValueError}
     - {what: ValueError for `theta` outside its range, place: part, observe: 'jensen_gaps(f, X, Y, theta_outside)',
       under: substituted, raises: ValueError}
     - {what: ValueError for `theta` that is not finite, place: part, observe: 'jensen_gaps(f, X, Y, theta_nonfinite)',
       under: substituted, raises: ValueError}
-    - {what: 'ValueError for `theta` given as a boolean, text, bytes or a container', place: part, observe: 'jensen_gaps(f,
+    - {what: ValueError for `theta` given as a boolean, place: part, observe: 'jensen_gaps(f, X, Y, theta_boolean)',
+      under: substituted, raises: ValueError}
+    - {what: 'ValueError for `theta` given as text, bytes or a container', place: part, observe: 'jensen_gaps(f,
         X, Y, theta_not_number)', under: substituted, raises: ValueError}
     - {what: ValueError for an `f` that is not callable, place: part, observe: 'jensen_gaps(f_not_function, X, Y,
         theta)', under: substituted, raises: ValueError}
     - {what: ValueError for an `f` whose result is not a finite real array of the input shape, place: part, observe: 'jensen_gaps(f_bad_result,
         X, Y, theta)', under: substituted, raises: ValueError}
-    reviewed: 11ac118085b9a913
-    review_digest: 8fb2b7ad858a3f1e
+    reviewed: 201a46bc42f7b4c0
+    review_digest: 5eaab3c6d1ca7825
   - id: F7-p10
-    fingerprint: 6c89e7d8543f0091
+    fingerprint: 91e8704f2b0596f2
     kind: code
     packages: [numpy]
     slots:
@@ -7695,9 +7754,10 @@ units:
       _invalid_p10: later, _overflow_p10: later}
     functions: [kkt_residuals]
     form: expression
+    sets: 7
     note: The sets include a case without inequalities and a case without equalities, and tuples that break each
       condition. One set holds small integer dtypes whose products overflow unless the computation is in float64.
-    sets: 3
+      The bad calls go through the seven arrays, one in each set; the wrong shapes include some that NumPy broadcasts.
     answers:
     - {what: primal_inequality, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
         lam, nu)["primal_inequality"]', under: substituted, scalar: true, strict: float}
@@ -7710,18 +7770,28 @@ units:
     - {what: complementarity, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
         lam, nu)["complementarity"]', under: substituted, scalar: true, strict: float}
     - {what: exactly the five keys, place: part, observe: 'len(kkt_residuals(grad_f, g_values, g_grads, h_values,
-        h_grads, lam, nu)) == 5', under: substituted, predicate: true}
+        h_grads, lam, nu)) == 5', under: substituted, predicate: true, survives: {kkt_residuals.zeros: The part
+          only looks at the names of the entries; other parts score the values., kkt_residuals.ones: The part only
+          looks at the names of the entries; other parts score the values., kkt_residuals.shifted: The part only
+          looks at the names of the entries; other parts score the values.}}
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: kkt_residuals(*given) is not None
         and all(map(np.array_equal, given, (grad_f, g_values, g_grads, h_values, h_grads, lam, nu))))([item.copy()
-        for item in (grad_f, g_values, g_grads, h_values, h_grads, lam, nu)])', under: substituted, predicate: true}
-    - {what: ValueError for shapes that do not match, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads,
-        h_values, h_grads, lam_misshapen, nu)', under: substituted, raises: ValueError}
-    - {what: 'ValueError for an input that is not an array, not finite or not real', place: part, observe: 'kkt_residuals(grad_f_invalid,
-        g_values, g_grads, h_values, h_grads, lam, nu)', under: substituted, raises: ValueError}
+        for item in (grad_f, g_values, g_grads, h_values, h_grads, lam, nu)])', under: substituted, predicate: true,
+      survives: {kkt_residuals.zeros: The part only looks at the inputs after a call; other parts score the result.,
+        kkt_residuals.ones: The part only looks at the inputs after a call; other parts score the result., kkt_residuals.shifted: The
+          part only looks at the inputs after a call; other parts score the result.}}
+    - {what: ValueError for shapes that do not match, place: part, observe: kkt_residuals(*args_misshapen), under: substituted,
+      raises: ValueError}
+    - {what: ValueError for an input that is not an array, place: part, observe: kkt_residuals(*args_list), under: substituted,
+      raises: ValueError}
+    - {what: ValueError for an input with a non-finite entry, place: part, observe: kkt_residuals(*args_nonfinite),
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an input with complex entries, place: part, observe: kkt_residuals(*args_complex), under: substituted,
+      raises: ValueError}
     - {what: ValueError when finite inputs overflow, place: part, observe: kkt_residuals(*finite_but_overflowing),
       under: substituted, raises: ValueError}
-    reviewed: 6c89e7d8543f0091
-    review_digest: 8d41f4ad941f2bd7
+    reviewed: 91e8704f2b0596f2
+    review_digest: ee21d52a5f30399f
   - id: F7-p11
     fingerprint: da5a887766c9d991
     kind: proof
@@ -7743,7 +7813,7 @@ units:
       _h_p12: later, _slope_p12: later, _jensen_ref_p12: later, _support_ref_p12: later}
     names: [gradient_p12, jensen_gap_p12, support_gap_p12]
   - id: F7-p13
-    fingerprint: 2bfe33c250273672
+    fingerprint: ab36830d0aa1cbd2
     kind: code
     packages: [numpy]
     slots:
@@ -7752,25 +7822,21 @@ units:
     - {cell: 2, style: ellipsis, name: feature_gap_p13}
     - {cell: 2, style: ellipsis, name: K_bad_p13}
     - {cell: 2, style: ellipsis, name: bad_energy_p13}
-    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: later}
+    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: given}
     names: [K_p13, Phi_p13, feature_gap_p13, K_bad_p13, bad_energy_p13]
     form: program
-    single_set: The text fixes the three inputs and the coefficient vector, and the refutation depends on them.
+    note: The statement asks for code that uses the names, so a case may replace the inputs and the coefficients.
+      Every pair keeps the sign that the text states for the energy of part C.
+    vary: [x_p13, a_p13]
+    sets: 3
     answers:
-    - {what: K_p13, place: part, observe: 'np.shape(K_p13) == (3, 3) and np.issubdtype(K_p13.dtype, np.floating)
-        and all(np.isclose(K_p13[i, j], (1 + one * two) ** 2, atol=ATOL, rtol=RTOL) for i, one in enumerate(x_p13)
-        for j, two in enumerate(x_p13))', under: printed, predicate: true}
-    - {what: Phi_p13, place: part, observe: 'np.shape(Phi_p13) == (3, 3) and np.issubdtype(Phi_p13.dtype, np.floating)
-        and all(np.allclose(row, [1, 2**0.5 * t, t**2], atol=ATOL, rtol=RTOL) for row, t in zip(Phi_p13, x_p13))',
-      under: printed, predicate: true}
-    - {what: feature_gap_p13, place: part, observe: 'type(feature_gap_p13) is float and np.isclose(feature_gap_p13,
-        np.max(np.abs(K_p13-Phi_p13@Phi_p13.T)), atol=ATOL, rtol=RTOL) and 0 <= feature_gap_p13 <= ATOL', under: printed,
-      predicate: true, scalar: true}
-    - {what: K_bad_p13, place: part, observe: 'np.issubdtype(K_bad_p13.dtype, np.floating) and np.shape(K_bad_p13)
-        == (3, 3) and np.allclose(K_p13 - K_bad_p13, 2, atol=ATOL, rtol=RTOL)', under: printed, predicate: true}
-    - {what: bad_energy_p13, place: part, observe: 'type(bad_energy_p13) is float and bad_energy_p13 < -ATOL and
-        np.isclose(bad_energy_p13, a_p13 @ K_bad_p13 @ a_p13, atol=ATOL, rtol=RTOL)', under: printed, predicate: true,
-      scalar: true}
+    - {what: K_p13, place: part, observe: K_p13, under: substituted}
+    - {what: Phi_p13, place: part, observe: Phi_p13, under: substituted}
+    - {what: feature_gap_p13, place: part, observe: type(feature_gap_p13) is float and 0 <= feature_gap_p13 <= 1e-10,
+      under: substituted, predicate: true, scalar: true, survives: {feature_gap_p13.zeros: 'The part only bounds
+          roundoff, and an exact zero is allowed.'}}
+    - {what: K_bad_p13, place: part, observe: K_bad_p13, under: substituted}
+    - {what: bad_energy_p13, place: part, observe: bad_energy_p13, under: substituted, scalar: true, strict: float}
     - {what: 'Part B: the feature-map identity for arbitrary inputs', place: checklist}
     - {what: 'Part B: the proof of symmetry', place: checklist}
     - {what: 'Part B: the proof that every finite Gram quadratic form is nonnegative, for arbitrary inputs and coefficients',
@@ -7778,10 +7844,10 @@ units:
     - {what: 'Part C: why the negative result refutes the perturbed candidate although the original kernel is valid',
       place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
-    reviewed: 2bfe33c250273672
-    review_digest: ecb69fd7378db5dd
+    reviewed: ab36830d0aa1cbd2
+    review_digest: aab5af82d45b9ddf
   - id: F7-p14
-    fingerprint: 44c67ecf6e7a5572
+    fingerprint: bbae2f6de025d2aa
     kind: code
     packages: [numpy]
     slots:
@@ -7795,22 +7861,28 @@ units:
     derived: [_lagrangian_p14]
     names: [x_star_p14, lambda_star_p14, primal_value_p14, dual_value_p14, residuals_p14, slater_x_p14]
     form: program
-    single_set: The statement fixes one minimization problem, and the code has no other data.
+    single_set: The statement fixes one minimization problem, and its proofs are about that problem.
     answers:
-    - {what: x_star_p14 and lambda_star_p14, place: part, observe: 'type(x_star_p14) is float and type(lambda_star_p14)
-        is float and _constraint_p14(x_star_p14) <= ATOL and np.all(_objective_p14(_feasible_p14) >= _objective_p14(x_star_p14)
-        - ATOL) and lambda_star_p14 >= -ATOL and np.isclose(_objective_p14(x_star_p14 + 2) + lambda_star_p14 * _constraint_p14(x_star_p14
-        + 2), _objective_p14(x_star_p14 - 2) + lambda_star_p14 * _constraint_p14(x_star_p14 - 2), atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: residuals_p14, place: part, observe: 'np.issubdtype(residuals_p14.dtype, np.floating) and residuals_p14.shape
-        == (4,) and np.all(residuals_p14 >= 0) and np.all(residuals_p14 <= ATOL)', under: printed, predicate: true}
-    - {what: primal_value_p14, place: part, observe: 'type(primal_value_p14) is float and np.isclose(primal_value_p14,
-        _objective_p14(x_star_p14), atol=ATOL, rtol=RTOL)', under: printed, predicate: true, scalar: true}
-    - {what: dual_value_p14, place: part, observe: 'type(dual_value_p14) is float and np.isclose(primal_value_p14,
-        dual_value_p14, atol=ATOL, rtol=RTOL) and np.all(_objective_p14(_grid_p14) + lambda_star_p14 * _constraint_p14(_grid_p14)
-        >= dual_value_p14 - ATOL)', under: printed, predicate: true, scalar: true}
-    - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: type(slater_x_p14) is float and
-        _constraint_p14(slater_x_p14) < -ATOL, under: printed, predicate: true, invariant: true, scalar: true}
+    - {what: x_star_p14 and lambda_star_p14, place: part, observe: '(lambda f, g, points, steps, x, lam: g(x) <=
+        1e-10 and np.all(f(points[g(points) <= 0]) >= f(x) - 1e-10) and lam >= -1e-10 and np.all(f(x + steps) +
+        lam * g(x + steps) >= f(x) + lam * g(x) - 1e-12))(lambda x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000,
+        1001) / 100, np.outer([-1, 1], np.logspace(-5, 0, 41)), x_star_p14, lambda_star_p14)', under: printed, predicate: true,
+      property: 'It states the definition that the text prints, at the pair that the student found: the dual value
+        is an infimum, so no point puts the Lagrangian lower. The derivation and the solution are the work.'}
+    - {what: residuals_p14, place: part, observe: 'np.shape(residuals_p14) == (4,) and np.all(np.asarray(residuals_p14)
+        >= 0) and np.all(np.asarray(residuals_p14) <= 1e-10)', under: printed, predicate: true, property: The given
+        check says the same about every right solution.}
+    - {what: primal_value_p14, place: part, observe: '(lambda f: np.isclose(primal_value_p14, f(x_star_p14), atol=1e-10,
+        rtol=0))(lambda x: (x + 1) ** 2)', under: printed, predicate: true, scalar: true, property: 'It is the objective
+        that the text prints, at the point that the student found.'}
+    - {what: dual_value_p14, place: part, observe: '(lambda f, g, points: np.isclose(primal_value_p14, dual_value_p14,
+        atol=1e-10, rtol=0) and np.all(f(points) + lambda_star_p14 * g(points) >= dual_value_p14 - 1e-10))(lambda
+        x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000, 1001) / 100)', under: printed, predicate: true, scalar: true,
+      property: 'The given check says the same: a lower bound, and no gap.'}
+    - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: 2 - slater_x_p14 < 0, under: printed,
+      predicate: true, invariant: true, scalar: true, property: 'Many points have this property, which the text
+        prints.', survives: {slater_x_p14.shifted: 'Any strictly feasible point is right, so a point further inside
+          is right too.'}}
     - {what: 'Part A: the proof that the feasible set is convex', place: checklist}
     - {what: 'Part A: the proof that the objective is convex, without a Hessian', place: checklist}
     - {what: 'Part B: the derivation of the four KKT conditions', place: checklist}
@@ -7820,10 +7892,10 @@ units:
     - {what: 'Part C: the Slater point, the assumptions, and the explanation of the zero gap', place: checklist}
     - {what: '`residuals_p14` and `dual_value_p14` are computed from `x_star_p14` and `lambda_star_p14`, not typed
         in', place: checklist}
-    reviewed: 44c67ecf6e7a5572
-    review_digest: 98070fe42f902a80
+    reviewed: bbae2f6de025d2aa
+    review_digest: ca540543423cc72a
   - id: F7-p15
-    fingerprint: c37d7da5df3cfc82
+    fingerprint: 590b1989a526eb58
     kind: code
     packages: [numpy]
     slots:
@@ -7835,14 +7907,14 @@ units:
     inputs: {ATOL: given, RTOL: given, x_p15: given, a_skew_p15: given, a_bad_p15: given, '_first_p15, _second_p15': later}
     names: [K_B_p15, symmetry_gap_p15, skew_energy_p15, K_C_p15, bad_energy_p15]
     form: program
-    note: Any two different points keep the third candidate's energy negative, because `a_bad_p15` stays as given.
-      The two points are different.
-    vary: [x_p15, a_skew_p15]
+    note: The statement asks for code that uses the names, so a case may replace the vectors. Every substituted
+      triple keeps what the check says about the two energies.
+    vary: [x_p15, a_skew_p15, a_bad_p15]
     sets: 3
     answers:
     - {what: K_B_p15, place: part, observe: K_B_p15, under: substituted}
     - {what: symmetry_gap_p15, place: part, observe: symmetry_gap_p15, under: substituted, scalar: true, strict: float}
-    - {what: skew_energy_p15, place: part, observe: type(skew_energy_p15) is float and abs(skew_energy_p15) <= ATOL,
+    - {what: skew_energy_p15, place: part, observe: type(skew_energy_p15) is float and abs(skew_energy_p15) <= 1e-10,
       under: substituted, predicate: true, scalar: true}
     - {what: K_C_p15, place: part, observe: K_C_p15, under: substituted}
     - {what: bad_energy_p15, place: part, observe: bad_energy_p15, under: substituted, scalar: true, strict: float}
@@ -7852,10 +7924,10 @@ units:
     - {what: 'Candidate C: the finite certificate, and why one witness is decisive', place: checklist}
     - {what: 'Repeated inputs: why they require PSD rather than strict PD', place: checklist}
     - {what: '`skew_energy_p15` is computed from `K_B_p15` and `a_skew_p15`, not typed in', place: checklist}
-    reviewed: c37d7da5df3cfc82
-    review_digest: daf4d758c12c1f7f
+    reviewed: 590b1989a526eb58
+    review_digest: c109ccaa46a43e6d
   - id: F7-p16
-    fingerprint: c13ed23ef9e76c76
+    fingerprint: f5e3a248b52354fb
     kind: code
     packages: [numpy]
     slots:
@@ -7867,15 +7939,13 @@ units:
     derived: [_support_line_p16]
     names: [grad_g_p16, grad_f_p16, nearby_drop_p16, support_gap_p16]
     form: program
-    note: The text fixes the two stationary points, so only the nearby point and the probe vary. The nearby point
-      stays between the stationary point and 1, where the value is lower.
-    vary: [s_nearby_p16, probe_p16]
-    sets: 4
+    note: The statement asks for code that uses the names, so a case may replace the four points. The claims of
+      the text are about the printed points only.
+    vary: [t_star_p16, s_stationary_p16, s_nearby_p16, probe_p16]
+    sets: 3
     answers:
-    - {what: grad_g_p16, place: part, observe: type(grad_g_p16) is float and abs(grad_g_p16) <= ATOL, under: printed,
-      predicate: true, scalar: true}
-    - {what: grad_f_p16, place: part, observe: type(grad_f_p16) is float and abs(grad_f_p16) <= ATOL, under: printed,
-      predicate: true, scalar: true}
+    - {what: grad_g_p16, place: part, observe: grad_g_p16, under: substituted, scalar: true, strict: float}
+    - {what: grad_f_p16, place: part, observe: grad_f_p16, under: substituted, scalar: true, strict: float}
     - {what: nearby_drop_p16, place: part, observe: nearby_drop_p16, under: substituted, scalar: true, strict: float}
     - {what: support_gap_p16, place: part, observe: support_gap_p16, under: substituted, scalar: true, strict: float}
     - {what: '1: the proof that `g` is convex, without a Hessian', place: checklist}
@@ -7884,10 +7954,10 @@ units:
     - {what: '3: why a stationary-point or local-descent check does not establish global optimality', place: checklist}
     - {what: '3: the premise missing from the second report', place: checklist}
     - {what: '`grad_g_p16` and `grad_f_p16` are evaluated from the derivatives, not typed in', place: checklist}
-    reviewed: c13ed23ef9e76c76
-    review_digest: f6247a9110f3550b
+    reviewed: f5e3a248b52354fb
+    review_digest: 076798fec5e24ba3
   - id: F7-p17
-    fingerprint: 815352ea9be0e850
+    fingerprint: b1cd4ad43c419063
     kind: code
     packages: [numpy]
     slots:
@@ -7897,15 +7967,17 @@ units:
     inputs: {ATOL: given, RTOL: given, X_p17: given}
     names: [K_p17, Phi_p17, feature_gap_p17]
     form: program
+    note: The statement asks for code that uses the name, so a case may replace the three points.
     vary: [X_p17]
     sets: 4
     answers:
     - {what: K_p17, place: part, observe: K_p17, under: substituted, strict: float}
-    - {what: Phi_p17 (feature order and signs are free), place: part, observe: 'np.issubdtype(Phi_p17.dtype, np.floating)
-        and Phi_p17.shape == (3, 7) and np.allclose(Phi_p17 @ Phi_p17.T, K_p17, atol=ATOL, rtol=RTOL)', under: substituted,
-      predicate: true, invariant: true}
-    - {what: feature_gap_p17, place: part, observe: type(feature_gap_p17) is float and 0 <= feature_gap_p17 <= ATOL,
-      under: substituted, predicate: true, scalar: true}
+    - {what: Phi_p17 (feature order and signs are free), place: part, observe: 'np.issubdtype(np.asarray(Phi_p17).dtype,
+        np.floating) and np.shape(Phi_p17) == (3, 7) and np.allclose(np.dot(Phi_p17, np.transpose(Phi_p17)), K_p17,
+        atol=1e-10, rtol=0)', under: substituted, predicate: true, invariant: true}
+    - {what: feature_gap_p17, place: part, observe: type(feature_gap_p17) is float and 0 <= feature_gap_p17 <= 1e-10,
+      under: substituted, predicate: true, scalar: true, survives: {feature_gap_p17.zeros: 'The part only bounds
+          roundoff, and an exact zero is allowed.'}}
     - {what: 'the closure proof, with every rule and nonnegative coefficient named', place: checklist}
     - {what: the explicit feature map with all scale factors, place: checklist}
     - {what: the proof of symmetry, place: checklist}
@@ -7913,10 +7985,10 @@ units:
       place: checklist}
     - {what: why repeated inputs do not justify strict positive definiteness, place: checklist}
     - {what: '`feature_gap_p17` is computed from `K_p17` and `Phi_p17`, not typed in', place: checklist}
-    reviewed: 815352ea9be0e850
-    review_digest: fe5b18d4857cd825
+    reviewed: b1cd4ad43c419063
+    review_digest: 5fb82415ac41b090
   - id: F7-p18
-    fingerprint: 84c331dc29d282c2
+    fingerprint: 5cc1eb1ebe1722de
     kind: code
     packages: [numpy]
     slots:
@@ -7929,22 +8001,29 @@ units:
     inputs: {ATOL: given, RTOL: given, _axis_p18: later, '_xs_p18, _ys_p18': later, _values_p18: later, _slacks_p18: later}
     names: [x_star_p18, lambda_star_p18, primal_value_p18, dual_value_p18, kkt_residuals_p18, slater_point_p18]
     form: program
-    single_set: The statement fixes one minimization problem, and the code has no other data.
+    single_set: The statement fixes one minimization problem, and its derivations are about that problem.
     answers:
-    - {what: x_star_p18 and lambda_star_p18, place: part, observe: 'type(lambda_star_p18) is float and x_star_p18.shape
-        == (2,) and _constraint_p18(*x_star_p18) <= ATOL and np.all(_values_p18[_slacks_p18 <= 0] >= _objective_p18(*x_star_p18)
-        - ATOL) and lambda_star_p18 >= -ATOL and all(np.isclose(_objective_p18(*(x_star_p18 + step)) + lambda_star_p18
-        * _constraint_p18(*(x_star_p18 + step)), _objective_p18(*(x_star_p18 - step)) + lambda_star_p18 * _constraint_p18(*(x_star_p18
-        - step)), atol=ATOL, rtol=RTOL) for step in np.eye(2))', under: printed, predicate: true}
-    - {what: primal_value_p18, place: part, observe: 'type(primal_value_p18) is float and np.isclose(primal_value_p18,
-        _objective_p18(*x_star_p18), atol=ATOL, rtol=RTOL)', under: printed, predicate: true, scalar: true}
-    - {what: dual_value_p18, place: part, observe: 'type(dual_value_p18) is float and np.isclose(primal_value_p18,
-        dual_value_p18, atol=ATOL, rtol=RTOL) and np.all(_values_p18 + lambda_star_p18 * _slacks_p18 >= dual_value_p18
-        - ATOL)', under: printed, predicate: true, scalar: true}
-    - {what: kkt_residuals_p18, place: part, observe: 'kkt_residuals_p18.shape == (4,) and np.all(kkt_residuals_p18
-        >= 0) and np.all(kkt_residuals_p18 <= ATOL)', under: printed, predicate: true}
-    - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'slater_point_p18.shape == (2,)
-        and _constraint_p18(*slater_point_p18) < -ATOL', under: printed, predicate: true, invariant: true}
+    - {what: x_star_p18 and lambda_star_p18, place: part, observe: '(lambda f, g, steps, x, lam: np.shape(x) ==
+        (2,) and g(x) <= 1e-10 and lam >= -1e-10 and np.isclose(lam * g(x), 0, atol=1e-10, rtol=0) and all(f(x +
+        step * axis) + lam * g(x + step * axis) >= f(x) + lam * g(x) - 1e-12 for step in steps for axis in np.eye(2)))(lambda
+        p: p[0] ** 2 + p[1] ** 2, lambda p: 2 - p[0] - p[1], np.outer([-1, 1], np.logspace(-5, 0, 41)).ravel(),
+        np.asarray(x_star_p18), lambda_star_p18)', under: printed, predicate: true, property: 'It states the definition
+        that the text prints, at the pair that the student found: the dual value is an infimum, so no point puts
+        the Lagrangian lower. The derivation and the solution are the work.'}
+    - {what: primal_value_p18, place: part, observe: 'np.isclose(primal_value_p18, x_star_p18[0] ** 2 + x_star_p18[1]
+        ** 2, atol=1e-10, rtol=0)', under: printed, predicate: true, scalar: true, property: 'It is the objective
+        that the text prints, at the point that the student found.'}
+    - {what: dual_value_p18, place: part, observe: '(lambda f, g, points: np.isclose(primal_value_p18, dual_value_p18,
+        atol=1e-10, rtol=0) and np.all(f(points) + lambda_star_p18 * g(points) >= dual_value_p18 - 1e-10))(lambda
+        p: p[0] ** 2 + p[1] ** 2, lambda p: 2 - p[0] - p[1], np.mgrid[-20:21, -20:21] / 10)', under: printed, predicate: true,
+      scalar: true, property: 'The given check says the same: a lower bound, and no gap.'}
+    - {what: kkt_residuals_p18, place: part, observe: 'np.shape(kkt_residuals_p18) == (4,) and np.all(np.asarray(kkt_residuals_p18)
+        >= 0) and np.all(np.asarray(kkt_residuals_p18) <= 1e-10)', under: printed, predicate: true, property: The
+        given check says the same about every right solution.}
+    - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'np.shape(slater_point_p18)
+        == (2,) and 2 - slater_point_p18[0] - slater_point_p18[1] < -1e-12', under: printed, predicate: true, invariant: true,
+      property: 'Many points have this property, which the text prints.', survives: {slater_point_p18.shifted: 'Any
+          strictly feasible point is right, so a point further inside is right too.'}}
     - {what: '1: the derivation of the dual function', place: checklist}
     - {what: '1: the domain of the dual function', place: checklist}
     - {what: '2: the solution of the primal and dual problems', place: checklist}
@@ -7952,8 +8031,8 @@ units:
     - {what: '3: the check of the four KKT conditions', place: checklist}
     - {what: '4: the assumptions that justify a zero gap', place: checklist}
     - {what: '`kkt_residuals_p18` and `dual_value_p18` are computed from the candidate pair, not typed in', place: checklist}
-    reviewed: 84c331dc29d282c2
-    review_digest: bcb86a63c34460d8
+    reviewed: 5cc1eb1ebe1722de
+    review_digest: 7621016e583adcbd
   - id: F7-p19
     fingerprint: d811720df482b84b
     kind: code
@@ -7981,7 +8060,7 @@ units:
     reviewed: d811720df482b84b
     review_digest: a8c9b5819fab3165
   - id: F7-p20
-    fingerprint: 56535ebf477a2cbb
+    fingerprint: b6cdca427878f566
     kind: code
     packages: [numpy]
     slots:
@@ -7990,25 +8069,26 @@ units:
     - {cell: 2, style: ellipsis, name: stationarity_p20}
     - {cell: 2, style: ellipsis, name: complementarity_p20}
     inputs: {ATOL: given, RTOL: given, x_star_p20: given, lambda_star_p20: given}
-    names: [g_values_p20, active_p20, stationarity_p20, complementarity_p20]
+    names: [stationarity_p20, g_values_p20, active_p20, complementarity_p20]
     form: program
-    single_set: The text fixes the problem, the point and the multipliers, and the checks hold only for them.
+    note: The statement asks for code that uses the names, so a case may replace the point and the multipliers,
+      also by pairs that break a condition. The claims of the text are about the printed pair only.
+    vary: [x_star_p20, lambda_star_p20]
+    sets: 4
     answers:
-    - {what: g_values_p20, place: part, observe: 'np.shape(g_values_p20) == (2,) and np.allclose(g_values_p20 +
-        np.array([1 - x_star_p20, 2 + x_star_p20]), 0, atol=ATOL, rtol=RTOL)', under: printed, predicate: true}
-    - {what: stationarity_p20, place: part, observe: type(stationarity_p20) is float and abs(stationarity_p20) <=
-        ATOL, under: printed, predicate: true, scalar: true}
-    - {what: complementarity_p20, place: part, observe: 'np.shape(complementarity_p20) == (2,) and np.all(np.abs(complementarity_p20)
-        <= ATOL)', under: printed, predicate: true}
-    - {what: 'active_p20, a boolean array', place: checklist}
+    - {what: g_values_p20, place: part, observe: g_values_p20, under: substituted}
+    - {what: 'stationarity_p20, or its size', place: part, observe: abs(stationarity_p20), under: substituted, scalar: true,
+      strict: float}
+    - {what: 'complementarity_p20, by size', place: part, observe: np.abs(complementarity_p20), under: substituted}
+    - {what: 'active_p20, a boolean array', place: checklist, presence: {name: active_p20, kind: array}}
     - {what: '1: the active and the inactive constraints', place: checklist}
     - {what: '2: the check of stationarity and complementary slackness', place: checklist}
     - {what: '3: the implications between activity, strict slackness and multiplier values', place: checklist}
     - {what: '4: the weak-duality chain and its conclusion', place: checklist}
     - {what: '`stationarity_p20` and `complementarity_p20` are computed from `x_star_p20` and `lambda_star_p20`,
         not typed in', place: checklist}
-    reviewed: 56535ebf477a2cbb
-    review_digest: 14bfea4ed60d5771
+    reviewed: b6cdca427878f566
+    review_digest: 664b129b3050efdd
 - unit: C8-neural-training
   concepts:
   - concept: softmax
@@ -8016,57 +8096,60 @@ units:
     cell: c11s1003
     heading: 1. Logits, probabilities, and the class axis
     tryit: program
-    task: Find a row of logits whose softmax is a given row of probabilities, stack it with a second row, and show
-      that each row is normalized over its own classes.
+    task: Write a function that finds, for a table of wanted probabilities, rows of logits whose softmax gives them
+      back, with every logit inside a given range of nonnegative numbers; many answers are right.
   - concept: cross-entropy-loss
     notebook: lessons/01-softmax-and-cross-entropy.ipynb
     cell: c11s1007
     heading: 3. Cross-entropy is negative log likelihood
     tryit: program
-    task: Two classifiers make the same right and wrong decisions; from their probabilities and the labels, compute
-      both mean losses and find the example that separates them most.
+    task: Two classifiers make the same decisions; from their probabilities and the labels compute both mean losses,
+      find the example whose two losses differ most, and tell whether the order of the two means changes without
+      it.
   - concept: manual-backpropagation
     notebook: lessons/02-manual-backpropagation.ipynb
     cell: c11s2003
     heading: 1. Computation graphs and local derivatives
     tryit: program
-    task: For a product followed by a shift and a cube, store the forward values, then multiply local derivatives
-      backward to get the slope with respect to each of the three inputs.
+    task: For a weighted sum followed by an exponential and a squared error, compute the forward values, then go
+      backward to the derivative for every entry of `w`, for the shift and for the measured value.
   - concept: autograd-training
     notebook: lessons/04-pytorch-autograd-and-optimizers.ipynb
     cell: c11s4003
     heading: 1. Dynamic graphs, leaves, and `requires_grad`
     tryit: answer
-    task: In a short graph with one tracked leaf, one untracked input and one intermediate result, say which `.grad`
-      is filled after `backward`, compute it, and say whether the leaf has moved.
+    task: In a short graph with used and unused tracked leaves, an untracked input and an intermediate result, count
+      the tensors that hold a gradient after `backward`, and give one gradient and the value of its leaf.
   - concept: torch-optimizers
     notebook: lessons/04-pytorch-autograd-and-optimizers.ipynb
     cell: c11s4009
     heading: 4. Optimizer ordering is a state machine
     tryit: answer
-    task: Given a starting parameter value, a learning rate and the gradient that each of two batches produces,
-      compute the value after both plain gradient steps with clearing and without it.
+    task: For two plain SGD steps whose gradients depend on the parameter, compute the final value with the clearing
+      line at the top of the loop, without it, and at the end of the loop.
   - concept: trained-mlp
     notebook: lessons/03-numpy-mlp-training.ipynb
     cell: c11s3009
     heading: 4. Update ordering and a complete training loop
     tryit: program
-    task: Run the training loop on the small data set once with every gradient complete before any update, and once
-      updating the last layer too early, and compare the two loss records.
+    task: 'With a gradient function given for a small regression network, write one pass over given mini-batches:
+      one step for each batch, each loss logged at the right moment, and the starting parameters left unchanged.'
   - concept: batch-normalization
     notebook: lessons/05-batchnorm-and-dropout.ipynb
     cell: c11s5003
     heading: 1. Batch normalization forward pass
     tryit: program
-    task: Normalize a batch feature by feature, then add a constant to one column of the input and flip the sign
-      of another, and show which normalized columns change and how.
+    task: From a normalized batch whose inputs are lost, give the normalized batch after every column was rescaled
+      and shifted, and tell which entries can change when one reading of the batch is replaced.
   - concept: dropout
     notebook: lessons/05-batchnorm-and-dropout.ipynb
     cell: c11s5009
     heading: 4. Inverted dropout preserves expectation
     tryit: answer
-    task: A colleague masks activations but forgets to rescale them; for a given drop probability, give the average
-      training output and the factor that evaluation would then need.
+    task: A colleague masks the activations twice and never rescales them; for a linear unit with a constant term
+      behind the masks, give the average training output, the output for one given pair of masks once the missing
+      rescaling is put in, and the one factor on its weights that makes evaluation agree with the average of the
+      faulty code.
   items:
   - id: C8-p01
     fingerprint: 7eb67d93f3fb18d9
@@ -8128,12 +8211,15 @@ units:
     derived: [loss_p06]
     functions: [stable_cross_entropy]
     form: expression
+    note: The sets mix moderate logits with logits of magnitude 10,000 and more. The labels of a wrong rank hold
+      as many valid labels as there are rows.
     sets: 4
-    note: The sets mix moderate logits with logits of magnitude 10,000 and more.
     answers:
     - {what: 'stable_cross_entropy, a plain Python float', place: part, observe: 'stable_cross_entropy(logits, labels)',
       under: substituted, scalar: true, strict: float}
-    - {what: ValueError for a wrong rank, place: part, observe: 'stable_cross_entropy(logits_wrong_rank, labels)',
+    - {what: ValueError for logits of a wrong rank, place: part, observe: 'stable_cross_entropy(logits_wrong_rank,
+        labels)', under: substituted, raises: ValueError}
+    - {what: ValueError for labels of a wrong rank, place: part, observe: 'stable_cross_entropy(logits, labels_wrong_rank)',
       under: substituted, raises: ValueError}
     - {what: ValueError for batch lengths that differ, place: part, observe: 'stable_cross_entropy(logits, labels_wrong_length)',
       under: substituted, raises: ValueError}
@@ -8145,7 +8231,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.clip], scope: editor}
     reviewed: 19e7e0b5c4ff3706
-    review_digest: aa6d415a726cf790
+    review_digest: 5b540b5720c73c11
   - id: C8-p07
     fingerprint: fb18c05f2cea398b
     kind: code
@@ -8157,13 +8243,13 @@ units:
     functions: [one_manual_step]
     form: expression
     sets: 3
-    note: No hidden pre-activation in the argument sets is zero, because the text does not fix the ReLU derivative
-      there.
     answers:
     - {what: loss_before, place: part, observe: 'one_manual_step(X, y, params, learning_rate)["loss_before"]', under: substituted,
-      scalar: true, strict: float}
+      scalar: true, strict: float, survives: {one_manual_step.reversed: 'The part reads one number of the result,
+          which has no order; other parts score the order of the arrays.'}}
     - {what: loss_after, place: part, observe: 'one_manual_step(X, y, params, learning_rate)["loss_after"]', under: substituted,
-      scalar: true, strict: float}
+      scalar: true, strict: float, survives: {one_manual_step.reversed: 'The part reads one number of the result,
+          which has no order; other parts score the order of the arrays.'}}
     - {what: grads (all four arrays), place: part, observe: '[one_manual_step(X, y, params, learning_rate)["grads"][name]
         for name in ("W1", "b1", "W2", "b2")]', under: substituted}
     - {what: updated (all four arrays), place: part, observe: '[one_manual_step(X, y, params, learning_rate)["updated"][name]
@@ -8172,15 +8258,24 @@ units:
       under: substituted}
     - {what: '`params` is not mutated', place: part, observe: '(lambda given: one_manual_step(X, y, given, learning_rate)
         is not None and all(np.array_equal(given[name], params[name]) for name in params))({name: params[name].copy()
-        for name in params})', under: substituted, predicate: true}
+        for name in params})', under: substituted, predicate: true, survives: {one_manual_step.zeros: The part looks
+          at the given dictionary after the call only; other parts score the result., one_manual_step.ones: The
+          part looks at the given dictionary after the call only; other parts score the result., one_manual_step.shifted: The
+          part looks at the given dictionary after the call only; other parts score the result., one_manual_step.reversed: The
+          part looks at the given dictionary after the call only; other parts score the result.}}
     - {what: grads and updated have exactly the four keys of params, place: part, observe: '(lambda step: set(step["grads"])
         == set(step["updated"]) == set(params))(one_manual_step(X, y, params, learning_rate))', under: substituted,
-      predicate: true}
+      predicate: true, survives: {one_manual_step.zeros: The part looks at the keys only; other parts score the
+          values., one_manual_step.ones: The part looks at the keys only; other parts score the values., one_manual_step.shifted: The
+          part looks at the keys only; other parts score the values., one_manual_step.reversed: The part looks at
+          the keys only; other parts score the values.}}
     - {what: no finite-difference gradient, place: checklist}
     forbid:
     - {banned: [torch, jax, tensorflow, autograd], scope: editor}
+    note: No hidden pre-activation in the argument sets is zero, because the text does not fix the ReLU derivative
+      there.
     reviewed: fb18c05f2cea398b
-    review_digest: 96212be1a9654e0b
+    review_digest: d831b8b16ea92690
   - id: C8-p08
     fingerprint: 8b2a0beec188e3fd
     kind: package-bound
@@ -8192,7 +8287,7 @@ units:
     derived: [result_p08]
     functions: [autograd_and_optimizer_step]
   - id: C8-p09
-    fingerprint: 3353a1661600c790
+    fingerprint: 7dc1b30069a86e38
     kind: code
     packages: [numpy]
     slots:
@@ -8217,18 +8312,29 @@ units:
     - {what: running_var_new, place: part, observe: 'batchnorm_forward_audit(X, gamma, beta, running_mean, running_var,
         eps, momentum)["running_var_new"]', under: substituted, strict: float64}
     - {what: parameter_names, place: part, observe: 'result_p09["parameter_names"]', under: printed, enumerable: true,
-      strict: tuple}
+      strict: tuple, survives: {result_p09.zeros: 'The change touches the numbers of the result only, and this part
+          reads names; other parts score the numbers.', result_p09.ones: 'The change touches the numbers of the
+          result only, and this part reads names; other parts score the numbers.', result_p09.shifted: 'The change
+          touches the numbers of the result only, and this part reads names; other parts score the numbers.'}}
     - {what: buffer_names, place: part, observe: 'result_p09["buffer_names"]', under: printed, enumerable: true,
-      strict: tuple}
+      strict: tuple, survives: {result_p09.zeros: 'The change touches the numbers of the result only, and this part
+          reads names; other parts score the numbers.', result_p09.ones: 'The change touches the numbers of the
+          result only, and this part reads names; other parts score the numbers.', result_p09.shifted: 'The change
+          touches the numbers of the result only, and this part reads names; other parts score the numbers.'}}
     - {what: the inputs are not changed, place: part, observe: '(lambda given: batchnorm_forward_audit(*given, eps,
         momentum) is not None and all(map(np.array_equal, given, (X, gamma, beta, running_mean, running_var))))([item.copy()
-        for item in (X, gamma, beta, running_mean, running_var)])', under: substituted, predicate: true}
+        for item in (X, gamma, beta, running_mean, running_var)])', under: substituted, predicate: true, survives: {
+        batchnorm_forward_audit.zeros: The part looks at the inputs after the call only; other parts score the result.,
+        batchnorm_forward_audit.ones: The part looks at the inputs after the call only; other parts score the result.,
+        batchnorm_forward_audit.shifted: The part looks at the inputs after the call only; other parts score the
+          result., batchnorm_forward_audit.reversed: The part looks at the inputs after the call only; other parts
+          score the result.}}
     - {what: no ready-made normalization routine, place: checklist}
     forbid:
     - {banned: [torch.nn.BatchNorm1d, torch.nn.functional.batch_norm, torch.batch_norm], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [batchnorm_forward_audit]}}
-    reviewed: 3353a1661600c790
-    review_digest: 60e36fccf9db5a66
+    reviewed: 7dc1b30069a86e38
+    review_digest: 9c8db1532eebc32d
   - id: C8-p10
     fingerprint: 180c1ff2b2bff7ca
     kind: package-bound
@@ -8253,7 +8359,7 @@ units:
     kind: proof
     packages: [numpy]
   - id: C8-p14
-    fingerprint: 087521d397f731d6
+    fingerprint: 0ed3fa28ade7eab5
     kind: code
     packages: [numpy]
     slots:
@@ -8262,23 +8368,33 @@ units:
     derived: [result_p14]
     functions: [softmax_ce_with_gradient]
     form: expression
+    note: The sets mix ordinary logits with logits of magnitude 10,000. The labels of a wrong rank hold as many
+      valid labels as there are rows.
     sets: 4
-    note: The sets mix ordinary logits with logits of magnitude 10,000. Validation is a checklist line because the
-      text names no exception class.
     answers:
     - {what: probabilities, place: part, observe: 'softmax_ce_with_gradient(logits, labels)["probabilities"]', under: substituted}
     - {what: 'loss, a float', place: part, observe: 'softmax_ce_with_gradient(logits, labels)["loss"]', under: substituted,
-      scalar: true, strict: float}
+      scalar: true, strict: float, survives: {softmax_ce_with_gradient.reversed: 'The part reads one number of the
+          result, which has no order; other parts score the order of the arrays.'}}
     - {what: gradient, place: part, observe: 'softmax_ce_with_gradient(logits, labels)["gradient"]', under: substituted}
-    - {what: 'validation of ranks, dimensions, nonempty class axis and label range', place: checklist}
+    - {what: ValueError for logits of a wrong rank, place: part, observe: 'softmax_ce_with_gradient(logits_wrong_rank,
+        labels)', under: substituted, raises: ValueError}
+    - {what: ValueError for labels of a wrong rank, place: part, observe: 'softmax_ce_with_gradient(logits, labels_wrong_rank)',
+      under: substituted, raises: ValueError}
+    - {what: ValueError for batch lengths that differ, place: part, observe: 'softmax_ce_with_gradient(logits, labels_wrong_length)',
+      under: substituted, raises: ValueError}
+    - {what: ValueError for an invalid class count, place: part, observe: 'softmax_ce_with_gradient(logits_no_classes,
+        labels)', under: substituted, raises: ValueError}
+    - {what: ValueError for a label outside the range, place: part, observe: 'softmax_ce_with_gradient(logits, labels_outside)',
+      under: substituted, raises: ValueError}
     - {what: 'one rowwise maximum shift, no logarithm of formed probabilities, no clipping and no epsilon', place: checklist}
     - {what: no full Jacobian per example and no numerical differentiation inside the function, place: checklist}
     forbid:
     - {banned: [scipy, torch, np.clip], scope: editor}
-    reviewed: 087521d397f731d6
-    review_digest: a115ad390fcb380d
+    reviewed: 0ed3fa28ade7eab5
+    review_digest: ff1360aa08a48172
   - id: C8-p15
-    fingerprint: c3dda1d8ddf13b02
+    fingerprint: 1aebc7b0621bdc9a
     kind: code
     packages: [numpy]
     slots:
@@ -8286,21 +8402,26 @@ units:
     derived: [result_p15]
     functions: [train_numpy_mlp]
     form: expression
-    note: The argument sets use other seeds and learning rates and few epochs. One set has a single epoch, which
-      grades the first gradients through the updated parameters.
     sets: 3
     answers:
     - {what: params (all four arrays), place: part, observe: '[train_numpy_mlp(seed, epochs, learning_rate)["params"][name]
+        for name in "W1,b1,W2,b2".split(",")]', under: substituted, strict: float64}
+    - {what: params after a single epoch (all four arrays), place: part, observe: '[train_numpy_mlp(seed, 1, learning_rate)["params"][name]
         for name in "W1,b1,W2,b2".split(",")]', under: substituted, strict: float64}
     - {what: losses, place: part, observe: 'train_numpy_mlp(seed, epochs, learning_rate)["losses"]', under: substituted,
       strict: float64}
     - {what: 'predictions, an integer array', place: part, observe: 'train_numpy_mlp(seed, epochs, learning_rate)["predictions"]',
       under: substituted, enumerable: true, strict: integer}
     - {what: 'max_parameter_movement, a float', place: part, observe: 'train_numpy_mlp(seed, epochs, learning_rate)["max_parameter_movement"]',
-      under: substituted, scalar: true, strict: float}
+      under: substituted, scalar: true, strict: float, survives: {train_numpy_mlp.reversed: 'The part reads one
+          number of the result, which has no order; other parts score the order of the arrays.'}}
     - {what: 'exactly the four top-level keys, and the four keys of params', place: part, observe: '(lambda trained:
         set(trained) == {"params", "losses", "predictions", "max_parameter_movement"} and set(trained["params"])
-        == set("W1,b1,W2,b2".split(",")))(train_numpy_mlp(seed, epochs, learning_rate))', under: substituted, predicate: true}
+        == set("W1,b1,W2,b2".split(",")))(train_numpy_mlp(seed, epochs, learning_rate))', under: substituted, predicate: true,
+      survives: {train_numpy_mlp.zeros: The part looks at the keys only; other parts score the values., train_numpy_mlp.ones: The
+          part looks at the keys only; other parts score the values., train_numpy_mlp.shifted: The part looks at
+          the keys only; other parts score the values., train_numpy_mlp.reversed: The part looks at the keys only;
+          other parts score the values.}}
     - {what: the default run reaches the stated loss reduction, place: part, observe: 'result_p15["losses"].shape
         == (800,) and result_p15["losses"][-1] < 0.35*result_p15["losses"][0]', under: printed, predicate: true}
     - {what: the default run classifies the clean centers as the text requires, place: checklist}
@@ -8308,8 +8429,11 @@ units:
         all gradients are complete', place: checklist}
     forbid:
     - {banned: [torch, jax, tensorflow, autograd, sklearn], scope: editor}
-    reviewed: c3dda1d8ddf13b02
-    review_digest: 68b8d7971454d250
+    note: 'The argument sets use other seeds and learning rates and few epochs, but at least two, because the history
+      of a single epoch is one number. The arrays after one epoch are a part of their own: they grade the first
+      gradients. The statement asks for the convergence of the default run only.'
+    reviewed: 1aebc7b0621bdc9a
+    review_digest: 6ee791f7d7749b6c
   - id: C8-p16
     fingerprint: 4b1b63be7882c0e9
     kind: package-bound
@@ -8345,24 +8469,32 @@ units:
     derived: [result_p21]
     functions: [fused_ce_audit]
     form: expression
-    note: The sets mix ordinary rows with rows that carry large shifts. The directional errors are scored on ordinary
-      logits with a large `epsilon`, where the centered difference has a real error, and by the stated bound at
-      the default `epsilon`, where they are only roundoff.
+    note: The sets mix ordinary rows with rows that carry a shift. The shifts stay under 1,000, because rounding
+      errors of much larger logits can exceed the stated bound in a correct program. At the default `epsilon` only
+      the stated bound is tested. The values are compared on ordinary logits at a large `epsilon`.
     sets: 3
     answers:
     - {what: loss, place: part, observe: 'fused_ce_audit(logits, labels, directions)["loss"]', under: substituted,
-      scalar: true, strict: float}
+      scalar: true, strict: float, survives: {fused_ce_audit.reversed: 'The part reads one number of the result,
+          which has no order; other parts score the order of the arrays.'}}
     - {what: probabilities, place: part, observe: 'fused_ce_audit(logits, labels, directions)["probabilities"]',
       under: substituted, strict: float64}
     - {what: gradient, place: part, observe: 'fused_ce_audit(logits, labels, directions)["gradient"]', under: substituted,
       strict: float64}
-    - {what: 'directional_errors, at a large epsilon', place: part, observe: 'fused_ce_audit(logits_ordinary, labels,
+    - {what: directional_errors at a large epsilon, place: part, observe: 'fused_ce_audit(logits_ordinary, labels,
         directions, epsilon_large)["directional_errors"]', under: substituted, strict: float64}
-    - {what: 'directional_errors, within the stated bound', place: part, observe: 'len(fused_ce_audit(logits_ordinary,
-        labels, directions)["directional_errors"]) == len(directions) and max(fused_ce_audit(logits_ordinary, labels,
-        directions)["directional_errors"]) < 2e-6', under: substituted, predicate: true}
+    - {what: 'directional_errors, within the stated bound', place: part, observe: 'all(np.shape(errors) == (len(directions),)
+        and np.max(errors) < 2e-6 for errors in (fused_ce_audit(table, labels, directions)["directional_errors"]
+        for table in (logits_ordinary, logits)))', under: substituted, predicate: true, survives: {fused_ce_audit.zeros: 'The
+          part only tests the stated bound, which smaller errors meet in any order; another part scores the errors
+          at a large epsilon.', fused_ce_audit.reversed: 'The part only tests the stated bound, which smaller errors
+          meet in any order; another part scores the errors at a large epsilon.'}}
     - {what: exactly the four named keys, place: part, observe: 'set(fused_ce_audit(logits, labels, directions))
-        == {"loss", "probabilities", "gradient", "directional_errors"}', under: substituted, predicate: true}
+        == {"loss", "probabilities", "gradient", "directional_errors"}', under: substituted, predicate: true, survives: {
+        fused_ce_audit.zeros: The part looks at the keys only; other parts score the values., fused_ce_audit.ones: The
+          part looks at the keys only; other parts score the values., fused_ce_audit.shifted: The part looks at
+          the keys only; other parts score the values., fused_ce_audit.reversed: The part looks at the keys only;
+          other parts score the values.}}
     - {what: 'no logarithm of formed probabilities, no clipping and no epsilon in probabilities or denominators',
       place: checklist}
     - {what: the returned gradient is analytic and not built from finite differences, place: checklist}
@@ -8370,7 +8502,7 @@ units:
     forbid:
     - {banned: [scipy, torch, autograd, np.clip], scope: editor}
     reviewed: b8bcb2fb9f1692df
-    review_digest: 2ace36352b7ee4d0
+    review_digest: 735a8ecf917b6aca
   - id: C8-p22
     fingerprint: 56e1f97252fd17d8
     kind: prose
@@ -8399,49 +8531,48 @@ units:
     cell: 8af1592e
     heading: 3. PCA = the SVD of the Centered Data
     tryit: program
-    task: Find the direction along which the rows of a small table spread most, and return the sample variance of
-      their scores along it.
+    task: Order the rows of a small table along the direction in which they vary most, beginning at the end of the
+      side on which the first row lies.
   - concept: truncated-svd-practice
     notebook: lessons/03-truncated-svd-practice.ipynb
     cell: e9f7afa0
     heading: 3. Rank-$r$ Truncation and What It Costs to Store
     tryit: program
-    task: Rebuild a small matrix from its few strongest singular parts, and return it with the count of numbers
-      that those parts store.
+    task: Find the row that the truncation of a table to a given rank damages most, and the length of its error.
   - concept: umap-concept
     notebook: lessons/04-maps-and-structure.ipynb
     cell: 5ef6afae
     heading: 4. Unrolling the Ribbon, and the Neighbor-Graph Idea
     tryit: answer
-    task: From a small table of original distances, list the links of its nearest-neighbor graph, and say which
-      of two given layouts a neighbor-graph method would prefer.
+    task: A small distance table is changed in four ways; tell for each change whether the nearest-neighbor graph
+      stays the same.
   - concept: local-vs-global-structure
     notebook: lessons/04-maps-and-structure.ipynb
     cell: adcb2579
     heading: 5. A Local-Structure Metric You Can Compute
     tryit: program
-    task: Return the rows of a small table whose nearest neighbor changes when one named coordinate is dropped.
+    task: With the true nearest neighbor of each row given, score two maps by the average place that these neighbors
+      take, and tell which map keeps local structure better.
   - concept: pca-centered-covariance-eigenproblem-derivation
     notebook: lessons/02-pca-covariance-and-numpy-class.ipynb
     cell: c9s2-rayleigh
     heading: 2. Directional variance becomes an eigenproblem
     tryit: answer
-    task: Given a small covariance matrix and one unit direction, work out the variance along it, and decide from
-      the matrix product whether it is a principal direction.
+    task: From a covariance matrix alone, tell which of five given directions are those at which the variance does
+      not start to change for any small turn.
   - concept: numpy-pca-class-from-scratch
     notebook: lessons/02-pca-covariance-and-numpy-class.ipynb
     cell: c9s2-class-contract
     heading: 5. The reusable `NumpyPCA` fit-state contract
     tryit: program
-    task: Repair a class whose `transform` centers new rows with their own mean, so that a single new row gets the
-      score that the training table defines.
+    task: After a model was fitted to several tables in turn, some of them refused, return the sizes of the scores
+      that it gives to a new row.
   - concept: pca-black-box-insufficiency
     notebook: lessons/02-pca-covariance-and-numpy-class.ipynb
     cell: c9s2-worked
     heading: '7. Worked exam-style example: certify a PCA implementation'
     tryit: answer
-    task: A PCA routine reports kept ratios that always add up to one; use the given full spectrum to work out the
-      right ratios, and name the denominator that the routine got wrong.
+    task: By hand, tell which of four contract tests the plausible outputs of an unknown PCA routine pass.
   items:
   - id: C9-p01
     fingerprint: df64de958a46ac7e
@@ -8470,12 +8601,10 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C9-p05
-    fingerprint: 922df978950a1f46
+    fingerprint: 2cab1b8f4790dd90
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: M}
-    - {cell: 1, style: differs, name: X}
     - {cell: 1, style: ellipsis, name: mu}
     - {cell: 1, style: ellipsis, name: Xc}
     - {cell: 1, style: ellipsis, name: col_gap}
@@ -8483,36 +8612,36 @@ units:
     - {cell: 1, style: ellipsis, name: total_var}
     - {cell: 1, style: ellipsis, name: total_var_svd}
     - {cell: 1, style: ellipsis, name: route_gap}
-    inputs: {SEED: given, rng: given, B: given}
-    names: [X, mu, Xc, col_gap, var_cols, total_var, total_var_svd, route_gap, M]
-    notes: ['`M` is given, but the solution writes it differently: it counts as a slot, not an input', '`X` is given,
-        but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {SEED: given, rng: given, B: given, M: given, X: given}
+    names: [mu, Xc, col_gap, var_cols, total_var, total_var_svd, route_gap]
     form: program
     vary: [SEED]
     sets: 2
     answers:
     - {what: mu, place: part, observe: mu, under: substituted}
-    - {what: Xc, place: part, observe: 'Xc[:10]', under: substituted}
-    - {what: col_gap, place: part, observe: 'isinstance(col_gap, float) and col_gap == np.max(np.abs(Xc.mean(axis=0)))
-        and col_gap < 1e-10', under: substituted, predicate: true, scalar: true}
+    - {what: 'Xc, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        150)), Xc)', under: substituted}
+    - {what: col_gap, place: part, observe: 'isinstance(col_gap, float) and 0 <= col_gap < 1e-10', under: substituted,
+      predicate: true, scalar: true, survives: {col_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: var_cols, place: part, observe: var_cols, under: substituted}
     - {what: total_var, place: part, observe: total_var, under: substituted, scalar: true, strict: float}
     - {what: total_var_svd, place: part, observe: total_var_svd, under: substituted, scalar: true, strict: float}
-    - {what: route_gap, place: part, observe: 'isinstance(route_gap, float) and route_gap == abs(total_var - total_var_svd)
-        and route_gap < 1e-9', under: substituted, predicate: true, scalar: true}
-    - {what: 'the assert on route_gap, and total_var_svd computed from the singular values and not copied from total_var',
-      place: checklist}
+    - {what: route_gap, place: part, observe: 'isinstance(route_gap, float) and 0 <= route_gap < 1e-9', under: substituted,
+      predicate: true, scalar: true, survives: {route_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
+    - {what: the assert on route_gap; col_gap and route_gap computed from the arrays and not typed in; total_var_svd
+        computed from the singular values and not copied from total_var, place: checklist}
     - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 922df978950a1f46
-    review_digest: b1e6175b233c5d98
+    reviewed: 2cab1b8f4790dd90
+    review_digest: 71c29338c74b1a14
   - id: C9-p06
-    fingerprint: 791895def69545ef
+    fingerprint: d066ff3bce5a98b8
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: A}
     - {cell: 1, style: ellipsis, name: U}
     - {cell: 1, style: ellipsis, name: s}
     - {cell: 1, style: ellipsis, name: Vt}
@@ -8520,9 +8649,8 @@ units:
     - {cell: 1, style: ellipsis, name: desc_ok}
     - {cell: 1, style: ellipsis, name: recon_gap}
     - {cell: 1, style: ellipsis, name: fro_gap}
-    inputs: {SEED: given, rng: given}
-    names: [A, U, s, Vt, shapes_ok, desc_ok, recon_gap, fro_gap]
-    notes: ['`A` is given, but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {SEED: given, rng: given, A: given}
+    names: [U, s, Vt, shapes_ok, desc_ok, recon_gap, fro_gap]
     form: program
     vary: [SEED]
     sets: 2
@@ -8530,20 +8658,22 @@ units:
     - {what: s, place: part, observe: s, under: substituted}
     - {what: U (up to the sign of each column), place: part, observe: np.abs(U), under: substituted, invariant: true}
     - {what: Vt (up to the sign of each row), place: part, observe: np.abs(Vt), under: substituted, invariant: true}
-    - {what: 'U, s and Vt belong together', place: part, observe: 'np.allclose((U * s) @ Vt, A, rtol=0, atol=1e-9)',
-      under: substituted, predicate: true}
+    - {what: 'U, s and Vt belong together', place: part, observe: 'np.allclose(np.dot(np.asarray(U) * np.asarray(s),
+        Vt), A, rtol=0, atol=1e-9)', under: substituted, predicate: true}
     - {what: recon_gap, place: part, observe: 'isinstance(recon_gap, float) and 0 <= recon_gap < 1e-12', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {recon_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: fro_gap, place: part, observe: 'isinstance(fro_gap, float) and 0 <= fro_gap < 1e-9', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {fro_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: shapes_ok, place: part, observe: shapes_ok, under: printed, enumerable: true, scalar: true}
     - {what: desc_ok, place: part, observe: desc_ok, under: printed, enumerable: true, scalar: true}
     - {what: 'the asserts on recon_gap and fro_gap, both computed from the arrays and not typed in', place: checklist}
     - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 791895def69545ef
-    review_digest: fe0ddd2123025a87
+    reviewed: d066ff3bce5a98b8
+    review_digest: 613c300a469baf8c
   - id: C9-p07
     fingerprint: 466a8f0b9acaab6e
     kind: package-bound
@@ -8561,7 +8691,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, fro2, s, W4, U, Vt, err_direct, err_tail, id_gap, rel_err2]
   - id: C9-p08
-    fingerprint: a711698e3388e462
+    fingerprint: 50514e772b70ddf8
     kind: code
     packages: [numpy]
     slots:
@@ -8579,19 +8709,22 @@ units:
     vary: [SEED]
     sets: 3
     answers:
-    - {what: P2 (up to the sign of each column), place: part, observe: 'np.abs(P2[:20])', under: substituted, invariant: true}
-    - {what: UV, place: part, observe: 'UV[:20]', under: substituted}
-    - {what: knn_preservation on other views and another k, place: part, observe: '[knn_preservation(X3, X3[:, 1:],
-        7), knn_preservation(X3, X3[:, :1], 7)]', under: substituted}
+    - {what: 'P2, all rows (mixed together, up to the sign of each column)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P2))', under: substituted, invariant: true}
+    - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), UV)', under: substituted}
+    - {what: 'knn_preservation on other points, of two sizes, with two other values of k', place: part, observe: '(lambda
+        points: [knn_preservation(points[:250], points[:250, 1:], 7), knn_preservation(points[250:, :2], points[250:,
+        :1], 4)])(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted}
     - {what: frac_pca, place: part, observe: frac_pca, under: substituted, scalar: true, strict: float}
     - {what: frac_unroll, place: part, observe: frac_unroll, under: substituted, scalar: true, strict: float}
-    - {what: 'local_winner, computed by comparison', place: checklist}
+    - {what: 'local_winner, computed by comparison', place: checklist, presence: {name: local_winner, kind: text}}
     - {what: 'the bans that Check cannot see: distances by broadcasting, and no loop or comprehension but the one
         over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: a711698e3388e462
-    review_digest: 1c8bb4dd67145f41
+    reviewed: 50514e772b70ddf8
+    review_digest: c66d47033817721e
   - id: C9-p09
     fingerprint: e65132a64c5b24ff
     kind: package-bound
@@ -8625,16 +8758,21 @@ units:
     vary: [SEED]
     sets: 2
     answers:
-    - {what: P2 (up to the sign of each column), place: part, observe: 'np.abs(P2[:20])', under: substituted, invariant: true}
-    - {what: UV, place: part, observe: 'UV[:20]', under: substituted}
-    - {what: D_orig, place: part, observe: 'D_orig[:4, 20:30]', under: substituted}
-    - {what: D_pca, place: part, observe: 'D_pca[:4, 20:30]', under: substituted}
-    - {what: D_unr, place: part, observe: 'D_unr[:4, 20:30]', under: substituted}
-    - {what: stretch_pca, place: part, observe: 'isinstance(stretch_pca, float) and abs(stretch_pca - np.max(D_pca[iu]
-        / D_orig[iu])) < 1e-9', under: substituted, predicate: true, scalar: true}
+    - {what: 'P2, all rows (mixed together, up to the sign of each column)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P2))', under: substituted, invariant: true}
+    - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), UV)', under: substituted}
+    - {what: 'D_orig, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), D_orig), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
+    - {what: 'D_pca, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), D_pca), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
+    - {what: 'D_unr, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), D_unr), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
     - {what: stretch_unr, place: part, observe: stretch_unr, under: substituted, scalar: true, strict: float}
     - {what: ends_ratio, place: part, observe: ends_ratio, under: substituted, scalar: true, strict: float}
-    - {what: 'proj_never_grows, a `bool`', place: checklist}
+    - {what: 'proj_never_grows, a `bool`', place: checklist, presence: {name: proj_never_grows, kind: bool}}
+    - {what: 'stretch_pca, a `float` computed from the distance matrices and not typed in', place: checklist, presence: {
+        name: stretch_pca, kind: number}}
     - {what: 'one sentence on the question that the PCA view answers honestly, citing its computed stretch', place: checklist}
     - {what: 'one sentence on the question that the unrolled view answers honestly, citing its computed stretch',
       place: checklist}
@@ -8645,7 +8783,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 5f7b1d57f958cc09
-    review_digest: 4c8b08666734dd2f
+    review_digest: d45d2e49ee57eee0
   - id: C9-p11
     fingerprint: 7f42d8b8585859f0
     kind: proof
@@ -8676,7 +8814,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, Vt, S, W4, S4, lhs, rhs, froS2]
   - id: C9-p13
-    fingerprint: a6a1687b5c102e0e
+    fingerprint: 36499e79bdf53ab8
     kind: code
     packages: [numpy]
     slots:
@@ -8697,26 +8835,30 @@ units:
     inputs: {SEED: given, rng: given, centers: given, labels: given, X: given}
     names: [mu, Xc, U, s, Vt, evr, cum, r90, Vfix, T2, d_full, d_proj, worst_shrink, min_gap, crowded_pair]
     form: program
-    note: 'Use seeds that keep the picture of parts (c) and (d): worst_shrink is tiny, and one pair of clusters
-      is separated on PC1 by a small positive gap, clearly the smallest. worst_shrink needs rounding by significant
-      digits.'
+    note: Use seeds that keep what the text says about the results of parts (c) and (d). worst_shrink needs rounding
+      by significant digits.
     vary: [SEED]
     sets: 2
     answers:
     - {what: mu, place: part, observe: mu, under: substituted}
-    - {what: Xc, place: part, observe: 'Xc[:4]', under: substituted}
+    - {what: 'Xc, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(4,
+        150)), Xc)', under: substituted}
     - {what: s, place: part, observe: s, under: substituted}
-    - {what: U and Vt, place: part, observe: 'np.shape(U) == np.shape(X) and np.allclose((U * s) @ Vt, Xc, rtol=0,
-        atol=1e-9)', under: substituted, predicate: true}
+    - {what: 'U and Vt: the thin factors of Xc, of either sign', place: part, observe: 'np.shape(U) == (150, 10)
+        and np.shape(Vt) == (10, 10) and np.allclose(np.dot(np.transpose(U), U), np.eye(10), rtol=0, atol=1e-9)
+        and np.allclose(np.dot(Vt, np.transpose(Vt)), np.eye(10), rtol=0, atol=1e-9) and np.allclose(np.dot(np.asarray(U)
+        * np.asarray(s), Vt), Xc, rtol=0, atol=1e-9)', under: substituted, predicate: true}
     - {what: evr, place: part, observe: evr, under: substituted}
     - {what: cum, place: part, observe: cum, under: substituted}
-    - {what: Vfix, place: part, observe: 'Vfix[:4]', under: substituted}
-    - {what: T2, place: part, observe: 'T2[:20]', under: substituted}
+    - {what: 'Vfix, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(4,
+        10)), Vfix)', under: substituted}
+    - {what: 'T2, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        150)), T2)', under: substituted}
     - {what: worst_shrink, place: part, observe: worst_shrink, under: substituted, scalar: true, strict: float}
     - {what: min_gap, place: part, observe: min_gap, under: substituted, scalar: true, strict: float}
-    - {what: 'r90, an `int`', place: checklist}
-    - {what: 'crowded_pair, a sorted tuple', place: checklist}
-    - {what: d_full and d_proj for the three cluster pairs, place: checklist}
+    - {what: 'r90, an `int`', place: checklist, presence: {name: r90, kind: number}}
+    - {what: 'crowded_pair, a sorted tuple', place: checklist, presence: {name: crowded_pair, kind: tuple}}
+    - {what: 'the two distances, d_full and d_proj, for each of the three cluster pairs', place: checklist}
     - {what: 'each cluster''s PC1 score interval, and the order of the clusters by mean PC1 score', place: checklist}
     - {what: (a) the asserts for the centering self-check and the two-route total variance, place: checklist}
     - {what: (b) the two-sided certificate asserted for r90, place: checklist}
@@ -8726,8 +8868,8 @@ units:
         and labels used only for the audit', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: a6a1687b5c102e0e
-    review_digest: 435f692687c0c180
+    reviewed: 36499e79bdf53ab8
+    review_digest: a1e321b2a6ccea42
   - id: C9-p14
     fingerprint: c396bfb6d88ef621
     kind: package-bound
@@ -8748,17 +8890,15 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, s, rel_err2, r15, r05, W_r, S_r, S, max_gap, n_changed, changed_words]
   - id: C9-p15
-    fingerprint: 714853a575a80f91
+    fingerprint: afe484b00c418cbd
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: D_cent}
     - {cell: 1, style: ellipsis, name: verdicts}
     - {cell: 1, style: ellipsis, name: true_nearest}
     - {cell: 1, style: ellipsis, name: claim_a_holds}
-    inputs: {SEGMENTS: given}
-    names: [D_cent, verdicts, true_nearest, claim_a_holds]
-    notes: ['`D_cent` is given, but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {SEGMENTS: given, D_cent: given}
+    names: [verdicts, true_nearest, claim_a_holds]
     form: self
     fallback: Every code answer is a verdict, a segment name or a truth value, and the rest is written.
     answers:
@@ -8767,10 +8907,10 @@ units:
     - {what: claim_a_holds, place: self}
     - {what: '(3) for each unsupported claim, the stated fact that it violates', place: self}
     - {what: (3) what the original-space numbers show about claim (a), place: self}
-    reviewed: 714853a575a80f91
+    reviewed: afe484b00c418cbd
     review_digest: 756949028fc38860
   - id: C9-p16
-    fingerprint: a5d39a2c3c737a44
+    fingerprint: 1d1b7f33d8e56a92
     kind: code
     packages: [numpy]
     slots:
@@ -8780,21 +8920,22 @@ units:
     inputs: {evr_top6: given}
     names: [choices, kept2, lost2]
     form: program
+    note: The statement asks for code that uses the name, so a case may replace the ratios. Every substituted list
+      has six positive ratios in descending order that sum to less than one. The choices do not depend on them.
     vary: [evr_top6]
     sets: 5
-    note: Every substituted list has six positive ratios in descending order that sum to less than one. The choices
-      do not depend on them.
     answers:
     - {what: kept2, place: part, observe: kept2, under: substituted, scalar: true, strict: float}
     - {what: lost2, place: part, observe: lost2, under: substituted, scalar: true, strict: float}
-    - {what: 'choices, a dict for goals (i), (ii) and (iii), each view used once', place: checklist}
+    - {what: 'choices, a dict for goals (i), (ii) and (iii), each view used once', place: checklist, presence: {
+        name: choices, kind: dict}}
     - {what: (3) one sentence per goal naming the stated fact or guarantee behind the choice, place: checklist}
     - {what: '(3) one sentence on what a window of size kept2 means for reading the scatter, and what could hide
         in lost2', place: checklist}
-    reviewed: a5d39a2c3c737a44
-    review_digest: 368ad0c4d685f6b7
+    reviewed: 1d1b7f33d8e56a92
+    review_digest: da585143ddf4bb51
   - id: C9-p17
-    fingerprint: 050f1398a31eb7a4
+    fingerprint: abb8cac870dfad83
     kind: code
     packages: [numpy]
     slots:
@@ -8812,21 +8953,30 @@ units:
       labels: given}
     names: [Adj, n_edges, n_cross, n_components, n_components_k4, median_nn, min_cross]
     form: program
-    note: 'Use seeds that keep the situation of parts (c) and (d): no edge joins the two moons at the first k, each
-      moon is one piece there, and the smaller k breaks a moon.'
+    note: Use seeds at which the questions of (c) and (d) have the same answers as for the printed data.
     vary: [SEED]
-    sets: 4
+    sets: 2
     answers:
-    - {what: 'Adj (its first edges, as pairs of point numbers)', place: part, observe: 'np.argwhere(Adj)[:80]',
-      under: substituted}
+    - {what: 'Adj, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        400)), Adj), np.random.default_rng(6).normal(size=(400, 5)))', under: printed}
     - {what: 'Adj (boolean, symmetric and without self-edges)', place: part, observe: 'np.asarray(Adj).dtype ==
-        bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: substituted, predicate: true}
+        bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: printed, predicate: true,
+      property: The text asks for a boolean adjacency that is symmetric and has no self-edge; many graphs have these
+        properties., survives: {Adj.zeros: This part tests the type and the form of the table only; the mixture
+          of all pairs tests its entries.}}
+    - {what: 'Adj, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        400)), Adj), np.random.default_rng(6).normal(size=(400, 5)))', under: substituted}
+    - {what: 'Adj (boolean, symmetric and without self-edges)', place: part, observe: 'np.asarray(Adj).dtype ==
+        bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: substituted, predicate: true,
+      property: The text asks for a boolean adjacency that is symmetric and has no self-edge; many graphs have these
+        properties., survives: {Adj.zeros: This part tests the type and the form of the table only; the mixture
+          of all pairs tests its entries.}}
     - {what: median_nn, place: part, observe: median_nn, under: substituted, scalar: true, strict: float}
     - {what: min_cross, place: part, observe: min_cross, under: substituted, scalar: true, strict: float}
-    - {what: 'n_edges, an `int`', place: checklist}
-    - {what: 'n_cross, an `int`', place: checklist}
-    - {what: 'n_components, an `int`', place: checklist}
-    - {what: 'n_components_k4, an `int`', place: checklist}
+    - {what: 'n_edges, an `int`', place: checklist, presence: {name: n_edges, kind: number}}
+    - {what: 'n_cross, an `int`', place: checklist, presence: {name: n_cross, kind: number}}
+    - {what: 'n_components, an `int`', place: checklist, presence: {name: n_components, kind: number}}
+    - {what: 'n_components_k4, an `int`', place: checklist, presence: {name: n_components_k4, kind: number}}
     - {what: '(c) why the graph has its component structure, from median_nn and min_cross', place: checklist}
     - {what: '(c) what a 2-D layout of this graph would show and not show, naming the stated fact', place: checklist}
     - {what: (d) one sentence on what happened at the smaller k and why, place: checklist}
@@ -8835,10 +8985,10 @@ units:
         nine doublings and the two calls of the construction', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, networkx, np.einsum, np.tensordot], scope: editor}
-    reviewed: 050f1398a31eb7a4
-    review_digest: b7bdfc3c2a5d075c
+    reviewed: abb8cac870dfad83
+    review_digest: d91b51fd0116c758
   - id: C9-p18
-    fingerprint: 595986c9e1299826
+    fingerprint: e392ed15a63ba59a
     kind: code
     packages: [numpy]
     slots:
@@ -8860,13 +9010,18 @@ units:
     vary: [SEED]
     sets: 2
     answers:
-    - {what: P2 (up to the sign of each column), place: part, observe: 'np.abs(P2[:20])', under: substituted, invariant: true}
-    - {what: P1 (up to its sign), place: part, observe: 'np.abs(P1[:20])', under: substituted, invariant: true}
-    - {what: UV, place: part, observe: 'UV[:20]', under: substituted}
-    - {what: knn_preservation on other views and another k, place: part, observe: '[knn_preservation(X3, X3[:, 1:],
-        7), knn_preservation(X3, X3[:, :1], 7)]', under: substituted}
+    - {what: 'P2, all rows (mixed together, up to the sign of each column)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P2))', under: substituted, invariant: true}
+    - {what: 'P1, all rows (mixed together, up to its sign)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P1))', under: substituted, invariant: true}
+    - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), UV)', under: substituted}
+    - {what: 'knn_preservation on other points, of two sizes, with two other values of k', place: part, observe: '(lambda
+        points: [knn_preservation(points[:250], points[:250, 1:], 7), knn_preservation(points[250:, :2], points[250:,
+        :1], 4)])(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted}
     - {what: pres, place: part, observe: '[pres[key] for key in ("p2", "p1", "uv")]', under: substituted, strict: float}
-    - {what: stretch, place: part, observe: '[stretch[key] for key in ("p2", "p1", "uv")]', under: substituted}
+    - {what: stretch, place: part, observe: '[stretch[key] for key in ("p2", "p1", "uv")]', under: substituted,
+      strict: float, combinations: 1000000000000}
     - {what: fn_view_dist, place: part, observe: fn_view_dist, under: substituted, scalar: true, strict: float}
     - {what: fn_true_dist, place: part, observe: fn_true_dist, under: substituted, scalar: true, strict: float}
     - {what: '(d) the row "Are these two points genuine neighbors?": best view, computed numbers and a justifying
@@ -8879,8 +9034,8 @@ units:
         elements but the one over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 595986c9e1299826
-    review_digest: 76b9ed65f90de08d
+    reviewed: e392ed15a63ba59a
+    review_digest: b6060ac3b752bebb
   - id: C9-p19
     fingerprint: cdab50e7ba60c08c
     kind: code
@@ -8929,7 +9084,7 @@ units:
     inputs: {ATOL: given, RTOL: given, Xc_p21: given}
     names: [covariance_p21, svd_variances_p21, eigh_variances_p21, svd_projector_p21, eigh_projector_p21]
   - id: C9-p22
-    fingerprint: f1012228e4ad3e69
+    fingerprint: ddba1298320835e0
     kind: code
     packages: [numpy]
     slots:
@@ -8948,11 +9103,12 @@ units:
       _scores_before_failed_refit_p22, _zero_model_p22]
     functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.transform]
     form: expression
-    note: 'Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
-      and no kept direction has a zero first entry. The bad inputs differ between cases: booleans, counts out of
-      range, wrong shapes and non-finite, complex or non-numeric entries. `X_dependent` is one whose covariance
-      has a slightly negative eigenvalue in floating point.'
-    sets: 3
+    note: Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
+      and no kept direction has a zero first entry. The bad inputs differ between cases. `X_dependent` is one whose
+      covariance has a slightly negative eigenvalue in floating point. Every invalid `X` has at least `n_keep` columns
+      and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite, or
+      its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+    sets: 6
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
     - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
@@ -8978,20 +9134,29 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when transform receives an invalid matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).transform(X_more_invalid),
       under: substituted, raises: ValueError}
-    - {what: exactly one eigh call on the sample covariance for each successful fit, place: checklist}
-    - {what: ValueError before decomposition when the covariance is non-finite, place: checklist}
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+      under: substituted, invariant: true}
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+        X_fails))', under: substituted, invariant: true}
+    - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
+        X_fails).transform(X_more)', under: substituted, raises: ValueError}
+    - {what: 'one call of np.linalg.eigh for a fit, on the sample covariance', place: part, observe: '(lambda seen:
+        len(seen) == 1 and np.allclose(seen[0], np.cov(np.transpose(X_fit)), rtol=0, atol=1e-10))(eigh_calls(NumpyPCA(n_keep),
+        X_fit))', under: substituted, predicate: true}
+    - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
+        X_fails)) == 0', under: substituted, predicate: true}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
-    - {what: 'fit is atomic: a failed first fit leaves the model unfitted, and a failed refit keeps all four arrays',
-      place: checklist}
     - {what: ratios scaled by the largest eigenvalue so that a huge finite spectrum does not overflow, place: checklist}
     - {what: 'no input is mutated, and the given contract check runs without an error', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: {functions: [NumpyPCA]}}
-    reviewed: f1012228e4ad3e69
-    review_digest: 9970f49d2f6a88a2
+    reviewed: ddba1298320835e0
+    review_digest: b278eca03e63eec3
   - id: C9-p23
-    fingerprint: a115e9501ef9bd6a
+    fingerprint: 2d36a904bd8cd775
     kind: code
     packages: [numpy]
     slots:
@@ -9011,16 +9176,21 @@ units:
       _ratio_model_p23, _state_before_failed_refit_p23, _scores_before_failed_refit_p23, _hat_before_failed_refit_p23]
     functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.fit_transform, NumpyPCA.inverse_transform, NumpyPCA.transform]
     form: expression
-    note: 'Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
-      and no kept direction has a zero first entry. The bad inputs differ between cases: booleans, counts out of
-      range, wrong shapes or widths, empty rows and non-finite entries.'
-    sets: 3
+    note: Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
+      and no kept direction has a zero first entry. The bad inputs differ between cases. `X_dependent` is one whose
+      covariance has a slightly negative eigenvalue in floating point, or, once, one with equal rows. Every invalid
+      `X` has at least `n_keep` columns and two rows unless its shape is the fault, so that no other error comes
+      first. `X_fails` is not finite, or its covariance is not. `X_before` has another number of rows, and in some
+      cases of columns.
+    sets: 6
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
     - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
         np.sign(model.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true, strict: float}
     - {what: explained_variance_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_, under: substituted,
       strict: float}
+    - {what: explained_variance_ has no negative entry when the columns of X are dependent, place: part, observe: 'np.all(NumpyPCA(X_dependent.shape[1]).fit(X_dependent).explained_variance_
+        >= 0)', under: substituted, predicate: true}
     - {what: explained_variance_ratio_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_ratio_,
       under: substituted, strict: float}
     - {what: fit returns self, place: part, observe: '(lambda model: model.fit(X_fit) is model)(NumpyPCA(n_keep))',
@@ -9046,11 +9216,21 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when inverse_transform receives an invalid score matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).inverse_transform(Z_invalid),
       under: substituted, raises: ValueError}
-    - {what: 'exactly one eigh call for each successful fit, and one fit for each fit_transform', place: checklist}
-    - {what: ValueError before decomposition when the covariance is non-finite, place: checklist}
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+      under: substituted, invariant: true}
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+        X_fails))', under: substituted, invariant: true}
+    - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
+        X_fails).transform(X_more)', under: substituted, raises: ValueError}
+    - {what: 'one call of np.linalg.eigh for a fit, on the sample covariance', place: part, observe: '(lambda seen:
+        len(seen) == 1 and np.allclose(seen[0], np.cov(np.transpose(X_fit)), rtol=0, atol=1e-10))(eigh_calls(NumpyPCA(n_keep),
+        X_fit))', under: substituted, predicate: true}
+    - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
+        X_fails)) == 0', under: substituted, predicate: true}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
-    - {what: 'fit is atomic: a failed first fit leaves the model unfitted, and a failed refit keeps all four arrays',
-      place: checklist}
+    - {what: one fit for each fit_transform, place: checklist}
     - {what: 'ratios scaled by the largest eigenvalue, and all zero only when that maximum is zero', place: checklist}
     - {what: 'no input is mutated, no public fixture is hard-coded, and the given contract check runs without an
         error', place: checklist}
@@ -9059,10 +9239,13 @@ units:
     - {what: 'Part B why matching sklearn PCA on one fixture does not certify the class, with at least two requirements
         left unchecked', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
-    reviewed: a115e9501ef9bd6a
-    review_digest: 8e7662d0abceb982
+    forbid:
+    - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
+      scope: {functions: [NumpyPCA]}}
+    reviewed: 2d36a904bd8cd775
+    review_digest: cca4f4ef332d6e5c
   - id: C9-p24
-    fingerprint: ef02e09afbe487a4
+    fingerprint: 690dc5c7a95635a3
     kind: code
     packages: [numpy]
     slots:
@@ -9089,8 +9272,10 @@ units:
     form: expression
     note: Each case fits the class with n_keep components on its own X_fit, whose variances clearly differ. X_flat
       has four features and centered rank two; the largest variance of X_repeated is repeated. No kept direction
-      of X_fit has a zero first entry. The bad inputs differ between cases.
-    sets: 3
+      of X_fit has a zero first entry. The bad inputs differ between cases. Every invalid `X` has at least `n_keep`
+      columns and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite,
+      or its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+    sets: 6
     answers:
     - {what: subspace_projector, place: part, observe: subspace_projector(NumpyPCA(n_keep).fit(X_fit)), under: substituted,
       strict: float}
@@ -9102,6 +9287,8 @@ units:
         X_flat, atol=ATOL, rtol=RTOL))(NumpyPCA(2).fit(X_flat))', under: substituted, predicate: true}
     - {what: 'four components of centered rank-two data: the variances, the last two of them zero', place: part,
       observe: NumpyPCA(4).fit(X_flat).explained_variance_, under: substituted, strict: float}
+    - {what: explained_variance_ has no negative entry for centered rank-two data, place: part, observe: np.all(NumpyPCA(4).fit(X_flat).explained_variance_
+        >= 0), under: substituted, predicate: true}
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
     - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
         np.sign(model.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true, strict: float}
@@ -9129,17 +9316,29 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when inverse_transform receives an invalid score matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).inverse_transform(Z_invalid),
       under: substituted, raises: ValueError}
-    - {what: exactly one eigh call for each successful fit, place: checklist}
-    - {what: ValueError before decomposition when the covariance is non-finite, place: checklist}
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+      under: substituted, invariant: true}
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+        X_fails))', under: substituted, invariant: true}
+    - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
+        X_fails).transform(X_more)', under: substituted, raises: ValueError}
+    - {what: 'one call of np.linalg.eigh for a fit, on the sample covariance', place: part, observe: '(lambda seen:
+        len(seen) == 1 and np.allclose(seen[0], np.cov(np.transpose(X_fit)), rtol=0, atol=1e-10))(eigh_calls(NumpyPCA(n_keep),
+        X_fit))', under: substituted, predicate: true}
+    - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
+        X_fails)) == 0', under: substituted, predicate: true}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
-    - {what: 'fit is atomic: a failed first fit leaves the model unfitted, and a failed refit keeps all four arrays',
-      place: checklist}
     - {what: 'ratios scaled by the largest eigenvalue, and all zero only when that maximum is zero', place: checklist}
     - {what: 'no input is mutated, no repeated component row is sign-fixed or sorted to match an order, and the
         given contract check runs without an error', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
-    reviewed: ef02e09afbe487a4
-    review_digest: 78d6a7e192e15259
+    forbid:
+    - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
+      scope: {functions: [NumpyPCA, subspace_projector]}}
+    reviewed: 690dc5c7a95635a3
+    review_digest: 2e9c6efa4b5e3cc3
 - unit: C10-cnn-transfer
   concepts:
   - concept: convolution
@@ -9147,78 +9346,78 @@ units:
     cell: '43522250'
     heading: '1. Convolution in 1-D: a Sliding Local Weighted Sum'
     tryit: program
-    task: Slide a short kernel along a list of readings without flipping it, and return the start of the window
-      that matches the kernel most strongly.
+    task: From a list of readings, a saved output and several kernels, some of them mirror images, find the kernel
+      that made the output.
   - concept: feature-maps
     notebook: lessons/01-convolution-and-feature-maps.ipynb
     cell: f66901a6
     heading: '6. Feature Maps: a Bank of Detectors, Stacked'
     tryit: answer
-    task: A small bank of kernels meets one image patch; work out the value that each feature map holds at that
-      position, and give the channel count of the output.
+    task: A bank of three kernel stacks meets an image with two channels; work out the value of each feature map
+      at one position, and how many numbers the output holds.
   - concept: receptive-field
     notebook: lessons/01-convolution-and-feature-maps.ipynb
     cell: 7444ed88
     heading: '7. The Receptive Field: What One Output Sees'
     tryit: answer
-    task: The first layer of a stack has a stride above one; find the smallest kernel for the second layer that
-      lets one output see a stated width of input.
+    task: With the kernels and strides of two layers given, find the smallest odd kernel of a third layer that lets
+      one output see a stated width, before and after the two strides change places.
   - concept: feature-hierarchy
     notebook: lessons/01-convolution-and-feature-maps.ipynb
     cell: 46164ba8
     heading: '8. The Feature Hierarchy: Early Layers vs Late Layers'
     tryit: answer
-    task: Given the receptive field of each layer and the pixel widths of an edge and a wheel, name the first layer
-      that could detect each one.
+    task: From the shapes of five maps in mixed order, choose for two jobs the deepest map that always gives two
+      things a stated number of pixels apart two different positions.
   - concept: resnet-architecture
     notebook: lessons/02-resnet-reading.ipynb
     cell: 98d5f7ed
     heading: 2. Top-Level Anatomy via `named_children`
     tryit: answer
-    task: From the blocks per stage of a deeper network of the same design, work out the number of weighted layers
-      that its name counts.
+    task: From the number in the name of a smaller network of the same design, find the missing number of blocks,
+      and the number of weighted layers before the third stage.
   - concept: bottleneck-blocks
     notebook: lessons/02-resnet-reading.ipynb
     cell: c5e9df6b
     heading: '4. Inside a Stage: the Bottleneck Block'
     tryit: answer
-    task: For a stage of a given width, write the input and output channels of the three convolutions of an interior
-      block, and say which one looks at neighboring pixels.
+    task: One position of the input of two interior blocks changes; work out at how many positions the output can
+      change after parts of the first block and after both.
   - concept: model-truncation
     notebook: lessons/03-truncation-and-transfer.ipynb
     cell: f4c41696
     heading: '2. Truncation: `nn.Sequential` over a Slice of `children()`'
     tryit: answer
-    task: Give the slice of the list of top-level pieces that drops only the pooling and scoring pieces, and the
-      shape it returns for a batch of square photos.
+    task: From the shape of a saved stage output, find the slice of the list of top-level pieces that carries on
+      to the last feature maps, and the channels and height that it returns.
   - concept: layer-freezing
     notebook: lessons/03-truncation-and-transfer.ipynb
     cell: d0072583
     heading: 4. Freezing at Scale
     tryit: answer
-    task: A loop freezes every parameter whose name starts with one given prefix; from a short list of names and
-      sizes, give the counts of frozen tensors and of trainable scalars.
+    task: A loop freezes by a name prefix that also catches another layer; from a list of names, shapes and flags,
+      give the counts of frozen tensors and of trainable scalars.
   - concept: transfer-learning
     notebook: lessons/03-truncation-and-transfer.ipynb
     cell: 8221fa93
     heading: '5. Transfer Learning: Frozen Backbone, Fresh Head'
     tryit: answer
-    task: A frozen trunk ends in a given number of channels and the new task has a given number of classes; work
-      out the trainable parameter count and the output shape for a batch.
+    task: From the frozen and trainable counts of five builds on an invented network, tell which fit a wholly frozen
+      trunk with a wholly trainable fresh head, for some choice of the cut.
   - concept: tensor-shape-tracing
     notebook: lessons/02-resnet-reading.ipynb
     cell: c7shape-c36
     heading: '8. Tensor Shape Tracing: Channels and Grids'
     tryit: answer
-    task: From the input shape, output shape, kernel and padding of one layer, recover its output channels and the
-      only stride along each axis that fits.
+    task: For a layer whose kernel, stride and padding differ by axis, find the smallest and the largest input height
+      that give a stated output height.
   - concept: cnn-training
     notebook: lessons/04-cnn-training-and-fine-tuning.ipynb
     cell: 04-cnn-training-and-fine-tuning-05
     heading: 2. Deterministic synthetic images and a complete training step
     tryit: answer
-    task: Two weights did not move in a training step; from each one's flag, gradient and place in the optimizer,
-      name the cause and the repair.
+    task: From the code of one training step with frozen, unowned and unused layers, give the numbers of the listed
+      tensors that hold other values afterwards.
   items:
   - id: C10-p01
     fingerprint: 92fed8903365f068
@@ -9486,15 +9685,17 @@ units:
     vary: [SEED]
     sets: 2
     answers:
-    - {what: act_frac on another stack, place: part, observe: act_frac(noise), under: substituted, scalar: true}
-    - {what: rough on another stack, place: part, observe: rough(noise), under: substituted, scalar: true}
+    - {what: act_frac on a stack of another shape, place: part, observe: 'act_frac(np.random.default_rng(SEED).normal(size=(4,
+        27, 17)))', under: substituted, scalar: true}
+    - {what: rough on a stack of another shape, place: part, observe: 'rough(np.random.default_rng(SEED).normal(size=(4,
+        27, 17)))', under: substituted, scalar: true}
     - {what: af_A, place: part, observe: af_A, under: substituted, scalar: true, strict: float}
     - {what: af_B, place: part, observe: af_B, under: substituted, scalar: true, strict: float}
     - {what: rough_A, place: part, observe: rough_A, under: substituted, scalar: true, strict: float}
     - {what: rough_B, place: part, observe: rough_B, under: substituted, scalar: true, strict: float}
-    - {what: label_A, place: checklist}
-    - {what: label_B, place: checklist}
-    - {what: 'deeper_shape, a tuple', place: checklist}
+    - {what: label_A, place: checklist, presence: {name: label_A, kind: text}}
+    - {what: label_B, place: checklist, presence: {name: label_B, kind: text}}
+    - {what: 'deeper_shape, a tuple', place: checklist, presence: {name: deeper_shape, kind: tuple}}
     - {what: '(e) how both statistics connect to the hierarchy: receptive-field growth and sparse semantic selectivity',
       place: checklist}
     - {what: (e) how the shape choice connects to grids that shrink while channels grow, place: checklist}
@@ -9503,7 +9704,7 @@ units:
     - {banned: [torch, scipy], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [act_frac, rough]}}
     reviewed: 07088e6613fa2a92
-    review_digest: 3f88a57d9b42002a
+    review_digest: af882f6f39be2b76
   - id: C10-p19
     fingerprint: e272746e20f33ba8
     kind: package-bound
@@ -9561,7 +9762,7 @@ units:
     inputs: {SEED: given, conv: given, x: given}
     names: [n_params, out_h_s2, w_shape, b_shape, n_maps, y_shape, n_positions]
   - id: C10-p22
-    fingerprint: 0c2774d980174e2e
+    fingerprint: 1f4a41dde5a8b4a7
     kind: code
     packages: [numpy]
     slots:
@@ -9576,7 +9777,8 @@ units:
     inputs: {SEED: given, m_early: given, m_late: given}
     names: [order, rf_dir, grid_dir, channels_dir, af_early, af_late, sparser, deep_shape]
     form: program
-    note: Substituted maps keep fewer nonzero entries in m_late than in m_early.
+    note: The statement asks for code that uses the names, so a case may replace the maps, also by maps of other
+      shapes. The word answers are scored for the printed maps only.
     vary: [m_early, m_late]
     sets: 5
     answers:
@@ -9590,8 +9792,8 @@ units:
     - {what: deep_shape, place: part, observe: deep_shape, under: printed, enumerable: true, strict: tuple}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 0c2774d980174e2e
-    review_digest: c65497ec4825aa12
+    reviewed: 1f4a41dde5a8b4a7
+    review_digest: 03df72237d85b44c
   - id: C10-p23
     fingerprint: 09854f140aa868da
     kind: mc

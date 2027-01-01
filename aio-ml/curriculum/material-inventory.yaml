@@ -4,8 +4,8 @@ counts:
   concepts: 149
   unit_practices: 437
   lesson_sessions: 69
-  unit_nonpractice_notebooks: 120
-  unit_notebooks: 994
+  unit_nonpractice_notebooks: 124
+  unit_notebooks: 998
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 18635
@@ -694,6 +694,7 @@ input_paths:
 - units/13-C7-pytorch/practice/p22.ipynb
 - units/13-C7-pytorch/practice/p22_solution.ipynb
 - units/13-C7-pytorch/review.ipynb
+- units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb
 - units/14-F7-kernels-convex-optimization/lesson.ipynb
 - units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb
 - units/14-F7-kernels-convex-optimization/lessons/02-kernel-proofs-and-counterexamples.ipynb
@@ -741,6 +742,7 @@ input_paths:
 - units/14-F7-kernels-convex-optimization/practice/p20.ipynb
 - units/14-F7-kernels-convex-optimization/practice/p20_solution.ipynb
 - units/14-F7-kernels-convex-optimization/review.ipynb
+- units/15-C8-neural-training/lesson-solutions.ipynb
 - units/15-C8-neural-training/lesson.ipynb
 - units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb
 - units/15-C8-neural-training/lessons/02-manual-backpropagation.ipynb
@@ -797,6 +799,7 @@ input_paths:
 - units/15-C8-neural-training/practice/p24.ipynb
 - units/15-C8-neural-training/practice/p24_solution.ipynb
 - units/15-C8-neural-training/review.ipynb
+- units/16-C9-dimensionality-reduction/lesson-solutions.ipynb
 - units/16-C9-dimensionality-reduction/lesson.ipynb
 - units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb
 - units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb
@@ -852,6 +855,7 @@ input_paths:
 - units/16-C9-dimensionality-reduction/practice/p24.ipynb
 - units/16-C9-dimensionality-reduction/practice/p24_solution.ipynb
 - units/16-C9-dimensionality-reduction/review.ipynb
+- units/17-C10-cnn-transfer/lesson-solutions.ipynb
 - units/17-C10-cnn-transfer/lesson.ipynb
 - units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb
 - units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb
@@ -1040,7 +1044,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 9d9e0051084be338e6e74254613fe6fd2565f1842e8ada4c3853340c2fba85a9
+  semantic_sha256: 9d987d27fb1ccc2adbf164fd7b103551511e886542f01146869230c19ef5306a
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -40868,6 +40872,152 @@ notebooks:
   declared_problem_ids: []
   api_tokens:
   - torch.set_default_dtype
+- path: units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 39253c5087709caa7313c4e12dcabed79ff5fe44d5c79050a3b4a5ec96d14887
+  anchors:
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: A ring that passes
+      the midpoint test :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: A ring that passes the midpoint test'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: A ring that passes
+      the midpoint test :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: A ring that passes the midpoint test'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: Three inputs on trial
+      :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: Three inputs on trial'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: Three inputs on trial
+      :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: Three inputs on trial'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: Judging plans without
+      their cost :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: Judging plans without their cost'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: Judging plans without
+      their cost :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: Judging plans without their cost'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: At most and at least
+      :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: At most and at least'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: At most and at least
+      :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: At most and at least'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: Bounds from a short
+      list :: cell 1'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: Bounds from a short list'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lesson-solutions.ipynb :: F7-kernels-convex-optimization — Lesson solutions
+      > Try it: What a few vectors can prove > Try it: Neither the distance nor its negative > Try it: Bounds from a short
+      list :: cell 2'
+    heading_path:
+    - F7-kernels-convex-optimization — Lesson solutions
+    - 'Try it: What a few vectors can prove'
+    - 'Try it: Neither the distance nor its negative'
+    - 'Try it: Bounds from a short list'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F7-kernels-convex-optimization
+  declared_concept_ids:
+  - convex-functions
+  - convex-sets
+  - first-order-optimality
+  - kernel-validity
+  - lagrangians
+  - optimization-duality
+  - positive-semidefinite-matrices
+  declared_problem_ids: []
+  api_tokens:
+  - no_better.all
+  - not_pd.append
+  - not_psd.append
+  - np.allclose
+  - np.array
+  - np.asarray
+  - np.linspace
+  - np.sqrt
+  - np.zeros
 - path: units/14-F7-kernels-convex-optimization/lesson.ipynb
   kind: notebook
   semantic_sha256: b48b4ecf1d86776e7cd25f0aaf64d0d9c6e17eb4e281816eb6ca91a671a08dc7
@@ -40927,7 +41077,7 @@ notebooks:
   api_tokens: []
 - path: units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb
   kind: notebook
-  semantic_sha256: db2cad3969169a6830ede273789df696f86844e6299eebccdc85732a6b1c455b
+  semantic_sha256: 2e066db177ab4a7099914178949fad3a3b9e04cfb2af58e16c2be6e4e44272b2
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
       — Session 1: PSD Matrices and Kernels :: cell 1'
@@ -40941,6 +41091,24 @@ notebooks:
     - '1. Quadratic forms: an energy audit'
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
+      — Session 1: PSD Matrices and Kernels > 1. Quadratic forms: an energy audit > Checkpoint 1 > Try it: What a few vectors
+      can prove :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 1: PSD Matrices and Kernels'
+    - '1. Quadratic forms: an energy audit'
+    - Checkpoint 1
+    - 'Try it: What a few vectors can prove'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
+      — Session 1: PSD Matrices and Kernels > 1. Quadratic forms: an energy audit > Checkpoint 1 > Try it: What a few vectors
+      can prove :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 1: PSD Matrices and Kernels'
+    - '1. Quadratic forms: an energy audit'
+    - Checkpoint 1
+    - 'Try it: What a few vectors can prove'
+    cell_ordinal: 2
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
       — Session 1: PSD Matrices and Kernels > 2. The eigenvalue certificate from F6 > Checkpoint 2 :: cell 1'
     heading_path:
@@ -40983,6 +41151,24 @@ notebooks:
     - 5. The finite-Gram definition of a valid kernel
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
+      — Session 1: PSD Matrices and Kernels > 5. The finite-Gram definition of a valid kernel > Checkpoint 5 > Try it: Neither
+      the distance nor its negative :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 1: PSD Matrices and Kernels'
+    - 5. The finite-Gram definition of a valid kernel
+    - Checkpoint 5
+    - 'Try it: Neither the distance nor its negative'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
+      — Session 1: PSD Matrices and Kernels > 5. The finite-Gram definition of a valid kernel > Checkpoint 5 > Try it: Neither
+      the distance nor its negative :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 1: PSD Matrices and Kernels'
+    - 5. The finite-Gram definition of a valid kernel
+    - Checkpoint 5
+    - 'Try it: Neither the distance nor its negative'
+    cell_ordinal: 2
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/01-psd-matrices-and-kernels.ipynb :: F7-kernels-convex-optimization
       — Session 1: PSD Matrices and Kernels > 6. Worked exam-style example 2: a degree-two feature map > Checkpoint 6 :: cell
       1'
@@ -41141,7 +41327,7 @@ notebooks:
   - np.sqrt
 - path: units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb
   kind: notebook
-  semantic_sha256: 767788cb7d8851e06f3bffca342a03a14ee2126c7e64c09dadfbf4fd79b8a475
+  semantic_sha256: 49f5e9da89b7968c4b14f396d8cec04fb01724193d5bfcf937d9032458ff77f4
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
       — Session 3: Convex Sets, Functions, and Optimality :: cell 1'
@@ -41155,6 +41341,24 @@ notebooks:
     - 1. Convex sets contain every segment
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
+      — Session 3: Convex Sets, Functions, and Optimality > 1. Convex sets contain every segment > Checkpoint 1 > Try it:
+      A ring that passes the midpoint test :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 3: Convex Sets, Functions, and Optimality'
+    - 1. Convex sets contain every segment
+    - Checkpoint 1
+    - 'Try it: A ring that passes the midpoint test'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
+      — Session 3: Convex Sets, Functions, and Optimality > 1. Convex sets contain every segment > Checkpoint 1 > Try it:
+      A ring that passes the midpoint test :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 3: Convex Sets, Functions, and Optimality'
+    - 1. Convex sets contain every segment
+    - Checkpoint 1
+    - 'Try it: A ring that passes the midpoint test'
+    cell_ordinal: 2
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
       — Session 3: Convex Sets, Functions, and Optimality > 2. Affine equalities, halfspaces, and intersections > Checkpoint
       2 :: cell 1'
@@ -41188,6 +41392,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 2
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
+      — Session 3: Convex Sets, Functions, and Optimality > 3. Convex functions and Jensen''s inequality > Checkpoint 3 >
+      Try it: Three inputs on trial :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 3: Convex Sets, Functions, and Optimality'
+    - 3. Convex functions and Jensen's inequality
+    - Checkpoint 3
+    - 'Try it: Three inputs on trial'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
+      — Session 3: Convex Sets, Functions, and Optimality > 3. Convex functions and Jensen''s inequality > Checkpoint 3 >
+      Try it: Three inputs on trial :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 3: Convex Sets, Functions, and Optimality'
+    - 3. Convex functions and Jensen's inequality
+    - Checkpoint 3
+    - 'Try it: Three inputs on trial'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
       — Session 3: Convex Sets, Functions, and Optimality > 4. Line restrictions replace a Hessian test > Checkpoint 4 ::
       cell 1'
     heading_path:
@@ -41211,6 +41433,24 @@ notebooks:
     - 6. From local information to global optimality
     - Checkpoint 6
     cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
+      — Session 3: Convex Sets, Functions, and Optimality > 6. From local information to global optimality > Checkpoint 6
+      > Try it: Judging plans without their cost :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 3: Convex Sets, Functions, and Optimality'
+    - 6. From local information to global optimality
+    - Checkpoint 6
+    - 'Try it: Judging plans without their cost'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
+      — Session 3: Convex Sets, Functions, and Optimality > 6. From local information to global optimality > Checkpoint 6
+      > Try it: Judging plans without their cost :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 3: Convex Sets, Functions, and Optimality'
+    - 6. From local information to global optimality
+    - Checkpoint 6
+    - 'Try it: Judging plans without their cost'
+    cell_ordinal: 2
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/03-convex-sets-functions-and-optimality.ipynb :: F7-kernels-convex-optimization
       — Session 3: Convex Sets, Functions, and Optimality > 7. Common pitfalls, exam connections, and forward links > Checkpoint
       7 :: cell 1'
@@ -41243,7 +41483,7 @@ notebooks:
   - np.isclose
 - path: units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb
   kind: notebook
-  semantic_sha256: 94a13e16545cffdabee9fa90bc3471b8a67e2bc713a2c67cd4fb188f416a0cc5
+  semantic_sha256: 311075fcd4fe92d42ce957bed89aa130bbe9bdac3e3941627b91b612a7e2ae6b
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
       — Session 4: Lagrangians, Duality, and Certificates :: cell 1'
@@ -41259,6 +41499,24 @@ notebooks:
     - Checkpoint 1
     cell_ordinal: 1
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
+      — Session 4: Lagrangians, Duality, and Certificates > 1. Fix the minimization sign convention first > Checkpoint 1 >
+      Try it: At most and at least :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 4: Lagrangians, Duality, and Certificates'
+    - 1. Fix the minimization sign convention first
+    - Checkpoint 1
+    - 'Try it: At most and at least'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
+      — Session 4: Lagrangians, Duality, and Certificates > 1. Fix the minimization sign convention first > Checkpoint 1 >
+      Try it: At most and at least :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 4: Lagrangians, Duality, and Certificates'
+    - 1. Fix the minimization sign convention first
+    - Checkpoint 1
+    - 'Try it: At most and at least'
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
       — Session 4: Lagrangians, Duality, and Certificates > 2. The dual function and weak-duality direction > Checkpoint 2
       :: cell 1'
     heading_path:
@@ -41273,6 +41531,24 @@ notebooks:
     - 'F7-kernels-convex-optimization — Session 4: Lagrangians, Duality, and Certificates'
     - 2. The dual function and weak-duality direction
     - Checkpoint 2
+    cell_ordinal: 2
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
+      — Session 4: Lagrangians, Duality, and Certificates > 2. The dual function and weak-duality direction > Checkpoint 2
+      > Try it: Bounds from a short list :: cell 1'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 4: Lagrangians, Duality, and Certificates'
+    - 2. The dual function and weak-duality direction
+    - Checkpoint 2
+    - 'Try it: Bounds from a short list'
+    cell_ordinal: 1
+  - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
+      — Session 4: Lagrangians, Duality, and Certificates > 2. The dual function and weak-duality direction > Checkpoint 2
+      > Try it: Bounds from a short list :: cell 2'
+    heading_path:
+    - 'F7-kernels-convex-optimization — Session 4: Lagrangians, Duality, and Certificates'
+    - 2. The dual function and weak-duality direction
+    - Checkpoint 2
+    - 'Try it: Bounds from a short list'
     cell_ordinal: 2
   - anchor: 'units/14-F7-kernels-convex-optimization/lessons/04-lagrangians-duality-and-certificates.ipynb :: F7-kernels-convex-optimization
       — Session 4: Lagrangians, Duality, and Certificates > 3. Active constraints and complementary slackness > Checkpoint
@@ -41697,7 +41973,7 @@ notebooks:
   - math.gcd
 - path: units/14-F7-kernels-convex-optimization/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: 3ca438406441c75453f361a11d512223d38299700e6b27a94886c341a789c24a
+  semantic_sha256: c48ad55325ee187a09d9177bfe26be91268ec93577726f748bcfa4019673c1d1
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p05.ipynb :: F7-kernels-convex-optimization — Practice p05 ::
       cell 1'
@@ -41739,7 +42015,7 @@ notebooks:
   - np.ones
 - path: units/14-F7-kernels-convex-optimization/practice/p05_solution.ipynb
   kind: notebook
-  semantic_sha256: f1b4f63579d1c29573136ed8576215ef278861bc38a1780f9a95c81a357449de
+  semantic_sha256: a82c41473c5cf125e7baf7bbabdc86a789c6d73cd92600e568f39a95d7fd08d5
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p05_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p05 — Solution :: cell 1'
@@ -42143,7 +42419,7 @@ notebooks:
   - np.ones
 - path: units/14-F7-kernels-convex-optimization/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: b29665aa82000a28cd4193237489d4fa213e2ac037b70ed93fa80626e94acc98
+  semantic_sha256: 9a5c05c916a8e721e9ec116bc13e4fb041079a80c0c56c322554f0d2fc38a6f1
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p09.ipynb :: F7-kernels-convex-optimization — Practice p09 ::
       cell 1'
@@ -42191,7 +42467,7 @@ notebooks:
   - t.copy
 - path: units/14-F7-kernels-convex-optimization/practice/p09_solution.ipynb
   kind: notebook
-  semantic_sha256: 6b64282a89584a8a2bb07a0bef117be6a8bf919c91bbbac05e28b07eaff6068b
+  semantic_sha256: 47d5819bd731c088f035e838ef782e692a56afa03090121436fdf5b3c5d43c2a
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p09_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p09 — Solution :: cell 1'
@@ -42268,7 +42544,7 @@ notebooks:
   - values.append
 - path: units/14-F7-kernels-convex-optimization/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 6552f0cc8af21536a493d880baad47a2d0498839af99c7861da113b62a4b2d3e
+  semantic_sha256: 4e4b4238fc26f258c2afa23a9485bf84925cc7be79a38951b8d6167a777762a5
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p10.ipynb :: F7-kernels-convex-optimization — Practice p10 ::
       cell 1'
@@ -42310,7 +42586,7 @@ notebooks:
   - np.ones
 - path: units/14-F7-kernels-convex-optimization/practice/p10_solution.ipynb
   kind: notebook
-  semantic_sha256: 93e2ecbaccaa0e41677c2c6ac39c625c3d255846884a6fe0f70337375baeb132
+  semantic_sha256: 4d0b4278d7fe8d487f9100f15ba4b3c788457be27c029e107446c448d40280e2
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p10_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p10 — Solution :: cell 1'
@@ -42627,7 +42903,7 @@ notebooks:
   - np.linalg.norm
 - path: units/14-F7-kernels-convex-optimization/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: cca797b87ac235bad6ca059b713bee5488a9b1613bed57f15d0586a577d7ca60
+  semantic_sha256: fc9e83f2ddd02dbf89197259aabe168cd6071100f5ef7643fe927af2573ea2d9
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p13.ipynb :: F7-kernels-convex-optimization — Practice p13 ::
       cell 1'
@@ -42677,7 +42953,7 @@ notebooks:
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p13_solution.ipynb
   kind: notebook
-  semantic_sha256: 9e5fcee228f8c8f094dada72053b6b5b24851d525484a97d44ce173cf09c827a
+  semantic_sha256: 2f38e648b75b5933550025cf0404f446401df57736c576dd55c6dd9009ece72e
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p13_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p13 — Solution :: cell 1'
@@ -42751,7 +43027,7 @@ notebooks:
   - np.sqrt
 - path: units/14-F7-kernels-convex-optimization/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 54a71be00e8eafbcfe04486d61e3a90f45bf91b8de566e9d9b45a3b497aac1e4
+  semantic_sha256: 754c7bf766b232d471c74ae2a286a5f84a62d04a96cf6903d34e40662722a927
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p14.ipynb :: F7-kernels-convex-optimization — Practice p14 ::
       cell 1'
@@ -42802,7 +43078,7 @@ notebooks:
   - np.issubdtype
 - path: units/14-F7-kernels-convex-optimization/practice/p14_solution.ipynb
   kind: notebook
-  semantic_sha256: 38938fc109462590bbc8e870c0098adec92ba12dcabbbcc551e62f847f608ef3
+  semantic_sha256: 11327a72aa7e480a1fb733aff8bbb957c864002bfa80692a9a7f6fd5e008ce88
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p14_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p14 — Solution :: cell 1'
@@ -42876,7 +43152,7 @@ notebooks:
   - np.issubdtype
 - path: units/14-F7-kernels-convex-optimization/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: f50d4208631617486e32a38c6fca52195dd0f1546f05855c1ae779f0334c14ae
+  semantic_sha256: f2717f6347cfe1ac6bec2fece42054a1114e801aee11cd6b9e3746bf8171c003
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p15.ipynb :: F7-kernels-convex-optimization — Practice p15 ::
       cell 1'
@@ -42926,7 +43202,7 @@ notebooks:
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p15_solution.ipynb
   kind: notebook
-  semantic_sha256: 1b35856aeeacb2c6fd02d48ea069e644ac009b2690e59b366c96b72cd6849f48
+  semantic_sha256: b9e0d9b92c70d9d789394ff8674dc92308fcab86f4c459753e9e088a35aee9d5
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p15_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p15 — Solution :: cell 1'
@@ -42997,7 +43273,7 @@ notebooks:
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: f1088cbd68034462c8090505ec54b59c351c38068ae0c3426058f7aed85dff6c
+  semantic_sha256: 364a7ae1f99041809d2c7dce9fc6b3aa4951fa2bd4b22c48b3bbf06b43b9c862
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p16.ipynb :: F7-kernels-convex-optimization — Practice p16 ::
       cell 1'
@@ -43041,7 +43317,7 @@ notebooks:
   - np.isclose
 - path: units/14-F7-kernels-convex-optimization/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: 520cb1eaf9f801fdb9d7a8ce5f0ab8a2248ed9c381bda0bd8b25070b230a3ced
+  semantic_sha256: 426d1ca594e76fbb8e9deee5edd68376cb18651de3087f443769bd01d4946f9e
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p16_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p16 — Solution :: cell 1'
@@ -43106,7 +43382,7 @@ notebooks:
   - np.isclose
 - path: units/14-F7-kernels-convex-optimization/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 8fd19fe73d972301262bc15aa8418a4fc8d07b76222148ac139440e27eb59169
+  semantic_sha256: 4f9c405183ae00d7a3cdedf315eff5f3c226be2ace2a0a09485314589133fe0a
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p17.ipynb :: F7-kernels-convex-optimization — Practice p17 ::
       cell 1'
@@ -43155,7 +43431,7 @@ notebooks:
   - np.max
 - path: units/14-F7-kernels-convex-optimization/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: acc4f272f37be6d57d7dd10576e5ba994fba11dbea1a5908f9a9e21e5438970f
+  semantic_sha256: a25a162e37538b1e28fbe29e0de9b7b4f85d20a43e8a64262490af83975505d3
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p17_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p17 — Solution :: cell 1'
@@ -43228,7 +43504,7 @@ notebooks:
   - np.sqrt
 - path: units/14-F7-kernels-convex-optimization/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: f1e43471d927452e6d6fcde5a3dae950822916a4f72596b87cbc2abe6ac368e9
+  semantic_sha256: 145301366036928d1539042d840579eabcbad062303007fe474fab1848b0e05a
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p18.ipynb :: F7-kernels-convex-optimization — Practice p18 ::
       cell 1'
@@ -43276,7 +43552,7 @@ notebooks:
   - np.issubdtype
 - path: units/14-F7-kernels-convex-optimization/practice/p18_solution.ipynb
   kind: notebook
-  semantic_sha256: 558285c779fcefc1a458e0b86d9905c5f355c816fd84d22caddf49f0a7de070e
+  semantic_sha256: e712b224366feb36f17ad295aa7a879745b41308c49b64782c9b356d3402eb66
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p18_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p18 — Solution :: cell 1'
@@ -43460,7 +43736,7 @@ notebooks:
   - np.prod
 - path: units/14-F7-kernels-convex-optimization/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 60cb61ada3ea2a76775dc8bec98b8a8828529657ae97ab9b8ae050cb3beb319d
+  semantic_sha256: c39b6177d00ebc09a7a0541af747b78839e0df81da78853c88e15f117a1f77ef
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p20.ipynb :: F7-kernels-convex-optimization — Practice p20 ::
       cell 1'
@@ -43509,7 +43785,7 @@ notebooks:
   - np.isfinite
 - path: units/14-F7-kernels-convex-optimization/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: 3855ec5d40b8bdd855b2bca7f174e50e32e663d65b69f65487b1ab5d9e800840
+  semantic_sha256: 4f5ee35cb0d2b560dcd8b514d19d3250a3f02d7592e2fa58433a3f45233b743f
   anchors:
   - anchor: 'units/14-F7-kernels-convex-optimization/practice/p20_solution.ipynb :: F7-kernels-convex-optimization — Practice
       p20 — Solution :: cell 1'
@@ -43637,6 +43913,173 @@ notebooks:
   - positive-semidefinite-matrices
   declared_problem_ids: []
   api_tokens: []
+- path: units/15-C8-neural-training/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: b3e33c29ad18faa5549e2f520b6d798ee79740a7dfc60ad47c46a0bf597fc2a0
+  anchors:
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Backward through a growth model :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Backward through a growth model'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Backward through a growth model :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Backward through a growth model'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: One pass in small batches :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: One pass in small batches'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: One pass in small batches :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: One pass in small batches'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Who holds a gradient? :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Who holds a gradient?'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Who holds a gradient? :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Who holds a gradient?'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Where the clearing line stands :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Where the clearing line stands'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Where the clearing line stands :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Where the clearing line stands'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: The batch is lost :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: The batch is lost'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: The batch is lost :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: The batch is lost'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Masked twice, divided never :: cell 1'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Masked twice, divided never'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lesson-solutions.ipynb :: C8-neural-training — Lesson solutions > Try it: Logits
+      made to order > Try it: One example decides > Try it: Masked twice, divided never :: cell 2'
+    heading_path:
+    - C8-neural-training — Lesson solutions
+    - 'Try it: Logits made to order'
+    - 'Try it: One example decides'
+    - 'Try it: Masked twice, divided never'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C8-neural-training
+  declared_concept_ids:
+  - autograd-training
+  - batch-normalization
+  - cross-entropy-loss
+  - dropout
+  - manual-backpropagation
+  - softmax
+  - torch-optimizers
+  - trained-mlp
+  declared_problem_ids: []
+  api_tokens:
+  - bold_each.mean
+  - calm_each.mean
+  - log.append
+  - logs.min
+  - menu_logits.max
+  - menu_logits.min
+  - moved_batch.mean
+  - net.items
+  - new_batch.mean
+  - np.abs
+  - np.allclose
+  - np.arange
+  - np.array
+  - np.array_equal
+  - np.exp
+  - np.isclose
+  - np.log
+  - np.maximum
+  - np.mean
+  - np.sqrt
+  - np.zeros
+  - old_hat.copy
+  - start.items
+  - value.copy
 - path: units/15-C8-neural-training/lesson.ipynb
   kind: notebook
   semantic_sha256: 2c5e5870566de228f626b9c538dc96a7403259ed38d7d9517a0c64e4df8b38c5
@@ -43678,7 +44121,7 @@ notebooks:
   - torch.set_default_dtype
 - path: units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb
   kind: notebook
-  semantic_sha256: 2e17ef58707b135e2950d56f0b7a0052971d0a3bae5f251593452da7d5a4f4cc
+  semantic_sha256: f4fb927b3d46c2ed86221a547a1431f46413662f98cec627de4e0b0d0ff72b72
   anchors:
   - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
       Softmax and Cross-Entropy :: cell 1'
@@ -43715,6 +44158,20 @@ notebooks:
     - 2. Shift invariance gives a stable algorithm
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
+      Softmax and Cross-Entropy > 2. Shift invariance gives a stable algorithm > Try it: Logits made to order :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 1: Stable Softmax and Cross-Entropy'
+    - 2. Shift invariance gives a stable algorithm
+    - 'Try it: Logits made to order'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
+      Softmax and Cross-Entropy > 2. Shift invariance gives a stable algorithm > Try it: Logits made to order :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 1: Stable Softmax and Cross-Entropy'
+    - 2. Shift invariance gives a stable algorithm
+    - 'Try it: Logits made to order'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
       Softmax and Cross-Entropy > 3. Cross-entropy is negative log likelihood :: cell 1'
     heading_path:
     - 'C8-neural-training — Session 1: Stable Softmax and Cross-Entropy'
@@ -43725,6 +44182,20 @@ notebooks:
     heading_path:
     - 'C8-neural-training — Session 1: Stable Softmax and Cross-Entropy'
     - 3. Cross-entropy is negative log likelihood
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
+      Softmax and Cross-Entropy > 3. Cross-entropy is negative log likelihood > Try it: One example decides :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 1: Stable Softmax and Cross-Entropy'
+    - 3. Cross-entropy is negative log likelihood
+    - 'Try it: One example decides'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
+      Softmax and Cross-Entropy > 3. Cross-entropy is negative log likelihood > Try it: One example decides :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 1: Stable Softmax and Cross-Entropy'
+    - 3. Cross-entropy is negative log likelihood
+    - 'Try it: One example decides'
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/01-softmax-and-cross-entropy.ipynb :: C8-neural-training — Session 1: Stable
       Softmax and Cross-Entropy > 4. Worked exam-register example 1: stable normal form :: cell 1'
@@ -43817,7 +44288,7 @@ notebooks:
   - raw.sum
 - path: units/15-C8-neural-training/lessons/02-manual-backpropagation.ipynb
   kind: notebook
-  semantic_sha256: 8754aa6c2476d5a75e1b18f07237ebab496179746c1e46a0d978a1e243dc8bc6
+  semantic_sha256: 5e30cac0818a1591c9f2cd504ab491b487f096ed494a284b98cc11518e9d0b8d
   anchors:
   - anchor: 'units/15-C8-neural-training/lessons/02-manual-backpropagation.ipynb :: C8-neural-training — Session 2: Manual
       Backpropagation :: cell 1'
@@ -43840,6 +44311,20 @@ notebooks:
     heading_path:
     - 'C8-neural-training — Session 2: Manual Backpropagation'
     - 1. Computation graphs and local derivatives
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/02-manual-backpropagation.ipynb :: C8-neural-training — Session 2: Manual
+      Backpropagation > 1. Computation graphs and local derivatives > Try it: Backward through a growth model :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 2: Manual Backpropagation'
+    - 1. Computation graphs and local derivatives
+    - 'Try it: Backward through a growth model'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/02-manual-backpropagation.ipynb :: C8-neural-training — Session 2: Manual
+      Backpropagation > 1. Computation graphs and local derivatives > Try it: Backward through a growth model :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 2: Manual Backpropagation'
+    - 1. Computation graphs and local derivatives
+    - 'Try it: Backward through a growth model'
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/02-manual-backpropagation.ipynb :: C8-neural-training — Session 2: Manual
       Backpropagation > 2. Branches require gradient accumulation :: cell 1'
@@ -43945,7 +44430,7 @@ notebooks:
   - np.zeros
 - path: units/15-C8-neural-training/lessons/03-numpy-mlp-training.ipynb
   kind: notebook
-  semantic_sha256: 3c401f2265b7e284271a7f9f1dfeffb2984bcd756d9ca09d0a155fc7eddfaf61
+  semantic_sha256: 52126dab06ba7b8ece8dcc3276819fd8834a2e3d937425fd72d8863b7998e398
   anchors:
   - anchor: 'units/15-C8-neural-training/lessons/03-numpy-mlp-training.ipynb :: C8-neural-training — Session 3: A NumPy MLP
       That Learns :: cell 1'
@@ -44004,6 +44489,20 @@ notebooks:
     heading_path:
     - 'C8-neural-training — Session 3: A NumPy MLP That Learns'
     - 4. Update ordering and a complete training loop
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/03-numpy-mlp-training.ipynb :: C8-neural-training — Session 3: A NumPy MLP
+      That Learns > 4. Update ordering and a complete training loop > Try it: One pass in small batches :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 3: A NumPy MLP That Learns'
+    - 4. Update ordering and a complete training loop
+    - 'Try it: One pass in small batches'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/03-numpy-mlp-training.ipynb :: C8-neural-training — Session 3: A NumPy MLP
+      That Learns > 4. Update ordering and a complete training loop > Try it: One pass in small batches :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 3: A NumPy MLP That Learns'
+    - 4. Update ordering and a complete training loop
+    - 'Try it: One pass in small batches'
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/03-numpy-mlp-training.ipynb :: C8-neural-training — Session 3: A NumPy MLP
       That Learns > 5. Training certification: decisions changed for a reason :: cell 1'
@@ -44068,6 +44567,7 @@ notebooks:
   - logits.max
   - losses.append
   - movement.values
+  - net.items
   - np.arange
   - np.array
   - np.array_equal
@@ -44077,6 +44577,7 @@ notebooks:
   - np.linalg.norm
   - np.log
   - np.maximum
+  - np.mean
   - np.random.default_rng
   - np.repeat
   - np.sqrt
@@ -44090,7 +44591,7 @@ notebooks:
   - value.copy
 - path: units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb
   kind: notebook
-  semantic_sha256: 8cd05bf91d8bd68b140303fea0e61e80e415a85d510f922619348ee1d0f534d1
+  semantic_sha256: 8149468a7d00ed57c8986d84690d794007671036eff4e00ce3ef4600ce3fceb3
   anchors:
   - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
       4: PyTorch Autograd and Optimizers :: cell 1'
@@ -44139,6 +44640,22 @@ notebooks:
     - 3. Gradient accumulation is visible state
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
+      4: PyTorch Autograd and Optimizers > 3. Gradient accumulation is visible state > Try it: Who holds a gradient? :: cell
+      1'
+    heading_path:
+    - 'C8-neural-training — Session 4: PyTorch Autograd and Optimizers'
+    - 3. Gradient accumulation is visible state
+    - 'Try it: Who holds a gradient?'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
+      4: PyTorch Autograd and Optimizers > 3. Gradient accumulation is visible state > Try it: Who holds a gradient? :: cell
+      2'
+    heading_path:
+    - 'C8-neural-training — Session 4: PyTorch Autograd and Optimizers'
+    - 3. Gradient accumulation is visible state
+    - 'Try it: Who holds a gradient?'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
       4: PyTorch Autograd and Optimizers > 4. Optimizer ordering is a state machine > Worked reproducibility split :: cell
       1'
     heading_path:
@@ -44153,6 +44670,24 @@ notebooks:
     - 'C8-neural-training — Session 4: PyTorch Autograd and Optimizers'
     - 4. Optimizer ordering is a state machine
     - Worked reproducibility split
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
+      4: PyTorch Autograd and Optimizers > 4. Optimizer ordering is a state machine > Worked reproducibility split > Try it:
+      Where the clearing line stands :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 4: PyTorch Autograd and Optimizers'
+    - 4. Optimizer ordering is a state machine
+    - Worked reproducibility split
+    - 'Try it: Where the clearing line stands'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
+      4: PyTorch Autograd and Optimizers > 4. Optimizer ordering is a state machine > Worked reproducibility split > Try it:
+      Where the clearing line stands :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 4: PyTorch Autograd and Optimizers'
+    - 4. Optimizer ordering is a state machine
+    - Worked reproducibility split
+    - 'Try it: Where the clearing line stands'
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/04-pytorch-autograd-and-optimizers.ipynb :: C8-neural-training — Session
       4: PyTorch Autograd and Optimizers > 5. Optimizer state is not model parameter state :: cell 1'
@@ -44271,7 +44806,7 @@ notebooks:
   - z.backward
 - path: units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb
   kind: notebook
-  semantic_sha256: 140d515e2551b672d54511fe7f7180a1b00c5d5df97a1ac2bf28212aeafc4069
+  semantic_sha256: 9c5ebbaea37435dfd3f1af8537509c75f8a89192a0b691fa3249379b8ed534fb
   anchors:
   - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
       Dropout, and Mode Audits :: cell 1'
@@ -44320,6 +44855,20 @@ notebooks:
     - 3. Parameters, buffers, and running statistics
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
+      Dropout, and Mode Audits > 3. Parameters, buffers, and running statistics > Try it: The batch is lost :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 5: BatchNorm, Dropout, and Mode Audits'
+    - 3. Parameters, buffers, and running statistics
+    - 'Try it: The batch is lost'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
+      Dropout, and Mode Audits > 3. Parameters, buffers, and running statistics > Try it: The batch is lost :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 5: BatchNorm, Dropout, and Mode Audits'
+    - 3. Parameters, buffers, and running statistics
+    - 'Try it: The batch is lost'
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
       Dropout, and Mode Audits > 4. Inverted dropout preserves expectation :: cell 1'
     heading_path:
     - 'C8-neural-training — Session 5: BatchNorm, Dropout, and Mode Audits'
@@ -44330,6 +44879,20 @@ notebooks:
     heading_path:
     - 'C8-neural-training — Session 5: BatchNorm, Dropout, and Mode Audits'
     - 4. Inverted dropout preserves expectation
+    cell_ordinal: 2
+  - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
+      Dropout, and Mode Audits > 4. Inverted dropout preserves expectation > Try it: Masked twice, divided never :: cell 1'
+    heading_path:
+    - 'C8-neural-training — Session 5: BatchNorm, Dropout, and Mode Audits'
+    - 4. Inverted dropout preserves expectation
+    - 'Try it: Masked twice, divided never'
+    cell_ordinal: 1
+  - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
+      Dropout, and Mode Audits > 4. Inverted dropout preserves expectation > Try it: Masked twice, divided never :: cell 2'
+    heading_path:
+    - 'C8-neural-training — Session 5: BatchNorm, Dropout, and Mode Audits'
+    - 4. Inverted dropout preserves expectation
+    - 'Try it: Masked twice, divided never'
     cell_ordinal: 2
   - anchor: 'units/15-C8-neural-training/lessons/05-batchnorm-and-dropout.ipynb :: C8-neural-training — Session 5: BatchNorm,
       Dropout, and Mode Audits > 5. Train mode and eval mode are different functions :: cell 1'
@@ -44401,6 +44964,7 @@ notebooks:
   - nn.BatchNorm1d
   - nn.Dropout
   - nn.Linear
+  - np.array
   - sample.mean
   - sample_mean.item
   - self.bn
@@ -44995,7 +45559,7 @@ notebooks:
   - y.detach
 - path: units/15-C8-neural-training/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 9492cc1874e3fbeebf5ec86ffffd4e1742ee5dd8e1a3bcced4955b142f677d4e
+  semantic_sha256: 3e07022fb602fa7e96326e2fff9c4982976a81b4bef226ad1f4aa204b7532b8a
   anchors:
   - anchor: 'units/15-C8-neural-training/practice/p09.ipynb :: C8-neural-training — Practice p09 :: cell 1'
     heading_path:
@@ -45360,7 +45924,7 @@ notebooks:
   - rng_p13.normal
 - path: units/15-C8-neural-training/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 3846aa99104aef54d6d460b8db4ccf860ff758be7d44941d4386ffd13a6fb669
+  semantic_sha256: 724ccf3fc81dd480dff793b6e36671c942ff9bfae87e749527d301e639f68d76
   anchors:
   - anchor: 'units/15-C8-neural-training/practice/p14.ipynb :: C8-neural-training — Practice p14 :: cell 1'
     heading_path:
@@ -45441,7 +46005,7 @@ notebooks:
   - z.max
 - path: units/15-C8-neural-training/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: 354de1e63dbeb8f91de3e251ac5efbc447701b6086e23c21fb811864566bfafd
+  semantic_sha256: 09fd388fde0517566beb0c9df1791fd477aa67edb65a573c8cf4ec51eebd4fc1
   anchors:
   - anchor: 'units/15-C8-neural-training/practice/p15.ipynb :: C8-neural-training — Practice p15 :: cell 1'
     heading_path:
@@ -46383,6 +46947,162 @@ notebooks:
   - np.random.default_rng
   - torch.manual_seed
   - torch.set_default_dtype
+- path: units/16-C9-dimensionality-reduction/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: cadc59e0552790ee2c7dde989c674e652e994ee1ae75de0051e429b69c4905a1
+  anchors:
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      :: cell 1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons :: cell 1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons :: cell 2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests :: cell 1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests :: cell 2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: What does the model know now? :: cell
+      1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: What does the model know now?'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: What does the model know now? :: cell
+      2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: What does the model know now?'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Four tests for a stranger''s PCA ::
+      cell 1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Four tests for a stranger''s PCA'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Four tests for a stranger''s PCA ::
+      cell 2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Four tests for a stranger''s PCA'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Who pays for the compression? :: cell
+      1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Who pays for the compression?'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Who pays for the compression? :: cell
+      2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Who pays for the compression?'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Would the map-maker notice? :: cell
+      1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Would the map-maker notice?'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Would the map-maker notice? :: cell
+      2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Would the map-maker notice?'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Two maps, one question :: cell 1'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Two maps, one question'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lesson-solutions.ipynb :: C9-dimensionality-reduction — Lesson solutions
+      > Try it: One line for seven melons > Try it: Where the variance rests > Try it: Two maps, one question :: cell 2'
+    heading_path:
+    - C9-dimensionality-reduction — Lesson solutions
+    - 'Try it: One line for seven melons'
+    - 'Try it: Where the variance rests'
+    - 'Try it: Two maps, one question'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C9-dimensionality-reduction
+  declared_concept_ids:
+  - local-vs-global-structure
+  - numpy-pca-class-from-scratch
+  - pca
+  - pca-black-box-insufficiency
+  - pca-centered-covariance-eigenproblem-derivation
+  - truncated-svd-practice
+  - umap-concept
+  declared_problem_ids: []
+  api_tokens:
+  - D.copy
+  - X.mean
+  - found.add
+  - np.abs
+  - np.all
+  - np.allclose
+  - np.argmax
+  - np.argsort
+  - np.array
+  - np.array_equal
+  - np.diag
+  - np.isclose
+  - np.isfinite
+  - np.linalg.eigh
+  - np.linalg.svd
+  - np.mean
+  - np.sqrt
+  - np.where
+  - order.tolist
+  - table.mean
+  - variances.sum
 - path: units/16-C9-dimensionality-reduction/lesson.ipynb
   kind: notebook
   semantic_sha256: 84231322d9ce5b933d5293104a2b2b4e61a688f4806268b6189481c34463c674
@@ -46419,7 +47139,7 @@ notebooks:
   api_tokens: []
 - path: units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb
   kind: notebook
-  semantic_sha256: 7ce6ba18e99915f1c918751ca72e5c2ba0274fe02cf235330e119c14e0a99554
+  semantic_sha256: 51786f67aa88cc0fe0a9b746a0134602fc7308c25274f5ce279bc9b40557be2b
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb :: C9-dimensionality-reduction — Session 1: PCA — Directions
       That Carry the Variance :: cell 1'
@@ -46507,6 +47227,22 @@ notebooks:
     - 4. The Sign-Flip Ambiguity
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb :: C9-dimensionality-reduction — Session 1: PCA — Directions
+      That Carry the Variance > 4. The Sign-Flip Ambiguity > Checkpoint 4 > Try it: One line for seven melons :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 1: PCA — Directions That Carry the Variance'
+    - 4. The Sign-Flip Ambiguity
+    - Checkpoint 4
+    - 'Try it: One line for seven melons'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb :: C9-dimensionality-reduction — Session 1: PCA — Directions
+      That Carry the Variance > 4. The Sign-Flip Ambiguity > Checkpoint 4 > Try it: One line for seven melons :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 1: PCA — Directions That Carry the Variance'
+    - 4. The Sign-Flip Ambiguity
+    - Checkpoint 4
+    - 'Try it: One line for seven melons'
+    cell_ordinal: 2
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/01-pca.ipynb :: C9-dimensionality-reduction — Session 1: PCA — Directions
       That Carry the Variance > 5. Variance-Explained Ratios :: cell 1'
     heading_path:
@@ -46686,7 +47422,7 @@ notebooks:
   - sweep.min
 - path: units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb
   kind: notebook
-  semantic_sha256: 774501563c54c35f806206405ef9a477d48d099486e79dbbe4696c47370d42d0
+  semantic_sha256: 641ad1d8c8d93378b320eacd501edc3e234c028b1f0231b760c5481660402065
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
       — Session 2: PCA from Covariance to a Reusable NumPy Class :: cell 1'
@@ -46740,6 +47476,24 @@ notebooks:
     - 2. Directional variance becomes an eigenproblem
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 2. Directional variance becomes an eigenproblem > Checkpoint
+      2 > Try it: Where the variance rests :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - 2. Directional variance becomes an eigenproblem
+    - Checkpoint 2
+    - 'Try it: Where the variance rests'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 2. Directional variance becomes an eigenproblem > Checkpoint
+      2 > Try it: Where the variance rests :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - 2. Directional variance becomes an eigenproblem
+    - Checkpoint 2
+    - 'Try it: Where the variance rests'
+    cell_ordinal: 2
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
       — Session 2: PCA from Covariance to a Reusable NumPy Class > 3. Why the covariance and SVD routes agree :: cell 1'
     heading_path:
@@ -46801,6 +47555,24 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 5. The reusable `NumpyPCA` fit-state contract > Checkpoint
+      4 > Try it: What does the model know now? :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - 5. The reusable `NumpyPCA` fit-state contract
+    - Checkpoint 4
+    - 'Try it: What does the model know now?'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 5. The reusable `NumpyPCA` fit-state contract > Checkpoint
+      4 > Try it: What does the model know now? :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - 5. The reusable `NumpyPCA` fit-state contract
+    - Checkpoint 4
+    - 'Try it: What does the model know now?'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
       — Session 2: PCA from Covariance to a Reusable NumPy Class > 6. Transform, inverse transform, and the projector :: cell
       1'
     heading_path:
@@ -46835,6 +47607,22 @@ notebooks:
     heading_path:
     - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
     - '7. Worked exam-style example: certify a PCA implementation'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 7. Worked exam-style example: certify a PCA implementation
+      > Try it: Four tests for a stranger''s PCA :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - '7. Worked exam-style example: certify a PCA implementation'
+    - 'Try it: Four tests for a stranger''s PCA'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
+      — Session 2: PCA from Covariance to a Reusable NumPy Class > 7. Worked exam-style example: certify a PCA implementation
+      > Try it: Four tests for a stranger''s PCA :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 2: PCA from Covariance to a Reusable NumPy Class'
+    - '7. Worked exam-style example: certify a PCA implementation'
+    - 'Try it: Four tests for a stranger''s PCA'
     cell_ordinal: 2
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/02-pca-covariance-and-numpy-class.ipynb :: C9-dimensionality-reduction
       — Session 2: PCA from Covariance to a Reusable NumPy Class > 8. Common pitfalls > Checkpoint 6 :: cell 1'
@@ -46908,7 +47696,7 @@ notebooks:
   - self.fit
 - path: units/16-C9-dimensionality-reduction/lessons/03-truncated-svd-practice.ipynb
   kind: notebook
-  semantic_sha256: f3680557f377a17e67ac0caf76402d50d2384e57da1d146228c8efdeeddb75c0
+  semantic_sha256: 92b9d00eb0f4925f9702cdd3c2b28ca15c620b1c6f9cba47ee47fe24a67e861b
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/03-truncated-svd-practice.ipynb :: C9-dimensionality-reduction —
       Session 3: Truncated SVD in Practice — Compressing the Embedding Stack :: cell 1'
@@ -46986,6 +47774,24 @@ notebooks:
     - 3. Rank-$r$ Truncation and What It Costs to Store
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/03-truncated-svd-practice.ipynb :: C9-dimensionality-reduction —
+      Session 3: Truncated SVD in Practice — Compressing the Embedding Stack > 3. Rank-$r$ Truncation and What It Costs to
+      Store > Checkpoint 3 > Try it: Who pays for the compression? :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 3: Truncated SVD in Practice — Compressing the Embedding Stack'
+    - 3. Rank-$r$ Truncation and What It Costs to Store
+    - Checkpoint 3
+    - 'Try it: Who pays for the compression?'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/03-truncated-svd-practice.ipynb :: C9-dimensionality-reduction —
+      Session 3: Truncated SVD in Practice — Compressing the Embedding Stack > 3. Rank-$r$ Truncation and What It Costs to
+      Store > Checkpoint 3 > Try it: Who pays for the compression? :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 3: Truncated SVD in Practice — Compressing the Embedding Stack'
+    - 3. Rank-$r$ Truncation and What It Costs to Store
+    - Checkpoint 3
+    - 'Try it: Who pays for the compression?'
+    cell_ordinal: 2
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/03-truncated-svd-practice.ipynb :: C9-dimensionality-reduction —
       Session 3: Truncated SVD in Practice — Compressing the Embedding Stack > 4. The Error Curve, the Cheap Way :: cell 1'
     heading_path:
@@ -47153,6 +47959,7 @@ notebooks:
   - np.arange
   - np.argmax
   - np.argsort
+  - np.array
   - np.asarray
   - np.cumsum
   - np.diag
@@ -47170,7 +47977,7 @@ notebooks:
   - plt.tight_layout
 - path: units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb
   kind: notebook
-  semantic_sha256: 00ab0bee110aa0d7db34919c57117cad26c6d79d67f151bc4de78dafcd809004
+  semantic_sha256: 1b2edd21eb64d675debaf3570ce2f78519e1150e40cbe2a239b14bffaf8d5704
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
       4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You :: cell 1'
@@ -47279,6 +48086,24 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
+      4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You > 4. Unrolling the Ribbon, and the Neighbor-Graph
+      Idea > Checkpoint 4 > Try it: Would the map-maker notice? :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You'
+    - 4. Unrolling the Ribbon, and the Neighbor-Graph Idea
+    - Checkpoint 4
+    - 'Try it: Would the map-maker notice?'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
+      4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You > 4. Unrolling the Ribbon, and the Neighbor-Graph
+      Idea > Checkpoint 4 > Try it: Would the map-maker notice? :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You'
+    - 4. Unrolling the Ribbon, and the Neighbor-Graph Idea
+    - Checkpoint 4
+    - 'Try it: Would the map-maker notice?'
+    cell_ordinal: 2
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
       4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You > 5. A Local-Structure Metric You Can Compute ::
       cell 1'
     heading_path:
@@ -47300,6 +48125,24 @@ notebooks:
     - 5. A Local-Structure Metric You Can Compute
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
+      4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You > 5. A Local-Structure Metric You Can Compute > Checkpoint
+      5 > Try it: Two maps, one question :: cell 1'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You'
+    - 5. A Local-Structure Metric You Can Compute
+    - Checkpoint 5
+    - 'Try it: Two maps, one question'
+    cell_ordinal: 1
+  - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
+      4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You > 5. A Local-Structure Metric You Can Compute > Checkpoint
+      5 > Try it: Two maps, one question :: cell 2'
+    heading_path:
+    - 'C9-dimensionality-reduction — Session 4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You'
+    - 5. A Local-Structure Metric You Can Compute
+    - Checkpoint 5
+    - 'Try it: Two maps, one question'
+    cell_ordinal: 2
   - anchor: 'units/16-C9-dimensionality-reduction/lessons/04-maps-and-structure.ipynb :: C9-dimensionality-reduction — Session
       4: Maps and Structure — What a 2-D Picture Can and Cannot Tell You > 6. The Global Metric, and Which Questions Each
       View Answers :: cell 1'
@@ -47360,6 +48203,7 @@ notebooks:
   - np.argmax
   - np.argmin
   - np.argsort
+  - np.array
   - np.column_stack
   - np.cos
   - np.empty
@@ -47654,7 +48498,7 @@ notebooks:
   - rng.normal
 - path: units/16-C9-dimensionality-reduction/practice/p05_solution.ipynb
   kind: notebook
-  semantic_sha256: cf172558ac26912eb449f91850c828b9b453d0a89db42d0d8f71c249e6a8cd62
+  semantic_sha256: 65913b7cb4f0303bd8fa21d9cb3ac74a2f11cf79c6443bdbed46c325ff45bc40
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p05_solution.ipynb :: C9-dimensionality-reduction — Practice p05
       — Solution :: cell 1'
@@ -47734,7 +48578,7 @@ notebooks:
   - rng.normal
 - path: units/16-C9-dimensionality-reduction/practice/p06_solution.ipynb
   kind: notebook
-  semantic_sha256: 53f0767b63aee1324397feef99a1fd13e5aa8c516cf9ab777d8b90604ef97e14
+  semantic_sha256: 23abfc6320cf1044b4b2c6263e489c11fb09d10993face610eaccbe20cdfc8c6
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p06_solution.ipynb :: C9-dimensionality-reduction — Practice p06
       — Solution :: cell 1'
@@ -47872,7 +48716,7 @@ notebooks:
   - pathlib.Path.cwd
 - path: units/16-C9-dimensionality-reduction/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 5e7668400d80ae72bdf9ec719a754a5088e7fb22dc71f18dd042c96f05146fd2
+  semantic_sha256: d917f4293ea20844a939aaf449bd99ad394068b269489dfcec6c3c79988540d8
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p08.ipynb :: C9-dimensionality-reduction — Practice p08 :: cell
       1'
@@ -48327,7 +49171,7 @@ notebooks:
   - pathlib.Path.cwd
 - path: units/16-C9-dimensionality-reduction/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 9d7fd3e1fffcba9aba27b276fd27b2e08cdc0752f047d2d253b201537f1a2ee4
+  semantic_sha256: 4a46728116aa6d942ca27e09c88c1cab19e89438b4cc6ce16490018d40645364
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p13.ipynb :: C9-dimensionality-reduction — Practice p13 :: cell
       1'
@@ -48557,7 +49401,7 @@ notebooks:
   - np.array
 - path: units/16-C9-dimensionality-reduction/practice/p15_solution.ipynb
   kind: notebook
-  semantic_sha256: 1ec56ec9861512ef15cc8833fb218cf63fa152ba81aafc1b80f9d9fe8eff93f6
+  semantic_sha256: 1df703e91d148e6fb87c1542622825e981d55c042466cde7fa4928f93b08ecd8
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p15_solution.ipynb :: C9-dimensionality-reduction — Practice p15
       — Solution :: cell 1'
@@ -48598,7 +49442,7 @@ notebooks:
   - np.isclose
 - path: units/16-C9-dimensionality-reduction/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: 4e4bd8d7807c6f12cbc94e110ab190012d8c2a147cb7de06c6bdd90ddc1257b6
+  semantic_sha256: 9d44d69fed02106416037451a412b946a3747a756c11b16dea5b1b7b8ec39eb6
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p16.ipynb :: C9-dimensionality-reduction — Practice p16 :: cell
       1'
@@ -48665,7 +49509,7 @@ notebooks:
   - np.isclose
 - path: units/16-C9-dimensionality-reduction/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 938835f1a98a155c70dc0a68591713d86442e8d9277b732046e6c7e8a2fd71ad
+  semantic_sha256: c0caff10cc58ba5e26bc2c35e7ca44409bf5cd65ae272cb4d4e002f2e1141928
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p17.ipynb :: C9-dimensionality-reduction — Practice p17 :: cell
       1'
@@ -48767,7 +49611,7 @@ notebooks:
   - rng.uniform
 - path: units/16-C9-dimensionality-reduction/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 2a5e7a54ddd48129da322f146957364ad0148bfde60a493b1d9398a62843e37d
+  semantic_sha256: 74c5199c98622c8f3212b5e1431ac2659b1878e5e27f7f1256ccf2ad7fb7c058
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p18.ipynb :: C9-dimensionality-reduction — Practice p18 :: cell
       1'
@@ -49156,7 +50000,7 @@ notebooks:
   - np.trace
 - path: units/16-C9-dimensionality-reduction/practice/p22.ipynb
   kind: notebook
-  semantic_sha256: 6bf9e5bdb9baa633f8618e8b7aceb93dc9bdadd07822e4628bdd810098177100
+  semantic_sha256: ca8b5ff519331a5755831156fe827727b916c59b16553f3145d2679cdcfe6001
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p22.ipynb :: C9-dimensionality-reduction — Practice p22 :: cell
       1'
@@ -49243,7 +50087,7 @@ notebooks:
   - seen.add
 - path: units/16-C9-dimensionality-reduction/practice/p22_solution.ipynb
   kind: notebook
-  semantic_sha256: ab80226758893c01e10d1c8a7783ea701a3659325a56044fe8e38cea5a16b1c6
+  semantic_sha256: 8c78907735d59da10c9b1d8c3e2cfbc4afa2f566bd9e10d23ec1224d687fb03f
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p22_solution.ipynb :: C9-dimensionality-reduction — Practice p22
       — Solution :: cell 1'
@@ -49343,7 +50187,7 @@ notebooks:
   - self._numeric_matrix
 - path: units/16-C9-dimensionality-reduction/practice/p23.ipynb
   kind: notebook
-  semantic_sha256: 37c655e260aa0f7bc86b5d023f7b547bc95092179be8ecdad4a0263eaf88547f
+  semantic_sha256: ea38f9868082c1bc71e6830dcea93061cf9ddf8d928a1ab6bcd5c7bfc569235c
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p23.ipynb :: C9-dimensionality-reduction — Practice p23 :: cell
       1'
@@ -49445,7 +50289,7 @@ notebooks:
   - seen.add
 - path: units/16-C9-dimensionality-reduction/practice/p23_solution.ipynb
   kind: notebook
-  semantic_sha256: 4f2a15984f3451ed27e6deaad09fea983fd0a462bdffc5ba64f4bf79a7c61132
+  semantic_sha256: 9d505ee26056aeadb0c1feb4032b9cc6c61bca1fd9b9ffa53684bce9a1ec3de7
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p23_solution.ipynb :: C9-dimensionality-reduction — Practice p23
       — Solution :: cell 1'
@@ -49563,7 +50407,7 @@ notebooks:
   - self.transform
 - path: units/16-C9-dimensionality-reduction/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: 3efd14b6a003e44187cdbc4589cd441fac49da2274d5d26f2745f17e5fb8859b
+  semantic_sha256: 7b8cd6f3a5815e8d81ac0ca357751fa20558bd197639ab05d9ab9422a5c314a8
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p24.ipynb :: C9-dimensionality-reduction — Practice p24 :: cell
       1'
@@ -49661,7 +50505,7 @@ notebooks:
   - seen.add
 - path: units/16-C9-dimensionality-reduction/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 9ca7f1f873e8ac061e135e83eeca4af0eb9d3748a875da94c9a180a64f6ff78e
+  semantic_sha256: 95478ac2dbe277166268a1d156c7bcfb2e94f6f39f234f0703ec14488fb37b94
   anchors:
   - anchor: 'units/16-C9-dimensionality-reduction/practice/p24_solution.ipynb :: C9-dimensionality-reduction — Practice p24
       — Solution :: cell 1'
@@ -49809,6 +50653,210 @@ notebooks:
   - umap-concept
   declared_problem_ids: []
   api_tokens: []
+- path: units/17-C10-cnn-transfer/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: aa02a29327aa1ce1db1a450eaacc3ba0b106a6ea9fb584827a8075e187abd6ba
+  anchors:
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: The last kernel to buy :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: The last kernel to buy'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: The last kernel to buy :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: The last kernel to buy'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Deep, but not too deep :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Deep, but not too deep'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Deep, but not too deep :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Deep, but not too deep'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: A number on the box :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: A number on the box'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: A number on the box :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: A number on the box'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: How far does a change travel? :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: How far does a change travel?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: How far does a change travel? :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: How far does a change travel?'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Which photos were too tall? :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Which photos were too tall?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Which photos were too tall? :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Which photos were too tall?'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Carry on from here :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Carry on from here'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Carry on from here :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Carry on from here'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: What the loop really froze :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: What the loop really froze'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: What the loop really froze :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: What the loop really froze'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Five audits, no names :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Five audits, no names'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: Five audits, no names :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: Five audits, no names'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: What moved? :: cell 1'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: What moved?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lesson-solutions.ipynb :: C10-cnn-transfer — Lesson solutions > Try it: Which kernel
+      was it? > Try it: One place on every map > Try it: What moved? :: cell 2'
+    heading_path:
+    - C10-cnn-transfer — Lesson solutions
+    - 'Try it: Which kernel was it?'
+    - 'Try it: One place on every map'
+    - 'Try it: What moved?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C10-cnn-transfer
+  declared_concept_ids:
+  - bottleneck-blocks
+  - cnn-training
+  - convolution
+  - feature-hierarchy
+  - feature-maps
+  - layer-freezing
+  - model-truncation
+  - receptive-field
+  - resnet-architecture
+  - tensor-shape-tracing
+  - transfer-learning
+  declared_problem_ids: []
+  api_tokens:
+  - name.split
+  - name.startswith
+  - np.abs
+  - np.array
+  - np.prod
+  - np.zeros
+  - np.zeros_like
+  - pieces.index
+  - tensor.startswith
+  - x.sum
 - path: units/17-C10-cnn-transfer/lesson.ipynb
   kind: notebook
   semantic_sha256: 15fb126e8abc809f543203ef14f6e5f4e79975fa57cdd1130d2b7d9355663498
@@ -49850,7 +50898,7 @@ notebooks:
   - torch.device
 - path: units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb
   kind: notebook
-  semantic_sha256: ef8534c0c118ce54b166e87e9154adacea1a1e370fa17ec9a48f9551d8b6c68a
+  semantic_sha256: e35e6549f1d4a54075c6f02b4a735a18afc3d1ecfc2c54bd3ff2f4baa8a3212c
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
       and Feature Maps :: cell 1'
@@ -49900,6 +50948,24 @@ notebooks:
     - 2. Component Form in NumPy, and a First Detector
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 2. Component Form in NumPy, and a First Detector > Checkpoint 2 > Try it: Which kernel was it? ::
+      cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - 2. Component Form in NumPy, and a First Detector
+    - Checkpoint 2
+    - 'Try it: Which kernel was it?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 2. Component Form in NumPy, and a First Detector > Checkpoint 2 > Try it: Which kernel was it? ::
+      cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - 2. Component Form in NumPy, and a First Detector
+    - Checkpoint 2
+    - 'Try it: Which kernel was it?'
+    cell_ordinal: 2
   - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
       and Feature Maps > 3. Convolution in 2-D :: cell 1'
     heading_path:
@@ -50001,6 +51067,24 @@ notebooks:
     - Checkpoint 6
     cell_ordinal: 1
   - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 6. Feature Maps: a Bank of Detectors, Stacked > Checkpoint 6 > Try it: One place on every map ::
+      cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - '6. Feature Maps: a Bank of Detectors, Stacked'
+    - Checkpoint 6
+    - 'Try it: One place on every map'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 6. Feature Maps: a Bank of Detectors, Stacked > Checkpoint 6 > Try it: One place on every map ::
+      cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - '6. Feature Maps: a Bank of Detectors, Stacked'
+    - Checkpoint 6
+    - 'Try it: One place on every map'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
       and Feature Maps > 7. The Receptive Field: What One Output Sees :: cell 1'
     heading_path:
     - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
@@ -50020,6 +51104,24 @@ notebooks:
     - Checkpoint 7
     cell_ordinal: 1
   - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 7. The Receptive Field: What One Output Sees > Checkpoint 7 > Try it: The last kernel to buy :: cell
+      1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - '7. The Receptive Field: What One Output Sees'
+    - Checkpoint 7
+    - 'Try it: The last kernel to buy'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 7. The Receptive Field: What One Output Sees > Checkpoint 7 > Try it: The last kernel to buy :: cell
+      2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - '7. The Receptive Field: What One Output Sees'
+    - Checkpoint 7
+    - 'Try it: The last kernel to buy'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
       and Feature Maps > 8. The Feature Hierarchy: Early Layers vs Late Layers :: cell 1'
     heading_path:
     - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
@@ -50038,6 +51140,24 @@ notebooks:
     - '8. The Feature Hierarchy: Early Layers vs Late Layers'
     - Checkpoint 8
     cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 8. The Feature Hierarchy: Early Layers vs Late Layers > Checkpoint 8 > Try it: Deep, but not too
+      deep :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - '8. The Feature Hierarchy: Early Layers vs Late Layers'
+    - Checkpoint 8
+    - 'Try it: Deep, but not too deep'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
+      and Feature Maps > 8. The Feature Hierarchy: Early Layers vs Late Layers > Checkpoint 8 > Try it: Deep, but not too
+      deep :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 1: Convolution and Feature Maps'
+    - '8. The Feature Hierarchy: Early Layers vs Late Layers'
+    - Checkpoint 8
+    - 'Try it: Deep, but not too deep'
+    cell_ordinal: 2
   - anchor: 'units/17-C10-cnn-transfer/lessons/01-convolution-and-feature-maps.ipynb :: C10-cnn-transfer — Session 1: Convolution
       and Feature Maps > 9. Common Pitfalls I :: cell 1'
     heading_path:
@@ -50148,7 +51268,7 @@ notebooks:
   - torch.zeros
 - path: units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb
   kind: notebook
-  semantic_sha256: b734361c4692b842d68eb038bdf5d11cbb2ecf994714d38e041c24a5d43e5100
+  semantic_sha256: bb1bdb79eac261fd16f84297d72e7dc683fb643f0fce79400e28cfbda8b98481
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
       :: cell 1'
@@ -50244,6 +51364,22 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
+      > 2. Top-Level Anatomy via `named_children` > Checkpoint 2 > Try it: A number on the box :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
+    - 2. Top-Level Anatomy via `named_children`
+    - Checkpoint 2
+    - 'Try it: A number on the box'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
+      > 2. Top-Level Anatomy via `named_children` > Checkpoint 2 > Try it: A number on the box :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
+    - 2. Top-Level Anatomy via `named_children`
+    - Checkpoint 2
+    - 'Try it: A number on the box'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
       > 3. Stage Output Shapes: Trace by Hand, Verify in Code :: cell 1'
     heading_path:
     - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
@@ -50293,6 +51429,22 @@ notebooks:
     - '4. Inside a Stage: the Bottleneck Block'
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
+      > 4. Inside a Stage: the Bottleneck Block > Checkpoint 4 > Try it: How far does a change travel? :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
+    - '4. Inside a Stage: the Bottleneck Block'
+    - Checkpoint 4
+    - 'Try it: How far does a change travel?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
+      > 4. Inside a Stage: the Bottleneck Block > Checkpoint 4 > Try it: How far does a change travel? :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
+    - '4. Inside a Stage: the Bottleneck Block'
+    - Checkpoint 4
+    - 'Try it: How far does a change travel?'
+    cell_ordinal: 2
   - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
       > 5. Parameter Arithmetic: Counting a Real Block by Hand :: cell 1'
     heading_path:
@@ -50406,6 +51558,22 @@ notebooks:
     - Checkpoint 8
     cell_ordinal: 1
   - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
+      > 8. Tensor Shape Tracing: Channels and Grids > Checkpoint 8 > Try it: Which photos were too tall? :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
+    - '8. Tensor Shape Tracing: Channels and Grids'
+    - Checkpoint 8
+    - 'Try it: Which photos were too tall?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
+      > 8. Tensor Shape Tracing: Channels and Grids > Checkpoint 8 > Try it: Which photos were too tall? :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
+    - '8. Tensor Shape Tracing: Channels and Grids'
+    - Checkpoint 8
+    - 'Try it: Which photos were too tall?'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lessons/02-resnet-reading.ipynb :: C10-cnn-transfer — Session 2: Reading ResNet-50
       > Checkpoint Answers :: cell 1'
     heading_path:
     - 'C10-cnn-transfer — Session 2: Reading ResNet-50'
@@ -50471,7 +51639,7 @@ notebooks:
   - x.to
 - path: units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb
   kind: notebook
-  semantic_sha256: b87047e93623c4559409bc684f01fec1f800b2a98d2bf5058fbec31c111f42de
+  semantic_sha256: 1c2f709e451b374a460f62acace294a49b1ce8f1cbdb2691a4306d3744bbe43d
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
       and Transfer :: cell 1'
@@ -50521,6 +51689,24 @@ notebooks:
     - '2. Truncation: `nn.Sequential` over a Slice of `children()`'
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
+      and Transfer > 2. Truncation: `nn.Sequential` over a Slice of `children()` > Checkpoint 2 > Try it: Carry on from here
+      :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
+    - '2. Truncation: `nn.Sequential` over a Slice of `children()`'
+    - Checkpoint 2
+    - 'Try it: Carry on from here'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
+      and Transfer > 2. Truncation: `nn.Sequential` over a Slice of `children()` > Checkpoint 2 > Try it: Carry on from here
+      :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
+    - '2. Truncation: `nn.Sequential` over a Slice of `children()`'
+    - Checkpoint 2
+    - 'Try it: Carry on from here'
+    cell_ordinal: 2
   - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
       and Transfer > 3. Cutting Inside a Stage :: cell 1'
     heading_path:
@@ -50572,6 +51758,22 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
+      and Transfer > 4. Freezing at Scale > Checkpoint 4 > Try it: What the loop really froze :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
+    - 4. Freezing at Scale
+    - Checkpoint 4
+    - 'Try it: What the loop really froze'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
+      and Transfer > 4. Freezing at Scale > Checkpoint 4 > Try it: What the loop really froze :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
+    - 4. Freezing at Scale
+    - Checkpoint 4
+    - 'Try it: What the loop really froze'
+    cell_ordinal: 2
+  - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
       and Transfer > 5. Transfer Learning: Frozen Backbone, Fresh Head > Checkpoint 5 :: cell 1'
     heading_path:
     - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
@@ -50616,6 +51818,24 @@ notebooks:
     - '7. The Other Graft: Replacing `model.fc` In Place'
     - Checkpoint 7
     cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
+      and Transfer > 7. The Other Graft: Replacing `model.fc` In Place > Checkpoint 7 > Try it: Five audits, no names :: cell
+      1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
+    - '7. The Other Graft: Replacing `model.fc` In Place'
+    - Checkpoint 7
+    - 'Try it: Five audits, no names'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
+      and Transfer > 7. The Other Graft: Replacing `model.fc` In Place > Checkpoint 7 > Try it: Five audits, no names :: cell
+      2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 3: Truncation and Transfer'
+    - '7. The Other Graft: Replacing `model.fc` In Place'
+    - Checkpoint 7
+    - 'Try it: Five audits, no names'
+    cell_ordinal: 2
   - anchor: 'units/17-C10-cnn-transfer/lessons/03-truncation-and-transfer.ipynb :: C10-cnn-transfer — Session 3: Truncation
       and Transfer > 8. Common Pitfalls III :: cell 1'
     heading_path:
@@ -50733,7 +51953,7 @@ notebooks:
   - trunk_l3.parameters
 - path: units/17-C10-cnn-transfer/lessons/04-cnn-training-and-fine-tuning.ipynb
   kind: notebook
-  semantic_sha256: ad6c09858ea60a0f553de013d46b1646b92c85160cbd22c7f1b92899fe397e4a
+  semantic_sha256: 0aff612eb0037b7c560b6b9d2bd3c63168d806cb53f19029f1117ff18019266e
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/lessons/04-cnn-training-and-fine-tuning.ipynb :: C10-cnn-transfer — Session 4: CNN
       Training and Selective Fine-Tuning :: cell 1'
@@ -50790,6 +52010,24 @@ notebooks:
     - 2. Deterministic synthetic images and a complete training step
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/04-cnn-training-and-fine-tuning.ipynb :: C10-cnn-transfer — Session 4: CNN
+      Training and Selective Fine-Tuning > 2. Deterministic synthetic images and a complete training step > Checkpoint 2 >
+      Try it: What moved? :: cell 1'
+    heading_path:
+    - 'C10-cnn-transfer — Session 4: CNN Training and Selective Fine-Tuning'
+    - 2. Deterministic synthetic images and a complete training step
+    - Checkpoint 2
+    - 'Try it: What moved?'
+    cell_ordinal: 1
+  - anchor: 'units/17-C10-cnn-transfer/lessons/04-cnn-training-and-fine-tuning.ipynb :: C10-cnn-transfer — Session 4: CNN
+      Training and Selective Fine-Tuning > 2. Deterministic synthetic images and a complete training step > Checkpoint 2 >
+      Try it: What moved? :: cell 2'
+    heading_path:
+    - 'C10-cnn-transfer — Session 4: CNN Training and Selective Fine-Tuning'
+    - 2. Deterministic synthetic images and a complete training step
+    - Checkpoint 2
+    - 'Try it: What moved?'
+    cell_ordinal: 2
   - anchor: 'units/17-C10-cnn-transfer/lessons/04-cnn-training-and-fine-tuning.ipynb :: C10-cnn-transfer — Session 4: CNN
       Training and Selective Fine-Tuning > 3. Optimizer ownership and freeze-before-optimizer :: cell 1'
     heading_path:
@@ -52618,7 +53856,7 @@ notebooks:
   - torch.set_default_dtype
 - path: units/17-C10-cnn-transfer/practice/p22.ipynb
   kind: notebook
-  semantic_sha256: 03ba726b4dac89874352bb91e9cecb23b717abfb4d3f7d5e9d833df83913ccd2
+  semantic_sha256: 90a02b29a6bd610156d955894af63706d88a45bc3a4288682e9bd29abf65d9e1
   anchors:
   - anchor: 'units/17-C10-cnn-transfer/practice/p22.ipynb :: C10-cnn-transfer — Practice p22 :: cell 1'
     heading_path:
