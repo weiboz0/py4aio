@@ -553,7 +553,7 @@ units:
     - {banned: [for, while, comprehension], scope: {functions: [neighbor_counts]}}
     note: Each argument is a table of zeros and ones of the padded shape, with a border of zeros.
     reviewed: b34445d476d237b0
-    review_digest: d8df5e2d0125f50b
+    review_digest: 4db5b6a9438824ff
   - id: F1-p20
     fingerprint: afbec186cdbf6493
     kind: code
@@ -747,7 +747,7 @@ units:
         (the ban does not cover part (b))', place: checklist}
     - {what: both distances of part (a) are worked out by hand, place: checklist}
     reviewed: 29fadb10b83c8aaf
-    review_digest: 5d6ae5b7f00c9235
+    review_digest: db095f19ff2642ca
   - id: F2-p03
     fingerprint: 7e5b2665362d6789
     kind: code
@@ -813,7 +813,7 @@ units:
     - {what: '`u_by_hand` and `u2` are found by hand', place: checklist}
     - {what: '`orth_ab` and `orth_cd` are decided with dot products', place: checklist}
     reviewed: 5f0253aa5954c914
-    review_digest: 599b6c6ed4b96594
+    review_digest: 7cb6ae47250b93c3
   - id: F2-p05
     fingerprint: 524355273d5ae702
     kind: code
@@ -891,7 +891,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: d7f0b346a1f806cc
-    review_digest: cf4b2a7d48331f6c
+    review_digest: dfe9cd67f82fe694
   - id: F2-p07
     fingerprint: 8df9dd5dd40194ed
     kind: proof
@@ -950,7 +950,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: c6f50bee31cab7c0
-    review_digest: 424ff61fae5c017d
+    review_digest: 5ee7b6e64428ae6e
   - id: F2-p14
     fingerprint: 385e6cd28cace170
     kind: mc
@@ -998,7 +998,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.norm], scope: editor}
     reviewed: 4f01d0045d9ba518
-    review_digest: b715666ae2bafb02
+    review_digest: 8f205ea9218b1a56
   - id: F2-p17
     fingerprint: ce857b4e9d0501ad
     kind: code
@@ -1066,7 +1066,7 @@ units:
     - {what: 'worst, an `int`', place: checklist, presence: {name: worst, kind: number}}
     - {what: what a residual norm of exactly 0 means geometrically, place: checklist}
     reviewed: ae538c952d55b60d
-    review_digest: 71c0a43a9cfacdfb
+    review_digest: 84e5be9a2a6a27a5
   - id: F2-p12
     fingerprint: 1baf77e1a8cd3240
     kind: code
@@ -1127,7 +1127,7 @@ units:
         u2) - np.array([7.0, 1.0])).max() < 1e-9', under: printed, predicate: true}
     - {what: the check that the two pieces rebuild `w`, place: checklist}
     reviewed: a639072d66f7cef3
-    review_digest: 6b6581eee0e79e29
+    review_digest: bfba4268fa0c07ce
   - id: F2-p19
     fingerprint: 781e6a9b78680387
     kind: code
@@ -1226,7 +1226,7 @@ units:
         u2) + np.multiply(t3, u3) - np.array([3.0, 0.0, 6.0])).max() < 1e-9', under: printed, predicate: true}
     - {what: the check that the three pieces rebuild `w`, place: checklist}
     reviewed: d208f51b3c06f57e
-    review_digest: 074db22e594c2dcb
+    review_digest: ed7a98634b114ba0
 - unit: F3-multivar-calculus
   concepts:
   - concept: partial-derivatives
@@ -1426,7 +1426,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot'], scope: {functions: [tanh_gradient]}}
     reviewed: 6cd658f75330a44a
-    review_digest: 99ce1d736e953062
+    review_digest: ebf894bb4fcdd5de
   - id: F3-p10
     fingerprint: 61d00dcaca45a4f4
     kind: code
@@ -1462,7 +1462,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           r_gradient]}}
     reviewed: 61d00dcaca45a4f4
-    review_digest: d25bba289b928c5c
+    review_digest: 713920ebfbb89a88
   - id: F3-p11
     fingerprint: 1f91eff29167fadb
     kind: proof
@@ -1541,7 +1541,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           l_gradient]}}
     reviewed: 7b4bf9f37f2eb20c
-    review_digest: eb8df69dd7fc9d26
+    review_digest: 59deafd299253037
   - id: F3-p15
     fingerprint: 47ae452ab9412496
     kind: code
@@ -1619,7 +1619,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           m_gradients]}}
     reviewed: 1921a1cf6fcea6c5
-    review_digest: efb63f008882e067
+    review_digest: dcab20a36a0a20e4
   - id: F3-p18
     fingerprint: c3b99936b154270b
     kind: code
@@ -1659,7 +1659,7 @@ units:
     - {banned: [np.meshgrid], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [g_grad_norm]}}
     reviewed: c3b99936b154270b
-    review_digest: 2089760eea5dc7b3
+    review_digest: 6d16844ca5567c12
 - unit: F4-matrices
   concepts:
   - concept: matrices-as-linear-maps
@@ -1781,7 +1781,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, matmul, 'method:dot', transpose], scope: {functions: [
           apply_map]}}
     reviewed: 52b9ab106a40cd28
-    review_digest: f3188e2306616a85
+    review_digest: bbde69a5191f9741
   - id: F4-p06
     fingerprint: 2f97deb244bd2b7a
     kind: code
@@ -1896,7 +1896,7 @@ units:
     - {banned: [np.outer, np.matmul, np.dot, for, while, comprehension, matmul, 'method:dot'], scope: {functions: [
           outer]}}
     reviewed: e0901d3e87a2af30
-    review_digest: 95299644b9019b9e
+    review_digest: 3c2a33cc53256734
   - id: F4-p10
     fingerprint: 6aebda675bae2e14
     kind: code
@@ -2021,7 +2021,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: {
         functions: [gram]}}
     reviewed: c5a49a45277ca1f8
-    review_digest: 6b6d3d17eb00323b
+    review_digest: 3a81db84b1322186
   - id: F4-p15
     fingerprint: 06c92fa3567d24a0
     kind: code
@@ -2068,8 +2068,8 @@ units:
     - {what: (c) the wiring fault that each suspect pair suggests, place: checklist}
     - {what: '(c) why the absolute cosine, and not the absolute dot product, is the right detector', place: checklist}
     - {what: '`Gc` keeps the p07 bans and has no transpose-style call (they cover part (a) only)', place: checklist}
-    reviewed: bfdb7af3922c217f
-    review_digest: 7eb0ee6e2f548479
+    reviewed: 15befb215e165b91
+    review_digest: cc9c54c0279e7b7b
   - id: F4-p17
     fingerprint: b17a268a79d7482b
     kind: code
@@ -2352,7 +2352,7 @@ units:
     - {banned: [rng.choice], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [estimate_mean]}}
     reviewed: ae92943fbb135ca6
-    review_digest: 267d8171125bf229
+    review_digest: 011782992c64b70a
   - id: F5-p07
     fingerprint: 5a655bff524b4d2d
     kind: code
@@ -2745,8 +2745,8 @@ units:
     - {what: the intersection numerator and the correct conditioning denominator of each, place: checklist}
     - {what: why the directions differ, place: checklist}
     - {what: what happens if a conditioning row or column has total zero, place: checklist}
-    reviewed: 0f1fc83dfa6c91ea
-    review_digest: 53636228c9b847ee
+    reviewed: 94c1167df1d80501
+    review_digest: 7c7b790309abe2af
   - id: F5-p21
     fingerprint: d749451da71fac5f
     kind: code
@@ -2803,8 +2803,8 @@ units:
     - {what: no division by the full sample size, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.mean, np.average, pandas], scope: editor}
-    reviewed: 851e64b8ae38f862
-    review_digest: 31b85f3b0176ebd6
+    reviewed: d749451da71fac5f
+    review_digest: e07893533fb853fa
     vary: [rain, alert]
   - id: F5-p22
     fingerprint: 20ec9d52ec2d385e
@@ -3715,7 +3715,7 @@ units:
         'method:dot', transpose], scope: editor}
     note: Each substituted pair of tables was fitted to the seeded data of its own set, with the losses of the lesson
       and the bias 1, and rounded like the printed tables.
-    reviewed: eee76ca29e18849c
+    reviewed: d9c07f5d4d757dfd
     review_digest: 88f5cea91cbb9026
   - id: C2-p11
     fingerprint: b971d0b8f5d97b93
@@ -3815,8 +3815,8 @@ units:
     - {what: 'part (a) broadcasts all seven rows at once, with no loop, `@`, `.T` or other banned call (the ban
         covers that part only)', place: checklist}
     - {what: part (c) uses `np.argmin` and `np.nonzero`, place: checklist}
-    reviewed: f38119fda5f58ba0
-    review_digest: a5d144eacae16d84
+    reviewed: a0223229dd485510
+    review_digest: f4bb4d6ac7f7d5a2
   - id: C2-p15
     fingerprint: b544c425eab2ff8c
     kind: code
@@ -3862,7 +3862,7 @@ units:
     - {what: (c) the two scoreboards that the teammate conflates, place: checklist}
     - {what: (c) why penalized totals at different strengths are not comparable, place: checklist}
     - {what: '(c) the fair comparison, citing the numbers from (a)', place: checklist}
-    reviewed: d81e495f25f2070e
+    reviewed: 0cc5daad26d796af
     review_digest: 5d5cac57df31981a
   - id: C2-p17
     fingerprint: 85205fdeeee743a5
@@ -4434,8 +4434,8 @@ units:
     - {what: each final iterate comes from a run of 200 descent steps, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: aab752703f06bccf
-    review_digest: 3d6ea0dbbbb2674f
+    reviewed: b7d2db554b61833b
+    review_digest: e919bc2fc62fc04e
   - id: C3-p11
     fingerprint: 6432a57e6d12cd2e
     kind: proof
@@ -4505,7 +4505,7 @@ units:
         and sums only', place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 8a7f75f7a020d8c2
+    reviewed: 35f37cf988834673
     review_digest: 57183953911526c0
   - id: C3-p14
     fingerprint: aa2b66757877a438
@@ -4551,7 +4551,7 @@ units:
     - {what: the only loops are over descent steps, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 4d65a77d3f8e8efc
+    reviewed: aa2b66757877a438
     review_digest: c2f401a1ff259b79
   - id: C3-p15
     fingerprint: ff918b52c90e49f5
@@ -4586,8 +4586,8 @@ units:
     - {what: '(c) what taking the mean removes, and what it does not', place: checklist}
     - {what: 'each trace is simulated step by step, and `trace_fixed` is a run on the sum loss with `eta_fixed`,
         not a copy of `trace_mean`', place: checklist}
-    reviewed: 423f9040c5e13071
-    review_digest: 9588b7fd53207888
+    reviewed: ff918b52c90e49f5
+    review_digest: 8a77fb18acaa7064
   - id: C3-p16
     fingerprint: b56e21096a22d45a
     kind: code
@@ -4660,8 +4660,8 @@ units:
     - {what: the only loops are over descent steps and over the four starts, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 2ff61edc4a07c3d9
-    review_digest: 31c86fa8637d3f57
+    reviewed: 2ca4b2845456f31f
+    review_digest: e46dc7cf1bc5a961
   - id: C3-p18
     fingerprint: 81f36bc967e0b35e
     kind: code
@@ -4834,7 +4834,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, open, csv, np.loadtxt, np.genfromtxt], scope: editor}
     reviewed: ac34b2aa76cdcc2d
-    review_digest: 62509056a8d25f51
+    review_digest: 05daaa20b8d3c63d
   - id: C4-p06
     fingerprint: fc6912d0c0706ade
     kind: code
@@ -5142,7 +5142,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: db770096e83c2fcf
-    review_digest: 91a08501dc9fca18
+    review_digest: 7320b70da5c48f51
   - id: C4-p17
     fingerprint: b7e2f5e4f80aea03
     kind: code
@@ -5203,7 +5203,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sklearn], scope: editor}
     reviewed: d2308ed3e84a8f69
-    review_digest: 1b34d07c1fcf10b1
+    review_digest: 4e7f095f2bb0c499
   - id: C4-p19
     fingerprint: dd8492b6e9285013
     kind: code
@@ -5314,8 +5314,8 @@ units:
     - {what: 'val_acc, a plain `float`', place: checklist, presence: {name: val_acc, kind: number}}
     - {what: 'the bans that Check cannot see: no interaction added outside the pipeline, no preprocessing fitted
         on all rows, no validation rows transformed by hand', place: checklist}
-    reviewed: 6555e2c9f239d298
-    review_digest: d897a22164697d52
+    reviewed: d775b12be94e4b3a
+    review_digest: 87cceacfa342025d
   - id: C4-p22
     fingerprint: a7f0f8371fa400c9
     kind: code
@@ -6475,7 +6475,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.eig]}
     reviewed: a2111607a6f4d574
-    review_digest: bf987913ef3408b1
+    review_digest: f38caabbf786e897
   - id: F6-p08
     fingerprint: 356e5711cf59680b
     kind: code
@@ -6505,7 +6505,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg], scope: {functions: [frob]}}
     reviewed: 356e5711cf59680b
-    review_digest: 1b0dbbfb60ba0f5d
+    review_digest: e6fe3ddbd45d5166
   - id: F6-p09
     fingerprint: 24aeeca31029be54
     kind: code
@@ -6538,7 +6538,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.eigh]}
     reviewed: 24aeeca31029be54
-    review_digest: 857f9d24cdef9062
+    review_digest: 63d2808c1444ebf6
   - id: F6-p10
     fingerprint: 7cef1c36addeb70a
     kind: code
@@ -6576,7 +6576,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd]}
     reviewed: 7cef1c36addeb70a
-    review_digest: a49262ba2625a224
+    review_digest: 122db3deb1f4b258
   - id: F6-p11
     fingerprint: 0e01fdfe200e7ed1
     kind: code
@@ -6633,8 +6633,8 @@ units:
     - {what: '`errs_formula` comes from the singular values alone, with no truncation built', place: checklist}
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.svd, np.linalg.norm]}
-    reviewed: b5fe00f06c6b353e
-    review_digest: 237003670e7c623d
+    reviewed: 642de15be8a8b5c7
+    review_digest: d2520410ab6d7096
   - id: F6-p13
     fingerprint: 1221ae8100b9e3ef
     kind: code
@@ -6721,8 +6721,8 @@ units:
     - {what: '`fixed_gap` and `resid_max` are computed from the eigenvectors of both routes, not typed in', place: checklist}
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.eig, np.linalg.eigh]}
-    reviewed: d22448cf29c9e0c7
-    review_digest: 1faddedc245b5744
+    reviewed: b7f39143c07f9884
+    review_digest: 7b2e23c367ffc462
   - id: F6-p15
     fingerprint: 41d52663cda54625
     kind: proof
@@ -6784,7 +6784,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.eigh]}
     reviewed: cdad9ab1922f1515
-    review_digest: f98f4d9b3689f9d5
+    review_digest: 906d432fe482557c
   - id: F6-p18
     fingerprint: aef2264951f4633f
     kind: code
@@ -6929,7 +6929,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor, allow: [np.linalg.eigh]}
     reviewed: 44ed5d2c00f97c0d
-    review_digest: d229479721ee612b
+    review_digest: 76a146adfe6f54ce
   - id: F6-p22
     fingerprint: 3f51b3a31b96d792
     kind: code
@@ -6962,7 +6962,7 @@ units:
     forbid:
     - {banned: [np.linalg], scope: editor}
     reviewed: 3f51b3a31b96d792
-    review_digest: 8b626d72d2ef5088
+    review_digest: 9df4ccc7d0750dc6
   - id: F6-p23
     fingerprint: 33b43c4595b753ec
     kind: code
@@ -10130,8 +10130,8 @@ units:
         the held-back split neither read nor printed, and no import but the three named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: de325532c414850f
-    review_digest: 89091181f8c20da2
+    reviewed: 52fd0bb9d7c94255
+    review_digest: 5cf9e53636fb9243
   - id: C11-p06
     fingerprint: af922bbe5cfd5e04
     kind: code
@@ -10174,8 +10174,8 @@ units:
     - {what: 'the ban that Check cannot see: no import but the three named packages', place: checklist}
     forbid:
     - {banned: [np.random.seed], scope: editor}
-    reviewed: 8e234ee4d9c45c5b
-    review_digest: 095863220725da87
+    reviewed: af922bbe5cfd5e04
+    review_digest: 3ed78dd18aff14b5
   - id: C11-p07
     fingerprint: 9be0d362905daec4
     kind: code
@@ -10250,8 +10250,8 @@ units:
         but the three named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: e1e691b19252bc81
-    review_digest: f028904389f2a3e1
+    reviewed: 37a79067e6d95e79
+    review_digest: c52feae9dc308bbe
   - id: C11-p09
     fingerprint: 725d2c13a55e19ea
     kind: code
@@ -10289,8 +10289,8 @@ units:
         the three named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 250a9bdc9c4a4ff7
-    review_digest: 3095f6bcc14e029a
+    reviewed: 725d2c13a55e19ea
+    review_digest: d70670dbc72108c4
   - id: C11-p10
     fingerprint: f211c903612312c1
     kind: code
@@ -10324,8 +10324,8 @@ units:
     forbid:
     - {banned: [np.random.seed, np.random.permutation, sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network,
         sklearn.tree], scope: editor}
-    reviewed: 05c2cea584e06a53
-    review_digest: c40546ea0e4ade02
+    reviewed: f211c903612312c1
+    review_digest: 63c2ab7e7bd13b12
   - id: C11-p11
     fingerprint: acbf6cd6f3cd5794
     kind: proof
@@ -10403,8 +10403,8 @@ units:
         the held-back split neither read nor printed, and no import but the three named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 8fb478b60f46e384
-    review_digest: 2f9732b1f0321602
+    reviewed: 841bc85d32267bdb
+    review_digest: 7fe0de155ccdd6a5
   - id: C11-p14
     fingerprint: 393a4ad2131285f1
     kind: code
@@ -10457,8 +10457,8 @@ units:
     sets: 3
     note: Use seeds that do not all choose the same k. The audit of the dead cells is about the transcript, whatever
       the seed.
-    reviewed: 10e3728d011905b7
-    review_digest: f7c499512bf5b9a9
+    reviewed: 393a4ad2131285f1
+    review_digest: 1cda4c1ffbe06429
   - id: C11-p15
     fingerprint: 76fae338b3dd690e
     kind: code
@@ -10535,8 +10535,8 @@ units:
         have required', place: self}
     - {what: 'the bans: no supervised model but kNN, the held-back split neither read nor printed, and no import
         but the three named packages', place: self}
-    reviewed: 0e36f230ce8ed988
-    review_digest: 2f82f3d52304d124
+    reviewed: 1a8dcd12dbc60659
+    review_digest: 31e2613ffa97dbe8
   - id: C11-p17
     fingerprint: 4834f8e71d88bdd2
     kind: code
@@ -10648,8 +10648,8 @@ units:
         packages, and no Round 1 GPU', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 377a49e992f2056c
-    review_digest: b0817fb7c75e3855
+    reviewed: 4834f8e71d88bdd2
+    review_digest: 86ebb8dcc00eb880
   - id: C11-p18
     fingerprint: b910f60b26dc4121
     kind: code
@@ -10768,8 +10768,8 @@ units:
         named packages, and no Round 1 GPU', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 4f2b233f9ff335b8
-    review_digest: ca1d6753f33d8d76
+    reviewed: b910f60b26dc4121
+    review_digest: ec9c4ccaf3f2ef0b
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
@@ -11371,8 +11371,8 @@ units:
     forbid:
     - {banned: [sklearn.ensemble.AdaBoostClassifier, sklearn.ensemble.GradientBoostingClassifier, sklearn.ensemble.HistGradientBoostingClassifier],
       scope: editor}
-    reviewed: f8dffef4a747fef6
-    review_digest: 9a71fce3a3c6027b
+    reviewed: d05ebe5ae1a30ef2
+    review_digest: 9f418c5171a56dd2
   - id: C12-p13
     fingerprint: 181ad99c2983d880
     kind: code
@@ -11572,7 +11572,7 @@ units:
         on the same outer resample', place: checklist}
     - {what: 'no reused fitted model, no draw without replacement, no evaluation on training rows, and no altered
         label', place: checklist}
-    reviewed: 2e8b0874d0b5092c
+    reviewed: b402aa5d7ca83f4f
     review_digest: 30a0277687a84e5c
   - id: C12-p20
     fingerprint: 47bebdade917f111
@@ -11630,7 +11630,7 @@ units:
     - {what: 'interpretation_p20: geometry', place: checklist}
     - {what: 'no cluster sorted or relabeled with the hidden groups, and no raw cluster number compared across runs',
       place: checklist}
-    reviewed: 4e519be5cdab409e
+    reviewed: 47bebdade917f111
     review_digest: a2d155b41cba896e
   - id: C12-p21
     fingerprint: 6e7bc980e48bd7cd
@@ -11740,7 +11740,7 @@ units:
     - {what: agreements_to_primary is computed from the three co-clustering matrices, place: checklist}
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
-    reviewed: 412355344b6a210d
+    reviewed: 6e7bc980e48bd7cd
     review_digest: 252e38bda8e961c7
   - id: C12-p22
     fingerprint: 13614d27433a317d
@@ -11843,7 +11843,7 @@ units:
     - {what: no sigmoid and no hard-coded score, place: checklist}
     forbid:
     - {banned: [sklearn], scope: editor}
-    reviewed: 7b5831969d6437cc
+    reviewed: 2e128730b329022e
     review_digest: 67f508c29d16f048
   - id: C12-p28
     fingerprint: 41e683b0fee13aa0
@@ -11890,8 +11890,8 @@ units:
     - {what: 'the fitted tree is the one in the written ledger, and no tie is broken at random', place: checklist}
     forbid:
     - {banned: [sklearn], scope: editor}
-    reviewed: d767d738d97bfa26
-    review_digest: 8237eaded050deea
+    reviewed: 41e683b0fee13aa0
+    review_digest: 1c0d3c2daa70f45d
   - id: C12-p29
     fingerprint: ac850244ee7f99f1
     kind: code
@@ -11936,7 +11936,7 @@ units:
         name: interpretation_p29, kind: text}}
     forbid:
     - {banned: [sklearn], scope: editor}
-    reviewed: c643544789019d48
+    reviewed: ac850244ee7f99f1
     review_digest: 930c353adfccffa6
   - id: C12-p30
     fingerprint: 694bba055f6a5783
