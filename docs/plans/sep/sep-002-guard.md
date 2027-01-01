@@ -23,14 +23,18 @@ It also knows the shared base repository (design 020), which does not exist yet.
 |---|---|---|
 | Who judges | the branch's guard, in the branch's checkout | main's guard, from an empty folder |
 | What is judged | the checkout, with main's names | the pushed head and the tree that the merge would write |
-| Same plan, unit or mock-test number twice | yes | yes, other spellings of a name included |
+| Same number twice: plan, proposal, design, review, unit, project, checkpoint, mock test | yes | yes, other spellings of a name included |
 | Secrets, student data | yes | yes, other spellings included |
 | Local-only files of an AI book | yes | yes, other spellings, links and submodules included |
 | Conflict markers; merge conflict | markers only | both |
 | A registered book vanishes or changes its model | not seen | refused, unless its root is retired |
 | Files under a retired root; a name dropped from the list | no list | refused |
 | A merge that leaves no working guard | not seen | refused |
-| Names that two file systems read differently | not seen | refused |
+| A link or submodule anywhere in an AI book | not seen | refused |
+| A file name that is not UTF-8 | not seen | refused |
+| A submodule other than `base`; `.gitmodules` without a pin | not seen | refused, before the base is adopted too |
+| Two names in the repository that some file system takes for one | not seen | refused |
+| One name in a book that some file system changes (unseen characters, a dot at the end, ...) | not seen | refused; outside the books it may pass |
 | `books.yaml` that is not plain | taken as YAML gives it | refused |
 | Main moves during the check | not seen | refused |
 | A pin of the base | unknown | rules of py4kids' plan, phase B |
@@ -41,6 +45,8 @@ It also knows the shared base repository (design 020), which does not exist yet.
 Main has no trusted script yet, so the command that counts cannot judge this pull request. In its place, both must pass:
 (a) main's present `guard.py` laid over a temporary checkout of the branch, with `--pr`;
 (b) the new command on the same commit, in a temporary repository whose main is today's main plus the guard's files only.
+Limit: in (b) the guard's five files stand on both sides, so the new guard does not judge their change. That they are right rests on (a), on the comparison with py4kids' files and on the two reviewers.
+After the last commit: push, fetch, run both again, see that the printed `head` and `main` are the pushed head and GitHub's main, and merge with `--match-head-commit`.
 
 ## Open branches
 
@@ -61,5 +67,14 @@ If a rule does harm, a pull request puts the earlier rule back into `tools/guard
 The base repository and the submodule; the rename of `tools/aio` (sep-003). No unit or mock test changes, so no content verification phase.
 
 ## Content Review
+
+### Round 1 (9f992c4)
+- **[codex] gpt-6.1-terra: REJECT,** for the proposed wording; nothing in the code.
+- **[opus] Opus 5.6: APPROVE WITH NITS,** with eight trials through the real command (aio-016's branch, the rename, a base as a local stand-in, two refusals, the plain revert) and main's last eight changes.
+
+- `[FIXED]` [both, must-fix, text for the owner] The merge command had no `GH_TOKEN`; on this machine it would run under another account.
+- `[FIXED]` [both, nit] The table of rules was incomplete and, on names, too strong.
+- `[FIXED]` [opus, nit] The double judgment is run again on the pushed head against GitHub's main before the merge.
+- `[FIXED]` [codex] The limit of judgment (b) is written down.
 
 ## Post-Execution Report
