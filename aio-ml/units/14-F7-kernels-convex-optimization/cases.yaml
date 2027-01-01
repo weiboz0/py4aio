@@ -345,8 +345,11 @@ items:
   F7-p13:
     sets:
     - x_p13: 'np.array([1.5, 0.25, -2.5])'
+      a_p13: 'np.array([0.5, 3.0, 0.25])'
     - x_p13: 'np.array([-0.7, -0.3, 1.9])'
+      a_p13: 'np.array([2.0, 3.0, 0.5])'
     - x_p13: 'np.array([2.2, 0.1, 0.6])'
+      a_p13: 'np.array([0.5, -3.0, -2.5])'
   F7-p14: {}
   F7-p15:
     sets:
@@ -456,12 +459,12 @@ try-its:
     - {what: in_ring, place: part, observe: '[in_ring(p, center, inner, outer) for p in spots]', under: substituted}
     - what: pair_a, pair_b and share prove that the ring is not convex, the midpoint lies in the ring, and all keep away from the circles
       place: part
-      observe: 'all(1.01 - 1e-9 <= np.hypot(p[0] - 2, p[1] - 1) <= 4.99 + 1e-9 for p in (pair_a, pair_b, np.mean([pair_a, pair_b], axis=0))) and 0 <= share <= 1 and np.hypot(np.interp(share, [0, 1], [pair_a[0], pair_b[0]]) - 2, np.interp(share, [0, 1], [pair_a[1], pair_b[1]]) - 1) <= 0.99 + 1e-9'
+      observe: 'all(1.01 - 1e-12 <= np.hypot(p[0] - 2, p[1] - 1) <= 4.99 + 1e-12 for p in (pair_a, pair_b, np.mean([pair_a, pair_b], axis=0))) and 0 <= share <= 1 and np.hypot(np.interp(share, [0, 1], [pair_a[0], pair_b[0]]) - 2, np.interp(share, [0, 1], [pair_a[1], pair_b[1]]) - 1) <= 0.99 + 1e-12'
       under: printed
       predicate: true
     - what: safe_a and safe_b are at least 1 apart, and every combination of them lies in the ring and away from the circles
       place: part
-      observe: 'np.hypot(safe_a[0] - safe_b[0], safe_a[1] - safe_b[1]) >= 1 - 1e-9 and all(1.01 - 1e-9 <= d <= 4.99 + 1e-9 for d in np.hypot(np.linspace(safe_a[0], safe_b[0], 2001) - 2, np.linspace(safe_a[1], safe_b[1], 2001) - 1))'
+      observe: '(lambda a, step: np.hypot(*step) >= 1 - 1e-12 and max(np.hypot(*a), np.hypot(*(a + step))) <= 4.99 + 1e-12 and np.hypot(*(a + np.clip(-np.dot(a, step) / np.dot(step, step), 0, 1) * step)) >= 1.01 - 1e-12)(np.subtract(safe_a, [2, 1]), np.subtract(safe_b, safe_a))'
       under: printed
       predicate: true
       survives:
@@ -469,6 +472,7 @@ try-its:
         safe_b.shifted: Another right answer. Many segments keep away from the hole.
         safe_a.reversed: Another right answer. Many segments keep away from the hole.
         safe_b.reversed: Another right answer. Many segments keep away from the hole.
+    # the safe segment is nearest to the center at the foot of the perpendicular or at an end, and furthest at an end
     # each set: points in the hole, in the ring, outside, and exactly on a circle (whole distances only)
     sets:
     - {spots: '[np.array([3.0, 5.0]), np.array([0.0, 2.0]), np.array([4.0, 1.0]), np.array([-7.0, 1.0]), np.array([0.5, 1.75]), np.array([6.0, 9.0])]', center: 'np.array([0.0, 1.0])', inner: '2.0', outer: '5.0'}
@@ -485,20 +489,21 @@ try-its:
     form: expression
     answers:
     - {what: refutes, place: part, observe: '[refutes(f, left, mid, right) for left, mid, right in trials]', under: substituted}
-    - what: sine_bad has three inputs from 0 to 7 in rising order, and refutes that the sine is convex
+    - what: sine_bad has three inputs from 0 to 7 in rising order, and refutes by 0.001 or more that the sine is convex
       place: part
-      observe: 'len(sine_bad) == 3 and 0 <= sine_bad[0] < sine_bad[1] < sine_bad[2] <= 7 and np.sin(sine_bad[1]) > 1e-12 + np.interp(sine_bad[1], [sine_bad[0], sine_bad[2]], np.sin([sine_bad[0], sine_bad[2]]))'
+      observe: 'len(sine_bad) == 3 and 0 <= sine_bad[0] < sine_bad[1] < sine_bad[2] <= 7 and np.sin(sine_bad[1]) >= 0.001 - 1e-12 + np.interp(sine_bad[1], [sine_bad[0], sine_bad[2]], np.sin([sine_bad[0], sine_bad[2]]))'
       under: printed
       predicate: true
       survives: {sine_bad.shifted: Another right answer. Many triples refute the claim.}
     - what: sine_quiet has two inputs from 0 to 7 at least 1 apart, and no input between them refutes the claim
       place: part
-      observe: 'len(sine_quiet) == 2 and 0 <= sine_quiet[0] and sine_quiet[1] <= 7 and sine_quiet[1] - sine_quiet[0] >= 1 - 1e-9 and np.all(np.sin(np.linspace(sine_quiet[0], sine_quiet[1], 2001)) <= 1e-9 + np.linspace(np.sin(sine_quiet[0]), np.sin(sine_quiet[1]), 2001))'
+      observe: 'len(sine_quiet) == 2 and 0 <= sine_quiet[0] and sine_quiet[1] <= 7 and sine_quiet[1] - sine_quiet[0] >= 1 - 1e-9 and (lambda left, right, turn: all(np.sin(t) <= 1e-12 + np.interp(t, [left, right], np.sin([left, right])) for t in (turn, 2 * np.pi - turn, 2 * np.pi + turn) if left < t < right))(*sine_quiet, np.arccos(np.diff(np.sin(sine_quiet))[0] / np.diff(sine_quiet)[0]))'
       under: printed
       predicate: true
     discloses:
       compares with 3: The statement names the three entries of the tuple, left, mid and right.
       compares with 2: The statement names the two entries of the tuple, left and right.
+    # the sine is furthest above a chord where its slope, the cosine, is that of the chord: three places at most from 0 to 7
     # each set but one: triples that refute and triples that do not; mid is rarely the midpoint
     sets:
     - {f: 'lambda t: t**3', trials: '[(-3.0, -2.5, 0.0), (0.5, 1.0, 3.0), (-2.0, 1.5, 2.0), (-2.0, -1.0, 1.0), (-4.0, -1.0, 0.5)]'}
@@ -506,7 +511,7 @@ try-its:
     - {f: 'lambda t: -abs(t - 1)', trials: '[(-2.0, 0.5, 2.0), (0.0, 1.0, 5.0), (-4.0, 2.0, 3.0)]'}
     - {f: 'lambda t: 3.0 if t > 2 else t', trials: '[(0.0, 1.5, 2.5), (0.0, 2.25, 6.0), (1.0, 3.0, 4.0), (-1.0, 1.0, 9.0)]'}
     - {f: 'np.exp', trials: '[(-1.0, 0.25, 0.5), (0.0, 1.0, 3.0), (-2.0, -1.5, 1.0)]'}
-    - {f: 'lambda t: 2.0 if t == 5 else 0.0', trials: '[(1.0, 5.0, 6.0), (1.0, 2.0, 5.0), (5.0, 8.0, 9.0), (4.5, 5.0, 11.0)]'}
+    - {f: 'lambda t: 2.0 if abs(t - 5) < 0.25 else 0.0', trials: '[(1.0, 5.0, 6.0), (1.0, 2.0, 5.0), (5.0, 8.0, 9.0), (4.5, 5.0, 11.0)]'}
     - {f: 'np.sqrt', trials: '[(1.0, 2.0, 9.0), (0.25, 7.0, 8.0)]'}
     - {f: 'lambda t: 1 / t', trials: '[(0.5, 0.75, 4.0), (1.0, 7.0, 8.0), (-4.0, -3.5, -0.5), (-8.0, -1.0, -0.5)]'}
     - {f: 'np.cos', trials: '[(-1.0, 1.0, 1.5), (2.0, 2.5, 4.5), (0.0, 0.5, 6.0), (0.0, 4.0, 6.5), (3.5, 5.0, 8.0)]'}
@@ -521,8 +526,8 @@ try-its:
     sets:
     # a corner of a square
     - {grad_now: 'np.array([1.5, 0.0])', now: 'np.array([0.0, 2.0])', corners: 'np.array([[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0]])'}
-    # inside a triangle, with a gradient that is not zero
-    - {grad_now: 'np.array([-1.0, 2.0])', now: 'np.array([2.0, 1.0])', corners: 'np.array([[0.0, 0.0], [6.0, 0.0], [0.0, 6.0], [4.0, 2.0], [0.5, 5.5]])'}
+    # inside the polygon, with a gradient that is not zero
+    - {grad_now: 'np.array([-1.0, 2.0])', now: 'np.array([2.0, 1.0])', corners: 'np.array([[0.0, 0.0], [6.0, 0.0], [0.0, 6.0], [8.0, 4.0], [1.0, 7.0]])'}
     # three numbers in a plan, on an edge
     - {grad_now: 'np.array([1.0, 1.0, 3.0])', now: 'np.array([2.0, 2.0, 0.0])', corners: 'np.array([[4.0, 0.0, 0.0], [0.0, 4.0, 0.0], [0.0, 6.0, 0.0], [2.0, 2.0, 5.0], [7.0, 1.0, 1.0]])'}
     # inside, with a zero gradient

@@ -282,14 +282,12 @@ K_p13 = (1.0 + x_p13[:, None] * x_p13[None, :]) ** 2
 Phi_p13 = np.column_stack([np.ones(len(x_p13)), np.sqrt(2.0) * x_p13, x_p13 ** 2])
 feature_gap_p13 = float(np.abs(K_p13 - Phi_p13 @ Phi_p13.T).max())
 K_bad_p13 = K_p13 - 2.0
-a_p13 = np.array([0.0, 1.0, 0.0])
 bad_energy_p13 = float(a_p13 @ K_bad_p13 @ a_p13)
 '''), ("opus: loops, rows and a sum over pairs", '''\
 K_p13 = np.array([[1.0 + 2.0 * x * z + (x * z) ** 2 for z in x_p13] for x in x_p13])
 Phi_p13 = np.array([[1.0, np.sqrt(2.0) * t, t * t] for t in x_p13])
 feature_gap_p13 = float(np.max(np.abs(np.einsum("ik,jk->ij", Phi_p13, Phi_p13) - K_p13)))
 K_bad_p13 = K_p13 - np.full(K_p13.shape, 2.0)
-a_p13 = np.array([0.0, 1.0, 0.0])
 bad_energy_p13 = float((np.outer(a_p13, a_p13) * K_bad_p13).sum())
 ''')],
     "F7-p14": [("opus: results by hand", '''\
@@ -319,7 +317,7 @@ residuals_p14 = np.array([
 ])
 lowest_x = lambda_star_p14 / 2.0 - 1.0
 dual_value_p14 = L(lowest_x, lambda_star_p14)
-slater_x_p14 = 10.5
+slater_x_p14 = 2.0 + 5e-11
 ''')],
     "F7-p15": [("opus", '''\
 K_B_p15 = x_p15[:, None] - x_p15[None, :]
@@ -403,7 +401,7 @@ kkt_residuals_p18 = np.array([
     np.abs(grad_L).max(),
     abs(lambda_star_p18 * g(x_star_p18)),
 ])
-slater_point_p18 = np.array([-1.0, 3.5])
+slater_point_p18 = np.array([2.0 + 5e-11, 0.0])
 ''')],
     "F7-p19": [("opus", '''\
 def f(t):
@@ -523,6 +521,13 @@ def refutes(f, left, mid, right):
 sine_bad = (0.0, 1.0, 6.5)
 sine_quiet = (np.pi, 2 * np.pi)
 print(refutes(np.sin, *sine_bad))
+'''), ("opus: f at the combination, as the definition writes it", '''\
+def refutes(f, left, mid, right):
+    theta = (mid - left) / (right - left)
+    return bool(f((1 - theta) * left + theta * right) > (1 - theta) * f(left) + theta * f(right))
+
+sine_bad = (0.5, 1.5, 2.5)
+sine_quiet = (3.5, 6.0)
 ''')],
     "f7-try-first-order-optimality": [("opus", '''\
 def judge(grad_now, now, corners):

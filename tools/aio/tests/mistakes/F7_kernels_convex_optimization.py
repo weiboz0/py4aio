@@ -119,6 +119,8 @@ MISTAKES = {
         ("2 is added", "K_p13 - 2.0 * np.ones_like(K_p13)", "K_p13 + 2.0 * np.ones_like(K_p13)"),
         ("the energy is that of the original kernel", "float(a_p13.T @ K_bad_p13 @ a_p13)", "float(a_p13.T @ K_p13 @ a_p13)"),
         ("the energy of the printed points is typed", "float(a_p13.T @ K_bad_p13 @ a_p13)", "-1.0"),
+        ("the middle entry stands for the energy", "float(a_p13.T @ K_bad_p13 @ a_p13)", "float(K_bad_p13[1, 1])"),
+        ("only the diagonal enters the energy", "float(a_p13.T @ K_bad_p13 @ a_p13)", "float(a_p13**2 @ np.diag(K_bad_p13))"),
         ("the gap is not a plain float", "float(np.max(np.abs(K_p13 - Phi_p13 @ Phi_p13.T)))", "np.abs(K_p13 - Phi_p13 @ Phi_p13.T)"),
     ],
     "F7-p14": [
@@ -129,6 +131,11 @@ MISTAKES = {
         ("the objective is taken without its shift", "float((x_star_p14 + 1.0) ** 2)", "float(x_star_p14 ** 2)"),
         ("the dual value forgets a term", "float(3.0 * lambda_star_p14 - 0.25 * lambda_star_p14 ** 2)", "float(3.0 * lambda_star_p14)"),
         ("the multiplier itself stands as a residual", "    max(-lambda_star_p14, 0.0),\n    abs(2.0", "    abs(lambda_star_p14),\n    abs(2.0"),
+        ("a multiplier that is a little off, with typed residuals and a typed dual value",
+         ("lambda_star_p14 = 6.0\nprimal_value_p14 = float((x_star_p14 + 1.0) ** 2)\n_g_p14 = 2.0 - x_star_p14\nresiduals_p14 = np.array([\n"
+          "    max(_g_p14, 0.0),\n    max(-lambda_star_p14, 0.0),\n    abs(2.0 * (x_star_p14 + 1.0) - lambda_star_p14),\n"
+          "    abs(lambda_star_p14 * _g_p14),\n], dtype=float)\ndual_value_p14 = float(3.0 * lambda_star_p14 - 0.25 * lambda_star_p14 ** 2)\n"),
+         "lambda_star_p14 = 6.01\nprimal_value_p14 = dual_value_p14 = 9.0\nresiduals_p14 = np.zeros(4)\n"),
         ("the Slater point lies on the limit", "slater_x_p14 = 3.0", "slater_x_p14 = 2.0"),
         ("another point of the Lagrangian, its multiplier, and the primal value typed for the dual",
          ("x_star_p14 = 2.0\nlambda_star_p14 = 6.0\nprimal_value_p14 = float((x_star_p14 + 1.0) ** 2)\n_g_p14 = 2.0 - x_star_p14\n"),
@@ -261,6 +268,8 @@ MISTAKES = {
         ("the midpoint is offered as the proof", "share = 0.75", "share = 0.5"),
         ("the share is no combination", "share = 0.75", "share = 1.75"),
         ("the segment of the safe pair crosses the hole", "safe_a = np.array([5.0, 0.0])", "safe_a = np.array([-1.0, 0.0])"),
+        ("the safe segment comes a hair too near to the hole", "safe_a = np.array([5.0, 0.0])\nsafe_b = np.array([5.0, 2.0])",
+         "safe_a = np.array([0.001, 2.0099996])\nsafe_b = np.array([4.001, 2.0099996])"),
         ("the two safe points are nearly the same", "safe_b = np.array([5.0, 2.0])", "safe_b = np.array([5.0, 0.5])"),
         ("a safe point lies outside", "safe_b = np.array([5.0, 2.0])", "safe_b = np.array([5.0, 7.0])"),
         ("the safe segment passes the midpoint test only", "safe_a = np.array([5.0, 0.0])\nsafe_b = np.array([5.0, 2.0])", "safe_a, safe_b = pair_a, pair_b"),
@@ -279,6 +288,7 @@ MISTAKES = {
         ("a triple in the valley is called a refutation", "sine_bad = (0.2, 1.7, 2.9)", "sine_bad = (3.3, 4.0, 6.1)"),
         ("the triple is not in rising order", "sine_bad = (0.2, 1.7, 2.9)", "sine_bad = (1.7, 0.2, 2.9)"),
         ("the triple leaves the range", "sine_bad = (0.2, 1.7, 2.9)", "sine_bad = (6.5, 7.9, 9.0)"),
+        ("the triple refutes by next to nothing", "sine_bad = (0.2, 1.7, 2.9)", "sine_bad = (0.0, 0.0001, 0.0002)"),
         ("the quiet pair lies on the hill", "sine_quiet = (3.3, 6.1)", "sine_quiet = (0.5, 2.5)"),
         ("the whole range is called quiet", "sine_quiet = (3.3, 6.1)", "sine_quiet = (0.0, 7.0)"),
         ("only the midpoint was tested", "sine_quiet = (3.3, 6.1)", "sine_quiet = (1.0, 6.0)"),

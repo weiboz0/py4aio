@@ -7607,9 +7607,9 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _smallest_p07: later, _invalid_p07: later}
     functions: [negative_eigen_witness]
     form: expression
-    sets: 4
     note: The argument sets include a matrix with two different negative eigenvalues. `K_barely` and one of the
       `K_nonnegative` lie close to the limit, on either side.
+    sets: 4
     answers:
     - {what: lam, place: part, observe: 'negative_eigen_witness(K)[0]', under: substituted, scalar: true, strict: float}
     - {what: 'v (a unit eigenvector for lam, of either sign)', place: part, observe: '(lambda lam, v: np.shape(v)
@@ -7636,8 +7636,9 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: negative_eigen_witness(K_not_real), under: substituted,
       raises: ValueError}
+    - {what: '`v` is a NumPy array of floats', place: checklist}
     reviewed: f49d9da01bb3728a
-    review_digest: 93287635dc34bca7
+    review_digest: 9c1189872196bd4c
   - id: F7-p08
     fingerprint: 4d6f932b27365738
     kind: code
@@ -7685,7 +7686,7 @@ units:
     reviewed: 4d6f932b27365738
     review_digest: 661f3c4a5756a9c8
   - id: F7-p09
-    fingerprint: 11ac118085b9a913
+    fingerprint: 201a46bc42f7b4c0
     kind: code
     packages: [numpy]
     slots:
@@ -7696,9 +7697,9 @@ units:
     derived: [_mut_gaps_p09]
     functions: [jensen_gaps]
     form: expression
-    sets: 4
     note: '`theta` is an interior number and `theta_end` an endpoint, given as an integer or a NumPy scalar. `f`
       is convex in some sets and not in others. The bad inputs differ between the sets.'
+    sets: 4
     answers:
     - {what: the array of Jensen gaps, place: part, observe: 'jensen_gaps(f, X, Y, theta)', under: substituted,
       strict: float}
@@ -7741,7 +7742,7 @@ units:
         theta)', under: substituted, raises: ValueError}
     - {what: ValueError for an `f` whose result is not a finite real array of the input shape, place: part, observe: 'jensen_gaps(f_bad_result,
         X, Y, theta)', under: substituted, raises: ValueError}
-    reviewed: 11ac118085b9a913
+    reviewed: 201a46bc42f7b4c0
     review_digest: 5eaab3c6d1ca7825
   - id: F7-p10
     fingerprint: 91e8704f2b0596f2
@@ -7812,7 +7813,7 @@ units:
       _h_p12: later, _slope_p12: later, _jensen_ref_p12: later, _support_ref_p12: later}
     names: [gradient_p12, jensen_gap_p12, support_gap_p12]
   - id: F7-p13
-    fingerprint: f139721cb9fa60da
+    fingerprint: ab36830d0aa1cbd2
     kind: code
     packages: [numpy]
     slots:
@@ -7821,13 +7822,13 @@ units:
     - {cell: 2, style: ellipsis, name: feature_gap_p13}
     - {cell: 2, style: ellipsis, name: K_bad_p13}
     - {cell: 2, style: ellipsis, name: bad_energy_p13}
-    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: later}
+    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: given}
     names: [K_p13, Phi_p13, feature_gap_p13, K_bad_p13, bad_energy_p13]
     form: program
-    vary: [x_p13]
+    note: The statement asks for code that uses the names, so a case may replace the inputs and the coefficients.
+      Every pair keeps the sign that the text states for the energy of part C.
+    vary: [x_p13, a_p13]
     sets: 3
-    note: The statement asks for code that uses the names, so a case may replace the inputs. The coefficient vector
-      stays, and so does the sign that the text states for the energy of part C.
     answers:
     - {what: K_p13, place: part, observe: K_p13, under: substituted}
     - {what: Phi_p13, place: part, observe: Phi_p13, under: substituted}
@@ -7843,10 +7844,10 @@ units:
     - {what: 'Part C: why the negative result refutes the perturbed candidate although the original kernel is valid',
       place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
-    reviewed: f139721cb9fa60da
-    review_digest: dc3354e801b06c0a
+    reviewed: ab36830d0aa1cbd2
+    review_digest: aab5af82d45b9ddf
   - id: F7-p14
-    fingerprint: 64caf11c0426bd77
+    fingerprint: bbae2f6de025d2aa
     kind: code
     packages: [numpy]
     slots:
@@ -7862,11 +7863,12 @@ units:
     form: program
     single_set: The statement fixes one minimization problem, and its proofs are about that problem.
     answers:
-    - {what: x_star_p14 and lambda_star_p14, place: part, observe: '(lambda f, g, points, x, lam: g(x) <= 1e-10
-        and np.all(f(points[g(points) <= 0]) >= f(x) - 1e-10) and lam >= -1e-10 and np.isclose(f(x + 1) + lam *
-        g(x + 1), f(x - 1) + lam * g(x - 1), atol=1e-10, rtol=0))(lambda x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000,
-        1001) / 100, x_star_p14, lambda_star_p14)', under: printed, predicate: true, property: 'It states conditions
-        that the text asks for, and the derivation and the solution of them are the work.'}
+    - {what: x_star_p14 and lambda_star_p14, place: part, observe: '(lambda f, g, points, steps, x, lam: g(x) <=
+        1e-10 and np.all(f(points[g(points) <= 0]) >= f(x) - 1e-10) and lam >= -1e-10 and np.all(f(x + steps) +
+        lam * g(x + steps) >= f(x) + lam * g(x) - 1e-12))(lambda x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000,
+        1001) / 100, np.outer([-1, 1], np.logspace(-5, 0, 41)), x_star_p14, lambda_star_p14)', under: printed, predicate: true,
+      property: 'It states the definition that the text prints, at the pair that the student found: the dual value
+        is an infimum, so no point puts the Lagrangian lower. The derivation and the solution are the work.'}
     - {what: residuals_p14, place: part, observe: 'np.shape(residuals_p14) == (4,) and np.all(np.asarray(residuals_p14)
         >= 0) and np.all(np.asarray(residuals_p14) <= 1e-10)', under: printed, predicate: true, property: The given
         check says the same about every right solution.}
@@ -7877,7 +7879,7 @@ units:
         atol=1e-10, rtol=0) and np.all(f(points) + lambda_star_p14 * g(points) >= dual_value_p14 - 1e-10))(lambda
         x: (x + 1) ** 2, lambda x: 2 - x, np.arange(-1000, 1001) / 100)', under: printed, predicate: true, scalar: true,
       property: 'The given check says the same: a lower bound, and no gap.'}
-    - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: 2 - slater_x_p14 < -1e-10, under: printed,
+    - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: 2 - slater_x_p14 < 0, under: printed,
       predicate: true, invariant: true, scalar: true, property: 'Many points have this property, which the text
         prints.', survives: {slater_x_p14.shifted: 'Any strictly feasible point is right, so a point further inside
           is right too.'}}
@@ -7890,10 +7892,10 @@ units:
     - {what: 'Part C: the Slater point, the assumptions, and the explanation of the zero gap', place: checklist}
     - {what: '`residuals_p14` and `dual_value_p14` are computed from `x_star_p14` and `lambda_star_p14`, not typed
         in', place: checklist}
-    reviewed: 64caf11c0426bd77
-    review_digest: 1695f3d771c7a4f9
+    reviewed: bbae2f6de025d2aa
+    review_digest: ca540543423cc72a
   - id: F7-p15
-    fingerprint: b959fd7b91548129
+    fingerprint: 590b1989a526eb58
     kind: code
     packages: [numpy]
     slots:
@@ -7922,7 +7924,7 @@ units:
     - {what: 'Candidate C: the finite certificate, and why one witness is decisive', place: checklist}
     - {what: 'Repeated inputs: why they require PSD rather than strict PD', place: checklist}
     - {what: '`skew_energy_p15` is computed from `K_B_p15` and `a_skew_p15`, not typed in', place: checklist}
-    reviewed: b959fd7b91548129
+    reviewed: 590b1989a526eb58
     review_digest: c109ccaa46a43e6d
   - id: F7-p16
     fingerprint: f5e3a248b52354fb
@@ -7955,7 +7957,7 @@ units:
     reviewed: f5e3a248b52354fb
     review_digest: 076798fec5e24ba3
   - id: F7-p17
-    fingerprint: 46bf545b966b656b
+    fingerprint: b1cd4ad43c419063
     kind: code
     packages: [numpy]
     slots:
@@ -7965,9 +7967,9 @@ units:
     inputs: {ATOL: given, RTOL: given, X_p17: given}
     names: [K_p17, Phi_p17, feature_gap_p17]
     form: program
+    note: The statement asks for code that uses the name, so a case may replace the three points.
     vary: [X_p17]
     sets: 4
-    note: The statement asks for code that uses the name, so a case may replace the three points.
     answers:
     - {what: K_p17, place: part, observe: K_p17, under: substituted, strict: float}
     - {what: Phi_p17 (feature order and signs are free), place: part, observe: 'np.issubdtype(np.asarray(Phi_p17).dtype,
@@ -7983,10 +7985,10 @@ units:
       place: checklist}
     - {what: why repeated inputs do not justify strict positive definiteness, place: checklist}
     - {what: '`feature_gap_p17` is computed from `K_p17` and `Phi_p17`, not typed in', place: checklist}
-    reviewed: 46bf545b966b656b
+    reviewed: b1cd4ad43c419063
     review_digest: 5fb82415ac41b090
   - id: F7-p18
-    fingerprint: 84c331dc29d282c2
+    fingerprint: 4dc02bf5f155de13
     kind: code
     packages: [numpy]
     slots:
@@ -8001,12 +8003,13 @@ units:
     form: program
     single_set: The statement fixes one minimization problem, and its derivations are about that problem.
     answers:
-    - {what: x_star_p18 and lambda_star_p18, place: part, observe: '(lambda f, g, x, lam: np.shape(x) == (2,) and
-        g(x) <= 1e-10 and lam >= -1e-10 and np.isclose(lam * g(x), 0, atol=1e-10, rtol=0) and all(np.isclose(f(x
-        + step) + lam * g(x + step), f(x - step) + lam * g(x - step), atol=1e-10, rtol=0) for step in np.eye(2)))(lambda
-        p: p[0] ** 2 + p[1] ** 2, lambda p: 2 - p[0] - p[1], np.asarray(x_star_p18), lambda_star_p18)', under: printed,
-      predicate: true, property: 'It states conditions that the text asks for, and the derivation and the solution
-        of them are the work.'}
+    - {what: x_star_p18 and lambda_star_p18, place: part, observe: '(lambda f, g, steps, x, lam: np.shape(x) ==
+        (2,) and g(x) <= 1e-10 and lam >= -1e-10 and np.isclose(lam * g(x), 0, atol=1e-10, rtol=0) and all(f(x +
+        step * axis) + lam * g(x + step * axis) >= f(x) + lam * g(x) - 1e-12 for step in steps for axis in np.eye(2)))(lambda
+        p: p[0] ** 2 + p[1] ** 2, lambda p: 2 - p[0] - p[1], np.outer([-1, 1], np.logspace(-5, 0, 41)).ravel(),
+        np.asarray(x_star_p18), lambda_star_p18)', under: printed, predicate: true, property: 'It states the definition
+        that the text prints, at the pair that the student found: the dual value is an infimum, so no point puts
+        the Lagrangian lower. The derivation and the solution are the work.'}
     - {what: primal_value_p18, place: part, observe: 'np.isclose(primal_value_p18, x_star_p18[0] ** 2 + x_star_p18[1]
         ** 2, atol=1e-10, rtol=0)', under: printed, predicate: true, scalar: true, property: 'It is the objective
         that the text prints, at the point that the student found.'}
@@ -8018,9 +8021,9 @@ units:
         >= 0) and np.all(np.asarray(kkt_residuals_p18) <= 1e-10)', under: printed, predicate: true, property: The
         given check says the same about every right solution.}
     - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'np.shape(slater_point_p18)
-        == (2,) and 2 - np.sum(slater_point_p18) < -1e-10', under: printed, predicate: true, invariant: true, property: 'Many
-        points have this property, which the text prints.', survives: {slater_point_p18.shifted: 'Any strictly feasible
-          point is right, so a point further inside is right too.'}}
+        == (2,) and 2 - slater_point_p18[0] - slater_point_p18[1] < 0', under: printed, predicate: true, invariant: true,
+      property: 'Many points have this property, which the text prints.', survives: {slater_point_p18.shifted: 'Any
+          strictly feasible point is right, so a point further inside is right too.'}}
     - {what: '1: the derivation of the dual function', place: checklist}
     - {what: '1: the domain of the dual function', place: checklist}
     - {what: '2: the solution of the primal and dual problems', place: checklist}
@@ -8028,8 +8031,8 @@ units:
     - {what: '3: the check of the four KKT conditions', place: checklist}
     - {what: '4: the assumptions that justify a zero gap', place: checklist}
     - {what: '`kkt_residuals_p18` and `dual_value_p18` are computed from the candidate pair, not typed in', place: checklist}
-    reviewed: 84c331dc29d282c2
-    review_digest: 8ba1f1575cf417e6
+    reviewed: 4dc02bf5f155de13
+    review_digest: 64e7e6d643ec1c87
   - id: F7-p19
     fingerprint: d811720df482b84b
     kind: code
