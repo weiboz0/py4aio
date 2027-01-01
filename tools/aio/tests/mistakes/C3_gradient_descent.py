@@ -43,6 +43,9 @@ MISTAKES = {
          "avg_gap = np.concatenate((avg_w - g_full_w, [avg_b - g_full_b])).max()"),
         ("the sizes of the gradients are averaged, without their signs", "    sum_w += current_w\n", "    sum_w += np.abs(current_w)\n"),
         ("only the first 200 batches are averaged", "for row in batch_indices:", "for row in np.repeat(batch_indices[:200], 10, axis=0):"),
+        ("the function alone always reads the table of the notebook",
+         "sum_w = np.zeros(3)",
+         "sum_w = np.zeros(3)\nX_given, y_given = X, y\nright_mse_gradients = mse_gradients\n\n\ndef mse_gradients(X, y, w, b):\n    return right_mse_gradients(X_given, y_given, w, b)\n"),
     ],
     "C3-p09": [
         ("the loss is recorded before the step", "losses[step] = mse_loss(X, y, w, b)",
@@ -60,6 +63,9 @@ MISTAKES = {
          "np.concatenate((w_fit - w_true, [b_fit - b_true])).max()"),
         ("the function ignores its rate, the stored fit is right", "        w = w - eta * grad_w",
          "        w = w - 0.1 * grad_w"),
+        ("`fit` has its own loss, and the function divides by a typed number of rows",
+         "        losses[step] = mse_loss(X, y, w, b)\n    return w, b, losses",
+         "        losses[step] = (((X * w).sum(axis=1) + b - y) ** 2).mean()\n    return w, b, losses\n\n\ndef mse_loss(X, y, w, b):\n    return (((X * w).sum(axis=1) + b - y) ** 2).sum() / 120"),
     ],
     "C3-p10": [
         ("one step is missing", "range(200)", "range(199)"),

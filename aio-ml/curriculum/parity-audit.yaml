@@ -3527,7 +3527,8 @@ units:
     vary: [X, w, b]
     sets: 4
     answers:
-    - {what: 'predict, for other points and another bias', place: part, observe: 'predict(1 - X, w, -b)', under: substituted}
+    - {what: 'predict, for other points, weights and bias', place: part, observe: 'predict(np.vstack([1 - X, X[:9]]),
+        w[::-1], -b)', under: substituted}
     - {what: preds, place: part, observe: preds, under: substituted}
     - {what: pred_first, place: part, observe: pred_first, under: substituted, scalar: true, strict: float}
     - {what: 'elementwise multiplication, broadcasting and axis sums only', place: checklist}
@@ -3535,7 +3536,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
     reviewed: 2426bc909d33e6bb
-    review_digest: 3074dc84c356912e
+    review_digest: 864d1ccb9dfda03e
   - id: C2-p06
     fingerprint: a1a805219f6bf168
     kind: code
@@ -3552,7 +3553,7 @@ units:
     vary: [rng]
     sets: 4
     answers:
-    - {what: mse, place: part, observe: 'mse(X, y, X[0], y[0])', under: substituted, scalar: true}
+    - {what: mse, place: part, observe: 'mse(X[:9], y[:9], X[0], y[0])', under: substituted, scalar: true}
     - {what: mse_a, place: part, observe: mse_a, under: substituted, scalar: true}
     - {what: mse_b, place: part, observe: mse_b, under: substituted, scalar: true}
     - {what: better, place: checklist, presence: {name: better, kind: text}}
@@ -3560,7 +3561,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
     reviewed: a1a805219f6bf168
-    review_digest: 21c24396d37c324c
+    review_digest: ffb200f8a4094bbb
   - id: C2-p07
     fingerprint: b9c6b00793edf138
     kind: code
@@ -3580,9 +3581,11 @@ units:
     vary: [rng, w0, b0, lam]
     sets: 2
     answers:
-    - {what: ridge_loss, place: part, observe: 'ridge_loss(X, y, X[0], y[0], lam)', under: substituted, scalar: true}
-    - {what: ridge_grad_w, place: part, observe: 'ridge_grad_w(X, y, X[0], y[0], lam)', under: substituted}
-    - {what: ridge_grad_b, place: part, observe: 'ridge_grad_b(X, y, X[0], y[0], lam)', under: substituted, scalar: true}
+    - {what: ridge_loss, place: part, observe: 'ridge_loss(X[:9], y[:9], X[0], y[0], 2.5 * lam)', under: substituted,
+      scalar: true}
+    - {what: ridge_grad_w, place: part, observe: 'ridge_grad_w(X[:9], y[:9], X[0], y[0], 2.5 * lam)', under: substituted}
+    - {what: ridge_grad_b, place: part, observe: 'ridge_grad_b(X[:9], y[:9], X[0], y[0], 2.5 * lam)', under: substituted,
+      scalar: true}
     - {what: loss_val, place: part, observe: loss_val, under: substituted, scalar: true}
     - {what: grad_w, place: part, observe: grad_w, under: substituted}
     - {what: grad_b, place: part, observe: grad_b, under: substituted, scalar: true}
@@ -3594,7 +3597,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [ridge_loss, ridge_grad_w, ridge_grad_b]}}
     reviewed: b9c6b00793edf138
-    review_digest: 6e0a3c5985b05b8a
+    review_digest: 65423cf9f5071cdc
   - id: C2-p08
     fingerprint: 693cbd22bfe8a0f9
     kind: code
@@ -3617,7 +3620,8 @@ units:
     vary: [rng]
     sets: 3
     answers:
-    - {what: lasso_loss, place: part, observe: 'lasso_loss(X, y, X[0], y[0], lam)', under: substituted, scalar: true}
+    - {what: lasso_loss, place: part, observe: 'lasso_loss(X[:9], y[:9], X[0], y[0], 2 * lam)', under: substituted,
+      scalar: true}
     - {what: loss_a, place: part, observe: loss_a, under: substituted, scalar: true}
     - {what: loss_b, place: part, observe: loss_b, under: substituted, scalar: true}
     - {what: loss_c, place: part, observe: loss_c, under: substituted, scalar: true}
@@ -3634,9 +3638,9 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [lasso_loss]}}
     reviewed: 693cbd22bfe8a0f9
-    review_digest: 09d78c4272596693
+    review_digest: 9fd9a465423551d4
   - id: C2-p09
-    fingerprint: 0587315f7a90f3b3
+    fingerprint: 4a7cc78f008181a4
     kind: code
     packages: [numpy]
     slots:
@@ -3660,10 +3664,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: 0587315f7a90f3b3
+    reviewed: 4a7cc78f008181a4
     review_digest: a90141889fedf9fa
   - id: C2-p10
-    fingerprint: 6d0fd16f36f36a60
+    fingerprint: eee76ca29e18849c
     kind: code
     packages: [numpy]
     slots:
@@ -3675,7 +3679,7 @@ units:
     inputs: {SEED: given, rng: given, X: given, y: given, b: given, lams: given, W_l1: given, W_l2: given}
     names: [zeros_l1, zeros_l2, mse_l1, mse_l2, first_all_zero_lam]
     form: program
-    vary: [rng]
+    vary: [rng, W_l1, W_l2]
     sets: 5
     answers:
     - {what: mse_l1, place: part, observe: mse_l1, under: substituted}
@@ -3686,8 +3690,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: 6d0fd16f36f36a60
-    review_digest: 4331ec9e72556a85
+    note: Each substituted pair of tables was fitted to the seeded data of its own set, with the losses of the lesson
+      and the bias 1, and rounded like the printed tables.
+    reviewed: eee76ca29e18849c
+    review_digest: 88f5cea91cbb9026
   - id: C2-p11
     fingerprint: b971d0b8f5d97b93
     kind: proof
@@ -3754,7 +3760,7 @@ units:
     reviewed: acbe9a057d0044f3
     review_digest: 761d08e290e49741
   - id: C2-p14
-    fingerprint: 2e8d23c0f49859fd
+    fingerprint: f38119fda5f58ba0
     kind: code
     packages: [numpy]
     slots:
@@ -3768,9 +3774,10 @@ units:
       W: given, b_path: given}
     names: [mse_train, mse_test, zeros_per_row, best_idx, best_lam, kept_features]
     form: program
-    note: 'Substituted seeds keep the dip that part (d) describes: the smallest test loss is at an intermediate
-      strength.'
-    vary: [rng]
+    note: 'Each substituted table was fitted to the 12 training rows of its own set, with the lasso loss of the
+      lesson, and rounded like the printed table. The sets keep the dip that part (d) describes: the smallest test
+      loss is at an intermediate strength.'
+    vary: [rng, W, b_path]
     sets: 5
     answers:
     - {what: mse_train, place: part, observe: mse_train, under: substituted}
@@ -3785,8 +3792,8 @@ units:
     - {what: 'part (a) broadcasts all seven rows at once, with no loop, `@`, `.T` or other banned call (the ban
         covers that part only)', place: checklist}
     - {what: part (c) uses `np.argmin` and `np.nonzero`, place: checklist}
-    reviewed: 2e8d23c0f49859fd
-    review_digest: 00617dabe1e538b5
+    reviewed: f38119fda5f58ba0
+    review_digest: a5d144eacae16d84
   - id: C2-p15
     fingerprint: b544c425eab2ff8c
     kind: code
@@ -3835,7 +3842,7 @@ units:
     reviewed: d81e495f25f2070e
     review_digest: 5d5cac57df31981a
   - id: C2-p17
-    fingerprint: 6b96dbe74c372d56
+    fingerprint: 85205fdeeee743a5
     kind: code
     packages: [numpy]
     slots:
@@ -3867,7 +3874,7 @@ units:
     - {what: 'the sentence: the single inequality that predicted each kill', place: checklist}
     - {what: 'parts (a) and (b) use no loop, `@`, `.T` or other banned call (the checker in (c) may loop)', place: checklist}
     - {what: '`max_anchor_gap` and `shrink_check` are computed as described, not typed in', place: checklist}
-    reviewed: 6b96dbe74c372d56
+    reviewed: 85205fdeeee743a5
     review_digest: 0631fb5fb6a70912
   - id: C2-p18
     fingerprint: bc1e0e36bafffea3
@@ -4079,7 +4086,7 @@ units:
     reviewed: 22b3eba8296d1ba2
     review_digest: 52946ea351db6e7a
   - id: C2-p24
-    fingerprint: de2a55bc23c07346
+    fingerprint: 4566e69c48141d6c
     kind: code
     packages: [numpy]
     slots:
@@ -4101,7 +4108,8 @@ units:
       normal_gaps_p24, null_check_p24, pred_check_p24, normal_check_p24, orthogonal_check_p24, minimum_index_p24]
     form: program
     note: A right `z_p24` may have any nonzero integer scale, so the family is tested against the student's own
-      names. Substituted grids have other lengths, at most ten entries, and keep the value 0.
+      names. Substituted grids have other lengths, at most ten entries, and keep the value 0. The bounds on rounding
+      errors grow with the size of the vector and of the family.
     vary: [t_grid]
     sets: 2
     answers:
@@ -4112,19 +4120,29 @@ units:
         problem, and any scale is right.'}
     - {what: beta_plus_p24, place: part, observe: 'bool(np.any(z_p24)) and np.shape(beta_plus_p24) == (3,) and np.allclose((np.sum(X
         * np.asarray(beta_plus_p24), axis=1) - y) @ X, 0, atol=1e-9) and abs(np.sum(np.asarray(beta_plus_p24) *
-        z_p24)) < 1e-9', under: printed, predicate: true, property: 'The part states two relations that the statement
-        prints: the coefficient solves the normal equations, and it is orthogonal to the null vector.'}
-    - {what: row_null_dot_p24, place: part, observe: abs(row_null_dot_p24) < 1e-9, under: printed, predicate: true,
-      scalar: true, survives: {row_null_dot_p24.zeros: 'The part only bounds a rounding error, and an exact zero
-          is allowed.'}}
+        z_p24)) < 1e-9 * np.max(np.abs(z_p24))', under: printed, predicate: true, property: 'The part states two
+        relations that the statement prints: the coefficient solves the normal equations, and it is orthogonal to
+        the null vector.'}
+    - {what: row_null_dot_p24, place: part, observe: 'abs(row_null_dot_p24) < 1e-9 * max(1, np.max(np.abs(z_p24)))',
+      under: printed, predicate: true, scalar: true, survives: {row_null_dot_p24.zeros: 'The part only bounds a
+          rounding error, and an exact zero is allowed.', z_p24.zeros: 'The part reads only the size of the vector,
+          and another part tests its entries.', z_p24.ones: 'The part reads only the size of the vector, and another
+          part tests its entries.', z_p24.shifted: 'The part reads only the size of the vector, and another part
+          tests its entries.', z_p24.reversed: 'The part reads only the size of the vector, and another part tests
+          its entries.'}, property: 'The part bounds a rounding error. From the null vector it reads only the size,
+        and another part tests that vector.'}
     - {what: beta_family_p24, place: part, observe: 'np.allclose(np.asarray(beta_family_p24) - beta_plus_p24, np.outer(t_grid,
-        z_p24), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true, property: 'The statement
-        prints this family. The part tests it for the student''s own null vector and coefficient, which other parts
-        test.'}
+        z_p24), atol=1e-9 * np.max(np.abs(z_p24)), rtol=RTOL)', under: substituted, predicate: true, invariant: true,
+      property: 'The statement prints this family. The part tests it for the student''s own null vector and coefficient,
+        which other parts test.'}
     - {what: pred_family_p24, place: part, observe: pred_family_p24, under: substituted}
     - {what: 'resid_family_p24, predictions minus targets', place: part, observe: resid_family_p24, under: substituted}
     - {what: normal_gaps_p24, place: part, observe: 'np.shape(normal_gaps_p24) == t_grid.shape and np.allclose(normal_gaps_p24,
-        0, atol=1e-9)', under: substituted, predicate: true}
+        0, atol=1e-9 * max(1, np.max(np.abs(beta_family_p24))))', under: substituted, predicate: true, survives: {
+        beta_family_p24.zeros: 'The part reads only the size of the family, and another part tests its entries.',
+        beta_family_p24.ones: 'The part reads only the size of the family, and another part tests its entries.',
+        beta_family_p24.shifted: 'The part reads only the size of the family, and another part tests its entries.',
+        beta_family_p24.reversed: 'The part reads only the size of the family, and another part tests its entries.'}}
     - {what: 'norms_p24, one for each entry of `t_grid`', place: checklist, presence: {name: norms_p24, kind: array}}
     - {what: null_check_p24, place: checklist, presence: {name: null_check_p24, kind: bool}}
     - {what: pred_check_p24, place: checklist, presence: {name: pred_check_p24, kind: bool}}
@@ -4141,8 +4159,8 @@ units:
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
     - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
     - {what: '`beta_plus_p24` is computed with `np.linalg.pinv`, not typed in', place: checklist}
-    reviewed: de2a55bc23c07346
-    review_digest: 258379e430148ac1
+    reviewed: 4566e69c48141d6c
+    review_digest: 3fe1ee77147000a1
 - unit: C3-gradient-descent
   concepts:
   - concept: loss-surfaces
@@ -4207,7 +4225,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C3-p05
-    fingerprint: 4baa76bfee65ad17
+    fingerprint: 96885ae7e0fbe4b7
     kind: code
     packages: [numpy]
     slots:
@@ -4235,10 +4253,10 @@ units:
       place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 4baa76bfee65ad17
+    reviewed: 96885ae7e0fbe4b7
     review_digest: 7c588d8629867f2d
   - id: C3-p06
-    fingerprint: 9aa4ae6051175b03
+    fingerprint: 73c541d7b6bb3da9
     kind: code
     packages: [numpy]
     slots:
@@ -4261,7 +4279,7 @@ units:
     - {what: the whole grid is built by broadcasting and one axis-mean, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 9aa4ae6051175b03
+    reviewed: 73c541d7b6bb3da9
     review_digest: 0fac4cb8bee34284
   - id: C3-p07
     fingerprint: d43985854f505877
@@ -4312,8 +4330,8 @@ units:
     vary: [rng]
     sets: 2
     answers:
-    - {what: 'mse_gradients returns the pair (grad_w, grad_b)', place: part, observe: 'mse_gradients(X, y, X[0],
-        y[0])', under: substituted}
+    - {what: 'mse_gradients returns the pair (grad_w, grad_b)', place: part, observe: 'mse_gradients(X[:9], y[:9],
+        X[0], y[0])', under: substituted}
     - {what: g_full_w, place: part, observe: g_full_w, under: substituted}
     - {what: g_full_b, place: part, observe: g_full_b, under: substituted, scalar: true}
     - {what: g_batch_w, place: part, observe: g_batch_w, under: substituted}
@@ -4327,7 +4345,7 @@ units:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [mse_gradients]}}
     reviewed: aae3267511ff2295
-    review_digest: 7110433dfd5acc32
+    review_digest: e696253b5489fd27
   - id: C3-p09
     fingerprint: 65fb693b5c08f6f5
     kind: code
@@ -4346,9 +4364,9 @@ units:
     vary: [rng]
     sets: 2
     answers:
-    - {what: mse_loss, place: part, observe: 'mse_loss(X, y, X[0], y[0])', under: substituted, scalar: true}
-    - {what: 'mse_gradients returns (grad_w, grad_b)', place: part, observe: 'mse_gradients(X, y, X[0], y[0])',
-      under: substituted}
+    - {what: mse_loss, place: part, observe: 'mse_loss(X[:9], y[:9], X[0], y[0])', under: substituted, scalar: true}
+    - {what: 'mse_gradients returns (grad_w, grad_b)', place: part, observe: 'mse_gradients(X[:9], y[:9], X[0],
+        y[0])', under: substituted}
     - {what: 'fit returns (w, b, losses)', place: part, observe: 'fit(X[1:], y[1:], 0.05, 3)', under: substituted}
     - {what: w_fit, place: part, observe: w_fit, under: substituted}
     - {what: b_fit, place: part, observe: b_fit, under: substituted, scalar: true}
@@ -4362,9 +4380,9 @@ units:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [mse_loss, mse_gradients]}}
     reviewed: 65fb693b5c08f6f5
-    review_digest: 5cc29e9b36ad8243
+    review_digest: 0523eb1284ee86ff
   - id: C3-p10
-    fingerprint: 6b1a2343dff0df08
+    fingerprint: aab752703f06bccf
     kind: code
     packages: [numpy]
     slots:
@@ -4391,7 +4409,7 @@ units:
     - {what: each final iterate comes from a run of 200 descent steps, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 6b1a2343dff0df08
+    reviewed: aab752703f06bccf
     review_digest: 3d6ea0dbbbb2674f
   - id: C3-p11
     fingerprint: 6432a57e6d12cd2e
@@ -4511,7 +4529,7 @@ units:
     reviewed: 4d65a77d3f8e8efc
     review_digest: c2f401a1ff259b79
   - id: C3-p15
-    fingerprint: 83b34e9482420882
+    fingerprint: 423f9040c5e13071
     kind: code
     packages: [numpy]
     slots:
@@ -4543,7 +4561,7 @@ units:
         values are', place: checklist}
     - {what: 'each trace is simulated step by step, and `trace_fixed` is a run on the sum loss with `eta_fixed`,
         not a copy of `trace_mean`', place: checklist}
-    reviewed: 83b34e9482420882
+    reviewed: 423f9040c5e13071
     review_digest: 9588b7fd53207888
   - id: C3-p16
     fingerprint: b56e21096a22d45a
@@ -5628,7 +5646,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [V, shape_ok, dtype_ok, row0_is_dawn, norms, norm_dawn]
   - id: C5-p21
-    fingerprint: 6419368a7b8525fc
+    fingerprint: 4ae2b8f1dc41dd8b
     kind: code
     packages: [numpy]
     slots:
@@ -5655,7 +5673,7 @@ units:
         neighbors from gensim or model APIs, in helpers too', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sorted, np.argpartition, np.lexsort], scope: editor}
-    reviewed: 6419368a7b8525fc
+    reviewed: 4ae2b8f1dc41dd8b
     review_digest: 7895baee9548d76d
 - unit: C6-neural-networks
   concepts:
@@ -5756,7 +5774,7 @@ units:
     vary: [X, w, b]
     sets: 4
     answers:
-    - {what: 'perceptron_forward, with the opposite weights and bias', place: part, observe: 'perceptron_forward(X,
+    - {what: 'perceptron_forward, for fewer points and the opposite weights and bias', place: part, observe: 'perceptron_forward(X[::2],
         -w, -b)', under: substituted, enumerable: true, strict: float}
     - {what: outputs, place: part, observe: outputs, under: substituted, enumerable: true, strict: float}
     - {what: frac_on, place: part, observe: frac_on, under: substituted, enumerable: true, scalar: true, strict: float}
@@ -5765,9 +5783,9 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
     reviewed: 40142a863f0aed8f
-    review_digest: f4b23048d0005c47
+    review_digest: a1f1819a826655d9
   - id: C6-p06
-    fingerprint: c753ba89f6089a9d
+    fingerprint: 93d4241f6f0a1f18
     kind: code
     packages: [numpy]
     slots:
@@ -5796,10 +5814,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.vectorize, np.where, np.select, np.piecewise, np.heaviside, np.clip],
       scope: editor}
-    reviewed: c753ba89f6089a9d
+    reviewed: 93d4241f6f0a1f18
     review_digest: e769a603f6f1d5f4
   - id: C6-p07
-    fingerprint: 0969a92db0e0e1c7
+    fingerprint: 0d0c0f7491c2cc56
     kind: code
     packages: [numpy]
     slots:
@@ -5825,10 +5843,10 @@ units:
     - {what: '`ramp` composes ReLUs, with `relu` built from `np.maximum`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.where, np.select, np.piecewise, np.clip, np.interp], scope: editor}
-    reviewed: 0969a92db0e0e1c7
+    reviewed: 0d0c0f7491c2cc56
     review_digest: 4767d531eb486084
   - id: C6-p08
-    fingerprint: 2a1edd04e2969d62
+    fingerprint: be9ea38d0b7f82b3
     kind: code
     packages: [numpy]
     slots:
@@ -5855,7 +5873,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: 2a1edd04e2969d62
+    reviewed: be9ea38d0b7f82b3
     review_digest: a2efab46a323bd02
   - id: C6-p09
     fingerprint: 3ed6a035099c918c
