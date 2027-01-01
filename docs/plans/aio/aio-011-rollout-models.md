@@ -172,3 +172,14 @@ Before the gate, independent solvers judged the 39 Try-its strictly: 9 of them w
 - NumPy in the browser raises no `LinAlgError`.
 
 ## Post-Execution Report
+
+**Done (2026-12-31).** C2, C3, C5 and C6: 42 scored items and 24 Try-its; C1 and F6: 15 more Try-its. 78 new site keys, none lost.
+
+- **Full gate:** `scripts/ci-local.sh --all-books` at `1ea85fe`, **ALL GREEN** in 2 h 37 min: 1,276 and 3,322 tests passed, every notebook run, 437 problems in the register, mutation verifiers 5/5 three times, all editions built. Later commits change only this report.
+- **Browser's Python** (node, in a py4kids worktree): 822 of 822 blocks and solutions; 222 of 222 items with cases in `aio-ml`, 6 of 6 in `aio-dl`. One Try-it of C5 was run there only through the page, and the rows of C6 p13 and p14 date from before their last change of wording.
+- **Page:** a Try-it and a scored item in each of ten units, phone width, axe; the slowest Checks take 4.4 to 4.7 s the first time and 2 s or less after that; no disclosure found in the export.
+- **PDF:** three pages with new boxes read by eye.
+
+**Deviations.** Statement changes were applied by script from the row author's list. Nine Try-its were reworked before the gate. Two detectors in C6 keep the constraints' numbers as they stand, because stricter tests refused correct scalings.
+
+**Not done here:** the site part is not merged in py4kids. By the owner's decision of 2026-12-31 (design 020, one website from a shared repository) the AI copy there takes no new content; these units reach students with the first AI release from the new setup. The py4kids worktree keeps ids, rows and browser specs for it.
