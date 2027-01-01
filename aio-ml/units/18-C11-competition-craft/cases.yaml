@@ -84,3 +84,103 @@ items:
     - {scores: 'np.array([7.0, 7.0, 7.0, 7.0, 7.0])'}
     - {scores: 'np.random.default_rng(4).integers(0, 6, 15) / 4'}
     - {scores: 'np.random.default_rng(9).integers(-3, 3, 11) * 1.5'}
+try-its-complete: true
+try-its:
+  c11-try-prediction-contract:
+    concept: prediction-function-contract
+    minutes: 5
+    form: program
+    answers:
+    # the contract leaves the name of the Series open, so the name is taken off before the comparison
+    - {what: 'the Series that predict_labels returns, with its row labels', place: part, observe: predict_labels(seedling_table).rename(None), under: substituted}
+    - {what: 'the Series for the second half of the rows alone', place: part, observe: 'predict_labels(seedling_table.iloc[len(seedling_table) // 2:]).rename(None)', under: substituted}
+    discloses:
+      'expression `predict_labels(seedling_table)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # the limits themselves, all seedlings indoors, none indoors, one row, and row labels out of order
+    sets:
+    - {seedling_table: 'pd.DataFrame({"indoors": [1, 0, 0, 1, 1, 0], "height_cm": [20.0, 33.5, 11.0, 20.5, 14.0, 19.0], "leaves": [10, 8, 7, 3, 12, 15]}, index=[52, 9, 31, 4, 77, 18])'}
+    - {seedling_table: 'pd.DataFrame({"indoors": [1, 1, 1, 1, 1], "height_cm": [27.0, 20.0, 8.5, 35.5, 19.5], "leaves": [4, 13, 9, 6, 2]}, index=[90, 15, 64, 23, 38])'}
+    - {seedling_table: 'pd.DataFrame({"indoors": [0, 0, 0, 0], "height_cm": [28.5, 13.0, 40.0, 16.5], "leaves": [6, 8, 3, 14]}, index=[88, 46, 70, 11])'}
+    - {seedling_table: 'pd.DataFrame({"indoors": [0], "height_cm": [20.0], "leaves": [8]}, index=[57])'}
+    - {seedling_table: 'pd.DataFrame({"indoors": [0, 1, 0, 1, 1, 0, 1, 0, 1], "height_cm": [22.0, 20.0, 17.5, 23.5, 30.0, 9.0, 12.5, 36.0, 21.0], "leaves": [2, 9, 11, 8, 5, 8, 16, 7, 1]}, index=[301, 12, 205, 118, 44, 263, 91, 150, 29])'}
+  c11-try-hidden-test:
+    concept: hidden-test-protocol
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Six truth values, written (a, b, c, d, e, f)'}
+  c11-try-normal-form:
+    concept: normal-form-answers
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'One whole number'}
+  c11-try-api-constraints:
+    concept: api-constraint-compliance
+    minutes: 6
+    form: program
+    answers:
+    - {what: first_alarm, place: part, observe: 'first_alarm(level_table, alarm_levels)', under: substituted, container: array}
+    - {what: first_alarm with the columns and the limits in reverse order, place: part, observe: 'first_alarm(level_table[:, ::-1], alarm_levels[::-1])', under: substituted, container: array}
+    forbid:
+    - {banned: [for, while, comprehension, map, 'method:map', np.vectorize, 'method:apply', np.apply_along_axis], scope: editor}
+    discloses:
+      'expression `first_alarm(level_table, alarm_levels)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # alarms in column 0, rows without one, levels equal to the limit, and higher levels after the first alarm
+    sets:
+    - {level_table: 'np.array([[5.5, 1.0, 8.5], [2.5, 2.5, 1.5], [3.0, 4.5, 9.0]])', alarm_levels: 'np.array([5.0, 2.5, 4.0])'}
+    - {level_table: 'np.array([[1.5, 4.5, 4.5, 6.5, 2.0, 11.0], [7.0, 3.5, 0.5, 7.0, 7.5, 1.0]])', alarm_levels: 'np.array([4.5, 7.0])'}
+    - {level_table: 'np.array([[6.5], [3.5], [5.0], [9.5], [2.0]])', alarm_levels: 'np.array([4.0, 3.5, 8.5, 9.0, 2.5])'}
+    - {level_table: 'np.array([[2.0, 3.0, 1.0, 2.5]])', alarm_levels: 'np.array([2.25])'}
+    - {level_table: 'np.array([[-1.5, 0.5, -0.5, 2.5], [0.0, -2.0, 0.0, -3.5], [-4.0, -6.0, -2.5, -3.0], [8.0, 9.5, 12.0, 10.5], [1.0, 3.5, 2.0, 6.0], [4.0, 4.0, 4.0, 4.5]])', alarm_levels: 'np.array([-1.0, 0.0, -3.5, 7.5, 3.5, 5.0])'}
+  c11-try-colab-authoring:
+    concept: colab-markdown-solution-authoring
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four truth values and a whole number, written (a, b, c, d, e)'}
+  c11-try-metric-iteration:
+    concept: metric-driven-iteration
+    minutes: 5
+    form: program
+    answers:
+    - {what: the names that accepted_changes returns, place: part, observe: accepted_changes(trial_log), under: substituted}
+    - {what: the names for the same baseline with the later entries in reverse order, place: part, observe: 'accepted_changes(trial_log[:1] + trial_log[:0:-1])', under: substituted}
+    - {what: 'the result of accepted_changes, as a list', place: part, observe: accepted_changes(trial_log), under: substituted, strict: list}
+    discloses:
+      'expression `accepted_changes(trial_log)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # a baseline alone, only the carve wrong, only the metric wrong, equal scores, a gain over the baseline that is none over the current recipe
+    sets:
+    - trial_log: '[{"change": "baseline", "carve": 3, "metric": "macro-F1", "score": 0.64}]'
+    - trial_log: '[{"change": "baseline", "carve": 11, "metric": "macro-F1", "score": 0.58}, {"change": "scale the columns", "carve": 12, "metric": "macro-F1", "score": 0.69}, {"change": "k = 7", "carve": 11, "metric": "macro-F1", "score": 0.63}, {"change": "drop the zip code", "carve": 11, "metric": "macro-F1", "score": 0.61}, {"change": "k = 11", "carve": 11, "metric": "macro-F1", "score": 0.66}]'
+    - trial_log: '[{"change": "baseline", "carve": 5, "metric": "macro-F1", "score": 0.72}, {"change": "k = 3", "carve": 5, "metric": "macro-F1", "score": 0.68}, {"change": "log of price", "carve": 5, "metric": "accuracy", "score": 0.88}, {"change": "add the age", "carve": 5, "metric": "macro-F1", "score": 0.7}, {"change": "k = 13", "carve": 5, "metric": "macro-F1", "score": 0.75}, {"change": "drop the color", "carve": 5, "metric": "macro-F1", "score": 0.75}]'
+    - trial_log: '[{"change": "first recipe", "carve": 21, "metric": "F1 of class 1", "score": 0.41}, {"change": "drop two columns", "carve": 21, "metric": "F1 of class 1", "score": 0.47}, {"change": "k = 5", "carve": 21, "metric": "macro-F1", "score": 0.62}, {"change": "k = 9", "carve": 21, "metric": "F1 of class 1", "score": 0.46}, {"change": "add a sum", "carve": 20, "metric": "F1 of class 1", "score": 0.55}, {"change": "k = 15", "carve": 21, "metric": "F1 of class 1", "score": 0.475}]'
+    - trial_log: '[{"change": "baseline", "carve": 2, "metric": "macro-F1", "score": 0.8}, {"change": "k = 1", "carve": 2, "metric": "macro-F1", "score": 0.66}, {"change": "k = 21", "carve": 2, "metric": "macro-F1", "score": 0.79}, {"change": "add noise", "carve": 4, "metric": "accuracy", "score": 0.91}]'
+    - trial_log: '[{"change": "baseline", "carve": 9, "metric": "macro-F1", "score": 0.52}, {"change": "k = 17", "carve": 9, "metric": "macro-F1", "score": 0.67}, {"change": "fill the gaps", "carve": 9, "metric": "macro-F1", "score": 0.65}, {"change": "drop the date", "carve": 9, "metric": "macro-F1", "score": 0.71}, {"change": "k = 7", "carve": 8, "metric": "accuracy", "score": 0.84}, {"change": "log of area", "carve": 9, "metric": "macro-F1", "score": 0.6}]'
+  c11-try-notebook-discipline:
+    concept: notebook-discipline
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'A list of cell numbers, written [a, b, c] with as many numbers as you need'}
+  c11-try-writeup:
+    concept: writeup-quality
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Six numbers, each 1 or 0, written (a, b, c, d, e, f)'}
+  c11-try-code-snippets:
+    concept: markdown-code-snippets
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c11-try-markdown-math:
+    concept: markdown-math-formulae
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Six numbers, each 0, 1 or 2, written (a, b, c, d, e, f)'}
+  c11-try-coding-submission:
+    concept: colab-coding-submission
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Six truth values, written (a, b, c, d, e, f)'}
+  c11-try-cpu-gpu:
+    concept: cpu-and-gpu-round-boundary
+    minutes: 3
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five truth values, written (a, b, c, d, e)'}
