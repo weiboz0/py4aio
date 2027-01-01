@@ -60,7 +60,7 @@ Statements by two authors (B2-020 with B2-021; B2-022 to B2-024), strict judgmen
 | 022 multivariate Gaussian | Checkpoint 4B of B2-024; one sum | several directions of the same length and one covariance matrix: along which one the data spread least |
 | 022 autoencoder | Checkpoint 1A, p04 | sizes of both networks given, and the student decides what must be kept to rebuild the rows: from how many rows on does storing take strictly less room |
 | 022 variational-autoencoder | Checkpoint 4A, p16; the lesson's condition on the encoder | the evidence, the bounds of two encoders and their KL to the prior: each one's reconstruction term and KL to the true posterior |
-| 023 GAN | Checkpoint 1A; arithmetic | four simple generators with the same noise: which have the distribution of the first. At least one has it with another formula |
+| 023 GAN | Checkpoint 1A; arithmetic | the real rows come from the first of five simple generators: against which of the other four no discriminator can do better than guessing. At least one has the same distribution with another formula |
 | 023 DDPM | repeats Checkpoint 1A | noise draws for one chain that goes step by step to a middle step, and network calls for several new rows that are made one after the other, not in a batch |
 | 023 stable-diffusion | Checkpoint 6A, p05 | the autoencoder's shrink factor, and how often its encoder, the denoiser (one run for each step, no guidance) and its decoder run for one new picture |
 | 024 gpu-colab-l4-workflow | Checkpoints 1A, 1B, p02 | an alias of the input batch kept before the move, a rebound name, a tensor made in `forward`, a registered one: which are on the GPU |
@@ -72,7 +72,7 @@ Statements by two authors (B2-020 with B2-021; B2-022 to B2-024), strict judgmen
 **As planned:** 021 detection; 022 reparameterization; 024 pseudo-labels, inverse problem.
 
 **Rules for short answers, from aio-012's gate:**
-- **it uses only what stands above it in its window:** in B2-021 to B2-024 every section ends with "Collected answers", so the window is one section;
+- **it uses only what stands above it in its window, or is named in the box with its place:** in B2-021 to B2-024 every section ends with "Collected answers", so the window is one section;
 - a number, a truth value or a tuple, in one form, with the rounding stated;
 - no other answer under a reading that the text permits: every size, mode, default and starting state that matters is said. The private brief lists them for each box: counting from 0, order of the flattened patch, class token, half-open boxes, direction of edges and self-loops, direction of KL, storage per number, biases, mask convention, start and end tokens, "at least", no ties;
 - no column and no single sum settles it; a student who skipped the section cannot answer;
