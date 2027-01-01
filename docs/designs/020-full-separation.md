@@ -1,6 +1,6 @@
 # Design 020 — Full separation behind one website
 
-**Status:** v8, redrafted for one website; the py4kids session approves it with its eight findings folded in. 2-way design review, round 4.
+**Status:** v9, one website; design review round 5.
 **Direction, 2026-12-31:** books and code are fully separated and only base code is shared; students keep **one website**, learn.futurespark.cc. Versions 1 to 6 had a second website for the AI books; their review record stands below.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016.
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`.
@@ -26,13 +26,13 @@ py4kids  --bundles-->  \
 py4aio   --bundles-->  /
 ```
 
-**D1. Book repositories use the base as a git submodule `base/`,** pinned to a released tag. Exporter, checks, runner and site import each other by relative path and the TypeScript runs uncompiled, so they form one tree. Its address in `.gitmodules` is relative; one setup script handles clones of local checkouts and new worktrees and fails clearly when `base/` is empty.
+**D1. Book repositories use the base as a git submodule `base/`,** pinned to a commit that carries a final tag of the canonical base repository, on its main branch or on a `release/` branch (for an urgent fix from an older version). An rc is allowed only on a branch under test. Exporter, checks, runner and site import each other by relative path and the TypeScript runs uncompiled, so they form one tree. Its address in `.gitmodules` is relative; one setup script handles clones of local checkouts and new worktrees and fails clearly when `base/` is empty.
 
 **D2. Two kinds of version in py4base that never mix.** *Base versions* (`vX.Y.Z`) are code; book repositories pin them. *Website releases* (`site-YYYY-MM-DD.N`) are a commit of `books.lock`; they make no new base version. So there is no circle: code, then bundles, then the website.
 
 **D3. No forked pages.** A feature that one side uses inside shared pages or the runner stays in the base behind a flag of the book's registry entry. `judge.py` and `acsl.py` stay in the base too.
 
-**D4. `tools/aio/` becomes `aio_tools/` and goes to py4aio.** `case_program.py` moves to the base, because the runner imports it. The exporter calls an exporter named by the book's content model. A book that declares runnable code without a runner at hand is an error, not a read-only book.
+**D4. `tools/aio/` becomes `aio_tools/` and goes to py4aio.** `case_program.py` moves to `runner/py/` in the base, because the runner imports it. The exporter calls an exporter named by the book's content model. A book that declares runnable code without a runner at hand is an error, not a read-only book.
 
 **D5. Internal names keep the word `py4kids`** (storage, databases, schema and hash prefixes): they enter saved progress and revisions.
 
@@ -40,61 +40,70 @@ py4aio   --bundles-->  /
 
 ## 3. The bundle: what a book repository publishes
 
-One archive for each book, attached to a GitHub release `bundles-YYYY-MM-DD.N` of the book repository:
+One archive for each book, attached to a GitHub release `bundles-YYYY-MM-DD.N`. It holds everything of the book that the site build and its tests read:
 
 | Part | Purpose |
 |---|---|
-| `content/<book>/` | what the exporter writes today: pages, items, checks, files, cards. It has passed the leak scan; it is what the site shows anyway |
-| `registry.json` | the book's public registry fields: title, flags, packages that its code needs |
-| `ids.json` | the ledger of item keys |
-| `manifest.json` | book repository and commit, base version and commit of the exporter, schema version, content hash, SHA-256 of every file, the CI record |
+| `content/<book>/`, variant texts | what the exporter writes. It has passed the leak scan. It holds a little more than the pages show, such as checks that a page withholds; all of it is in the public repositories already |
+| `book.json` | registry fields, place in the order of books, packages that its code needs, slide limits and allowed exceptions |
+| `ids.json`, `retired.json` | item keys; keys given up on purpose and what replaces them |
+| `manifest.json` | book id, repository, commit, base version and commit of the exporter, schema version, tag of its PDF release or "none", content hash, SHA-256 of every file, the run record |
 
-- **The CI record** holds the commit, the command, start, end and result of the book repository's full run. CI runs on this machine, so the record states what was run; it does not prove it. The release script writes it from the log and refuses without a green full run on exactly that commit.
-- Bundles are made from a clean checkout of a commit on `main` with the pinned base. The same commit gives the same bytes, apart from listed clock outputs.
-- A published release is never changed; a correction is a new one.
+**The run record.** A trusted script of the book repository makes it, not a person and not a log reader. It starts from a clean checkout of a commit on `main`, notes repository, commit, base commit and command, runs the full CI, notes the result of each required stage, exports, and ties the record to the hash of what it exported. A missing stage, a skip that is not on the allowed list, or a tree that changed on the way: no release.
+CI runs on this machine, so the record states what was run and does not prove it. The export can be repeated, and is (rule 6).
+A published release is never changed. py4base keeps a copy of each archive that was ever live.
 
-**`books.lock`** in py4base names for each book the repository, release, commit and SHA-256 of the archive. A change of it is accepted only if
-1. the archive has that checksum and its files the manifest's,
-2. the commit is on the book repository's `main` (asked from GitHub, not from the archive) and the CI record is green for it,
-3. the repository is the one entitled to that book id (a list in the base),
-4. no item key of the book's current pin is lost, and no id belongs to two books. A changed check revision resets a student's result for that item: the check prints the changed revisions for each book, and the pull request says that they are meant,
-5. the schema fits (section 4), and the exporter's base version is not newer than the site code that builds the release.
+**`books.lock`** in py4base is the exact list of books on the site. For each: repository, release, commit, SHA-256 of the archive. A change is accepted only if
+1. checksum, file hashes and content hash are right, and the archive holds only the expected folder: no other book, no absolute path, no `..`, no link, no file twice;
+2. book id, repository, release, commit, base commit and run record agree everywhere they stand, and the repository is the one entitled to that book;
+3. the commit is on the book repository's `main` (asked from GitHub), and **it descends from the commit that is live now**. Anything else is a declared rollback to an archive that was live before, with its reason in the pull request;
+4. no key that was ever live is missing unless `retired.json` names it. Changed check revisions are listed for each book, and the pull request says that they are meant, because they reset a student's result for that item;
+5. the schema is one that the site reads (section 4), and the exporter's base is not newer than the site code;
+6. the release run exports the book again from the named commit and gets the same bytes, apart from the listed clock outputs.
+
+The rules, the list of entitled repositories and the scripts are read from py4base's `main`, never from the pull request.
 
 ## 4. Bundles of different exporter versions on one site
 
-- The bundle schema has its own version. The site reads every bundle of its major version: a later minor version only adds optional fields, and their absence means the older behavior.
-- Base CI keeps small bundles of each supported minor version and builds a site of them together.
-- A major version needs new bundles of all books before the site moves; base and site release notes say so.
-- The same rule holds for the runner's messages. Versions 2 to 5 stay: saved books speak them.
-- **Who checks that everything fits:** the website's own run in py4base. It builds the real site from `books.lock` and runs on it what section 5 asks for that kind of release. Nothing is deployed that did not pass there as a whole.
+- The bundle schema has its own version. Today both sides accept exactly one version; step 1 makes the site read every bundle of its major version. A later minor version only adds optional fields; a missing one means the older behavior, written down for each field.
+- Base CI keeps a bundle of each supported minor version, builds them together, and grades known right and wrong answers on them: old checks must give old results.
+- A new major version: the site reads the old and the new one until every book has been live with the new one for a release, so that a rollback stays possible.
+- Runner messages 2 to 5 stay: saved books speak them.
 
 ## 5. Tests
 
-| | py4base, for a base version | book repository | py4base, for a website release |
+| | py4base, for a base version | book repository | **every website release** |
 |---|---|---|---|
-| Python | mechanism tests on demo books | content tests of its books; `aio_tools` | checks of `books.lock` |
-| Books | demo book as sources, demo bundles | notebooks, judge, cases, variants, mutation verifiers, overlap scan, browser runs | none |
-| Site | demo site: unit, browser, offline, hook builds | **preview site of its own books,** built from `base/`: contract suite and its own browser tests (solvers, ACSL, AI specs) | real site: contract suite, build audit, offline, and a short journey for each book (a page, a run, a check) |
+| Python | mechanism tests on demo books | content tests of its books; `aio_tools` | the rules of section 3 |
+| Books | demo book as sources, demo bundles | notebooks, judge, cases, variants, mutation verifiers, overlap scan, browser runs | the export repeated |
+| Site | demo site: unit, browser, offline, hook builds | a local preview site of its own books: contract suite, its own browser tests | **the real site from the locked archives: contract suite, offline, build audit, and all browser tests of all books** (solvers, ACSL, AI specs), with the test code of each book's locked commit |
 
-- **Two kinds of website release.** One that only changes `books.lock` runs the column above: the new bundle's own tests ran in its repository. One that also changes code under `site/`, `runner/` or `deploy/` since the last release needs more, because the book repositories tested with an older base: **both book repositories' preview suites pass on exactly that base commit** (a branch that moves the pin; it need not merge). Their CI records go into the release. Without them the release is refused.
-- The preview runs on local ports that differ between the repositories. It is never deployed.
-- **Contract suite:** the browser tests that hold for every site read the list of books from the project.
-- **No test is lost:** tests run and skipped are compared before and after, parametrised cases included, for each invocation. A new skip is a failure. The numbers of runnable blocks, scored items, Try-its and cases are compared with the content before.
+- **One kind of website release.** What goes live is what was tested: the same code, the same archives, every book's own tests. No list of harmless changes is needed, and a change of site code cannot pass without the books' tests. That is what one repository runs today.
+- Approval holds for exactly one py4base commit, one `books.lock` and the hashes of both production builds. Website releases go one at a time; if `main` moves, the run is repeated.
+- Tests that need books of both repositories (the update of a saved Python book and a saved AI book in two tabs) belong to the website's run. Each mixed test gets its place by name in step 2.
+- **No test is lost:** run and skipped are compared before and after, parametrised cases included, for each invocation. The numbers of runnable blocks, scored items, Try-its and cases are compared too. The test that no hidden solution's digest ships moves to py4aio's release.
 - Three suites build old clients from old commits with `git archive`; those sources become fixtures with checksums, not newer commits.
 
-**Silent failures to prevent first** (details in the map and the record below): change scope and cache keys know `base` and every relocated input; paths taken from a package's own place are decided one by one; `base/` is clean and at its pin; **the merge guard**: a thin trusted script stays in each book repository, holds the base's address, reads the pin from `origin/main` and runs that guard, without a fallback to the branch's own; guard rules in project data are read from main and united with the branch's, so a pull request can add a rule and never drop one. py4aio, which has no trusted guard today, gets it by a PR of its own; py4kids' guard first learns to read the retired list at two places. Adoption, a pin move and the way back are tried on throwaway clones.
+**Silent failures to prevent first**
+- Change scope and cache keys know `base`, `.gitmodules`, the registry, timings, `aio_tools/` and its records. Test: with a good cache in place, change each input alone, committed, uncommitted and untracked; the right stages run and the cached result is refused.
+- Paths taken from a package's own place are decided one by one: the base, or the book repository.
+- `base/` is clean and at its pin, checked with `git status` before the scope is decided.
+- **The merge guard:** a thin trusted script in each repository, py4base included, holds the base's address, reads the pin from `origin/main` and runs that guard. No fallback to the branch's own. Guard rules in project data are read from main and united with the branch's: a pull request can add one, never drop one.
+- **Its start.** py4aio has no trusted guard: a PR of its own brings the trusted mode, `retired_roots.py`, an empty list and a "main has no base yet" state that ends with the first pin. py4kids' guard first learns to read the retired list at two places; a later PR moves the list. Adoption, a pin move and the way back are tried through the real script on throwaway clones.
 
 ## 6. Website releases
 
-- **Who:** the session that maintains the base makes website releases and deploys. A book session asks for one by a pull request that changes its lines of `books.lock`.
-- **Route:** PR on `books.lock`; the website's run (section 5); merge; production build; deploy runner, then site; live checks; tag `site-…`. The release records the base commit and `books.lock`. The deploy script refuses unless project name, origins, books and both release ids agree. It gets the place of the credentials from the environment: py4base is public and holds no secret and no path of this machine.
-- **One place deploys.** py4kids' deploy script is switched off in step 7, not only deleted in step 9, so that an old checkout cannot put an old site over the new one.
-- **A book goes back alone:** its line returns to the release before, and the route is the same. Rule 4 of section 3 needs a stated exception then, because keys added since are missing again: progress on them is kept in the browser and shows again later.
-- **Everything goes back at once:** the last two builds are kept and can be deployed again without a build.
-- **A release must not touch books that did not change.** Today one search index serves all books and is part of each book's list of offline files. So any change in any book makes readers load every saved book again; and because the index is written in another order on every run, even no change does.
-  Each book gets its own index, written in a fixed order; the search page merges them, offline those of the saved books. Shared page code stays shared: when it changes, all books update, as today.
-  This is a plan of its own within step 1, with the test "another book changed: nothing to download for this one".
-- A base code change reaches the site with the next website release, after the suites above; a book repository moves its `base/` pin when it needs the new exporter or checks.
+- **Who:** the session that maintains the base. A book session asks by a pull request on its lines of `books.lock`.
+- **Route:** PR; merge; the release run on the merged commit; production build; runner, then site; live checks; tag `site-…`. Live checks request every address that a browser must load for offline use and expect a direct 200.
+- **What is live is recorded apart from `main`:** a file of the release tag names commit, `books.lock`, both build hashes. "Descends from the live commit" and "was live before" refer to it.
+- **One book goes back:** a declared rollback of its line, by the same route. Keys added since are missing again; progress on them stays in the browser and shows again later. Revisions that change back are listed.
+- **Everything goes back:** the last three pairs of builds, runner and site together, are kept and can be deployed at once. Afterwards `main` is brought to the state that is live before any other release.
+- **A half-finished deploy:** the runner goes first and serves the old site's messages too. If the site fails, it is tried again, else the old runner is put back; live checks tell which pair is up.
+- **Only py4base deploys.** Turning off a script on `main` does not stop an old checkout. In step 7 the credential is replaced; the new one lies where only the release script reads it, named by the environment. Builds of pull requests never see it. The script refuses unless the checkout is py4base's `main`, clean, with a passed run for exactly that commit, and unless project name, origins, books and both release ids agree with a list on `main`. It also accepts a kept pair of builds. An old checkout's attempt is tried and must fail.
+- **A release must not touch saved books that did not change.** Today one search index serves all books and is part of each book's offline list, and its order changes on every run. So any release makes readers load every saved book again.
+  Each book gets its own index, in a fixed order. The search page merges them around a small index that belongs to no book and comes with the shared pages, because the search engine starts from its first index. Offline it takes the indexes of the saved books in the version that is saved.
+  Tested: one book saved, each in turn; two saved in different versions; one index missing; an interrupted update; a rollback. Measured: no file of an unchanged book is fetched again; the shared pages are, as at every release. A plan of its own in step 1; a changed order of results is an intended difference.
+- **PDF links** keep their own tag for each book. A book that has them today must have them in its bundle; the links are compared.
 
 ## 7. Steps
 
@@ -102,22 +111,22 @@ Students see one unchanged website throughout.
 
 | # | Where | Step | Verification | Way back |
 |---|---|---|---|---|
-| 0 | py4kids | Comparison in two stages: bundles; then two sites built from the same bundle folder | old code twice: only listed noise; the script finds changes put in on purpose | nothing changed |
-| 1 | both | Prepare the shared code in small PRs: guard first, `aio_tools`, separate roots for code and books, scope and caches, a build from a folder of bundles; the search index for each book (own plan) | bundles and site as before for six books, intended differences written down first; `--all-books` | revert a PR |
+| 0 | py4kids | Comparison in two stages: bundles; then two sites built from the same content folder. Until step 1 the search index is compared by its entries, later by its bytes | old code twice: only listed noise; the script finds changes put in on purpose; file count against the host's limit | nothing changed |
+| 1 | both | Prepare the shared code in small PRs: guard first; `aio_tools` in both repositories, and in the same PR the mirror check narrows to the two book folders; roots for code and books; scope and caches; the site builds from archives and reads a whole major version; the index for each book | bundles, ids, progress maps, check files, runner and site as before for six books, intended differences written down first; `--all-books` | revert a PR |
 | 2 | py4kids | Demo books, contract suite, old sources as fixtures, tests sorted | mechanism tests pass in a clone without book folders and old history; no test lost | revert a PR |
 | 3 | new | **Freeze** of shared code. py4base is created **private**; all versions, messages and fixtures scanned for secrets, student data, past-paper text and hidden sets; base CI; then public, tag 1.0.0-rc1 | the scans' record | delete it while it is private |
 | 4 | py4kids, branch | Take `base/`, delete the copies; the AI books are still in | bundles of six books and the site as before | drop the branch |
-| 5 | py4aio, branch | Take the same commit, delete the copies; bundles; preview site | its bundles equal py4kids' on the content both have; inventories; browser runs; CI time measured | drop the branch |
-| 6 | all | Tag 1.0.0, merge 4 and 5, end of the freeze; first published bundles of all six books, the AI ones with the content that py4kids has | CI records of both name the commit | revert the two PRs |
-| 7 | py4base | `books.lock`, website run, **first deploy from py4base** | both sites built from the same content folder are equal, apart from release fields; update of a book saved before; live checks | deploy py4kids' last build |
-| 8 | py4base | First AI release with new content, by one change of `books.lock` | the website's run; nothing to download for a saved book that did not change | that book's line goes back |
-| 9 | py4kids | After two quiet weeks: delete `aio-*`, `aio_tools`, the mirror check and its deploy; retire both names | CI; guard; its four bundles are unchanged | none: retirement is permanent by design, so it waits |
+| 5 | py4aio, branch | Take the same commit, delete the copies; bundles; preview site | on a throwaway branch with the books, ids, records and flags that py4kids has: bundles equal py4kids'. Then its current content by its own full CI | drop the branch |
+| 6 | all | Tag 1.0.0 on the commit that both passed, merge 4 and 5, end of the freeze. **py4kids publishes the bundles of all six books** | the rules of section 3 | revert the two PRs |
+| 7 | py4base | `books.lock`, release run, credential replaced, **first deploy from py4base** | its site equals the one that py4kids builds from the same content folder, apart from release fields; update of a book saved before; live checks; an old checkout cannot deploy | deploy py4kids' kept build with py4base's script, tried beforehand |
+| 8 | py4base | The right to `aio-ml` and `aio-dl` moves to py4aio, in the same PR as its first bundles with new content | the release run; rule 4 across the two repositories; no file of the four other books is fetched again | the AI lines go back to py4kids' bundles |
+| 9 | py4kids | After two quiet weeks: delete `aio-*`, `aio_tools` and the mirror check; retire both names | CI; guard; its four bundles are unchanged | none: retirement is permanent by design, so it waits |
 
 **Time limit:** if 4 and 5 have not both passed two weeks after the freeze begins, the freeze ends, work goes on in py4kids, the base is brought up to date before a second attempt, and the owner hears why. An urgent fix of the live site during the freeze is made in py4kids as the smallest patch and in the base as a new rc.
 
-**The AI copy in py4kids** takes no new content. Wrong answers that could mark a student wrong are corrected in both until step 7. aio-011 and later reach students with step 8. py4aio's AI tools and py4kids' shared code are the ones that count; step 1's changes to the AI tools are made in both in the same week.
+**The AI copy in py4kids** takes no new content. Wrong answers that could mark a student wrong are corrected in both repositories until step 8. aio-011 and later merge in py4aio at any time and reach students with step 8. py4aio's AI tools and py4kids' shared code are the ones that count.
 
-**Who:** the py4kids session: 0, sorting its tests in 2, 4, 9. The py4aio session: 1, the rest of 2, 3, 5, 6, 7, 8. Each reviews the other's pull requests to shared code.
+**Who:** the py4kids session: 0, sorting its tests in 2, 4, its bundles in 6, 9. The py4aio session: 1, the rest of 2, 3, 5, 6, 7, 8. Each reviews the other's pull requests to shared code.
 
 ## 8. For the owner
 
@@ -125,7 +134,7 @@ Students see one unchanged website throughout.
 |---|---|---|
 | 1 | One website, built and deployed from the shared repository | yes |
 | 2 | That repository: `py4base`, public | yes, private until the scans are clean |
-| 3 | Gate for a PR that only takes a small fix of the base (Z), or only moves a line of `books.lock` to a release whose content passed its own gates | full CI and one reviewer; two for everything else |
+| 3 | Gate for a PR that only takes a small fix of the base (Z), or only moves a line of `books.lock` forward to a release whose content passed its own gates | full CI and one reviewer; two for everything else |
 | 4 | Deploys from py4base (you gave py4kids such a standing yes) | each website release that passed is deployed without asking; the first one (step 7) waits for the owner |
 | 5 | Governance files | D-007's mirroring rule is replaced in py4aio when step 6 merges; py4kids' `AGENTS.md` follows in steps 4 and 9 |
 
@@ -133,8 +142,7 @@ Students see one unchanged website throughout.
 
 - **One release for all books:** a fault in shared code reaches every book. The website's run on the real site is the guard, and the builds kept for going back.
 - **A shared feature is up to three PRs** (base, exporter pin, bundles). Most fixes of pages and runner need one, because site and base live together.
-- **A change of site code is the expensive case:** both preview suites before the release. That is what runs today in one repository.
-- **The website's run is long:** the real site with six books. Measured in step 7.
+- **Every website release costs a full run** on the real site with six books, as every site change does today. Small content releases are collected, not made one by one.
 - **Bundles are public downloads.** They hold what the site shows, including what its pages need to check answers, as today.
 
 ## Design Review
@@ -165,3 +173,8 @@ The owner preferred one website. What the reviews of v3 to v5 found on the guard
 
 ### The py4kids session on v7: APPROVE with eight findings, all `[FIXED]` in v8
 Must fix: code changes need both books' suites on that commit; a search index for each book. Should fix: changed revisions shown; base commit recorded and newer exporters refused; the comparison from one content folder; no path or secret in py4base; one place deploys; questions 3 and 4 asked separately.
+
+### Round 4 (3eeb9a9, v8, the first review of one website)
+- **[codex] gpt-6.3-astra: REJECT.** Six must-fix and six should-fix findings, all `[FIXED]` in v9.
+- **[opus] Opus 5.6: REJECT.** Two must-fix, ten should-fix and five small findings, all `[FIXED]` in v9.
+- Found by both: step 6 could not publish what step 7 needs; changes that passed as harmless; older bundles; records that name other work; old checkouts that can still deploy; one exact schema version. Instead of two kinds of release there is one: everything is tested on exactly what goes live.
