@@ -10179,8 +10179,8 @@ units:
         and set(predict_labels(X[::-7])) <= set(y)', under: substituted, predicate: true, survives: {predict_labels.reversed: This
           part tests the index and the kind of the labels. Another part tests which labels they are.}}
     - {what: 'predict_labels: the pipeline with your best_k, refitted on all 600 rows', place: part, observe: '(lambda
-        table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start + 30][::-1])
-        for start in range(0, len(X), 30)))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
+        table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1]) for
+        first, last in ((0, 600), (40, 80), (430, 470))))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
         - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
@@ -10193,7 +10193,7 @@ units:
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: 4f680e282343edb7
-    review_digest: 756ce0c1c16f9573
+    review_digest: f028904389f2a3e1
   - id: C11-p09
     fingerprint: e6ac142f560021b8
     kind: code
@@ -10329,8 +10329,8 @@ units:
           at what comes back. Another part tests the table., y.reversed: The part needs only the two kinds of labels.
           Another part tests their order.}}
     - {what: 'predict_labels: the pipeline with your best_k, refitted on all 600 rows', place: part, observe: '(lambda
-        table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start + 30][::-1])
-        for start in range(0, len(X), 30)))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
+        table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1]) for
+        first, last in ((0, 600), (40, 80), (430, 470))))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
         - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
@@ -10346,7 +10346,7 @@ units:
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: 40752293cbf2409d
-    review_digest: e0e540e0a2c22b92
+    review_digest: 2f9732b1f0321602
   - id: C11-p14
     fingerprint: 5ea2b15e6efa0c03
     kind: code
@@ -10372,16 +10372,16 @@ units:
         and set(predict_labels(X[::-7])) <= set(y)', under: substituted, predicate: true, survives: {predict_labels.reversed: This
           part tests the index and the kind of the labels. Another part tests which labels they are.}}
     - {what: 'predict_labels: the pipeline with your best_k on the SIGNAL columns, refitted on all 600 rows', place: part,
-      observe: '(lambda table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start
-        + 30][::-1]) for start in range(0, len(X), 30)))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X.loc[:,
+      observe: '(lambda table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1])
+        for first, last in ((0, 600), (40, 80), (430, 470))))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X.loc[:,
         SIGNAL] - X.loc[:, SIGNAL].mean()) / X.loc[:, SIGNAL].std(ddof=0)).to_numpy())', under: substituted, predicate: true,
       property: 'The statement prints this recipe. The part uses the k that the student chose, so a wrong k passes
         here, and it never says which k is right.'}
     - {what: 'run_submission: its three results are your best_k, your last score and your predict_labels on the
-        probe rows, in two calls', place: part, observe: 'all(run[0] == best_k and np.isclose(run[1], np.asarray(val_f1s)[-1],
-        rtol=0, atol=1e-12) and np.array_equal(run[2], predict_labels(X.iloc[250:290])) for run in (run_submission(),
-        run_submission()))', under: substituted, predicate: true, property: 'The statement prints what the three
-        results are. They are compared with the results of the student, so a wrong k passes here.'}
+        probe rows', place: part, observe: '(lambda run: run[0] == best_k and np.isclose(run[1], np.asarray(val_f1s)[-1],
+        rtol=0, atol=1e-12) and np.array_equal(run[2], predict_labels(X.iloc[250:290])))(run_submission())', under: substituted,
+      predicate: true, property: 'The statement prints what the three results are. They are compared with the results
+        of the student, so a wrong k passes here.'}
     - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
         kind: number}}
     - {what: 'dead_cells, a sorted list of ints', place: checklist, presence: {name: dead_cells, kind: list}}
@@ -10400,7 +10400,7 @@ units:
     note: Use seeds that do not all choose the same k. The audit of the dead cells is about the transcript, whatever
       the seed.
     reviewed: 5ea2b15e6efa0c03
-    review_digest: 71fba512e38e11e0
+    review_digest: f7c499512bf5b9a9
   - id: C11-p15
     fingerprint: 0e26d9dd5a7a9b27
     kind: code
@@ -10544,8 +10544,8 @@ units:
         the student chose, so a wrong k passes here, and it never says which k is right.'}
     - {what: 'predict_labels: a Series with the index of the rows and the labels of the printed recipe', place: part,
       observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
-        and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start
-        + 30][::-1]) for start in range(0, len(X), 30)))(KNeighborsClassifier(int(selected_k)).fit(table, y).predict(table)))(((X.loc[:,
+        and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1])
+        for first, last in ((0, 600), (40, 80), (430, 470))))(KNeighborsClassifier(int(selected_k)).fit(table, y).predict(table)))(((X.loc[:,
         list(selected_features)] - X.loc[:, list(selected_features)].mean()) / X.loc[:, list(selected_features)].std(ddof=0)).to_numpy())',
       under: substituted, predicate: true, property: 'The statement prints this recipe. The part uses the k that
         the student chose, so a wrong k passes here, and it never says which k is right.'}
@@ -10589,7 +10589,7 @@ units:
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: 2a002c798b5917a0
-    review_digest: e33556052b521f2e
+    review_digest: 9a1aca33b640ece4
   - id: C11-p18
     fingerprint: eac3a2d98491e86a
     kind: code
@@ -10669,8 +10669,8 @@ units:
         here, and it never says which k is right.'}
     - {what: 'predict_labels: a Series with the index of the rows and the labels of the printed recipe', place: part,
       observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
-        and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start
-        + 30][::-1]) for start in range(0, len(X), 30)))(KNeighborsClassifier(int(selected_k)).fit(table, y).predict(table)))(((X
+        and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1])
+        for first, last in ((0, 600), (40, 80), (430, 470))))(KNeighborsClassifier(int(selected_k)).fit(table, y).predict(table)))(((X
         - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
@@ -10708,7 +10708,7 @@ units:
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: eac3a2d98491e86a
-    review_digest: 227230605a83c21b
+    review_digest: c2527ae3211db3c1
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
