@@ -8158,12 +8158,15 @@ units:
     derived: [loss_p06]
     functions: [stable_cross_entropy]
     form: expression
+    note: The sets mix moderate logits with logits of magnitude 10,000 and more. The labels of a wrong rank hold
+      as many valid labels as there are rows.
     sets: 4
-    note: The sets mix moderate logits with logits of magnitude 10,000 and more.
     answers:
     - {what: 'stable_cross_entropy, a plain Python float', place: part, observe: 'stable_cross_entropy(logits, labels)',
       under: substituted, scalar: true, strict: float}
-    - {what: ValueError for a wrong rank, place: part, observe: 'stable_cross_entropy(logits_wrong_rank, labels)',
+    - {what: ValueError for logits of a wrong rank, place: part, observe: 'stable_cross_entropy(logits_wrong_rank,
+        labels)', under: substituted, raises: ValueError}
+    - {what: ValueError for labels of a wrong rank, place: part, observe: 'stable_cross_entropy(logits, labels_wrong_rank)',
       under: substituted, raises: ValueError}
     - {what: ValueError for batch lengths that differ, place: part, observe: 'stable_cross_entropy(logits, labels_wrong_length)',
       under: substituted, raises: ValueError}
@@ -8175,7 +8178,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.clip], scope: editor}
     reviewed: 19e7e0b5c4ff3706
-    review_digest: aa6d415a726cf790
+    review_digest: 5b540b5720c73c11
   - id: C8-p07
     fingerprint: fb18c05f2cea398b
     kind: code
@@ -8316,11 +8319,14 @@ units:
     derived: [result_p15]
     functions: [train_numpy_mlp]
     form: expression
-    note: The argument sets use other seeds and learning rates and few epochs. One set has a single epoch, which
-      grades the first gradients through the updated parameters.
+    note: 'The argument sets use other seeds and learning rates and few epochs, but at least two, because the history
+      of a single epoch is one number. The arrays after one epoch are a part of their own: they grade the first
+      gradients. The statement asks for the convergence of the default run only.'
     sets: 3
     answers:
     - {what: params (all four arrays), place: part, observe: '[train_numpy_mlp(seed, epochs, learning_rate)["params"][name]
+        for name in "W1,b1,W2,b2".split(",")]', under: substituted, strict: float64}
+    - {what: params after a single epoch (all four arrays), place: part, observe: '[train_numpy_mlp(seed, 1, learning_rate)["params"][name]
         for name in "W1,b1,W2,b2".split(",")]', under: substituted, strict: float64}
     - {what: losses, place: part, observe: 'train_numpy_mlp(seed, epochs, learning_rate)["losses"]', under: substituted,
       strict: float64}
@@ -8339,7 +8345,7 @@ units:
     forbid:
     - {banned: [torch, jax, tensorflow, autograd, sklearn], scope: editor}
     reviewed: c3dda1d8ddf13b02
-    review_digest: 68b8d7971454d250
+    review_digest: 938c240fe86ea3ac
   - id: C8-p16
     fingerprint: 4b1b63be7882c0e9
     kind: package-bound
@@ -9516,15 +9522,17 @@ units:
     vary: [SEED]
     sets: 2
     answers:
-    - {what: act_frac on another stack, place: part, observe: act_frac(noise), under: substituted, scalar: true}
-    - {what: rough on another stack, place: part, observe: rough(noise), under: substituted, scalar: true}
+    - {what: act_frac on a stack of another shape, place: part, observe: 'act_frac(np.random.default_rng(SEED).normal(size=(4,
+        27, 17)))', under: substituted, scalar: true}
+    - {what: rough on a stack of another shape, place: part, observe: 'rough(np.random.default_rng(SEED).normal(size=(4,
+        27, 17)))', under: substituted, scalar: true}
     - {what: af_A, place: part, observe: af_A, under: substituted, scalar: true, strict: float}
     - {what: af_B, place: part, observe: af_B, under: substituted, scalar: true, strict: float}
     - {what: rough_A, place: part, observe: rough_A, under: substituted, scalar: true, strict: float}
     - {what: rough_B, place: part, observe: rough_B, under: substituted, scalar: true, strict: float}
-    - {what: label_A, place: checklist}
-    - {what: label_B, place: checklist}
-    - {what: 'deeper_shape, a tuple', place: checklist}
+    - {what: label_A, place: checklist, presence: {name: label_A, kind: text}}
+    - {what: label_B, place: checklist, presence: {name: label_B, kind: text}}
+    - {what: 'deeper_shape, a tuple', place: checklist, presence: {name: deeper_shape, kind: tuple}}
     - {what: '(e) how both statistics connect to the hierarchy: receptive-field growth and sparse semantic selectivity',
       place: checklist}
     - {what: (e) how the shape choice connects to grids that shrink while channels grow, place: checklist}
@@ -9533,7 +9541,7 @@ units:
     - {banned: [torch, scipy], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [act_frac, rough]}}
     reviewed: 07088e6613fa2a92
-    review_digest: 3f88a57d9b42002a
+    review_digest: af882f6f39be2b76
   - id: C10-p19
     fingerprint: e272746e20f33ba8
     kind: package-bound
@@ -9606,7 +9614,8 @@ units:
     inputs: {SEED: given, m_early: given, m_late: given}
     names: [order, rf_dir, grid_dir, channels_dir, af_early, af_late, sparser, deep_shape]
     form: program
-    note: Substituted maps keep fewer nonzero entries in m_late than in m_early.
+    note: The statement asks for code that uses the names, so a case may replace the maps, also by maps of other
+      shapes. The word answers are scored for the printed maps only.
     vary: [m_early, m_late]
     sets: 5
     answers:
@@ -9621,7 +9630,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
     reviewed: 0c2774d980174e2e
-    review_digest: c65497ec4825aa12
+    review_digest: 03df72237d85b44c
   - id: C10-p23
     fingerprint: 09854f140aa868da
     kind: mc
