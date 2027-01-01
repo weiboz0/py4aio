@@ -1,7 +1,7 @@
 # Plan aio-016 — Errata batch 3: wrong numbers, blind checks, answers given away
 
-**Status:** draft v1 (2027-01-01), for the plan gate.
-**Repository:** py4aio. Phase F mirrors phase A to py4kids (D-007; design 020 lets corrections of wrong answers, and no other content, go there until the site is built from py4base).
+**Status:** v2 (2027-01-01), after round 1 of the plan gate.
+**Repository:** py4aio only. Nothing goes to py4kids: design 020 lets only wrong answers that could mark a student wrong go there, and these repairs are of wrong teaching and of checks. They reach students with the first release from the new setup.
 **Diagnosis, 2-way (AGENTS.md, Errata):** [codex] gpt-6.3-astra on all items, with its own computations; Claude inline, the numbers of phase A by another method (proximal gradient against its coordinate descent). Both agree on every number below.
 **Autopilot** per AGENTS.md.
 
@@ -15,65 +15,80 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 
 | Place | Wrong | Repair |
 |---|---|---|
-| C2 p10 | both tables are called models trained on the seeded data; except for the zero row of L1, no row is | both tables computed on the same seed, bias 1, two decimals; asserts and explanation follow. The text says that the weights are rounded |
-| C2 p14 | only the first row is a fit. The true path of this seed has its best test error at strength 0, so question (d) asks for something that is not there | seed 20260830: the interior minimum, its strength and its support are as the question says. New weights, biases and errors |
-| C2 lesson 03, Section 6, Checkpoint 6 | the tables of p10 on another dataset | its own tables on its own seed; plot, text and checkpoint follow. They no longer equal p10's |
+| C2 p10 | both tables are called models trained on the seeded data; except for the zero row of L1, no row is | both tables computed on the same seed, bias 1, two decimals; asserts follow. The text says that the weights are rounded. The solution no longer says that L2 "shrinks every coordinate": one weight grows |
+| C2 p14 | only the first row is a fit. The true path of this seed has its best held-out error at strength 0, so question (d) asks for something that is not there | seed 20260830: the interior minimum, its strength and its support are as the question says. New weights, biases and errors. The solution says that L1 found exactly the true features in this sample and often keeps extra ones (in about 13% of 300 seeds both hold) |
+| C2 p16 | the two training losses are impossible for two models of the same training data | model B's total becomes 8.9, which is possible; the held-out errors do not change |
+| C2 lesson 03, Section 6, Checkpoint 6 | the tables of p10 on another dataset | its own tables on its own seed. The text follows the true numbers: L1 is best at 0.1, L2 at 0; one L2 weight changes its sign; a strong L1 also drops a true feature |
+| C2 lesson 03, Section 8, Pitfall 1 | the plain candidate is called "a strong run at 1"; it is the "modest guess" of Section 1 | it is called a guess |
+| C2 p14, lesson 03 | the strength is chosen on the "test" rows, against C1 and C4 | the rows are validation rows; one sentence on the separate final test |
+| C2 lesson 01; C3 p15 (c) with solution, lesson 01, review | the mean makes losses comparable, without limits | it removes the factor of the number of rows; units and data still matter |
 | F3 lesson 02, Checkpoint 8, answer 2 | the two ratios in brackets are upside down | 1/2 and 40 |
 | C3 p17 (c) and solution | "requires" a strict condition; at the boundary small errors still shrink, slowly | the condition that the linearization guarantees. (b) asks about these four starts: a start of 2.5 reaches the other minimum |
-| C3 p15 (c), lesson 01, review | the mean makes losses comparable, without limits | the mean removes the factor of the number of rows; units and data still matter |
 | C12 p12 | `predict` "returns an average of probabilities" | it returns the class with the highest averaged probability |
 
-**So that it stays right:** a test fits every supplied path of C2 (statement, lesson, the sets in `cases.yaml`) from the printed seed and compares it with the printed table. Its twin: the old table of p10 fails.
+**So that it stays right:** a test for every table or weight vector that C2 calls fitted, in statements, solutions, the lesson and the sets in `cases.yaml`. It fits from the printed seed by the rule of its place (bias fixed at 1 in p10 and Section 6; fitted without penalty in p14), wants each entry within half a unit of the last printed digit, and wants a printed zero to be a zero of the fit. From the rounded tables it computes errors, zero counts, the chosen row and its support again and compares them with the solution's asserts. p15 and p16 print no data and are named exceptions; p16's losses are tested for being possible. Twin: p10's old table fails. The planted mistakes that hold old tables and biases are renewed.
 
 ## Phase B — checks that accept wrong work
 
-1. **Ignored arguments:** F2 p06, p10, p16; F4 p05; F5 p06; F6 p22. Each function is also called with changed values for every argument. Shapes stay as the statements fix them.
+1. **Ignored arguments:** F2 p06, p10, p16; F4 p05; F6 p22: each function is also called with changed values for every argument. F4 p05 promises any number of rows, so another number is tried; the others keep the shapes of their statements. F5 p06 varies its arguments already, yet a function that always draws 200,000 samples passes: with one spin the result must be one of the payouts.
 2. **Sizes:** F2 p02 and F5 p21 promise any length: another length is tried. F6 p12 and p14: the statement says first which shapes the function takes. Not errors, unchanged: F1 p13, F2 p17, F3 p17, the vectors Try-it of F2 (their statements fix the shape).
 3. **F6 p21:** slightly turned singular vectors pass. The check computes orthogonality, reconstruction and the reported gaps itself, at the statement's tolerances.
-4. **Given data that a program can change:** the rows that compare a result with a given name (F1 p13; F2 p04 p11 p13 p21; F3 p09 p10 p14 p17 p18; F4 p09; C4 p05 p16 p18 p21; F6 p07 p08 p09 p10 p14 p17 p21). Where a planted wrong program passes as a whole, the row compares with data of its own. Where none can be made, the row stays and the report says so. In-place work that a statement allows stays allowed.
+4. **Given data that a program can change:** the rows that compare a result with a given name (F1 p13; F2 p04 p11 p13 p21; F3 p09 p10 p14 p17 p18; F4 p09; C4 p05 p16 p18 p21; F6 p07 p08 p09 p10 p14 p17 p21). For each given name three changes in place are tried: all zeros, a copy of the student's own result, and the value that makes the comparison trivial. A row is repaired if a wrong program passes as a whole, **or if a right program is refused** because it used a given array again after its results were saved (C4 p16). Otherwise it stays; the report has the outcome for each row.
 
-**Each repair:** a planted mistake that passes the old check and fails the new one; the worked and the independent solution pass both.
+**Each repair:** a planted mistake that passes the old check and fails the new one; the worked and the independent solution pass both. For a refused right program, that program is the test.
 
-## Phase C — answers given away, and use before teaching
+## Phase C — answers given away by statements, and use before teaching
 
-- F4 p16 (c) compares with covariance, which F5 teaches: another comparison that F4 has taught.
-- C3 p10 (the critical rate stands in the starter), p13 ("the blow-up"), p14 (d) (the reason in brackets): removed from the statements. p10 gets another rate and its final iterate.
-- F3 lesson 02 and an F6 lesson print values of F3 p11 and F4 p14: another point, another seed in the lessons.
-- Lessons that write out the function a Set B or C item asks for (F2 03 with p06, p16; C2 03 with p07, p10; C3 02 with p08, p09; C3 01 with p15): the lesson works a neighboring example and still teaches the idea. Set A overlaps (C2 p05; C3 p05, p06) stay: Set A repeats the lesson.
+- F4 p16 (c) compares with covariance, which F5 teaches: it compares the absolute cosine with the absolute dot product instead, which F4 has taught.
+- C3 p10: the critical rate stands in the starter and at the same place of all ten grids. It leaves the printed grid and the other nine; 0.335 takes its place, and its final iterate is new. The student runs the boundary on its own, at the rate derived in (c). Starter comment, audit note and both independent solutions, which read that place, change together.
+- C3 p13 and the unit's overview ("the blow-up"), p14 (d) (the reason in brackets): removed.
 - Conditions in `cases.yaml` that tell something of the printed answer: F4 p14 p16 and F6 p22 go; weak bounds (F2 p06 p10 p11, F4 p10, F5 p21, C4 p09 p14) go where the sets keep their strength without them.
-- F5 p20 and p21: the check cells use other example values.
+- F5 p21: the check cells use other example values. F5 p20: the two products that hold the answers move to the solution; form and range checks stay.
+
+**Lessons that write out a function which an item asks for, or print its values, have their own plan, aio-017** (F2 03, C2 01 and 03, C3 01 and 02, F3 02, an F6 lesson; with the same finding for C11 and C12). There the worked example carries whole sessions: each replaced cell, the new example and the place that still teaches each assessed skill must be named. C2 03, Section 6 stops sharing p10's table here already.
 
 ## Phase D — promises kept in the browser, and wording
 
 - **`int64`:** F1's array Try-it, C12 p19, p21, p27, p29 (and the remaining names of p20 and p28) say how to convert. NumPy's default integer has 32 bits in the browser.
 - **C11 p05 p06 p08 p09 p10 p13 p14 p17 p18** allow matplotlib, which the site does not load for them and no solution needs: out of the allowed list.
-- C12 p21: no arguments that scikit-learn 1.10 and 1.11 remove; its contract test follows. C12 p28: `candidates` is a tuple. C11 p18: what makes a cell `split`. C11 lesson 04, Section 4: the source of a display formula shown, and the code span short. Empty or broken table headers in lessons of C2 and F6, after a look at the rendered page.
+- C12 p21: no arguments that scikit-learn 1.10 and 1.11 remove; its contract test and its independent solutions follow, the latter with 64-bit split indices. C12 p28: `candidates` is a tuple. C11 p18: what makes a cell `split`. C11 lesson 04, Section 4: the source of a display formula shown, and the code span short. Empty or broken table headers in lessons of C2 and F6, after a look at the rendered page.
 
 ## Phase E — verification (named)
 
 1. Worked solutions by an author who has not seen the statements' outlines; an independent solver for each item whose statement or data changed.
-2. `cases-check --every-unit` for both books, the planted mistakes, the new fit test; every changed row reviewed and accepted.
-3. Changed items and blocks in the browser's Python, in a py4kids worktree.
-4. Generators for both books; editions and `publish_audit` of both books by hand; then `scripts/ci-local.sh --all-books`.
-5. Content gate: both reviewers solve blind what changed in A and C.
-6. An `ERRATA.md` entry in each unit with a wrong number, statement or refused right answer, without an answer of Set B or C.
+2. **Numbers in prose:** every number in the text, checkpoints and checkpoint answers of a changed lesson, and every one in a changed statement or solution text, is compared with a fresh run by someone other than its author. The lessons of C2, C3 and F3 store no outputs, so no other gate sees them. A list goes into the report.
+3. The checklist texts that students read follow their items: F4 p16, C3 p15 and p17, C11's nine.
+4. `cases-check --every-unit` for both books, the planted mistakes, the new fit test; every changed row reviewed and accepted.
+5. Changed items and blocks in the browser's Python, in a py4kids worktree.
+6. Generators for both books; editions and `publish_audit` of both books by hand; then `scripts/ci-local.sh --all-books`.
+7. Content gate: both reviewers solve blind every problem whose statement, data or contract changed in A to D; B's checks and the fit test get the conventional review.
+8. An `ERRATA.md` entry in each unit with a wrong number, statement or refused right answer, without an answer of Set B or C.
 
-## Phase F — the live site
-
-The pages of C2, F3 and C3 with the errors of phase A are live. After the merge, a py4kids pull request takes phase A's files only, with `AIO_VERIFIED_IN`, through its own gate. It goes live with the next release; the owner is asked before a deployment that the earlier approvals do not cover.
+**Order:** A, then B, C and D. One branch, one pull request.
 
 ## Out of scope
 
 - The runner (NumPy raises no LinAlgError or FloatingPointError in the browser), `site-check`'s remembered failures, the phone width of r2-001: other repository.
 - Spaces inside the brackets of a short answer: with the plan on answer variants, because both change what stored answers mean.
 
-## Questions for both reviewers
+## The questions of v1, answered by both reviewers
 
-1. C2 p14: a new seed, or the old seed with a question (d) that fits its true path (no regularization wins)? The draft takes the seed, because the unit teaches the dip and has no second item for it.
-2. Phase B 4: is "repair only where a whole wrong program passes" the right line?
-3. May phase F take A alone, although cases and rows of the same units differ between the repositories since aio-011?
+1. C2 p14 takes the new seed.
+2. Phase B 4: a defined test decides, in both directions.
+3. The mirror to py4kids of v1 is dropped. Its gate compares whole trees, so it would need a second branch of py4aio with a full gate of its own; and design 020 does not clearly allow it for these repairs.
 
 ## Plan Review
+
+### Round 1 (0322a13, v1)
+- **[codex] gpt-6.3-astra: REJECT,** five findings. **[opus] Opus 5.6: REJECT,** three findings, nine nits. Neither found a wrong number.
+- `[FIXED]` [both] The mirror to py4kids could not pass its gate: dropped.
+- `[FIXED]` [opus] Two more errors of the same kind in C2 (p16; lesson 03, Pitfall 1), and the sentence on the mean in lesson 01.
+- `[FIXED]` [opus] The lesson rewrites had no cells, no examples and no check of what is still taught: plan aio-017.
+- `[FIXED]` [both] Nothing checked numbers in prose, zero counts, chosen rows or solution copies: the fit test and E 2.
+- `[FIXED]` [codex] C3 p10 kept its boundary in all grids, and two independent solutions read it there.
+- `[FIXED]` [codex] F5 p06 needs a probe of the sample count; F4 p05 another number of rows; right programs that are refused count too.
+- `[FIXED]` [codex] The content gate covers B and D too.
+- `[FIXED]` All nits: validation rows, the L1 and L2 sentences, checklists, rules of the fit test, F5 p20, the C3 overview.
 
 ## Content Review
 
