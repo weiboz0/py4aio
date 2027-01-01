@@ -11492,10 +11492,10 @@ units:
           part tests the keys, the shapes and the models. Other parts test the entries.', tree_bag_variance_audit.shifted: 'The
           part tests the keys, the shapes and the models. Other parts test the entries.'}}
     - {what: 'tree_predictions and bagging_predictions, every validation row (mixed together)', place: part, observe: '(lambda
-        audit: [np.dot(audit[name], np.random.default_rng(5).normal(size=(60, 2))) for name in ("tree_predictions",
+        audit: [np.dot(audit[name], np.cos(np.reshape(np.arange(120), (60, 2)) ** 2)) for name in ("tree_predictions",
         "bagging_predictions")])(tree_bag_variance_audit(X_new, y_new, X_held, y_held))', under: substituted}
     - {what: 'tree_disagreement and bagging_disagreement, every validation row (mixed together)', place: part, observe: '(lambda
-        audit: [np.dot(np.random.default_rng(5).normal(size=(12, 60)), audit[name]) for name in ("tree_disagreement",
+        audit: [np.dot(np.cos(np.reshape(np.arange(720), (12, 60)) ** 2), audit[name]) for name in ("tree_disagreement",
         "bagging_disagreement")])(tree_bag_variance_audit(X_new, y_new, X_held, y_held))', under: substituted}
     - {what: 'diagnosis_p19: the bias/variance diagnosis, grounded in the measured disagreement', place: checklist,
       presence: {name: diagnosis_p19, kind: text}}
@@ -11504,7 +11504,7 @@ units:
     - {what: 'no reused fitted model, no draw without replacement, no evaluation on training rows, and no altered
         label', place: checklist}
     reviewed: 83d40bed0f3426f5
-    review_digest: 9ab65f656414016e
+    review_digest: 30a0277687a84e5c
   - id: C12-p20
     fingerprint: 6fbecdda90ed9353
     kind: code
@@ -11548,7 +11548,7 @@ units:
         and all((model.n_clusters, model.init, model.n_init, model.max_iter, model.tol) == (3, "random", 1, 100,
         1e-6) for model in audit["models"]))(kmeans_stability_audit(X_new))', under: substituted, predicate: true}
     - {what: 'co_clustering, every pair of rows (mixed together)', place: part, observe: 'np.dot(np.reshape(kmeans_stability_audit(X_new)["co_clustering"],
-        (8, 8100)), np.random.default_rng(5).normal(size=(8100, 3)))', under: substituted, invariant: true}
+        (8, 8100)), np.cos(np.reshape(np.arange(24300), (8100, 3)) ** 2))', under: substituted, invariant: true}
     - {what: 'labels, int64 (every fourth row)', place: part, observe: 'np.asarray(kmeans_stability_audit(X_new)["labels"])[:,
         ::4]', under: substituted, enumerable: true, strict: int64}
     - {what: 'seeds and iterations, int64', place: part, observe: '(lambda audit: [audit["seeds"], audit["iterations"]])(kmeans_stability_audit(X_new))',
@@ -11562,7 +11562,7 @@ units:
     - {what: 'no cluster sorted or relabeled with the hidden groups, and no raw cluster number compared across runs',
       place: checklist}
     reviewed: 6fbecdda90ed9353
-    review_digest: b9e7ae20d23ece0e
+    review_digest: c4e4fc0619fac30d
   - id: C12-p21
     fingerprint: 00f612251f480733
     kind: code
@@ -11610,8 +11610,8 @@ units:
         families: [families[name]["test_scores"][:12] for name in P21_FAMILY_ORDER])(benchmark_classical_models(X_new,
         y_new)["supervised"])', under: substituted, strict: float64}
     - {what: 'supervised: test_scores of the four families, every row (mixed together)', place: part, observe: '(lambda
-        families: [np.dot(np.random.default_rng(5).normal(size=(12, 60)), families[name]["test_scores"]) for name
-        in P21_FAMILY_ORDER])(benchmark_classical_models(X_new, y_new)["supervised"])', under: substituted}
+        families: [np.dot(np.cos(np.reshape(np.arange(720), (12, 60)) ** 2), families[name]["test_scores"]) for
+        name in P21_FAMILY_ORDER])(benchmark_classical_models(X_new, y_new)["supervised"])', under: substituted}
     - {what: 'supervised: test_predictions of the four families, int64 (the first rows)', place: part, observe: '(lambda
         families: [families[name]["test_predictions"][:50] for name in P21_FAMILY_ORDER])(benchmark_classical_models(X_new,
         y_new)["supervised"])', under: substituted, strict: int64, enumerable: true}
@@ -11629,8 +11629,8 @@ units:
           tests the keys. Other parts test the entries.}}
     - {what: 'kmeans: inertia and agreements_to_primary, and train_distances and test_distances in the order of
         the clusters, every row (mixed together)', place: part, observe: '(lambda km: [km["inertia"], km["agreements_to_primary"],
-        np.dot(np.random.default_rng(5).normal(size=(10, 180)), km["train_distances"]), np.dot(np.random.default_rng(5).normal(size=(10,
-        60)), km["test_distances"])])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted}
+        np.dot(np.cos(np.reshape(np.arange(1800), (10, 180)) ** 2), km["train_distances"]), np.dot(np.cos(np.reshape(np.arange(600),
+        (10, 60)) ** 2), km["test_distances"])])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted}
     - {what: 'kmeans: inertia, a Python `float`, and agreements_to_primary, train_distances and test_distances,
         float64 (the first rows)', place: part, observe: '(lambda km: [km["inertia"], km["agreements_to_primary"],
         km["train_distances"][:10], km["test_distances"][:10]])(benchmark_classical_models(X_new, y_new)["kmeans"])',
@@ -11667,7 +11667,7 @@ units:
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
     reviewed: 00f612251f480733
-    review_digest: b9ab79791c138cb4
+    review_digest: 89fb5434e182e76a
   - id: C12-p22
     fingerprint: 13614d27433a317d
     kind: prose
