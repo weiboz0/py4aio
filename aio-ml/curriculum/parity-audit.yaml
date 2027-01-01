@@ -10977,21 +10977,24 @@ units:
     form: expression
     sets: 3
     note: The argument sets use other rows, rates and numbers of steps, with at least two steps and few enough that
-      `losses` stays short. The part with the default arguments leaves the rate and the number of steps out.
+      `losses` stays short. The part with the default arguments leaves the rate and the number of steps out. Every
+      invalid input is wrong in one way only, and NumPy computes with it without an error.
     answers:
     - {what: w, place: part, observe: 'train_logistic(X_new, y_new, rate, step_count)["w"]', under: substituted}
     - {what: 'b, a float', place: part, observe: 'train_logistic(X_new, y_new, rate, step_count)["b"]', under: substituted,
-      scalar: true, strict: float}
+      scalar: true, strict: float, survives: {train_logistic.reversed: 'The part reads single numbers of the dictionary,
+          and turning the arrays around leaves them as they are. Other parts test the arrays.'}}
     - {what: 'losses, recorded before each update', place: part, observe: 'train_logistic(X_new, y_new, rate, step_count)["losses"]',
       under: substituted, strict: float64}
     - {what: the default `learning_rate` and `steps`, place: part, observe: '(lambda fitted: (fitted["w"], fitted["b"],
         len(fitted["losses"])))(train_logistic(X_new, y_new))', under: substituted}
     - {what: exactly the three named keys, place: part, observe: 'set(train_logistic(X_new, y_new, rate, step_count))
-        == {"w", "b", "losses"}', under: substituted, predicate: true}
-    - {what: ValueError for invalid shapes, place: part, observe: 'train_logistic(X_new, y_misshapen)', under: substituted,
-      raises: ValueError}
-    - {what: ValueError for invalid dtypes, place: part, observe: 'train_logistic(X_wrong_type, y_new)', under: substituted,
-      raises: ValueError}
+        == {"w", "b", "losses"}', under: substituted, predicate: true, survives: {train_logistic.zeros: The part
+          tests the keys. Other parts test the entries., train_logistic.ones: The part tests the keys. Other parts
+          test the entries., train_logistic.shifted: The part tests the keys. Other parts test the entries., train_logistic.reversed: The
+          part tests the keys. Other parts test the entries.}}
+    - {what: 'ValueError for an `X` with a single row, without columns or without a second axis', place: part, observe: train_logistic(*one_bad_matrix),
+      under: substituted, raises: ValueError}
     - {what: ValueError for a nonfinite entry of `X`, place: part, observe: 'train_logistic(X_nonfinite, y_new)',
       under: substituted, raises: ValueError}
     - {what: ValueError for a nonfinite label or a label other than the two allowed, place: part, observe: 'train_logistic(X_new,
@@ -11000,11 +11003,17 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError for a nonpositive number of steps, place: part, observe: 'train_logistic(X_new, y_new, rate,
         step_count_invalid)', under: substituted, raises: ValueError}
+    - {what: ValueError for labels of another length or with a second axis, place: part, observe: 'train_logistic(X_new,
+        y_misshapen)', under: substituted, raises: ValueError}
+    - {what: ValueError for an `X` that is not float64, place: part, observe: 'train_logistic(X_wrong_type, y_new)',
+      under: substituted, raises: ValueError}
+    - {what: ValueError for labels that are not float64, place: part, observe: 'train_logistic(X_new, y_wrong_type)',
+      under: substituted, raises: ValueError}
     - {what: 'no numerical differentiation, no stochastic sampling and no clipping by any means', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, torch, np.clip], scope: editor}
     reviewed: 4e5bfbaaf1e311e5
-    review_digest: 15d6cda13aba4bf5
+    review_digest: b0577295beebb5ed
   - id: C12-p08
     fingerprint: b250614f5d3e6f25
     kind: code
@@ -11015,42 +11024,54 @@ units:
     derived: [result_p08]
     functions: [hinge_step]
     form: expression
-    sets: 3
+    sets: 4
     note: Every argument set has rows with active and inactive hinge, and a row whose margin is exactly one in floating
-      point, so the kink convention is graded.
+      point, so the kink convention is graded. Every invalid input is wrong in one way only, each set in another
+      argument, and NumPy computes with it without an error.
     answers:
     - {what: 'objective, a float', place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["objective"]',
-      under: substituted, scalar: true, strict: float}
+      under: substituted, scalar: true, strict: float, survives: {hinge_step.reversed: 'The part reads single numbers
+          of the dictionary, and turning the arrays around leaves them as they are. Other parts test the arrays.'}}
     - {what: margins, place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["margins"]', under: substituted}
     - {what: 'active, a bool array', place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["active"]',
       under: substituted, enumerable: true, strict: bool}
     - {what: grad_w, place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["grad_w"]', under: substituted}
     - {what: 'grad_b, a float', place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["grad_b"]',
-      under: substituted, scalar: true, strict: float}
+      under: substituted, scalar: true, strict: float, survives: {hinge_step.reversed: 'The part reads single numbers
+          of the dictionary, and turning the arrays around leaves them as they are. Other parts test the arrays.'}}
     - {what: w_next, place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["w_next"]', under: substituted}
     - {what: 'b_next, a float', place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_new, rate)["b_next"]',
-      under: substituted, scalar: true, strict: float}
+      under: substituted, scalar: true, strict: float, survives: {hinge_step.reversed: 'The part reads single numbers
+          of the dictionary, and turning the arrays around leaves them as they are. Other parts test the arrays.'}}
     - {what: exactly the seven named keys, place: part, observe: 'set(hinge_step(X_new, t_new, w_new, b_new, C_new,
         rate)) == {"objective", "margins", "active", "grad_w", "grad_b", "w_next", "b_next"}', under: substituted,
-      predicate: true}
+      predicate: true, survives: {hinge_step.zeros: The part tests the keys. Other parts test the entries., hinge_step.ones: The
+          part tests the keys. Other parts test the entries., hinge_step.shifted: The part tests the keys. Other
+          parts test the entries., hinge_step.reversed: The part tests the keys. Other parts test the entries.}}
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: hinge_step(*given, b_new, C_new,
         rate) is not None and all(map(np.array_equal, given, (X_new, t_new, w_new))))([item.copy() for item in (X_new,
-        t_new, w_new)])', under: substituted, predicate: true}
-    - {what: ValueError for shapes that do not match, place: part, observe: 'hinge_step(X_new, t_misshapen, w_new,
-        b_new, C_new, rate)', under: substituted, raises: ValueError}
+        t_new, w_new)])', under: substituted, predicate: true, survives: {hinge_step.zeros: The part tests what
+          the call does to its arguments. Other parts test the result., hinge_step.ones: The part tests what the
+          call does to its arguments. Other parts test the result., hinge_step.shifted: The part tests what the
+          call does to its arguments. Other parts test the result., hinge_step.reversed: The part tests what the
+          call does to its arguments. Other parts test the result.}}
+    - {what: 'ValueError for an array of another shape or with another number of axes: `X`, `t` or `w`', place: part,
+      observe: 'hinge_step(*one_wrong_shape, b_new, C_new, rate)', under: substituted, raises: ValueError}
     - {what: ValueError for a label other than the two allowed, place: part, observe: 'hinge_step(X_new, t_invalid,
         w_new, b_new, C_new, rate)', under: substituted, raises: ValueError}
-    - {what: ValueError for a nonfinite entry, place: part, observe: 'hinge_step(X_nonfinite, t_new, w_new, b_new,
-        C_new, rate)', under: substituted, raises: ValueError}
+    - {what: ValueError for a nonfinite value in one of the arguments, place: part, observe: 'hinge_step(*one_nonfinite,
+        rate)', under: substituted, raises: ValueError}
     - {what: ValueError for a nonpositive `C`, place: part, observe: 'hinge_step(X_new, t_new, w_new, b_new, C_invalid,
         rate)', under: substituted, raises: ValueError}
     - {what: ValueError for a nonpositive `learning_rate`, place: part, observe: 'hinge_step(X_new, t_new, w_new,
         b_new, C_new, rate_invalid)', under: substituted, raises: ValueError}
+    - {what: 'ValueError for an array that is not float64: `X`, `t` or `w`', place: part, observe: 'hinge_step(*one_wrong_type,
+        b_new, C_new, rate)', under: substituted, raises: ValueError}
     - {what: 'no loop over rows or features, and no numerical differentiation', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, torch], scope: editor}
     reviewed: b250614f5d3e6f25
-    review_digest: ad3483afd5cc1b71
+    review_digest: 4a91bea7bbe7affe
   - id: C12-p09
     fingerprint: 9312996cece0bd4a
     kind: code
@@ -11062,11 +11083,18 @@ units:
     functions: [fit_kernel_svc]
     form: expression
     note: Each argument set gives at least two support vectors from each class and predictions of both classes,
-      as the grader expects.
+      as the grader expects. Every invalid input is wrong in one way only.
     sets: 3
     answers:
     - {what: scores, place: part, observe: 'fit_kernel_svc(X_new, y_new, probes)["scores"]', under: substituted}
-    - {what: manual_scores, place: part, observe: 'fit_kernel_svc(X_new, y_new, probes)["manual_scores"]', under: substituted}
+    - {what: 'manual_scores agree with scores within the stated tolerance, one for each probe', place: part, observe: '(lambda
+        fit: np.shape(fit["manual_scores"]) == (len(probes),) and np.allclose(fit["manual_scores"], fit["scores"],
+        atol=1e-8, rtol=1e-7))(fit_kernel_svc(X_new, y_new, probes))', under: substituted, predicate: true, survives: {
+        fit_kernel_svc.zeros: The part compares the entries of one result with each other. Other parts test their
+          values., fit_kernel_svc.ones: The part compares the entries of one result with each other. Other parts
+          test their values., fit_kernel_svc.shifted: The part compares the entries of one result with each other.
+          Other parts test their values., fit_kernel_svc.reversed: The part compares the entries of one result with
+          each other. Other parts test their values.}}
     - {what: predictions, place: part, observe: 'fit_kernel_svc(X_new, y_new, probes)["predictions"]', under: substituted,
       enumerable: true}
     - {what: 'support_indices, integers', place: part, observe: 'fit_kernel_svc(X_new, y_new, probes)["support_indices"]',
@@ -11074,12 +11102,19 @@ units:
     - {what: 'model: the exact steps and parameters, with the scaler fitted on the training rows only', place: part,
       observe: '(lambda scaler, svc: type(scaler).__name__ == "StandardScaler" and type(svc).__name__ == "SVC" and
         (svc.kernel, svc.C, svc.gamma) == ("rbf", 4.0, 1.25) and np.allclose(scaler.mean_, np.mean(X_new, axis=0)))(*fit_kernel_svc(X_new,
-        y_new, probes)["model"])', under: substituted, predicate: true}
+        y_new, probes)["model"])', under: substituted, predicate: true, survives: {fit_kernel_svc.zeros: The part
+          reads the fitted models. Other parts test the arrays and the numbers., fit_kernel_svc.ones: The part reads
+          the fitted models. Other parts test the arrays and the numbers., fit_kernel_svc.shifted: The part reads
+          the fitted models. Other parts test the arrays and the numbers., fit_kernel_svc.reversed: The part reads
+          the fitted models. Other parts test the arrays and the numbers.}}
     - {what: the five named keys, place: part, observe: 'set(fit_kernel_svc(X_new, y_new, probes)) == {"model",
-        "predictions", "scores", "support_indices", "manual_scores"}', under: substituted, predicate: true}
-    - {what: ValueError for a matrix that is not float64, place: part, observe: 'fit_kernel_svc(X_wrong_type, y_new,
-        probes)', under: substituted, raises: ValueError}
-    - {what: ValueError for a nonfinite entry, place: part, observe: 'fit_kernel_svc(X_nonfinite, y_new, probes)',
+        "predictions", "scores", "support_indices", "manual_scores"}', under: substituted, predicate: true, survives: {
+        fit_kernel_svc.zeros: The part tests the keys. Other parts test the entries., fit_kernel_svc.ones: The part
+          tests the keys. Other parts test the entries., fit_kernel_svc.shifted: The part tests the keys. Other
+          parts test the entries., fit_kernel_svc.reversed: The part tests the keys. Other parts test the entries.}}
+    - {what: ValueError for a training matrix that is not float64, place: part, observe: 'fit_kernel_svc(X_wrong_type,
+        y_new, probes)', under: substituted, raises: ValueError}
+    - {what: ValueError for a nonfinite entry in one of the matrices, place: part, observe: fit_kernel_svc(*one_nonfinite),
       under: substituted, raises: ValueError}
     - {what: ValueError for probes with another feature count, place: part, observe: 'fit_kernel_svc(X_new, y_new,
         probes_misshapen)', under: substituted, raises: ValueError}
@@ -11095,14 +11130,17 @@ units:
         1, probes)', under: substituted, raises: ValueError}
     - {what: ValueError for labels of one class only, place: part, observe: 'fit_kernel_svc(X_new, y_one_class,
         probes)', under: substituted, raises: ValueError}
+    - {what: ValueError for a probe matrix that is not float64, place: part, observe: 'fit_kernel_svc(X_new, y_new,
+        probes_wrong_type)', under: substituted, raises: ValueError}
+    - {what: ValueError for labels given as a column, place: part, observe: 'fit_kernel_svc(X_new, y_new[:, None],
+        probes)', under: substituted, raises: ValueError}
     - {what: '`manual_scores` is rebuilt from the scaled probes and the fitted state, not copied from `scores`',
       place: checklist}
-    - {what: 'no `probability=True`, no precomputed label or score, no private data but `_gamma`, and no solver
-        outside `SVC`', place: checklist}
+    - {what: 'no precomputed label or score, no private data but `_gamma`, and no solver outside `SVC`', place: checklist}
     forbid:
-    - {banned: [scipy.optimize], scope: editor}
+    - {banned: [scipy.optimize, 'keyword:probability=True'], scope: editor}
     reviewed: 9312996cece0bd4a
-    review_digest: 2cef1f82758fc0b6
+    review_digest: 65b2276eda9d1b2c
   - id: C12-p10
     fingerprint: 17a8c59aad065038
     kind: code
@@ -11127,19 +11165,27 @@ units:
     - {what: 'gain, a float', place: part, observe: 'best_gini_split(X_new, y_new)["gain"]', under: substituted,
       scalar: true, strict: float}
     - {what: None when no valid positive-gain split exists, place: part, observe: 'best_gini_split(X_unsplittable,
-        y_new) is None', under: substituted, predicate: true}
+        y_new) is None', under: substituted, predicate: true, survives: {best_gini_split.zeros: The part only tells
+          a missing split from a split. Other parts test the split., best_gini_split.ones: The part only tells a
+          missing split from a split. Other parts test the split., best_gini_split.shifted: The part only tells
+          a missing split from a split. Other parts test the split.}}
     - {what: exactly the four named keys, place: part, observe: 'set(best_gini_split(X_new, y_new)) == {"feature",
-        "threshold", "weighted_impurity", "gain"}', under: substituted, predicate: true}
+        "threshold", "weighted_impurity", "gain"}', under: substituted, predicate: true, survives: {best_gini_split.zeros: The
+          part tests the keys. Other parts test the entries., best_gini_split.ones: The part tests the keys. Other
+          parts test the entries., best_gini_split.shifted: The part tests the keys. Other parts test the entries.}}
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: best_gini_split(*given) is not None
         and all(map(np.array_equal, given, (X_new, y_new))))([item.copy() for item in (X_new, y_new)])', under: substituted,
-      predicate: true}
+      predicate: true, survives: {best_gini_split.zeros: The part tests what the call does to its arguments. Other
+          parts test the result., best_gini_split.ones: The part tests what the call does to its arguments. Other
+          parts test the result., best_gini_split.shifted: The part tests what the call does to its arguments. Other
+          parts test the result.}}
     - {what: 'Gini and not entropy, midpoint thresholds, the least child impurity, and no random tie-breaking',
       place: checklist}
     - {what: 'split_p10, the split of the fixed probe', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
     reviewed: 17a8c59aad065038
-    review_digest: cec353c21e652597
+    review_digest: 453ccd3b836d03e5
   - id: C12-p11
     fingerprint: 56ba84b830c69854
     kind: code
@@ -11151,9 +11197,11 @@ units:
     derived: [tree_p11, predictions_p11]
     functions: [fit_depth_limited_tree, predict_tree]
     form: expression
-    note: The argument sets include a leaf with a class tie, a probe on a threshold, a depth of zero and a larger
+    note: 'The argument sets include a leaf with a class tie, a probe on a threshold, a depth of zero and a larger
       `min_samples_split`. Split ties are exact in every correct formula, and no node has a best gain that is zero
-      on paper. `depth_invalid` is negative or not an integer.
+      on paper. `depth_invalid` is negative or not an integer. Every invalid input is wrong in one way only: a matrix
+      of another type or with a nonfinite entry has as many rows as the labels, and as many columns as the tree
+      asks for.'
     sets: 3
     answers:
     - {what: 'fit_depth_limited_tree, the exact nested dictionary', place: part, observe: 'fit_depth_limited_tree(X_new,
@@ -11161,34 +11209,39 @@ units:
     - {what: fit_depth_limited_tree with the default limits, place: part, observe: 'fit_depth_limited_tree(X_new,
         y_new)', under: substituted, enumerable: true}
     - {what: the prediction of a leaf is an int, place: part, observe: 'type(fit_depth_limited_tree(X_new, 0 * y_new)["prediction"])
-        is int', under: substituted, predicate: true}
+        is int', under: substituted, predicate: true, survives: {fit_depth_limited_tree.zeros: The part tests the
+          types. Another part tests the values., fit_depth_limited_tree.ones: The part tests the types. Another
+          part tests the values., fit_depth_limited_tree.shifted: The part tests the types. Another part tests the
+          values.}}
     - {what: 'predict_tree on a given tree, an integer array', place: part, observe: 'predict_tree(tree_new, probes)',
       under: substituted, enumerable: true, strict: integer}
     - {what: predict_tree on the fitted tree, place: part, observe: 'predict_tree(fit_depth_limited_tree(X_new,
-        y_new, depth_limit, row_limit), probes)', under: substituted, enumerable: true, strict: integer}
+        y_new, depth_limit, row_limit), probes)', under: substituted, enumerable: true, strict: integer, survives: {
+        predict_tree.reversed: The answer may read the same from both ends here. The part before this one tests
+          the order.}}
     - {what: ValueError for an `X` that is not a float64 matrix, place: part, observe: 'fit_depth_limited_tree(X_wrong_type,
         y_new)', under: substituted, raises: ValueError}
     - {what: ValueError for a nonfinite entry, place: part, observe: 'fit_depth_limited_tree(X_nonfinite, y_new)',
       under: substituted, raises: ValueError}
     - {what: ValueError for labels that are not integers, place: part, observe: 'fit_depth_limited_tree(X_new, y_wrong_type)',
       under: substituted, raises: ValueError}
-    - {what: ValueError for labels of another length, place: part, observe: 'fit_depth_limited_tree(X_new, y_misshapen)',
-      under: substituted, raises: ValueError}
+    - {what: ValueError for labels of another length or with a second axis, place: part, observe: 'fit_depth_limited_tree(X_new,
+        y_misshapen)', under: substituted, raises: ValueError}
     - {what: ValueError for an invalid `max_depth`, place: part, observe: 'fit_depth_limited_tree(X_new, y_new,
         depth_invalid)', under: substituted, raises: ValueError}
     - {what: ValueError for an invalid `min_samples_split`, place: part, observe: 'fit_depth_limited_tree(X_new,
         y_new, depth_limit, row_limit_invalid)', under: substituted, raises: ValueError}
     - {what: 'predict_tree: ValueError for an `X` that is not float64', place: part, observe: 'predict_tree(tree_new,
-        X_wrong_type)', under: substituted, raises: ValueError}
+        probes_wrong_type)', under: substituted, raises: ValueError}
     - {what: 'predict_tree: ValueError for an `X` that is not a matrix', place: part, observe: 'predict_tree(tree_new,
         probes[0])', under: substituted, raises: ValueError}
-    - {what: 'predict_tree: ValueError for a nonfinite entry', place: part, observe: 'predict_tree(tree_new, X_nonfinite)',
+    - {what: 'predict_tree: ValueError for a nonfinite entry', place: part, observe: 'predict_tree(tree_new, probes_nonfinite)',
       under: substituted, raises: ValueError}
     - {what: 'no random splitting, no global mutable tree state, and no memorized row', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
     reviewed: 56ba84b830c69854
-    review_digest: 9789321f144ffe84
+    review_digest: 5462337eb924da6c
   - id: C12-p12
     fingerprint: f8dffef4a747fef6
     kind: code
@@ -11200,7 +11253,8 @@ units:
     functions: [fit_seeded_forest]
     form: expression
     note: The probes include a row where the majority vote and the averaged probabilities disagree, so a soft vote
-      fails. There are few probes, so that the member table stays small.
+      fails. There are few probes, so that the member table stays small. Every invalid input is wrong in one way
+      only.
     sets: 2
     answers:
     - {what: predictions (the majority vote), place: part, observe: 'fit_seeded_forest(X_new, y_new, probes)["predictions"]',
@@ -11213,13 +11267,21 @@ units:
     - {what: 'model: the exact parameters and the number of fitted members', place: part, observe: '(lambda forest:
         (forest.n_estimators, forest.max_depth, forest.max_features, forest.bootstrap, forest.random_state, len(forest.estimators_))
         == (25, 4, "sqrt", True, 20260804, 25))(fit_seeded_forest(X_new, y_new, probes)["model"])', under: substituted,
-      predicate: true}
+      predicate: true, survives: {fit_seeded_forest.zeros: The part reads the fitted models. Other parts test the
+          arrays and the numbers., fit_seeded_forest.ones: The part reads the fitted models. Other parts test the
+          arrays and the numbers., fit_seeded_forest.shifted: The part reads the fitted models. Other parts test
+          the arrays and the numbers., fit_seeded_forest.reversed: The part reads the fitted models. Other parts
+          test the arrays and the numbers.}}
     - {what: the five named keys, place: part, observe: 'set(fit_seeded_forest(X_new, y_new, probes)) == {"model",
-        "predictions", "probabilities", "member_predictions", "feature_importances"}', under: substituted, predicate: true}
-    - {what: ValueError for a matrix that is not float64, place: part, observe: 'fit_seeded_forest(X_wrong_type,
+        "predictions", "probabilities", "member_predictions", "feature_importances"}', under: substituted, predicate: true,
+      survives: {fit_seeded_forest.zeros: The part tests the keys. Other parts test the entries., fit_seeded_forest.ones: The
+          part tests the keys. Other parts test the entries., fit_seeded_forest.shifted: The part tests the keys.
+          Other parts test the entries., fit_seeded_forest.reversed: The part tests the keys. Other parts test the
+          entries.}}
+    - {what: ValueError for a training matrix that is not float64, place: part, observe: 'fit_seeded_forest(X_wrong_type,
         y_new, probes)', under: substituted, raises: ValueError}
-    - {what: ValueError for a nonfinite entry, place: part, observe: 'fit_seeded_forest(X_nonfinite, y_new, probes)',
-      under: substituted, raises: ValueError}
+    - {what: ValueError for a nonfinite entry in the training matrix, place: part, observe: 'fit_seeded_forest(X_nonfinite,
+        y_new, probes)', under: substituted, raises: ValueError}
     - {what: ValueError for probes with another feature count, place: part, observe: 'fit_seeded_forest(X_new, y_new,
         probes_misshapen)', under: substituted, raises: ValueError}
     - {what: ValueError for labels of another length, place: part, observe: 'fit_seeded_forest(X_new, y_misshapen,
@@ -11230,13 +11292,19 @@ units:
         probes)', under: substituted, raises: ValueError}
     - {what: ValueError for labels of one class only, place: part, observe: 'fit_seeded_forest(X_new, y_one_class,
         probes)', under: substituted, raises: ValueError}
+    - {what: ValueError for a probe matrix that is not float64, place: part, observe: 'fit_seeded_forest(X_new,
+        y_new, probes_wrong_type)', under: substituted, raises: ValueError}
+    - {what: ValueError for a nonfinite entry in the probe matrix, place: part, observe: 'fit_seeded_forest(X_new,
+        y_new, probes_nonfinite)', under: substituted, raises: ValueError}
+    - {what: ValueError for labels given as a column, place: part, observe: 'fit_seeded_forest(X_new, y_new[:, None],
+        probes)', under: substituted, raises: ValueError}
     - {what: 'no fit on probes, no boosting, no soft vote behind `predictions`, and no fabricated member state',
       place: checklist}
     forbid:
     - {banned: [sklearn.ensemble.AdaBoostClassifier, sklearn.ensemble.GradientBoostingClassifier, sklearn.ensemble.HistGradientBoostingClassifier],
       scope: editor}
     reviewed: f8dffef4a747fef6
-    review_digest: 7ccdf0907b18ddd0
+    review_digest: a834d5424be61065
   - id: C12-p13
     fingerprint: 0902ce811362a2d7
     kind: code
@@ -11249,43 +11317,50 @@ units:
     form: expression
     note: The argument sets include an equal-distance tie, starts that leave one and two clusters empty, a run stopped
       by the iteration cap, and a run that the unchanged labels stop, whose last update adds an entry. Every start
-      has at least two centroids. Coordinates are small whole numbers, so first-pass ties are exact.
+      has at least two centroids. Coordinates are small whole numbers, so first-pass ties are exact. Every invalid
+      input is wrong in one way only.
     sets: 2
     answers:
     - {what: 'labels, int64', place: part, observe: 'lloyd_kmeans(X_new, start)[0]', under: substituted, enumerable: true,
       strict: int64}
     - {what: 'lloyd_kmeans: stops at `max_iter`', place: part, observe: 'len(lloyd_kmeans(X_new, start, max_iter=1)[2])
-        == 1', under: substituted, predicate: true}
-    - {what: 'centroids, float64', place: part, observe: 'lloyd_kmeans(X_new, start)[1]', under: substituted, strict: float64}
+        == 1', under: substituted, predicate: true, survives: {lloyd_kmeans.zeros: The part counts the updates.
+          Other parts test their values., lloyd_kmeans.ones: The part counts the updates. Other parts test their
+          values., lloyd_kmeans.shifted: The part counts the updates. Other parts test their values.}}
+    - {what: 'centroids, float64', place: part, observe: 'lloyd_kmeans(X_new, start)[1]', under: substituted, strict: float64,
+      survives: {lloyd_kmeans.reversed: 'With labels, centroids and trace turned around, the second of the three
+          results is again the array of centroids.'}}
     - {what: 'objective_trace, one entry after every repaired update', place: part, observe: 'lloyd_kmeans(X_new,
         start)[-1]', under: substituted, strict: float64}
     - {what: 'objective_trace: one-dimensional, nonincreasing, and ending at the objective of the returned state',
       place: part, observe: '(lambda labels, centroids, trace: np.ndim(trace) == 1 and (np.diff(trace) <= 1e-8).all()
-        and np.isclose(trace[-1], np.sum((X_new - centroids[labels]) ** 2)))(*lloyd_kmeans(X_new, start))', under: substituted,
-      predicate: true, invariant: true}
+        and np.isclose(trace[-1], np.sum((X_new - np.asarray(centroids)[labels]) ** 2)))(*lloyd_kmeans(X_new, start))',
+      under: substituted, predicate: true, invariant: true}
     - {what: a run that `max_iter` stops, place: part, observe: 'lloyd_kmeans(X_new, start, 1)', under: substituted}
     - {what: 'a run that `tol` stops: centroids and trace', place: part, observe: 'lloyd_kmeans(X_new, start, tol=tol_large)[1:]',
       under: substituted}
     - {what: ValueError for an `X` that is not float64, place: part, observe: 'lloyd_kmeans(X_wrong_type, start)',
       under: substituted, raises: ValueError}
-    - {what: ValueError for a nonfinite entry, place: part, observe: 'lloyd_kmeans(X_nonfinite, start)', under: substituted,
-      raises: ValueError}
-    - {what: ValueError for centroids of another width, place: part, observe: 'lloyd_kmeans(X_new, start_misshapen)',
+    - {what: ValueError for a nonfinite entry of `X` or of the centroids, place: part, observe: lloyd_kmeans(*one_nonfinite),
       under: substituted, raises: ValueError}
+    - {what: ValueError for centroids of another width or without a second axis, place: part, observe: 'lloyd_kmeans(X_new,
+        start_misshapen)', under: substituted, raises: ValueError}
     - {what: ValueError for more centroids than rows, place: part, observe: 'lloyd_kmeans(X_new[:1], start)', under: substituted,
       raises: ValueError}
     - {what: ValueError for an invalid `max_iter`, place: part, observe: 'lloyd_kmeans(X_new, start, cap_invalid)',
       under: substituted, raises: ValueError}
     - {what: ValueError for a negative `tol`, place: part, observe: 'lloyd_kmeans(X_new, start, tol=-1)', under: substituted,
       raises: ValueError}
-    - {what: ValueError for a `tol` that is not finite, place: part, observe: 'lloyd_kmeans(X_new, start, tol=np.inf)',
+    - {what: ValueError for a `tol` that is not finite, place: part, observe: 'lloyd_kmeans(X_new, start, tol=tol_not_finite)',
+      under: substituted, raises: ValueError}
+    - {what: ValueError for initial centroids that are not float64, place: part, observe: 'lloyd_kmeans(X_new, start_wrong_type)',
       under: substituted, raises: ValueError}
     - {what: 'no random reinitialization, no old centroid kept for an empty cluster, no update that is not a mean,
         and no trace entry from mixed old and new state', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: editor}
     reviewed: 0902ce811362a2d7
-    review_digest: 16ac7c28365a7727
+    review_digest: c394287ebb51ceed
   - id: C12-p14
     fingerprint: ffbd82e5b58fe285
     kind: proof
