@@ -2935,8 +2935,9 @@ units:
     cell: 9b56b72a
     heading: 5. Flexible Rules, Rigid Rules
     tryit: answer
-    task: 'Four kinds of rule each learned from five different samples and answered the same question: give a code
-      for too rigid, in between or too flexible for each.'
+    task: For four kinds of rule, each learned from five different samples, read the error on their own training
+      days together with the range of their answers to one new question, and give a code for too rigid, in between
+      or too flexible.
   - concept: accuracy-precision-recall
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 9e4fcd2d
