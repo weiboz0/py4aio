@@ -1,6 +1,6 @@
 # Design 020 — Full separation: one base, two book repositories, two websites
 
-**Status:** v5, design review round 3.
+**Status:** v6. Design review CLOSED (2026-12-31); waiting for the owner's answers to section 8.
 **Decided by the owner, 2026-12-31:** full separation; only base code is shared; the AI books leave py4kids and get their own website.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016 (a pinned import of these books into py4kids).
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`. What was only inferred is marked and has a test in the step that depends on it.
@@ -127,11 +127,11 @@ Both sites work after every step.
 | 4 | py4kids, branch | Take `base/`, delete the copies; the AI books are still in | same bundles and site for six books; update of a book saved with the old build | drop the branch |
 | 5 | py4aio, branch | Take the same commit, delete the copies, own site build | its bundles equal py4kids' on the frozen content; inventories; browser runs; contract suite; CI time measured | drop the branch |
 | 6 | all | Tag 1.0.0 on the commit that both passed, merge 4 and 5, end of the freeze | both CI records name the commit | revert the two PRs |
-| 7 | py4aio | First deploy of the AI site with its current content, **behind a login for testers only**; open to everyone in the same release as step 8 | live: a package block, a scored item, a download, the saved book reopened offline, import of a file from learn; headers; Safari by hand | take the site down: only testers have been there |
-| 8 | py4kids | Learn announces the move; moved books and the AI export go on | tests of section 5 with a book saved before the release; the AI site without the login | learn: deploy the previous release; the AI site stays up with its export |
+| 7 | py4aio | First deploy of the AI site with its current content, **behind a login for testers only**. The login stands before the site, its default host address included; the runner stays open, because a login page cannot work inside its frame | live: a package block, a scored item, a download, the saved book reopened offline, import of a file from learn; headers; Safari by hand | take the site down: only testers have been there |
+| 8 | py4kids | Learn announces the move; moved books and the AI export go on | first the AI site opens: the whole live check again without the login; only then learn's release. Tests of section 5 with a book saved before the release | learn: deploy the previous release; the AI site stays up with its export |
 | 9 | py4kids | Learn's release leaves the AI books out and redirects (302). The folders are still in the repository | every old AI page answers with the right page of the new site; same bundles and site for four books against a four-book build of step 8; section 5's tests | deploy the previous release, or turn the flag back |
 | 10 | py4kids | After 4 quiet weeks: delete `aio-*`, `aio_tools` and the mirror check, retire both names. The list of moved books, the two redirects and the five packages stay in `project.yaml`, and the export needs only the names: retiring them must not touch these | CI; guard; the built site is byte for byte the same | none: retirement is permanent by design, so it waits |
-| 11 | py4kids | Later, each by its own release: 301 if wanted; after the time of question 7, tell readers, then stop serving the packages and say in saved AI books why code no longer runs | redirect test; saved-book test with the packages gone | deploy the previous release |
+| 11 | py4kids | Later, each by its own release: 301 if wanted; after the time of question 7, tell readers, then stop serving the packages and say in saved AI books why code no longer runs. Saved pages run their old scripts, so that text comes from the runner's reply, in a form they already show | redirect test; a page saved before step 8 with the packages gone | the 301: hard, browsers keep it; the packages: deploy the previous release |
 
 **Same bundles and site:** same book commit, release tag and book list; no schema change during the move; bundles byte for byte except release fields and the listed noise; equal content hash; ids, progress maps and check files byte for byte; same files in both build folders except `release.json`. **Intended differences** (the 404 page in step 1, `_redirects` and the home page in step 9) are written down with their exact content before the run; the script checks them and refuses every other. If a source path changes generated names, they are mapped and every hash that depends on them is computed again by the script, never skipped. Message versions 2 to 5 are answered.
 
@@ -185,3 +185,7 @@ Must fix: the mirror check against step 1; running code in saved AI books; the e
 - **[codex] gpt-6.3-astra: REJECT.** All six must-fix findings of round 1 closed. Three left, `[FIXED]` in v5: the comparison against intended changes; exports over the limit; visitors of the new site before its announcement.
 - **[opus] Opus 5.6: REJECT** for one new blocker, `[FIXED]` in v5: the 404 page in the offline lists, unseen by the local tests. Also fixed: what py4aio's guard PR brings; where the address stands; corrections on learn; an end for question 7; three small ones.
 - The py4kids session: no blocking findings on v4; its note on step 10 is in v5.
+
+### Round 3 (87addae, v5): CONSENSUS
+- **[codex] gpt-6.3-astra: APPROVE.** All findings closed.
+- **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; four nits on steps 7, 8 and 11 `[FIXED]` in v6.
