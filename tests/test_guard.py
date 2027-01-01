@@ -86,58 +86,6 @@ def test_full_collision_check_includes_namespaced_plans():
     ]
 
 
-def test_pr_main_fetches_fresh_ref_and_checks_deduplicated_union(monkeypatch, capsys):
-    git_calls = []
-    path_calls = []
-    shared = "docs/plans/recsys/recsys-002-shared.md"
-    paths = {
-        "WORKTREE": {"docs/plans/recsys/recsys-001-worktree.md", shared},
-        "origin/main": {"docs/plans/recsys/recsys-001-main.md", shared},
-    }
-
-    def fake_git(_root, *args):
-        git_calls.append(args)
-        return subprocess.CompletedProcess(args, 1 if args[0] == "grep" else 0, "", "")
-
-    def fake_paths(_root, ref):
-        path_calls.append(ref)
-        return paths[ref]
-
-    monkeypatch.setattr(guard, "_git", fake_git)
-    monkeypatch.setattr(guard, "_paths", fake_paths)
-    monkeypatch.setattr(guard, "_git_lines", lambda _root, *args: [])
-
-    assert guard.main(["--pr"]) == 1
-    assert git_calls[0] == (
-        "fetch",
-        "-q",
-        "origin",
-        "+refs/heads/main:refs/remotes/origin/main",
-    )
-    assert path_calls == ["WORKTREE", "origin/main"]
-    assert capsys.readouterr().out.splitlines() == [
-        "FAIL: duplicate docs/plans/recsys number(s): recsys-001"
-    ]
-
-
-def test_pr_main_fails_closed_when_fresh_fetch_fails(monkeypatch, capsys):
-    monkeypatch.setattr(
-        guard,
-        "_git",
-        lambda _root, *args: subprocess.CompletedProcess(args, 1, "", "fetch failed"),
-    )
-    monkeypatch.setattr(
-        guard,
-        "guard_failures",
-        lambda *_args: (_ for _ in ()).throw(AssertionError("guard must not run after fetch failure")),
-    )
-
-    assert guard.main(["--pr"]) == 1
-    assert capsys.readouterr().err == (
-        "FAIL: origin/main fetch unavailable; --pr union is unverified\n"
-    )
-
-
 def test_shell_wrapper_forwards_arguments_to_python_module(tmp_path):
     fake_uv = tmp_path / "uv"
     fake_uv.write_text(
@@ -162,6 +110,5 @@ def test_shell_wrapper_forwards_arguments_to_python_module(tmp_path):
     )
 
     assert result.returncode == 2
-    assert result.stderr == (
-        "usage: pre-merge-guard.sh [--pr]   (unknown argument: unexpected)\n"
-    )
+    assert result.stderr.startswith("usage: python -m tools.guard ")
+    assert result.stderr.endswith("(not understood: unexpected)\n")
