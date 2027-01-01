@@ -36,7 +36,6 @@ def places(table, names, first, second):
 
     return place(table[i], i, j), place(table[j], j, i)
 
-print(places(shop_table, shop_words, "kettle", "teapot"))
 '''), ("opus: one more than the number of nearer words, without a sort", '''\
 def places(table, names, first, second):
     i, j = names.index(first), names.index(second)
@@ -45,6 +44,5 @@ def places(table, names, first, second):
     q = 1 + np.sum(table[j][others != j] > table[j, i])
     return (p, q)
 
-print(places(shop_table, shop_words, "kettle", "teapot"))
 ''')],
 }
