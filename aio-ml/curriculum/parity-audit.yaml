@@ -4204,7 +4204,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C3-p05
-    fingerprint: b42ae615d4243fbb
+    fingerprint: 4baa76bfee65ad17
     kind: code
     packages: [numpy]
     slots:
@@ -4232,7 +4232,7 @@ units:
       place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: b42ae615d4243fbb
+    reviewed: 4baa76bfee65ad17
     review_digest: 7c588d8629867f2d
   - id: C3-p06
     fingerprint: 9aa4ae6051175b03
@@ -4618,7 +4618,7 @@ units:
     reviewed: 2ff61edc4a07c3d9
     review_digest: 2018750778f245b4
   - id: C3-p18
-    fingerprint: 0805c5541331b871
+    fingerprint: 81f36bc967e0b35e
     kind: code
     packages: [numpy]
     slots:
@@ -4645,7 +4645,7 @@ units:
     - {what: the only loops are over descent steps and over the three rates, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 0805c5541331b871
+    reviewed: 81f36bc967e0b35e
     review_digest: 85d1b20f7f2cbf73
   - id: C3-p19
     fingerprint: 2051256db49052b2

@@ -12,7 +12,7 @@ w_after_two = w
 for _ in range(2):
     w_after_two = descent_step(w_after_two, 2 * w_after_two, 0.25)
 print(w_new, w_after_two)
-'''), ("opus, on a copy, and `eta` set to 0.25 for (b)", '''\
+'''), ("opus, on a copy, one step after the other", '''\
 def descent_step(w, grad, eta):
     out = np.array(w, dtype=float)
     out -= np.multiply(eta, grad)
@@ -21,9 +21,9 @@ def descent_step(w, grad, eta):
 
 w_new = descent_step(w, grad, eta)
 
-eta = 0.25
-w_one = descent_step(w, w + w, eta)
-w_after_two = descent_step(w_one, w_one + w_one, eta)
+rate = 0.25
+w_one = descent_step(w, w + w, rate)
+w_after_two = descent_step(w_one, w_one + w_one, rate)
 ''')],
     "C3-p06": [("opus", '''\
 pred = w_vals.reshape(1, 81, 1) * x.reshape(1, 1, 3) + b_vals.reshape(81, 1, 1)
@@ -508,24 +508,5 @@ for t in steps:
 floor_all, at100_all = curves[-200:].mean(axis=0), curves[99]
 floors, floor_sched = floor_all[:3], floor_all[3]
 at100, sched_at100 = at100_all[:3], at100_all[3]
-'''), ("opus, the other reading: step 100 in the statement's 0-based count", '''\
-def record(rates):
-    w, b = np.zeros(2), 0.0
-    kept = []
-    for t in range(2000):
-        rows = batch_indices[t]
-        off = (X[rows] * w).sum(axis=1) + b - y[rows]
-        w = w - rates[t] * 2 * (off[:, None] * X[rows]).mean(axis=0)
-        b = b - rates[t] * 2 * off.mean()
-        kept.append((((X * w).sum(axis=1) + b - y) ** 2).mean())
-    return np.array(kept)
-
-
-floors, at100 = np.zeros(3), np.zeros(3)
-for i, eta in enumerate((0.1, 0.05, 0.01)):
-    curve = record(np.full(2000, eta))
-    floors[i], at100[i] = curve[-200:].mean(), curve[100]
-curve = record(0.1 * 0.5 ** (np.arange(2000) // 500))
-floor_sched, sched_at100 = curve[-200:].mean(), curve[100]
 ''')],
 }
