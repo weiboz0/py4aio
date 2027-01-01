@@ -17,3 +17,48 @@ items:
     - {similarities: 'np.where(np.arange(42) == 30, 1.0, np.random.default_rng(220).integers(3, 11, 42) / 10)', query_index: '30', k: '15'}
     require:
     - 'len(similarities) >= 40'
+try-its-complete: true
+try-its:
+  c5-try-tokenization:
+    concept: tokenization
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four integers, written (a, b, c, d)'}
+  c5-try-word-embeddings:
+    concept: word-embeddings
+    minutes: 6
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two word numbers, written (a, b)'}
+  c5-try-gensim-usage:
+    concept: gensim-usage
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  c5-try-embedding-matrices:
+    concept: embedding-matrices
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four whole numbers, written (a, b, c, d)'}
+  c5-try-similarity-matrices:
+    concept: similarity-matrices
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'A whole number, then two numbers with one decimal place, written (a, b, c)'}
+  c5-try-nearest-neighbor-search:
+    concept: nearest-neighbor-search
+    minutes: 6
+    form: program
+    answers:
+    - {what: places, place: part, observe: 'places(shop_table, shop_words, shop_words[0], shop_words[-1])', under: substituted, strict: tuple}
+    - {what: places in a smaller table, place: part, observe: 'places(shop_table[1:, 1:], shop_words[1:], shop_words[-2], shop_words[1])', under: substituted, strict: tuple}
+    sets:
+    - shop_words: "['moss', 'fern', 'lake', 'pond']"
+      shop_table: 'np.array([[1.0, -0.5, -0.74, 0.1], [-0.5, 1.0, 0.79, 0.39], [-0.74, 0.79, 1.0, 0.26], [0.1, 0.39, 0.26, 1.0]])'
+    - shop_words: "['drum', 'salt', 'flute', 'horn', 'sugar', 'pepper']"
+      shop_table: 'np.array([[1.0, 0.32, 0.68, 0.43, 0.9, 0.8], [0.32, 1.0, 0.88, 0.84, 0.14, 0.09], [0.68, 0.88, 1.0, 0.74, 0.44, 0.54], [0.43, 0.84, 0.74, 1.0, 0.22, -0.03], [0.9, 0.14, 0.44, 0.22, 1.0, 0.68], [0.8, 0.09, 0.54, -0.03, 0.68, 1.0]])'
+    - shop_words: "['tram', 'bean', 'cloud', 'storm', 'ferry']"
+      shop_table: 'np.array([[1.0, -0.66, -0.02, -0.19, -0.63], [-0.66, 1.0, 0.03, 0.42, 0.16], [-0.02, 0.03, 1.0, 0.9, -0.15], [-0.19, 0.42, 0.9, 1.0, -0.03], [-0.63, 0.16, -0.15, -0.03, 1.0]])'
+    - shop_words: "['oak', 'nail', 'wolf', 'hammer', 'birch', 'fox', 'screw']"
+      shop_table: 'np.array([[1.0, -0.42, -0.32, 0.21, -0.7, -0.65, -0.49], [-0.42, 1.0, -0.38, 0.45, -0.29, 0.33, 0.51], [-0.32, -0.38, 1.0, -0.88, 0.65, -0.12, 0.16], [0.21, 0.45, -0.88, 1.0, -0.45, -0.17, -0.42], [-0.7, -0.29, 0.65, -0.45, 1.0, 0.18, -0.07], [-0.65, 0.33, -0.12, -0.17, 0.18, 1.0, 0.75], [-0.49, 0.51, 0.16, -0.42, -0.07, 0.75, 1.0]])'
+    - shop_words: "['plum', 'river', 'tent', 'grape', 'canal', 'stove']"
+      shop_table: 'np.array([[1.0, -0.39, -0.97, 0.38, 0.52, -0.16], [-0.39, 1.0, 0.22, -0.82, -0.3, -0.03], [-0.97, 0.22, 1.0, -0.33, -0.53, 0.05], [0.38, -0.82, -0.33, 1.0, 0.46, 0.4], [0.52, -0.3, -0.53, 0.46, 1.0, -0.39], [-0.16, -0.03, 0.05, 0.4, -0.39, 1.0]])'
