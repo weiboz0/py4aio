@@ -141,7 +141,7 @@ units:
     note: The argument sets use several widths and row counts. One holds whole numbers, one holds 32-bit numbers,
       and two hold scores so far from zero that an unstable softmax fails. Every width and row count is at least
       two. Each invalid call has one fault, and the array that has it changes from set to set.
-    sets: 5
+    sets: 6
     answers:
     - {what: 'weights, float64', place: part, observe: 'scaled_dot_product_attention_np(q_new, k_new, v_new)[0]',
       under: substituted, strict: float64}
@@ -174,7 +174,7 @@ units:
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     reviewed: 2ffc16a2326a4fb9
-    review_digest: 269e785ec4388955
+    review_digest: d66c53b06f0604ee
   - id: B2-019-p07
     fingerprint: cb36dba84b31151d
     kind: code
@@ -293,7 +293,7 @@ units:
     reviewed: c20c7cf33e4c0b77
     review_digest: b88e4c4db46d76df
   - id: B2-019-p10
-    fingerprint: af3f0973a322feda
+    fingerprint: 1cd570c6369867d7
     kind: code
     packages: [numpy]
     slots:
@@ -301,8 +301,8 @@ units:
     names: [x, heads]
     functions: [split_heads, concat_heads]
     form: expression
-    sets: 5
     note: The argument sets use sizes that all differ from each other, so an exchanged axis changes a shape.
+    sets: 5
     answers:
     - {what: 'split_heads, float64', place: part, observe: 'split_heads(x_new, head_count)', under: substituted,
       strict: float64}
@@ -311,11 +311,13 @@ units:
         head_count))), x_new)', under: substituted, predicate: true}
     - {what: the derivation of the two index maps, place: checklist}
     - {what: 'the fixed probe, with asserts of the dtype and the shapes', place: checklist}
+    - {what: 'only the allowed calls appear, and no `map` in place of a loop, which the ban does not see', place: checklist}
     forbid:
-    - {banned: [np.split, np.array_split, np.concatenate, torch], scope: editor}
+    - {banned: [np.split, np.array_split, np.dsplit, np.hsplit, np.vsplit, np.concatenate, np.concat, np.dstack,
+        np.hstack, np.vstack, np.column_stack, torch], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [split_heads, concat_heads]}}
-    reviewed: af3f0973a322feda
-    review_digest: 538f1f416f4c2b36
+    reviewed: 1cd570c6369867d7
+    review_digest: 6d7e7d34ea7c8fd7
   - id: B2-019-p11
     fingerprint: c42346a6c7374cc5
     kind: package-bound
@@ -842,11 +844,12 @@ units:
     inputs: {trace: given}
     functions: [audit_cross_modal_sources]
     form: expression
-    sets: 10
     note: The other traces are valid ones and traces with one or more of the three named faults, with other sizes,
-      padded nodes and IDs. The fault stands in different places, and the sources are reversed fully or in one field
-      alone. No trace has a fault that the statement gives no code for, such as a nonbinary entry or a target-derived
-      edge. The order of the violations is not fixed, so their codes are sorted.
+      padded nodes and IDs. The fault stands in different places, among them the first and the last entry, row and
+      column of the matrix, and the sources are reversed fully or in one field alone. No trace has a fault that
+      the statement gives no code for, such as a nonbinary entry or a target-derived edge. The order of the violations
+      is not fixed, so their codes are sorted.
+    sets: 12
     answers:
     - {what: 'ok, for the supplied trace', place: part, observe: 'not audit_cross_modal_sources(trace)["ok"]', under: printed,
       predicate: true, survives: {audit_cross_modal_sources.zeros: The value agrees on `ok` for this one trace;
@@ -913,7 +916,7 @@ units:
     - {what: 'reversed-qkv: the affected semantics', place: checklist}
     - {what: 'reversed-qkv: the exact repair', place: checklist}
     reviewed: 49f1612a4d3d1788
-    review_digest: fef51001f71920a7
+    review_digest: b64a2a15e694e775
 - unit: B2-022-probabilistic-latent-models
   concepts:
   - concept: multivariate-gaussian
@@ -1152,8 +1155,8 @@ units:
     cell: 435b2b121d1689e8
     heading: '1. Implicit generative models: the generator and the discriminator'
     tryit: answer
-    task: Five simple generators turn the same kind of noise into rows with two numbers; decide which of the last
-      four have exactly the output distribution of the first.
+    task: The real rows come from the first of five simple generators; decide against which of the other four no
+      discriminator can do better than guessing.
   - concept: denoising-diffusion-probabilistic-models
     notebook: lessons/03-diffusion-forward-process.ipynb
     cell: b2cfcf3038bf08bc

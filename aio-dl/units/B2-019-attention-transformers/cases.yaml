@@ -27,7 +27,7 @@ items:
       v_new: '(np.random.default_rng(13).normal(size=(4, 3))).astype(np.float32)'
       qkv_one_not_numeric: '(np.random.default_rng(11).normal(size=(3, 6)), np.random.default_rng(12).normal(size=(4, 6)), np.array([["1.5"] * 3] * 4))'
       qkv_one_complex: '((np.random.default_rng(11).normal(size=(3, 6))).astype(complex), np.random.default_rng(12).normal(size=(4, 6)), np.random.default_rng(13).normal(size=(4, 3)))'
-      qkv_one_nonfinite: '(np.where(np.arange(18).reshape(3, 6) == 4, np.inf, 0.5), np.random.default_rng(12).normal(size=(4, 6)), np.random.default_rng(13).normal(size=(4, 3)))'
+      qkv_one_nonfinite: '(np.where(np.arange(18).reshape(3, 6) == 10, np.inf, 0.5), np.random.default_rng(12).normal(size=(4, 6)), np.random.default_rng(13).normal(size=(4, 3)))'
       qkv_one_wrong_rank: '(np.random.default_rng(12).normal(size=(3, 2)), np.random.default_rng(13).normal(size=(4, 2)), np.random.default_rng(14).normal(size=(4)))'
       qkv_one_empty: '(np.random.default_rng(12).normal(size=(2, 3)), np.empty((0, 3)), np.empty((0, 5)))'
     # scores far from zero
@@ -48,6 +48,15 @@ items:
       qkv_one_nonfinite: '(np.abs(np.random.default_rng(19).normal(size=(4, 5))), np.random.default_rng(20).normal(size=(3, 5)), np.where(np.arange(6).reshape(3, 2) == 0, np.inf, 0.5))'
       qkv_one_wrong_rank: '(np.random.default_rng(20).normal(size=(2, 4)), np.random.default_rng(21).normal(size=(3, 4)), np.random.default_rng(22).normal(size=(3, 3, 2)))'
       qkv_one_empty: '(np.empty((0, 2)), np.random.default_rng(21).normal(size=(3, 2)), np.random.default_rng(22).normal(size=(3, 4)))'
+    # the invalid rank is one key without its row axis
+    - q_new: 'np.random.default_rng(23).normal(size=(6, 2))'
+      k_new: 'np.random.default_rng(24).normal(size=(4, 2))'
+      v_new: 'np.random.default_rng(25).normal(size=(4, 3))'
+      qkv_one_not_numeric: '(np.random.default_rng(23).normal(size=(6, 2)), np.array([["0.5"] * 2] * 4), np.random.default_rng(25).normal(size=(4, 3)))'
+      qkv_one_complex: '((np.random.default_rng(23).normal(size=(6, 2))).astype(complex), np.random.default_rng(24).normal(size=(4, 2)), np.random.default_rng(25).normal(size=(4, 3)))'
+      qkv_one_nonfinite: '(np.where(np.arange(12).reshape(6, 2) == 11, np.nan, 0.5), np.random.default_rng(24).normal(size=(4, 2)), np.random.default_rng(25).normal(size=(4, 3)))'
+      qkv_one_wrong_rank: '(np.random.default_rng(23).normal(size=(3, 3)), np.random.default_rng(24).normal(size=(3)), np.random.default_rng(25).normal(size=(3, 2)))'
+      qkv_one_empty: '(np.random.default_rng(23).normal(size=(6, 2)), np.empty((0, 2)), np.empty((0, 3)))'
     unreachable:
     - {at: '4:25', reason: 'The line stands in the check of the solution and runs only when a wrong input is accepted.'}
   B2-019-p07:
