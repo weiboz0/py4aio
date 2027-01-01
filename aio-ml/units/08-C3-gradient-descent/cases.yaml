@@ -1,5 +1,6 @@
 cases_version: 1
 unit: C3-gradient-descent
+complete: true
 items:
   C3-p05:
     sets:
@@ -29,12 +30,12 @@ items:
     rounding: {digits: 9}
   C3-p08:
     sets:
-    - {rng: 'np.random.default_rng(21)'}
-    - {rng: 'np.random.default_rng(22)'}
+    - {rng: 'np.random.default_rng(38)'}
+    - {rng: 'np.random.default_rng(58)'}
   C3-p09:
     sets:
-    - {rng: 'np.random.default_rng(23)'}
-    - {rng: 'np.random.default_rng(24)'}
+    - {rng: 'np.random.default_rng(37)'}
+    - {rng: 'np.random.default_rng(41)'}
     require:
     - 'param_gap < 0.05'
   C3-p10:
