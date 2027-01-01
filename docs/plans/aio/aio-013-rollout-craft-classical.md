@@ -1,6 +1,6 @@
 # Plan aio-013 — Roll-out 4: scored checks and Try-its for C11 and C12
 
-**Status:** plan gate, v2.
+**Status:** plan gate, v3.
 **Spec:** design 019 v6 D3 to D9 and §3; the mechanisms of aio-006 and aio-007; the Condition and Rules of aio-008, the swept rules and sliced gate of aio-011, and what aio-012 settled bind here.
 **Repository:** py4aio only. By the owner's decision of 2026-12-31 books and base code are separated (design 020); no new AI content goes into py4kids. The website's own browser run, id ledger, mirror and deployment belong to that separation's plan and are not part of this one.
 **Needs first:** aio-011 and aio-012 merged; the branch is then rebuilt on `main`.
@@ -33,13 +33,14 @@ The remaining 7 rows and 26 Try-its, all in `aio-dl`, are plan aio-015.
 | C11 p24 | array methods were not banned | those that the statement names |
 | C12 p07, p08 | some invalid inputs raise by themselves, so a missing check is not seen | inputs that NumPy accepts silently, each in every role, wrong in one way only; no line for the probe result |
 | C12 p11, p12, p13, p30 | the same fault in the roles of training and probe data | the same |
+| C12 p30 | its tie rule is tested only between equal rows | a start where two different rows are equally far |
 | C12 p09 | two answers equal by contract; the dtype of the probes is never wrong in a case | one becomes a comparison within the stated tolerance; a wrong dtype in each matrix alone, and labels as a column |
 | C12 p13, p19, p20, p21, p26, p30 | predicates that test a dtype, or index a returned array, refuse lists | dtype tests stay as `strict` parts where the statement fixes the type (p20's labels), or as a checklist line (p26); the rest goes through `np.asarray` |
 | C12 p19, p21 | the first rows or columns of large results are sampled | every row and entry |
 | C12 p20 | the near-tie rule was not tested | it is, with data that the review found and tried in both runtimes |
-| C12 p21 | the trial data let a program without any selection pass; the text does not say which families are scaled; swapped columns pass; slowest item | the statement pins the preprocessing of each family. One set, whose `require` keeps: each candidate position wins somewhere, an exact tie, at least two families that choose differently from the printed data, no near-tie that is not exact. Plain values in the fixed order of the clusters |
+| C12 p21 | the trial data let a program without any selection pass; the text does not say which families are scaled; swapped columns pass; slowest item | the statement pins the preprocessing of each family. One set, whose `require` keeps: each candidate position wins somewhere, an exact tie, at least two families that choose differently from the printed data, no near-tie that is not exact. An answer that all tried data leave the same gets its `survives` reason or a checklist line. Plain values in the fixed order of the clusters |
 | C12 p18, p30 | data fixed in prose; the sets changed the shapes that the sentence promises | the names sentence; the shapes of the statement stay |
-| C12 p26, p27, p28, p29 | answers without `presence`; a note that compares with the printed data; a tolerance tighter than the statement's; a parameter that the text fixes is varied | `presence`; neutral note; the statement's absolute tolerance (`decimals`); p27 keeps its fixed parameter and sizes unless the sentence generalizes them |
+| C12 p26, p27, p28, p29 | answers without `presence`; a note that compares with the printed data; a tolerance tighter than the statement's; a parameter that the text fixes is varied | `presence`; neutral note; the statement's absolute tolerance (`decimals`); p27's function takes the parameter as an argument, so the sentence says that it works for other values and sizes, and both vary |
 
 Unchanged: C11 p19; C12 p06, p10. Single set with a reason, fewer than ten cases: C11 p05, p15, p19, p20.
 **Statement changes:** the recipe's scaler and settings where values depend on them (C11), the preprocessing of each family (C12 p21); the names sentence in C11 p07, p14 and C12 p18, p30; "your function must also work for other …" in C12 p19, p20, p21, p26, p29. C11 p17 and p18 keep their lines that read the files back. Nothing corrects an error.
@@ -60,7 +61,7 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 
 | Try-it | Clash | New task |
 |---|---|---|
-| C11 notebook-discipline | p14, Checkpoint 1 | two fresh runs differ in some cells, and who reads whom is given: and which cells call a random function: which of them certainly need a seed |
+| C11 notebook-discipline | p14, Checkpoint 1 | two fresh runs differ in some cells; who reads whom and which cells call a random function are given: which of them certainly need a seed |
 | C11 prediction-function-contract | the lesson's own line | two rules, each for part of the rows: one Series that keeps the contract |
 | C11 metric-driven-iteration | p17 | a log in which some scores come from another split: which changes are accepted |
 | C11 normal-form-answers | a row of the lesson's table | a result with a square root: bring it to the printed normal form, then decode (not the form of mock problem 4.1) |
@@ -71,7 +72,7 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 | C12 ensemble-learning | p12 | one member's probability is missing: what it must reach, with the threshold, the rule for equality and the answers "already" and "never" stated; and whether it can still change the hard vote |
 | C12 k-means | Checkpoint 1, p05 | several labelings, no centroids: all best ones, within a stated tolerance |
 | C12 decision-trees | its prediction function is scored in p11 and p28 | the statement fixes the order of the tests, so that one tree is right; it is compared by value, and no prediction function ships |
-| C12 model comparison | Checkpoint 6A of lesson 02 | outputs of several models: which are probabilities and which are raw scores, also where both lie between 0 and 1 |
+| C12 model comparison | Checkpoint 6A of lesson 02 | outputs of several models, **each with the model and the method that made it**: which may be read as probabilities and which are only scores, also where both lie between 0 and 1 |
 
 **Clearer form, same idea:** C11 hidden-test, writeup, snippets (not the defect of p18), coding submission, CPU/GPU; C12 bagging and boosting: truth values or counts instead of words.
 **As planned:** C12 logistic regression, SVM, split criteria; Lloyd with assignments that are never empty.
@@ -79,7 +80,7 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 ## Phase D — verification (named)
 
 - `cases-check --every-unit`, `teaching-check`, `parity-audit`, hygiene, prereq and coverage checks.
-- **Both runtimes, by a harness of this branch** (Phase A writes it from the research's scripts): it loads the branch's own runner files and runs references, independent solutions, wrong solutions and Try-its, bans and `presence` included, and reports counts and every mismatch. The research's scripts skip Try-its, bans and `presence`, and lean on other worktrees.
+- **Both runtimes, by a harness of this branch** (Phase A writes it from the research's scripts): it takes the runner's Python files, `wide_ints` among them, from the public repository weiboz0/py4kids at commit `0769661c` (the live release), by commit and with recorded checksums, into an ignored folder; after design 020 from the pinned `base/`. It runs references, independent solutions, wrong solutions and Try-its, bans and `presence` included, and reports counts and every mismatch. The research's scripts skip Try-its, bans and `presence`, and lean on other worktrees.
 - **Leaks without a website:** the local export with sentinels planted in all solutions equals the export without them; distinctive values of Sets B and C are searched in it.
 - Content gate: all practice items of both units for kind and form, 31 scored items and 22 Try-its solved blind by both reviewers, in slices, with the trial grader; leak reading of every shipped text.
 - `ci-local.sh --all-books` in py4aio; PDF sample pages by eye.
@@ -104,3 +105,7 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 ### Round 1 (4083848, v1)
 - **[codex] gpt-6.3-astra: REJECT.** Seven blocking and four further findings, all `[FIXED]` in v2: pinned recipes, promised shapes, sampled rows, answers with few values, validation in every role, C11 p15, a harness for both runtimes, names and dtypes, families in C12 p21, check cells, three boxes.
 - **[opus] Opus 5.6: REJECT**, after about 90 trial programs. Three must-fix, nine should-fix and five small findings, all `[FIXED]` in v2; repairs for four of them were tried in both runtimes.
+
+### Round 2 (96a2871, v2)
+- **[codex] gpt-6.3-astra: REJECT.** Nine of eleven closed; two `[FIXED]` in v3: where the harness gets the runner; the model comparison's missing evidence.
+- **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; five nits `[FIXED]` in v3.
