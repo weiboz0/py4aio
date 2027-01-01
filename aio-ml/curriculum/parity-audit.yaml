@@ -3470,8 +3470,8 @@ units:
     cell: c2s2-normal
     heading: From MSE to the normal equations
     tryit: program
-    task: Two clinics share only their own Gram matrices and right-hand sides; find the least-squares coefficients
-      for all their rows together.
+    task: Two clinics share only their own Gram matrices and one least-squares fit each, which need not be unique;
+      find the least-squares coefficients for all their rows together.
   - concept: ols-rank-identifiability-and-pseudoinverse
     notebook: lessons/02-normal-equations-rank-pseudoinverse.ipynb
     cell: c2s2-consistency
