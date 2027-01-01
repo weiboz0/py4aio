@@ -7988,7 +7988,7 @@ units:
     reviewed: b1cd4ad43c419063
     review_digest: 5fb82415ac41b090
   - id: F7-p18
-    fingerprint: 4dc02bf5f155de13
+    fingerprint: 5cc1eb1ebe1722de
     kind: code
     packages: [numpy]
     slots:
@@ -8021,7 +8021,7 @@ units:
         >= 0) and np.all(np.asarray(kkt_residuals_p18) <= 1e-10)', under: printed, predicate: true, property: The
         given check says the same about every right solution.}
     - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'np.shape(slater_point_p18)
-        == (2,) and 2 - slater_point_p18[0] - slater_point_p18[1] < 0', under: printed, predicate: true, invariant: true,
+        == (2,) and 2 - slater_point_p18[0] - slater_point_p18[1] < -1e-12', under: printed, predicate: true, invariant: true,
       property: 'Many points have this property, which the text prints.', survives: {slater_point_p18.shifted: 'Any
           strictly feasible point is right, so a point further inside is right too.'}}
     - {what: '1: the derivation of the dual function', place: checklist}
@@ -8031,8 +8031,8 @@ units:
     - {what: '3: the check of the four KKT conditions', place: checklist}
     - {what: '4: the assumptions that justify a zero gap', place: checklist}
     - {what: '`kkt_residuals_p18` and `dual_value_p18` are computed from the candidate pair, not typed in', place: checklist}
-    reviewed: 4dc02bf5f155de13
-    review_digest: 64e7e6d643ec1c87
+    reviewed: 5cc1eb1ebe1722de
+    review_digest: 7621016e583adcbd
   - id: F7-p19
     fingerprint: d811720df482b84b
     kind: code
@@ -8470,9 +8470,8 @@ units:
     functions: [fused_ce_audit]
     form: expression
     note: The sets mix ordinary rows with rows that carry a shift. The shifts stay under 1,000, because rounding
-      errors of much larger logits can exceed the stated bound in a correct program. At the default `epsilon` the
-      directional errors are rounding noise, so only the stated bound is tested there. Their values are compared
-      on ordinary logits at a large `epsilon`.
+      errors of much larger logits can exceed the stated bound in a correct program. At the default `epsilon` only
+      the stated bound is tested. The values are compared on ordinary logits at a large `epsilon`.
     sets: 3
     answers:
     - {what: loss, place: part, observe: 'fused_ce_audit(logits, labels, directions)["loss"]', under: substituted,
@@ -8503,7 +8502,7 @@ units:
     forbid:
     - {banned: [scipy, torch, autograd, np.clip], scope: editor}
     reviewed: b8bcb2fb9f1692df
-    review_digest: 945b03d8f9f7b981
+    review_digest: 735a8ecf917b6aca
   - id: C8-p22
     fingerprint: 56e1f97252fd17d8
     kind: prose
