@@ -376,13 +376,15 @@ def _most(s: tuple[float, float], b: tuple[float, float], lam_s: float, lam_b: f
     """The largest (p - q) * (lam_b * q - lam_s * p) for p in s and q in b.
 
     It is a saddle, so the largest value is on an edge, and along an edge it is a parabola that opens
-    down: its top, or the end of the edge that is nearer to the top.
+    down: its top, or the end of the edge that is nearer to the top. At strength 0 it is a line.
     """
     def near(x: float, ends: tuple[float, float]) -> float:
         return min(max(x, ends[0]), ends[1])
 
     both = lam_s + lam_b
-    points = [(near(both * q / (2 * lam_s), s), q) for q in b] + [(p, near(both * p / (2 * lam_b), b)) for p in s]
+    points = [(p, q) for p in s for q in b]
+    points += [(near(both * q / (2 * lam_s), s), q) for q in b if lam_s]
+    points += [(p, near(both * p / (2 * lam_b), b)) for p in s if lam_b]
     return max((p - q) * (lam_b * q - lam_s * p) for p, q in points)
 
 
@@ -430,8 +432,9 @@ def test_rounded_weights_may_meet_the_inequality_that_their_print_does_not() -> 
     assert sum(_most(_interval(p), _interval(q), 1.0, 2.0) for p, q in zip(s, b, strict=True)) >= 0
     grid = [x / 1000 for x in range(-50, 51)]
     for p, q in ((1.0, 1.1), (-0.3, 0.2), (0.0, 0.1)):
-        brute = max((p + i - q - j) * (2 * (q + j) - (p + i)) for i in grid for j in grid)
-        assert abs(_most((p - 0.05, p + 0.05), (q - 0.05, q + 0.05), 1.0, 2.0) - brute) < 1e-3
+        for lam_s, lam_b in ((1.0, 2.0), (0.0, 2.0)):
+            brute = max((p + i - q - j) * (lam_b * (q + j) - lam_s * (p + i)) for i in grid for j in grid)
+            assert abs(_most((p - 0.05, p + 0.05), (q - 0.05, q + 0.05), lam_s, lam_b) - brute) < 1e-3
 
 
 def test_p16_equation_holds_for_real_ridge_fits() -> None:

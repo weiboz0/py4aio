@@ -24,7 +24,7 @@ The text says so now, and the names in the code are unchanged.
 
 **Corrected:** 2027-01-01 (Plan aio-016)
 
-Two ridge models that were fitted to the same training data, with the printed weights and strengths, cannot have the two printed totals.
+Two ridge models that were fitted to the same training data, with the printed weights and strengths, cannot have the two totals that the text printed before this correction.
 Model B's total is 11.5 now.
 No answer changed.
 
