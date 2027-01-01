@@ -8531,49 +8531,48 @@ units:
     cell: 8af1592e
     heading: 3. PCA = the SVD of the Centered Data
     tryit: program
-    task: Find the direction along which the rows of a small table spread most, and return the sample variance of
-      their scores along it.
+    task: Order the rows of a small table along the direction in which they vary most, beginning at the end of the
+      side on which the first row lies.
   - concept: truncated-svd-practice
     notebook: lessons/03-truncated-svd-practice.ipynb
     cell: e9f7afa0
     heading: 3. Rank-$r$ Truncation and What It Costs to Store
     tryit: program
-    task: Rebuild a small matrix from its few strongest singular parts, and return it with the count of numbers
-      that those parts store.
+    task: Find the row that the truncation of a table to a given rank damages most, and the length of its error.
   - concept: umap-concept
     notebook: lessons/04-maps-and-structure.ipynb
     cell: 5ef6afae
     heading: 4. Unrolling the Ribbon, and the Neighbor-Graph Idea
     tryit: answer
-    task: From a small table of original distances, list the links of its nearest-neighbor graph, and say which
-      of two given layouts a neighbor-graph method would prefer.
+    task: A small distance table is changed in four ways; tell for each change whether the nearest-neighbor graph
+      stays the same.
   - concept: local-vs-global-structure
     notebook: lessons/04-maps-and-structure.ipynb
     cell: adcb2579
     heading: 5. A Local-Structure Metric You Can Compute
     tryit: program
-    task: Return the rows of a small table whose nearest neighbor changes when one named coordinate is dropped.
+    task: With the true nearest neighbor of each row given, score two maps by the average place that these neighbors
+      take, and tell which map keeps local structure better.
   - concept: pca-centered-covariance-eigenproblem-derivation
     notebook: lessons/02-pca-covariance-and-numpy-class.ipynb
     cell: c9s2-rayleigh
     heading: 2. Directional variance becomes an eigenproblem
     tryit: answer
-    task: Given a small covariance matrix and one unit direction, work out the variance along it, and decide from
-      the matrix product whether it is a principal direction.
+    task: From a covariance matrix alone, tell which of five given directions are those at which the variance does
+      not start to change for any small turn.
   - concept: numpy-pca-class-from-scratch
     notebook: lessons/02-pca-covariance-and-numpy-class.ipynb
     cell: c9s2-class-contract
     heading: 5. The reusable `NumpyPCA` fit-state contract
     tryit: program
-    task: Repair a class whose `transform` centers new rows with their own mean, so that a single new row gets the
-      score that the training table defines.
+    task: After a model was fitted to several tables in turn, some of them refused, return the sizes of the scores
+      that it gives to a new row.
   - concept: pca-black-box-insufficiency
     notebook: lessons/02-pca-covariance-and-numpy-class.ipynb
     cell: c9s2-worked
     heading: '7. Worked exam-style example: certify a PCA implementation'
     tryit: answer
-    task: A PCA routine reports kept ratios that always add up to one; use the given full spectrum to work out the
-      right ratios, and name the denominator that the routine got wrong.
+    task: By hand, tell which of four contract tests the plausible outputs of an unknown PCA routine pass.
   items:
   - id: C9-p01
     fingerprint: df64de958a46ac7e
@@ -9340,78 +9339,78 @@ units:
     cell: '43522250'
     heading: '1. Convolution in 1-D: a Sliding Local Weighted Sum'
     tryit: program
-    task: Slide a short kernel along a list of readings without flipping it, and return the start of the window
-      that matches the kernel most strongly.
+    task: From a list of readings, a saved output and several kernels, some of them mirror images, find the kernel
+      that made the output.
   - concept: feature-maps
     notebook: lessons/01-convolution-and-feature-maps.ipynb
     cell: f66901a6
     heading: '6. Feature Maps: a Bank of Detectors, Stacked'
     tryit: answer
-    task: A small bank of kernels meets one image patch; work out the value that each feature map holds at that
-      position, and give the channel count of the output.
+    task: A bank of three kernel stacks meets an image with two channels; work out the value of each feature map
+      at one position, and how many numbers the output holds.
   - concept: receptive-field
     notebook: lessons/01-convolution-and-feature-maps.ipynb
     cell: 7444ed88
     heading: '7. The Receptive Field: What One Output Sees'
     tryit: answer
-    task: The first layer of a stack has a stride above one; find the smallest kernel for the second layer that
-      lets one output see a stated width of input.
+    task: With the kernels and strides of two layers given, find the smallest odd kernel of a third layer that lets
+      one output see a stated width, before and after the two strides change places.
   - concept: feature-hierarchy
     notebook: lessons/01-convolution-and-feature-maps.ipynb
     cell: 46164ba8
     heading: '8. The Feature Hierarchy: Early Layers vs Late Layers'
     tryit: answer
-    task: Given the receptive field of each layer and the pixel widths of an edge and a wheel, name the first layer
-      that could detect each one.
+    task: From the shapes of five maps in mixed order, choose for two jobs the deepest map that always gives two
+      things a stated number of pixels apart two different positions.
   - concept: resnet-architecture
     notebook: lessons/02-resnet-reading.ipynb
     cell: 98d5f7ed
     heading: 2. Top-Level Anatomy via `named_children`
     tryit: answer
-    task: From the blocks per stage of a deeper network of the same design, work out the number of weighted layers
-      that its name counts.
+    task: From the number in the name of a smaller network of the same design, find the missing number of blocks,
+      and the number of weighted layers before the third stage.
   - concept: bottleneck-blocks
     notebook: lessons/02-resnet-reading.ipynb
     cell: c5e9df6b
     heading: '4. Inside a Stage: the Bottleneck Block'
     tryit: answer
-    task: For a stage of a given width, write the input and output channels of the three convolutions of an interior
-      block, and say which one looks at neighboring pixels.
+    task: One position of the input of two interior blocks changes; work out at how many positions the output can
+      change after parts of the first block and after both.
   - concept: model-truncation
     notebook: lessons/03-truncation-and-transfer.ipynb
     cell: f4c41696
     heading: '2. Truncation: `nn.Sequential` over a Slice of `children()`'
     tryit: answer
-    task: Give the slice of the list of top-level pieces that drops only the pooling and scoring pieces, and the
-      shape it returns for a batch of square photos.
+    task: From the shape of a saved stage output, find the slice of the list of top-level pieces that carries on
+      to the last feature maps, and the channels and height that it returns.
   - concept: layer-freezing
     notebook: lessons/03-truncation-and-transfer.ipynb
     cell: d0072583
     heading: 4. Freezing at Scale
     tryit: answer
-    task: A loop freezes every parameter whose name starts with one given prefix; from a short list of names and
-      sizes, give the counts of frozen tensors and of trainable scalars.
+    task: A loop freezes by a name prefix that also catches another layer; from a list of names, shapes and flags,
+      give the counts of frozen tensors and of trainable scalars.
   - concept: transfer-learning
     notebook: lessons/03-truncation-and-transfer.ipynb
     cell: 8221fa93
     heading: '5. Transfer Learning: Frozen Backbone, Fresh Head'
     tryit: answer
-    task: A frozen trunk ends in a given number of channels and the new task has a given number of classes; work
-      out the trainable parameter count and the output shape for a batch.
+    task: From the frozen and trainable counts of five builds on an invented network, tell which fit a wholly frozen
+      trunk with a wholly trainable fresh head, for some choice of the cut.
   - concept: tensor-shape-tracing
     notebook: lessons/02-resnet-reading.ipynb
     cell: c7shape-c36
     heading: '8. Tensor Shape Tracing: Channels and Grids'
     tryit: answer
-    task: From the input shape, output shape, kernel and padding of one layer, recover its output channels and the
-      only stride along each axis that fits.
+    task: For a layer whose kernel, stride and padding differ by axis, find the smallest and the largest input height
+      that give a stated output height.
   - concept: cnn-training
     notebook: lessons/04-cnn-training-and-fine-tuning.ipynb
     cell: 04-cnn-training-and-fine-tuning-05
     heading: 2. Deterministic synthetic images and a complete training step
     tryit: answer
-    task: Two weights did not move in a training step; from each one's flag, gradient and place in the optimizer,
-      name the cause and the repair.
+    task: From the code of one training step with frozen, unowned and unused layers, give the numbers of the listed
+      tensors that hold other values afterwards.
   items:
   - id: C10-p01
     fingerprint: 92fed8903365f068
