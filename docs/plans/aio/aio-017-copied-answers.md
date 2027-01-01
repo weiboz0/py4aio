@@ -1,6 +1,6 @@
 # aio-017 — Problems whose answer stands in a lesson
 
-**Status:** draft v5.
+**Status:** plan gate CLOSED on v5 (2027-01-01).
 **Repository:** py4aio only. Nothing goes to py4kids (design 020, step "The AI copy in py4kids": it takes no new content).
 **Diagnosis:** two independent surveys of both books on main `48c3dbf` (Codex `gpt-6.3-astra`; Opus 5.6): lessons, overviews, reviews and Try-its against all 585 practice problems and both mock tests.
 
@@ -13,7 +13,7 @@ The points of a challenge problem, of a mock question, or of a number to be foun
 ## The rules
 
 - Teaching a method and then practising it is right. **No theorem, method or library call leaves a lesson,** because nothing may be assessed that was not taught.
-- **The copy test.** After the repair: can the deliverable be made by pasting something that the student already has, and renaming? What the student has is the lessons, overviews, reviews, Try-its with their keys, **the statements of all other problems,** **and the solutions of Set A, which the student edition prints,** of this unit and all earlier ones. New numbers pass this test only where a number is the deliverable; where a function or a proof is the deliverable, the demand must change.
+- **The copy test.** After the repair: can the deliverable be made by pasting something that the student already has, and renaming? What the student has is the lessons, overviews, reviews, Try-its with their keys, **the statements of all other problems,** **and the solutions of Set A, which the student edition prints,** of this unit and all earlier ones. New numbers pass this test only where a number is the deliverable; where a function or a proof is the deliverable, the demand must change, or the ready-made version must leave the lesson while the method stays.
 - **What must pass it: each demand that the tables of phases A, B and C change or add.** It is judged on that demand, by a person (phase D 1), not by counting a problem's scored parts: those also hold checks of steps that the lesson builds and the problem uses, and written work that no check sees. Existing checks stay.
 - **What may stay as it is,** in Set C and the mocks: a step that a lesson builds and a larger task uses (a helper, scored or not); a mock question of five points that tests recall or one library call (5.2, 5.6, 5.8); an exact restatement of a rule of the contest, and the finding of a breach of it (the CPU/GPU boundary in C11's write-ups, which the coverage map wants practised). The report names each one that a survey or a review of this plan calls a copy, with its own reason.
 - **Set B** keeps its many problems that ask for a taught function or proof (about 60): rehearsing the exam's standard tasks is their purpose. Repaired are those where the **asked result** itself is already printed.
@@ -116,3 +116,10 @@ All `[FIXED]` in v4.
 - **[codex] gpt-6.3-astra: REJECT,** for the three rules as worded (a majority of scored parts, every mock question, quoted declarations) and C10 p18's share of active cells. All changed repairs are found sound.
 
 `[FIXED]` in v5: the copy test is asked of each demand that this plan changes or adds, and what may stay is named by kind. `[WONTFIX]` 5.2, 5.6 and 5.8 change: recall and single calls are what such questions test.
+
+### Round 5 (cfdcea0, v5): CONSENSUS
+- **[codex] gpt-6.3-astra: APPROVE WITH NITS;** the nit is in. [opus] Opus 5.6 had asked for no further round after v3's one sentence.
+
+## Content Review
+
+## Post-Execution Report
