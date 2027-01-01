@@ -1153,4 +1153,46 @@ ranks = competition_ranks(values)
 equal = values[:, np.newaxis] == values
 tie_ok = bool(np.all((ranks[:, np.newaxis] == ranks)[equal]))
 ''')],
+    # The unit's in-class Try-its (plan aio-013), solved from the lesson's text alone.
+    "c11-try-prediction-contract": [("opus", '''\
+def predict_labels(X_test):
+    tall = X_test["height_cm"] > 20
+    leafy = X_test["leaves"] >= 8
+    code = np.where(X_test["indoors"] == 1, tall, leafy)
+    return pd.Series(np.where(code, "repot", "keep"), index=X_test.index)
+'''), ("opus", '''\
+def predict_labels(X_test):
+    # row by row, in the order of the table
+    answers = []
+    for inside, height, leaves in zip(X_test["indoors"], X_test["height_cm"], X_test["leaves"]):
+        code = int(height > 20) if inside == 1 else int(leaves >= 8)
+        answers.append(["keep", "repot"][code])
+    return pd.Series(answers, index=X_test.index, name="label")
+''')],
+    "c11-try-api-constraints": [("opus", '''\
+def first_alarm(table, limits):
+    above = table > limits[:, None]
+    return np.where(above.any(axis=1), above.argmax(axis=1), -1)
+'''), ("opus", '''\
+def first_alarm(table, limits):
+    # columns before the first alarm: those where no level has been above the limit so far
+    quiet = (np.cumsum(table > limits.reshape(-1, 1), axis=1) == 0).sum(axis=1)
+    return np.where(quiet == table.shape[1], -1, quiet)
+''')],
+    "c11-try-metric-iteration": [("opus", '''\
+def accepted_changes(log):
+    current = log[0]
+    names = []
+    for trial in log[1:]:
+        fair = trial["carve"] == current["carve"] and trial["metric"] == current["metric"]
+        if fair and trial["score"] > current["score"]:
+            current = trial
+            names.append(trial["change"])
+    return names
+'''), ("opus", '''\
+def accepted_changes(log):
+    # the current score is the best of all comparable scores so far
+    fair = [t for t in log if (t["carve"], t["metric"]) == (log[0]["carve"], log[0]["metric"])]
+    return [t["change"] for i, t in enumerate(fair) if i > 0 and t["score"] > max(u["score"] for u in fair[:i])]
+''')],
 }
