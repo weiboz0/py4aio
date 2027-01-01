@@ -443,4 +443,131 @@ probe_scores = (np.stack([P, N]) * w).sum(axis=1) + b
 probe_outputs = step_activation(probe_scores)
 print(boundary_scores, probe_scores, probe_outputs)
 ''')],
+    "c6-try-perceptron": [("opus", '''\
+def smallest_bias(weights, danger):
+    sums = (danger * weights).sum(axis=1)
+    return -sums.min()
+
+print(smallest_bias(alarm_weights, danger_rows))
+'''), ("opus: the bias that each row needs, and the largest of them", '''\
+def smallest_bias(weights, danger):
+    needed = [-sum(w * x for w, x in zip(weights, row)) for row in danger]
+    return float(max(needed))
+
+print(smallest_bias(alarm_weights, danger_rows))
+''')],
+    "c6-try-threshold-activation": [("opus", '''\
+def horn(readings, limits, need):
+    fired = (readings >= limits).astype(float)
+    return (fired.sum(axis=1) >= need).astype(float)
+
+print(horn(gas_log, gas_limits, sensors_needed))
+'''), ("opus: two layers of step units", '''\
+def step(z):
+    return (z >= 0).astype(float)
+
+def horn(readings, limits, need):
+    sensors = step(readings - limits)
+    return step(sensors.sum(axis=1) - need)
+
+print(horn(gas_log, gas_limits, sensors_needed))
+''')],
+    "c6-try-activation-functions": [("opus", '''\
+def which_activation(z, out):
+    made = {"step": (z >= 0).astype(float), "tanh": np.tanh(z), "relu": np.maximum(z, 0)}
+    errors = {name: np.abs(values - out).max() for name, values in made.items()}
+    return min(errors, key=errors.get)
+
+for z, out in [(z_unit_a, out_unit_a), (z_unit_b, out_unit_b), (z_unit_c, out_unit_c)]:
+    print(which_activation(z, out))
+'''), ("opus: two exact tests, and tanh is what is left", '''\
+def which_activation(z, out):
+    if np.array_equal(out, z >= 0):
+        return "step"
+    if np.array_equal(out, np.maximum(z, 0)):
+        return "relu"
+    return "tanh"
+
+print(which_activation(z_unit_a, out_unit_a))
+print(which_activation(z_unit_b, out_unit_b))
+print(which_activation(z_unit_c, out_unit_c))
+''')],
+    "c6-try-relu-activation": [("opus", '''\
+def larger(p, q):
+    return q + relu_unit(p - q)
+
+def smaller(p, q):
+    return p - relu_unit(p - q)
+
+print(larger(north_temp, south_temp), smaller(north_temp, south_temp))
+'''), ("opus: the difference the other way round, and the smaller from the larger", '''\
+def larger(p, q):
+    return p + relu_unit(q - p)
+
+def smaller(p, q):
+    return p + q - larger(p, q)
+
+print(larger(north_temp, south_temp), smaller(north_temp, south_temp))
+''')],
+    "c6-try-mlp-architecture": [("opus", '''\
+def find_widths(matrices):
+    next_width = {W.shape[1]: W.shape[0] for W in matrices}
+    width = (set(next_width) - set(next_width.values())).pop()
+    widths = [width]
+    while width in next_width:
+        width = next_width[width]
+        widths.append(width)
+    return widths
+
+print(find_widths(floor_weights))
+'''), ("opus: a chain that grows at both ends", '''\
+def find_widths(matrices):
+    left = [W.shape for W in matrices]
+    units, inputs = left.pop()
+    widths = [inputs, units]
+    while left:
+        units, inputs = left.pop(0)
+        if inputs == widths[-1]:
+            widths.append(units)
+        elif units == widths[0]:
+            widths.insert(0, inputs)
+        else:
+            left.append((units, inputs))
+    return widths
+
+print(find_widths(floor_weights))
+''')],
+    "c6-try-decision-boundaries-geometric": [("opus", '''\
+def early_bias(w, b, reach):
+    return b + reach * np.sqrt((w ** 2).sum())
+
+print(early_bias(shallow_w, shallow_b, warn_km))
+'''), ("opus: from a point of the old line, reach km straight out to the new one", '''\
+def early_bias(w, b, reach):
+    length = np.sqrt(w[0] ** 2 + w[1] ** 2)
+    on_old = -b * w / length ** 2
+    on_new = on_old - reach * w / length
+    return float(-(w * on_new).sum())
+
+print(early_bias(shallow_w, shallow_b, warn_km))
+''')],
+    "c6-try-weight-init-variance": [("opus", '''\
+def layer_sigmas(widths, input_var):
+    inputs = np.array(widths[:-1], dtype=float)
+    variances = np.ones(len(inputs))
+    variances[0] = input_var
+    return 1 / np.sqrt(inputs * variances)
+
+print(layer_sigmas(plan_widths, plan_var))
+'''), ("opus: layer by layer, with the variance that arrives", '''\
+def layer_sigmas(widths, input_var):
+    sigmas = []
+    arriving = input_var
+    for n_inputs in widths[:-1]:
+        sigmas.append((n_inputs * arriving) ** -0.5)
+        arriving = n_inputs * sigmas[-1] ** 2 * arriving
+    return np.array(sigmas)
+
+print(layer_sigmas(plan_widths, plan_var))
+''')],
 }
