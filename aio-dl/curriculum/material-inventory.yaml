@@ -16670,7 +16670,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb
   kind: notebook
-  semantic_sha256: 7a4ec7200322fd6efe49e6055596032f7227ef73de5b3ebfb6dde4c7e349ceb2
+  semantic_sha256: 37b2c083f1320613d9b7bcda06900fe9a3c5eff3fa06e29fd456b890649c437f
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions :: cell 1'
     heading_path:
@@ -17727,7 +17727,7 @@ notebooks:
   - val_x.double
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb
   kind: notebook
-  semantic_sha256: 45abf1ce8ba90a3aced57d9df414585a709c4b391dc12460d1bc5cfa4117cdf8
+  semantic_sha256: 54bce86a38ed3bf316a4b56ad24f6db7dd81f02e317a62095dda49aeea450dda
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb :: B2-024 — Session 6:
       Mixture-Function Parameter Regression :: cell 1'
