@@ -1,0 +1,453 @@
+cases_version: 1
+unit: C12-classical-models
+complete: true
+items:
+  C12-p06:
+    rounding:
+      digits: 9
+    sets:
+    - z_new: np.array(2.5)
+      y_new: np.array(0.0)
+      z_text: np.array(["a", "b"])
+      z_empty: np.array([])
+      z_nonfinite: np.array([1.0, np.nan])
+      y_text: np.array([0.0, 1.0])
+      y_misshapen: np.zeros((1, 1))
+      y_empty: np.array([])
+      y_nonfinite: np.array([0.0, 1.0])
+      y_invalid: np.array(0.5)
+    - z_new: np.array([-12000.0, -800.0, -0.75, 1.25, 750.0, 9000.0])
+      y_new: np.array([1.0, 0.0, 1.0, 0.0, 0.0, 1.0])
+      z_text: np.array([["x"]])
+      z_empty: np.empty((0, 3))
+      z_nonfinite: np.array([[np.inf, 0.0]])
+      y_text: np.array([[1.0]])
+      y_misshapen: np.array([1.0])
+      y_empty: np.empty((0, 3))
+      y_nonfinite: np.array([[1.0, 0.0]])
+      y_invalid: np.array([1.0, 0.0, 2.0, 0.0, 0.0, 1.0])
+    - z_new: np.array([[0.5, -2.0], [-35.0, 41.0], [6.0, -5000.0]])
+      y_new: np.array([[1.0, 1.0], [0.0, 1.0], [0.0, 1.0]])
+      z_text: np.array("x")
+      z_empty: np.empty((2, 0))
+      z_nonfinite: np.array([-np.inf, 2.0, 1.0])
+      y_text: np.array(1.0)
+      y_misshapen: np.array([1.0, 0.0])
+      y_empty: np.empty((2, 0))
+      y_nonfinite: np.array([0.0, 1.0, 0.0])
+      y_invalid: np.array([[1.0, -1.0], [0.0, 1.0], [0.0, 1.0]])
+    unreachable:
+    - at: '2:8'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '4:16'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+  C12-p07:
+    sets:
+    - X_new: np.random.default_rng(1).normal(size=(7, 3)) * 1.5
+      y_new: np.random.default_rng(2).integers(0, 2, 7).astype(float)
+      rate: '0.35'
+      step_count: '5'
+      one_bad_matrix: (np.array([[0.5, 1.0]]), np.array([1.0]))
+      y_misshapen: np.array([1.0])
+      X_wrong_type: (np.random.default_rng(1).normal(size=(7, 3)) * 1.5).astype(int)
+      y_wrong_type: (np.random.default_rng(2).integers(0, 2, 7).astype(float)).astype(int)
+      X_nonfinite: np.where(np.arange(21).reshape(7, 3) == 1, np.nan, 0.5)
+      y_invalid: np.where(np.arange(7) == 1, 2.0, 1.0)
+      rate_invalid: '0.0'
+      step_count_invalid: '0'
+    - X_new: np.random.default_rng(3).normal(size=(5, 2)) * 1.5
+      y_new: np.random.default_rng(4).integers(0, 2, 5).astype(float)
+      rate: '0.05'
+      step_count: '3'
+      one_bad_matrix: (np.empty((3, 0)), np.array([0.0, 1.0, 1.0]))
+      y_misshapen: (np.random.default_rng(4).integers(0, 2, 5).astype(float))[:, None]
+      X_wrong_type: (np.random.default_rng(3).normal(size=(5, 2)) * 1.5).astype(np.float32)
+      y_wrong_type: (np.random.default_rng(4).integers(0, 2, 5).astype(float)).astype(np.float32)
+      X_nonfinite: np.where(np.arange(10).reshape(5, 2) == 1, np.inf, 0.5)
+      y_invalid: np.where(np.arange(5) == 1, np.nan, 1.0)
+      rate_invalid: '-0.1'
+      step_count_invalid: '-2'
+    - X_new: np.random.default_rng(6).normal(size=(9, 4)) * 1.5
+      y_new: np.random.default_rng(7).integers(0, 2, 9).astype(float)
+      rate: '1.5'
+      step_count: '12'
+      one_bad_matrix: (np.array([0.5, 1.5, -1.0]), np.array([0.0, 1.0, 1.0]))
+      y_misshapen: np.array([0.0])
+      X_wrong_type: (np.random.default_rng(6).normal(size=(9, 4)) * 1.5).astype(int)
+      y_wrong_type: (np.random.default_rng(7).integers(0, 2, 9).astype(float)).astype(bool)
+      X_nonfinite: np.where(np.arange(36).reshape(9, 4) == 1, -np.inf, 0.5)
+      y_invalid: np.where(np.arange(9) == 1, -1.0, 1.0)
+      rate_invalid: '0'
+      step_count_invalid: '0'
+    unreachable:
+    - at: '2:20'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+  C12-p08:
+    sets:
+    - X_new: np.array([[1.0, 0.0], [-2.0, 1.0], [0.25, 3.0], [4.0, -1.0], [0.5, 0.5]])
+      t_new: np.array([1.0, -1.0, 1.0, -1.0, 1.0])
+      w_new: np.array([0.5, 0.25])
+      b_new: '0.5'
+      C_new: '2.0'
+      rate: '0.05'
+      one_wrong_shape: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1.0]), np.array([0.5, 1.0]))
+      one_wrong_type: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1, -1, 1]), np.array([0.5, 1.0]))
+      one_nonfinite: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1.0, -1.0, 1.0]), np.array([np.nan,
+        1.0]), 0.2, 1.5)
+      t_invalid: np.array([0.0, 1.0, -1.0, 1.0, -1.0])
+      C_invalid: '0.0'
+      rate_invalid: '-0.1'
+    - X_new: np.array([[1.0, 3.0], [0.25, 3.5], [-3.15, 1.0]])
+      t_new: np.array([1.0, -1.0, -1.0])
+      w_new: np.array([2.0, 0.0])
+      b_new: '-1.0'
+      C_new: '0.75'
+      rate: '0.3'
+      one_wrong_shape: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1.0, -1.0, 1.0]), np.array([[0.5],
+        [1.0]]))
+      one_wrong_type: (np.array([[1, 2], [0, 1], [3, 1]]), np.array([1.0, -1.0, 1.0]), np.array([0.5, 1.0]))
+      one_nonfinite: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1.0, -1.0, 1.0]), np.array([0.5,
+        1.0]), np.inf, 1.5)
+      t_invalid: np.array([2.0, 1.0, -1.0])
+      C_invalid: '-1.0'
+      rate_invalid: '0.0'
+    - X_new: np.array([[1.0, 2.0, 0.0], [0.5, 0.0, 1.0], [-1.0, 1.0, 1.0], [0.0, 0.5, -2.0]])
+      t_new: np.array([1.0, 1.0, -1.0, -1.0])
+      w_new: np.array([0.5, -0.25, 1.5])
+      b_new: '1.0'
+      C_new: '3.5'
+      rate: '0.01'
+      one_wrong_shape: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([[1.0], [-1.0], [1.0]]), np.array([0.5,
+        1.0]))
+      one_wrong_type: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1.0, -1.0, 1.0]), np.array([0.5,
+        1.0], dtype=np.float32))
+      one_nonfinite: (np.where(np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]) == 2.0, np.nan, 1.0), np.array([1.0,
+        -1.0, 1.0]), np.array([0.5, 1.0]), 0.0, 0.5)
+      t_invalid: np.array([np.nan, 1.0, 1.0, -1.0])
+      C_invalid: '-0.5'
+      rate_invalid: '0'
+    - X_new: np.array([[1.0, 0.0, 2.0, -1.0], [0.5, 1.0, 0.0, 0.0], [-2.5, 0.0, 1.0, 1.0], [2.0, 0.0, 0.0, 0.0], [0.0,
+        1.0, -1.0, 3.0], [4.0, 0.5, 0.0, 1.0]])
+      t_new: np.array([1.0, 1.0, -1.0, 1.0, 1.0, -1.0])
+      w_new: np.array([0.5, -0.5, 0.25, 0.75])
+      b_new: '0.75'
+      C_new: '0.6'
+      rate: '0.45'
+      one_wrong_shape: (np.array([0.5, 1.0]), np.array([1.0]), np.array([0.5, 1.0]))
+      one_wrong_type: ((np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]])).astype(np.float32), np.array([1.0, -1.0,
+        1.0]), np.array([0.5, 1.0]))
+      one_nonfinite: (np.array([[0.5, 1.0], [2.0, -1.0], [1.0, 0.25]]), np.array([1.0, -1.0, 1.0]), np.array([0.5,
+        1.0]), 0.2, np.inf)
+      t_invalid: np.array([0.5, 1.0, 1.0, -1.0, 1.0, 1.0])
+      C_invalid: '0'
+      rate_invalid: '-3'
+    unreachable:
+    - at: '2:21'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+  C12-p09:
+    sets:
+    - X_new: np.random.default_rng(1).normal(size=(14, 2)) * 1.2
+      y_new: (np.sum((np.random.default_rng(1).normal(size=(14, 2)) * 1.2) ** 2, axis=1) < 2.6).astype(int)
+      probes: np.random.default_rng(2).normal(size=(5, 2)) * 1.3
+      X_wrong_type: (np.random.default_rng(1).normal(size=(14, 2)) * 1.2).astype(np.float32)
+      probes_wrong_type: (np.random.default_rng(2).normal(size=(5, 2)) * 1.3).astype(int)
+      one_nonfinite: (np.where(np.arange(28).reshape(14, 2) == 2, np.nan, np.random.default_rng(1).normal(size=(14,
+        2)) * 1.2), np.arange(14) % 2, np.random.default_rng(2).normal(size=(5, 2)) * 1.3)
+      probes_misshapen: np.random.default_rng(3).normal(size=(5, 3)) * 1.5
+      y_misshapen: np.arange(13) % 2
+      y_wrong_type: (np.arange(14) % 2).astype(float)
+      y_three_classes: np.arange(14) % 3
+      y_one_class: np.zeros(14, dtype=int)
+    - X_new: np.random.default_rng(4).normal(size=(20, 3)) * 1.2
+      y_new: (np.sum((np.random.default_rng(4).normal(size=(20, 3)) * 1.2) ** 2, axis=1) < 3.9).astype(int)
+      probes: np.random.default_rng(5).normal(size=(7, 3)) * 1.3
+      X_wrong_type: (np.random.default_rng(4).normal(size=(20, 3)) * 1.2).astype(int)
+      probes_wrong_type: (np.random.default_rng(5).normal(size=(7, 3)) * 1.3).astype(np.float32)
+      one_nonfinite: (np.random.default_rng(4).normal(size=(20, 3)) * 1.2, np.arange(20) % 2, np.where(np.arange(21).reshape(7,
+        3) == 1, np.inf, np.random.default_rng(5).normal(size=(7, 3)) * 1.3))
+      probes_misshapen: np.random.default_rng(6).normal(size=(7, 4)) * 1.5
+      y_misshapen: np.arange(19) % 2
+      y_wrong_type: (np.arange(20) % 2).astype(np.float32)
+      y_three_classes: np.arange(20) % 3
+      y_one_class: np.ones(20, dtype=int)
+    - X_new: np.random.default_rng(8).normal(size=(12, 4)) * 1.2
+      y_new: (np.sum((np.random.default_rng(8).normal(size=(12, 4)) * 1.2) ** 2, axis=1) < 5.2).astype(int)
+      probes: np.random.default_rng(9).normal(size=(5, 4)) * 1.3
+      X_wrong_type: (np.random.default_rng(8).normal(size=(12, 4)) * 1.2).astype(str)
+      probes_wrong_type: (np.random.default_rng(9).normal(size=(5, 4)) * 1.3).astype(np.float32)
+      one_nonfinite: (np.random.default_rng(8).normal(size=(12, 4)) * 1.2, np.arange(12) % 2, np.where(np.arange(20).reshape(5,
+        4) == 3, np.nan, np.random.default_rng(9).normal(size=(5, 4)) * 1.3))
+      probes_misshapen: np.random.default_rng(10).normal(size=(5, 5)) * 1.5
+      y_misshapen: np.arange(11) % 2
+      y_wrong_type: (np.arange(12) % 2).astype(str)
+      y_three_classes: np.arange(12) % 3
+      y_one_class: np.ones(12, dtype=int)
+    unreachable:
+    - at: '4:28'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+  C12-p10:
+    sets:
+    - X_new: np.array([[1.0, 3.0, 2.0], [1.0, 1.5, 2.0], [1.0, 4.0, 0.5], [1.0, 0.0, 3.5], [1.0, 2.0, 1.0]])
+      y_new: np.array([2, 0, 2, 1, 0])
+      X_unsplittable: np.array([[3.0, 1.0], [3.0, 1.0], [3.0, 1.0], [3.0, 1.0], [3.0, 1.0]])
+    - X_new: np.array([[0.5, 0.5], [2.0, 2.0], [3.5, 3.5], [6.0, 6.0], [7.0, 7.0]])
+      y_new: np.array([1, 1, 0, 0, 1])
+      X_unsplittable: np.ones((5, 1))
+    - X_new: np.random.default_rng(3).integers(0, 9, (17, 4)) / 2
+      y_new: np.random.default_rng(4).integers(0, 4, 17)
+      X_unsplittable: np.full((17, 3), -2.5)
+    unreachable:
+    - at: '2:10'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '2:12'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '2:14'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '2:16'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+  C12-p11:
+    sets:
+    - X_new: np.array([[3.0, 2.0], [5.0, 2.0], [2.0, 0.0], [0.0, 4.0], [4.0, 5.0], [1.0, 1.0], [6.0, 5.0]])
+      y_new: np.array([4, 3, 3, 1, 1, 3, 1])
+      depth_limit: '4'
+      row_limit: '2'
+      tree_new: '{"feature": 1, "threshold": 2.25, "left": {"prediction": 4}, "right": {"feature": 0, "threshold":
+        -1.75, "left": {"prediction": 12}, "right": {"prediction": 3}}}'
+      probes: np.array([[-1.75, 2.75], [0.0, 2.25], [-1.0, 7.0], [-3.0, 1.0]])
+      X_wrong_type: (np.array([[3.0, 2.0], [5.0, 2.0], [2.0, 0.0], [0.0, 4.0], [4.0, 5.0], [1.0, 1.0], [6.0, 5.0]])).astype(int)
+      X_nonfinite: np.where(np.arange(14).reshape(7, 2) == 1, np.nan, np.array([[3.0, 2.0], [5.0, 2.0], [2.0, 0.0],
+        [0.0, 4.0], [4.0, 5.0], [1.0, 1.0], [6.0, 5.0]]))
+      y_wrong_type: (np.array([4, 3, 3, 1, 1, 3, 1])).astype(float)
+      y_misshapen: np.arange(9) % 2
+      depth_invalid: '-1'
+      row_limit_invalid: '0'
+      probes_wrong_type: (np.array([[-1.75, 2.75], [0.0, 2.25], [-1.0, 7.0], [-3.0, 1.0]])).astype(np.float32)
+      probes_nonfinite: np.where(np.array([[-1.75, 2.75], [0.0, 2.25], [-1.0, 7.0], [-3.0, 1.0]]) == 2.75, np.nan,
+        1.0)
+    - X_new: np.random.default_rng(1).integers(0, 12, (16, 3)) / 4
+      y_new: np.random.default_rng(35).integers(0, 3, 16)
+      depth_limit: '3'
+      row_limit: '5'
+      tree_new: '{"feature": 0, "threshold": 0.75, "left": {"feature": 2, "threshold": 1.25, "left": {"feature": 1,
+        "threshold": 0.0, "left": {"prediction": 7}, "right": {"prediction": 2}}, "right": {"prediction": 9}}, "right":
+        {"prediction": 5}}'
+      probes: np.array([[0.75, 0.0, 1.25], [0.25, 0.25, 0.0], [0.0, 0.0, 2.0], [0.875, 0.0, 0.0], [0.75, -1.0, 1.75]])
+      X_wrong_type: (np.random.default_rng(1).integers(0, 12, (16, 3)) / 4).astype(np.float32)
+      X_nonfinite: np.where(np.arange(48).reshape(16, 3) == 1, np.inf, np.random.default_rng(1).integers(0, 12, (16,
+        3)) / 4)
+      y_wrong_type: (np.random.default_rng(35).integers(0, 3, 16)).astype(np.float32)
+      y_misshapen: (np.random.default_rng(35).integers(0, 3, 16))[:, None]
+      depth_invalid: '2.25'
+      row_limit_invalid: '-2'
+      probes_wrong_type: (np.array([[0.75, 0.0, 1.25], [0.25, 0.25, 0.0], [0.0, 0.0, 2.0], [0.875, 0.0, 0.0], [0.75,
+        -1.0, 1.75]])).astype(int)
+      probes_nonfinite: np.where(np.array([[0.75, 0.0, 1.25], [0.25, 0.25, 0.0], [0.0, 0.0, 2.0], [0.875, 0.0, 0.0],
+        [0.75, -1.0, 1.75]]) == 0.875, np.inf, 1.0)
+    - X_new: np.array([[0.0, 2.0], [2.0, 4.0], [2.0, 4.0], [2.0, 4.0], [2.0, 4.0]])
+      y_new: np.array([5, 2, 5, 2, 5])
+      depth_limit: '0'
+      row_limit: '2'
+      tree_new: '{"prediction": 6}'
+      probes: np.array([[1.0, 2.0], [0.0, 0.0]])
+      X_wrong_type: (np.array([[0.0, 2.0], [2.0, 4.0], [2.0, 4.0], [2.0, 4.0], [2.0, 4.0]])).astype(int)
+      X_nonfinite: np.where(np.arange(10).reshape(5, 2) == 1, -np.inf, np.array([[0.0, 2.0], [2.0, 4.0], [2.0, 4.0],
+        [2.0, 4.0], [2.0, 4.0]]))
+      y_wrong_type: (np.array([5, 2, 5, 2, 5])).astype(float)
+      y_misshapen: np.arange(6) % 2
+      depth_invalid: '-3'
+      row_limit_invalid: '0'
+      probes_wrong_type: (np.array([[1.0, 2.0], [0.0, 0.0]])).astype(int)
+      probes_nonfinite: np.where(np.array([[1.0, 2.0], [0.0, 0.0]]) == 2.0, np.nan, 1.0)
+    unreachable:
+    - at: '4:28'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+    - at: '4:35'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+  C12-p12:
+    sets:
+    - X_new: np.random.default_rng(11).normal(size=(45, 4))
+      y_new: (np.random.default_rng(11).normal(size=(45, 4))[:, 0] + np.random.default_rng(12).normal(size=45) > 0).astype(int)
+      probes: np.random.default_rng(13).normal(size=(8, 4)) * 0.6
+      X_wrong_type: (np.random.default_rng(11).normal(size=(45, 4))).astype(np.float32)
+      probes_wrong_type: (np.random.default_rng(13).normal(size=(8, 4)) * 0.6).astype(int)
+      X_nonfinite: np.where(np.arange(180).reshape(45, 4) == 2, np.nan, np.random.default_rng(11).normal(size=(45,
+        4)))
+      probes_nonfinite: np.where(np.arange(32).reshape(8, 4) == 2, np.nan, np.random.default_rng(13).normal(size=(8,
+        4)) * 0.6)
+      probes_misshapen: np.random.default_rng(13).normal(size=(8, 5)) * 1.5
+      y_misshapen: np.arange(44) % 2
+      y_wrong_type: (np.arange(45) % 2).astype(float)
+      y_three_classes: np.arange(45) % 3
+      y_one_class: np.zeros(45, dtype=int)
+    - X_new: np.random.default_rng(31).normal(size=(60, 6))
+      y_new: (np.random.default_rng(31).normal(size=(60, 6))[:, 0] + np.random.default_rng(32).normal(size=60) > 0).astype(int)
+      probes: np.random.default_rng(33).normal(size=(7, 6)) * 0.6
+      X_wrong_type: (np.random.default_rng(31).normal(size=(60, 6))).astype(int)
+      probes_wrong_type: (np.random.default_rng(33).normal(size=(7, 6)) * 0.6).astype(np.float32)
+      X_nonfinite: np.where(np.arange(360).reshape(60, 6) == 2, np.inf, np.random.default_rng(31).normal(size=(60,
+        6)))
+      probes_nonfinite: np.where(np.arange(42).reshape(7, 6) == 2, np.nan, np.random.default_rng(33).normal(size=(7,
+        6)) * 0.6)
+      probes_misshapen: np.random.default_rng(33).normal(size=(7, 7)) * 1.5
+      y_misshapen: np.arange(59) % 2
+      y_wrong_type: (np.arange(60) % 2).astype(str)
+      y_three_classes: np.arange(60) % 3
+      y_one_class: np.ones(60, dtype=int)
+    unreachable:
+    - at: '4:32'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+  C12-p13:
+    rounding:
+      digits: 9
+    sets:
+    - X_new: np.array([[0.0, 1.0], [2.0, 1.0], [4.0, 1.0], [9.0, 5.0], [7.0, 5.0], [1.0, 9.0], [3.0, 9.0]])
+      start: np.array([[1.0, 1.0], [3.0, 1.0], [40.0, 40.0], [50.0, 50.0]])
+      start_misshapen: np.zeros((2, 1))
+      start_wrong_type: np.array([[1, 1], [3, 1]])
+      X_wrong_type: (np.array([[0.0, 1.0], [2.0, 1.0], [4.0, 1.0], [9.0, 5.0], [7.0, 5.0], [1.0, 9.0], [3.0, 9.0]])).astype(int)
+      one_nonfinite: (np.array([[0.0, np.nan], [1.0, 2.0], [3.0, 3.0]]), np.zeros((2, 2)))
+      cap_invalid: '0'
+      tol_large: '2.0'
+      tol_not_finite: np.inf
+    - X_new: np.random.default_rng(8).integers(0, 30, (18, 3)).astype(float)
+      start: np.array([[1.0, 2.0, 3.0], [4.0, 4.0, 4.0], [5.0, 3.0, 6.0]])
+      start_misshapen: np.array([1.0, 2.0, 3.0])
+      start_wrong_type: np.ones((2, 3), dtype=np.float32)
+      X_wrong_type: np.random.default_rng(8).integers(0, 30, (18, 3)).astype(np.float32)
+      one_nonfinite: (np.random.default_rng(8).integers(0, 30, (18, 3)).astype(float), np.array([[1.0, 2.0, 3.0],
+        [np.inf, 4.0, 4.0]]))
+      cap_invalid: '2.5'
+      tol_large: '4.5'
+      tol_not_finite: np.nan
+    unreachable:
+    - at: '4:36'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+  C12-p18:
+    sets:
+    - X_train_p18: np.random.default_rng(1).normal(size=(8, 2)) * 1.5
+      y_train_p18: ((np.random.default_rng(1).normal(size=(8, 2)) * 1.5)[:, 0] + np.random.default_rng(2).normal(size=8)
+        > 0).astype(np.int64)
+      X_validation_p18: np.random.default_rng(3).normal(size=(4, 2)) * 1.5
+      y_validation_p18: np.array([0, 1, 1, 0])
+    - X_train_p18: np.random.default_rng(6).normal(size=(8, 2)) * 1.5
+      y_train_p18: ((np.random.default_rng(6).normal(size=(8, 2)) * 1.5)[:, 0] + np.random.default_rng(7).normal(size=8)
+        > 0).astype(np.int64)
+      X_validation_p18: np.random.default_rng(8).normal(size=(4, 2)) * 1.5
+      y_validation_p18: np.array([1, 0, 0, 1])
+  C12-p19:
+    sets:
+    - X_new: np.random.default_rng(1).normal(size=(120, 4))
+      y_new: (np.random.default_rng(2).normal(size=120) + (np.random.default_rng(1).normal(size=(120, 4)))[:, 1] >
+        0).astype(np.int64)
+      X_held: np.random.default_rng(3).normal(size=(60, 4))
+      y_held: ((np.random.default_rng(3).normal(size=(60, 4)))[:, 1] > 0.2).astype(np.int64)
+    - X_new: np.random.default_rng(11).normal(size=(120, 4))
+      y_new: (np.random.default_rng(12).normal(size=120) + (np.random.default_rng(11).normal(size=(120, 4)))[:, 1]
+        > 0).astype(np.int64)
+      X_held: np.random.default_rng(13).normal(size=(60, 4))
+      y_held: ((np.random.default_rng(13).normal(size=(60, 4)))[:, 1] > 0.2).astype(np.int64)
+  C12-p20:
+    sets:
+    - X_new: np.vstack([np.random.default_rng(5).normal(size=(30, 2)) * 0.5 + center for center in ([0, 0], [6, 1],
+        [2, 7])])
+    - X_new: np.random.default_rng(6).normal(size=(90, 2)) * 2
+    - X_new: '(lambda half: np.vstack([half * (1 - 1e-9), half * [-1, 1]]))(np.random.default_rng(1).normal(size=(45,
+        2)) * 0.5 + np.where(np.arange(45)[:, None] < 23, [4, 1.5], [4, -1.5]))'
+  C12-p21:
+    require:
+    - set([family["selected_index"] for family in benchmark_classical_models(X_new, y_new)["supervised"].values()])
+      == {0, 1}
+    - any(one == two for one, two in [family["mean_scores"] for family in benchmark_classical_models(X_new, y_new)["supervised"].values()])
+    - all(one == two or abs(one - two) > 1e-9 for one, two in [family["mean_scores"] for family in benchmark_classical_models(X_new,
+      y_new)["supervised"].values()])
+    - np.sum(np.not_equal([family["selected_index"] for family in benchmark_classical_models(X_new, y_new)["supervised"].values()],
+      [family["selected_index"] for family in benchmark_p21.get("supervised").values()])) >= 2
+    sets:
+    - X_new: '(lambda a, y, r: np.column_stack([np.where(y == 0, np.cos(a), 1 - np.cos(a)), np.where(y == 0, np.sin(a),
+        0.5 - np.sin(a))]) + 0.3 * r.normal(size=(240, 2)))(np.random.default_rng(78).uniform(0, np.pi, 240), np.random.default_rng(77).permutation(np.arange(240)
+        % 2), np.random.default_rng(79))'
+      y_new: np.random.default_rng(77).permutation(np.arange(240) % 2)
+  C12-p26:
+    rounding:
+      decimals: 9
+    sets:
+    - w_other: np.array([0.3, 0.9, 1.4, 2.2, 3.1, 4.5])
+    - w_other: np.array([1.3, 0.1, 5.1, 2.7, 0.7, 3.4])
+    - w_other: np.array([0.75, 0.75, 6.0, 1.1, 2.6, 0.2])
+    unreachable:
+    - at: '2:11'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+  C12-p27:
+    rounding:
+      decimals: 8
+    sets:
+    - supports: np.random.default_rng(1).normal(size=(5, 2)) * 1.5
+      duals: np.random.default_rng(2).normal(size=5)
+      bias: '-0.4'
+      width: '0.3'
+      probes: np.random.default_rng(3).normal(size=(3, 2)) * 1.5
+    - supports: np.random.default_rng(5).normal(size=(3, 4)) * 1.5
+      duals: np.random.default_rng(6).normal(size=3)
+      bias: '0.9'
+      width: '0.15'
+      probes: np.random.default_rng(7).normal(size=(6, 4)) * 1.5
+    - supports: np.array([[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]])
+      duals: np.array([0.5, -0.5])
+      bias: '0.0'
+      width: '1.25'
+      probes: np.array([[0.0, 2.0, 1.0], [0.5, 1.0, 0.0], [-2.0, 0.0, 0.5], [0.0, 0.0, 0.0]])
+    unreachable:
+    - at: '2:15'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '2:17'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '2:19'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+  C12-p28:
+    sets:
+    - tree_new: '{"feature": 1, "threshold": 2.25, "left": {"prediction": 4}, "right": {"feature": 0, "threshold":
+        -1.75, "left": {"prediction": 12}, "right": {"prediction": 3}}}'
+      probes: np.array([[-1.0, 7.0], [0.0, 2.25], [-1.75, 2.75]])
+    - tree_new: '{"feature": 0, "threshold": 0.75, "left": {"feature": 2, "threshold": 1.25, "left": {"feature": 1,
+        "threshold": 0.0, "left": {"prediction": 7}, "right": {"prediction": 2}}, "right": {"prediction": 9}}, "right":
+        {"prediction": 5}}'
+      probes: np.array([[0.75, 0.0, 1.25], [0.25, 0.25, 0.0], [0.0, 0.0, 2.0], [0.875, 0.0, 0.0]])
+    - tree_new: '{"prediction": 6}'
+      probes: np.array([[1.0, 2.0]])
+    - tree_new: '{"feature": 0, "threshold": 1.25, "left": {"prediction": 5}, "right": {"prediction": 4}}'
+      probes: np.array([[1.25], [1.75]])
+    - tree_new: '{"feature": 1, "threshold": -0.25, "left": {"feature": 0, "threshold": 2.75, "left": {"prediction":
+        3}, "right": {"prediction": 8}}, "right": {"feature": 0, "threshold": 2.75, "left": {"prediction": 9}, "right":
+        {"prediction": 2}}}'
+      probes: np.array([[2.75, -0.25], [3.0, -0.25], [2.75, 1.0], [9.0, 0.0]])
+  C12-p29:
+    sets:
+    - t_new: np.array([1, -1, 1, -1])
+      h1_new: np.array([1, -1, -1, -1])
+      h2_new: np.array([-1, 1, 1, -1])
+    - t_new: np.array([-1, 1, -1, 1])
+      h1_new: np.array([1, 1, -1, 1])
+      h2_new: np.array([-1, 1, 1, -1])
+    - t_new: np.array([1, 1, 1, -1])
+      h1_new: np.array([1, 1, 1, 1])
+      h2_new: np.array([-1, 1, -1, -1])
+    unreachable:
+    - at: '2:11'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+    - at: '2:13'
+      reason: The statement does not say what the function does with this input, so no case sends it.
+  C12-p30:
+    sets:
+    - X_p30: np.array([[1.0, 3.0], [1.0, 3.0], [0.0, 2.0], [6.0, 3.0], [2.0, 5.0], [2.0, 0.0], [3.0, 0.0], [3.0, 0.0],
+        [9.0, 2.0], [6.0, 4.0]])
+      initializations_p30: '[np.array([[0.0, 2.0], [0.0, 2.0], [6.0, 4.0]]), np.array([[6.0, 3.0], [2.0, 5.0], [9.0,
+        2.0]]), np.array([[1.0, 3.0], [2.0, 0.0], [3.0, 0.0]])]'
+    - X_p30: np.array([[4.0, 1.0], [4.0, 1.0], [1.0, 3.0], [3.0, 6.0], [1.0, 2.0], [1.0, 9.0], [4.0, 6.0], [4.0, 6.0],
+        [8.0, 0.0], [6.0, 6.0]])
+      initializations_p30: '[np.array([[1.0, 3.0], [1.0, 3.0], [15.0, 1.0]]), np.array([[3.0, 6.0], [1.0, 2.0], [8.0,
+        0.0]]), np.array([[4.0, 1.0], [1.0, 9.0], [4.0, 6.0]])]'
+    unreachable:
+    - at: '2:19'
+      reason: The same function in C12-p13 is tested with centroids that have no second axis.
+    - at: '4:44'
+      reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
