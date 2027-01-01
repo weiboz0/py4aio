@@ -213,6 +213,27 @@ lonely = np.sum(taken & (neighbors == 0))
 crowded = np.sum(neighbors[taken] >= 4)
 quiet_empty = np.sum(~taken & (neighbors == 0))
 print(lonely, crowded, quiet_empty)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+
+padded = np.zeros((14, 18))
+padded[1:-1, 1:-1] = grid
+
+def neighbor_counts(padded):
+    three_rows = padded[:-2] + padded[1:-1] + padded[2:]
+    block = three_rows[:, :-2] + three_rows[:, 1:-1] + three_rows[:, 2:]
+    return (block - padded[1:-1, 1:-1]).astype(int)
+
+neighbors = neighbor_counts(padded)
+print(neighbors.shape)
+
+taken = grid == 1
+lonely = np.sum(taken & (neighbors == 0))
+crowded = np.sum(neighbors[taken] >= 4)
+quiet_empty = np.sum(~taken & (neighbors == 0))
+print(lonely, crowded, quiet_empty)
+
+# All results are saved: the given data is scratch space from here on.
+grid[:] = 7
 ''')],
     "F1-p15": [("opus", '''
 doubled = x + x

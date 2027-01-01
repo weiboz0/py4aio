@@ -807,14 +807,14 @@ def _candidates():
     def logistic(C):
         return make_pipeline(
             StandardScaler(copy=True, with_mean=True, with_std=True),
-            LogisticRegression(C=C, penalty="l2", fit_intercept=True, solver="lbfgs", dual=False, tol=1e-4,
+            LogisticRegression(C=C, fit_intercept=True, solver="lbfgs", dual=False, tol=1e-4,
                                max_iter=1000, class_weight=None, random_state=SEED))
 
     def svc(kernel):
         return make_pipeline(
             StandardScaler(copy=True, with_mean=True, with_std=True),
-            SVC(kernel=kernel, C=1.0, gamma=1.0, degree=3, coef0=0.0, shrinking=True, probability=False,
-                tol=1e-3, class_weight=None, max_iter=-1, decision_function_shape="ovr", break_ties=False,
+            SVC(kernel=kernel, C=1.0, gamma=1.0, degree=3, coef0=0.0, shrinking=True, tol=1e-3,
+                class_weight=None, max_iter=-1, decision_function_shape="ovr", break_ties=False,
                 random_state=SEED))
 
     def tree(depth):
@@ -839,7 +839,7 @@ def _candidates():
 
 
 def benchmark_classical_models(X, y):
-    train, test = train_test_split(np.arange(len(X)), test_size=0.25, train_size=None, random_state=SEED,
+    train, test = train_test_split(np.arange(len(X), dtype=np.int64), test_size=0.25, train_size=None, random_state=SEED,
                                    shuffle=True, stratify=y)
     X_train, X_test, y_train, y_test = X[train], X[test], y[train], y[test]
     folds = StratifiedKFold(n_splits=4, shuffle=True, random_state=SEED)
@@ -907,12 +907,12 @@ def benchmark_classical_models(X, y):
     seed = 20260804
     N = X.shape[0]
     X_train, X_test, y_train, y_test, train_indices, test_indices = train_test_split(
-        X, y, np.arange(N), test_size=0.25, train_size=None, random_state=seed, shuffle=True, stratify=y)
+        X, y, np.arange(N, dtype=np.int64), test_size=0.25, train_size=None, random_state=seed, shuffle=True, stratify=y)
     folds = list(StratifiedKFold(n_splits=4, shuffle=True, random_state=seed).split(X_train, y_train))
 
-    logistic = LogisticRegression(penalty="l2", fit_intercept=True, solver="lbfgs", dual=False, tol=1e-4,
+    logistic = LogisticRegression(fit_intercept=True, solver="lbfgs", dual=False, tol=1e-4,
                                   max_iter=1000, class_weight=None, random_state=seed)
-    svc = SVC(C=1.0, gamma=1.0, degree=3, coef0=0.0, shrinking=True, probability=False, tol=1e-3,
+    svc = SVC(C=1.0, gamma=1.0, degree=3, coef0=0.0, shrinking=True, tol=1e-3,
               class_weight=None, max_iter=-1, decision_function_shape="ovr", break_ties=False,
               random_state=seed)
     tree = DecisionTreeClassifier(criterion="gini", splitter="best", min_samples_split=2,

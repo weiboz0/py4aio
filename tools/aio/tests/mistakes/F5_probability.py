@@ -21,6 +21,7 @@ MISTAKES = {
          "np.mean(sector_indices)"),
         ("the generator has no seed", "np.random.default_rng(seed)", "np.random.default_rng()"),
         ("the sign of the gap is kept", "gap = abs(est - exact_mean)", "gap = est - exact_mean"),
+        ("always the same number of spins", "size=n_spins", "size=200_000"),
     ],
     "F5-p07": [
         ("the square of the mean is not subtracted", "return second_moment - first_moment**2", "return second_moment"),
@@ -120,6 +121,8 @@ MISTAKES = {
         ("a zero count gives zero, not an error", 'raise ValueError("conditioning count must be positive")',
          "return 0.0"),
         ("the direction of the rain rate is reversed", "conditional_rate(rain, alert)", "conditional_rate(alert, rain)"),
+        ("only the first twelve days are counted", "np.count_nonzero(event_mask & given_mask)",
+         "np.count_nonzero((event_mask & given_mask)[:12])"),
     ],
     "F5-p24": [
         ("the counts are taken over the trials", "bernoulli_draws.sum(axis=1)", "bernoulli_draws.sum(axis=0)"),

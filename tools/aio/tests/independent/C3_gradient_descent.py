@@ -177,7 +177,7 @@ n_converged = int(converged.sum())
 eta_crit = 1 / 3
 print(converged, (etas > 0) & (etas < eta_crit))
 
-first_five = run(etas[6], 4)
+first_five = run(eta_crit, 4)
 print(final_w, first_five)
 '''), ("opus, all rates at once; the boundary as a Fraction", '''\
 from fractions import Fraction
@@ -193,8 +193,13 @@ final_w = history[-1]
 converged = np.abs(final_w - 2) < 1e-3
 n_converged = int(converged.sum())
 eta_crit = Fraction(1, 3)
-first_five = history[:5, 6]
-'''), ("opus, by the error factor; (c) run at `eta_crit`, which the statement equates with `etas[6]`", '''\
+w = 0.0
+first_five = [w]
+for _ in range(4):
+    w = w - float(eta_crit) * (6 * (w - 2))
+    first_five.append(w)
+first_five = np.array(first_five)
+'''), ("opus, by the error factor", '''\
 error = np.full(etas.shape, 0.0 - 2)
 for _ in range(200):
     error = (1 - 6 * etas) * error

@@ -125,8 +125,8 @@ def test_p21_pins_nested_schema_and_default_sensitive_parameters() -> None:
     ):
         assert field in source
     for literal in (
-        "`penalty=\"l2\"`", "`fit_intercept=True`", "`tol=1e-4`",
-        "`shrinking=True`", "`probability=False`", "`break_ties=False`",
+        "`fit_intercept=True`", "`tol=1e-4`",
+        "`shrinking=True`", "`break_ties=False`",
         "`criterion=\"gini\"`", "`splitter=\"best\"`", "`ccp_alpha=0.0`",
         "`max_features=\"sqrt\"`", "`bootstrap=True`", "`n_jobs=1`",
         "shuffle=True", "`dual=False`", "`max_leaf_nodes=None`",
@@ -140,8 +140,12 @@ def test_p21_pins_nested_schema_and_default_sensitive_parameters() -> None:
         "exactly `{\"C\": selected_C}`",
         "exactly `{\"kernel\": selected_kernel, \"C\": 1.0, \"gamma\": 1.0}`",
         "exactly `{\"max_depth\": selected_max_depth}`",
+        "Do not pass `penalty` to the logistic regression or `probability` to the SVC",
+        "`np.arange(N, dtype=np.int64)`",
     ):
         assert literal in compact
+    # scikit-learn 1.10 and 1.11 remove both arguments.
+    assert "penalty=" not in compact and "probability=" not in compact
 
 
 def test_p21_defines_primary_kmeans_fit_and_supplies_public_scaffold() -> None:
@@ -180,6 +184,7 @@ def test_p28_pins_tree_path_and_certificate_containers() -> None:
     assert "`trace_tree_paths(tree, X)`" in source
     assert "`split_ledger_p28`" in source
     assert "`certificates_p28`" in source
+    assert "`candidates` (a tuple of dictionaries," in source
     for field in (
         "`node_path`", "`candidates`", "`feature`", "`threshold`", "`left_counts`",
         "`right_counts`", "`weighted_impurity`", "`gain`", "`steps`", "`prediction`",

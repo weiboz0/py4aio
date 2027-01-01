@@ -39,3 +39,30 @@ It does: the objective is appended once after every repaired update, the last on
 The solutions already followed these rules, with one exception: in p13 and p30 a `tol` that is not a number, such as a string, raised `TypeError`, and it now raises `ValueError`.
 Their checks now test the invalid inputs, the trace length and `n_iter`.
 No numerical answer changed.
+
+## Practice p12: what `predict` returns, and which labels are valid
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+A forest's `predict` returns the class with the highest averaged probability.
+The labels are 0 and 1.
+
+## Practice p19, p20, p21, p27, p28 and p29: 64-bit integers in the browser
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+NumPy may count in 32 bits there, so a right answer could be refused for its type.
+The text says how to convert.
+
+## Practice p21: two arguments that scikit-learn removes
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+`penalty` and `probability` are no longer passed.
+Their defaults are right, and no result changed.
+
+## Practice p28: `candidates` is a tuple
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The text did not say which kind of container it wants.

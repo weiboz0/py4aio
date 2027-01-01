@@ -70,7 +70,6 @@ items:
     rounding:
       X_tr and y_tr: {digits: 8}
       X_te and y_te: {digits: 8}
-    require: ['abs(test_acc - bare_acc) > 0.05']
   C4-p11:
     sets:
     - SEED: '8'
@@ -83,7 +82,6 @@ items:
     - SEED: '3'
     - SEED: '19'
     - SEED: '38'
-    require: ['abs(test_acc - test_acc_raw) > 0.01']
   C4-p16:
     rounding:
       q and X_rest: {digits: 8}

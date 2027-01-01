@@ -88,6 +88,7 @@ MISTAKES = {
          "            + padded[2:14, 0:16] + padded[2:14, 1:17] + padded[2:14, 2:18])"),
          "(padded[0:12, 1:17] + padded[1:13, 0:16] + padded[1:13, 2:18] + padded[2:14, 1:17])"),
         ("the grid goes into the corner, not the middle", "padded[1:13, 1:17] = grid", "padded[0:12, 0:16] = grid"),
+        ("the grid is emptied first", "padded[1:13, 1:17] = grid", "grid[:] = 0\npadded[1:13, 1:17] = grid"),
     ],
     "F1-p15": [
         ("the values are added before squaring", "(x ** 2).sum()", "x.sum() ** 2"),

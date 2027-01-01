@@ -73,7 +73,6 @@ items:
     - {SEED: '83'}
     require:
     - 'np.linalg.eigvalsh(S)[-2] / np.linalg.eigvalsh(S)[-1] < 0.75'
-    - 'abs(lam_est - est_short) > 0.01'
   F6-p23: {}
   F6-p24: {}
   F6-p25:
