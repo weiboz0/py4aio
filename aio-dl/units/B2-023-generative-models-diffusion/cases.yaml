@@ -1,0 +1,20 @@
+cases_version: 1
+unit: B2-023-generative-models-diffusion
+items: {}
+try-its-complete: true
+try-its:
+  b2023-try-generative-adversarial-network:
+    concept: generative-adversarial-network
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four truth values, written (a, b, c, d)'}
+  b2023-try-denoising-diffusion:
+    concept: denoising-diffusion-probabilistic-models
+    minutes: 3
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2023-try-stable-diffusion:
+    concept: stable-diffusion
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four whole numbers, written (a, b, c, d)'}
