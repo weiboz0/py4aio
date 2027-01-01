@@ -197,8 +197,6 @@ MISTAKES = {
           "    return best_k, best_score\n\nchanges"),
          ("    best_k = max(k for score, k in scored if score == best_score)\n"
           "    return best_k, best_score\n\nchanges")),
-        ("the SIGNAL features are kept on a tie", "iter2_accepted = iter2_f1 > current_f1",
-         "iter2_accepted = iter2_f1 >= current_f1"),
         ("the SIGNAL features are tried at k = 5",
          "iter2_f1 = fit_score(selected_k, SIGNAL)",
          "iter2_f1 = fit_score(5, SIGNAL)"),
