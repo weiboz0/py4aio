@@ -3435,48 +3435,50 @@ units:
     cell: 60b1c436
     heading: 1. From Data to a Prediction Rule
     tryit: program
-    task: For one house, list what each feature adds to the predicted price, and check that these amounts and the
-      bias add up to the prediction.
+    task: Every feature of a linear model is measured in a new unit (a scale and a shift for each); find the weights
+      and the bias that keep every prediction as it was.
   - concept: mse-loss
     notebook: lessons/01-linear-regression-and-mse.ipynb
     cell: 1e3138d0
     heading: 3. Misses, Residuals, and the MSE
     tryit: program
-    task: Compute the MSE of a set of predictions, then the share of it that the single worst miss causes.
+    task: From the MSE, the number of examples and one prediction alone, correct the MSE after the target of that
+      example turns out to be wrong, and also after the example is left out.
   - concept: l1-regularization
     notebook: lessons/03-regularization-and-sparsity.ipynb
     cell: 8c4a2bcf
     heading: 3. The L1 Penalty and the Kink
     tryit: program
-    task: Compute the L1 penalty and its pull on each nonzero weight, halve the weights, and show that the penalty
-      halves while the pull does not change.
+    task: From the partial derivatives of the MSE at given weights, some of them zero, give the slopes of the lasso
+      loss just to the right and just to the left of every weight.
   - concept: l2-regularization
     notebook: lessons/03-regularization-and-sparsity.ipynb
     cell: f5446727
     heading: 2. The L2 Penalty (Ridge)
     tryit: program
-    task: Given the MSE and the weights of two rules, compute their ridge losses at several strengths and report
-      which rule wins at each one.
+    task: Given the MSE, the weights and the bias of two rules, find the strength at which their ridge losses are
+      equal.
   - concept: sparsity
     notebook: lessons/03-regularization-and-sparsity.ipynb
     cell: fe0bf4dd
     heading: 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys
     tryit: program
-    task: Delete the columns whose weights are exactly zero and show that the predictions stay the same, then show
-      that deleting a merely tiny weight changes them.
+    task: Given the data pulls of the decoupled L1 loss and a limit on the number of features, find the smallest
+      strength that leaves at most that many weights nonzero.
   - concept: linear-regression-estimator-derivation
     notebook: lessons/02-normal-equations-rank-pseudoinverse.ipynb
     cell: c2s2-normal
     heading: From MSE to the normal equations
     tryit: program
-    task: Build both sides of the normal equations for a small table, and use them to tell which of two supplied
-      coefficient vectors is the least-squares fit.
+    task: Two clinics share only their own Gram matrices and right-hand sides; find the least-squares coefficients
+      for all their rows together.
   - concept: ols-rank-identifiability-and-pseudoinverse
     notebook: lessons/02-normal-equations-rank-pseudoinverse.ipynb
     cell: c2s2-consistency
     heading: 3. Consistency, Rank Deficiency, and Identifiability
     tryit: program
-    task: For a table with a repeated column, write two different coefficient vectors that give the same predictions.
+    task: For a table whose columns may be dependent, tell for which new rows every least-squares solution gives
+      the same prediction.
   items:
   - id: C2-p01
     fingerprint: fe88274a236d4324
@@ -4147,31 +4149,31 @@ units:
     cell: 2cbd5cfb
     heading: 1. From Loss Function to Loss Landscape
     tryit: program
-    task: Evaluate the loss of a line at several slope and intercept pairs, and find two different pairs that lie
-      on the same contour.
+    task: From one point on the MSE surface of a line, find the other slope that lies on the same contour line at
+      the same intercept.
   - concept: gradient-descent
     notebook: lessons/01-surfaces-and-descent.ipynb
     cell: 77d97082
     heading: 3. The Descent Step
     shares_cell_with: learning-rate
     tryit: program
-    task: Run a short loop of descent steps on a bowl whose lowest point is not the origin, and record the loss
-      after every step.
+    task: Derive the gradient of a loss of a product of two numbers, and take one descent step that moves both of
+      them from the same point.
   - concept: learning-rate
     notebook: lessons/01-surfaces-and-descent.ipynb
     cell: 77d97082
     heading: 3. The Descent Step
     shares_cell_with: gradient-descent
     tryit: program
-    task: From one starting point, take a single step with each of several learning rates, and report which steps
-      land beyond the minimum.
+    task: From three iterates in a row and the learning rate of a run on an unknown bowl, find the bottom of the
+      bowl and the learning rate that reaches it in one step.
   - concept: stochastic-gd
     notebook: lessons/02-learning-rates-and-stochasticity.ipynb
     cell: e7b1f708
     heading: '3. Mini-Batches: Noisy but Cheap'
     tryit: program
-    task: At fixed parameters, draw many small and many large mini-batches and compare how widely their gradient
-      estimates spread around the full gradient.
+    task: For one step with a batch of size 1, work out the full-data loss after each possible pick, and the probability
+      that the step makes the loss larger.
   items:
   - id: C3-p01
     fingerprint: 32d6c668e9943a83
