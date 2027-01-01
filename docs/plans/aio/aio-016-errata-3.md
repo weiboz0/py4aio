@@ -101,4 +101,13 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 
 ## Content Review
 
+### Round 1, texts and solutions (f0e8ac8)
+- Both reviewers solved the 22 problems whose text, data or contract changed, blind. All answers agree with the solutions; in C11 p18 one reviewer chose another repair of a cell, and the new rule allows it.
+- **[codex] gpt-6.1-terra: REJECT,** four points of older text. **[opus] Opus 5.6: APPROVE WITH NITS.**
+- `[FIXED]` [codex must] C2 p10's solution took the first strength whose row is zero, not the smallest. C12 p12 did not say that the labels are 0 and 1.
+- `[FIXED]` [codex should] F4 p16's hint held the whole line of (a). C12 p19's solution called accuracy a statistic of bias.
+- `[FIXED]` [opus should] The errata entries were missing.
+- `[FIXED]` [opus nit] The fit test lets p16's weights pass only if each model can be the best at its own strength. Its search for new tables says what it does not see.
+- `[WONTFIX]` [opus nit] The other numbers in the prose of Section 6 have no test: the independent check of numbers (E 2) read them.
+
 ## Post-Execution Report

@@ -21,3 +21,32 @@ The statement now has a format check only: the transcripts are intact, and each 
 Its text, its ban line and the title of the check changed to match.
 The mapping from trace to bug is now in the solution's last cell, which compares it with the five diagnoses.
 No answer changed.
+
+## Practice p17: a condition that guarantees, not one that is required
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The text said that small errors shrink only under the local condition on the learning rate.
+The condition guarantees it; at its boundary small errors can still shrink, very slowly.
+Question (b) asks about the four given starts, because its answer does not hold for every start.
+
+## Practice p15 and lesson 01: what the mean does
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+Taking the mean removes the factor of the number of rows.
+Units and the data themselves still matter when two losses are compared.
+
+## Practice p10, p13 and p14: the text gave answers away
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+p10 printed the rate that the student derives; the grid has another rate in its place.
+p13 and p14 announced a result or its reason.
+
+## Lesson 01 and the overview: two numbers
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+Sixty steps cover about 11% of the distance, not 34%.
+Set C also has p19, and practice takes about 430 minutes.

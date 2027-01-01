@@ -32,3 +32,24 @@ The check cell now tests the student's carve, models, log and files against the 
 It does not confirm the raw winner or the grid scores.
 The solution states them, and its last cell keeps both searches.
 No answer changed.
+
+## matplotlib in the list of allowed imports
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+Ten problems allowed it, but the site does not load it for them, and no solution needs it.
+It is out of their lists.
+
+## Practice p18: when a cell is `split`
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The text did not say it, and one row of the solution did not fit its own repair.
+Both are right now.
+
+## Lesson 04: a function that returned the wrong type
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The submission excerpt returned a bare array, which lesson 01 forbids.
+It returns a `pd.Series` with the index of the test rows.

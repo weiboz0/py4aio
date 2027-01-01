@@ -339,7 +339,9 @@ def test_lesson_1_best_weights_are_the_plain_fit() -> None:
 
 
 def test_no_other_place_in_the_unit_calls_weights_fitted() -> None:
-    """A new table "trained elsewhere" needs a test here, or a reason to have none."""
+    """A notebook that starts to call weights "trained elsewhere" needs a test here, or a reason to have
+    none. It sees notebooks and these words only: not a second table in a notebook with a test, and not
+    a table in other words."""
     found = set()
     for path in sorted(UNIT.rglob("*.ipynb")):
         name = str(path.relative_to(UNIT))
@@ -374,7 +376,9 @@ def _totals_can_be(model_s: tuple[str, list[str], str], model_b: tuple[str, list
     """total_B - total_S = (lambda_B - lambda_S) * (w_B . w_S), for ridge fits with a free bias.
 
     Weights and totals may be anything that rounds to the print. The strengths are settings that
-    somebody chose, not results, so they are exact.
+    somebody chose, not results, so they are exact. The printed weights must also meet
+    (w_S - w_B) . (lambda_B w_B - lambda_S w_S) >= 0: each model is the best one at its own strength,
+    which no total can repair.
     """
     (lam_s, w_s, total_s), (lam_b, w_b, total_b) = model_s, model_b
     corners = [[p * q for p in _interval(s) for q in _interval(b)]
@@ -382,6 +386,9 @@ def _totals_can_be(model_s: tuple[str, list[str], str], model_b: tuple[str, list
     step = float(lam_b) - float(lam_s)
     low, high = step * sum(map(min, corners)), step * sum(map(max, corners))
     (s_low, s_high), (b_low, b_high) = _interval(total_s), _interval(total_b)
+    s, b = ([float(n) for n in w] for w in (w_s, w_b))
+    if sum((p - q) * (float(lam_b) * q - float(lam_s) * p) for p, q in zip(s, b, strict=True)) < 0:
+        return False
     return low <= b_high - s_low and b_low - s_high <= high
 
 
@@ -396,6 +403,11 @@ def test_p16_totals_belong_to_two_fits_of_the_same_data() -> None:
         space = _given(notebook, "X_test")
         for name in "SB":
             assert space[f"w_{name}"].tolist() == [float(n) for n in models[name][1]], notebook
+
+
+def test_p16_weights_that_no_data_can_give() -> None:
+    """The total fits the equation, but the bigger penalty has the bigger weights."""
+    assert not _totals_can_be(_p16()["S"], ("5", ["2.5", "0.7", "0.0", "0.1"], "25.7"))
 
 
 def test_p16_equation_holds_for_real_ridge_fits() -> None:

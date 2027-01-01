@@ -10,3 +10,10 @@ Read word for word, the limit then left out the very pair that the problem looks
 
 The statement now compares all pairs with i < j and leaves out only the diagonal.
 The data, the solution and its answers are unchanged.
+
+## Practice p16: covariance before it is taught, and a hint that was the answer
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+Question (c) compared with covariance, which a later unit teaches; it compares with the dot product now.
+The hint of (a) printed the whole line.

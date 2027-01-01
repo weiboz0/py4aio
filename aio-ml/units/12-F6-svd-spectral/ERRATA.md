@@ -19,3 +19,17 @@ A program without the reorder therefore passed.
 The matrix is now `[[5, 2], [1, 6]]`, whose eigenvalues are returned as 4 and then 7, and the quadratic in task 3 follows it.
 The statement now also says that the eigenvectors have unit length, which was checked but not said.
 The answers 7 and 4 stay.
+
+## Lesson 03, Checkpoint 3, and lesson 04, Checkpoints 7 to 9
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+`Vt.T @ Vt` is the identity whenever `Vt` is square, also when the matrix has a low rank.
+The noise floor of lesson 04 falls slowly; it is not flat.
+Two checkpoint questions had more than one right answer, or an answer that did not fit its numbers.
+
+## Practice p12 and p14: which shapes the functions take
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The text says now that both functions must work for other sizes too.

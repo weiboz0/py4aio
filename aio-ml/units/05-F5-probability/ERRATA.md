@@ -53,3 +53,11 @@ The check computed every requested rate, the bound and the decision.
 It now compares the two posterior routes with each other, applies the decision rule to the student's own numbers, and rebuilds the simulation from the student's posterior.
 The solution lists every value, and its last cell keeps the full comparison.
 No answer changed.
+
+## Practice p20 and p21: the check cells told too much
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The checks of p20 held the products that lead to both answers, and an example in p21 had an answer's value.
+p20 checks the form only, and p21 uses other examples.
+No answer changed.

@@ -20,3 +20,9 @@ Task C uses `neighbors`, but no task said what it is.
 Task B now ends: call your function on `padded` and store the result as `neighbors`.
 
 The solution already did this, and its answers are unaffected.
+
+## Lesson 01, the array Try-it: 64-bit integers in the browser
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The text names the type `np.int64`, because a plain `int` may give 32 bits in the browser.
