@@ -1,0 +1,38 @@
+"""Mistakes that students make in C5; read by `cases-check`, never run."""
+
+MISTAKES = {
+    "C5-p21": [
+        ("the sort is the default one, which mixes tied words", 'np.argsort(-scores, kind="stable")',
+         "np.argsort(-scores)"),
+        ("a rising order is turned round, so tied words come last first", 'np.argsort(-scores, kind="stable")',
+         'np.argsort(scores, kind="stable")[::-1]'),
+        ("the smallest scores come first", 'np.argsort(-scores, kind="stable")', 'np.argsort(scores, kind="stable")'),
+        ("the first of the ranking is dropped, whoever it is", "order[order != query_index]", "order[1:]"),
+        ("the query is deleted before the sort, so later words move up one place",
+         'order = np.argsort(-scores, kind="stable")\n    without_self = order[order != query_index]',
+         'without_self = np.argsort(-np.delete(scores, query_index), kind="stable")'),
+        ("the query is removed after the cut, so one word is missing",
+         "without_self = order[order != query_index]\n    return without_self[:k]",
+         "nearest = order[:k]\n    return nearest[nearest != query_index]"),
+        ("the query stays in the list", "order[order != query_index]", "order"),
+        ("the printed query and the printed number of words are used", "order[order != query_index]\n    return without_self[:k]",
+         "order[order != 3]\n    return without_self[:4]"),
+        ("words with the query's score are dropped with it", "order[order != query_index]",
+         "order[scores[order] != scores[query_index]]"),
+    ],
+    "c5-try-nearest-neighbor-search": [
+        ("the feeling is taken to be mutual", "return place(i, j), place(j, i)", "return place(i, j), place(i, j)"),
+        ("the two places are exchanged", "return place(i, j), place(j, i)", "return place(j, i), place(i, j)"),
+        ("places count from 0", "index(other) + 1", "index(other)"),
+        ("the word itself stays in its list", "order = order[order != row]  # self-exclusion", "pass"),
+        ("the list starts with the farthest word", "np.argsort(table[row])[::-1]", "np.argsort(table[row])"),
+        ("the word is removed before the sort, so the numbers of the others move",
+         "order = np.argsort(table[row])[::-1]\n        order = order[order != row]  # self-exclusion",
+         "order = np.argsort(np.delete(table[row], row))[::-1]"),
+        ("argsort is read as a list of ranks", "list(order).index(other) + 1",
+         "int(np.argsort(table[row])[::-1][other]) + 1"),
+        ("the place in the word list is given", "return place(i, j), place(j, i)", "return j + 1, i + 1"),
+        ("the function always uses the starter's table", "np.argsort(table[row])", "np.argsort(shop_table[row, :len(names)])"),
+        ("the example of the statement is given back", "return place(i, j), place(j, i)", "return 1, 3"),
+    ],
+}

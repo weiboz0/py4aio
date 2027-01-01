@@ -2907,66 +2907,67 @@ units:
     cell: ca2489ce
     heading: '2. Supervised Learning: Data with Answers Attached'
     tryit: answer
-    task: For a described table of patient records, name the label column if there is one, say whether the task
-      is supervised, and give the fact that decides it.
+    task: 'One table of past pupils and four goals: for each goal, give the number of the label column, or 0 when
+      the table as it is does not make it a supervised task.'
   - concept: clustering-concept
     notebook: lessons/01-learning-and-task-types.ipynb
     cell: 28e81f55
     heading: 3. Unsupervised Learning and Clustering
     tryit: program
-    task: Mark each unlabeled song length with its group by cutting at the widest gap, keeping the songs in their
-      original order.
+    task: Given the cluster numbers that two programs gave to the same songs, decide whether the two programs found
+      the same clusters.
   - concept: train-test-split
     notebook: lessons/02-generalization-train-test-overfitting.ipynb
     cell: 117a84e1
     heading: 1. Why Honest Measurement Needs Held-Out Data
     tryit: program
-    task: Hold out the tail of an already shuffled table as the test set, then score a given rule on the held-out
-      rows alone.
+    task: From shuffled photos of plants, several for each plant, and a rule built on the first ones, mark the test
+      photos that are a fair question for a rule meant for new plants, and score the rule on these alone.
   - concept: overfitting
     notebook: lessons/02-generalization-train-test-overfitting.ipynb
     cell: fda276e4
     heading: 4. The Threshold Rule and the Scoreboard
     tryit: program
-    task: Build a lookup-table rule and a cutoff rule for the same noisy rows, and show by their training and test
-      accuracy which one overfits.
+    task: Given training labels with typing errors, the corrected labels and the answers of several rules, return
+      each rule's training accuracy and the fraction of the errors on which it shows overfitting.
   - concept: bias-variance-intuition
     notebook: lessons/02-generalization-train-test-overfitting.ipynb
     cell: 9b56b72a
     heading: 5. Flexible Rules, Rigid Rules
     tryit: answer
-    task: Given the training and test scores of three rules over several re-deals, place each rule as too rigid,
-      too flexible or in between, and cite the evidence.
+    task: For four kinds of rule, each learned from five different samples, read the error on their own training
+      days together with the range of their answers to one new question, and give a code for too rigid, in between
+      or too flexible.
   - concept: accuracy-precision-recall
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 9e4fcd2d
     heading: 2. Accuracy, Precision, Recall, and F1
     shares_cell_with: f1-score
     tryit: program
-    task: Compute precision and recall from two label arrays, then again with the other class called positive, and
-      say which numbers changed.
+    task: From the number of emails, the number of spam emails, the recall and the precision of a filter, recover
+      its false alarms and its accuracy.
   - concept: f1-score
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 9e4fcd2d
     heading: 2. Accuracy, Precision, Recall, and F1
     shares_cell_with: accuracy-precision-recall
     tryit: program
-    task: For several precision and recall pairs, compute F1 beside the ordinary average and find the pair where
-      the two disagree most.
+    task: Write a function that returns the recall a detector needs for a wanted F1 at a fixed precision, or -1
+      when no recall can give it.
   - concept: f1-macro
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 2bb1d7c9
     heading: 3. Macro-F1 for More Than Two Classes
     tryit: program
-    task: From each class's hits, predicted total and actual total, compute the macro-F1 and find the class that
-      lowers it most.
+    task: From the macro-F1, the F1 of all classes but one, and the actual and predicted totals of that class, recover
+      its F1 and its number of hits.
   - concept: class-imbalance
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 4af6118d
     heading: '4. When Accuracy Lies: Class Imbalance'
     tryit: program
-    task: Make label arrays with an ever rarer positive class, and tabulate the accuracy and the recall of a rule
-      that always predicts negative.
+    task: Find how many easy negatives must be added to a test to lift a detector's accuracy to an advertised value,
+      and the F1 after that.
   items:
   - id: C1-p01
     fingerprint: c0cab52bd4bea340
@@ -3435,48 +3436,50 @@ units:
     cell: 60b1c436
     heading: 1. From Data to a Prediction Rule
     tryit: program
-    task: For one house, list what each feature adds to the predicted price, and check that these amounts and the
-      bias add up to the prediction.
+    task: Every feature of a linear model is measured in a new unit (a scale and a shift for each); find the weights
+      and the bias that keep every prediction as it was.
   - concept: mse-loss
     notebook: lessons/01-linear-regression-and-mse.ipynb
     cell: 1e3138d0
     heading: 3. Misses, Residuals, and the MSE
     tryit: program
-    task: Compute the MSE of a set of predictions, then the share of it that the single worst miss causes.
+    task: From the MSE, the number of examples and one prediction alone, correct the MSE after the target of that
+      example turns out to be wrong, and also after the example is left out.
   - concept: l1-regularization
     notebook: lessons/03-regularization-and-sparsity.ipynb
     cell: 8c4a2bcf
     heading: 3. The L1 Penalty and the Kink
     tryit: program
-    task: Compute the L1 penalty and its pull on each nonzero weight, halve the weights, and show that the penalty
-      halves while the pull does not change.
+    task: From the partial derivatives of the MSE at given weights, some of them zero, give the slopes of the lasso
+      loss just to the right and just to the left of every weight.
   - concept: l2-regularization
     notebook: lessons/03-regularization-and-sparsity.ipynb
     cell: f5446727
     heading: 2. The L2 Penalty (Ridge)
     tryit: program
-    task: Given the MSE and the weights of two rules, compute their ridge losses at several strengths and report
-      which rule wins at each one.
+    task: Given the MSE, the weights and the bias of two rules, find the strength at which their ridge losses are
+      equal.
   - concept: sparsity
     notebook: lessons/03-regularization-and-sparsity.ipynb
     cell: fe0bf4dd
     heading: 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys
     tryit: program
-    task: Delete the columns whose weights are exactly zero and show that the predictions stay the same, then show
-      that deleting a merely tiny weight changes them.
+    task: Given the data pulls of the decoupled L1 loss and a limit on the number of features, find the smallest
+      strength that leaves at most that many weights nonzero.
   - concept: linear-regression-estimator-derivation
     notebook: lessons/02-normal-equations-rank-pseudoinverse.ipynb
     cell: c2s2-normal
     heading: From MSE to the normal equations
     tryit: program
-    task: Build both sides of the normal equations for a small table, and use them to tell which of two supplied
-      coefficient vectors is the least-squares fit.
+    task: Two clinics share only their own Gram matrices and one least-squares fit each, which need not be unique;
+      find the least-squares coefficients for all their rows together.
   - concept: ols-rank-identifiability-and-pseudoinverse
     notebook: lessons/02-normal-equations-rank-pseudoinverse.ipynb
     cell: c2s2-consistency
     heading: 3. Consistency, Rank Deficiency, and Identifiability
     tryit: program
-    task: For a table with a repeated column, write two different coefficient vectors that give the same predictions.
+    task: For a table whose columns may be dependent, tell for which new rows every least-squares solution gives
+      the same prediction.
   items:
   - id: C2-p01
     fingerprint: fe88274a236d4324
@@ -3509,7 +3512,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C2-p05
-    fingerprint: d0bb30e8c3362001
+    fingerprint: 2426bc909d33e6bb
     kind: code
     packages: [numpy]
     slots:
@@ -3524,16 +3527,18 @@ units:
     vary: [X, w, b]
     sets: 4
     answers:
-    - {what: predict, place: part, observe: 'predict(X[:5], w, b)', under: substituted}
+    - {what: 'predict, for other points, weights and bias', place: part, observe: 'predict(np.vstack([1 - X, X[:9]]),
+        w[::-1], -b)', under: substituted}
     - {what: preds, place: part, observe: preds, under: substituted}
     - {what: pred_first, place: part, observe: pred_first, under: substituted, scalar: true, strict: float}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'elementwise multiplication, broadcasting and axis sums only', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
-    reviewed: d0bb30e8c3362001
-    review_digest: d71a4ee5c3d7cd34
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
+    reviewed: 2426bc909d33e6bb
+    review_digest: 864d1ccb9dfda03e
   - id: C2-p06
-    fingerprint: 704dbb0b03c2a842
+    fingerprint: a1a805219f6bf168
     kind: code
     packages: [numpy]
     slots:
@@ -3548,17 +3553,17 @@ units:
     vary: [rng]
     sets: 4
     answers:
-    - {what: mse, place: part, observe: 'mse(X, y, X[0], y[0])', under: substituted, scalar: true}
+    - {what: mse, place: part, observe: 'mse(X[:9], y[:9], X[0], y[0])', under: substituted, scalar: true}
     - {what: mse_a, place: part, observe: mse_a, under: substituted, scalar: true}
     - {what: mse_b, place: part, observe: mse_b, under: substituted, scalar: true}
-    - {what: better, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: better, place: checklist, presence: {name: better, kind: text}}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
-    reviewed: 704dbb0b03c2a842
-    review_digest: 75f71b9bfbbf8d5c
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
+    reviewed: a1a805219f6bf168
+    review_digest: ffb200f8a4094bbb
   - id: C2-p07
-    fingerprint: 2453ca32498661eb
+    fingerprint: b9c6b00793edf138
     kind: code
     packages: [numpy]
     slots:
@@ -3576,23 +3581,25 @@ units:
     vary: [rng, w0, b0, lam]
     sets: 2
     answers:
-    - {what: ridge_loss, place: part, observe: 'ridge_loss(X, y, X[0], y[0], lam)', under: substituted, scalar: true}
-    - {what: ridge_grad_w, place: part, observe: 'ridge_grad_w(X, y, X[0], y[0], lam)', under: substituted}
-    - {what: ridge_grad_b, place: part, observe: 'ridge_grad_b(X, y, X[0], y[0], lam)', under: substituted, scalar: true}
+    - {what: ridge_loss, place: part, observe: 'ridge_loss(X[:9], y[:9], X[0], y[0], 2.5 * lam)', under: substituted,
+      scalar: true}
+    - {what: ridge_grad_w, place: part, observe: 'ridge_grad_w(X[:9], y[:9], X[0], y[0], 2.5 * lam)', under: substituted}
+    - {what: ridge_grad_b, place: part, observe: 'ridge_grad_b(X[:9], y[:9], X[0], y[0], 2.5 * lam)', under: substituted,
+      scalar: true}
     - {what: loss_val, place: part, observe: loss_val, under: substituted, scalar: true}
     - {what: grad_w, place: part, observe: grad_w, under: substituted}
     - {what: grad_b, place: part, observe: grad_b, under: substituted, scalar: true}
     - {what: 'check_gap, near zero when the partials are right', place: part, observe: 0 <= check_gap < 1e-5, under: substituted,
-      predicate: true, scalar: true}
-    - {what: 'no use of `@` or `.T` inside the three functions, where they are banned', place: checklist}
+      predicate: true, scalar: true, survives: {check_gap.zeros: 'The part only bounds the difference, and an exact
+          zero is allowed.'}}
     - {what: '`check_gap` is measured against central differences of `ridge_loss`, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: {
-        functions: [ridge_loss, ridge_grad_w, ridge_grad_b]}}
-    reviewed: 2453ca32498661eb
-    review_digest: a435b0df979a8a56
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [ridge_loss, ridge_grad_w, ridge_grad_b]}}
+    reviewed: b9c6b00793edf138
+    review_digest: 65423cf9f5071cdc
   - id: C2-p08
-    fingerprint: 8b3e10c17491d667
+    fingerprint: 693cbd22bfe8a0f9
     kind: code
     packages: [numpy]
     slots:
@@ -3613,25 +3620,27 @@ units:
     vary: [rng]
     sets: 3
     answers:
-    - {what: lasso_loss, place: part, observe: 'lasso_loss(X, y, X[0], y[0], lam)', under: substituted, scalar: true}
+    - {what: lasso_loss, place: part, observe: 'lasso_loss(X[:9], y[:9], X[0], y[0], 2 * lam)', under: substituted,
+      scalar: true}
     - {what: loss_a, place: part, observe: loss_a, under: substituted, scalar: true}
     - {what: loss_b, place: part, observe: loss_b, under: substituted, scalar: true}
     - {what: loss_c, place: part, observe: loss_c, under: substituted, scalar: true}
-    - {what: pen_a, place: checklist}
-    - {what: pen_b, place: checklist}
-    - {what: pen_c, place: checklist}
-    - {what: lowest, place: checklist}
-    - {what: slope_right, place: checklist}
-    - {what: slope_left, place: checklist}
-    - {what: kink_jump, place: checklist}
-    - {what: 'no use of `@` or `.T` inside the function, where they are banned', place: checklist}
+    - {what: pen_a, place: checklist, presence: {name: pen_a, kind: number}}
+    - {what: pen_b, place: checklist, presence: {name: pen_b, kind: number}}
+    - {what: pen_c, place: checklist, presence: {name: pen_c, kind: number}}
+    - {what: lowest, place: checklist, presence: {name: lowest, kind: text}}
+    - {what: slope_right, place: checklist, presence: {name: slope_right, kind: number}}
+    - {what: slope_left, place: checklist, presence: {name: slope_left, kind: number}}
+    - {what: kink_jump, place: checklist, presence: {name: kink_jump, kind: number}}
+    - {what: 'part 2: the slopes are worked out as the two difference quotients with $h = 10^{-6}$, not typed in',
+      place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: {
-        functions: [lasso_loss]}}
-    reviewed: 8b3e10c17491d667
-    review_digest: 81ba2b1c9df3c5a7
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [lasso_loss]}}
+    reviewed: 693cbd22bfe8a0f9
+    review_digest: 9fd9a465423551d4
   - id: C2-p09
-    fingerprint: c9ae91131b842cf9
+    fingerprint: 4a7cc78f008181a4
     kind: code
     packages: [numpy]
     slots:
@@ -3650,13 +3659,15 @@ units:
     - {what: resid, place: part, observe: resid, under: substituted}
     - {what: mse_val, place: part, observe: mse_val, under: substituted, scalar: true}
     - {what: worst_i, place: part, observe: worst_i, under: substituted, scalar: true, enumerable: true, strict: integer}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'each result is computed from the one before it, and `worst_i` with `np.argmax`', place: checklist}
+    - {what: every number is worked out by hand before the code runs, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
-    reviewed: c9ae91131b842cf9
-    review_digest: 4c621dcaa0c06784
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
+    reviewed: 4a7cc78f008181a4
+    review_digest: a90141889fedf9fa
   - id: C2-p10
-    fingerprint: ae873df5fcdd1b53
+    fingerprint: eee76ca29e18849c
     kind: code
     packages: [numpy]
     slots:
@@ -3668,19 +3679,21 @@ units:
     inputs: {SEED: given, rng: given, X: given, y: given, b: given, lams: given, W_l1: given, W_l2: given}
     names: [zeros_l1, zeros_l2, mse_l1, mse_l2, first_all_zero_lam]
     form: program
-    vary: [rng]
+    vary: [rng, W_l1, W_l2]
     sets: 5
     answers:
     - {what: mse_l1, place: part, observe: mse_l1, under: substituted}
     - {what: mse_l2, place: part, observe: mse_l2, under: substituted}
-    - {what: 'zeros_l1, an integer array', place: checklist}
-    - {what: 'zeros_l2, an integer array', place: checklist}
-    - {what: 'first_all_zero_lam, a `float`', place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'zeros_l1, an integer array', place: checklist, presence: {name: zeros_l1, kind: array}}
+    - {what: 'zeros_l2, an integer array', place: checklist, presence: {name: zeros_l2, kind: array}}
+    - {what: 'first_all_zero_lam, a `float`', place: checklist, presence: {name: first_all_zero_lam, kind: number}}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
-    reviewed: ae873df5fcdd1b53
-    review_digest: 621b0a51bb0497cd
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
+    note: Each substituted pair of tables was fitted to the seeded data of its own set, with the losses of the lesson
+      and the bias 1, and rounded like the printed tables.
+    reviewed: eee76ca29e18849c
+    review_digest: 88f5cea91cbb9026
   - id: C2-p11
     fingerprint: b971d0b8f5d97b93
     kind: proof
@@ -3703,7 +3716,7 @@ units:
     - {cell: 2, style: ellipsis, name: anchor_gap}
     names: [w_star_hand, w_star_grid, grid, anchor_gap]
   - id: C2-p13
-    fingerprint: 00c27741ad630c13
+    fingerprint: acbe9a057d0044f3
     kind: code
     packages: [numpy]
     slots:
@@ -3728,26 +3741,26 @@ units:
     - {what: mse_grad_w, place: part, observe: 'mse_grad_w(X_new, y_new, w_new, b_new)', under: substituted}
     - {what: mse_grad_b, place: part, observe: 'mse_grad_b(X_new, y_new, w_new, b_new)', under: substituted, scalar: true}
     - {what: '(a) the predictions, residuals and MSE worked by hand', place: checklist}
-    - {what: preds, place: checklist}
-    - {what: resid, place: checklist}
-    - {what: mse_hand, place: checklist}
-    - {what: grad_w, place: checklist}
-    - {what: grad_b, place: checklist}
-    - {what: check_gap, place: checklist}
+    - {what: preds, place: checklist, presence: {name: preds, kind: values}}
+    - {what: resid, place: checklist, presence: {name: resid, kind: values}}
+    - {what: mse_hand, place: checklist, presence: {name: mse_hand, kind: number}}
+    - {what: grad_w, place: checklist, presence: {name: grad_w, kind: values}}
+    - {what: grad_b, place: checklist, presence: {name: grad_b, kind: number}}
+    - {what: 'check_gap, against central differences of the MSE', place: checklist, presence: {name: check_gap,
+        kind: number}}
     - {what: the cross-check of grad_w against a hand computation, place: checklist}
-    - {what: ridge_grad, place: checklist}
-    - {what: diff_vec, place: checklist}
-    - {what: formula_gap, place: checklist}
+    - {what: ridge_grad, place: checklist, presence: {name: ridge_grad, kind: values}}
+    - {what: diff_vec, place: checklist, presence: {name: diff_vec, kind: values}}
+    - {what: formula_gap, place: checklist, presence: {name: formula_gap, kind: number}}
     - {what: (c) the sentence that compares the penalty pulls felt by the two features, place: checklist}
     - {what: (c) the sentence that explains why they come out the way they do, place: checklist}
-    - {what: 'no use of `@` or `.T` inside the two functions, where they are banned', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: {
-        functions: [mse_grad_w, mse_grad_b]}}
-    reviewed: 00c27741ad630c13
-    review_digest: cce7940c1416cc52
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [mse_grad_w, mse_grad_b]}}
+    reviewed: acbe9a057d0044f3
+    review_digest: 761d08e290e49741
   - id: C2-p14
-    fingerprint: 3e026f9d03073172
+    fingerprint: f38119fda5f58ba0
     kind: code
     packages: [numpy]
     slots:
@@ -3761,23 +3774,26 @@ units:
       W: given, b_path: given}
     names: [mse_train, mse_test, zeros_per_row, best_idx, best_lam, kept_features]
     form: program
-    note: 'Substituted seeds keep the dip that part (d) describes: the smallest test loss is at an intermediate
-      strength.'
-    vary: [rng]
+    note: 'Each substituted table was fitted to the 12 training rows of its own set, with the lasso loss of the
+      lesson, and rounded like the printed table. The sets keep the dip that part (d) describes: the smallest test
+      loss is at an intermediate strength.'
+    vary: [rng, W, b_path]
     sets: 5
     answers:
     - {what: mse_train, place: part, observe: mse_train, under: substituted}
     - {what: mse_test, place: part, observe: mse_test, under: substituted}
-    - {what: 'zeros_per_row, an integer array', place: checklist}
-    - {what: best_idx, place: checklist}
-    - {what: best_lam, place: checklist}
-    - {what: 'kept_features, integer indices', place: checklist}
+    - {what: 'zeros_per_row, an integer array', place: checklist, presence: {name: zeros_per_row, kind: array}}
+    - {what: best_idx, place: checklist, presence: {name: best_idx, kind: number}}
+    - {what: best_lam, place: checklist, presence: {name: best_lam, kind: number}}
+    - {what: 'kept_features, integer indices', place: checklist, presence: {name: kept_features, kind: array}}
     - {what: (d) the two trends in mse_train and mse_test, place: checklist}
     - {what: (d) why the test column dips at an intermediate strength, place: checklist}
     - {what: '(d) whether kept_features matches the true support, and what that illustrates about L1', place: checklist}
-    - {what: 'part (a) uses no loop, `@`, `.T` or other banned call (the ban covers that part only)', place: checklist}
-    reviewed: 3e026f9d03073172
-    review_digest: 6074772c725f330b
+    - {what: 'part (a) broadcasts all seven rows at once, with no loop, `@`, `.T` or other banned call (the ban
+        covers that part only)', place: checklist}
+    - {what: part (c) uses `np.argmin` and `np.nonzero`, place: checklist}
+    reviewed: f38119fda5f58ba0
+    review_digest: a5d144eacae16d84
   - id: C2-p15
     fingerprint: b544c425eab2ff8c
     kind: code
@@ -3814,20 +3830,19 @@ units:
     inputs: {SEED: given, rng: given, X_test: given, y_test: given, w_S: given, b_S: given, w_B: given, b_B: given}
     names: [mse_S, mse_B, better_model]
     form: program
-    note: Substituted test sets keep the same model better.
     vary: [rng]
     sets: 5
     answers:
     - {what: mse_S, place: part, observe: mse_S, under: substituted, scalar: true}
     - {what: mse_B, place: part, observe: mse_B, under: substituted, scalar: true}
-    - {what: better_model, place: checklist}
+    - {what: better_model, place: checklist, presence: {name: better_model, kind: text}}
     - {what: (c) the two scoreboards that the teammate conflates, place: checklist}
     - {what: (c) why penalized totals at different strengths are not comparable, place: checklist}
     - {what: '(c) the fair comparison, citing the numbers from (a)', place: checklist}
     reviewed: d81e495f25f2070e
-    review_digest: f8e3d7571c241f53
+    review_digest: 5d5cac57df31981a
   - id: C2-p17
-    fingerprint: 6b96dbe74c372d56
+    fingerprint: 85205fdeeee743a5
     kind: code
     packages: [numpy]
     slots:
@@ -3848,18 +3863,19 @@ units:
     - {what: w_l1, place: part, observe: w_l1, under: substituted}
     - {what: w_l2, place: part, observe: w_l2, under: substituted}
     - {what: 'max_anchor_gap, within the stated bound', place: part, observe: 0 <= max_anchor_gap <= 1e-5, under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {max_anchor_gap.zeros: 'The part only bounds the difference, and
+          an exact zero is allowed.'}}
     - {what: 'shrink_check, zero up to rounding', place: part, observe: abs(shrink_check) < 1e-9, under: substituted,
       predicate: true, scalar: true}
     - {what: w_l1 is one vectorized expression, place: checklist}
-    - {what: zeros_l1, place: checklist}
-    - {what: zeros_l2, place: checklist}
+    - {what: zeros_l1, place: checklist, presence: {name: zeros_l1, kind: number}}
+    - {what: zeros_l2, place: checklist, presence: {name: zeros_l2, kind: number}}
     - {what: 'the sentence: which coordinates L1 killed', place: checklist}
     - {what: 'the sentence: the single inequality that predicted each kill', place: checklist}
     - {what: 'parts (a) and (b) use no loop, `@`, `.T` or other banned call (the checker in (c) may loop)', place: checklist}
     - {what: '`max_anchor_gap` and `shrink_check` are computed as described, not typed in', place: checklist}
-    reviewed: 6b96dbe74c372d56
-    review_digest: ccc220eee9380089
+    reviewed: 85205fdeeee743a5
+    review_digest: 0631fb5fb6a70912
   - id: C2-p18
     fingerprint: bc1e0e36bafffea3
     kind: code
@@ -3876,19 +3892,23 @@ units:
     vary: [rng]
     sets: 3
     answers:
-    - {what: mse_vals, place: part, observe: 'mse_vals[::10]', under: substituted}
+    - {what: 'mse_vals, all 121 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        121)), mse_vals)', under: substituted}
     - {what: mse_best, place: part, observe: mse_best, under: substituted, scalar: true}
-    - {what: second_diffs, place: part, observe: 'second_diffs[::10]', under: substituted}
-    - {what: 'parabola_gap, zero up to rounding', place: part, observe: 'isinstance(parabola_gap, float) and parabola_gap
-        == second_diffs.max() - second_diffs.min() and parabola_gap < 1e-9', under: substituted, predicate: true,
-      scalar: true}
-    - {what: t_best, place: checklist}
+    - {what: 'second_diffs, all 119 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        119)), second_diffs)', under: substituted}
+    - {what: 'parabola_gap, a `float` that is zero up to rounding', place: part, observe: 'isinstance(parabola_gap,
+        float) and 0 <= parabola_gap < 1e-9', under: substituted, predicate: true, scalar: true, survives: {parabola_gap.zeros: 'The
+          part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: t_best, place: checklist, presence: {name: t_best, kind: number}}
     - {what: (d) why the MSE along any line in weight space is a quadratic with nonnegative leading coefficient,
       place: checklist}
     - {what: (d) what this promises about the landscape a downhill walker would see, place: checklist}
     - {what: 'part (a) uses no loop, `@`, `.T` or other banned call (the ban covers that part only)', place: checklist}
+    - {what: '`parabola_gap` is computed from `second_diffs`, not typed in', place: checklist}
+    - {what: part (a) builds the whole weight family with broadcasting, place: checklist}
     reviewed: bc1e0e36bafffea3
-    review_digest: 981bc8b8a1c88fe4
+    review_digest: f853238f76f0486c
   - id: C2-p19
     fingerprint: f709015834673337
     kind: proof
@@ -3903,7 +3923,7 @@ units:
     inputs: {ATOL: given, RTOL: given, X: given, y: given}
     names: [gram_p19, rhs_p19, beta_p19, resid_p19, orthogonality_gap_p19, normal_check_p19]
   - id: C2-p20
-    fingerprint: e789e0e0529c5a45
+    fingerprint: 6fd117017d4340c2
     kind: code
     packages: [numpy]
     slots:
@@ -3918,6 +3938,7 @@ units:
     derived: [_pending_functions_p20, _flow_beta_p20]
     functions: [ols_full_rank]
     form: expression
+    note: Each rank-deficient argument holds small whole numbers, so that its rank is clear in any runtime.
     sets: 3
     answers:
     - {what: beta for valid data, place: part, observe: 'ols_full_rank(X_new, y_new)', under: substituted, strict: float}
@@ -3927,8 +3948,8 @@ units:
       raises: ValueError}
     - {what: ValueError for rank-deficient input, place: part, observe: 'ols_full_rank(X_dependent, y_dependent)',
       under: substituted, raises: ValueError}
-    - {what: ValueError when the computed Gram matrix is numerically singular, place: part, observe: 'ols_full_rank(X_near,
-        y_near)', under: substituted, raises: ValueError}
+    - {what: '`ValueError` when the computed Gram matrix is numerically singular: an `np.linalg.LinAlgError` is
+        converted, and a result that is not finite is refused too', place: checklist}
     - {what: 'part A: the gradient', place: checklist}
     - {what: 'part A: the normal equations', place: checklist}
     - {what: 'part A: why full column rank makes the Gram matrix positive definite and invertible, and the solution
@@ -3942,10 +3963,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.pinv, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_full_rank]}}
-    reviewed: e789e0e0529c5a45
-    review_digest: 4a7d2e70eae76183
+    reviewed: 6fd117017d4340c2
+    review_digest: 7473c6c96ad5c77f
   - id: C2-p21
-    fingerprint: 369038e0b88880a6
+    fingerprint: 3e4048494b656801
     kind: code
     packages: [numpy]
     slots:
@@ -3967,50 +3988,48 @@ units:
     - {cell: 2, style: ellipsis, name: beta_check_p21}
     - {cell: 2, style: ellipsis, name: orthogonality_check_p21}
     inputs: {ATOL: given, RTOL: given, X: given, y: given}
-    names: [beta_num_p21, beta_den_p21, gram_p21, rhs_p21, gram_hand_p21, rhs_hand_p21, beta_solve_p21, beta_exact_p21,
+    names: [beta_num_p21, beta_den_p21, gram_p21, rhs_p21, beta_solve_p21, gram_hand_p21, rhs_hand_p21, beta_exact_p21,
       pred_p21, resid_p21, mse_p21, orthogonality_gap_p21, fraction_is_reduced_p21, gram_check_p21, rhs_check_p21,
       beta_check_p21, orthogonality_check_p21]
     form: program
-    single_set: The text prints X and y, and the hand elimination and the integer answers belong to those numbers.
+    note: The statement asks for code that uses the names `X` and `y`, so a case may replace their values. Every
+      substituted `X` keeps four rows and three columns, has full rank, and is well conditioned. The hand work belongs
+      to the printed data and is ticked.
+    vary: [X, y]
+    sets: 2
     answers:
-    - {what: gram_hand_p21, place: part, observe: 'np.issubdtype(np.asarray(gram_hand_p21).dtype, np.integer) and
-        np.allclose(gram_hand_p21, gram_p21, atol=ATOL, rtol=RTOL) and np.array_equal(gram_hand_p21, np.round(gram_hand_p21))',
-      under: printed, predicate: true}
-    - {what: rhs_hand_p21, place: part, observe: 'np.issubdtype(np.asarray(rhs_hand_p21).dtype, np.integer) and
-        np.allclose(rhs_hand_p21, rhs_p21, atol=ATOL, rtol=RTOL) and np.array_equal(rhs_hand_p21, np.round(rhs_hand_p21))',
-      under: printed, predicate: true}
-    - {what: beta_num_p21 and beta_den_p21, place: part, observe: 'np.issubdtype(np.asarray(beta_num_p21).dtype,
-        np.integer) and np.allclose(beta_num_p21 / beta_den_p21, beta_solve_p21, atol=ATOL, rtol=RTOL) and np.array_equal(beta_num_p21,
-        np.round(beta_num_p21)) and beta_den_p21 > 0 and isinstance(beta_den_p21, (int, np.integer))', under: printed,
-      predicate: true}
-    - {what: gram_p21, place: part, observe: 'np.allclose(gram_p21, np.einsum(''ij,ik->jk'', X, X), atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: rhs_p21, place: part, observe: 'np.allclose(rhs_p21, np.einsum(''ij,i->j'', X, y), atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: beta_solve_p21, place: part, observe: 'np.allclose(gram_p21 @ beta_solve_p21, rhs_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: beta_exact_p21, place: part, observe: 'np.allclose(beta_exact_p21, beta_solve_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: pred_p21, place: part, observe: 'np.allclose(pred_p21, X @ beta_exact_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: resid_p21, place: part, observe: 'np.allclose(resid_p21 + y, pred_p21, atol=ATOL, rtol=RTOL)', under: printed,
-      predicate: true}
-    - {what: mse_p21, place: part, observe: 'np.isclose(mse_p21 * len(y), resid_p21 @ resid_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true, scalar: true}
-    - {what: orthogonality_gap_p21, place: part, observe: 0 <= orthogonality_gap_p21 <= ATOL, under: printed, predicate: true,
-      scalar: true}
-    - {what: fraction_is_reduced_p21, place: checklist}
-    - {what: gram_check_p21, place: checklist}
-    - {what: rhs_check_p21, place: checklist}
-    - {what: beta_check_p21, place: checklist}
-    - {what: orthogonality_check_p21, place: checklist}
+    - {what: gram_p21, place: part, observe: gram_p21, under: substituted}
+    - {what: rhs_p21, place: part, observe: rhs_p21, under: substituted}
+    - {what: beta_solve_p21, place: part, observe: beta_solve_p21, under: substituted}
+    - {what: pred_p21, place: part, observe: pred_p21, under: substituted}
+    - {what: resid_p21, place: part, observe: resid_p21, under: substituted}
+    - {what: mse_p21, place: part, observe: mse_p21, under: substituted, scalar: true}
+    - {what: orthogonality_gap_p21, place: part, observe: 0 <= orthogonality_gap_p21 <= 1e-10, under: substituted,
+      predicate: true, scalar: true, survives: {orthogonality_gap_p21.zeros: 'The part only bounds a rounding error,
+          and an exact zero is allowed.'}}
+    - {what: 'gram_hand_p21, an integer array, for the printed data', place: checklist, presence: {name: gram_hand_p21,
+        kind: array}}
+    - {what: 'rhs_hand_p21, an integer array, for the printed data', place: checklist, presence: {name: rhs_hand_p21,
+        kind: array}}
+    - {what: 'beta_num_p21, an integer array, for the printed data', place: checklist, presence: {name: beta_num_p21,
+        kind: array}}
+    - {what: 'beta_den_p21, a positive integer, for the printed data', place: checklist, presence: {name: beta_den_p21,
+        kind: number}}
+    - {what: 'beta_exact_p21, for the printed data', place: checklist, presence: {name: beta_exact_p21, kind: values}}
+    - {what: 'fraction_is_reduced_p21, for the printed data', place: checklist, presence: {name: fraction_is_reduced_p21,
+        kind: bool}}
+    - {what: 'gram_check_p21, for the printed data', place: checklist, presence: {name: gram_check_p21, kind: bool}}
+    - {what: 'rhs_check_p21, for the printed data', place: checklist, presence: {name: rhs_check_p21, kind: bool}}
+    - {what: 'beta_check_p21, for the printed data', place: checklist, presence: {name: beta_check_p21, kind: bool}}
+    - {what: orthogonality_check_p21, place: checklist, presence: {name: orthogonality_check_p21, kind: bool}}
     - {what: (a) the derivation of the gradient and the normal equations, place: checklist}
     - {what: (a) G and c multiplied out by hand as exact integers, place: checklist}
     - {what: '(b) the elimination, and the coefficients as reduced fractions', place: checklist}
     - {what: (d) why a nonzero residual does not invalidate the normal equations, place: checklist}
     - {what: '`orthogonality_gap_p21` is computed from `X` and `resid_p21`, not typed in', place: checklist}
-    reviewed: 369038e0b88880a6
-    review_digest: 14b6d8862065d985
+    - {what: '`beta_solve_p21` comes from `np.linalg.solve`', place: checklist}
+    reviewed: 3e4048494b656801
+    review_digest: cabfaa7e812c3f75
   - id: C2-p22
     fingerprint: 1946a0426e9deb2e
     kind: proof
@@ -4031,7 +4050,7 @@ units:
     names: [X_counter_p22, v_counter_p22, gram_counter_p22, rank_counter_p22, null_image_p22, quadratic_form_p22,
       smallest_singular_p22, shape_check_p22, nonzero_columns_check_p22, null_check_p22, quadratic_check_p22]
   - id: C2-p23
-    fingerprint: 1f6220a8ee543aa5
+    fingerprint: 22b3eba8296d1ba2
     kind: code
     packages: [numpy]
     slots:
@@ -4046,6 +4065,7 @@ units:
     derived: [_pending_functions_p23, _flow_beta_p23]
     functions: [ols_pinv]
     form: expression
+    note: Each rank-deficient argument holds small whole numbers, so that its rank is clear in any runtime.
     sets: 3
     answers:
     - {what: beta for full-rank data, place: part, observe: 'ols_pinv(X_full, y_full)', under: substituted, strict: float}
@@ -4063,10 +4083,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.solve, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_pinv]}}
-    reviewed: 1f6220a8ee543aa5
-    review_digest: 45cf74e665244dd6
+    reviewed: 22b3eba8296d1ba2
+    review_digest: 52946ea351db6e7a
   - id: C2-p24
-    fingerprint: bd379070e07b7c2d
+    fingerprint: cf1f27412222207e
     kind: code
     packages: [numpy]
     slots:
@@ -4087,33 +4107,50 @@ units:
     names: [z_p24, beta_plus_p24, beta_family_p24, pred_family_p24, resid_family_p24, norms_p24, row_null_dot_p24,
       normal_gaps_p24, null_check_p24, pred_check_p24, normal_check_p24, orthogonal_check_p24, minimum_index_p24]
     form: program
-    note: z may have any nonzero integer scale, so the family is observed through tests. Substituted grids keep
-      the value 0.
+    note: A right `z_p24` may have any nonzero integer scale within the stated range, so the family is tested against
+      the student's own names. Substituted grids have other lengths, at most ten entries, and keep the value 0.
+      The bounds on rounding errors grow with the size of the vector and of the family.
     vary: [t_grid]
     sets: 2
     answers:
-    - {what: 'z_p24, a nonzero integer null vector', place: part, observe: 'bool(np.any(z_p24)) and np.allclose(z_p24,
-        np.round(z_p24), atol=ATOL, rtol=RTOL) and np.allclose(np.sum(X * z_p24, axis=1), 0, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true, invariant: true}
-    - {what: beta_plus_p24, place: part, observe: 'np.allclose(beta_plus_p24, np.linalg.pinv(X) @ y, atol=ATOL,
-        rtol=RTOL)', under: printed, predicate: true}
-    - {what: row_null_dot_p24, place: part, observe: abs(row_null_dot_p24) < 1e-9, under: printed, predicate: true,
-      scalar: true}
-    - {what: beta_family_p24, place: part, observe: 'np.allclose(beta_family_p24 - beta_plus_p24, np.outer(t_grid,
-        z_p24), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: pred_family_p24, place: part, observe: 'np.allclose(pred_family_p24, np.einsum(''ti,ni->tn'', beta_family_p24,
-        X), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: resid_family_p24, place: part, observe: 'np.allclose(resid_family_p24 + y, pred_family_p24, atol=ATOL,
-        rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: norms_p24, place: part, observe: 'norms_p24.shape == t_grid.shape and np.allclose(norms_p24 ** 2, np.sum(beta_family_p24
-        ** 2, axis=1), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: normal_gaps_p24, place: part, observe: 'normal_gaps_p24.shape == t_grid.shape and np.allclose(normal_gaps_p24,
-        0, atol=1e-9)', under: substituted, predicate: true, invariant: true}
-    - {what: null_check_p24, place: checklist}
-    - {what: pred_check_p24, place: checklist}
-    - {what: normal_check_p24, place: checklist}
-    - {what: orthogonal_check_p24, place: checklist}
-    - {what: 'minimum_index_p24, an integer', place: checklist}
+    - {what: 'z_p24, a nonzero integer null vector with entries between -1000 and 1000', place: part, observe: 'bool(np.any(z_p24))
+        and np.array_equal(z_p24, np.round(z_p24)) and np.max(np.abs(z_p24)) <= 1000 and not np.any(np.sum(np.array([[1,
+        0, 1], [1, 1, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5]]) * np.asarray(z_p24), axis=1))', under: printed, predicate: true,
+      invariant: true, property: 'The part states what the statement asks of the vector: whole numbers, not all
+        zero, that `X` sends to zero. Finding one is the work of the problem, and any scale within the stated range
+        is right.'}
+    - {what: beta_plus_p24, place: part, observe: 'bool(np.any(z_p24)) and np.shape(beta_plus_p24) == (3,) and np.allclose((np.sum(np.array([[1,
+        0, 1], [1, 1, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5]]) * np.asarray(beta_plus_p24), axis=1) - np.array([1,
+        2, 2, 4, 5])) @ np.array([[1, 0, 1], [1, 1, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5]]), 0, atol=1e-9) and abs(np.sum(np.asarray(beta_plus_p24)
+        * z_p24)) < 1e-9 * np.max(np.abs(z_p24))', under: printed, predicate: true, property: 'The part states two
+        relations that the statement prints: the coefficient solves the normal equations, and it is orthogonal to
+        the null vector.'}
+    - {what: row_null_dot_p24, place: part, observe: 'abs(row_null_dot_p24) < 1e-9 * max(1, np.max(np.abs(z_p24)))',
+      under: printed, predicate: true, scalar: true, survives: {row_null_dot_p24.zeros: 'The part only bounds a
+          rounding error, and an exact zero is allowed.', z_p24.zeros: 'The part reads only the size of the vector,
+          and another part tests its entries.', z_p24.ones: 'The part reads only the size of the vector, and another
+          part tests its entries.', z_p24.shifted: 'The part reads only the size of the vector, and another part
+          tests its entries.', z_p24.reversed: 'The part reads only the size of the vector, and another part tests
+          its entries.'}, property: 'The part bounds a rounding error. From the null vector it reads only the size,
+        and another part tests that vector.'}
+    - {what: beta_family_p24, place: part, observe: 'np.allclose(np.asarray(beta_family_p24) - beta_plus_p24, np.outer(t_grid,
+        z_p24), atol=1e-9 * np.max(np.abs(z_p24)), rtol=0)', under: substituted, predicate: true, invariant: true,
+      property: 'The statement prints this family. The part tests it for the student''s own null vector and coefficient,
+        which other parts test.'}
+    - {what: pred_family_p24, place: part, observe: pred_family_p24, under: substituted}
+    - {what: 'resid_family_p24, predictions minus targets', place: part, observe: resid_family_p24, under: substituted}
+    - {what: normal_gaps_p24, place: part, observe: 'np.shape(normal_gaps_p24) == t_grid.shape and np.allclose(normal_gaps_p24,
+        0, atol=1e-9 * max(1, np.max(np.abs(beta_family_p24))))', under: substituted, predicate: true, survives: {
+        beta_family_p24.zeros: 'The part reads only the size of the family, and another part tests its entries.',
+        beta_family_p24.ones: 'The part reads only the size of the family, and another part tests its entries.',
+        beta_family_p24.shifted: 'The part reads only the size of the family, and another part tests its entries.',
+        beta_family_p24.reversed: 'The part reads only the size of the family, and another part tests its entries.'}}
+    - {what: 'norms_p24, one for each entry of `t_grid`', place: checklist, presence: {name: norms_p24, kind: array}}
+    - {what: null_check_p24, place: checklist, presence: {name: null_check_p24, kind: bool}}
+    - {what: pred_check_p24, place: checklist, presence: {name: pred_check_p24, kind: bool}}
+    - {what: normal_check_p24, place: checklist, presence: {name: normal_check_p24, kind: bool}}
+    - {what: orthogonal_check_p24, place: checklist, presence: {name: orthogonal_check_p24, kind: bool}}
+    - {what: 'minimum_index_p24, an integer', place: checklist, presence: {name: minimum_index_p24, kind: number}}
     - {what: (a) the exact column relation, place: checklist}
     - {what: (a) the proof that the rank is 2, place: checklist}
     - {what: (b) the proof that every family member has the same predictions and residual and solves the normal
@@ -4123,8 +4160,9 @@ units:
     - {what: (c) the expansion of the squared norm and the proof of its unique minimum, place: checklist}
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
     - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
-    reviewed: bd379070e07b7c2d
-    review_digest: 4ed9fe5c908d735b
+    - {what: '`beta_plus_p24` is computed with `np.linalg.pinv`, not typed in', place: checklist}
+    reviewed: cf1f27412222207e
+    review_digest: c5756844d1eb3a35
 - unit: C3-gradient-descent
   concepts:
   - concept: loss-surfaces
@@ -4132,31 +4170,31 @@ units:
     cell: 2cbd5cfb
     heading: 1. From Loss Function to Loss Landscape
     tryit: program
-    task: Evaluate the loss of a line at several slope and intercept pairs, and find two different pairs that lie
-      on the same contour.
+    task: From one point on the MSE surface of a line, find the other slope that lies on the same contour line at
+      the same intercept.
   - concept: gradient-descent
     notebook: lessons/01-surfaces-and-descent.ipynb
     cell: 77d97082
     heading: 3. The Descent Step
     shares_cell_with: learning-rate
     tryit: program
-    task: Run a short loop of descent steps on a bowl whose lowest point is not the origin, and record the loss
-      after every step.
+    task: Derive the gradient of a loss of a product of two numbers, and take one descent step that moves both of
+      them from the same point.
   - concept: learning-rate
     notebook: lessons/01-surfaces-and-descent.ipynb
     cell: 77d97082
     heading: 3. The Descent Step
     shares_cell_with: gradient-descent
     tryit: program
-    task: From one starting point, take a single step with each of several learning rates, and report which steps
-      land beyond the minimum.
+    task: From three iterates in a row and the learning rate of a run on an unknown bowl, find the bottom of the
+      bowl and the learning rate that reaches it in one step.
   - concept: stochastic-gd
     notebook: lessons/02-learning-rates-and-stochasticity.ipynb
     cell: e7b1f708
     heading: '3. Mini-Batches: Noisy but Cheap'
     tryit: program
-    task: At fixed parameters, draw many small and many large mini-batches and compare how widely their gradient
-      estimates spread around the full gradient.
+    task: For one step with a batch of size 1, work out the full-data loss after each possible pick, and the probability
+      that the step makes the loss larger.
   items:
   - id: C3-p01
     fingerprint: 32d6c668e9943a83
@@ -4189,7 +4227,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C3-p05
-    fingerprint: d9a443fdd1ab7167
+    fingerprint: 96885ae7e0fbe4b7
     kind: code
     packages: [numpy]
     slots:
@@ -4203,18 +4241,24 @@ units:
     vary: [w, grad, eta]
     sets: 3
     answers:
-    - {what: descent_step, place: part, observe: 'descent_step(w[:2], grad[:2], eta)', under: substituted}
+    - {what: 'descent_step, for other arguments', place: part, observe: 'descent_step(grad, w, 3 * eta)', under: substituted}
     - {what: descent_step does not modify its input, place: part, observe: '(lambda start: np.shape(descent_step(start,
-        grad, eta)) == start.shape and np.array_equal(start, w))(w.copy())', under: substituted, predicate: true}
+        grad, eta)) == start.shape and np.array_equal(start, w))(w.copy())', under: substituted, predicate: true,
+      survives: {descent_step.first-argument: The part only looks at the input. The part on other arguments rejects
+          it., descent_step.ones: The part only looks at the input. The part on other arguments rejects it., descent_step.reversed: The
+          part only looks at the input. The part on other arguments rejects it., descent_step.shifted: The part
+          only looks at the input. The part on other arguments rejects it., descent_step.zeros: The part only looks
+          at the input. The part on other arguments rejects it.}}
     - {what: w_new, place: part, observe: w_new, under: substituted}
     - {what: w_after_two, place: part, observe: w_after_two, under: substituted}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: '`w_after_two` applies `descent_step` twice, and the gradient is computed again between the two steps',
+      place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: d9a443fdd1ab7167
-    review_digest: 9a06a669a31d6b3b
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 96885ae7e0fbe4b7
+    review_digest: 7c588d8629867f2d
   - id: C3-p06
-    fingerprint: 69a1d9f0d2fed6d1
+    fingerprint: 73c541d7b6bb3da9
     kind: code
     packages: [numpy]
     slots:
@@ -4229,17 +4273,18 @@ units:
     vary: [x, y]
     sets: 3
     answers:
-    - {what: L_grid, place: part, observe: 'L_grid[::20, ::20]', under: substituted}
+    - {what: 'L_grid, all 81 rows and columns (mixed together)', place: part, observe: 'np.random.default_rng(3).normal(0,
+        0.1, (6, 81)) @ L_grid @ np.random.default_rng(5).normal(0, 0.1, (81, 6))', under: substituted}
     - {what: min_loss, place: part, observe: min_loss, under: substituted, scalar: true}
     - {what: best_w, place: part, observe: best_w, under: substituted, scalar: true}
     - {what: best_b, place: part, observe: best_b, under: substituted, scalar: true}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: the whole grid is built by broadcasting and one axis-mean, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: 69a1d9f0d2fed6d1
-    review_digest: afbe0f0dde13f70f
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 73c541d7b6bb3da9
+    review_digest: 0fac4cb8bee34284
   - id: C3-p07
-    fingerprint: 704bc2eac889502d
+    fingerprint: d43985854f505877
     kind: code
     packages: [numpy]
     slots:
@@ -4253,25 +4298,24 @@ units:
     functions: [run_descent]
     form: expression
     note: The start, rates and step counts of the named runs are fixed in the text, so the function is scored on
-      other arguments.
+      other arguments. Each argument set has at most 20 steps, so that the whole history fits.
     sets: 10
     answers:
     - {what: run_descent returns the full history, place: part, observe: 'run_descent(start, eta, steps)', under: substituted}
-    - {what: hist_a, place: checklist}
-    - {what: final_a, place: checklist}
-    - {what: hist_b, place: checklist}
-    - {what: final_b, place: checklist}
-    - {what: 'diverged_b, a `bool`', place: checklist}
+    - {what: hist_a, place: checklist, presence: {name: hist_a, kind: array}}
+    - {what: final_a, place: checklist, presence: {name: final_a, kind: values}}
+    - {what: hist_b, place: checklist, presence: {name: hist_b, kind: array}}
+    - {what: final_b, place: checklist, presence: {name: final_b, kind: values}}
+    - {what: 'diverged_b, a `bool`', place: checklist, presence: {name: diverged_b, kind: bool}}
     - {what: '(c) which coordinate sets the upper limit on the usable learning rate, explained with the update factors',
       place: checklist}
     - {what: the only loop is the one over descent steps, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: 704bc2eac889502d
-    review_digest: 032ce506327acfda
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: d43985854f505877
+    review_digest: c74dbf8d562ed9fb
   - id: C3-p08
-    fingerprint: f54ad248635acc43
+    fingerprint: aae3267511ff2295
     kind: code
     packages: [numpy]
     slots:
@@ -4288,8 +4332,8 @@ units:
     vary: [rng]
     sets: 2
     answers:
-    - {what: 'mse_gradients returns the pair (grad_w, grad_b)', place: part, observe: 'mse_gradients(X, y, X[0],
-        y[0])', under: substituted}
+    - {what: 'mse_gradients returns the pair (grad_w, grad_b)', place: part, observe: 'mse_gradients(X[:9], y[:9],
+        X[0], y[0])', under: substituted}
     - {what: g_full_w, place: part, observe: g_full_w, under: substituted}
     - {what: g_full_b, place: part, observe: g_full_b, under: substituted, scalar: true}
     - {what: g_batch_w, place: part, observe: g_batch_w, under: substituted}
@@ -4297,15 +4341,15 @@ units:
     - {what: gap, place: part, observe: gap, under: substituted, scalar: true}
     - {what: avg_gap, place: part, observe: avg_gap, under: substituted, scalar: true}
     - {what: '(c) why gap is large while avg_gap is small, in sampling language', place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
-    - {what: no loop over data points or features (a loop over the batch rows is allowed), place: checklist}
+    - {what: 'no loop over data points or features (a loop over the batch rows is allowed); inside `mse_gradients`,
+        broadcasting and axis sums only', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [mse_gradients]}}
-    reviewed: f54ad248635acc43
-    review_digest: 999595692f579e9a
+    reviewed: aae3267511ff2295
+    review_digest: e696253b5489fd27
   - id: C3-p09
-    fingerprint: 07cdd298d8f0a260
+    fingerprint: 65fb693b5c08f6f5
     kind: code
     packages: [numpy]
     slots:
@@ -4322,24 +4366,25 @@ units:
     vary: [rng]
     sets: 2
     answers:
-    - {what: mse_loss, place: part, observe: 'mse_loss(X, y, X[0], y[0])', under: substituted, scalar: true}
-    - {what: 'mse_gradients returns (grad_w, grad_b)', place: part, observe: 'mse_gradients(X, y, X[0], y[0])',
-      under: substituted}
+    - {what: mse_loss, place: part, observe: 'mse_loss(X[:9], y[:9], X[0], y[0])', under: substituted, scalar: true}
+    - {what: 'mse_gradients returns (grad_w, grad_b)', place: part, observe: 'mse_gradients(X[:9], y[:9], X[0],
+        y[0])', under: substituted}
     - {what: 'fit returns (w, b, losses)', place: part, observe: 'fit(X[1:], y[1:], 0.05, 3)', under: substituted}
     - {what: w_fit, place: part, observe: w_fit, under: substituted}
     - {what: b_fit, place: part, observe: b_fit, under: substituted, scalar: true}
-    - {what: 'losses, one value after each step', place: part, observe: 'losses[::50]', under: substituted}
+    - {what: 'losses, one value after each of the 500 steps (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        500)), losses)', under: substituted}
     - {what: final_loss, place: part, observe: final_loss, under: substituted, scalar: true}
     - {what: param_gap, place: part, observe: param_gap, under: substituted, scalar: true}
-    - {what: the only loop is the one over descent steps, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: the only loop is the one over descent steps; the loss and the gradients use broadcasting and axis sums
+        only, place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [mse_loss, mse_gradients]}}
-    reviewed: 07cdd298d8f0a260
-    review_digest: 8e207049bb98cb00
+    reviewed: 65fb693b5c08f6f5
+    review_digest: 0523eb1284ee86ff
   - id: C3-p10
-    fingerprint: 8014bb87b78d9680
+    fingerprint: aab752703f06bccf
     kind: code
     packages: [numpy]
     slots:
@@ -4356,18 +4401,18 @@ units:
     sets: 10
     answers:
     - {what: final_w, place: part, observe: final_w, under: substituted}
-    - {what: converged, place: checklist}
-    - {what: 'n_converged, an `int`', place: checklist}
-    - {what: 'eta_crit, as an exact expression', place: checklist}
-    - {what: first_five, place: checklist}
+    - {what: converged, place: checklist, presence: {name: converged, kind: array}}
+    - {what: 'n_converged, an `int`', place: checklist, presence: {name: n_converged, kind: number}}
+    - {what: 'eta_crit, as an exact expression', place: checklist, presence: {name: eta_crit, kind: number}}
+    - {what: first_five, place: checklist, presence: {name: first_five, kind: array}}
     - {what: (b) the derivation of the exact range of learning rates that converge, place: checklist}
     - {what: (b) the check of that range against the converged mask, place: checklist}
     - {what: (c) what the iterates do forever at the boundary learning rate, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: each final iterate comes from a run of 200 descent steps, place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: 8014bb87b78d9680
-    review_digest: 704d9e1eb322b0b2
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: aab752703f06bccf
+    review_digest: 3d6ea0dbbbb2674f
   - id: C3-p11
     fingerprint: 6432a57e6d12cd2e
     kind: proof
@@ -4393,7 +4438,7 @@ units:
     inputs: {x: given, y: given, w: given, SEED: given, rng: given, draws: given}
     names: [full_grad, avg_batch_grad, anchor_gap, sample_grad, sample_gap]
   - id: C3-p13
-    fingerprint: bb5bc6b5c03d1b1a
+    fingerprint: 8a7f75f7a020d8c2
     kind: code
     packages: [numpy]
     slots:
@@ -4413,33 +4458,34 @@ units:
     inputs: {SEED: given, rng: given, x: given, y: given, w_vals: given, b_vals: given}
     names: [L_grid, best_w_grid, best_b_grid, min_grid, w_fit, b_fit, final_loss, grid_gap, loss_big, diverged]
     form: program
-    note: Use only seeds that keep `grid_gap` below 0.05 and `loss_big` above 1e6, as the text says; about two seeds
-      in a thousand break the first.
+    note: Use only seeds that keep `grid_gap` below 0.05, as the text says; about two seeds in a thousand break
+      it.
     vary: [rng]
     sets: 2
     answers:
-    - {what: L_grid, place: part, observe: 'L_grid[::20, ::20]', under: substituted}
+    - {what: 'L_grid, all 61 rows and columns (mixed together)', place: part, observe: 'np.random.default_rng(3).normal(size=(6,
+        61)) @ L_grid @ np.random.default_rng(5).normal(size=(61, 6))', under: substituted}
     - {what: min_grid, place: part, observe: min_grid, under: substituted, scalar: true}
     - {what: w_fit, place: part, observe: w_fit, under: substituted, scalar: true}
     - {what: b_fit, place: part, observe: b_fit, under: substituted, scalar: true}
     - {what: final_loss, place: part, observe: final_loss, under: substituted, scalar: true}
     - {what: grid_gap, place: part, observe: grid_gap, under: substituted, scalar: true}
-    - {what: loss_big, place: part, observe: loss_big, under: substituted, scalar: true}
-    - {what: best_w_grid, place: checklist}
-    - {what: best_b_grid, place: checklist}
-    - {what: 'diverged, a `bool`', place: checklist}
+    - {what: 'loss_big, the loss after the last step', place: part, observe: loss_big, under: substituted, scalar: true}
+    - {what: best_w_grid, place: checklist, presence: {name: best_w_grid, kind: number}}
+    - {what: best_b_grid, place: checklist, presence: {name: best_b_grid, kind: number}}
+    - {what: 'diverged, a `bool`', place: checklist, presence: {name: diverged, kind: bool}}
     - {what: (b) which of final_loss and min_grid is smaller, place: checklist}
     - {what: (d) what the contour picture looks like, place: checklist}
     - {what: (d) why the small learning rate walks to the bottom, place: checklist}
     - {what: (d) what the large learning rate does on the same surface, place: checklist}
-    - {what: the only loop is the one over descent steps, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'the only loop is the one over descent steps; the surface is broadcast, and the gradients use broadcasting
+        and sums only', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: bb5bc6b5c03d1b1a
-    review_digest: 22f535d2f875fe26
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 8a7f75f7a020d8c2
+    review_digest: 57183953911526c0
   - id: C3-p14
-    fingerprint: f34c61b4cf807ad4
+    fingerprint: 4d65a77d3f8e8efc
     kind: code
     packages: [numpy]
     slots:
@@ -4464,27 +4510,28 @@ units:
     vary: [rng, rng_batch]
     sets: 2
     answers:
-    - {what: loss_full, place: part, observe: 'loss_full[::25]', under: substituted}
+    - {what: 'loss_full, all 300 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        300)), loss_full)', under: substituted}
     - {what: full_final, place: part, observe: full_final, under: substituted, scalar: true}
-    - {what: loss_sgd, place: part, observe: 'loss_sgd[::25]', under: substituted}
+    - {what: 'loss_sgd, all 300 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        300)), loss_sgd)', under: substituted}
     - {what: sgd_final, place: part, observe: sgd_final, under: substituted, scalar: true}
     - {what: sgd_floor, place: part, observe: sgd_floor, under: substituted, scalar: true}
     - {what: sgd_floor_big, place: part, observe: sgd_floor_big, under: substituted, scalar: true}
-    - {what: full_final_big, place: part, observe: full_final_big, under: substituted, scalar: true}
-    - {what: examples_full, place: checklist}
-    - {what: examples_sgd, place: checklist}
-    - {what: cost_ratio, place: checklist}
+    - {what: full_final_big, place: checklist, presence: {name: full_final_big, kind: number}}
+    - {what: examples_full, place: checklist, presence: {name: examples_full, kind: number}}
+    - {what: examples_sgd, place: checklist, presence: {name: examples_sgd, kind: number}}
+    - {what: cost_ratio, place: checklist, presence: {name: cost_ratio, kind: number}}
     - {what: (d) the two mini-batch floors compared, place: checklist}
     - {what: (d) the two full-batch results compared, place: checklist}
     - {what: '(d) which method''s final quality depends on the learning rate, and why', place: checklist}
     - {what: the only loops are over descent steps, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: f34c61b4cf807ad4
-    review_digest: dfc1618152fc39a9
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 4d65a77d3f8e8efc
+    review_digest: c2f401a1ff259b79
   - id: C3-p15
-    fingerprint: 4dd0cb47961ae4a9
+    fingerprint: 423f9040c5e13071
     kind: code
     packages: [numpy]
     slots:
@@ -4500,28 +4547,26 @@ units:
     inputs: {eta: given, n: given}
     names: [scale, factor_mean, factor_sum, trace_mean, trace_sum, eta_fixed, trace_fixed]
     form: program
-    single_set: The text fixes n, the learning rate, the target and the start, and the hand work in (a) uses those
-      numbers.
+    note: The statement asks for code that uses the names `eta` and `n`, so a case may replace their values.
+    vary: [eta, n]
+    sets: 2
     answers:
-    - {what: factor_mean, place: part, observe: 'np.isclose(1 - factor_mean, eta + eta)', under: printed, predicate: true,
-      scalar: true}
-    - {what: factor_sum, place: part, observe: 'np.isclose(factor_sum, 1 - 2 * 500 * eta)', under: printed, predicate: true,
-      scalar: true}
-    - {what: trace_mean, place: part, observe: 'np.shape(trace_mean) == (4,) and np.allclose(trace_mean - 4, (np.append(0,
-        trace_mean[:-1]) - 4) * factor_mean)', under: printed, predicate: true}
-    - {what: trace_sum, place: part, observe: 'np.shape(trace_sum) == (4,) and np.allclose(trace_sum - 4, (np.append(0,
-        trace_sum[:-1]) - 4) * factor_sum)', under: printed, predicate: true}
-    - {what: trace_fixed equals trace_mean, place: part, observe: 'np.shape(trace_fixed) == (4,) and np.allclose(trace_fixed,
-        trace_mean)', under: printed, predicate: true}
-    - {what: scale, place: checklist}
-    - {what: eta_fixed, place: checklist}
+    - {what: factor_mean, place: part, observe: factor_mean, under: substituted, scalar: true}
+    - {what: factor_sum, place: part, observe: factor_sum, under: substituted, scalar: true}
+    - {what: trace_mean, place: part, observe: trace_mean, under: substituted}
+    - {what: trace_sum, place: part, observe: trace_sum, under: substituted}
+    - {what: eta_fixed, place: part, observe: eta_fixed, under: substituted, scalar: true}
+    - {what: trace_fixed, place: part, observe: trace_fixed, under: substituted}
+    - {what: scale, place: checklist, presence: {name: scale, kind: number}}
     - {what: (c) why the same learning rate diverges on the sum loss, place: checklist}
     - {what: '(c) why raw sum-loss values are not comparable between datasets of different sizes, while mean-MSE
         values are', place: checklist}
-    reviewed: 4dd0cb47961ae4a9
-    review_digest: 23424f30349462a9
+    - {what: 'each trace is simulated step by step, and `trace_fixed` is a run on the sum loss with `eta_fixed`,
+        not a copy of `trace_mean`', place: checklist}
+    reviewed: 423f9040c5e13071
+    review_digest: 9588b7fd53207888
   - id: C3-p16
-    fingerprint: 97f72de66ace702d
+    fingerprint: b56e21096a22d45a
     kind: code
     packages: [numpy]
     slots:
@@ -4540,7 +4585,6 @@ units:
       bA: given, wB: given, bB: given}
     names: [full_A, full_B, full_decreased, batch_losses_A, spread_min, spread_max, batch_losses_B, n_worse]
     form: program
-    note: 'Substituted seeds keep the situation of the text: the full-data loss falls while some batch losses rise.'
     vary: [rng]
     sets: 2
     answers:
@@ -4550,18 +4594,17 @@ units:
     - {what: spread_min, place: part, observe: spread_min, under: substituted, scalar: true}
     - {what: spread_max, place: part, observe: spread_max, under: substituted, scalar: true}
     - {what: batch_losses_B, place: part, observe: batch_losses_B, under: substituted}
-    - {what: 'full_decreased, a `bool`', place: checklist}
-    - {what: 'n_worse, an `int`', place: checklist}
+    - {what: 'full_decreased, a `bool`', place: checklist, presence: {name: full_decreased, kind: bool}}
+    - {what: 'n_worse, an `int`', place: checklist, presence: {name: n_worse, kind: number}}
     - {what: (d) what a batch loss actually estimates, place: checklist}
     - {what: (d) why it jumps around even at fixed parameters, place: checklist}
     - {what: (d) what the teammate should look at instead, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: 97f72de66ace702d
-    review_digest: 61f7d39eb0ad6ca1
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: b56e21096a22d45a
+    review_digest: 67d56c3484692f89
   - id: C3-p17
-    fingerprint: e20cf9fa0a73044c
+    fingerprint: 2ff61edc4a07c3d9
     kind: code
     packages: [numpy]
     slots:
@@ -4571,37 +4614,33 @@ units:
     - {cell: 1, style: ellipsis, name: settled_02}
     - {cell: 1, style: ellipsis, name: settled_03}
     - {cell: 1, style: ellipsis, name: first6_03}
-    inputs: {starts: given}
+    inputs: {starts: given, start_c: given, rates_c: given}
     names: [finals, settled_02, w60_at_02, settled_03, w60_at_03, first6_03]
     form: program
-    single_set: The text fixes the loss, the rates, the run lengths and the start of (c). Other values in `starts`
-      would change only which minimum is reached, and that is a label.
+    note: The statement asks for code that uses the names `start_c` and `rates_c`, so a case may replace their values.
+      `finals` tells which minimum each start finds, so it is ticked.
+    vary: [start_c, rates_c]
+    sets: 10
     answers:
-    - {what: 'finals, each one at a minimum', place: part, observe: 'np.shape(finals) == (4,) and np.allclose(np.abs(finals),
-        1)', under: printed, predicate: true, invariant: true}
-    - {what: 'first6_03: the start, and each step at the stated rate', place: part, observe: 'len(first6_03) ==
-        len(starts) + 2 and first6_03[0] == 0.5 and np.allclose((np.asarray(first6_03)[:-1] - np.asarray(first6_03)[1:])
-        / 0.3, 4 * np.asarray(first6_03)[:-1]**3 - 4 * np.asarray(first6_03)[:-1], rtol=0, atol=1e-9)', under: printed,
-      predicate: true}
-    - {what: 'finals: the minimum that each start reaches, in order', place: checklist}
+    - {what: 'first6_03, the first six iterates at the second rate', place: part, observe: first6_03, under: substituted}
+    - {what: 'finals, in the order of `starts`', place: checklist, presence: {name: finals, kind: array}}
+    - {what: 'settled_02, a `bool`', place: checklist, presence: {name: settled_02, kind: bool}}
+    - {what: 'settled_03, a `bool`', place: checklist, presence: {name: settled_03, kind: bool}}
     - {what: (a) the three critical points, place: checklist}
     - {what: (a) the classification of each with the second derivative, place: checklist}
     - {what: (a) the loss value at each, place: checklist}
     - {what: '(b) which minimum each run finds, and the single property of the start that decides it', place: checklist}
     - {what: (c) the derivation of the local convergence condition, place: checklist}
-    - {what: 'settled_02, a `bool`', place: checklist}
-    - {what: 'settled_03, a `bool`', place: checklist}
     - {what: (c) the check that the two outcomes match the condition, place: checklist}
     - {what: (d) what descent converges to now depends on where it starts, place: checklist}
     - {what: (d) the usable learning rate is governed by the local curvature, place: checklist}
     - {what: the only loops are over descent steps and over the four starts, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: e20cf9fa0a73044c
-    review_digest: 23697bb694401ac0
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 2ff61edc4a07c3d9
+    review_digest: 31c86fa8637d3f57
   - id: C3-p18
-    fingerprint: 1e8fc006e1bfc563
+    fingerprint: 81f36bc967e0b35e
     kind: code
     packages: [numpy]
     slots:
@@ -4626,11 +4665,10 @@ units:
     - {what: (c) what the schedule achieves relative to the best constant rates, place: checklist}
     - {what: (c) why shrinking the learning rate lowers the floor, place: checklist}
     - {what: the only loops are over descent steps and over the three rates, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum], scope: editor}
-    reviewed: 1e8fc006e1bfc563
-    review_digest: 72108dc2843e1fc0
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 81f36bc967e0b35e
+    review_digest: 85d1b20f7f2cbf73
   - id: C3-p19
     fingerprint: 2051256db49052b2
     kind: code
@@ -5028,8 +5066,8 @@ units:
     inputs: {SEED: given, 'X, y': given, ks: given}
     names: [X_tr, X_te, y_tr, y_te, k, cv_means, best_k, best_pipe, test_acc]
     form: self
-    fallback: The means, the chosen k and the accuracy are counts of rows or a choice, so none may be scored in
-      Set C. The parts left would score only the split, a line that the statement prints.
+    fallback: The answers are an accuracy, means of accuracies and a chosen k. None of them may be scored in Set
+      C, and the parts left would score only the split, a line that the statement prints.
     answers:
     - {what: 'X_tr, X_te, y_tr and y_te', place: self}
     - {what: 'cv_means, as a NumPy array: each value is the mean 5-fold score that was measured, not typed in',
@@ -5042,7 +5080,7 @@ units:
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
         no other model', place: self}
     reviewed: 24a4e0b17ed65133
-    review_digest: 75287a79b2698543
+    review_digest: 56ce13947512ab0d
   - id: C4-p16
     fingerprint: db770096e83c2fcf
     kind: code
@@ -5300,43 +5338,44 @@ units:
     cell: 92972ef8
     heading: 1. From Text to Tokens
     tryit: answer
-    task: Write the exact token list that this course's tokenizer returns for a sentence with capitals, a number,
-      a hyphenated word and a one-letter word.
+    task: For strings with hyphens, tell how the number of tokens that this course's tokenizer returns changes when
+      the hyphens are deleted and the gaps closed before it runs.
   - concept: word-embeddings
     notebook: lessons/01-tokens-and-embeddings.ipynb
     cell: 7148c746
     heading: '3. Word Embeddings: Learned Dense Vectors'
     tryit: answer
-    task: Of two candidate words, one spelled like the given word and one used in the same contexts, name the one
-      whose vector lies nearer and the fact that decides it.
+    task: From a table of short vectors of unreadable words, find for each of two words that are spelled alike the
+      word that is used in the most similar contexts.
   - concept: embedding-matrices
     notebook: lessons/02-matrices-and-similarity.ipynb
     cell: a5e623b0
     heading: 1. From Words to a Matrix
     tryit: answer
-    task: A small table stores one word's vector per column; give its shape in this course's convention and write
-      out the row that belongs to a named word.
+    task: Two files hold the word vectors of two lists in one unknown layout, and one of them is square. Find out
+      which way the words run, and give the place of one number in the square file and of another in the joined
+      matrix of this course's convention.
   - concept: similarity-matrices
     notebook: lessons/02-matrices-and-similarity.ipynb
     cell: 9f0f7ee2
     heading: 5. The Similarity Matrix $S = W W^{\mathsf T}$
     tryit: answer
-    task: From a few unit rows with two coordinates each, work out the entry for one pair of tokens, and give the
-      diagonal entry and the mirrored entry without more arithmetic.
+    task: From the matrix of all dot products of raw rows, whose rows are lost, work out which token is most similar
+      to a given one, and two entries of the right similarity matrix.
   - concept: nearest-neighbor-search
     notebook: lessons/03-neighbors-and-retrieval.ipynb
     cell: 224fda39
     heading: 2. Nearest Neighbors in a Similarity Row
     tryit: program
-    task: From a word list and its similarity matrix, build a dictionary that gives every word its single nearest
-      other word.
+    task: From a word list and its similarity matrix, return the place of each of two words in the neighbor list
+      of the other.
   - concept: gensim-usage
     notebook: lessons/01-tokens-and-embeddings.ipynb
     cell: cd06104b
     heading: '4. Loading GloVe: `gensim` KeyedVectors'
     tryit: answer
-    task: Write the expression that tests whether a word can be looked up in the loaded model, and the one that
-      looks it up in this course's number type.
+    task: Given the vocabulary and the vector size of a tiny loaded model, tell how many raw labels and how many
+      tokens of the same text pass the membership test, and how many numbers the looked-up vectors hold.
   items:
   - id: C5-p01
     fingerprint: a3e3a6fd938bc394
@@ -5608,7 +5647,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [V, shape_ok, dtype_ok, row0_is_dawn, norms, norm_dawn]
   - id: C5-p21
-    fingerprint: 6997a150b77463a0
+    fingerprint: 4ae2b8f1dc41dd8b
     kind: code
     packages: [numpy]
     slots:
@@ -5620,20 +5659,26 @@ units:
     names: [neighbors, self_excluded, tie_order_ok]
     functions: [nearest_indices]
     form: expression
-    note: Some argument sets have tied candidates on both sides of the query, and a tie at the last place kept.
+    note: Each argument set has at least 40 scores with many ties, on both sides of the query, and a tie at the
+      last place kept. A short array would let an unstable sort pass.
     sets: 10
     answers:
     - {what: nearest_indices, place: part, observe: 'nearest_indices(similarities, query_index, k)', under: substituted,
       enumerable: true, strict: integer}
-    - {what: 'neighbors, an integer array', place: checklist}
-    - {what: 'self_excluded, a `bool`', place: checklist}
-    - {what: 'tie_order_ok, a `bool`', place: checklist}
-    - {what: 'the bans that Check cannot see: a stable argsort only, no perturbed scores, no tied candidate deleted',
+    - {what: '`neighbors` is your function''s result for the given scores, with the query and the `k` of the statement',
+      place: checklist, presence: {name: neighbors, kind: array}}
+    - {what: '`self_excluded` is a `bool`, computed from `neighbors`: whether the query is missing there', place: checklist,
+      presence: {name: self_excluded, kind: bool}}
+    - {what: '`tie_order_ok` is a `bool`, computed from `neighbors`: whether the three tied candidates stand in
+        the order of their original indices', place: checklist, presence: {name: tie_order_ok, kind: bool}}
+    - {what: 'the ranking is one `np.argsort(..., kind="stable")` on a negated copy of the scores, then a slice',
       place: checklist}
+    - {what: 'no default or unstable `argsort`, no scores perturbed with epsilons, no tied candidate deleted, no
+        neighbors from gensim or model APIs, in helpers too', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sorted, np.argpartition, np.lexsort], scope: editor}
-    reviewed: 6997a150b77463a0
-    review_digest: ec38fe642388577e
+    reviewed: 4ae2b8f1dc41dd8b
+    review_digest: 3db70ede41334529
 - unit: C6-neural-networks
   concepts:
   - concept: perceptron
@@ -5641,52 +5686,51 @@ units:
     cell: edd895f8
     heading: '1. From Weighted Sum to Decision: the Perceptron'
     tryit: program
-    task: Write a function that takes one point, the weights and the bias and returns the pre-activation and the
-      decision, with a point on the boundary among the tests.
+    task: Given the weights of a perceptron and the points on which it must fire, return the smallest bias that
+      does it.
   - concept: activation-functions
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 117d30a0
     heading: '3. The Activation Family: Step, tanh, ReLU'
     shares_cell_with: relu-activation
     tryit: program
-    task: Write a function that takes the name of one of the three activations and an array of pre-activations,
-      and returns the activated array.
+    task: From the pre-activations of a unit and its rounded outputs, tell which of the three activations it used.
   - concept: threshold-activation
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 9be8a16d
     heading: 2. The Threshold Activation, as a Function
     tryit: program
-    task: Write a step with a movable level that returns floats and fires exactly when an entry reaches the level,
-      for an array of any shape.
+    task: From a table of sensor readings, a limit for each sensor and a needed number of sensors, return for each
+      row whether enough sensors fire, where some sensors guard against high readings and others against low ones,
+      and every threshold follows the course's boundary convention.
   - concept: relu-activation
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 117d30a0
     heading: '3. The Activation Family: Step, tanh, ReLU'
     shares_cell_with: activation-functions
     tryit: program
-    task: Build the absolute value of every entry of an array by adding two ReLU outputs, without calling an absolute-value
-      function.
+    task: From the opening and closing hours of two shops, return for each day the hours in which both are open,
+      built from ReLU, addition and subtraction only.
   - concept: mlp-architecture
     notebook: lessons/02-mlps-and-geometry.ipynb
     cell: 473e7cf4
     heading: 1. From One Perceptron to a Network
     tryit: program
-    task: From a list of layer widths, input first and output last, return the shapes of every weight matrix and
-      bias vector of the network.
+    task: From the weight matrices of a network in a shuffled list, recover the widths of its layers, input first.
   - concept: decision-boundaries-geometric
     notebook: lessons/02-mlps-and-geometry.ipynb
     cell: 5c064fb1
     heading: 4. One Hidden Unit = One Half-Plane Detector
     tryit: program
-    task: From the slope and intercept of a line, return the weights and bias of a detector that fires on the line
-      and everywhere below it.
+    task: Change only the bias of a half-plane detector so that it also fires at every point within a given distance
+      of its firing side.
   - concept: weight-init-variance
     notebook: lessons/03-initialization-and-variance.ipynb
     cell: 27fb8fdf
     heading: 4. The $1/\sqrt{C}$ Rule
     tryit: program
-    task: From a layer's width and the variance of its inputs, return the weight standard deviation that gives its
-      pre-activations unit variance.
+    task: From the widths of a network whose layers differ in width and the variance of its inputs, return the weight
+      standard deviation of each layer that gives all its pre-activations unit variance.
   items:
   - id: C6-p01
     fingerprint: eb941426780c4a88
@@ -5719,7 +5763,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C6-p05
-    fingerprint: 86585b38048868be
+    fingerprint: 40142a863f0aed8f
     kind: code
     packages: [numpy]
     slots:
@@ -5734,17 +5778,18 @@ units:
     vary: [X, w, b]
     sets: 4
     answers:
-    - {what: perceptron_forward, place: part, observe: 'perceptron_forward(X[:5], -w, -b)', under: substituted,
-      enumerable: true, strict: float}
+    - {what: 'perceptron_forward, for fewer points and the opposite weights and bias', place: part, observe: 'perceptron_forward(X[::2],
+        -w, -b)', under: substituted, enumerable: true, strict: float}
     - {what: outputs, place: part, observe: outputs, under: substituted, enumerable: true, strict: float}
     - {what: frac_on, place: part, observe: frac_on, under: substituted, enumerable: true, scalar: true, strict: float}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
+    - {what: broadcasting and axis-aware reductions only, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
-    reviewed: 86585b38048868be
-    review_digest: ff5f828cd4993193
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
+    reviewed: 40142a863f0aed8f
+    review_digest: a1f1819a826655d9
   - id: C6-p06
-    fingerprint: c753ba89f6089a9d
+    fingerprint: 93d4241f6f0a1f18
     kind: code
     packages: [numpy]
     slots:
@@ -5773,10 +5818,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.vectorize, np.where, np.select, np.piecewise, np.heaviside, np.clip],
       scope: editor}
-    reviewed: c753ba89f6089a9d
+    reviewed: 93d4241f6f0a1f18
     review_digest: e769a603f6f1d5f4
   - id: C6-p07
-    fingerprint: 0969a92db0e0e1c7
+    fingerprint: 0d0c0f7491c2cc56
     kind: code
     packages: [numpy]
     slots:
@@ -5788,23 +5833,24 @@ units:
     names: [g_grid, g_probes, plateau_val]
     functions: [ramp]
     form: program
-    note: Substituted probes and grids have points on every piece of the staircase. They never lie all at or above
-      5, where every value is the plateau that part (c) asks for.
+    note: Substituted probes and grids have points on every piece of the staircase.
     vary: [grid, probes]
     sets: 4
     answers:
     - {what: ramp, place: part, observe: 'ramp(probes, -1.5, 3.5)', under: substituted}
-    - {what: g_grid, place: part, observe: 'g_grid[::25]', under: substituted}
+    - {what: 'g_grid, all 501 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        501)), g_grid)', under: substituted}
     - {what: g_probes, place: part, observe: g_probes, under: substituted}
-    - {what: 'plateau_val, a `float`', place: checklist}
+    - {what: 'plateau_val, a `float`', place: checklist, presence: {name: plateau_val, kind: number}}
     - {what: (d) the locations of all kinks of g, place: checklist}
     - {what: (d) the slope of g on each piece, place: checklist}
+    - {what: '`ramp` composes ReLUs, with `relu` built from `np.maximum`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.where, np.select, np.piecewise, np.clip, np.interp], scope: editor}
-    reviewed: 0969a92db0e0e1c7
-    review_digest: 396ebaee789985dd
+    reviewed: 0d0c0f7491c2cc56
+    review_digest: 4767d531eb486084
   - id: C6-p08
-    fingerprint: 118cefbbcc678f59
+    fingerprint: be9ea38d0b7f82b3
     kind: code
     packages: [numpy]
     slots:
@@ -5817,25 +5863,24 @@ units:
     names: [z1, h1, y]
     functions: [affine_layer, step_activation]
     form: program
+    note: A substituted `X` holds a zero, and one substituted hidden pre-activation is exactly zero. The hidden
+      activations take two values only, so they are ticked, and `y` shows whether they are right.
     vary: [X, W1, b1, W2, b2]
     sets: 4
     answers:
     - {what: affine_layer, place: part, observe: 'affine_layer(W1, X, X[:, 0])', under: substituted}
     - {what: z1, place: part, observe: z1, under: substituted}
-    - {what: step_activation fires at zero and returns floats, place: part, observe: 'step_activation(X).dtype ==
-        float and np.array_equal(step_activation(X), X >= 0)', under: substituted, predicate: true}
-    - {what: h1, place: part, observe: 'np.array_equal(h1, z1 >= 0)', under: substituted, predicate: true}
-    - {what: 'y, the affine output of the hidden activations', place: part, observe: 'np.shape(y) == (len(X), 1)
-        and np.allclose(y[:, 0] - b2[0], (W2[0] * h1).sum(axis=1))', under: substituted, predicate: true}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
+    - {what: step_activation fires at zero and returns floats, place: part, observe: 'np.asarray(step_activation(X)).dtype
+        == float and np.array_equal(step_activation(X), X >= 0)', under: substituted, predicate: true}
+    - {what: 'h1, the hidden activations', place: checklist, presence: {name: h1, kind: array}}
+    - {what: 'y, the affine output of the hidden activations', place: part, observe: y, under: substituted}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
-    note: One substituted hidden pre-activation is exactly zero. The hidden activations take two values, so they
-      and the output are observed through tests only.
-    reviewed: 118cefbbcc678f59
-    review_digest: a5aa844cfebe9da3
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
+    reviewed: be9ea38d0b7f82b3
+    review_digest: a2efab46a323bd02
   - id: C6-p09
-    fingerprint: 875072cedb4a56a1
+    fingerprint: 3ed6a035099c918c
     kind: code
     packages: [numpy]
     slots:
@@ -5848,24 +5893,37 @@ units:
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
     form: program
-    single_set: The statement prints the two boundary points and the point on the firing side, and one normalized
-      answer fits them.
+    note: The line belongs to the printed points, so it is tested by what the statement says of it. The statement
+      asks for code that uses the name `pts`, so a case may draw other points. Substituted points lie on a grid
+      of halves, so many of them are exactly on a boundary.
+    vary: [pts]
+    sets: 8
     answers:
-    - {what: w_vec and b_val (the line and its firing side), place: part, observe: 'np.allclose((test_points[:2]
-        * w_vec).sum(axis=1) + b_val, 0, rtol=0, atol=1e-9) and (test_points[2] * w_vec).sum() + b_val > 0', under: printed,
-      predicate: true}
+    - {what: w_vec and b_val (the line and its firing side), place: part, observe: 'np.allclose(np.sum(np.array([[2,
+        0], [0, 3]]) * np.asarray(w_vec), axis=1) + b_val, 0, rtol=0, atol=1e-9) and np.sum(np.array([4, 4]) * np.asarray(w_vec))
+        + b_val > 0', under: printed, predicate: true, property: The part states the two printed points on the line
+        and the printed point on the firing side. Any multiple of a right answer passes it.}
     - {what: w_vec and b_val (the normalization), place: part, observe: 'isinstance(b_val, float) and np.issubdtype(np.asarray(w_vec).dtype,
-        np.floating) and np.shape(w_vec) == (2,) and w_vec[0] > 0 and np.allclose([*w_vec, b_val], np.round([*w_vec,
-        b_val])) and np.gcd.reduce(np.round([*w_vec, b_val]).astype(int)) == 1', under: printed, predicate: true}
-    - {what: 'test_labels, a float array', place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
+        np.floating) and np.shape(w_vec) == (2,) and w_vec[0] > 0 and np.array_equal([*w_vec, b_val], np.round([*w_vec,
+        b_val])) and np.gcd.reduce(np.round([*w_vec, b_val]).astype(int)) == 1', under: printed, predicate: true,
+      property: 'The part states the printed normalization only: whole numbers without a common divisor, the first
+        weight positive, all stored as floats.', survives: {b_val.ones: The part only looks at the normalization.
+          The part on the line rejects it., b_val.shifted: The part only looks at the normalization. The part on
+          the line rejects it., b_val.zeros: The part only looks at the normalization. The part on the line rejects
+          it., w_vec.ones: The part only looks at the normalization. The part on the line rejects it., w_vec.reversed: The
+          part only looks at the normalization. The part on the line rejects it., w_vec.shifted: The part only looks
+          at the normalization. The part on the line rejects it.}}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'test_labels, a float array from the given helpers', place: checklist, presence: {name: test_labels,
+        kind: array}}
+    - {what: (a) the weights and the bias are found by hand, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
-    reviewed: 875072cedb4a56a1
-    review_digest: ea4360e4f84e69a6
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: 3ed6a035099c918c
+    review_digest: 34fea4f73e0194fa
   - id: C6-p10
-    fingerprint: f19a152be214b269
+    fingerprint: 067960c0ce7c94c0
     kind: code
     packages: [numpy]
     slots:
@@ -5887,16 +5945,17 @@ units:
     - {what: stds_a, place: part, observe: np.log10(stds_a), under: printed}
     - {what: stds_b, place: part, observe: np.log10(stds_b), under: printed}
     - {what: stds_c, place: part, observe: np.log10(stds_c), under: printed}
-    - {what: 'final_a, final_b and final_c', place: part, observe: 'all(isinstance(final, float) and list(stds).index(final)
-        + 1 == len(stds) for stds, final in ((stds_a, final_a), (stds_b, final_b), (stds_c, final_c)))', under: printed,
-      predicate: true}
-    - {what: which_stable, place: checklist}
+    - {what: 'final_a, final_b and final_c', place: part, observe: 'all(isinstance(final, float) and final in list(stds)
+        and list(stds).index(final) + 1 == len(stds) for stds, final in ((stds_a, final_a), (stds_b, final_b), (stds_c,
+        final_c)))', under: printed, predicate: true}
+    - {what: which_stable, place: checklist, presence: {name: which_stable, kind: text}}
     - {what: (c) the justification by the per-layer factor for all three scalings, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`, and no loop but the one over the layers', place: checklist}
+    - {what: no loop but the one over the layers, place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
-    reviewed: f19a152be214b269
-    review_digest: 43c51e321a313b28
+    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: 067960c0ce7c94c0
+    review_digest: 2d7f858f4fcc9129
   - id: C6-p11
     fingerprint: 505de1b25f9936b4
     kind: proof
@@ -5918,7 +5977,7 @@ units:
     inputs: {SEED: given, rng: given, 'n, C': given, W_mat: given, X_mat: given}
     names: [var_est, anchor_gap]
   - id: C6-p13
-    fingerprint: ef5395e4273ceb47
+    fingerprint: 3c9885afb4a7efbd
     kind: code
     packages: [numpy]
     slots:
@@ -5932,26 +5991,36 @@ units:
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
     form: program
-    single_set: The statement prints the three constraints that define the region and the four points to classify.
+    note: The constraints are printed, so the detectors are tested by them. The statement asks for code that uses
+      the name `pts`, so a case may draw other points. Substituted points lie on a grid of halves, so many of them
+      are exactly on a boundary.
+    vary: [pts]
+    sets: 8
     answers:
-    - {what: W1 and b1 (each detector fires where its constraint holds), place: part, observe: 'np.array_equal(affine_layer(pts[:500],
-        W1, b1) >= 0, np.stack([pts[:500, 0] >= 1, pts[:500, 0] <= 4, pts[:500, 1] >= pts[:500, 0] - 2], axis=1))',
-      under: printed, predicate: true}
-    - {what: W1 and b1 (each detector is zero on its boundary), place: part, observe: 'np.allclose(affine_layer(np.array([[1,
-        -1], [4, 2]]), W1, b1)[[0, 1, 0, 1], [0, 1, 2, 2]], 0, rtol=0, atol=1e-9)', under: printed, predicate: true}
-    - {what: labels_hand_pts (reproduces inside_by_hand), place: part, observe: 'np.shape(labels_hand_pts) == (4,)
-        and np.array_equal(labels_hand_pts, inside_by_hand)', under: printed, predicate: true}
-    - {what: 'inside_by_hand, a list', place: checklist}
-    - {what: the output unit that ANDs the three detectors, place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
+    - {what: 'W1 and b1 (each detector fires where its constraint holds, at a grid of points, boundaries included)',
+      place: part, observe: 'np.shape(W1) == (3, 2) and (lambda q: np.array_equal(affine_layer(q, np.asarray(W1),
+        np.asarray(b1)) >= 0, np.stack([q[:1089, 0] >= 1, q[:1089, 0] <= 4, q[:1089, 1] >= q[:1089, 0] - 2], axis=1)))(np.argwhere(np.ones((33,
+        33))) / 4 - 2)', under: printed, predicate: true, property: 'The part states the printed constraints only,
+        boundaries included. Any positive multiple that keeps the boundary points at zero passes.'}
+    - {what: 'W1 and b1 (each detector is zero on its boundary, and still fires there)', place: part, observe: '(lambda
+        z: np.all(z >= 0) and np.all(z < 1e-9))(affine_layer(np.array([[1, -1], [1, 5], [4, 2], [4, -3], [3, 1]]),
+        np.asarray(W1), np.asarray(b1))[[0, 1, 2, 3, 0, 2, 4], [0, 0, 1, 1, 2, 2, 2]])', under: printed, predicate: true,
+      property: 'The part states the printed constraints only, boundaries included. Any positive multiple that keeps
+        the boundary points at zero passes.'}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'inside_by_hand, a list', place: checklist, presence: {name: inside_by_hand, kind: list}}
+    - {what: 'labels_hand_pts, read off your own output unit; it must match `inside_by_hand`', place: checklist,
+      presence: {name: labels_hand_pts, kind: array}}
+    - {what: 'the output unit that ANDs the three detectors, with unit weights and the pinned half-integer bias',
+      place: checklist}
     - {what: '(e) which point sits on a boundary, which constraint is tight, and which convention decides', place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
-    reviewed: ef5395e4273ceb47
-    review_digest: 9b661735acc0b46d
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: 3c9885afb4a7efbd
+    review_digest: 38ecf2d3df50585b
   - id: C6-p14
-    fingerprint: 23fdccc244c9f205
+    fingerprint: 9aa64603a12e9800
     kind: code
     packages: [numpy]
     slots:
@@ -5969,30 +6038,46 @@ units:
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
     form: program
-    single_set: The statement prints the two rectangles that define the region and the six probes to classify.
+    note: The rectangles are printed, so the units are tested by them. The statement asks for code that uses the
+      name `pts`, so a case may draw other points. Substituted points lie on a grid of halves, so many of them are
+      exactly on a boundary.
+    vary: [pts]
+    sets: 6
     answers:
-    - {what: W1 and b1 (each detector fires where its constraint holds), place: part, observe: 'np.array_equal(affine_layer(pts[:500],
-        W1, b1) >= 0, np.stack([pts[:500, 0] >= 0, pts[:500, 0] <= 5, pts[:500, 1] >= 0, pts[:500, 1] <= 2, pts[:500,
-        0] >= 1.5, pts[:500, 0] <= 3.5, pts[:500, 1] >= 0, pts[:500, 1] <= 6], axis=1))', under: printed, predicate: true}
-    - {what: W1 and b1 (each detector is zero on its edge), place: part, observe: 'np.allclose(affine_layer(np.array([[0,
-        0], [5, 2], [1.5, 0], [3.5, 6]]), W1, b1)[[0, 1, 0, 1, 2, 3, 2, 3], range(8)], 0, rtol=0, atol=1e-9)', under: printed,
-      predicate: true}
-    - {what: 'W2 and b2 (each unit needs all four of its own detectors, and no other)', place: part, observe: '((W2
-        == 0) | (W2 == 1)).all() and np.allclose(2 * b2 % 2, 1) and np.array_equal(step_activation(affine_layer(1
-        - np.eye(8), W2, b2)), np.repeat(1 - np.eye(2), 4, axis=0))', under: printed, predicate: true}
+    - {what: 'W1 and b1 (each detector fires where its constraint holds, at a grid of points, edges included)',
+      place: part, observe: 'np.shape(W1) == (8, 2) and (lambda q: np.array_equal(affine_layer(q, np.asarray(W1),
+        np.asarray(b1)) >= 0, np.stack([q[:957, 0] >= 0, q[:957, 0] <= 5, q[:957, 1] >= 0, q[:957, 1] <= 2, q[:957,
+        0] >= 1.5, q[:957, 0] <= 3.5, q[:957, 1] >= 0, q[:957, 1] <= 6], axis=1)))(np.argwhere(np.ones((29, 33)))
+        / 4 - 1)', under: printed, predicate: true, property: 'The part states the printed constraints only, boundaries
+        included. Any positive multiple that keeps the boundary points at zero passes.'}
+    - {what: 'W1 and b1 (each detector is zero on its edge, and still fires there)', place: part, observe: '(lambda
+        z: np.all(z >= 0) and np.all(z < 1e-9))(affine_layer(np.array([[0, 0], [0, 2], [5, 0], [5, 2], [1.5, 0],
+        [1.5, 6], [3.5, 0], [3.5, 6]]), np.asarray(W1), np.asarray(b1))[[[0, 2, 0, 1, 4, 6, 4, 5], [1, 3, 2, 3,
+        5, 7, 6, 7]], range(8)])', under: printed, predicate: true, property: 'The part states the printed constraints
+        only, boundaries included. Any positive multiple that keeps the boundary points at zero passes.'}
+    - {what: 'W2 and b2 (each unit ANDs exactly its own four detectors, for all on/off patterns of the eight)',
+      place: part, observe: 'np.shape(W2) == (2, 8) and ((np.asarray(W2) == 0) | (np.asarray(W2) == 1)).all() and
+        np.array_equal(step_activation(affine_layer((np.arange(256)[:, None] // 2 ** np.arange(8) % 2), np.asarray(W2),
+        np.asarray(b2))), (np.arange(256)[:, None] // 2 ** np.arange(8) % 2).reshape(-1, 2, 4).min(axis=2))', under: printed,
+      predicate: true, property: 'The part states what the statement asks: weights of one or zero, and a unit that
+        fires when its own four detectors do, whatever the others show.'}
     - {what: W3 and b3 (fires when at least one rectangle does), place: part, observe: 'np.shape(W3) == (1, 2) and
-        step_activation(affine_layer(np.argwhere(np.ones((2, 2))), W3, b3)).ravel().tolist() == [0, 1, 1, 1]', under: printed,
-      predicate: true}
-    - {what: probe_labels (agree with probe_by_hand), place: part, observe: 'np.shape(probe_labels) == (6,) and
-        np.array_equal(probe_labels, probe_by_hand)', under: printed, predicate: true}
-    - {what: 'probe_by_hand, a list', place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
+        step_activation(affine_layer(np.argwhere(np.ones((2, 2))), np.asarray(W3), np.asarray(b3))).ravel().tolist()
+        == [0, 1, 1, 1]', under: printed, predicate: true, property: The part tries the four on/off patterns of
+        two rectangles against the printed rule. Many weights and biases pass it., survives: {W3.shifted: 'The statement
+          does not fix the size of these weights, and with larger ones the unit still fires when at least one rectangle
+          does.'}}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'probe_by_hand, a list', place: checklist, presence: {name: probe_by_hand, kind: list}}
+    - {what: 'probe_labels, read off your own network; it must match `probe_by_hand`', place: checklist, presence: {
+        name: probe_labels, kind: array}}
+    - {what: the AND units have the pinned half-integer biases, place: checklist}
     - {what: (e) why no single AND unit over the eight detectors computes T, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
-    reviewed: 23fdccc244c9f205
-    review_digest: e6f96aadb265664d
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: 9aa64603a12e9800
+    review_digest: f6d3e885e7c534da
   - id: C6-p15
     fingerprint: 36655b91a8b28365
     kind: code
@@ -6016,7 +6101,7 @@ units:
     reviewed: 36655b91a8b28365
     review_digest: 085e2bd1e95e6c69
   - id: C6-p16
-    fingerprint: d12d9a0a1d9f4991
+    fingerprint: 8b0efeacdf8d0c97
     kind: code
     packages: [numpy]
     slots:
@@ -6025,30 +6110,29 @@ units:
     - {cell: 1, style: ellipsis, name: sim_stds}
     - {cell: 1, style: ellipsis, name: sigma_fix}
     - {cell: 1, style: ellipsis, name: fixed_final}
-    inputs: {SEED: given}
+    inputs: {SEED: given, sigma: given, C: given}
     names: [factor, pred_stds, sim_stds, sigma_fix, fixed_final]
     form: program
-    single_set: The statement fixes the width, the depth, the weight scale and the seeded recipe, and describes
-      the results.
+    note: The statement asks for code that uses the names `SEED`, `sigma` and `C`, so a case may replace their values.
+      It fixes the order of the draws.
+    vary: [SEED, sigma, C]
+    sets: 3
     answers:
-    - {what: factor, place: part, observe: 'isinstance(factor, float) and factor > 0 and np.isclose((factor / 0.5)
-        ** 2, 100)', under: printed, predicate: true, scalar: true}
-    - {what: pred_stds, place: part, observe: 'np.shape(pred_stds) == (4,) and np.isclose(pred_stds[0], factor)
-        and np.allclose(np.diff(np.log(pred_stds)), np.log(factor))', under: printed, predicate: true}
-    - {what: sim_stds (measured spreads that track pred_stds), place: part, observe: 'np.shape(sim_stds) == (4,)
-        and not np.array_equal(sim_stds, pred_stds) and np.allclose(sim_stds / pred_stds, 1, rtol=0, atol=0.08)',
-      under: printed, predicate: true}
-    - {what: sim_stds (the exact values of the seeded recipe), place: checklist}
-    - {what: 'sigma_fix, a `float`', place: checklist}
-    - {what: 'fixed_final, a `float`', place: checklist}
+    - {what: 'factor, a `float`', place: part, observe: factor, under: substituted, scalar: true, strict: float}
+    - {what: pred_stds, place: part, observe: pred_stds, under: substituted}
+    - {what: 'sim_stds, the measured spreads', place: part, observe: sim_stds, under: substituted}
+    - {what: 'fixed_final, a `float`', place: part, observe: fixed_final, under: substituted, scalar: true, strict: float}
+    - {what: (a) the spreads are worked out by hand for the printed numbers before the code is written, place: checklist}
+    - {what: 'sigma_fix, a `float`', place: checklist, presence: {name: sigma_fix, kind: number}}
     - {what: (d) why a constant cannot be copied between widths and why width 4 masked the bug, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`, and no loop but the one over the layers', place: checklist}
+    - {what: no loop but the one over the layers, place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
-    reviewed: d12d9a0a1d9f4991
-    review_digest: 3b24c41a84d6dc9c
+    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: 8b0efeacdf8d0c97
+    review_digest: 5f76190f0b9236e3
   - id: C6-p17
-    fingerprint: dc1fce1085c365af
+    fingerprint: ca2694b4a8a41dbf
     kind: code
     packages: [numpy]
     slots:
@@ -6063,30 +6147,42 @@ units:
     functions: [region_indicator]
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
-    form: expression
-    sets: 10
+    form: program
+    note: The statement asks for code that uses the names `verts` and `pts`, so a case may replace the vertices
+      and draw other points. Every substituted polygon is convex and keeps five vertices in counter-clockwise order.
+      Substituted points lie on a grid of halves, so many of them are exactly on a boundary.
+    vary: [verts, pts]
+    sets: 2
     answers:
-    - {what: region_indicator, place: part, observe: 'region_indicator(points, W, b)', under: substituted, enumerable: true,
-      strict: float}
-    - {what: W_hull and b_hull (each boundary passes through both ends of its edge), place: part, observe: '(lambda
-        z: np.allclose(np.diag(z), 0) and np.allclose(np.diag(np.roll(z, -1, axis=0)), 0))(affine_layer(verts, W_hull,
-        b_hull))', under: printed, predicate: true}
-    - {what: W_hull and b_hull (each normal points inward and is as long as its edge), place: part, observe: '(affine_layer(np.array([np.mean(verts,
-        axis=0)]), W_hull, b_hull) > 0).all() and np.allclose((W_hull ** 2).sum(axis=1), ((verts - np.roll(verts,
-        -1, axis=0)) ** 2).sum(axis=1))', under: printed, predicate: true}
-    - {what: centroid_label, place: part, observe: 'isinstance(centroid_label, float) and centroid_label == 1',
-      under: printed, predicate: true, scalar: true}
-    - {what: vertex_labels, place: checklist}
+    - {what: W_hull, place: part, observe: W_hull, under: substituted}
+    - {what: b_hull, place: part, observe: b_hull, under: substituted, combinations: 1000000000}
+    - {what: 'region_indicator with three of the detectors, all 2,000 points (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        2000)), region_indicator(pts, np.asarray(W_hull)[1:4], np.asarray(b_hull)[1:4]))', under: substituted}
+    - {what: 'region_indicator with all the detectors, all 2,000 points (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        2000)), region_indicator(pts[::-1], np.asarray(W_hull), np.asarray(b_hull)))', under: substituted}
+    - {what: region_indicator returns one float for each point, place: part, observe: '(lambda labels: labels.shape
+        == (len(pts),) and labels.dtype == float)(np.asarray(region_indicator(pts, np.ones((2, 2)), np.zeros(2))))',
+      under: substituted, predicate: true, survives: {region_indicator.ones: The part only looks at the shape and
+          the type. The other parts reject it., region_indicator.reversed: The part only looks at the shape and
+          the type. The other parts reject it., region_indicator.shifted: The part only looks at the shape and the
+          type. The other parts reject it., region_indicator.zeros: The part only looks at the shape and the type.
+          The other parts reject it.}}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'centroid_label, computed with `region_indicator`, not typed in', place: checklist, presence: {name: centroid_label,
+        kind: number}}
+    - {what: 'vertex_labels, computed with `region_indicator`', place: checklist, presence: {name: vertex_labels,
+        kind: array}}
     - {what: (c) on how many detectors a vertex sits at zero and what the convention concludes, place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
-    - {what: '`centroid_label` is computed with `region_indicator`, not typed in', place: checklist}
+    - {what: '`region_indicator` is built only from the given helpers, with the pinned gate, and reads the number
+        of detectors from the shape of `W`', place: checklist}
+    - {what: '`W_hull` and `b_hull` are built from `verts` with `np.roll`', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
-    reviewed: dc1fce1085c365af
-    review_digest: bfa6ae04db0e93a5
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: ca2694b4a8a41dbf
+    review_digest: 8301139a95715d42
   - id: C6-p18
-    fingerprint: 64922293cb1f00be
+    fingerprint: b378d9fca849df59
     kind: code
     packages: [numpy]
     slots:
@@ -6109,25 +6205,33 @@ units:
     form: expression
     sets: 10
     answers:
-    - {what: mlp_relu, place: part, observe: 'mlp_relu(x, W1, b1, w2, b2)', under: substituted}
-    - {what: 'W1_f1, b1_f1, w2_f1 and b2_f1', place: part, observe: '[np.shape(part) for part in (W1_f1, b1_f1,
-        w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(mlp_relu(grid[::10, None], W1_f1, b1_f1,
-        w2_f1, b2_f1).ravel(), target1[::10], rtol=0, atol=1e-9)', under: printed, predicate: true}
-    - {what: 'W1_f2, b1_f2, w2_f2 and b2_f2', place: part, observe: '[np.shape(part) for part in (W1_f2, b1_f2,
-        w2_f2, b2_f2)] == [(3, 1), (3,), (1, 3), (1,)] and np.allclose(mlp_relu(grid[::10, None], W1_f2, b1_f2,
-        w2_f2, b2_f2).ravel(), target2[::10], rtol=0, atol=1e-9)', under: printed, predicate: true}
+    - {what: mlp_relu, place: part, observe: 'np.ravel(mlp_relu(x, W1, b1, w2, b2))', under: substituted}
+    - {what: 'W1_f1, b1_f1, w2_f1 and b2_f1, on the whole grid', place: part, observe: '[np.shape(part) for part
+        in (W1_f1, b1_f1, w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(np.linspace(-4.0,
+        6.0, 501), (-1, 1)), np.asarray(W1_f1), np.asarray(b1_f1), np.asarray(w2_f1), np.asarray(b2_f1))), np.interp(np.linspace(-4.0,
+        6.0, 501), [0.0, 3.0], [0.0, 6.0]), rtol=0, atol=1e-9)', under: printed, predicate: true, property: 'The
+        part compares the student''s own network with the printed target, at every grid point. Any weights that
+        give the target pass.'}
+    - {what: 'W1_f2, b1_f2, w2_f2 and b2_f2, on the whole grid', place: part, observe: '[np.shape(part) for part
+        in (W1_f2, b1_f2, w2_f2, b2_f2)] == [(3, 1), (3,), (1, 3), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(np.linspace(-4.0,
+        6.0, 501), (-1, 1)), np.asarray(W1_f2), np.asarray(b1_f2), np.asarray(w2_f2), np.asarray(b2_f2))), np.interp(np.linspace(-4.0,
+        6.0, 501), [-1.0, 1.0, 2.0], [0.0, 2.0, 0.0]), rtol=0, atol=1e-9)', under: printed, predicate: true, property: 'The
+        part compares the student''s own network with the printed target, at every grid point. Any weights that
+        give the target pass.'}
     - {what: gap1, place: part, observe: 0 <= gap1 < 1e-12, under: printed, predicate: true, scalar: true}
-    - {what: gap2, place: part, observe: 0 <= gap2 < 1e-12, under: printed, predicate: true, scalar: true}
+    - {what: gap2, place: part, observe: 0 <= gap2 < 1e-12, under: printed, predicate: true, scalar: true, survives: {
+        gap2.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '(a) for each target, which hidden unit serves each kink', place: checklist}
     - {what: (a) the output weights derived from the slope changes, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
     - {what: '`gap1` and `gap2` are computed over the whole grid, not typed in', place: checklist}
     - {what: 'the final cell keeps both asserts, on `gap1` and on `gap2`', place: checklist}
+    - {what: '`mlp_relu` uses the given helpers', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
     - {banned: [np.interp], scope: {functions: [mlp_relu]}}
-    reviewed: 64922293cb1f00be
-    review_digest: 2729e52a38774ba2
+    reviewed: b378d9fca849df59
+    review_digest: c57eb751d8116eff
   - id: C6-p19
     fingerprint: db54b9e2e060524c
     kind: code
@@ -6195,23 +6299,25 @@ units:
     form: program
     single_set: The statement prints the four points, and one primitive integer answer fits them.
     answers:
-    - {what: w and b (the line through A and B), place: part, observe: 'w[0] * A[0] + w[1] * A[1] + b == 0 and w[0]
-        * B[0] + w[1] * B[1] + b == 0', under: printed, predicate: true}
-    - {what: 'w and b (primitive integers, with P on the firing side)', place: part, observe: 'np.shape(w) == (2,)
-        and np.gcd(w[0], w[1]) == 1 and w[0] * P[0] + w[1] * P[1] + b > 0 and isinstance(b, (int, np.integer))',
-      under: printed, predicate: true}
-    - {what: boundary_scores, place: part, observe: 'np.shape(boundary_scores) == (2,) and not np.any(boundary_scores)',
-      under: printed, predicate: true}
-    - {what: probe_scores, place: part, observe: 'np.shape(probe_scores) == (2,) and probe_scores[0] - probe_scores[1]
-        == ((P - N) * w).sum() and probe_scores[0] - boundary_scores[0] == ((P - A) * w).sum()', under: printed,
-      predicate: true}
-    - {what: probe_outputs, place: checklist}
+    - {what: 'w and b (primitive integers; the line passes through A and B, P fires and N does not)', place: part,
+      observe: 'np.shape(w) == (2,) and isinstance(b, (int, np.integer)) and np.gcd(w[0], w[1]) == 1 and np.dot(w,
+        np.array([5, 4])) + b == 0 and np.dot(w, np.array([16, 11])) + b == 0 and np.dot(w, np.array([20, 7])) +
+        b > 0 and np.dot(w, np.array([3, 9])) + b < 0', under: printed, predicate: true, property: 'The part states
+        what the statement asks of the answer: whole numbers without a common divisor, a line through the two printed
+        points, and the printed sides. Finding them is the work of the problem.'}
+    - {what: boundary_scores, place: part, observe: 'np.array_equal(boundary_scores, [np.dot(w, np.array([5, 4]))
+        + b, np.dot(w, np.array([16, 11])) + b])', under: printed, predicate: true, property: 'The part tests the
+        printed score of a point for the student''s own `w` and `b`, which another part tests.'}
+    - {what: probe_scores, place: part, observe: 'np.array_equal(probe_scores, [np.dot(w, np.array([20, 7])) + b,
+        np.dot(w, np.array([3, 9])) + b])', under: printed, predicate: true, property: 'The part tests the printed
+        score of a point for the student''s own `w` and `b`, which another part tests.'}
+    - {what: 'probe_outputs, computed from `probe_scores` with the supplied activation', place: checklist, presence: {
+        name: probe_outputs, kind: array}}
     - {what: 2-3 sentences connecting the direction B-A to the normal vector, place: checklist}
-    - {what: 'the bans that Check cannot see: no training, no search over candidate weights, no geometry or linear-algebra
-        solver, and probe_outputs computed from probe_scores', place: checklist}
+    - {what: 'no training, no search over candidate weights, no geometry or linear-algebra solver', place: checklist}
     - {what: '`boundary_scores` and `probe_scores` are computed from `w` and `b`, not typed in', place: checklist}
     reviewed: dcb8113ce07460e1
-    review_digest: bd151936a634269c
+    review_digest: 752e38806e0de7d9
   - id: C6-p22
     fingerprint: 005eed750cb8ad11
     kind: proof
@@ -6223,45 +6329,45 @@ units:
     cell: 1e585744
     heading: 2. The Eigen Equation $S q = \lambda q$
     tryit: program
-    task: For each column of a table of candidate vectors, decide whether a given matrix only stretches it, and
-      return the signed stretch factor or a missing value.
+    task: Given a matrix with one lost entry and one eigenvector of the true matrix, recover the eigenvalue and
+      the lost entry.
   - concept: spectral-decomposition
     notebook: lessons/02-spectral-decomposition.ipynb
     cell: 4917e9a4
     heading: 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$
     tryit: program
-    task: Build a symmetric matrix that stretches given perpendicular unit axes by chosen factors, one of them negative,
-      then show that it does so to each axis.
+    task: Given a symmetric matrix with positive eigenvalues that acts like several equal steps in a row, build
+      the symmetric matrix of one step.
   - concept: svd
     notebook: lessons/03-svd.ipynb
     cell: 8ab4c2c4
     heading: 2. Reading $W = U \Sigma V^{\mathsf T}$
     shares_cell_with: singular-values
     tryit: program
-    task: Three arrays are claimed to be the factors of a rectangular matrix; test each clause of the definition
-      and report the clause that fails.
+    task: From the singular values and the right factor alone, with the left factor lost, compute the length of
+      the output for a given input.
   - concept: singular-values
     notebook: lessons/03-svd.ipynb
     cell: 8ab4c2c4
     heading: 2. Reading $W = U \Sigma V^{\mathsf T}$
     shares_cell_with: svd
     tryit: program
-    task: From the entries of a diagonal matrix, some of them negative or zero, build its singular values in the
-      conventional order and read off its rank.
+    task: For a matrix whose columns are perpendicular but not unit vectors, give the singular values in the conventional
+      order and the rank, without any call of np.linalg.
   - concept: low-rank-approximation
     notebook: lessons/04-frobenius-and-low-rank.ipynb
     cell: 7ef5096e
     heading: '3. Truncation: Keep the Top $r$ Atoms'
     tryit: program
-    task: Rebuild a small picture from only its strongest atoms, and show which row of the picture is reproduced
-      worst.
+    task: Build the closest matrix of a given rank to a symmetric matrix with eigenvalues of both signs, from its
+      spectral decomposition.
   - concept: frobenius-norm
     notebook: lessons/04-frobenius-and-low-rank.ipynb
     cell: b06be2f0
     heading: '1. The Frobenius Norm: a Matrix''s Length'
     tryit: program
-    task: Rescale a matrix so that its Frobenius norm equals a given target, working from its entries, and confirm
-      that its transpose has the same norm.
+    task: From the Frobenius norms of the tiles of a cut matrix, compute the norm of the whole, before and after
+      one tile is multiplied by a number.
   items:
   - id: F6-p01
     fingerprint: 9084293d44626763
@@ -6929,10 +7035,10 @@ units:
     - {what: '(f) the conclusion: the lower bound against the exact zero count', place: checklist}
     - {what: '(f) the conclusion: what the zero-eigenvalue directions mean geometrically', place: checklist}
     - {what: '(f) the conclusion: why the useful ceiling is the revealed rank', place: checklist}
-    - {what: '`symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and `rank4_buys_nothing` are computed from
-        the arrays, not typed in', place: checklist}
+    - {what: 'computed from the arrays, not typed in: `symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and
+        `rank4_buys_nothing`', place: checklist}
     reviewed: 5535fd6afe507715
-    review_digest: 7f6eea5765fd43c7
+    review_digest: 6f8c845740066847
 - unit: C7-pytorch
   concepts:
   - concept: python-inheritance

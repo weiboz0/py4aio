@@ -250,4 +250,68 @@ rank4_buys_nothing = bool(np.isclose(rank3_rel_err2, rank4_rel_err2, atol=1e-12,
 assert np.isclose(rank3_rel_err2, 0, atol=1e-12, rtol=0)
 assert np.isclose(rank4_rel_err2, 0, atol=1e-12, rtol=0)
 ''')],
+    # The unit's in-class Try-its (plan aio-011), solved from the page's text alone.
+    "f6-try-eigenvalues-eigenvectors": [("opus: another row gives the eigenvalue", '''\
+other_row = 0 if lost_row != 0 else 1
+out = worn_matrix @ kept_vec
+its_eigenvalue = out[other_row] / kept_vec[other_row]
+lost_entry = (its_eigenvalue * kept_vec[lost_row] - out[lost_row]) / kept_vec[lost_col]
+'''), ("opus: all good rows together", '''\
+good = np.arange(len(kept_vec)) != lost_row
+its_eigenvalue = np.mean((worn_matrix[good] @ kept_vec) / kept_vec[good])
+missing = its_eigenvalue * kept_vec - worn_matrix @ kept_vec
+lost_entry = missing.sum() / kept_vec[lost_col]
+''')],
+    "f6-try-spectral-decomposition": [("opus", '''\
+vals, vecs = np.linalg.eigh(full_run)
+small_run = vecs @ np.diag(vals ** (1 / n_small)) @ vecs.T
+'''), ("opus: a sum of atoms, the stretch by logarithms", '''\
+vals, vecs = np.linalg.eigh(full_run)
+small_run = np.zeros(full_run.shape)
+for k in range(len(vals)):
+    q = vecs[:, k]
+    small_run = small_run + np.exp(np.log(vals[k]) / n_small) * np.outer(q, q)
+''')],
+    "f6-try-svd": [("opus", '''\
+stretched = kept_s * (kept_vt @ new_input)
+out_length = np.sqrt((stretched ** 2).sum())
+'''), ("opus: the matrix without U, and the norm call", '''\
+half_matrix = np.diag(kept_s) @ kept_vt
+out_length = np.linalg.norm(half_matrix @ new_input)
+'''), ("opus: the energy of the input", '''\
+gram = kept_vt.T @ np.diag(kept_s ** 2) @ kept_vt
+out_length = np.sqrt(new_input @ gram @ new_input)
+''')],
+    "f6-try-singular-values": [("opus", '''\
+lengths = np.sqrt((perp_cols ** 2).sum(axis=0))
+col_sigma = np.sort(lengths)[::-1]
+col_rank = int((col_sigma > 0).sum())
+'''), ("opus: the diagonal of the Gram matrix, with a tolerance", '''\
+squares = np.diag(perp_cols.T @ perp_cols)
+col_sigma = np.sqrt(-np.sort(-squares))
+col_rank = int(np.sum(col_sigma > 1e-10))
+''')],
+    "f6-try-frobenius-norm": [("opus", '''\
+after = tile_norms.copy()
+after[tile_at] = abs(tile_factor) * after[tile_at]
+whole_norm = np.sqrt((tile_norms ** 2).sum())
+norm_after = np.sqrt((after ** 2).sum())
+'''), ("opus: only the change, and the norm call", '''\
+whole_norm = np.linalg.norm(tile_norms)
+change = (tile_factor ** 2 - 1) * tile_norms[tile_at] ** 2
+norm_after = np.sqrt(whole_norm ** 2 + change)
+''')],
+    "f6-try-low-rank-approximation": [("opus", '''\
+vals, vecs = np.linalg.eigh(sym_table)
+keep = np.argsort(np.abs(vals))[::-1][:keep_rank]
+best_copy = vecs[:, keep] @ np.diag(vals[keep]) @ vecs[:, keep].T
+'''), ("opus: take the small atoms away", '''\
+vals, vecs = np.linalg.eigh(sym_table)
+best_copy = sym_table.copy()
+for k in np.argsort(np.abs(vals))[:-keep_rank]:
+    best_copy = best_copy - vals[k] * np.outer(vecs[:, k], vecs[:, k])
+'''), ("opus: the axes of the squared matrix", '''\
+axes = np.linalg.eigh(sym_table @ sym_table)[1][:, -keep_rank:]
+best_copy = axes @ axes.T @ sym_table
+''')],
 }

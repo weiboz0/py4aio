@@ -257,4 +257,95 @@ print(train_test_gap(y_train, pred_train_a, y_test, pred_test_a))
 print(train_test_gap(y_train, pred_train_b, y_test, pred_test_b))
 # rule A overfits: perfect on the training data, half right on the test data
 ''')],
+    # The unit's in-class Try-its (plan aio-011), solved from the page's text alone.
+    "c1-try-clustering-concept": [("opus: which pairs of songs are together", '''\
+together_one = prog_one[:, None] == prog_one[None, :]
+together_two = prog_two[:, None] == prog_two[None, :]
+same_clusters = bool(np.all(together_one == together_two))
+'''), ("opus: the numbers match one to one", '''\
+pairs = set(zip(prog_one.tolist(), prog_two.tolist()))
+same_clusters = len(pairs) == len(set(prog_one.tolist())) == len(set(prog_two.tolist()))
+''')],
+    "c1-try-train-test-split": [("opus", '''\
+met = set(photo_plant[:n_learn].tolist())
+fair_photo = np.array([plant not in met for plant in photo_plant[n_learn:].tolist()])
+right = photo_sick[n_learn:] == rule_says[n_learn:]
+fair_score = right[fair_photo].mean()
+'''), ("opus: every test photo against every learning photo", '''\
+same_plant = photo_plant[n_learn:, None] == photo_plant[None, :n_learn]
+fair_photo = same_plant.sum(axis=1) == 0
+right = photo_sick[n_learn:] == rule_says[n_learn:]
+fair_score = np.sum(right & fair_photo) / np.sum(fair_photo)
+''')],
+    "c1-try-overfitting": [("opus", '''\
+repeats = rule_answers == typed_label
+train_score = repeats.mean(axis=1)
+wrong = typed_label != checked_label
+overfit_share = repeats[:, wrong].mean(axis=1)
+'''), ("opus: one rule at a time, and the share it did not get right", '''\
+train_score = np.zeros(len(rule_answers))
+overfit_share = np.zeros(len(rule_answers))
+wrong = np.where(typed_label != checked_label)[0]
+for k, answers in enumerate(rule_answers):
+    train_score[k] = np.mean(answers == typed_label)
+    overfit_share[k] = 1 - np.mean(answers[wrong] == checked_label[wrong])
+''')],
+    "c1-try-accuracy-precision-recall": [("opus", '''\
+hits = report_recall * n_spam
+missed = n_spam - hits
+good_blocked = hits / report_precision - hits
+report_accuracy = (n_mails - missed - good_blocked) / n_mails
+'''), ("opus: all four counts", '''\
+TP = n_spam * report_recall
+FN = n_spam * (1 - report_recall)
+FP = TP * (1 - report_precision) / report_precision
+TN = n_mails - TP - FN - FP
+good_blocked = FP
+report_accuracy = (TP + TN) / (TP + TN + FP + FN)
+''')],
+    "c1-try-f1-score": [("opus", '''\
+def recall_needed(precision, target_f1):
+    below = 2 * precision - target_f1
+    if below <= 0:
+        return -1.0
+    recall = target_f1 * precision / below
+    return recall if recall <= 1 else -1.0
+
+
+print(recall_needed(filter_precision, wanted_f1))
+'''), ("opus: the best F1 is the one at recall 1", '''\
+def recall_needed(precision, target_f1):
+    best_f1 = 2 * precision / (precision + 1)
+    if target_f1 > best_f1:
+        return -1.0
+    return 1 / (2 / target_f1 - 1 / precision)
+
+
+print(recall_needed(filter_precision, wanted_f1))
+''')],
+    "c1-try-f1-macro": [("opus", '''\
+n_classes = len(clear_f1) + 1
+smudged_f1 = report_macro * n_classes - clear_f1.sum()
+# precision h / said and recall h / real give F1 = 2h / (said + real)
+smudged_hits = smudged_f1 * (smudged_said + smudged_real) / 2
+'''), ("opus: the gaps to the macro-F1 add up to zero; F1 grows in step with h", '''\
+smudged_f1 = report_macro + np.sum(report_macro - clear_f1)
+p_one = 1 / smudged_said
+r_one = 1 / smudged_real
+f1_of_one_hit = 2 * p_one * r_one / (p_one + r_one)
+smudged_hits = smudged_f1 / f1_of_one_hit
+''')],
+    "c1-try-class-imbalance": [("opus", '''\
+right = trial_tp + trial_tn
+wrong = trial_fp + trial_fn
+# the wrong answers stay: they must become the share 1 - ad_accuracy
+n_added = wrong / (1 - ad_accuracy) - right - wrong
+f1_after = 2 * trial_tp / (2 * trial_tp + trial_fp + trial_fn)
+'''), ("opus: the equation for the accuracy, then precision and recall", '''\
+total = trial_tp + trial_fn + trial_fp + trial_tn
+n_added = (ad_accuracy * total - trial_tp - trial_tn) / (1 - ad_accuracy)
+precision = trial_tp / (trial_tp + trial_fp)
+recall = trial_tp / (trial_tp + trial_fn)
+f1_after = 2 * precision * recall / (precision + recall)
+''')],
 }

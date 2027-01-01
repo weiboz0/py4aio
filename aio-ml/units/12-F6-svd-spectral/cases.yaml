@@ -84,3 +84,105 @@ items:
       tail_sq (its order is left open): {digits: 8}
     require:
     - 'np.linalg.matrix_rank(W_basis) == W_basis.shape[1]'
+try-its-complete: true
+try-its:
+  f6-try-eigenvalues-eigenvectors:
+    concept: eigenvalues-eigenvectors
+    minutes: 5
+    form: program
+    answers:
+    - {what: its_eigenvalue, place: part, observe: its_eigenvalue, under: substituted, scalar: true, enumerable: true}
+    - {what: lost_entry, place: part, observe: lost_entry, under: substituted, scalar: true, enumerable: true}
+    sets:
+    - {worn_matrix: 'np.array([[2.0, 0.0], [-0.5, 4.0]])', lost_row: '0', lost_col: '1', kept_vec: 'np.array([2.0, -1.0])'}
+    - {worn_matrix: 'np.array([[4.0, -0.25, 5.0, -1.0], [-1.0, 3.0, 7.5, -3.0], [-3.0, -1.0, -3.0, 8.0], [0.0, -1.0, -4.0, 3.0]])', lost_row: '3', lost_col: '0', kept_vec: 'np.array([1.0, 2.0, -1.0, 0.5])'}
+    - {worn_matrix: 'np.array([[0.0, 5.0, 1.0], [-1.0, -1.0, 1.0], [-1.5, -3.0, 4.0]])', lost_row: '0', lost_col: '0', kept_vec: 'np.array([-2.0, 1.0, 3.0])'}
+    - {worn_matrix: 'np.array([[5.0, 10.5, 5.0, -4.0, 2.0], [-2.0, -3.0, 3.25, 2.0, 3.0], [-3.0, 4.0, -1.0, -4.0, 0.0], [-4.0, -4.0, 2.0, -3.0, 2.25], [-6.0, 3.0, 4.0, 4.0, -2.0]])', lost_row: '2', lost_col: '4', kept_vec: 'np.array([1.0, -1.0, 2.0, 1.0, -2.0])'}
+    - {worn_matrix: 'np.array([[3.0, -1.5], [3.0, 0.0]])', lost_row: '1', lost_col: '1', kept_vec: 'np.array([1.0, 3.0])'}
+  f6-try-spectral-decomposition:
+    concept: spectral-decomposition
+    minutes: 5
+    form: program
+    answers:
+    - {what: small_run, place: part, observe: small_run, under: substituted}
+    sets:
+    - {full_run: 'np.array([[8.0, -2.0], [-2.0, 1.0]])', n_small: '2'}
+    - {full_run: 'np.array([[6.0, 1.0, 2.0], [1.0, 1.0, 0.0], [2.0, 0.0, 4.0]])', n_small: '5'}
+    - {full_run: 'np.array([[5.0, -2.0, 2.0, -2.0], [-2.0, 6.0, -5.0, 1.0], [2.0, -5.0, 10.0, -7.0], [-2.0, 1.0, -7.0, 9.0]])', n_small: '4'}
+    - {full_run: 'np.array([[7.0, 2.0, -2.0, 4.0, -4.0], [2.0, 10.0, -2.0, 1.0, 4.0], [-2.0, -2.0, 9.0, 4.0, -2.0], [4.0, 1.0, 4.0, 10.0, -4.0], [-4.0, 4.0, -2.0, -4.0, 13.0]])', n_small: '3'}
+    - {full_run: 'np.array([[5.0, 1.0], [1.0, 1.0]])', n_small: '3'}
+    - {full_run: 'np.array([[3.0, 0.0, -1.0], [0.0, 6.0, 1.0], [-1.0, 1.0, 1.0]])', n_small: '2'}
+    - {full_run: 'np.array([[6.0, 0.0, -1.0, -4.0], [0.0, 9.0, 8.0, 5.0], [-1.0, 8.0, 9.0, 5.0], [-4.0, 5.0, 5.0, 7.0]])', n_small: '2'}
+    - {full_run: 'np.array([[6.0, 2.0, 0.0], [2.0, 6.0, 4.0], [0.0, 4.0, 5.0]])', n_small: '7'}
+    - {full_run: 'np.array([[9.0, -6.0, 4.0, -1.0], [-6.0, 9.0, -4.0, -2.0], [4.0, -4.0, 9.0, -3.0], [-1.0, -2.0, -3.0, 6.0]])', n_small: '5'}
+    - {full_run: 'np.array([[6.0, 1.0, 4.0], [1.0, 9.0, 2.0], [4.0, 2.0, 12.0]])', n_small: '1'}
+    forbid:
+    - {banned: [np.linalg, scipy.linalg], scope: editor, allow: [np.linalg.eigh]}
+  f6-try-svd:
+    concept: svd
+    minutes: 4
+    form: program
+    answers:
+    - {what: out_length, place: part, observe: out_length, under: substituted, scalar: true}
+    sets:
+    - {kept_s: 'np.array([4.0, 1.5])', kept_vt: 'np.array([[0.28, 0.96], [-0.96, 0.28]])', new_input: 'np.array([3.0, -1.0])'}
+    - {kept_s: 'np.array([3.0, 2.0])', kept_vt: 'np.array([[0.5, 0.5, 0.5, 0.5], [0.5, -0.5, 0.5, -0.5]])', new_input: 'np.array([1.0, -2.0, 4.0, 0.5])'}
+    - {kept_s: 'np.array([6.0, 2.5, 1.0])', kept_vt: 'np.array([[2.0, 1.0, 2.0], [-2.0, 2.0, 1.0], [1.0, 2.0, -2.0]]) / 3.0', new_input: 'np.array([-1.0, 2.0, 2.5])'}
+    - {kept_s: 'np.array([7.0, 4.0, 1.2, 0.3])', kept_vt: 'np.array([[-0.5, -0.5, -0.5, -0.5], [0.5, -0.5, 0.5, -0.5], [0.5, 0.5, -0.5, -0.5], [-0.5, 0.5, 0.5, -0.5]])', new_input: 'np.array([2.0, 0.5, -3.0, 1.5])'}
+    - {kept_s: 'np.array([4.5, 3.0, 0.8])', kept_vt: 'np.array([[0.6, 0.0, 0.8, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.28, -0.96]])', new_input: 'np.array([1.5, -1.0, 0.5, 2.0, 3.0])'}
+    - {kept_s: 'np.array([5.5, 0.9])', kept_vt: 'np.array([[2.0, 3.0, 6.0], [3.0, -6.0, 2.0]]) / 7.0', new_input: 'np.array([1.0, 4.0, -2.0])'}
+    - {kept_s: 'np.array([8.0, 3.5, 2.0])', kept_vt: 'np.array([[1.0, 4.0, 8.0], [8.0, -4.0, 1.0], [4.0, 7.0, -4.0]]) / 9.0', new_input: 'np.array([2.0, -3.0, 1.5])'}
+    - {kept_s: 'np.array([2.2, 0.7])', kept_vt: 'np.array([[0.8, -0.6], [0.6, 0.8]])', new_input: 'np.array([-2.0, 5.0])'}
+    - {kept_s: 'np.array([9.0, 6.0, 3.0, 0.5])', kept_vt: 'np.array([[2.0, 0.0, 1.0, 2.0], [0.0, 3.0, 0.0, 0.0], [-2.0, 0.0, 2.0, 1.0], [1.0, 0.0, 2.0, -2.0]]) / 3.0', new_input: 'np.array([0.5, 1.0, -1.5, 2.0])'}
+    - {kept_s: 'np.array([3.2, 1.1])', kept_vt: 'np.array([[0.0, 0.6, 0.0, 0.8, 0.0], [0.5, 0.5, -0.5, -0.375, 0.3307189138830738]])', new_input: 'np.array([2.5, -1.0, 1.0, 3.0, -2.0])'}
+    forbid:
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.norm]}
+  f6-try-singular-values:
+    concept: singular-values
+    minutes: 5
+    form: program
+    answers:
+    - {what: col_sigma, place: part, observe: col_sigma, under: substituted, container: array, enumerable: true}
+    - {what: col_rank, place: part, observe: col_rank, under: substituted, scalar: true, enumerable: true}
+    sets:
+    - {perp_cols: 'np.array([[1.0, 1.0, 6.0], [2.0, 0.5, -6.0], [2.0, -1.0, 3.0]])'}
+    - {perp_cols: 'np.array([[0.0, 3.0, 0.0, 0.0], [0.0, 0.0, 0.0, 5.0], [0.0, 4.0, 0.0, 0.0], [0.0, 0.0, 0.0, 12.0]])'}
+    - {perp_cols: 'np.array([[1.0, 1.0, 1.0], [1.0, -1.0, -1.0], [0.0, 2.0, -1.0], [0.0, 0.0, 0.0], [1.0, 0.0, 0.0]])'}
+    - {perp_cols: 'np.array([[0.5, 1.5, 0.0, 0.0, 0.0], [-0.5, 1.5, 0.0, 0.0, 0.0], [0.5, 1.5, 0.0, 0.0, 0.0], [-0.5, 1.5, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 2.0, 3.0], [0.0, 0.0, 0.0, -1.0, 6.0]])'}
+    - {perp_cols: 'np.array([[1.0, 2.0], [2.0, -1.0], [0.0, 3.0], [2.0, 0.0]])'}
+    forbid:
+    - {banned: [np.linalg, scipy.linalg], scope: editor}
+  f6-try-frobenius-norm:
+    concept: frobenius-norm
+    minutes: 4
+    form: program
+    answers:
+    - {what: whole_norm, place: part, observe: whole_norm, under: substituted, scalar: true}
+    - {what: norm_after, place: part, observe: norm_after, under: substituted, scalar: true}
+    sets:
+    - {tile_norms: 'np.array([3.0, 7.0, 1.0])', tile_at: '0', tile_factor: '0.5'}
+    - {tile_norms: 'np.array([2.5, 4.0, 1.5, 6.0, 3.5])', tile_at: '4', tile_factor: '0.0'}
+    - {tile_norms: 'np.array([8.0, 2.0, 5.0, 4.5])', tile_at: '2', tile_factor: '-1.5'}
+    - {tile_norms: 'np.array([1.2, 0.0, 3.4, 2.2, 5.1, 0.7])', tile_at: '3', tile_factor: '4.0'}
+    - {tile_norms: 'np.array([9.0, 5.5])', tile_at: '1', tile_factor: '-0.2'}
+    forbid:
+    - {banned: [np.linalg], scope: editor, allow: [np.linalg.norm]}
+  f6-try-low-rank-approximation:
+    concept: low-rank-approximation
+    minutes: 5
+    form: program
+    answers:
+    - {what: best_copy, place: part, observe: best_copy, under: substituted}
+    sets:
+    - {sym_table: 'np.array([[-4.0, 4.0, -1.0], [4.0, 1.0, 1.0], [-1.0, 1.0, 1.0]])', keep_rank: '1'}
+    - {sym_table: 'np.array([[4.0, 0.0, -5.0, -3.0], [0.0, 2.0, -3.0, 1.0], [-5.0, -3.0, 4.0, -4.0], [-3.0, 1.0, -4.0, -2.0]])', keep_rank: '2'}
+    - {sym_table: 'np.array([[-3.0, -3.0, -5.0, -4.0], [-3.0, -6.0, 3.0, -4.0], [-5.0, 3.0, -4.0, 0.0], [-4.0, -4.0, 0.0, -6.0]])', keep_rank: '2'}
+    - {sym_table: 'np.array([[2.0, 6.0, -1.0, -3.0, 3.0], [6.0, -1.0, -5.0, 3.0, 3.0], [-1.0, -5.0, 2.0, 3.0, -3.0], [-3.0, 3.0, 3.0, -6.0, -4.0], [3.0, 3.0, -3.0, -4.0, 0.0]])', keep_rank: '3'}
+    - {sym_table: 'np.array([[-3.0, -3.0, 2.0], [-3.0, 3.0, -5.0], [2.0, -5.0, 3.0]])', keep_rank: '1'}
+    - {sym_table: 'np.array([[3.0, 6.0, 6.0], [6.0, -1.0, -6.0], [6.0, -6.0, 0.0]])', keep_rank: '2'}
+    - {sym_table: 'np.array([[4.0, 2.0, 4.0, -4.0, -6.0], [2.0, 1.0, -5.0, -5.0, 2.0], [4.0, -5.0, 3.0, -5.0, -4.0], [-4.0, -5.0, -5.0, -6.0, -5.0], [-6.0, 2.0, -4.0, -5.0, -4.0]])', keep_rank: '1'}
+    - {sym_table: 'np.array([[6.0, 6.0, 4.0, 0.0, -2.0], [6.0, -6.0, -3.0, -1.0, 3.0], [4.0, -3.0, -6.0, 2.0, 4.0], [0.0, -1.0, 2.0, 4.0, 0.0], [-2.0, 3.0, 4.0, 0.0, -6.0]])', keep_rank: '4'}
+    - {sym_table: 'np.array([[5.0, 6.0, -1.0, -5.0], [6.0, 3.0, 6.0, -3.0], [-1.0, 6.0, 4.0, -4.0], [-5.0, -3.0, -4.0, 5.0]])', keep_rank: '1'}
+    - {sym_table: 'np.array([[4.0, 0.0, 3.0, -5.0, 6.0], [0.0, 5.0, -6.0, 5.0, 4.0], [3.0, -6.0, -4.5, -4.0, -1.0], [-5.0, 5.0, -4.0, 6.0, -5.0], [6.0, 4.0, -1.0, -5.0, 4.0]])', keep_rank: '2'}
+    forbid:
+    - {banned: [np.linalg, scipy.linalg], scope: editor, allow: [np.linalg.eigh]}

@@ -1,0 +1,64 @@
+cases_version: 1
+unit: C5-embeddings
+complete: true
+items:
+  C5-p21:
+    sets:
+    - {similarities: 'np.where(np.arange(44) == 20, 1.0, np.random.default_rng(211).integers(-1, 7, 44) / 7)', query_index: '20', k: '11'}
+    - {similarities: 'np.where(np.arange(47) == 9, 1.0, np.random.default_rng(212).integers(0, 8, 47) / 8)', query_index: '9', k: '14'}
+    - {similarities: 'np.where(np.arange(41) == 33, 1.0, np.random.default_rng(213).integers(2, 10, 41) / 10)', query_index: '33', k: '12'}
+    - {similarities: 'np.where(np.arange(50) == 27, 1.0, np.random.default_rng(214).integers(-3, 5, 50) / 6)', query_index: '27', k: '23'}
+    - {similarities: 'np.where(np.arange(45) == 16, 1.0, np.random.default_rng(215).integers(1, 9, 45) / 11)', query_index: '16', k: '17'}
+    - {similarities: 'np.where(np.arange(48) == 38, 1.0, np.random.default_rng(216).integers(-2, 6, 48) / 7)', query_index: '38', k: '19'}
+    - {similarities: 'np.where(np.arange(43) == 12, 1.0, np.random.default_rng(217).integers(0, 8, 43) / 9)', query_index: '12', k: '13'}
+    # the query's own score is shared by other words
+    - {similarities: 'np.where(np.arange(46) == 24, 1.0, np.random.default_rng(218).integers(1, 9, 46) / 8)', query_index: '24', k: '16'}
+    - {similarities: 'np.where(np.arange(49) == 41, 1.0, np.random.default_rng(219).integers(-1, 7, 49) / 6)', query_index: '41', k: '21'}
+    - {similarities: 'np.where(np.arange(42) == 30, 1.0, np.random.default_rng(220).integers(3, 11, 42) / 10)', query_index: '30', k: '15'}
+    require:
+    - 'len(similarities) >= 40'
+try-its-complete: true
+try-its:
+  c5-try-tokenization:
+    concept: tokenization
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four integers, written (a, b, c, d)'}
+  c5-try-word-embeddings:
+    concept: word-embeddings
+    minutes: 6
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two word numbers, written (a, b)'}
+  c5-try-gensim-usage:
+    concept: gensim-usage
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  c5-try-embedding-matrices:
+    concept: embedding-matrices
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four whole numbers, written (a, b, c, d)'}
+  c5-try-similarity-matrices:
+    concept: similarity-matrices
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'A whole number, then two numbers with one decimal place, written (a, b, c)'}
+  c5-try-nearest-neighbor-search:
+    concept: nearest-neighbor-search
+    minutes: 6
+    form: program
+    answers:
+    - {what: places, place: part, observe: 'places(shop_table, shop_words, shop_words[0], shop_words[-1])', under: substituted, strict: tuple}
+    - {what: places in a smaller table, place: part, observe: 'places(shop_table[1:, 1:], shop_words[1:], shop_words[-2], shop_words[1])', under: substituted, strict: tuple}
+    sets:
+    - shop_words: "['moss', 'fern', 'lake', 'pond']"
+      shop_table: 'np.array([[1.0, -0.5, -0.74, 0.1], [-0.5, 1.0, 0.79, 0.39], [-0.74, 0.79, 1.0, 0.26], [0.1, 0.39, 0.26, 1.0]])'
+    - shop_words: "['drum', 'salt', 'flute', 'horn', 'sugar', 'pepper']"
+      shop_table: 'np.array([[1.0, -0.42, 0.86, 0.2, 0.47, 0.51], [-0.42, 1.0, -0.54, 0.57, -0.48, 0.25], [0.86, -0.54, 1.0, -0.09, 0.6, 0.49], [0.2, 0.57, -0.09, 1.0, -0.41, 0.3], [0.47, -0.48, 0.6, -0.41, 1.0, -0.19], [0.51, 0.25, 0.49, 0.3, -0.19, 1.0]])'
+    - shop_words: "['tram', 'bean', 'cloud', 'storm', 'ferry']"
+      shop_table: 'np.array([[1.0, 0.6, -0.6, 0.32, -0.08], [0.6, 1.0, 0.19, 0.71, 0.67], [-0.6, 0.19, 1.0, 0.11, 0.55], [0.32, 0.71, 0.11, 1.0, 0.83], [-0.08, 0.67, 0.55, 0.83, 1.0]])'
+    - shop_words: "['oak', 'nail', 'wolf', 'hammer', 'birch', 'fox', 'screw']"
+      shop_table: 'np.array([[1.0, -0.31, -0.56, 0.17, 0.13, 0.47, -0.09], [-0.31, 1.0, -0.43, 0.69, 0.73, 0.58, 0.2], [-0.56, -0.43, 1.0, -0.4, -0.73, -0.93, 0.01], [0.17, 0.69, -0.4, 1.0, 0.56, 0.44, 0.27], [0.13, 0.73, -0.73, 0.56, 1.0, 0.82, 0.36], [0.47, 0.58, -0.93, 0.44, 0.82, 1.0, -0.01], [-0.09, 0.2, 0.01, 0.27, 0.36, -0.01, 1.0]])'
+    - shop_words: "['plum', 'river', 'tent', 'grape', 'canal', 'stove']"
+      shop_table: 'np.array([[1.0, -0.85, -0.46, 0.2, 0.28, -0.33], [-0.85, 1.0, 0.23, -0.19, -0.11, 0.03], [-0.46, 0.23, 1.0, -0.21, -0.48, 0.66], [0.2, -0.19, -0.21, 1.0, 0.53, 0.45], [0.28, -0.11, -0.48, 0.53, 1.0, -0.36], [-0.33, 0.03, 0.66, 0.45, -0.36, 1.0]])'
