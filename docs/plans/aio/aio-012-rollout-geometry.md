@@ -139,3 +139,13 @@ F7 p14 and p18 stay scored (the relations need the mathematical work and do not 
 **Follow-ups for the errata batch** (older text): lessons that show functions or values which items ask for; two sentences in C9 p05 and p17; stored numbers in the prose of C9 p06.
 
 ## Post-Execution Report
+
+**Done (2027-01-01).** F7, C8, C9 and C10: 35 scored items and 33 Try-its, all solved blind by both reviewers. 66 new site keys, none lost.
+
+- **Full gate:** `scripts/ci-local.sh --all-books` at `ba2ff1b`, **ALL GREEN** in 2 h 8 min: 1,276 and 3,322 tests passed, 437 problems in the register, mutation verifiers 5/5 three times, both books' notebooks and editions. Later commits change only this report.
+- **Browser's Python** (node, in a py4kids worktree): 839 of 839 blocks and solutions; 275 of 275 items with cases in `aio-ml`, 6 of 6 in `aio-dl`. The items of C9 and F7 ran again after their planted mistakes changed; the others date from the full run before. The slowest Check is C9 p17 with 2.8 s.
+- **PDF:** six pages with new boxes (F7, C8, C9, C10) read by eye.
+
+**Deviations.** Five planted mistakes of C9 depended on freedom that the libraries have (the order of equal values, signs), so they failed other cases in the browser than here. They and three others were rewritten before the full gate.
+
+**Not done here:** no page was opened in a browser for these units (phone width, axe, a Check through the page), and nothing is deployed. By the owner's decision of 2026-12-31 (design 020, added with this pull request) new AI content reaches students with the first AI release from the new setup; its plan holds these page checks.
