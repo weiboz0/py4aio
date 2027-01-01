@@ -29971,7 +29971,7 @@ notebooks:
   - pd.read_csv
 - path: units/09-C4-classical-ml-practice/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: 30ae6d6acba9fa8eab4f045c8dab38add28d64c5874b59b85ea01daa9d146ac6
+  semantic_sha256: c967f8e3b9b740bc08fc23a7375db4a7dea3a0495f88d6fcac017c33e0819486
   anchors:
   - anchor: 'units/09-C4-classical-ml-practice/practice/p21.ipynb :: C4-classical-ml-practice — Practice p21 :: cell 1'
     heading_path:

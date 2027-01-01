@@ -26,3 +26,11 @@ The solution already did this, and its answers are unaffected.
 **Corrected:** 2027-01-01 (Plan aio-016)
 
 The text names the type `np.int64`, because a plain `int` may give 32 bits in the browser.
+
+## Practice p13: right programs could be refused
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The check compared your result with the variables of the given cell.
+A program that used one of them as scratch space after saving its results was refused.
+The check now uses the given data itself.

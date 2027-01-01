@@ -28,3 +28,11 @@ One entry of the example in the written discussion was rounded wrongly, so the e
 The entry is corrected, and the check now asserts the example's numbers.
 The point that the example makes is unchanged.
 The three scenario answers are unaffected.
+
+## Practice p04, p11, p13 and p21: right programs could be refused
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The check compared your result with the variables of the given cell.
+A program that used one of them as scratch space after saving its results was refused.
+The check now uses the given data itself.

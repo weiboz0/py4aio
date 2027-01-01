@@ -259,6 +259,63 @@ print(grad_u, grad_c, grad_b, max_check_gap)
 X *= X
 y -= y.mean()
 u[:] = 3.0
+'''), ("the first solution, which then makes the given data read-only", '''\
+def m_gradients(u, c, b):
+    z = np.sum(X * u, axis=1)
+    dM_dpred = 2 * (c * z + b - y) / len(y)
+    grad_b = np.sum(dM_dpred)
+    grad_c = np.sum(dM_dpred * z)
+    grad_u = np.sum((dM_dpred * c)[:, None] * X, axis=0)
+    return grad_u, grad_c, grad_b
+
+
+u = np.array([0.4, -0.2, 0.7]); c = 1.5; b = -0.3
+grad_u, grad_c, grad_b = m_gradients(u, c, b)
+
+
+def M(v):
+    """M with all five numbers in one array: u, then c, then b."""
+    z = np.sum(X * v[:3], axis=1)
+    return np.mean((y - v[3] * z - v[4])**2)
+
+
+at = np.array([*u, c, b])
+by_hand = np.array([*grad_u, grad_c, grad_b])
+max_check_gap = 0.0
+for k in range(5):
+    step = np.zeros(5)
+    step[k] = 1e-6
+    slope = (M(at + step) - M(at - step)) / 2e-6
+    max_check_gap = max(max_check_gap, abs(slope - by_hand[k]))
+print(grad_u, grad_c, grad_b, max_check_gap)
+
+# Nothing below may change the data by accident.
+X.flags.writeable = False
+y.flags.writeable = False
+'''), ("`y` as a column, and a function written for it", '''\
+y = y[:, None]                      # one column, like the predictions below
+
+
+def m_gradients(u, c, b):
+    z = np.sum(X * u, axis=1, keepdims=True)
+    r = y - c * z - b               # (50, 1)
+    grad_u = -2 * c * np.mean(r * X, axis=0)
+    return grad_u, -2 * np.mean(r * z), -2 * np.mean(r)
+
+
+u = np.array([0.4, -0.2, 0.7]); c = 1.5; b = -0.3
+grad_u, grad_c, grad_b = m_gradients(u, c, b)
+
+
+def loss(u, c, b):
+    return np.mean((y - c * np.sum(X * u, axis=1, keepdims=True) - b) ** 2)
+
+
+h = 1e-6
+slopes = [(loss(u + h * e, c, b) - loss(u - h * e, c, b)) / (2 * h) for e in np.identity(3)]
+slopes.append((loss(u, c + h, b) - loss(u, c - h, b)) / (2 * h))
+slopes.append((loss(u, c, b + h) - loss(u, c, b - h)) / (2 * h))
+max_check_gap = np.abs(np.array(slopes) - np.array([*grad_u, grad_c, grad_b])).max()
 ''')],
     # the smallest size is reached at two grid points: one solution takes each
     "F3-p18": [("opus", '''\

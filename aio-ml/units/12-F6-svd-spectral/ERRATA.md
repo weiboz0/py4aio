@@ -33,3 +33,11 @@ Two checkpoint questions had more than one right answer, or an answer that did n
 **Corrected:** 2027-01-01 (Plan aio-016)
 
 The text says now that both functions must work for other sizes too.
+
+## Practice p07 to p10, p14, p17 and p21: right programs could be refused
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The check compared your result with the variables of the given cell.
+A program that used one of them as scratch space after saving its results was refused.
+The check now uses the given data itself.

@@ -1596,8 +1596,9 @@ units:
     single_set: The statement names its data (the p07 seeded data) and gives the point in its text.
     answers:
     - {what: (a) all five partial derivatives derived by hand, place: checklist}
-    - {what: m_gradients at other points, place: part, observe: '((lambda rng: (np.copyto(X, rng.normal(0, 1, (50,
-        3))), np.copyto(y, rng.normal(0, 1, 50))))(np.random.default_rng(20260804)), np.array([np.hstack(m_gradients(s
+    - {what: m_gradients at other points, place: part, observe: '((lambda rng: [np.copyto(mine, given.reshape(mine.shape))
+        for mine, given in ((X, rng.normal(0, 1, (50, 3))), (y, rng.normal(0, 1, 50))) if isinstance(mine, np.ndarray)
+        and mine.flags.writeable and np.squeeze(mine).shape == given.shape])(np.random.default_rng(20260804)), np.array([np.hstack(m_gradients(s
         * np.array([0.4, -0.2, 0.7]), 1.7 - s, s * -0.3)) for s in (-0.6, 0.45, 2.3)]))[1]', under: printed}
     - {what: m_gradients returns three pieces, place: part, observe: 'len(m_gradients(np.array([0.4, -0.2, 0.7]),
         1.5, -0.3)) == 3', under: printed, predicate: true, survives: {m_gradients.ones: The part only counts the
@@ -1605,8 +1606,9 @@ units:
           part on other points rejects it., m_gradients.shifted: The part only counts the pieces. The part on other
           points rejects it., m_gradients.zeros: The part only counts the pieces. The part on other points rejects
           it.}}
-    - {what: '`grad_u`, `grad_c` and `grad_b`', place: part, observe: '((lambda rng: (np.copyto(X, rng.normal(0,
-        1, (50, 3))), np.copyto(y, rng.normal(0, 1, 50))))(np.random.default_rng(20260804)), abs(np.hstack((grad_u,
+    - {what: '`grad_u`, `grad_c` and `grad_b`', place: part, observe: '((lambda rng: [np.copyto(mine, given.reshape(mine.shape))
+        for mine, given in ((X, rng.normal(0, 1, (50, 3))), (y, rng.normal(0, 1, 50))) if isinstance(mine, np.ndarray)
+        and mine.flags.writeable and np.squeeze(mine).shape == given.shape])(np.random.default_rng(20260804)), abs(np.hstack((grad_u,
         grad_c, grad_b)) - np.hstack(m_gradients(np.array([0.4, -0.2, 0.7]), 1.5, -0.3))).max() < 1e-9)[1]', under: printed,
       predicate: true}
     - {what: max_check_gap, place: part, observe: 0 <= max_check_gap < 1e-6, under: printed, predicate: true, scalar: true,
@@ -5275,7 +5277,7 @@ units:
     reviewed: 82db40b8f8ea90b4
     review_digest: 07755888b064fdc0
   - id: C4-p21
-    fingerprint: 6555e2c9f239d298
+    fingerprint: d775b12be94e4b3a
     kind: code
     packages: [numpy, pandas, sklearn]
     slots:

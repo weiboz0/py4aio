@@ -115,4 +115,13 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 - `[FIXED]` [must] Two errata entries told part of a Set C answer.
 - `[FIXED]` The new condition of the fit test was asked of the printed weights, not of all weights that round to them. The entry on C2 p16 says for which models the old totals are impossible.
 
+### Rounds 3 and 4, texts and solutions (4b383af, df48dfb): CONSENSUS
+- **[codex] gpt-6.1-terra:** REJECT, then **APPROVE.** `[FIXED]` The entry on C2 p16 names the old totals as such; the fit test allows a strength of 0.
+
+### Phase B, round 1 (6f35122)
+- **[codex] gpt-6.1-terra: REJECT. [opus] Opus 5.6: REJECT,** both for the same row. Opus ran the 56 planted mistakes: 55 pass the old checks (the 56th was named as an exception), all fail the new ones; and some 45 programs of its own.
+- `[FIXED]` [both must] F3 p17's check wrote the given data into the program's arrays, and so refused right programs that had changed their form (a column `y`, an added column, a table). It writes only where the form still fits. Two of them are independent solutions now.
+- `[WONTFIX]` A program that deletes `X` or `y` is still refused: the statement says that the function reads them from the notebook.
+- `[FIXED]` [opus should] C4 p21 did not say what `val_acc` is. C12 p12's labels were named before this round (8ae5805).
+
 ## Post-Execution Report

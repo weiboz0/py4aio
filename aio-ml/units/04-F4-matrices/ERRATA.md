@@ -17,3 +17,11 @@ The data, the solution and its answers are unchanged.
 
 Question (c) compared with covariance, which a later unit teaches; it compares with the dot product now.
 The hint of (a) printed the whole line.
+
+## Practice p09 and p14: right programs could be refused
+
+**Corrected:** 2027-01-01 (Plan aio-016)
+
+The check compared your result with the variables of the given cell.
+A program that used one of them as scratch space after saving its results was refused.
+The check now uses the given data itself.
