@@ -364,9 +364,9 @@ items:
       [family["selected_index"] for family in benchmark_p21.get("supervised").values()])) >= 2
     sets:
     - X_new: '(lambda a, y, r: np.column_stack([np.where(y == 0, np.cos(a), 1 - np.cos(a)), np.where(y == 0, np.sin(a),
-        0.5 - np.sin(a))]) + 0.3 * r.normal(size=(240, 2)))(np.random.default_rng(78).uniform(0, np.pi, 240), np.random.default_rng(77).permutation(np.arange(240)
-        % 2), np.random.default_rng(79))'
-      y_new: np.random.default_rng(77).permutation(np.arange(240) % 2)
+        0.5 - np.sin(a))]) + 0.35 * r.normal(size=(240, 2)))(np.random.default_rng(37).uniform(0, np.pi, 240), np.random.default_rng(36).permutation(np.arange(240)
+        % 2), np.random.default_rng(38))'
+      y_new: np.random.default_rng(36).permutation(np.arange(240) % 2).astype(np.int64)
   C12-p26:
     rounding:
       decimals: 9

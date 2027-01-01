@@ -289,7 +289,9 @@ MISTAKES = {
     ],
     "C12-p21": [
         ("the first candidate is always chosen", "int(np.argmax(mean_scores))", "0"),
-        ("the second candidate is always chosen", "int(np.argmax(mean_scores))", "1"),
+        ("the candidates are chosen by their test accuracy",
+         "int(np.argmax(mean_scores))",
+         "int(np.argmax([each.fit(X_train, y_train).score(X_test, y_test) for each in candidates]))"),
         ("the last of equal candidates is chosen", "int(np.argmax(mean_scores))", "int(1 - np.argmax(mean_scores[::-1]))"),
         ("the folds are not shuffled",
          "StratifiedKFold(n_splits=4, shuffle=True, random_state=20260804)",
