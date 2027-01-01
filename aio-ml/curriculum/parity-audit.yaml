@@ -11198,11 +11198,11 @@ units:
     derived: [tree_p11, predictions_p11]
     functions: [fit_depth_limited_tree, predict_tree]
     form: expression
-    note: 'The argument sets include a leaf with a class tie, a probe on a threshold, a depth of zero and a larger
-      `min_samples_split`. Split ties are exact in every correct formula, and no node has a best gain that is zero
-      on paper. `depth_invalid` is negative or not an integer. Every invalid input is wrong in one way only: a matrix
-      of another type or with a nonfinite entry has as many rows as the labels, and as many columns as the tree
-      asks for.'
+    note: 'The argument sets include a leaf with a class tie, a probe on a threshold, a depth of zero, a larger
+      `min_samples_split`, and a node whose rows are all equal while their labels are not. Split ties are exact
+      in every correct formula, and no node has a best gain that is zero on paper. `depth_invalid` is negative or
+      not an integer. Every invalid input is wrong in one way only: a matrix of another type or with a nonfinite
+      entry has as many rows as the labels, and as many columns as the tree asks for.'
     sets: 3
     answers:
     - {what: 'fit_depth_limited_tree, the exact nested dictionary', place: part, observe: 'fit_depth_limited_tree(X_new,
@@ -11217,9 +11217,7 @@ units:
     - {what: 'predict_tree on a given tree, an integer array', place: part, observe: 'predict_tree(tree_new, probes)',
       under: substituted, enumerable: true, strict: integer}
     - {what: predict_tree on the fitted tree, place: part, observe: 'predict_tree(fit_depth_limited_tree(X_new,
-        y_new, depth_limit, row_limit), probes)', under: substituted, enumerable: true, strict: integer, survives: {
-        predict_tree.reversed: The answer may read the same from both ends here. The part before this one tests
-          the order.}}
+        y_new, depth_limit, row_limit), probes)', under: substituted, enumerable: true, strict: integer}
     - {what: ValueError for an `X` that is not a float64 matrix, place: part, observe: 'fit_depth_limited_tree(X_wrong_type,
         y_new)', under: substituted, raises: ValueError}
     - {what: ValueError for a nonfinite entry, place: part, observe: 'fit_depth_limited_tree(X_nonfinite, y_new)',
@@ -11242,7 +11240,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
     reviewed: 56ba84b830c69854
-    review_digest: 5462337eb924da6c
+    review_digest: 8e127573da2e4d3c
   - id: C12-p12
     fingerprint: f8dffef4a747fef6
     kind: code
@@ -11578,17 +11576,17 @@ units:
     form: expression
     note: 'The statement fixes the dataset, so the function is scored on other two-moon data of the same size, whose
       labels stand in another order. There is one such set, because every call fits all the candidates: its data
-      make each candidate position win in some family, one family has an exact tie, and at least two families choose
-      differently from the printed data. To stay under the size limit, the types are read on the first rows, and
-      all rows enter as mixtures or through a comparison.'
+      make each candidate position win in some family, ties come only from equal fold scores, and at least two families
+      choose differently from the printed data. To stay under the size limit, the types are read on the first rows,
+      and all rows enter as mixtures or through a comparison.'
     sets: 1
     answers:
-    - {what: 'split: train_indices, int64', place: part, observe: '(lambda split: split["train_indices"])(benchmark_classical_models(X_new,
-        y_new)["split"])', under: substituted, strict: int64}
+    - {what: 'split: train_indices, integers', place: part, observe: '(lambda split: split["train_indices"])(benchmark_classical_models(X_new,
+        y_new)["split"])', under: substituted, strict: integer}
     - {what: 'split: y_train, int64', place: part, observe: '(lambda split: split["y_train"])(benchmark_classical_models(X_new,
         y_new)["split"])', under: substituted, strict: int64, enumerable: true}
-    - {what: 'split: test_indices and y_test, int64', place: part, observe: '(lambda split: [split["test_indices"],
-        split["y_test"]])(benchmark_classical_models(X_new, y_new)["split"])', under: substituted, strict: int64,
+    - {what: 'split: test_indices and y_test, integers', place: part, observe: '(lambda split: [split["test_indices"],
+        split["y_test"]])(benchmark_classical_models(X_new, y_new)["split"])', under: substituted, strict: integer,
       enumerable: true}
     - {what: 'split: X_train and X_test, float64 (the first rows)', place: part, observe: '(lambda split: [split["X_train"][:12],
         split["X_test"][:12]])(benchmark_classical_models(X_new, y_new)["split"])', under: substituted, strict: float64}
@@ -11639,9 +11637,7 @@ units:
     - {what: 'kmeans: labels, int64 (every third row)', place: part, observe: '(lambda km: np.asarray(km["labels"])[:,
         ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: int64, enumerable: true}
     - {what: 'kmeans: co_clustering, bool (one row against some others)', place: part, observe: '(lambda km: np.asarray(km["co_clustering"])[:,
-        0, ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: bool, enumerable: true,
-      survives: {benchmark_classical_models.reversed: 'The three matrices are the same here, whatever their order.
-          Another part compares each with its labels.'}}
+        0, ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: bool, enumerable: true}
     - {what: 'kmeans: the nine named keys, the scaler fitted on the training rows, and models, stability_seeds,
         labels and co_clustering that agree', place: part, observe: '(lambda bench, km: set(km) == {"scaler", "models",
         "stability_seeds", "labels", "co_clustering", "agreements_to_primary", "train_distances", "test_distances",
@@ -11652,6 +11648,7 @@ units:
         row), pairs) for fitted, row, pairs in zip(km["models"], km["labels"], km["co_clustering"])))(*(lambda bench:
         (bench, bench["kmeans"]))(benchmark_classical_models(X_new, y_new)))', under: substituted, predicate: true,
       invariant: true}
+    - {what: 'split: train_indices, test_indices and y_test have the type int64', place: checklist}
     - {what: 'comparison_axes_p21: supervision', place: checklist, presence: {name: comparison_axes_p21, kind: text}}
     - {what: 'comparison_axes_p21: objective', place: checklist}
     - {what: 'comparison_axes_p21: geometry', place: checklist}
@@ -11668,7 +11665,7 @@ units:
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
     reviewed: 16b4278386735ca0
-    review_digest: 89fb5434e182e76a
+    review_digest: 0fe880d239eb0e7a
   - id: C12-p22
     fingerprint: 13614d27433a317d
     kind: prose
