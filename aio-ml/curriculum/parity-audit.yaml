@@ -7709,7 +7709,7 @@ units:
     reviewed: 11ac118085b9a913
     review_digest: 9e218b88999dd4e9
   - id: F7-p10
-    fingerprint: 6c89e7d8543f0091
+    fingerprint: 91e8704f2b0596f2
     kind: code
     packages: [numpy]
     slots:
@@ -7746,7 +7746,7 @@ units:
       raises: ValueError}
     - {what: ValueError when finite inputs overflow, place: part, observe: kkt_residuals(*finite_but_overflowing),
       under: substituted, raises: ValueError}
-    reviewed: 6c89e7d8543f0091
+    reviewed: 91e8704f2b0596f2
     review_digest: f94cf1f66de82636
   - id: F7-p11
     fingerprint: da5a887766c9d991
@@ -7769,7 +7769,7 @@ units:
       _h_p12: later, _slope_p12: later, _jensen_ref_p12: later, _support_ref_p12: later}
     names: [gradient_p12, jensen_gap_p12, support_gap_p12]
   - id: F7-p13
-    fingerprint: 2bfe33c250273672
+    fingerprint: f139721cb9fa60da
     kind: code
     packages: [numpy]
     slots:
@@ -7799,10 +7799,10 @@ units:
     - {what: 'Part C: why the negative result refutes the perturbed candidate although the original kernel is valid',
       place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
-    reviewed: 2bfe33c250273672
+    reviewed: f139721cb9fa60da
     review_digest: 1fa3118dd6d52405
   - id: F7-p14
-    fingerprint: 44c67ecf6e7a5572
+    fingerprint: 64caf11c0426bd77
     kind: code
     packages: [numpy]
     slots:
@@ -7845,10 +7845,10 @@ units:
     - {what: 'Part C: the Slater point, the assumptions, and the explanation of the zero gap', place: checklist}
     - {what: '`residuals_p14` and `dual_value_p14` are computed from `x_star_p14` and `lambda_star_p14`, not typed
         in', place: checklist}
-    reviewed: 44c67ecf6e7a5572
+    reviewed: 64caf11c0426bd77
     review_digest: 2726c1c178d9527e
   - id: F7-p15
-    fingerprint: c37d7da5df3cfc82
+    fingerprint: b959fd7b91548129
     kind: code
     packages: [numpy]
     slots:
@@ -7877,10 +7877,10 @@ units:
     - {what: 'Candidate C: the finite certificate, and why one witness is decisive', place: checklist}
     - {what: 'Repeated inputs: why they require PSD rather than strict PD', place: checklist}
     - {what: '`skew_energy_p15` is computed from `K_B_p15` and `a_skew_p15`, not typed in', place: checklist}
-    reviewed: c37d7da5df3cfc82
+    reviewed: b959fd7b91548129
     review_digest: c109ccaa46a43e6d
   - id: F7-p16
-    fingerprint: c13ed23ef9e76c76
+    fingerprint: f5e3a248b52354fb
     kind: code
     packages: [numpy]
     slots:
@@ -7907,10 +7907,10 @@ units:
     - {what: '3: why a stationary-point or local-descent check does not establish global optimality', place: checklist}
     - {what: '3: the premise missing from the second report', place: checklist}
     - {what: '`grad_g_p16` and `grad_f_p16` are evaluated from the derivatives, not typed in', place: checklist}
-    reviewed: c13ed23ef9e76c76
+    reviewed: f5e3a248b52354fb
     review_digest: 076798fec5e24ba3
   - id: F7-p17
-    fingerprint: 815352ea9be0e850
+    fingerprint: 46bf545b966b656b
     kind: code
     packages: [numpy]
     slots:
@@ -7937,7 +7937,7 @@ units:
       place: checklist}
     - {what: why repeated inputs do not justify strict positive definiteness, place: checklist}
     - {what: '`feature_gap_p17` is computed from `K_p17` and `Phi_p17`, not typed in', place: checklist}
-    reviewed: 815352ea9be0e850
+    reviewed: 46bf545b966b656b
     review_digest: c70143cc3073cb7e
   - id: F7-p18
     fingerprint: 84c331dc29d282c2
@@ -8010,7 +8010,7 @@ units:
     reviewed: d811720df482b84b
     review_digest: a8c9b5819fab3165
   - id: F7-p20
-    fingerprint: 56535ebf477a2cbb
+    fingerprint: b6cdca427878f566
     kind: code
     packages: [numpy]
     slots:
@@ -8019,7 +8019,7 @@ units:
     - {cell: 2, style: ellipsis, name: stationarity_p20}
     - {cell: 2, style: ellipsis, name: complementarity_p20}
     inputs: {ATOL: given, RTOL: given, x_star_p20: given, lambda_star_p20: given}
-    names: [g_values_p20, active_p20, stationarity_p20, complementarity_p20]
+    names: [stationarity_p20, g_values_p20, active_p20, complementarity_p20]
     form: program
     note: The statement asks for code that uses the names, so a case may replace the point and the multipliers,
       also by pairs that break a condition. The claims of the text are about the printed pair only.
@@ -8037,7 +8037,7 @@ units:
     - {what: '4: the weak-duality chain and its conclusion', place: checklist}
     - {what: '`stationarity_p20` and `complementarity_p20` are computed from `x_star_p20` and `lambda_star_p20`,
         not typed in', place: checklist}
-    reviewed: 56535ebf477a2cbb
+    reviewed: b6cdca427878f566
     review_digest: 664b129b3050efdd
 - unit: C8-neural-training
   concepts:
@@ -8311,7 +8311,7 @@ units:
     reviewed: 087521d397f731d6
     review_digest: a115ad390fcb380d
   - id: C8-p15
-    fingerprint: c3dda1d8ddf13b02
+    fingerprint: 1aebc7b0621bdc9a
     kind: code
     packages: [numpy]
     slots:
@@ -8344,7 +8344,7 @@ units:
         all gradients are complete', place: checklist}
     forbid:
     - {banned: [torch, jax, tensorflow, autograd, sklearn], scope: editor}
-    reviewed: c3dda1d8ddf13b02
+    reviewed: 1aebc7b0621bdc9a
     review_digest: 938c240fe86ea3ac
   - id: C8-p16
     fingerprint: 4b1b63be7882c0e9
@@ -8506,12 +8506,10 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C9-p05
-    fingerprint: 922df978950a1f46
+    fingerprint: 2cab1b8f4790dd90
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: M}
-    - {cell: 1, style: differs, name: X}
     - {cell: 1, style: ellipsis, name: mu}
     - {cell: 1, style: ellipsis, name: Xc}
     - {cell: 1, style: ellipsis, name: col_gap}
@@ -8519,10 +8517,8 @@ units:
     - {cell: 1, style: ellipsis, name: total_var}
     - {cell: 1, style: ellipsis, name: total_var_svd}
     - {cell: 1, style: ellipsis, name: route_gap}
-    inputs: {SEED: given, rng: given, B: given}
-    names: [X, mu, Xc, col_gap, var_cols, total_var, total_var_svd, route_gap, M]
-    notes: ['`M` is given, but the solution writes it differently: it counts as a slot, not an input', '`X` is given,
-        but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {SEED: given, rng: given, B: given, M: given, X: given}
+    names: [mu, Xc, col_gap, var_cols, total_var, total_var_svd, route_gap]
     form: program
     vary: [SEED]
     sets: 2
@@ -8542,14 +8538,13 @@ units:
     - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 922df978950a1f46
+    reviewed: 2cab1b8f4790dd90
     review_digest: 7cfd99f3d4c68b55
   - id: C9-p06
-    fingerprint: 791895def69545ef
+    fingerprint: d066ff3bce5a98b8
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: A}
     - {cell: 1, style: ellipsis, name: U}
     - {cell: 1, style: ellipsis, name: s}
     - {cell: 1, style: ellipsis, name: Vt}
@@ -8557,9 +8552,8 @@ units:
     - {cell: 1, style: ellipsis, name: desc_ok}
     - {cell: 1, style: ellipsis, name: recon_gap}
     - {cell: 1, style: ellipsis, name: fro_gap}
-    inputs: {SEED: given, rng: given}
-    names: [A, U, s, Vt, shapes_ok, desc_ok, recon_gap, fro_gap]
-    notes: ['`A` is given, but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {SEED: given, rng: given, A: given}
+    names: [U, s, Vt, shapes_ok, desc_ok, recon_gap, fro_gap]
     form: program
     vary: [SEED]
     sets: 2
@@ -8579,7 +8573,7 @@ units:
     - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 791895def69545ef
+    reviewed: d066ff3bce5a98b8
     review_digest: 851eab156470aa4f
   - id: C9-p07
     fingerprint: 466a8f0b9acaab6e
@@ -8797,17 +8791,15 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, s, rel_err2, r15, r05, W_r, S_r, S, max_gap, n_changed, changed_words]
   - id: C9-p15
-    fingerprint: 714853a575a80f91
+    fingerprint: afe484b00c418cbd
     kind: code
     packages: [numpy]
     slots:
-    - {cell: 1, style: differs, name: D_cent}
     - {cell: 1, style: ellipsis, name: verdicts}
     - {cell: 1, style: ellipsis, name: true_nearest}
     - {cell: 1, style: ellipsis, name: claim_a_holds}
-    inputs: {SEGMENTS: given}
-    names: [D_cent, verdicts, true_nearest, claim_a_holds]
-    notes: ['`D_cent` is given, but the solution writes it differently: it counts as a slot, not an input']
+    inputs: {SEGMENTS: given, D_cent: given}
+    names: [verdicts, true_nearest, claim_a_holds]
     form: self
     fallback: Every code answer is a verdict, a segment name or a truth value, and the rest is written.
     answers:
@@ -8816,10 +8808,10 @@ units:
     - {what: claim_a_holds, place: self}
     - {what: '(3) for each unsupported claim, the stated fact that it violates', place: self}
     - {what: (3) what the original-space numbers show about claim (a), place: self}
-    reviewed: 714853a575a80f91
+    reviewed: afe484b00c418cbd
     review_digest: 756949028fc38860
   - id: C9-p16
-    fingerprint: a5d39a2c3c737a44
+    fingerprint: 1d1b7f33d8e56a92
     kind: code
     packages: [numpy]
     slots:
@@ -8841,7 +8833,7 @@ units:
     - {what: (3) one sentence per goal naming the stated fact or guarantee behind the choice, place: checklist}
     - {what: '(3) one sentence on what a window of size kept2 means for reading the scatter, and what could hide
         in lost2', place: checklist}
-    reviewed: a5d39a2c3c737a44
+    reviewed: 1d1b7f33d8e56a92
     review_digest: da585143ddf4bb51
   - id: C9-p17
     fingerprint: 050f1398a31eb7a4
@@ -8991,7 +8983,7 @@ units:
     inputs: {ATOL: given, RTOL: given, Xc_p21: given}
     names: [covariance_p21, svd_variances_p21, eigh_variances_p21, svd_projector_p21, eigh_projector_p21]
   - id: C9-p22
-    fingerprint: f1012228e4ad3e69
+    fingerprint: 18651c4d3e17bc7d
     kind: code
     packages: [numpy]
     slots:
@@ -9060,10 +9052,10 @@ units:
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: {functions: [NumpyPCA]}}
-    reviewed: f1012228e4ad3e69
+    reviewed: 18651c4d3e17bc7d
     review_digest: b278eca03e63eec3
   - id: C9-p23
-    fingerprint: a115e9501ef9bd6a
+    fingerprint: f6adea73e8554d8c
     kind: code
     packages: [numpy]
     slots:
@@ -9148,10 +9140,10 @@ units:
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA]}}
-    reviewed: a115e9501ef9bd6a
+    reviewed: f6adea73e8554d8c
     review_digest: c75c61b93c46a14c
   - id: C9-p24
-    fingerprint: ef02e09afbe487a4
+    fingerprint: 9d0059bad05e6cfc
     kind: code
     packages: [numpy]
     slots:
@@ -9243,7 +9235,7 @@ units:
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA, subspace_projector]}}
-    reviewed: ef02e09afbe487a4
+    reviewed: 9d0059bad05e6cfc
     review_digest: 2e9c6efa4b5e3cc3
 - unit: C10-cnn-transfer
   concepts:
@@ -9668,7 +9660,7 @@ units:
     inputs: {SEED: given, conv: given, x: given}
     names: [n_params, out_h_s2, w_shape, b_shape, n_maps, y_shape, n_positions]
   - id: C10-p22
-    fingerprint: 0c2774d980174e2e
+    fingerprint: 1f4a41dde5a8b4a7
     kind: code
     packages: [numpy]
     slots:
@@ -9698,7 +9690,7 @@ units:
     - {what: deep_shape, place: part, observe: deep_shape, under: printed, enumerable: true, strict: tuple}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 0c2774d980174e2e
+    reviewed: 1f4a41dde5a8b4a7
     review_digest: 03df72237d85b44c
   - id: C10-p23
     fingerprint: 09854f140aa868da
