@@ -1,6 +1,6 @@
 # Design 020 — Full separation: one base, two book repositories, two websites
 
-**Status:** draft v2, with the py4kids session's reading of the map; then the 2-way design review.
+**Status:** v3, design review. The py4kids session has approved it with its ten findings folded in.
 **Decided by the owner, 2026-12-31:** full separation; only base code is shared; the AI books leave py4kids and get their own website.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016 (a pinned import of these books into py4kids).
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`. What was only inferred is marked and has a test in the step that depends on it.
@@ -31,7 +31,7 @@ If submodules prove a burden, a script that checks out the commit named in a loc
 
 **D3. `tools/aio/` goes to py4aio under another package name.** Only these books use it and nearly every AI plan changes it. One file, `case_program.py`, moves to the base, because the runner imports it. The exporter calls an exporter named by the book's content model instead of importing the AI one.
 
-**D4. `project.yaml`** in each book repository holds what is fixed in code today: site name and texts, repository links, origins, local ports (a different pair for each, both run on one machine), hosting project names, moved books.
+**D4. `project.yaml`** in each book repository holds what is fixed in code today: site name and texts, repository links, origins, local ports (a different pair for each, both run on one machine), hosting project names, moved books. The file is public: no credentials, and no path to an environment file; the deploy script gets that path from the environment.
 
 **D5. The contract** between base and book repository: bundle schema, runner envelope, fields of `books.yaml`, fields of `project.yaml`, command names.
 
@@ -46,7 +46,8 @@ If submodules prove a burden, a script that checks out the commit named in a loc
 - **Versions.** X: a consumer must change something. Y: a new feature behind a flag. Z: a fix. Dropping a runner message version is always X and needs the owner, because saved books speak old versions.
 - **Route of a fix:** base PR and base CI; tag `vX.Y.Z-rcN`; both book repositories move the pin on a branch and pass their own CI; tag `vX.Y.Z` on the same commit; both merge; each site is deployed when its owner wants.
 - A site may stay on an older version. An urgent fix for one site branches from that site's tag.
-- **1.0.0** is the commit on which both book repositories have passed.
+- **Before 1.0.0** the base carries `1.0.0-rcN` tags. CI accepts an rc pin on a branch and only a final tag on `main`. So steps 4 and 5 wait on their branches, both pass on the same rc, that commit becomes 1.0.0, and then both merge.
+- **During the freeze** an urgent fix of a live site is made in the base, as a new rc that both branches take, and as the smallest possible patch in py4kids for the release itself.
 
 ## 4. Tests
 
@@ -58,7 +59,7 @@ If submodules prove a burden, a script that checks out the commit named in a loc
 | PDFs | one demo | its books | its books |
 
 - **Contract suite:** the browser tests that hold for every site (journey, accessibility, headers, offline, phone width, leaks, build audit) read the list of books from the project. They run on the demo site in the base and on the real site in each book repository.
-- Sorting loses no test: the number before equals the sum after, by name.
+- Sorting loses no test: the lists of collected test ids, parametrised cases included, are compared before and after, with a count for each file.
 - **Six places fail silently with a submodule** and are changed first:
   1. Both change-scope tools see only the path `base` and would skip: `base` means "everything changed".
   2. The exporter's cache key reads folders that are no longer there: it uses the pin.
@@ -75,6 +76,11 @@ An automatic transfer would need a looser security header on learn and a new pri
 
 **A saved AI book on learn** would never meet a redirect, because the saved copy answers first, even online. The base therefore gets one feature before the move, **moved books**: online, pages of such a book go to the network; offline, the saved copy still opens; the home page says that the book has moved, offers the export, and can remove the saved copy.
 
+**Running code in a saved AI book after step 9.** Its pages and scripts are in the book's own cache and stay readable. Its code needs numpy, pandas and the others from the runner. If learn's runner stopped serving them, it would keep the old package files but replace the old Pyodide at its next update, and the two would no longer fit [inferred].
+So learn's runner goes on serving the five packages, each time for its current Pyodide, for as long as saved AI copies are supported, which has no end date. It costs space, not work: the package list stays in py4kids' `project.yaml`.
+
+**The export outlives the books.** A student who comes back months later has their AI progress only on learn. The home page there keeps the "moved" note and the export with no end date, also when no AI book is in the release.
+
 **Old links:** paths do not change, so two rules (`/aio-ml/*`, `/aio-dl/*`) send every old link to its page. 302 first; 301 only after quiet weeks, because browsers keep it.
 
 **Both sites serve the AI books for some weeks.** The copy on learn stays at the version of 2026-12-31; new content appears on the new site only.
@@ -82,7 +88,8 @@ An automatic transfer would need a looser security header on learn and a new pri
 ## 6. The AI copy in py4kids is frozen now
 
 By the owner's decision no new AI content goes into py4kids. aio-011 and later plans merge in py4aio only.
-Comparisons between the repositories use the content of py4aio `d1eda1b`, which both have.
+Comparisons between the repositories use the content of py4aio `d1eda1b`, which both have, on a throwaway branch with that commit's two book folders.
+The mirror check in py4kids narrows to those two folders from step 1 on, because the tools are leaving.
 The new site's first content import brings what was not mirrored: ids (only new keys), browser-run records, site tests of the units since aio-011.
 
 ## 7. Steps
@@ -94,19 +101,19 @@ Both sites work after every step.
 | 0 | both | Comparison script; build py4kids twice as it is | the two builds differ only in release fields and known clock outputs | nothing changed |
 | 1 | py4kids | Make shared code configurable: `project.yaml`, book data out of `tools/`, D3's two changes, separate roots for code and books, the six silent places | **same bundles and site** (below) for six books; `ci-local.sh --all-books` | revert |
 | 2 | py4kids | Demo book; contract suite as data; tests sorted | mechanism tests pass in a clone without the book folders; no test lost | revert |
-| 3 | new | Create py4base from that commit. **Freeze** of shared code in the old places | secret scan of contents and commit messages; fixtures read for past-paper text; base CI | delete it |
-| 4 | py4kids | Take `base/`, delete the copies; the AI books are still in | same bundles and site for six books; update of a book saved with the old build | revert one PR |
-| 5 | py4aio | Take the same commit, delete the copies, own site build | bundles at `d1eda1b` equal py4kids' exports; ids equal; browser runs; contract suite | revert one PR |
-| 6 | base | Tag 1.0.0; end of the freeze | both CI records name the commit | move the pins back |
+| 3 | new | Create py4base from that commit; tag 1.0.0-rc1. **Freeze** of shared code in the old places | secret scan of contents and commit messages; fixtures read for past-paper text; base CI | delete it |
+| 4 | py4kids | On a branch: take `base/`, delete the copies; the AI books are still in | same bundles and site for six books; update of a book saved with the old build | drop the branch |
+| 5 | py4aio | On a branch: take the same commit, delete the copies, own site build | bundles at `d1eda1b` equal py4kids' exports; ids equal; browser runs; contract suite | drop the branch |
+| 6 | all | Tag 1.0.0, merge 4 and 5; end of the freeze | both CI records name the commit | revert the two pull requests |
 | 7 | py4aio | PDF release; first deploy of the AI site with its current content | live checks; import of a file exported on learn; Safari by hand | remove the address |
 | 8 | py4kids | Learn announces the move; moved books goes live | tests with a book saved before the release, online and offline | deploy the previous release |
-| 9 | py4kids | Learn drops the AI books and redirects (302); `aio-*`, the AI tools and the mirror check are deleted | every old AI page reaches an existing page; same bundles and site for four books, against a four-book build of step 8 | revert, deploy |
+| 9 | py4kids | Learn drops the AI books and redirects (302); `aio-*`, the AI tools and the mirror check are deleted; both book names join the retired roots, so that an old branch cannot bring them back | every old AI page reaches an existing page; same bundles and site for four books, against a four-book build of step 8; **a saved AI book still runs numpy code offline**, also after a change of the Pyodide version; export with AI records in the store and no AI book in the release | revert, deploy |
 | 10 | py4kids | 301, or never | redirect test | hard |
 
 **Same bundles and site:** same book commit, release tag and book list on both sides; bundles byte for byte except release fields and a raised schema version; equal content hash; `site/ids`, `mastery.json` and every check file byte for byte; same files in both build folders except `release.json`, after mapping generated names if a source path changed; a saved book from the old build updates; message versions 2 to 5 are answered.
 
 **Who:** the py4kids session writes step 0's comparison script and noise check, so that the check is not written by whoever moves the code; it sorts its books' tests in step 2 and does steps 4, 8, 9 and 10 by its own plan and gates. The py4aio session does steps 1, 3, 5, 6 and 7, and the demo book and contract suite of step 2. Its changes to py4kids' shared code are pull requests that the py4kids session reviews.
-The freeze lasts from 3 to 5 and is kept short: both sessions prepare 4 and 5 before 3 begins.
+The freeze lasts from 3 to 6 and is kept short: both sessions prepare 4 and 5 before 3 begins.
 
 ## 8. For the owner
 
@@ -118,7 +125,7 @@ The freeze lasts from 3 to 5 and is kept short: both sessions prepare 4 and 5 be
 | 4 | Progress | export and import with clear instructions, no automatic transfer |
 | 5 | How long both sites serve the AI books | until the new site has run without trouble for 4 weeks |
 | 6 | Redirect of old links | 302, and 301 only after some quiet weeks |
-| 7 | Governance files | on approval of this design: D-007's mirroring rule is replaced in py4aio's `AGENTS.md` and `decisions.md`; py4kids' files follow in step 9 |
+| 7 | Governance files | on approval of this design: D-007's mirroring rule is replaced in py4aio's `AGENTS.md` and `decisions.md`; in py4kids, `AGENTS.md` follows in step 4 (where shared code is changed) and in step 9 (the AI laws go) |
 
 New hosting projects, the address and the first deploy of the AI site happen only with the owner's yes at step 7.
 
@@ -132,3 +139,6 @@ New hosting projects, the address and the first deploy of the AI site happen onl
 
 ### The py4kids session on the map, folded in v2
 The merge guard (sixth silent place); the list of package-relative paths; the relative submodule address; the clean view for generator authors; who does what; redirect and overlap as questions for the owner. Its list of tests to look at one by one (`test_variants_*`, `test_tryits.py`, `test_tryit_export.py`, the ACSL helpers) goes into step 2's plan.
+
+### The py4kids session on v2: APPROVE with ten findings, all `[FIXED]` in v3
+Must fix: the mirror check against step 1; running code in saved AI books; the export's life after step 9. Should fix: rc tags; the end of the freeze and urgent fixes; `AGENTS.md` at step 4; the throwaway branch; retired roots; nothing private in `project.yaml`; test ids instead of names.
