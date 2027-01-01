@@ -4004,7 +4004,7 @@ units:
     - {what: pred_p21, place: part, observe: pred_p21, under: substituted}
     - {what: resid_p21, place: part, observe: resid_p21, under: substituted}
     - {what: mse_p21, place: part, observe: mse_p21, under: substituted, scalar: true}
-    - {what: orthogonality_gap_p21, place: part, observe: 0 <= orthogonality_gap_p21 <= ATOL, under: substituted,
+    - {what: orthogonality_gap_p21, place: part, observe: 0 <= orthogonality_gap_p21 <= 1e-10, under: substituted,
       predicate: true, scalar: true, survives: {orthogonality_gap_p21.zeros: 'The part only bounds a rounding error,
           and an exact zero is allowed.'}}
     - {what: 'gram_hand_p21, an integer array, for the printed data', place: checklist, presence: {name: gram_hand_p21,
@@ -4029,7 +4029,7 @@ units:
     - {what: '`orthogonality_gap_p21` is computed from `X` and `resid_p21`, not typed in', place: checklist}
     - {what: '`beta_solve_p21` comes from `np.linalg.solve`', place: checklist}
     reviewed: 3e4048494b656801
-    review_digest: 71943f05881e03fc
+    review_digest: cabfaa7e812c3f75
   - id: C2-p22
     fingerprint: 1946a0426e9deb2e
     kind: proof
@@ -4086,7 +4086,7 @@ units:
     reviewed: 22b3eba8296d1ba2
     review_digest: 52946ea351db6e7a
   - id: C2-p24
-    fingerprint: 4566e69c48141d6c
+    fingerprint: cf1f27412222207e
     kind: code
     packages: [numpy]
     slots:
@@ -4107,20 +4107,22 @@ units:
     names: [z_p24, beta_plus_p24, beta_family_p24, pred_family_p24, resid_family_p24, norms_p24, row_null_dot_p24,
       normal_gaps_p24, null_check_p24, pred_check_p24, normal_check_p24, orthogonal_check_p24, minimum_index_p24]
     form: program
-    note: A right `z_p24` may have any nonzero integer scale, so the family is tested against the student's own
-      names. Substituted grids have other lengths, at most ten entries, and keep the value 0. The bounds on rounding
-      errors grow with the size of the vector and of the family.
+    note: A right `z_p24` may have any nonzero integer scale within the stated range, so the family is tested against
+      the student's own names. Substituted grids have other lengths, at most ten entries, and keep the value 0.
+      The bounds on rounding errors grow with the size of the vector and of the family.
     vary: [t_grid]
     sets: 2
     answers:
-    - {what: 'z_p24, a nonzero integer null vector', place: part, observe: 'bool(np.any(z_p24)) and np.allclose(z_p24,
-        np.round(z_p24), atol=ATOL, rtol=RTOL) and np.allclose(np.sum(X * np.asarray(z_p24), axis=1), 0, atol=ATOL,
-        rtol=RTOL)', under: printed, predicate: true, invariant: true, property: 'The part states what the statement
-        asks of the vector: whole numbers, not all zero, that `X` sends to zero. Finding one is the work of the
-        problem, and any scale is right.'}
-    - {what: beta_plus_p24, place: part, observe: 'bool(np.any(z_p24)) and np.shape(beta_plus_p24) == (3,) and np.allclose((np.sum(X
-        * np.asarray(beta_plus_p24), axis=1) - y) @ X, 0, atol=1e-9) and abs(np.sum(np.asarray(beta_plus_p24) *
-        z_p24)) < 1e-9 * np.max(np.abs(z_p24))', under: printed, predicate: true, property: 'The part states two
+    - {what: 'z_p24, a nonzero integer null vector with entries between -1000 and 1000', place: part, observe: 'bool(np.any(z_p24))
+        and np.array_equal(z_p24, np.round(z_p24)) and np.max(np.abs(z_p24)) <= 1000 and not np.any(np.sum(np.array([[1,
+        0, 1], [1, 1, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5]]) * np.asarray(z_p24), axis=1))', under: printed, predicate: true,
+      invariant: true, property: 'The part states what the statement asks of the vector: whole numbers, not all
+        zero, that `X` sends to zero. Finding one is the work of the problem, and any scale within the stated range
+        is right.'}
+    - {what: beta_plus_p24, place: part, observe: 'bool(np.any(z_p24)) and np.shape(beta_plus_p24) == (3,) and np.allclose((np.sum(np.array([[1,
+        0, 1], [1, 1, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5]]) * np.asarray(beta_plus_p24), axis=1) - np.array([1,
+        2, 2, 4, 5])) @ np.array([[1, 0, 1], [1, 1, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5]]), 0, atol=1e-9) and abs(np.sum(np.asarray(beta_plus_p24)
+        * z_p24)) < 1e-9 * np.max(np.abs(z_p24))', under: printed, predicate: true, property: 'The part states two
         relations that the statement prints: the coefficient solves the normal equations, and it is orthogonal to
         the null vector.'}
     - {what: row_null_dot_p24, place: part, observe: 'abs(row_null_dot_p24) < 1e-9 * max(1, np.max(np.abs(z_p24)))',
@@ -4132,7 +4134,7 @@ units:
           its entries.'}, property: 'The part bounds a rounding error. From the null vector it reads only the size,
         and another part tests that vector.'}
     - {what: beta_family_p24, place: part, observe: 'np.allclose(np.asarray(beta_family_p24) - beta_plus_p24, np.outer(t_grid,
-        z_p24), atol=1e-9 * np.max(np.abs(z_p24)), rtol=RTOL)', under: substituted, predicate: true, invariant: true,
+        z_p24), atol=1e-9 * np.max(np.abs(z_p24)), rtol=0)', under: substituted, predicate: true, invariant: true,
       property: 'The statement prints this family. The part tests it for the student''s own null vector and coefficient,
         which other parts test.'}
     - {what: pred_family_p24, place: part, observe: pred_family_p24, under: substituted}
@@ -4159,8 +4161,8 @@ units:
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
     - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
     - {what: '`beta_plus_p24` is computed with `np.linalg.pinv`, not typed in', place: checklist}
-    reviewed: 4566e69c48141d6c
-    review_digest: 3fe1ee77147000a1
+    reviewed: cf1f27412222207e
+    review_digest: c5756844d1eb3a35
 - unit: C3-gradient-descent
   concepts:
   - concept: loss-surfaces
@@ -4616,8 +4618,7 @@ units:
     names: [finals, settled_02, w60_at_02, settled_03, w60_at_03, first6_03]
     form: program
     note: The statement asks for code that uses the names `start_c` and `rates_c`, so a case may replace their values.
-      Every substituted start and rate keeps the first six iterates below 3 in size. `finals` tells which minimum
-      each start finds, so it is ticked.
+      `finals` tells which minimum each start finds, so it is ticked.
     vary: [start_c, rates_c]
     sets: 10
     answers:
@@ -4637,7 +4638,7 @@ units:
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     reviewed: 2ff61edc4a07c3d9
-    review_digest: 2018750778f245b4
+    review_digest: 31c86fa8637d3f57
   - id: C3-p18
     fingerprint: 81f36bc967e0b35e
     kind: code
@@ -5664,9 +5665,12 @@ units:
     answers:
     - {what: nearest_indices, place: part, observe: 'nearest_indices(similarities, query_index, k)', under: substituted,
       enumerable: true, strict: integer}
-    - {what: 'neighbors, an integer array', place: checklist, presence: {name: neighbors, kind: array}}
-    - {what: 'self_excluded, a `bool`', place: checklist, presence: {name: self_excluded, kind: bool}}
-    - {what: 'tie_order_ok, a `bool`', place: checklist, presence: {name: tie_order_ok, kind: bool}}
+    - {what: '`neighbors` is your function''s result for the given scores, with the query and the `k` of the statement',
+      place: checklist, presence: {name: neighbors, kind: array}}
+    - {what: '`self_excluded` is a `bool`, computed from `neighbors`: whether the query is missing there', place: checklist,
+      presence: {name: self_excluded, kind: bool}}
+    - {what: '`tie_order_ok` is a `bool`, computed from `neighbors`: whether the three tied candidates stand in
+        the order of their original indices', place: checklist, presence: {name: tie_order_ok, kind: bool}}
     - {what: 'the ranking is one `np.argsort(..., kind="stable")` on a negated copy of the scores, then a slice',
       place: checklist}
     - {what: 'no default or unstable `argsort`, no scores perturbed with epsilons, no tied candidate deleted, no
@@ -5674,7 +5678,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, sorted, np.argpartition, np.lexsort], scope: editor}
     reviewed: 4ae2b8f1dc41dd8b
-    review_digest: 7895baee9548d76d
+    review_digest: 3db70ede41334529
 - unit: C6-neural-networks
   concepts:
   - concept: perceptron
@@ -5890,16 +5894,17 @@ units:
         the solution''s copy of it differs']
     form: program
     note: The line belongs to the printed points, so it is tested by what the statement says of it. The statement
-      asks for code that uses the name `pts`, so a case may draw other points.
-    vary: [rng]
+      asks for code that uses the name `pts`, so a case may draw other points. Substituted points lie on a grid
+      of halves, so many of them are exactly on a boundary.
+    vary: [pts]
     sets: 8
     answers:
-    - {what: w_vec and b_val (the line and its firing side), place: part, observe: 'np.allclose(np.sum(test_points[:2]
-        * np.asarray(w_vec), axis=1) + b_val, 0, rtol=0, atol=1e-9) and np.sum(test_points[2] * np.asarray(w_vec))
+    - {what: w_vec and b_val (the line and its firing side), place: part, observe: 'np.allclose(np.sum(np.array([[2,
+        0], [0, 3]]) * np.asarray(w_vec), axis=1) + b_val, 0, rtol=0, atol=1e-9) and np.sum(np.array([4, 4]) * np.asarray(w_vec))
         + b_val > 0', under: printed, predicate: true, property: The part states the two printed points on the line
         and the printed point on the firing side. Any multiple of a right answer passes it.}
     - {what: w_vec and b_val (the normalization), place: part, observe: 'isinstance(b_val, float) and np.issubdtype(np.asarray(w_vec).dtype,
-        np.floating) and np.shape(w_vec) == (2,) and w_vec[0] > 0 and np.allclose([*w_vec, b_val], np.round([*w_vec,
+        np.floating) and np.shape(w_vec) == (2,) and w_vec[0] > 0 and np.array_equal([*w_vec, b_val], np.round([*w_vec,
         b_val])) and np.gcd.reduce(np.round([*w_vec, b_val]).astype(int)) == 1', under: printed, predicate: true,
       property: 'The part states the printed normalization only: whole numbers without a common divisor, the first
         weight positive, all stored as floats.', survives: {b_val.ones: The part only looks at the normalization.
@@ -5916,7 +5921,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
     reviewed: 3ed6a035099c918c
-    review_digest: 9b2320bb7a2e7f68
+    review_digest: 34fea4f73e0194fa
   - id: C6-p10
     fingerprint: 067960c0ce7c94c0
     kind: code
@@ -5987,18 +5992,21 @@ units:
         the solution''s copy of it differs']
     form: program
     note: The constraints are printed, so the detectors are tested by them. The statement asks for code that uses
-      the name `pts`, so a case may draw other points.
-    vary: [rng]
+      the name `pts`, so a case may draw other points. Substituted points lie on a grid of halves, so many of them
+      are exactly on a boundary.
+    vary: [pts]
     sets: 8
     answers:
-    - {what: 'W1 and b1 (each detector fires where its constraint holds, at all 4,000 points)', place: part, observe: 'np.shape(W1)
-        == (3, 2) and np.array_equal(affine_layer(pts, np.asarray(W1), np.asarray(b1)) >= 0, np.stack([pts[:4000,
-        0] >= 1, pts[:4000, 0] <= 4, pts[:4000, 1] >= pts[:4000, 0] - 2], axis=1))', under: printed, predicate: true,
-      property: The part states the printed constraints only. Any positive multiple of a right detector passes.}
-    - {what: W1 and b1 (each detector is zero on its boundary), place: part, observe: 'np.allclose(affine_layer(np.array([[1,
-        -1], [4, 2]]), np.asarray(W1), np.asarray(b1))[[0, 1, 0, 1], [0, 1, 2, 2]], 0, rtol=0, atol=1e-9)', under: printed,
-      predicate: true, property: The part states the printed constraints only. Any positive multiple of a right
-        detector passes.}
+    - {what: 'W1 and b1 (each detector fires where its constraint holds, at a grid of points, boundaries included)',
+      place: part, observe: 'np.shape(W1) == (3, 2) and (lambda q: np.array_equal(affine_layer(q, np.asarray(W1),
+        np.asarray(b1)) >= 0, np.stack([q[:1089, 0] >= 1, q[:1089, 0] <= 4, q[:1089, 1] >= q[:1089, 0] - 2], axis=1)))(np.argwhere(np.ones((33,
+        33))) / 4 - 2)', under: printed, predicate: true, property: 'The part states the printed constraints only,
+        boundaries included. Any positive multiple that keeps the boundary points at zero passes.'}
+    - {what: 'W1 and b1 (each detector is zero on its boundary, and still fires there)', place: part, observe: '(lambda
+        z: np.all(z >= 0) and np.all(z < 1e-9))(affine_layer(np.array([[1, -1], [1, 5], [4, 2], [4, -3], [3, 1]]),
+        np.asarray(W1), np.asarray(b1))[[0, 1, 2, 3, 0, 2, 4], [0, 0, 1, 1, 2, 2, 2]])', under: printed, predicate: true,
+      property: 'The part states the printed constraints only, boundaries included. Any positive multiple that keeps
+        the boundary points at zero passes.'}
     - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
     - {what: 'inside_by_hand, a list', place: checklist, presence: {name: inside_by_hand, kind: list}}
     - {what: 'labels_hand_pts, read off your own output unit; it must match `inside_by_hand`', place: checklist,
@@ -6010,7 +6018,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
     reviewed: 8b62fbc778042380
-    review_digest: 781f55ac7b0c99ba
+    review_digest: 38ecf2d3df50585b
   - id: C6-p14
     fingerprint: 0fa8ab168c302360
     kind: code
@@ -6031,19 +6039,22 @@ units:
         the solution''s copy of it differs']
     form: program
     note: The rectangles are printed, so the units are tested by them. The statement asks for code that uses the
-      name `pts`, so a case may draw other points.
-    vary: [rng]
+      name `pts`, so a case may draw other points. Substituted points lie on a grid of halves, so many of them are
+      exactly on a boundary.
+    vary: [pts]
     sets: 6
     answers:
-    - {what: 'W1 and b1 (each detector fires where its constraint holds, at all 5,000 points)', place: part, observe: 'np.shape(W1)
-        == (8, 2) and np.array_equal(affine_layer(pts, np.asarray(W1), np.asarray(b1)) >= 0, np.stack([pts[:5000,
-        0] >= 0, pts[:5000, 0] <= 5, pts[:5000, 1] >= 0, pts[:5000, 1] <= 2, pts[:5000, 0] >= 1.5, pts[:5000, 0]
-        <= 3.5, pts[:5000, 1] >= 0, pts[:5000, 1] <= 6], axis=1))', under: printed, predicate: true, property: The
-        part states the printed constraints only. Any positive multiple of a right detector passes.}
-    - {what: W1 and b1 (each detector is zero on its edge), place: part, observe: 'np.allclose(affine_layer(np.array([[0,
-        0], [5, 2], [1.5, 0], [3.5, 6]]), np.asarray(W1), np.asarray(b1))[[0, 1, 0, 1, 2, 3, 2, 3], range(8)], 0,
-        rtol=0, atol=1e-9)', under: printed, predicate: true, property: The part states the printed constraints
-        only. Any positive multiple of a right detector passes.}
+    - {what: 'W1 and b1 (each detector fires where its constraint holds, at a grid of points, edges included)',
+      place: part, observe: 'np.shape(W1) == (8, 2) and (lambda q: np.array_equal(affine_layer(q, np.asarray(W1),
+        np.asarray(b1)) >= 0, np.stack([q[:957, 0] >= 0, q[:957, 0] <= 5, q[:957, 1] >= 0, q[:957, 1] <= 2, q[:957,
+        0] >= 1.5, q[:957, 0] <= 3.5, q[:957, 1] >= 0, q[:957, 1] <= 6], axis=1)))(np.argwhere(np.ones((29, 33)))
+        / 4 - 1)', under: printed, predicate: true, property: 'The part states the printed constraints only, boundaries
+        included. Any positive multiple that keeps the boundary points at zero passes.'}
+    - {what: 'W1 and b1 (each detector is zero on its edge, and still fires there)', place: part, observe: '(lambda
+        z: np.all(z >= 0) and np.all(z < 1e-9))(affine_layer(np.array([[0, 0], [0, 2], [5, 0], [5, 2], [1.5, 0],
+        [1.5, 6], [3.5, 0], [3.5, 6]]), np.asarray(W1), np.asarray(b1))[[[0, 2, 0, 1, 4, 6, 4, 5], [1, 3, 2, 3,
+        5, 7, 6, 7]], range(8)])', under: printed, predicate: true, property: 'The part states the printed constraints
+        only, boundaries included. Any positive multiple that keeps the boundary points at zero passes.'}
     - {what: 'W2 and b2 (each unit ANDs exactly its own four detectors, for all on/off patterns of the eight)',
       place: part, observe: 'np.shape(W2) == (2, 8) and ((np.asarray(W2) == 0) | (np.asarray(W2) == 1)).all() and
         np.array_equal(step_activation(affine_layer((np.arange(256)[:, None] // 2 ** np.arange(8) % 2), np.asarray(W2),
@@ -6066,7 +6077,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
     reviewed: 0fa8ab168c302360
-    review_digest: c23e47146a46b730
+    review_digest: f6d3e885e7c534da
   - id: C6-p15
     fingerprint: 36655b91a8b28365
     kind: code
@@ -6090,7 +6101,7 @@ units:
     reviewed: 36655b91a8b28365
     review_digest: 085e2bd1e95e6c69
   - id: C6-p16
-    fingerprint: b8704f7ea5c7abea
+    fingerprint: 8b0efeacdf8d0c97
     kind: code
     packages: [numpy]
     slots:
@@ -6111,14 +6122,15 @@ units:
     - {what: pred_stds, place: part, observe: pred_stds, under: substituted}
     - {what: 'sim_stds, the measured spreads', place: part, observe: sim_stds, under: substituted}
     - {what: 'fixed_final, a `float`', place: part, observe: fixed_final, under: substituted, scalar: true, strict: float}
+    - {what: (a) the spreads are worked out by hand for the printed numbers before the code is written, place: checklist}
     - {what: 'sigma_fix, a `float`', place: checklist, presence: {name: sigma_fix, kind: number}}
     - {what: (d) why a constant cannot be copied between widths and why width 4 masked the bug, place: checklist}
     - {what: no loop but the one over the layers, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: b8704f7ea5c7abea
-    review_digest: 9dda3583c8825b03
+    reviewed: 8b0efeacdf8d0c97
+    review_digest: 5f76190f0b9236e3
   - id: C6-p17
     fingerprint: ca2694b4a8a41dbf
     kind: code
@@ -6137,9 +6149,9 @@ units:
         the solution''s copy of it differs']
     form: program
     note: The statement asks for code that uses the names `verts` and `pts`, so a case may replace the vertices
-      and draw other points. Every substituted polygon is convex, keeps five vertices in counter-clockwise order,
-      and leaves some of the points outside.
-    vary: [verts, rng]
+      and draw other points. Every substituted polygon is convex and keeps five vertices in counter-clockwise order.
+      Substituted points lie on a grid of halves, so many of them are exactly on a boundary.
+    vary: [verts, pts]
     sets: 2
     answers:
     - {what: W_hull, place: part, observe: W_hull, under: substituted}
@@ -6168,7 +6180,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
     reviewed: ca2694b4a8a41dbf
-    review_digest: f422a5b85baab460
+    review_digest: 8301139a95715d42
   - id: C6-p18
     fingerprint: b378d9fca849df59
     kind: code
@@ -6195,15 +6207,17 @@ units:
     answers:
     - {what: mlp_relu, place: part, observe: 'np.ravel(mlp_relu(x, W1, b1, w2, b2))', under: substituted}
     - {what: 'W1_f1, b1_f1, w2_f1 and b2_f1, on the whole grid', place: part, observe: '[np.shape(part) for part
-        in (W1_f1, b1_f1, w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(grid,
-        (-1, 1)), np.asarray(W1_f1), np.asarray(b1_f1), np.asarray(w2_f1), np.asarray(b2_f1))), target1, rtol=0,
-        atol=1e-9)', under: printed, predicate: true, property: 'The part compares the student''s own network with
-        the printed target, at every grid point. Any weights that give the target pass.'}
+        in (W1_f1, b1_f1, w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(np.linspace(-4.0,
+        6.0, 501), (-1, 1)), np.asarray(W1_f1), np.asarray(b1_f1), np.asarray(w2_f1), np.asarray(b2_f1))), np.interp(np.linspace(-4.0,
+        6.0, 501), [0.0, 3.0], [0.0, 6.0]), rtol=0, atol=1e-9)', under: printed, predicate: true, property: 'The
+        part compares the student''s own network with the printed target, at every grid point. Any weights that
+        give the target pass.'}
     - {what: 'W1_f2, b1_f2, w2_f2 and b2_f2, on the whole grid', place: part, observe: '[np.shape(part) for part
-        in (W1_f2, b1_f2, w2_f2, b2_f2)] == [(3, 1), (3,), (1, 3), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(grid,
-        (-1, 1)), np.asarray(W1_f2), np.asarray(b1_f2), np.asarray(w2_f2), np.asarray(b2_f2))), target2, rtol=0,
-        atol=1e-9)', under: printed, predicate: true, property: 'The part compares the student''s own network with
-        the printed target, at every grid point. Any weights that give the target pass.'}
+        in (W1_f2, b1_f2, w2_f2, b2_f2)] == [(3, 1), (3,), (1, 3), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(np.linspace(-4.0,
+        6.0, 501), (-1, 1)), np.asarray(W1_f2), np.asarray(b1_f2), np.asarray(w2_f2), np.asarray(b2_f2))), np.interp(np.linspace(-4.0,
+        6.0, 501), [-1.0, 1.0, 2.0], [0.0, 2.0, 0.0]), rtol=0, atol=1e-9)', under: printed, predicate: true, property: 'The
+        part compares the student''s own network with the printed target, at every grid point. Any weights that
+        give the target pass.'}
     - {what: gap1, place: part, observe: 0 <= gap1 < 1e-12, under: printed, predicate: true, scalar: true}
     - {what: gap2, place: part, observe: 0 <= gap2 < 1e-12, under: printed, predicate: true, scalar: true, survives: {
         gap2.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
@@ -6217,7 +6231,7 @@ units:
       scope: editor}
     - {banned: [np.interp], scope: {functions: [mlp_relu]}}
     reviewed: b378d9fca849df59
-    review_digest: 3484dd41030cafaf
+    review_digest: c57eb751d8116eff
   - id: C6-p19
     fingerprint: db54b9e2e060524c
     kind: code
@@ -6287,23 +6301,23 @@ units:
     answers:
     - {what: 'w and b (primitive integers; the line passes through A and B, P fires and N does not)', place: part,
       observe: 'np.shape(w) == (2,) and isinstance(b, (int, np.integer)) and np.gcd(w[0], w[1]) == 1 and np.dot(w,
-        A) + b == 0 and np.dot(w, B) + b == 0 and np.dot(w, P) + b > 0 and np.dot(w, N) + b < 0', under: printed,
-      predicate: true, property: 'The part states what the statement asks of the answer: whole numbers without a
-        common divisor, a line through the two printed points, and the printed sides. Finding them is the work of
-        the problem.'}
-    - {what: boundary_scores, place: part, observe: 'np.array_equal(boundary_scores, [np.dot(w, A) + b, np.dot(w,
-        B) + b])', under: printed, predicate: true, property: 'The part tests the printed score of a point for the
-        student''s own `w` and `b`, which another part tests.'}
-    - {what: probe_scores, place: part, observe: 'np.array_equal(probe_scores, [np.dot(w, P) + b, np.dot(w, N) +
-        b])', under: printed, predicate: true, property: 'The part tests the printed score of a point for the student''s
-        own `w` and `b`, which another part tests.'}
+        np.array([5, 4])) + b == 0 and np.dot(w, np.array([16, 11])) + b == 0 and np.dot(w, np.array([20, 7])) +
+        b > 0 and np.dot(w, np.array([3, 9])) + b < 0', under: printed, predicate: true, property: 'The part states
+        what the statement asks of the answer: whole numbers without a common divisor, a line through the two printed
+        points, and the printed sides. Finding them is the work of the problem.'}
+    - {what: boundary_scores, place: part, observe: 'np.array_equal(boundary_scores, [np.dot(w, np.array([5, 4]))
+        + b, np.dot(w, np.array([16, 11])) + b])', under: printed, predicate: true, property: 'The part tests the
+        printed score of a point for the student''s own `w` and `b`, which another part tests.'}
+    - {what: probe_scores, place: part, observe: 'np.array_equal(probe_scores, [np.dot(w, np.array([20, 7])) + b,
+        np.dot(w, np.array([3, 9])) + b])', under: printed, predicate: true, property: 'The part tests the printed
+        score of a point for the student''s own `w` and `b`, which another part tests.'}
     - {what: 'probe_outputs, computed from `probe_scores` with the supplied activation', place: checklist, presence: {
         name: probe_outputs, kind: array}}
     - {what: 2-3 sentences connecting the direction B-A to the normal vector, place: checklist}
     - {what: 'no training, no search over candidate weights, no geometry or linear-algebra solver', place: checklist}
     - {what: '`boundary_scores` and `probe_scores` are computed from `w` and `b`, not typed in', place: checklist}
     reviewed: dcb8113ce07460e1
-    review_digest: fd06f764f02def5e
+    review_digest: 752e38806e0de7d9
   - id: C6-p22
     fingerprint: 005eed750cb8ad11
     kind: proof

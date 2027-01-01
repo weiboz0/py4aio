@@ -236,6 +236,12 @@ MISTAKES = {
         ("one row of predictions is invented",
          "resid_family_p24 = pred",
          "pred_family_p24[2] = y\nresid_family_p24 = pred"),
+        ("the entries are whole only up to rounding",
+         "np.array([1, 1, -1], dtype=int)",
+         "np.array([1, 1, -1]) * (1 + 1e-11)"),
+        ("the entries are out of the stated range",
+         "np.array([1, 1, -1], dtype=int)",
+         "np.array([2000, 2000, -2000], dtype=int)"),
     ],
     "c2-try-linear-regression": [
         ("the weights are multiplied by the scales", "old_w / unit_scale", "old_w * unit_scale"),
