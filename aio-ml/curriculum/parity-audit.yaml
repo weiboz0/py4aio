@@ -10119,7 +10119,7 @@ units:
     reviewed: 8e234ee4d9c45c5b
     review_digest: 095863220725da87
   - id: C11-p07
-    fingerprint: a03b03d97df7396a
+    fingerprint: 9be0d362905daec4
     kind: code
     packages: [numpy]
     slots:
@@ -10151,7 +10151,7 @@ units:
     - {what: 'the bans that Check cannot see: boolean masks and NumPy only', place: checklist}
     forbid:
     - {banned: [sklearn, for, while], scope: editor}
-    reviewed: a03b03d97df7396a
+    reviewed: 9be0d362905daec4
     review_digest: 30770794d7df36ef
   - id: C11-p08
     fingerprint: e1e691b19252bc81
@@ -11189,7 +11189,7 @@ units:
     reviewed: 43d76892a016bc62
     review_digest: 453ccd3b836d03e5
   - id: C12-p11
-    fingerprint: 8da9988f811690cb
+    fingerprint: 259ba00c308e64e5
     kind: code
     packages: [numpy]
     slots:
@@ -11240,7 +11240,7 @@ units:
     - {what: 'no random splitting, no global mutable tree state, and no memorized row', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
-    reviewed: 8da9988f811690cb
+    reviewed: 259ba00c308e64e5
     review_digest: 8e127573da2e4d3c
   - id: C12-p12
     fingerprint: f8dffef4a747fef6
@@ -11506,7 +11506,7 @@ units:
     reviewed: 2e8b0874d0b5092c
     review_digest: 30a0277687a84e5c
   - id: C12-p20
-    fingerprint: 8773c1cdd358e147
+    fingerprint: 4e519be5cdab409e
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11561,10 +11561,10 @@ units:
     - {what: 'interpretation_p20: geometry', place: checklist}
     - {what: 'no cluster sorted or relabeled with the hidden groups, and no raw cluster number compared across runs',
       place: checklist}
-    reviewed: 8773c1cdd358e147
+    reviewed: 4e519be5cdab409e
     review_digest: c4e4fc0619fac30d
   - id: C12-p21
-    fingerprint: cba59a1cb95957b1
+    fingerprint: 412355344b6a210d
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11665,7 +11665,7 @@ units:
     - {what: agreements_to_primary is computed from the three co-clustering matrices, place: checklist}
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
-    reviewed: cba59a1cb95957b1
+    reviewed: 412355344b6a210d
     review_digest: 0fe880d239eb0e7a
   - id: C12-p22
     fingerprint: 13614d27433a317d
@@ -11862,7 +11862,7 @@ units:
     reviewed: c643544789019d48
     review_digest: 493a033804f4aff5
   - id: C12-p30
-    fingerprint: 0ee18c9515f643bb
+    fingerprint: 694bba055f6a5783
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -11963,5 +11963,5 @@ units:
     - {what: 'comparison_p30: the partitions', place: checklist}
     - {what: 'no dropped cluster, no random repair, no update that is not a mean, and no raw cluster id compared
         across runs', place: checklist}
-    reviewed: 0ee18c9515f643bb
+    reviewed: 694bba055f6a5783
     review_digest: fce8b7c8889c1614
