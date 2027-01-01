@@ -207,7 +207,7 @@ MISTAKES = {
          "(sides * (readings - limits) > 0).astype(float)\n    return (fires.sum(axis=1) - need > 0)"),
         ("every sensor guards against high readings", "sides * (readings - limits)", "(readings - limits)"),
         ("the two kinds are exchanged", "(readings - limits)", "(limits - readings)"),
-        ("the sensors are summed down the minutes' columns of the turned table", "fires.sum(axis=1)", "fires[:, ::-1].cumsum(axis=1)[:, 0]"),
+        ("only the last sensor is counted", "fires.sum(axis=1)", "fires[:, -1]"),
         ("the silent sensors are counted", "(fires.sum(axis=1)", "((1 - fires).sum(axis=1)"),
         ("the margins are added before the threshold", "(fires.sum(axis=1)", "((sides * (readings - limits)).sum(axis=1)"),
         ("all sensors must fire", "- need >= 0)", "- len(limits) >= 0)"),
