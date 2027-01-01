@@ -124,4 +124,8 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 - `[WONTFIX]` A program that deletes `X` or `y` is still refused: the statement says that the function reads them from the notebook.
 - `[FIXED]` [opus should] C4 p21 did not say what `val_acc` is. C12 p12's labels were named before this round (8ae5805).
 
+### Phase B, round 2 (33f2cf6): CONSENSUS
+- **[codex] gpt-6.1-terra: APPROVE,** by reading. **[opus] Opus 5.6: APPROVE WITH NITS,** with its own programs. `[WONTFIX]` [opus nit] F3 p17 still refuses a right program that changes the values of `X` or `y` and adapts its function; Opus advises no change.
+- Opus also ran the scratch program of every item that the errata entries name: each was refused before.
+
 ## Post-Execution Report
