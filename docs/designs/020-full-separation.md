@@ -1,6 +1,6 @@
 # Design 020 — Full separation behind one website
 
-**Status:** v11, one website. Design review CLOSED (2026-12-31); waiting for the owner's answers to section 8.
+**Status:** v11, one website. Design review CLOSED (2026-12-31); **approved by the owner the same day**, with the proposals of section 8. The first deploy from py4base and the hosting credential still wait for the owner.
 **Direction, 2026-12-31:** books and code are fully separated and only base code is shared; students keep **one website**, learn.futurespark.cc. Versions 1 to 6 had a second website for the AI books; their review record stands below.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016.
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`.
