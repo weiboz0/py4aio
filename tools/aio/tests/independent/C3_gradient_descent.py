@@ -509,4 +509,70 @@ floor_all, at100_all = curves[-200:].mean(axis=0), curves[99]
 floors, floor_sched = floor_all[:3], floor_all[3]
 at100, sched_at100 = at100_all[:3], at100_all[3]
 ''')],
+    # The unit's in-class Try-its (plan aio-011), solved from the page's text alone.
+    "c3-try-loss-surfaces": [("opus", '''\
+# with b fixed the loss is a parabola in w: equal heights lie mirrored about its lowest point
+lowest = (valley_x * (valley_y - here_b)).sum() / (valley_x**2).sum()
+twin_w = 2 * lowest - here_w
+print(twin_w)
+'''), ("opus, the other root of the quadratic", '''\
+# L(w) = A w^2 + B w + C, and the two places with one height add up to -B / A
+A = np.mean(valley_x * valley_x)
+B = 2 * np.mean(valley_x * (here_b - valley_y))
+twin_w = -B / A - here_w
+
+
+def height(w):
+    return np.mean((w * valley_x + here_b - valley_y) ** 2)
+
+
+print(twin_w, height(twin_w), height(here_w))
+''')],
+    "c3-try-gradient-descent": [("opus", '''\
+def product_step(u, v, goal, rate):
+    miss = u * v - goal
+    grad = np.array([2 * miss * v, 2 * miss * u])
+    return np.array([u, v]) - rate * grad
+
+
+print(product_step(u_now, v_now, goal_now, rate_now))
+'''), ("opus, one number after the other", '''\
+def product_step(u, v, goal, rate):
+    push = 2 * rate * (goal - u * v)
+    new_u = u + push * v
+    new_v = v + push * u
+    return np.array([new_u, new_v])
+''')],
+    "c3-try-learning-rate": [("opus", '''\
+# each step multiplies the error by one factor, so it multiplies the jumps by it too
+factor = (seen_w[2] - seen_w[1]) / (seen_w[1] - seen_w[0])
+bowl_bottom = (seen_w[1] - factor * seen_w[0]) / (1 - factor)
+a = (1 - factor) / (2 * used_rate)
+perfect_rate = 1 / (2 * a)
+print(factor, bowl_bottom, perfect_rate)
+'''), ("opus, from the slopes at the first two points", '''\
+# a step is -rate * slope, and the slope 2a(w - m) is a straight line in w
+slopes = (seen_w[:2] - seen_w[1:]) / used_rate
+twice_a = (slopes[1] - slopes[0]) / (seen_w[1] - seen_w[0])
+bowl_bottom = seen_w[0] - slopes[0] / twice_a
+perfect_rate = 1 / twice_a
+''')],
+    "c3-try-stochastic-gd": [("opus", '''\
+def full_loss(w):
+    return ((w * spring_x - spring_y) ** 2).mean()
+
+
+after = []
+for x, y in zip(spring_x, spring_y):
+    w = spring_w - spring_rate * 2 * (spring_w * x - y) * x
+    after.append(full_loss(w))
+loss_after = np.array(after)
+p_worse = (loss_after > full_loss(spring_w)).mean()
+print(full_loss(spring_w), loss_after, p_worse)
+'''), ("opus, all cases at once", '''\
+next_w = spring_w - 2 * spring_rate * spring_x * (spring_w * spring_x - spring_y)
+loss_after = np.mean((next_w[:, None] * spring_x[None, :] - spring_y[None, :]) ** 2, axis=1)
+loss_now = np.mean((spring_w * spring_x - spring_y) ** 2)
+p_worse = np.sum(loss_after > loss_now) / len(spring_x)
+''')],
 }
