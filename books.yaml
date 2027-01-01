@@ -76,6 +76,8 @@ books:
   publication: true
   site: true
   test_cases: true
+  teaching_markers: true
+  try_its_complete: true
 - id: aio-dl
   number: 4
   root: aio-dl
@@ -89,3 +91,5 @@ books:
   publication: true
   site: true
   test_cases: true
+  teaching_markers: true
+  try_its_complete: true
