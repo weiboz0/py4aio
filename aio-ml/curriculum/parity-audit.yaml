@@ -10208,7 +10208,7 @@ units:
     inputs: {SEED: given, ks: given, df: given, FEATURES: given, X: given, y: given}
     names: [X_work, X_sim, y_work, y_sim, k, val_f1s, best_k, rehearsal_f1, optimism_gap]
     form: program
-    note: Use seeds that give a positive optimism_gap, which the first written sentence explains.
+    note: Every seed gives an optimism_gap that is well away from zero.
     vary: [SEED]
     sets: 3
     answers:
@@ -10232,7 +10232,7 @@ units:
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: 250a9bdc9c4a4ff7
-    review_digest: 0c489fabb006d949
+    review_digest: 3095f6bcc14e029a
   - id: C11-p10
     fingerprint: 05c2cea584e06a53
     kind: code
@@ -10820,8 +10820,13 @@ units:
     answers:
     - {what: competition_ranks, place: part, observe: competition_ranks(scores), under: substituted, enumerable: true,
       strict: integer}
-    - {what: 'ranks, an integer array', place: checklist, presence: {name: ranks, kind: array}}
-    - {what: 'tie_ok, a `bool`', place: checklist, presence: {name: tie_ok, kind: bool}}
+    - {what: 'ranks: your competition_ranks applied to `values`', place: part, observe: 'np.shape(ranks) == np.shape(values)
+        and np.array_equal(ranks, competition_ranks(values))', under: printed, predicate: true, property: The statement
+        asks for this call on the given array. The part uses the function of the student; another part tests the
+        function.}
+    - {what: ranks is a NumPy array of integers, place: checklist, presence: {name: ranks, kind: array}}
+    - {what: 'tie_ok: Check looks only at whether it is `True` or `False`, not at which of the two is right', place: checklist,
+      presence: {name: tie_ok, kind: bool}}
     - {what: 'the bans that Check cannot see: broadcasting comparisons and an axis sum are used, and no helper that
         hides a banned operation, such as a ranking method of a library', place: checklist}
     forbid:
@@ -10829,7 +10834,7 @@ units:
         scipy.stats.rankdata, map, filter, np.vectorize, 'method:sort', 'method:argsort', 'method:partition', 'method:argpartition',
         'method:apply'], scope: editor}
     reviewed: 0f4dd640468cc2e5
-    review_digest: 729a09a58b8506a8
+    review_digest: 70b043e25530ee4a
 - unit: C12-classical-models
   concepts:
   - concept: logistic-regression
