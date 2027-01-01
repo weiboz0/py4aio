@@ -76,6 +76,8 @@ STATEMENTS = [f"practice/p{number:02}.ipynb" for number in range(1, 25)]
 SOLUTIONS = [f"practice/p{number:02}_solution.ipynb" for number in range(1, 25)]
 NOTEBOOKS = ["lesson.ipynb", "review.ipynb", *LESSONS, *STATEMENTS, *SOLUTIONS]
 EXPECTED_FILES = {
+    "cases.yaml",  # plan aio-015
+    "lesson-solutions.ipynb",
     "manifest.yaml",
     "data/vision_fixture.py",
     "scripts/generate_vision_data.py",
@@ -151,14 +153,14 @@ def _fixture_module():
     return module
 
 
-def test_exact_59_file_inventory_is_regular_nonsymlink_and_cache_free() -> None:
+def test_exact_61_file_inventory_is_regular_nonsymlink_and_cache_free() -> None:
     actual = {
         path.relative_to(UNIT).as_posix()
         for path in UNIT.rglob("*")
         if path.is_file() or path.is_symlink()
     }
     assert actual == EXPECTED_FILES
-    assert len(actual) == 59
+    assert len(actual) == 61
     assert not any("__pycache__" in path.parts or path.suffix == ".pyc" for path in UNIT.rglob("*"))
     for relative in EXPECTED_FILES:
         path = UNIT / relative
