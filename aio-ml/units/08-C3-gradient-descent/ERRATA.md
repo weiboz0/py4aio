@@ -1,5 +1,15 @@
 # C3-gradient-descent Errata
 
+## Practice p18: which loss `at100` holds
+
+**Corrected:** 2026-12-31 (Plan aio-011)
+
+The statement asked for the loss "after step 100".
+It counts steps from 0 elsewhere, so this could mean the step $t = 99$ or the step $t = 100$.
+
+It now says "after the first 100 steps, that is, after the step $t = 99$".
+No answer changed: the solution had this meaning from the start.
+
 ## Practice p19: the check cell gave the answer away
 
 **Corrected:** 2026-12-30 (Plan aio-009)
