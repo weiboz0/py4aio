@@ -282,12 +282,14 @@ K_p13 = (1.0 + x_p13[:, None] * x_p13[None, :]) ** 2
 Phi_p13 = np.column_stack([np.ones(len(x_p13)), np.sqrt(2.0) * x_p13, x_p13 ** 2])
 feature_gap_p13 = float(np.abs(K_p13 - Phi_p13 @ Phi_p13.T).max())
 K_bad_p13 = K_p13 - 2.0
+a_p13 = np.array([0.0, 1.0, 0.0])
 bad_energy_p13 = float(a_p13 @ K_bad_p13 @ a_p13)
 '''), ("opus: loops, rows and a sum over pairs", '''\
 K_p13 = np.array([[1.0 + 2.0 * x * z + (x * z) ** 2 for z in x_p13] for x in x_p13])
 Phi_p13 = np.array([[1.0, np.sqrt(2.0) * t, t * t] for t in x_p13])
 feature_gap_p13 = float(np.max(np.abs(np.einsum("ik,jk->ij", Phi_p13, Phi_p13) - K_p13)))
 K_bad_p13 = K_p13 - np.full(K_p13.shape, 2.0)
+a_p13 = np.array([0.0, 1.0, 0.0])
 bad_energy_p13 = float((np.outer(a_p13, a_p13) * K_bad_p13).sum())
 ''')],
     "F7-p14": [("opus: results by hand", '''\
@@ -436,5 +438,127 @@ g_values_p20 = slopes * x_star_p20 - np.array([1.0, 2.0])
 active_p20 = np.abs(g_values_p20) <= ATOL
 stationarity_p20 = float(abs(2.0 * x_star_p20 - 6.0 + slopes @ lambda_star_p20))
 complementarity_p20 = np.abs(lambda_star_p20 * g_values_p20)
+''')],
+    "f7-try-positive-semidefinite-matrices": [("opus", '''\
+def ruled_out(matrices, probes):
+    nonzero = (probes != 0).any(axis=1)
+    not_psd, not_pd = [], []
+    for A in matrices:
+        energy = ((probes @ A) * probes).sum(axis=1)
+        not_psd.append(bool((energy < 0).any()))
+        not_pd.append(bool(((energy <= 0) & nonzero).any()))
+    return not_psd, not_pd
+
+print(ruled_out(some_matrices, some_probes))
+'''), ("opus: one vector at a time, zero vectors skipped", '''\
+def ruled_out(matrices, probes):
+    useful = [v for v in probes if v @ v > 0]
+    lowest = [min([v @ A @ v for v in useful], default=1.0) for A in matrices]
+    return [bool(e < 0) for e in lowest], [bool(e <= 0) for e in lowest]
+
+print(ruled_out(some_matrices, some_probes))
+''')],
+    "f7-try-kernel-validity": [("opus", '''\
+def tested_number(k, xs, coefs):
+    total = 0.0
+    for a_i, x_i in zip(coefs, xs):
+        for a_j, x_j in zip(coefs, xs):
+            total += a_i * a_j * k(x_i, x_j)
+    return total
+
+points = [0, 1]
+coefs_gap = [1, -1]
+coefs_minus = [1, 1]
+print(tested_number(gap, points, coefs_gap), tested_number(minus_gap, points, coefs_minus))
+'''), ("opus: the matrix first, and three inputs", '''\
+def tested_number(k, xs, coefs):
+    K = np.array([[k(x, z) for z in xs] for x in xs])
+    a = np.array(coefs)
+    return float(a @ K @ a)
+
+points = [-4, 2, 7]
+coefs_gap = [1, -2, 1]
+coefs_minus = [3, 0, 2]
+print(tested_number(gap, points, coefs_gap), tested_number(minus_gap, points, coefs_minus))
+''')],
+    "f7-try-convex-sets": [("opus", '''\
+def in_ring(p, center, inner, outer):
+    square = ((p - center) ** 2).sum()
+    return bool(inner ** 2 <= square <= outer ** 2)
+
+pair_a = np.array([0.5, 1.0])
+pair_b = np.array([6.0, 1.0])
+share = 0.25
+safe_a = np.array([5.0, 1.0])
+safe_b = np.array([5.0, 2.5])
+print(in_ring((pair_a + pair_b) / 2, ring_center, ring_inner, ring_outer))
+print(in_ring((1 - share) * pair_a + share * pair_b, ring_center, ring_inner, ring_outer))
+'''), ("opus: a slanted pair, found by a search for the share", '''\
+def in_ring(p, center, inner, outer):
+    distance = np.linalg.norm(np.array(p) - np.array(center))
+    return bool(distance >= inner and distance <= outer)
+
+pair_a = ring_center + np.array([-2.4, -3.2])
+pair_b = ring_center + np.array([0.9, 1.3])
+shares = np.linspace(0.0, 1.0, 101)
+apart = [np.linalg.norm((1 - s) * pair_a + s * pair_b - ring_center) for s in shares]
+share = float(shares[np.argmin(apart)])
+safe_a = ring_center + np.array([-2.0, 2.0])
+safe_b = ring_center + np.array([1.0, 3.0])
+''')],
+    "f7-try-convex-functions": [("opus", '''\
+def refutes(f, left, mid, right):
+    theta = (mid - left) / (right - left)
+    return bool((1 - theta) * f(left) + theta * f(right) < f(mid))
+
+sine_bad = (0.5, 1.5, 2.5)
+sine_quiet = (3.5, 6.0)
+print(refutes(np.sin, *sine_bad))
+'''), ("opus: the slopes of the two halves", '''\
+def refutes(f, left, mid, right):
+    first = (f(mid) - f(left)) / (mid - left)
+    second = (f(right) - f(mid)) / (right - mid)
+    return bool(first > second)
+
+sine_bad = (0.0, 1.0, 6.5)
+sine_quiet = (np.pi, 2 * np.pi)
+print(refutes(np.sin, *sine_bad))
+''')],
+    "f7-try-first-order-optimality": [("opus", '''\
+def judge(grad_now, now, corners):
+    no_better = (corners - now) @ grad_now >= 0
+    return no_better, bool(no_better.all())
+
+print(judge(plan_grad, plan_now, plan_corners))
+'''), ("opus: the lowest corner of the supporting plane", '''\
+def judge(grad_now, now, corners):
+    level = sum(g * x for g, x in zip(grad_now, now))
+    heights = np.array([sum(g * x for g, x in zip(grad_now, corner)) for corner in corners])
+    return np.array([bool(h >= level) for h in heights]), bool(heights.min() >= level)
+
+print(judge(plan_grad, plan_now, plan_corners))
+''')],
+    "f7-try-lagrangians": [("opus", '''\
+g_hours = plan_hours - hours_max
+g_loaves = loaves_min - plan_loaves
+lagrange = plan_cost + lam_hours * g_hours + lam_loaves * g_loaves
+never_above = (g_hours <= 0) & (g_loaves <= 0)
+print(lagrange, never_above)
+'''), ("opus: a matrix of constraint values", '''\
+g = np.column_stack([plan_hours - hours_max, loaves_min - plan_loaves])
+lagrange = plan_cost + g @ np.array([lam_hours, lam_loaves])
+never_above = g.max(axis=1) <= 0
+print(lagrange, never_above)
+''')],
+    "f7-try-optimization-duality": [("opus", '''\
+dual_values = (list_cost[None, :] + tried[:, None] * list_g[None, :]).min(axis=1)
+best_bound = dual_values[tried >= 0].max()
+best_cost = list_cost[list_g <= 0].min()
+print(dual_values, best_bound, best_cost)
+'''), ("opus: plan by plan", '''\
+dual_values = np.array([min(c + lam * g for c, g in zip(list_cost, list_g)) for lam in tried])
+best_bound = max(q for q, lam in zip(dual_values, tried) if lam >= 0)
+best_cost = min(c for c, g in zip(list_cost, list_g) if g <= 0)
+print(dual_values, best_bound, best_cost)
 ''')],
 }

@@ -376,4 +376,93 @@ directions_p21 = rng_p21.normal(size=(6, 5, 4))
 logits_p21 += np.array([10000.0, -10000.0, 5000.0, -5000.0])
 result_p21 = fused_ce_audit(logits_p21, labels_p21, directions_p21)
 ''')],
+    "c8-try-softmax": [("opus", '''\
+def logits_for(wanted):
+    logs = np.log(wanted)
+    return logs - logs.min(axis=1, keepdims=True)
+
+print(logits_for(menu_wanted))
+'''), ("opus: one shift for all, far from both ends", '''\
+def logits_for(wanted):
+    return 50.0 + np.log(wanted)
+
+print(logits_for(menu_wanted))
+''')],
+    "c8-try-cross-entropy-loss": [("opus", '''\
+rows = np.arange(len(true_class))
+calm_each = -np.log(calm_probs[rows, true_class])
+bold_each = -np.log(bold_probs[rows, true_class])
+calm_loss = calm_each.mean()
+bold_loss = bold_each.mean()
+apart_at = int(np.abs(calm_each - bold_each).argmax())
+kept = rows != apart_at
+flips = bool((calm_loss < bold_loss) != (calm_each[kept].mean() < bold_each[kept].mean()))
+print(calm_loss, bold_loss, apart_at, flips)
+'''), ("opus: one-hot rows, and sums of differences", '''\
+hot = np.eye(calm_probs.shape[1])[true_class]
+calm_each = -(hot * np.log(calm_probs)).sum(axis=1)
+bold_each = -(hot * np.log(bold_probs)).sum(axis=1)
+calm_loss = calm_each.sum() / len(hot)
+bold_loss = bold_each.sum() / len(hot)
+lead = bold_each - calm_each
+apart_at = max(range(len(lead)), key=lambda i: abs(lead[i]))
+flips = bool(lead.sum() * (lead.sum() - lead[apart_at]) < 0)
+print(calm_loss, bold_loss, apart_at, flips)
+''')],
+    "c8-try-manual-backpropagation": [("opus", '''\
+colony_score = colony_w @ colony_x + colony_b
+colony_size = np.exp(colony_score)
+colony_loss = (colony_size - colony_seen) ** 2
+d_size = 2 * (colony_size - colony_seen)
+d_score = d_size * colony_size
+slope_w = d_score * colony_x
+slope_b = d_score
+slope_seen = -d_size
+print(colony_score, colony_size, colony_loss, slope_w, slope_b, slope_seen)
+'''), ("opus: weight by weight, the square multiplied out", '''\
+colony_score = sum(w * x for w, x in zip(colony_w, colony_x)) + colony_b
+colony_size = np.e ** colony_score
+colony_loss = colony_size ** 2 - 2 * colony_size * colony_seen + colony_seen ** 2
+slope_b = 2 * np.exp(2 * colony_score) - 2 * colony_seen * colony_size
+slope_w = np.array([slope_b * x for x in colony_x])
+slope_seen = 2 * colony_seen - 2 * colony_size
+print(colony_score, colony_size, colony_loss, slope_w, slope_b, slope_seen)
+''')],
+    "c8-try-trained-mlp": [("opus", '''\
+def one_pass(x, y, start, batches, rate):
+    net = {name: value.copy() for name, value in start.items()}
+    log = []
+    for rows in batches:
+        log.append(mse_of(x[rows], y[rows], net))
+        slopes = slopes_of(x[rows], y[rows], net)
+        for name in net:
+            net[name] -= rate * slopes[name]
+    return net, log
+
+print(one_pass(hill_x, hill_y, hill_start, hill_batches, 0.1))
+'''), ("opus: a new dictionary at each step, nothing changed in place", '''\
+def one_pass(x, y, start, batches, rate):
+    net = dict(start)
+    log = []
+    for rows in batches:
+        slopes = slopes_of(x[rows], y[rows], net)
+        log = log + [mse_of(x[rows], y[rows], net)]
+        net = {name: net[name] - rate * slopes[name] for name in net}
+    return net, log
+
+print(one_pass(hill_x, hill_y, hill_start, hill_batches, 0.1))
+''')],
+    "c8-try-batch-normalization": [("opus", '''\
+new_hat = np.sign(gain) * old_hat
+can_move = np.zeros(old_hat.shape, dtype=bool)
+can_move[:, moved_col] = True
+print(new_hat)
+print(can_move)
+'''), ("opus: the normalized batch stands in for the lost one", '''\
+changed = gain * old_hat + offset
+new_hat = (changed - changed.mean(axis=0)) / np.sqrt(((changed - changed.mean(axis=0)) ** 2).mean(axis=0))
+can_move = np.array([[col == moved_col for col in range(old_hat.shape[1])] for _ in old_hat])
+print(new_hat)
+print(can_move)
+''')],
 }
