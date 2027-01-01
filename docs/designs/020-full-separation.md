@@ -1,6 +1,6 @@
 # Design 020 — Full separation behind one website
 
-**Status:** v10, one website; design review round 6.
+**Status:** v11, one website; design review round 7.
 **Direction, 2026-12-31:** books and code are fully separated and only base code is shared; students keep **one website**, learn.futurespark.cc. Versions 1 to 6 had a second website for the AI books; their review record stands below.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016.
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`.
@@ -74,7 +74,7 @@ The rules, the list of entitled repositories and the scripts are read from py4ba
 
 - The bundle schema has its own version. Today both sides accept exactly one version; step 1 makes the site read every bundle of its major version. A later minor version only adds optional fields; a missing one means the older behavior, written down for each field.
 - Base CI keeps a bundle of each supported minor version, builds them together, and grades known right and wrong answers on them: old checks must give old results.
-- A new major version: the site goes on reading the old one until every book has **two** releases in the new one that were live, or a fallback in the new one that passed a release run. So each book can always go back alone to something that the site still reads.
+- A new major version: the site goes on reading the old one until every book has **two** releases in the new one that were live. So each book can always go back alone to something that the site still reads.
 - Runner messages 2 to 5 stay: saved books speak them.
 
 ## 5. Tests
@@ -192,3 +192,6 @@ Must fix: code changes need both books' suites on that commit; a search index fo
 - **[codex] gpt-6.3-astra: REJECT.** Ten of twelve closed; two `[FIXED]` in v10: the transfer of a book between repositories without common history; keys and schema after a rollback.
 - **[opus] Opus 5.6: APPROVE WITH NITS.** All of round 4 closed; the transfer, old tests in a rollback and three small points `[FIXED]` in v10.
 - The py4kids session: no objection; its two notes on the credential are in v10.
+
+### Round 6 (a277da6, v10)
+- **[codex] gpt-6.3-astra: REJECT** for one clause, `[FIXED]` in v11: an old schema goes only after two live releases of every book in the new one. All else closed.
