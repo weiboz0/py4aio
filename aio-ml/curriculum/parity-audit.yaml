@@ -7516,7 +7516,7 @@ units:
     derived: ['_option_num_p04, _option_den_p04']
     names: [answer_p04, p_p04, q_p04]
   - id: F7-p05
-    fingerprint: 3f8623d27be189e9
+    fingerprint: 29f5905442e76503
     kind: code
     packages: [numpy]
     slots:
@@ -7566,7 +7566,7 @@ units:
       raises: ValueError}
     - {what: ValueError for complex or text entries, place: part, observe: psd_report(A_not_real), under: substituted,
       raises: ValueError}
-    reviewed: 3f8623d27be189e9
+    reviewed: 29f5905442e76503
     review_digest: 78e88726bd7fff33
   - id: F7-p06
     fingerprint: d923aacde8187cc4
@@ -8284,7 +8284,7 @@ units:
     derived: [result_p08]
     functions: [autograd_and_optimizer_step]
   - id: C8-p09
-    fingerprint: 3353a1661600c790
+    fingerprint: 8b8194a9b915767d
     kind: code
     packages: [numpy]
     slots:
@@ -8330,7 +8330,7 @@ units:
     - {banned: [torch.nn.BatchNorm1d, torch.nn.functional.batch_norm, torch.batch_norm], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [batchnorm_forward_audit]}}
     note: Every batch has at least two rows.
-    reviewed: 3353a1661600c790
+    reviewed: 8b8194a9b915767d
     review_digest: 9c8db1532eebc32d
   - id: C8-p10
     fingerprint: 180c1ff2b2bff7ca
@@ -8356,7 +8356,7 @@ units:
     kind: proof
     packages: [numpy]
   - id: C8-p14
-    fingerprint: 087521d397f731d6
+    fingerprint: 0ed3fa28ade7eab5
     kind: code
     packages: [numpy]
     slots:
@@ -8379,7 +8379,7 @@ units:
     - {banned: [scipy, torch, np.clip], scope: editor}
     note: The sets mix ordinary logits with logits of magnitude 10,000. Validation is a checklist line because the
       text names no exception class.
-    reviewed: 087521d397f731d6
+    reviewed: 0ed3fa28ade7eab5
     review_digest: a5442455329bb8ab
   - id: C8-p15
     fingerprint: 1aebc7b0621bdc9a
@@ -8691,7 +8691,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, fro2, s, W4, U, Vt, err_direct, err_tail, id_gap, rel_err2]
   - id: C9-p08
-    fingerprint: a711698e3388e462
+    fingerprint: 50514e772b70ddf8
     kind: code
     packages: [numpy]
     slots:
@@ -8723,7 +8723,7 @@ units:
         over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: a711698e3388e462
+    reviewed: 50514e772b70ddf8
     review_digest: c66d47033817721e
   - id: C9-p09
     fingerprint: e65132a64c5b24ff
@@ -8814,7 +8814,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, Vt, S, W4, S4, lhs, rhs, froS2]
   - id: C9-p13
-    fingerprint: a6a1687b5c102e0e
+    fingerprint: 36499e79bdf53ab8
     kind: code
     packages: [numpy]
     slots:
@@ -8868,7 +8868,7 @@ units:
         and labels used only for the audit', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: a6a1687b5c102e0e
+    reviewed: 36499e79bdf53ab8
     review_digest: a1e321b2a6ccea42
   - id: C9-p14
     fingerprint: c396bfb6d88ef621
@@ -8935,7 +8935,7 @@ units:
     reviewed: 1d1b7f33d8e56a92
     review_digest: da585143ddf4bb51
   - id: C9-p17
-    fingerprint: 050f1398a31eb7a4
+    fingerprint: abb8cac870dfad83
     kind: code
     packages: [numpy]
     slots:
@@ -8985,10 +8985,10 @@ units:
         nine doublings and the two calls of the construction', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, networkx, np.einsum, np.tensordot], scope: editor}
-    reviewed: 050f1398a31eb7a4
+    reviewed: abb8cac870dfad83
     review_digest: d91b51fd0116c758
   - id: C9-p18
-    fingerprint: 595986c9e1299826
+    fingerprint: e392ed15a63ba59a
     kind: code
     packages: [numpy]
     slots:
@@ -9034,7 +9034,7 @@ units:
         elements but the one over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 595986c9e1299826
+    reviewed: e392ed15a63ba59a
     review_digest: b6060ac3b752bebb
   - id: C9-p19
     fingerprint: cdab50e7ba60c08c
@@ -9084,7 +9084,7 @@ units:
     inputs: {ATOL: given, RTOL: given, Xc_p21: given}
     names: [covariance_p21, svd_variances_p21, eigh_variances_p21, svd_projector_p21, eigh_projector_p21]
   - id: C9-p22
-    fingerprint: 18651c4d3e17bc7d
+    fingerprint: ddba1298320835e0
     kind: code
     packages: [numpy]
     slots:
@@ -9153,10 +9153,10 @@ units:
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: {functions: [NumpyPCA]}}
-    reviewed: 18651c4d3e17bc7d
+    reviewed: ddba1298320835e0
     review_digest: b278eca03e63eec3
   - id: C9-p23
-    fingerprint: f6adea73e8554d8c
+    fingerprint: 2d36a904bd8cd775
     kind: code
     packages: [numpy]
     slots:
@@ -9242,10 +9242,10 @@ units:
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA]}}
-    reviewed: f6adea73e8554d8c
+    reviewed: 2d36a904bd8cd775
     review_digest: cca4f4ef332d6e5c
   - id: C9-p24
-    fingerprint: 9d0059bad05e6cfc
+    fingerprint: 690dc5c7a95635a3
     kind: code
     packages: [numpy]
     slots:
@@ -9337,7 +9337,7 @@ units:
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA, subspace_projector]}}
-    reviewed: 9d0059bad05e6cfc
+    reviewed: 690dc5c7a95635a3
     review_digest: 2e9c6efa4b5e3cc3
 - unit: C10-cnn-transfer
   concepts:
