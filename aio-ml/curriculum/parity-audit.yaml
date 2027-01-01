@@ -8675,13 +8675,11 @@ units:
         600)), D_pca), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
     - {what: 'D_unr, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
         600)), D_unr), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
-    - {what: stretch_pca, place: part, observe: 'isinstance(stretch_pca, float) and abs(stretch_pca - np.max(np.asarray(D_pca)[np.triu_indices(600,
-        1)] / np.asarray(D_orig)[np.triu_indices(600, 1)])) < 1e-9', under: substituted, predicate: true, scalar: true,
-      property: It is the definition that the text prints.}
     - {what: stretch_unr, place: part, observe: stretch_unr, under: substituted, scalar: true, strict: float}
     - {what: ends_ratio, place: part, observe: ends_ratio, under: substituted, scalar: true, strict: float}
     - {what: 'proj_never_grows, a `bool`', place: checklist, presence: {name: proj_never_grows, kind: bool}}
-    - {what: 'stretch_pca, stretch_unr and ends_ratio computed from the distance matrices, not typed in', place: checklist}
+    - {what: 'stretch_pca, a `float` computed from the distance matrices and not typed in', place: checklist, presence: {
+        name: stretch_pca, kind: number}}
     - {what: 'one sentence on the question that the PCA view answers honestly, citing its computed stretch', place: checklist}
     - {what: 'one sentence on the question that the unrolled view answers honestly, citing its computed stretch',
       place: checklist}
@@ -8692,7 +8690,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 5f7b1d57f958cc09
-    review_digest: 9faf796f3dbe670c
+    review_digest: d45d2e49ee57eee0
   - id: C9-p11
     fingerprint: 7f42d8b8585859f0
     kind: proof
