@@ -1,0 +1,45 @@
+cases_version: 1
+unit: C10-cnn-transfer
+complete: true
+items:
+  C10-p06:
+    sets:
+    - signal: np.array([0.5, 2.0, -1.0, 3.5])
+      weights: np.array([1.0, -0.5])
+    - signal: np.array([1, 4, 2, 2, 7])
+      weights: np.array([2, 0, -1])
+    - signal: np.array([2.5])
+      weights: np.array([3.0])
+    - signal: np.random.default_rng(1).normal(size=12)
+      weights: np.random.default_rng(2).normal(size=5)
+    - signal: np.linspace(0, 3, 9) ** 2
+      weights: np.array([1.0, -2.0, 1.0, 0.25])
+    - signal: np.array([0.3, 0.9, -0.2])
+      weights: np.array([1.5, 0.5, 2.0])
+    - signal: np.random.default_rng(3).normal(size=40)
+      weights: np.array([0.2, 0.3, 0.5])
+    - signal: np.random.default_rng(4).normal(size=8)
+      weights: np.array([-1.2])
+    - signal: np.array([90, 101, 0, 55, 120, 73], dtype=np.int8)
+      weights: np.array([3, -2, 5], dtype=np.int8)
+    - signal: np.random.default_rng(5).normal(size=20)
+      weights: np.random.default_rng(6).normal(size=11)
+  C10-p18:
+    sets:
+    - SEED: '3'
+    - SEED: '5'
+    require:
+    - abs(af_A - af_B) > 0.05
+    - abs(rough_A - rough_B) > 0.5
+  C10-p22:
+    sets:
+    - m_early: np.array([[2., 1., 0.], [0., 5., 1.]])
+      m_late: np.array([[0., 0., 1.]])
+    - m_early: np.array([[1., 2.], [3., 0.], [1., 1.], [4., 0.]])
+      m_late: np.array([[0., 2., 0., 1., 0.]])
+    - m_early: np.array([[1., 0., 2., 3., 4.]])
+      m_late: np.array([[0., 0., 0.], [0., 7., 0.]])
+    - m_early: np.array([[2., 3.], [1., 0.]])
+      m_late: np.array([[1., 0., 0.], [0., 0., 0.], [0., 0., 2.]])
+    - m_early: np.array([[3., 1., 1., 0., 2., 2., 5.]])
+      m_late: np.array([[0., 1.], [0., 0.], [3., 0.], [0., 4.]])
