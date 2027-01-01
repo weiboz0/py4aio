@@ -1,0 +1,183 @@
+cases_version: 1
+unit: C2-linear-models
+complete: true
+items:
+  C2-p05:
+    sets:
+    - {X: 'np.random.default_rng(51).normal(0.3, 1.2, (30, 3))', w: 'np.array([0.7, -1.3, 2.2])', b: '1.6'}
+    - {X: 'np.random.default_rng(52).uniform(-3, 4, (30, 3))', w: 'np.array([-0.4, 0.9, 1.1])', b: '-2.25'}
+    - {X: 'np.random.default_rng(53).normal(-1, 2, (30, 3))', w: 'np.array([3.1, 0.2, -0.6])', b: '0.75'}
+    - {X: 'np.random.default_rng(54).uniform(-1, 5, (30, 3))', w: 'np.array([0.15, -2.4, 1.7])', b: '-3.4'}
+  C2-p06:
+    sets:
+    - rng: 'np.random.default_rng(61)'
+    - rng: 'np.random.default_rng(62)'
+    - rng: 'np.random.default_rng(63)'
+    - rng: 'np.random.default_rng(64)'
+  C2-p07:
+    sets:
+    - {rng: 'np.random.default_rng(71)', w0: 'np.array([0.3, 1.4, -0.8])', b0: '-0.7', lam: '0.9'}
+    - {rng: 'np.random.default_rng(72)', w0: 'np.array([-1.2, 0.6, 2.1])', b0: '1.3', lam: '0.17'}
+  C2-p08:
+    sets:
+    - rng: 'np.random.default_rng(81)'
+    - rng: 'np.random.default_rng(82)'
+    - rng: 'np.random.default_rng(83)'
+  C2-p09:
+    sets:
+    - X: 'np.array([[2.0, 1.0], [0.5, 3.0], [4.0, -1.0], [1.0, 1.5]])'
+      y: 'np.array([1.0, 3.0, 4.5, 2.0])'
+      w: 'np.array([2.0, -0.5])'
+      b: '0.25'
+    - X: 'np.array([[-1.0, 2.0], [3.0, 0.5], [0.0, -2.0], [1.0, 1.0]])'
+      y: 'np.array([2.25, 5.0, -2.0, 1.0])'
+      w: 'np.array([0.5, 1.5])'
+      b: '-1.0'
+    - X: 'np.array([[1.0, 4.0], [2.0, -1.0], [-3.0, 0.5], [0.0, 2.0]])'
+      y: 'np.array([-1.5, 3.0, -2.0, 1.25])'
+      w: 'np.array([1.5, -0.5])'
+      b: '2.0'
+    require:
+    - 'np.sum(np.abs(np.abs(resid) - np.max(np.abs(resid))) < 0.2) == 1'
+  C2-p10:
+    sets:
+    - rng: 'np.random.default_rng(101)'
+    - rng: 'np.random.default_rng(102)'
+    - rng: 'np.random.default_rng(103)'
+    - rng: 'np.random.default_rng(104)'
+    - rng: 'np.random.default_rng(105)'
+  C2-p13:
+    sets:
+    - X_new: 'np.random.default_rng(131).normal(0.4, 1.1, (5, 2))'
+      y_new: 'np.random.default_rng(132).normal(1, 2, 5)'
+      w_new: 'np.array([0.3, -1.2])'
+      b_new: '0.4'
+    - X_new: 'np.random.default_rng(133).uniform(-3, 2, (7, 2))'
+      y_new: 'np.random.default_rng(134).normal(-1, 2, 7)'
+      w_new: 'np.array([1.7, 0.6])'
+      b_new: '-0.9'
+    - X_new: 'np.random.default_rng(135).normal(-0.5, 1.4, (4, 2))'
+      y_new: 'np.random.default_rng(136).normal(0, 3, 4)'
+      w_new: 'np.array([-0.8, 2.3])'
+      b_new: '1.6'
+    - X_new: 'np.random.default_rng(137).uniform(-1, 4, (9, 2))'
+      y_new: 'np.random.default_rng(138).normal(2, 1, 9)'
+      w_new: 'np.array([0.45, -0.35])'
+      b_new: '2.2'
+    - X_new: 'np.random.default_rng(139).normal(0, 2, (3, 2))'
+      y_new: 'np.random.default_rng(140).normal(0.5, 2, 3)'
+      w_new: 'np.array([2.6, 1.9])'
+      b_new: '-1.4'
+  C2-p14:
+    sets:
+    - rng: 'np.random.default_rng(141)'
+    - rng: 'np.random.default_rng(142)'
+    - rng: 'np.random.default_rng(143)'
+    - rng: 'np.random.default_rng(144)'
+    - rng: 'np.random.default_rng(145)'
+    require:
+    - 'min(abs(mse_test[0] - min(mse_test)), abs(mse_test[-1] - min(mse_test))) > 0.05'
+  C2-p16:
+    sets:
+    - rng: 'np.random.default_rng(161)'
+    - rng: 'np.random.default_rng(162)'
+    - rng: 'np.random.default_rng(163)'
+    - rng: 'np.random.default_rng(164)'
+    - rng: 'np.random.default_rng(165)'
+  C2-p17:
+    sets:
+    - a: 'np.array([2.2, -3.6, 0.9, 4.3, -0.4])'
+    - a: 'np.array([-1.9, 0.3, 3.4, -2.6, 1.05])'
+    - a: 'np.array([0.8, 1.6, -4.4, -2.3, -1.1])'
+  C2-p18:
+    sets:
+    - rng: 'np.random.default_rng(181)'
+    - rng: 'np.random.default_rng(182)'
+    - rng: 'np.random.default_rng(183)'
+  C2-p20:
+    sets:
+    - X_new: 'np.random.default_rng(201).normal(0.5, 1.5, (6, 3))'
+      y_new: 'np.random.default_rng(202).normal(1, 2, 6)'
+      X_malformed: 'np.ones((4, 2)) + np.eye(4, 2)'
+      y_malformed: 'np.ones((4, 1))'
+      X_nonfinite: 'np.array([[1.0, 4.0], [1.0, 2.0], [1.0, 5.0]])'
+      y_nonfinite: 'np.array([1.0, np.nan, 2.0])'
+      X_dependent: 'np.array([[1.0, 3.0], [2.0, 6.0], [4.0, 12.0]])'
+      y_dependent: 'np.array([0.0, 1.0, 2.0])'
+    - X_new: 'np.array([[2.0, 1.0, 0.0], [1.0, -3.0, 1.0], [0.0, 1.0, 4.0]])'
+      y_new: 'np.array([1.5, -2.0, 3.0])'
+      X_malformed: 'np.array([[1.0, 2.0, 5.0], [3.0, 1.0, 4.0]])'
+      y_malformed: 'np.array([1.0, 2.0])'
+      X_nonfinite: 'np.array([[1.0, 7.0], [np.inf, 2.0], [1.0, 5.0]])'
+      y_nonfinite: 'np.array([1.0, 3.0, 2.0])'
+      X_dependent: 'np.array([[0.0, 3.0], [0.0, 6.0], [0.0, 5.0]])'
+      y_dependent: 'np.array([2.0, 0.0, 1.0])'
+    - X_new: 'np.array([[1, 5], [1, -2], [1, 3], [1, 0], [1, 8]])'
+      y_new: 'np.array([4, 1, 2, -3, 6])'
+      X_malformed: 'np.array([[1.0, 2.0], [1.0, 5.0], [1.0, 3.0], [1.0, 7.0]])'
+      y_malformed: 'np.array([1.0, 4.0, 2.0])'
+      X_nonfinite: 'np.array([[1.0, 7.0], [1.0, 2.0], [np.nan, 5.0], [1.0, 3.0]])'
+      y_nonfinite: 'np.array([1.0, 3.0, 2.0, 5.0])'
+      X_dependent: 'np.array([[1.0, 3.0, 4.0], [1.0, 5.0, 6.0], [1.0, 2.0, 3.0], [1.0, 7.0, 8.0]])'
+      y_dependent: 'np.array([1.0, 0.0, 2.0, 3.0])'
+    unreachable:
+    - {at: '1:41', reason: A last guard for a library result that is not finite or has a wrong shape; no valid input gives one here.}
+    - {at: '3:43-64', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:81', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:83', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:118-119', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:122', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:127-129', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:136', reason: Only for a runtime that cannot show the source of a function.}
+    - {at: '3:179-180', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+    - {at: '3:303-304', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+    - {at: '3:311', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+    - {at: '3:339', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+  C2-p21:
+    sets:
+    - X: 'np.array([[1.0, 2.0, -1.0], [1.0, -1.0, 3.0], [1.0, 4.0, 2.0], [1.0, 0.25, 5.0]])'
+      y: 'np.array([3.0, -1.25, 4.0, 0.75])'
+    - X: 'np.array([[1.0, 5.0, 2.25], [1.0, 3.75, -2.0], [1.0, -1.0, 4.0], [1.0, 2.0, 7.0]])'
+      y: 'np.array([-2.0, 3.25, 5.5, 1.75])'
+  C2-p23:
+    sets:
+    - X_full: 'np.random.default_rng(231).normal(0.5, 1.5, (6, 3))'
+      y_full: 'np.random.default_rng(232).normal(1, 2, 6)'
+      X_dependent: 'np.array([[1.0, 3.0], [2.0, 6.0], [4.0, 12.0]])'
+      y_dependent: 'np.array([1.0, 2.25, -1.0])'
+      X_malformed: 'np.ones((4, 2)) + np.eye(4, 2)'
+      y_malformed: 'np.ones((4, 1))'
+      X_nonfinite: 'np.array([[1.0, 4.0], [1.0, 2.0], [1.0, 5.0]])'
+      y_nonfinite: 'np.array([1.0, np.nan, 2.0])'
+    - X_full: 'np.array([[1, 5], [1, -2], [1, 3], [1, 0], [1, 7]])'
+      y_full: 'np.array([4, 1, 2, -3, 6])'
+      X_dependent: 'np.array([[1.0, 2.0, 5.0], [3.0, 1.0, 4.0]])'
+      y_dependent: 'np.array([0.75, 4.0])'
+      X_malformed: 'np.zeros((3, 0))'
+      y_malformed: 'np.array([1.0, 4.0, 2.0])'
+      X_nonfinite: 'np.array([[1.0, 7.0], [1.0, 2.0], [1.0, 5.0]])'
+      y_nonfinite: 'np.array([np.inf, 3.0, 2.0])'
+    - X_full: 'np.random.default_rng(233).uniform(-2, 3, (4, 4))'
+      y_full: 'np.random.default_rng(234).normal(0, 2, 4)'
+      X_dependent: 'np.array([[1, 0, 1], [2, 0, 3], [0, 0, 4], [1, 0, 2]])'
+      y_dependent: 'np.array([2, 1, 3, 0])'
+      X_malformed: 'np.array([[1.0, 2.0], [1.0, 5.0], [1.0, 3.0], [1.0, 7.0]])'
+      y_malformed: 'np.array([1.0, 4.0, 2.0])'
+      X_nonfinite: 'np.array([[1.0, 7.0], [np.nan, 2.0], [1.0, 5.0], [1.0, 3.0]])'
+      y_nonfinite: 'np.array([1.0, 3.0, 2.0, 5.0])'
+    unreachable:
+    - {at: '1:31', reason: A last guard for a library result that is not finite or has a wrong shape; no valid input gives one here.}
+    - {at: '3:42-63', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:80', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:82', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:117-118', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:121', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:126-128', reason: The notebook's own contract check audits values that a program may refer to; the solution refers to none of this kind.}
+    - {at: '3:135', reason: Only for a runtime that cannot show the source of a function.}
+    - {at: '3:182-183', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+    - {at: '3:322-323', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+    - {at: '3:330', reason: The notebook's own contract check reaches this line only for a program that breaks the contract.}
+  C2-p24:
+    sets:
+    - t_grid: 'np.array([-2.0, 0.0, 1.5, 3.0, -0.5])'
+    - t_grid: 'np.array([0.75, -4.0, 2.5, 5.0, 1.0, 0.0, -1.25, 6.0])'
