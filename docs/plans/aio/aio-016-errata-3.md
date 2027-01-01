@@ -130,7 +130,7 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 
 ## Post-Execution Report
 
-**Done (2027-01-01):** all five phases, for F1 to F6, C2 to C4, C11, C12 and the capstone units that the plan names. 11 units have new entries in `ERRATA.md`.
+**Done (2027-01-01):** all five phases, for the eleven units F1 to F6, C2 to C4, C11 and C12. Each has new entries in `ERRATA.md`.
 
 - **Full gate:** `scripts/ci-local.sh --all-books` at `624d962`, **ALL GREEN** at the first run: 1,276 and 3,357 tests (160 skipped, as in the run before: they need the code runner, which is in py4kids), register 437/437, the three mutation verifiers 5/5, all editions of both books, guard. Later commits change only this report.
 - **Numbers in prose (E 2):** everything in the changed notebooks was compared with fresh runs by someone who had not written it. That found four older errors and nine unclear wordings, all repaired.
