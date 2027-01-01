@@ -56,7 +56,7 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 ## Phase E — verification (named)
 
 1. Worked solutions by an author who has not seen the statements' outlines; an independent solver for each item whose statement or data changed.
-2. **Numbers in prose:** every number in the text, checkpoints and checkpoint answers of a changed lesson, and every one in a changed statement or solution text, is compared with a fresh run by someone other than its author. The lessons of C2, C3 and F3 store no outputs, so no other gate sees them. A list goes into the report.
+2. **Numbers in prose:** every number in the text, checkpoints and checkpoint answers of a changed lesson, and every one in a changed statement or solution text, is compared with a fresh run by someone other than its author. The lessons of C2, C3 and F3 store no outputs, so no other gate sees them. A list goes into the report. Older wrong numbers and claims that this finds in the same notebooks are repaired here too.
 3. The checklist texts that students read follow their items: F4 p16, C3 p15 and p17, C11's nine.
 4. `cases-check --every-unit` for both books, the planted mistakes, the new fit test; every changed row reviewed and accepted.
 5. Changed items and blocks in the browser's Python, in a py4kids worktree.
