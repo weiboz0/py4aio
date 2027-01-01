@@ -11676,11 +11676,12 @@ units:
         as stated', place: checklist}
     - {what: 'no test data in preprocessing or selection, and no cluster id mapped to a label or called a prediction',
       place: checklist}
+    - {what: the scaler of every logistic and SVC candidate is fitted anew in each fold, place: checklist}
     - {what: agreements_to_primary is computed from the three co-clustering matrices, place: checklist}
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
     reviewed: 412355344b6a210d
-    review_digest: 1e6fc608c03b304c
+    review_digest: 43f4f6372b87f8c9
   - id: C12-p22
     fingerprint: 13614d27433a317d
     kind: prose

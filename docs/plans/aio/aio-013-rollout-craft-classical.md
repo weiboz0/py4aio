@@ -115,4 +115,19 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 
 ## Content Review
 
+**Gate CLOSED (2027-01-01).** Codex gpt-6.1-terra in seven slices, blind first, two packets on kinds and disclosure, then one packet for each unit; Opus 5.6 by unit, blind first. All blind answers of both agree with the solutions (31 scored items, 22 Try-its), but for one Try-it whose text was unclear.
+
+### Round 1 (8229318)
+- **[codex] gpt-6.1-terra: REJECT** in all slices, four of them in part because the slice was not finished. **[opus] Opus 5.6: APPROVE WITH NITS** for C11, **REJECT** for C12.
+- `[FIXED]` Wrong work accepted: a split search that skips a feature or a threshold, no gain test, the larger of two tied thresholds (C12 p10, p11); members counted once, `<` for `<=` (C12 p13, p30); a scaler fitted before the folds or put in front of the trees (C12 p21); a wrong `q2` (C12 p29); steps and row limits that are not whole (C12 p07, p11); typed sizes in two Try-its of C11; `ranks` tested only for its kind (C11 p24); row-by-row recursion and `np.frompyfunc` in a Try-it without loops.
+- `[FIXED]` Shipped texts that told more than the statement: a note with the sign of an answer (C11 p09); the meaning of a co-clustering entry (C12 p21, p30) and of the centers (C12 p20), which the statements now print.
+- `[FIXED]` Unclear texts: "without an error" in "Ready to hand in?", the anchors of C11 p07, the integer in C12 p11, two notes of C12.
+- `[WONTFIX]` C12 p21's `require`: it never leaves the build (aio-006). C12 p26 and p29 accept an error below the ninth decimal: values are rounded before they are compared, by design. C12 p12 does not refuse the labels 1 and 2, which its text does not clearly forbid.
+
+### Round 2 (660c935)
+- **[codex] gpt-6.1-terra: APPROVE** for C11 and for C12. **[opus] Opus 5.6: APPROVE** for C11, **APPROVE WITH NITS** for C12: one checklist line in p21, `[FIXED]`.
+- Known and accepted: C12 p21 does not see `C=100` typed for `C=1` in logistic regression (a checklist line covers it); a recursion that halves the table passes in the alarm Try-it, and its text says so.
+
+**Follow-ups for the errata batch** (older text): lessons that print functions which items ask for (C11 lessons 01 and 03, C12 sessions 1 to 6); when a cell is `split` in C11 p18; "an average of probabilities" in C12 p12; whether `candidates` is a list or a tuple in C12 p28.
+
 ## Post-Execution Report
