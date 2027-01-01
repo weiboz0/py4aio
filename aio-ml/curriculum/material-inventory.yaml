@@ -4,8 +4,8 @@ counts:
   concepts: 149
   unit_practices: 437
   lesson_sessions: 69
-  unit_nonpractice_notebooks: 114
-  unit_notebooks: 988
+  unit_nonpractice_notebooks: 120
+  unit_notebooks: 994
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 18635
@@ -277,6 +277,7 @@ input_paths:
 - units/05-F5-probability/practice/p25.ipynb
 - units/05-F5-probability/practice/p25_solution.ipynb
 - units/05-F5-probability/review.ipynb
+- units/06-C1-ml-fundamentals/lesson-solutions.ipynb
 - units/06-C1-ml-fundamentals/lesson.ipynb
 - units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb
 - units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb
@@ -331,6 +332,7 @@ input_paths:
 - units/06-C1-ml-fundamentals/practice/p24.ipynb
 - units/06-C1-ml-fundamentals/practice/p24_solution.ipynb
 - units/06-C1-ml-fundamentals/review.ipynb
+- units/07-C2-linear-models/lesson-solutions.ipynb
 - units/07-C2-linear-models/lesson.ipynb
 - units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb
 - units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb
@@ -385,6 +387,7 @@ input_paths:
 - units/07-C2-linear-models/practice/p24.ipynb
 - units/07-C2-linear-models/practice/p24_solution.ipynb
 - units/07-C2-linear-models/review.ipynb
+- units/08-C3-gradient-descent/lesson-solutions.ipynb
 - units/08-C3-gradient-descent/lesson.ipynb
 - units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb
 - units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb
@@ -481,6 +484,7 @@ input_paths:
 - units/09-C4-classical-ml-practice/practice/p23.ipynb
 - units/09-C4-classical-ml-practice/practice/p23_solution.ipynb
 - units/09-C4-classical-ml-practice/review.ipynb
+- units/10-C5-embeddings/lesson-solutions.ipynb
 - units/10-C5-embeddings/lesson.ipynb
 - units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb
 - units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb
@@ -529,6 +533,7 @@ input_paths:
 - units/10-C5-embeddings/practice/p21.ipynb
 - units/10-C5-embeddings/practice/p21_solution.ipynb
 - units/10-C5-embeddings/review.ipynb
+- units/11-C6-neural-networks/lesson-solutions.ipynb
 - units/11-C6-neural-networks/lesson.ipynb
 - units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb
 - units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb
@@ -579,6 +584,7 @@ input_paths:
 - units/11-C6-neural-networks/practice/p22.ipynb
 - units/11-C6-neural-networks/practice/p22_solution.ipynb
 - units/11-C6-neural-networks/review.ipynb
+- units/12-F6-svd-spectral/lesson-solutions.ipynb
 - units/12-F6-svd-spectral/lesson.ipynb
 - units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb
 - units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb
@@ -1034,7 +1040,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 5a90e25f643c6b889356149f6567e2dc478380d287593e658fe9434bc04be41c
+  semantic_sha256: 9d9e0051084be338e6e74254613fe6fd2565f1842e8ada4c3853340c2fba85a9
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -19142,6 +19148,172 @@ notebooks:
   - np.array
   - np.exp
   - np.isclose
+- path: units/06-C1-ml-fundamentals/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: da4c1a2acce12b94995e4f89f7a252e965d846b50de3ab1c9d8d92ab21304676
+  anchors:
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: The plant doctor goes to work :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: The plant doctor goes to work'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: The plant doctor goes to work :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: The plant doctor goes to work'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: The typing errors tell on them :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: The typing errors tell on them'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: The typing errors tell on them :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: The typing errors tell on them'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: One day, five training sets :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: One day, five training sets'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: One day, five training sets :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: One day, five training sets'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: What the report does not say :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: What the report does not say'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: What the report does not say :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: What the report does not say'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: How much recall do we need? :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: How much recall do we need?'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: How much recall do we need? :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: How much recall do we need?'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: The smudged line :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: The smudged line'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: The smudged line :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: The smudged line'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: A salesman improves the detector :: cell 1'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: A salesman improves the detector'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lesson-solutions.ipynb :: C1-ml-fundamentals — Lesson solutions > Try it: Four goals
+      at a ski school > Try it: Did the two programs agree? > Try it: A salesman improves the detector :: cell 2'
+    heading_path:
+    - C1-ml-fundamentals — Lesson solutions
+    - 'Try it: Four goals at a ski school'
+    - 'Try it: Did the two programs agree?'
+    - 'Try it: A salesman improves the detector'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C1-ml-fundamentals
+  declared_concept_ids:
+  - accuracy-precision-recall
+  - bias-variance-intuition
+  - class-imbalance
+  - clustering-concept
+  - f1-macro
+  - f1-score
+  - overfitting
+  - supervised-vs-unsupervised
+  - train-test-split
+  declared_problem_ids: []
+  api_tokens:
+  - clear_f1.sum
+  - columns.index
+  - error_repeated.mean
+  - np.abs
+  - np.array
+  - same_plant.sum
 - path: units/06-C1-ml-fundamentals/lesson.ipynb
   kind: notebook
   semantic_sha256: 9f481474aa6eb49b22b4c63b4c9bd48faf9974d220699a0dc81fd6615474be11
@@ -19180,7 +19352,7 @@ notebooks:
   api_tokens: []
 - path: units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb
   kind: notebook
-  semantic_sha256: 072f784d155b4931cf8f40c9d3e11facf666869d71a4a8a281962fd2b7746ac6
+  semantic_sha256: eb2c6a7df73717ddab93842b5c85c37094d5890e933222c1f52cb2fd79eb8a67
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
       the Types of Learning Tasks :: cell 1'
@@ -19243,6 +19415,24 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
+      the Types of Learning Tasks > 2. Supervised Learning: Data with Answers Attached > Checkpoint 2 > Try it: Four goals
+      at a ski school :: cell 1'
+    heading_path:
+    - C1 Session 1 — Learning from Data and the Types of Learning Tasks
+    - '2. Supervised Learning: Data with Answers Attached'
+    - Checkpoint 2
+    - 'Try it: Four goals at a ski school'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
+      the Types of Learning Tasks > 2. Supervised Learning: Data with Answers Attached > Checkpoint 2 > Try it: Four goals
+      at a ski school :: cell 2'
+    heading_path:
+    - C1 Session 1 — Learning from Data and the Types of Learning Tasks
+    - '2. Supervised Learning: Data with Answers Attached'
+    - Checkpoint 2
+    - 'Try it: Four goals at a ski school'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
       the Types of Learning Tasks > 3. Unsupervised Learning and Clustering :: cell 1'
     heading_path:
     - C1 Session 1 — Learning from Data and the Types of Learning Tasks
@@ -19261,6 +19451,24 @@ notebooks:
     - 3. Unsupervised Learning and Clustering
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
+      the Types of Learning Tasks > 3. Unsupervised Learning and Clustering > Checkpoint 3 > Try it: Did the two programs
+      agree? :: cell 1'
+    heading_path:
+    - C1 Session 1 — Learning from Data and the Types of Learning Tasks
+    - 3. Unsupervised Learning and Clustering
+    - Checkpoint 3
+    - 'Try it: Did the two programs agree?'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
+      the Types of Learning Tasks > 3. Unsupervised Learning and Clustering > Checkpoint 3 > Try it: Did the two programs
+      agree? :: cell 2'
+    heading_path:
+    - C1 Session 1 — Learning from Data and the Types of Learning Tasks
+    - 3. Unsupervised Learning and Clustering
+    - Checkpoint 3
+    - 'Try it: Did the two programs agree?'
+    cell_ordinal: 2
   - anchor: 'units/06-C1-ml-fundamentals/lessons/01-learning-and-task-types.ipynb :: C1 Session 1 — Learning from Data and
       the Types of Learning Tasks > 4. Recognizing Task Types > Checkpoint 4 :: cell 1'
     heading_path:
@@ -19321,7 +19529,7 @@ notebooks:
   - np.sort
 - path: units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb
   kind: notebook
-  semantic_sha256: 6b64390e624bfba1caafbf237fc8bf9a78c138728d1f700464bdde8739889134
+  semantic_sha256: c9828b1b3f16c9b783bd4444b58f7f73b5d4a7ea41bdb54192174f46ef9ec765
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
       Train/Test Discipline and Overfitting :: cell 1'
@@ -19359,6 +19567,24 @@ notebooks:
     - 2. The Seeded Shuffle-and-Split, by Hand
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
+      Train/Test Discipline and Overfitting > 2. The Seeded Shuffle-and-Split, by Hand > Checkpoint 2 > Try it: The plant
+      doctor goes to work :: cell 1'
+    heading_path:
+    - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
+    - 2. The Seeded Shuffle-and-Split, by Hand
+    - Checkpoint 2
+    - 'Try it: The plant doctor goes to work'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
+      Train/Test Discipline and Overfitting > 2. The Seeded Shuffle-and-Split, by Hand > Checkpoint 2 > Try it: The plant
+      doctor goes to work :: cell 2'
+    heading_path:
+    - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
+    - 2. The Seeded Shuffle-and-Split, by Hand
+    - Checkpoint 2
+    - 'Try it: The plant doctor goes to work'
+    cell_ordinal: 2
   - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
       Train/Test Discipline and Overfitting > 3. A Dataset and the Memorizer :: cell 1'
     heading_path:
@@ -19428,6 +19654,24 @@ notebooks:
     - Checkpoint 4
     cell_ordinal: 1
   - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
+      Train/Test Discipline and Overfitting > 4. The Threshold Rule and the Scoreboard > Checkpoint 4 > Try it: The typing
+      errors tell on them :: cell 1'
+    heading_path:
+    - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
+    - 4. The Threshold Rule and the Scoreboard
+    - Checkpoint 4
+    - 'Try it: The typing errors tell on them'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
+      Train/Test Discipline and Overfitting > 4. The Threshold Rule and the Scoreboard > Checkpoint 4 > Try it: The typing
+      errors tell on them :: cell 2'
+    heading_path:
+    - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
+    - 4. The Threshold Rule and the Scoreboard
+    - Checkpoint 4
+    - 'Try it: The typing errors tell on them'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
       Train/Test Discipline and Overfitting > 5. Flexible Rules, Rigid Rules :: cell 1'
     heading_path:
     - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
@@ -19446,6 +19690,24 @@ notebooks:
     - 5. Flexible Rules, Rigid Rules
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
+      Train/Test Discipline and Overfitting > 5. Flexible Rules, Rigid Rules > Checkpoint 5 > Try it: One day, five training
+      sets :: cell 1'
+    heading_path:
+    - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
+    - 5. Flexible Rules, Rigid Rules
+    - Checkpoint 5
+    - 'Try it: One day, five training sets'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
+      Train/Test Discipline and Overfitting > 5. Flexible Rules, Rigid Rules > Checkpoint 5 > Try it: One day, five training
+      sets :: cell 2'
+    heading_path:
+    - 'C1 Session 2 — Generalization: Train/Test Discipline and Overfitting'
+    - 5. Flexible Rules, Rigid Rules
+    - Checkpoint 5
+    - 'Try it: One day, five training sets'
+    cell_ordinal: 2
   - anchor: 'units/06-C1-ml-fundamentals/lessons/02-generalization-train-test-overfitting.ipynb :: C1 Session 2 — Generalization:
       Train/Test Discipline and Overfitting > 6. Common Pitfalls (Discipline Edition) :: cell 1'
     heading_path:
@@ -19550,7 +19812,7 @@ notebooks:
   - table.get
 - path: units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb
   kind: notebook
-  semantic_sha256: b173214da3bfd00efd9f747e1c12b1aa4dd9b25be8638dadee09ef67945704af
+  semantic_sha256: c61da1137d985a01fc2788944da897505c6f393f0269bd5e4cd0645102c3cd83
   anchors:
   - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
       Recall, F1, and Class Imbalance :: cell 1'
@@ -19601,6 +19863,42 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 2. Accuracy, Precision, Recall, and F1 > Checkpoint 2 > Try it: What the report does
+      not say :: cell 1'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - 2. Accuracy, Precision, Recall, and F1
+    - Checkpoint 2
+    - 'Try it: What the report does not say'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 2. Accuracy, Precision, Recall, and F1 > Checkpoint 2 > Try it: What the report does
+      not say :: cell 2'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - 2. Accuracy, Precision, Recall, and F1
+    - Checkpoint 2
+    - 'Try it: What the report does not say'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 2. Accuracy, Precision, Recall, and F1 > Checkpoint 2 > Try it: How much recall do
+      we need? :: cell 1'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - 2. Accuracy, Precision, Recall, and F1
+    - Checkpoint 2
+    - 'Try it: How much recall do we need?'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 2. Accuracy, Precision, Recall, and F1 > Checkpoint 2 > Try it: How much recall do
+      we need? :: cell 2'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - 2. Accuracy, Precision, Recall, and F1
+    - Checkpoint 2
+    - 'Try it: How much recall do we need?'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
       Recall, F1, and Class Imbalance > 3. Macro-F1 for More Than Two Classes :: cell 1'
     heading_path:
     - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
@@ -19632,6 +19930,24 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 3. Macro-F1 for More Than Two Classes > Checkpoint 3 > Try it: The smudged line ::
+      cell 1'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - 3. Macro-F1 for More Than Two Classes
+    - Checkpoint 3
+    - 'Try it: The smudged line'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 3. Macro-F1 for More Than Two Classes > Checkpoint 3 > Try it: The smudged line ::
+      cell 2'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - 3. Macro-F1 for More Than Two Classes
+    - Checkpoint 3
+    - 'Try it: The smudged line'
+    cell_ordinal: 2
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
       Recall, F1, and Class Imbalance > 4. When Accuracy Lies: Class Imbalance :: cell 1'
     heading_path:
     - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
@@ -19662,6 +19978,24 @@ notebooks:
     - '4. When Accuracy Lies: Class Imbalance'
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 4. When Accuracy Lies: Class Imbalance > Checkpoint 4 > Try it: A salesman improves
+      the detector :: cell 1'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - '4. When Accuracy Lies: Class Imbalance'
+    - Checkpoint 4
+    - 'Try it: A salesman improves the detector'
+    cell_ordinal: 1
+  - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
+      Recall, F1, and Class Imbalance > 4. When Accuracy Lies: Class Imbalance > Checkpoint 4 > Try it: A salesman improves
+      the detector :: cell 2'
+    heading_path:
+    - 'C1 Session 3 — Metrics: Accuracy, Precision, Recall, F1, and Class Imbalance'
+    - '4. When Accuracy Lies: Class Imbalance'
+    - Checkpoint 4
+    - 'Try it: A salesman improves the detector'
+    cell_ordinal: 2
   - anchor: 'units/06-C1-ml-fundamentals/lessons/03-metrics-and-imbalance.ipynb :: C1 Session 3 — Metrics: Accuracy, Precision,
       Recall, F1, and Class Imbalance > 5. Common Pitfalls (Metric Edition) :: cell 1'
     heading_path:
@@ -22172,6 +22506,142 @@ notebooks:
   - np.diag
   - np.random.default_rng
   - np.round
+- path: units/07-C2-linear-models/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: cd3d8db7afa977695e3ecf0fea9923160729a6f421b4512381d923dbfdd7121a
+  anchors:
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Two clinics, one fit :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Two clinics, one fit'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Two clinics, one fit :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Two clinics, one fit'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Can we trust this prediction? :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Can we trust this prediction?'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Can we trust this prediction? :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Can we trust this prediction?'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Where the winner changes :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Where the winner changes'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Where the winner changes :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Where the winner changes'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Two slopes for every weight :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Two slopes for every weight'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Two slopes for every weight :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Two slopes for every weight'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Room for only a few features :: cell 1'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Room for only a few features'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lesson-solutions.ipynb :: C2-linear-models — Lesson solutions > Try it: The same rule
+      in new units > Try it: One target was typed wrong > Try it: Room for only a few features :: cell 2'
+    heading_path:
+    - C2-linear-models — Lesson solutions
+    - 'Try it: The same rule in new units'
+    - 'Try it: One target was typed wrong'
+    - 'Try it: Room for only a few features'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C2-linear-models
+  declared_concept_ids:
+  - l1-regularization
+  - l2-regularization
+  - linear-regression
+  - linear-regression-estimator-derivation
+  - mse-loss
+  - ols-rank-identifiability-and-pseudoinverse
+  - sparsity
+  declared_problem_ids: []
+  api_tokens:
+  - np.abs
+  - np.allclose
+  - np.arange
+  - np.array
+  - np.linalg.norm
+  - np.linalg.pinv
+  - np.linalg.solve
+  - np.sort
+  - np.sum
+  - np.where
 - path: units/07-C2-linear-models/lesson.ipynb
   kind: notebook
   semantic_sha256: 15345d664393cee99c83ef22ec61af4e9a8e6e94267be91534a97db9dfa5faf5
@@ -22208,7 +22678,7 @@ notebooks:
   api_tokens: []
 - path: units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb
   kind: notebook
-  semantic_sha256: d6072318f76cc3a55e0be012f38231131411891e04a6803aaa45bb46e8683ad7
+  semantic_sha256: 6134fa661e606697a429ba4130767187f683ca736d39c4f140737b0314166aa9
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
       Regression and the MSE Loss :: cell 1'
@@ -22239,6 +22709,24 @@ notebooks:
     - 1. From Data to a Prediction Rule
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
+      Regression and the MSE Loss > 1. From Data to a Prediction Rule > Checkpoint 1 > Try it: The same rule in new units
+      :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 1: Linear Regression and the MSE Loss'
+    - 1. From Data to a Prediction Rule
+    - Checkpoint 1
+    - 'Try it: The same rule in new units'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
+      Regression and the MSE Loss > 1. From Data to a Prediction Rule > Checkpoint 1 > Try it: The same rule in new units
+      :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 1: Linear Regression and the MSE Loss'
+    - 1. From Data to a Prediction Rule
+    - Checkpoint 1
+    - 'Try it: The same rule in new units'
+    cell_ordinal: 2
   - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
       Regression and the MSE Loss > 2. The F4 View: One Model, Three Pictures :: cell 1'
     heading_path:
@@ -22277,6 +22765,24 @@ notebooks:
     - 3. Misses, Residuals, and the MSE
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
+      Regression and the MSE Loss > 3. Misses, Residuals, and the MSE > Checkpoint 3 > Try it: One target was typed wrong
+      :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 1: Linear Regression and the MSE Loss'
+    - 3. Misses, Residuals, and the MSE
+    - Checkpoint 3
+    - 'Try it: One target was typed wrong'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
+      Regression and the MSE Loss > 3. Misses, Residuals, and the MSE > Checkpoint 3 > Try it: One target was typed wrong
+      :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 1: Linear Regression and the MSE Loss'
+    - 3. Misses, Residuals, and the MSE
+    - Checkpoint 3
+    - 'Try it: One target was typed wrong'
+    cell_ordinal: 2
   - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
       Regression and the MSE Loss > 4. Candidate Rules on a Scoreboard :: cell 1'
     heading_path:
@@ -22429,7 +22935,7 @@ notebooks:
   - rng.uniform
 - path: units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb
   kind: notebook
-  semantic_sha256: 908d35edd147325e599e7afa47f45dc765c4893f89e47431f7b56ffb042b04b2
+  semantic_sha256: e9cb1fcfadf71128437b29911e2e43a3d6ec9b98342e7b48c79df8da754677f8
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
       2: Normal Equations, Rank, and the Pseudoinverse :: cell 1'
@@ -22475,6 +22981,24 @@ notebooks:
     - 'C2-linear-models — Session 2: Normal Equations, Rank, and the Pseudoinverse'
     - 2. Full Column Rank and a Unique Worked Fit
     - Checkpoint 2
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
+      2: Normal Equations, Rank, and the Pseudoinverse > 2. Full Column Rank and a Unique Worked Fit > Checkpoint 2 > Try
+      it: Two clinics, one fit :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 2: Normal Equations, Rank, and the Pseudoinverse'
+    - 2. Full Column Rank and a Unique Worked Fit
+    - Checkpoint 2
+    - 'Try it: Two clinics, one fit'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
+      2: Normal Equations, Rank, and the Pseudoinverse > 2. Full Column Rank and a Unique Worked Fit > Checkpoint 2 > Try
+      it: Two clinics, one fit :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 2: Normal Equations, Rank, and the Pseudoinverse'
+    - 2. Full Column Rank and a Unique Worked Fit
+    - Checkpoint 2
+    - 'Try it: Two clinics, one fit'
     cell_ordinal: 2
   - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
       2: Normal Equations, Rank, and the Pseudoinverse > 3. Consistency, Rank Deficiency, and Identifiability :: cell 1'
@@ -22525,6 +23049,24 @@ notebooks:
     - 'C2-linear-models — Session 2: Normal Equations, Rank, and the Pseudoinverse'
     - 5. Projectors Reveal What Is Unique
     - Checkpoint 5
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
+      2: Normal Equations, Rank, and the Pseudoinverse > 5. Projectors Reveal What Is Unique > Checkpoint 5 > Try it: Can
+      we trust this prediction? :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 2: Normal Equations, Rank, and the Pseudoinverse'
+    - 5. Projectors Reveal What Is Unique
+    - Checkpoint 5
+    - 'Try it: Can we trust this prediction?'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
+      2: Normal Equations, Rank, and the Pseudoinverse > 5. Projectors Reveal What Is Unique > Checkpoint 5 > Try it: Can
+      we trust this prediction? :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 2: Normal Equations, Rank, and the Pseudoinverse'
+    - 5. Projectors Reveal What Is Unique
+    - Checkpoint 5
+    - 'Try it: Can we trust this prediction?'
     cell_ordinal: 2
   - anchor: 'units/07-C2-linear-models/lessons/02-normal-equations-rank-pseudoinverse.ipynb :: C2-linear-models — Session
       2: Normal Equations, Rank, and the Pseudoinverse > 6. Numerical Rank and Tolerance Discipline > Checkpoint 6 :: cell
@@ -22580,7 +23122,7 @@ notebooks:
   - np.zeros
 - path: units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb
   kind: notebook
-  semantic_sha256: 98aaa8b1919990331c081e69c93583d9ac324159b5b64bbf3bd745117930494b
+  semantic_sha256: 3d7574f788bf209a4024f27218fa990dd8e03793d6f5dc28b4dfb79d4f49642a
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
       and Sparsity :: cell 1'
@@ -22643,6 +23185,22 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
+      and Sparsity > 2. The L2 Penalty (Ridge) > Checkpoint 2 > Try it: Where the winner changes :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 3: Regularization and Sparsity'
+    - 2. The L2 Penalty (Ridge)
+    - Checkpoint 2
+    - 'Try it: Where the winner changes'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
+      and Sparsity > 2. The L2 Penalty (Ridge) > Checkpoint 2 > Try it: Where the winner changes :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 3: Regularization and Sparsity'
+    - 2. The L2 Penalty (Ridge)
+    - Checkpoint 2
+    - 'Try it: Where the winner changes'
+    cell_ordinal: 2
+  - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
       and Sparsity > 3. The L1 Penalty and the Kink :: cell 1'
     heading_path:
     - 'C2-linear-models — Session 3: Regularization and Sparsity'
@@ -22661,6 +23219,22 @@ notebooks:
     - 3. The L1 Penalty and the Kink
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
+      and Sparsity > 3. The L1 Penalty and the Kink > Checkpoint 3 > Try it: Two slopes for every weight :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 3: Regularization and Sparsity'
+    - 3. The L1 Penalty and the Kink
+    - Checkpoint 3
+    - 'Try it: Two slopes for every weight'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
+      and Sparsity > 3. The L1 Penalty and the Kink > Checkpoint 3 > Try it: Two slopes for every weight :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 3: Regularization and Sparsity'
+    - 3. The L1 Penalty and the Kink
+    - Checkpoint 3
+    - 'Try it: Two slopes for every weight'
+    cell_ordinal: 2
   - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
       and Sparsity > 4. The One-Dimensional Argmin at the Kink, Fully Worked :: cell 1'
     heading_path:
@@ -22705,6 +23279,24 @@ notebooks:
     - 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
+      and Sparsity > 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys > Checkpoint 5 > Try it: Room for only a few
+      features :: cell 1'
+    heading_path:
+    - 'C2-linear-models — Session 3: Regularization and Sparsity'
+    - 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys
+    - Checkpoint 5
+    - 'Try it: Room for only a few features'
+    cell_ordinal: 1
+  - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
+      and Sparsity > 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys > Checkpoint 5 > Try it: Room for only a few
+      features :: cell 2'
+    heading_path:
+    - 'C2-linear-models — Session 3: Regularization and Sparsity'
+    - 5. Why L1 Zeroes, Why L2 Shrinks — and What Sparsity Buys
+    - Checkpoint 5
+    - 'Try it: Room for only a few features'
+    cell_ordinal: 2
   - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
       and Sparsity > 6. Regularization Paths from Supplied Weights :: cell 1'
     heading_path:
@@ -23085,7 +23677,7 @@ notebooks:
   - np.sum
 - path: units/07-C2-linear-models/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: 3daf975880b2a9012895da54dc0af5817265a8cbe191dac955021defacd6215d
+  semantic_sha256: 0b031acd51e68cda39ce71ac06fb5a6db47bfe7fc583f1ea1ebbd1beb5b7f58a
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p05.ipynb :: C2-linear-models — Practice p05 :: cell 1'
     heading_path:
@@ -23153,7 +23745,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 530c8e6429248af6cccdbf0188875013d6b8276d72cb35e987a10c765666f172
+  semantic_sha256: 7047e03eb073b3bfe160076d11f9583a69843d14a5c56da8e96b71d9fdb98cf5
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p06.ipynb :: C2-linear-models — Practice p06 :: cell 1'
     heading_path:
@@ -23216,7 +23808,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: b1d07dbfa67be98238c7817d5554edbf0aa00cf5cff3bd9273988e039272a605
+  semantic_sha256: 70260cea51bbf2343eb202e68cfb044e2c45bc1e55c54a8f20c44484f05225ae
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p07.ipynb :: C2-linear-models — Practice p07 :: cell 1'
     heading_path:
@@ -23294,7 +23886,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 19586ef24c5c268fb4a1134621839ec3817f11879337d0680c73a2d3bb665609
+  semantic_sha256: a2e1b41fa83e72773a0390c5cfbc4824985562b9bdbf670dc83560d266189956
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p08.ipynb :: C2-linear-models — Practice p08 :: cell 1'
     heading_path:
@@ -23358,7 +23950,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 6038c1fa4a71608e3870851e004f09cf80d7811634219722dda7e6345c510582
+  semantic_sha256: a621682dc72fd0bf06f5be392fd34b3c0c43d1c8155867cf9be5f15094badeab
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p09.ipynb :: C2-linear-models — Practice p09 :: cell 1'
     heading_path:
@@ -23428,7 +24020,7 @@ notebooks:
   - np.sum
 - path: units/07-C2-linear-models/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 942486fdf8617e8f493f14f3c0d2ba06bf7a0acc365cc13d84f5007530199b07
+  semantic_sha256: af764904348ab67f55a3abe4d88eff24fa2d97c96c758421ccfd5309bb21a818
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p10.ipynb :: C2-linear-models — Practice p10 :: cell 1'
     heading_path:
@@ -23642,7 +24234,7 @@ notebooks:
   - np.linspace
 - path: units/07-C2-linear-models/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: dff61b5dc839ee059d2b53e9c24b412653ee23da4f40793a94dd0b03c84e3d47
+  semantic_sha256: 11636bbd5d153c38a5923454482e4ab540390adb1d852ee02c69037919436b15
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p13.ipynb :: C2-linear-models — Practice p13 :: cell 1'
     heading_path:
@@ -23731,7 +24323,7 @@ notebooks:
   - np.sum
 - path: units/07-C2-linear-models/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 971535e5af02c7aba79ead2a200fd6e588e3f05dec6d9eda7672eae33ac4394b
+  semantic_sha256: 60beaaff365125422a4e9013b41be89bab05544d3b62d2de69b6267bce61f431
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p14.ipynb :: C2-linear-models — Practice p14 :: cell 1'
     heading_path:
@@ -23951,7 +24543,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: d7a0099a25446db7abcce049fdc61aa391e0775f4925c12dc80fa3a56eac10ac
+  semantic_sha256: 8090a2450adbf4a9cbce8cd91b80059a2ec624a3e0ed7ace62b70928f431aec7
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p17.ipynb :: C2-linear-models — Practice p17 :: cell 1'
     heading_path:
@@ -24165,7 +24757,7 @@ notebooks:
   - np.max
 - path: units/07-C2-linear-models/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 050f525ce22346de2a1e440230a052b0e79478eef579042ef7c95c9633c3c022
+  semantic_sha256: 231c9b522d0bafce046aa641aad1a9c8cdc90643f8f70739cf42229ec7364068
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p20.ipynb :: C2-linear-models — Practice p20 > Part B — constrained implementation
       :: cell 1'
@@ -24236,7 +24828,7 @@ notebooks:
   - value.items
 - path: units/07-C2-linear-models/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: e46752ef6b885d372dcb1bbefc7d9b349fdd69576b616915fd597cc6fcb64288
+  semantic_sha256: 8e14fd99c6c2dde4d1e6c408dae424247f017b9861f12547e51e9cf6e17902dc
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p20_solution.ipynb :: C2-linear-models — Practice p20 — Solution > Part B
       — constrained implementation :: cell 1'
@@ -24318,7 +24910,7 @@ notebooks:
   - y_array.astype
 - path: units/07-C2-linear-models/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: f4f62e05fb9b0db5928d515ebdef3bbb72fc21dc9b36bee0789cd2df304913e9
+  semantic_sha256: fd6431833b3843039845d85cc7588f446e27b7e4c917377ab928de31811ceccb
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p21.ipynb :: C2-linear-models — Practice p21 :: cell 1'
     heading_path:
@@ -24343,7 +24935,7 @@ notebooks:
   - np.array
 - path: units/07-C2-linear-models/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: 65238696e7f44e1d833e79d8f49b69620a74e899d0dd811124001161e470f45e
+  semantic_sha256: a682f31bdd58577de169d5380c564fbc5b7a378ab39ec6b871c56f94ddec76b2
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p21_solution.ipynb :: C2-linear-models — Practice p21 — Solution :: cell 1'
     heading_path:
@@ -24456,7 +25048,7 @@ notebooks:
   - np.linalg.svd
 - path: units/07-C2-linear-models/practice/p23.ipynb
   kind: notebook
-  semantic_sha256: 97638165750bde212d870e0ad99672e733a9ae68ac3feaf51fc2099e2347d6e1
+  semantic_sha256: 8deb6c051edfe8fb00f8bdabdb9bf2d936cfd7edcd68b25dfbd43af51e00990e
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p23.ipynb :: C2-linear-models — Practice p23 :: cell 1'
     heading_path:
@@ -24523,7 +25115,7 @@ notebooks:
   - value.items
 - path: units/07-C2-linear-models/practice/p23_solution.ipynb
   kind: notebook
-  semantic_sha256: f6fc600765bb67643ca64b4e5e45a95b5f36251434d357d95ba222a00ea72286
+  semantic_sha256: 733fa1abe395e8d21fa797f6e5cc2455e5c492cab329f297103cb828fd6a5a29
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p23_solution.ipynb :: C2-linear-models — Practice p23 — Solution :: cell 1'
     heading_path:
@@ -24601,7 +25193,7 @@ notebooks:
   - y_array.astype
 - path: units/07-C2-linear-models/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: 34ace6236fe5f27e95fcd95d983d6e8fc2d025ba0e09d33e2e1304c521f314d9
+  semantic_sha256: e40fd1b6fdf3b33b9c69ec7f367f8ff75cc49d8773bd11ae45ea9fa95c351f2f
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p24.ipynb :: C2-linear-models — Practice p24 :: cell 1'
     heading_path:
@@ -24627,7 +25219,7 @@ notebooks:
   - np.linalg.pinv
 - path: units/07-C2-linear-models/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 986d2c3ca0cd368fd559ae261db29e6457b1a0eff65ec79358bdcca51819bf5e
+  semantic_sha256: 6b3a72f3ad95339e9ef31e9f6f0a431cd210d2d0fcd1c6083ec24d178a8b9604
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p24_solution.ipynb :: C2-linear-models — Practice p24 — Solution :: cell 1'
     heading_path:
@@ -24706,6 +25298,86 @@ notebooks:
   - sparsity
   declared_problem_ids: []
   api_tokens: []
+- path: units/08-C3-gradient-descent/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 05607435f330aebbbd1ace199ee2c51794049d38763269734f92a067869891f1
+  anchors:
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions :: cell 1'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley :: cell 1'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley :: cell 2'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    cell_ordinal: 2
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley > Try it: Two numbers that share one loss :: cell 1'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    - 'Try it: Two numbers that share one loss'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley > Try it: Two numbers that share one loss :: cell 2'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    - 'Try it: Two numbers that share one loss'
+    cell_ordinal: 2
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley > Try it: Two numbers that share one loss > Try it: A bowl that you cannot see :: cell 1'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    - 'Try it: Two numbers that share one loss'
+    - 'Try it: A bowl that you cannot see'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley > Try it: Two numbers that share one loss > Try it: A bowl that you cannot see :: cell 2'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    - 'Try it: Two numbers that share one loss'
+    - 'Try it: A bowl that you cannot see'
+    cell_ordinal: 2
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley > Try it: Two numbers that share one loss > Try it: Every step that chance could take :: cell 1'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    - 'Try it: Two numbers that share one loss'
+    - 'Try it: Every step that chance could take'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lesson-solutions.ipynb :: C3-gradient-descent — Lesson solutions > Try it: The other
+      side of the valley > Try it: Two numbers that share one loss > Try it: Every step that chance could take :: cell 2'
+    heading_path:
+    - C3-gradient-descent — Lesson solutions
+    - 'Try it: The other side of the valley'
+    - 'Try it: Two numbers that share one loss'
+    - 'Try it: Every step that chance could take'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C3-gradient-descent
+  declared_concept_ids:
+  - gradient-descent
+  - learning-rate
+  - loss-surfaces
+  - stochastic-gd
+  declared_problem_ids: []
+  api_tokens:
+  - np.allclose
+  - np.array
+  - np.mean
+  - np.sum
+  - np.zeros
 - path: units/08-C3-gradient-descent/lesson.ipynb
   kind: notebook
   semantic_sha256: 06c148fe1c5dbe491d194f1b445b150eb146c074ec3d7f571b57e07da4e14720
@@ -24739,7 +25411,7 @@ notebooks:
   api_tokens: []
 - path: units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb
   kind: notebook
-  semantic_sha256: 45bf201a90f130dec57614df65deb9631b329ad207012e6fde818f759eeb2620
+  semantic_sha256: 524ea6f70440048eaabfcaa4464bfa259c0616155326e044ddd3d1604cac049a
   anchors:
   - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
       and the Descent Step :: cell 1'
@@ -24776,6 +25448,24 @@ notebooks:
     - 1. From Loss Function to Loss Landscape
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
+      and the Descent Step > 1. From Loss Function to Loss Landscape > Checkpoint 1 > Try it: The other side of the valley
+      :: cell 1'
+    heading_path:
+    - 'C3-gradient-descent — Session 1: Loss Surfaces and the Descent Step'
+    - 1. From Loss Function to Loss Landscape
+    - Checkpoint 1
+    - 'Try it: The other side of the valley'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
+      and the Descent Step > 1. From Loss Function to Loss Landscape > Checkpoint 1 > Try it: The other side of the valley
+      :: cell 2'
+    heading_path:
+    - 'C3-gradient-descent — Session 1: Loss Surfaces and the Descent Step'
+    - 1. From Loss Function to Loss Landscape
+    - Checkpoint 1
+    - 'Try it: The other side of the valley'
+    cell_ordinal: 2
   - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
       and the Descent Step > 2. Which Way Is Down? The Negative Gradient :: cell 1'
     heading_path:
@@ -24870,6 +25560,42 @@ notebooks:
     - '5. Too Big a Step: Oscillation and Divergence'
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
+      and the Descent Step > 5. Too Big a Step: Oscillation and Divergence > Checkpoint 5 > Try it: Two numbers that share
+      one loss :: cell 1'
+    heading_path:
+    - 'C3-gradient-descent — Session 1: Loss Surfaces and the Descent Step'
+    - '5. Too Big a Step: Oscillation and Divergence'
+    - Checkpoint 5
+    - 'Try it: Two numbers that share one loss'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
+      and the Descent Step > 5. Too Big a Step: Oscillation and Divergence > Checkpoint 5 > Try it: Two numbers that share
+      one loss :: cell 2'
+    heading_path:
+    - 'C3-gradient-descent — Session 1: Loss Surfaces and the Descent Step'
+    - '5. Too Big a Step: Oscillation and Divergence'
+    - Checkpoint 5
+    - 'Try it: Two numbers that share one loss'
+    cell_ordinal: 2
+  - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
+      and the Descent Step > 5. Too Big a Step: Oscillation and Divergence > Checkpoint 5 > Try it: A bowl that you cannot
+      see :: cell 1'
+    heading_path:
+    - 'C3-gradient-descent — Session 1: Loss Surfaces and the Descent Step'
+    - '5. Too Big a Step: Oscillation and Divergence'
+    - Checkpoint 5
+    - 'Try it: A bowl that you cannot see'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
+      and the Descent Step > 5. Too Big a Step: Oscillation and Divergence > Checkpoint 5 > Try it: A bowl that you cannot
+      see :: cell 2'
+    heading_path:
+    - 'C3-gradient-descent — Session 1: Loss Surfaces and the Descent Step'
+    - '5. Too Big a Step: Oscillation and Divergence'
+    - Checkpoint 5
+    - 'Try it: A bowl that you cannot see'
+    cell_ordinal: 2
   - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
       and the Descent Step > 6. Worked Exam-Style Example 1: Normal-Form Multiple Choice :: cell 1'
     heading_path:
@@ -24968,7 +25694,7 @@ notebooks:
   - ws.append
 - path: units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb
   kind: notebook
-  semantic_sha256: ea5bf2c825309e5ef395ce04f22cdad115da112e4b14a384542ca439f0d46662
+  semantic_sha256: f6d18dca451fd73b923929268b7d3a156806b2c16cba91ae436ab93cfbde5849
   anchors:
   - anchor: 'units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb :: C3-gradient-descent — Session
       2: Learning Rates and Stochasticity :: cell 1'
@@ -25092,6 +25818,24 @@ notebooks:
     - '4. Full vs Stochastic: the Seeded Head-to-Head'
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb :: C3-gradient-descent — Session
+      2: Learning Rates and Stochasticity > 4. Full vs Stochastic: the Seeded Head-to-Head > Checkpoint 4 > Try it: Every
+      step that chance could take :: cell 1'
+    heading_path:
+    - 'C3-gradient-descent — Session 2: Learning Rates and Stochasticity'
+    - '4. Full vs Stochastic: the Seeded Head-to-Head'
+    - Checkpoint 4
+    - 'Try it: Every step that chance could take'
+    cell_ordinal: 1
+  - anchor: 'units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb :: C3-gradient-descent — Session
+      2: Learning Rates and Stochasticity > 4. Full vs Stochastic: the Seeded Head-to-Head > Checkpoint 4 > Try it: Every
+      step that chance could take :: cell 2'
+    heading_path:
+    - 'C3-gradient-descent — Session 2: Learning Rates and Stochasticity'
+    - '4. Full vs Stochastic: the Seeded Head-to-Head'
+    - Checkpoint 4
+    - 'Try it: Every step that chance could take'
+    cell_ordinal: 2
   - anchor: 'units/08-C3-gradient-descent/lessons/02-learning-rates-and-stochasticity.ipynb :: C3-gradient-descent — Session
       2: Learning Rates and Stochasticity > 5. Step Size Meets Noise: the Floor :: cell 1'
     heading_path:
@@ -25459,7 +26203,7 @@ notebooks:
   - np.isclose
 - path: units/08-C3-gradient-descent/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: 931f993b563b2669bb9a634ad7b49f36a8c8188c25727762b7abe1247e675a5f
+  semantic_sha256: 2b4fb4f2ae448213422a37ffe4eb43c04335c9e62f832466e4c2359749bbf7ad
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p05.ipynb :: C3-gradient-descent — Practice p05 :: cell 1'
     heading_path:
@@ -25519,7 +26263,7 @@ notebooks:
   - np.array
 - path: units/08-C3-gradient-descent/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 536803910ef29b01706ab4f6c129e2df6c516c05c53bbafbd16632194ad5d5de
+  semantic_sha256: c2652c824f6100d88849d6ebd28eb528372d58de66968d7575572c3eebe4b25d
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p06.ipynb :: C3-gradient-descent — Practice p06 :: cell 1'
     heading_path:
@@ -25591,7 +26335,7 @@ notebooks:
   - np.linspace
 - path: units/08-C3-gradient-descent/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 2ae6c20ba388ee01c66c63a169e557327ff40a78a89d1e184cb28200d73301f7
+  semantic_sha256: b5261083882495100da071c7010167bcd5c55d96e92de5904972a1382a054934
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p07.ipynb :: C3-gradient-descent — Practice p07 :: cell 1'
     heading_path:
@@ -25659,7 +26403,7 @@ notebooks:
   - w.copy
 - path: units/08-C3-gradient-descent/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: ec7b92274f9476fe7ee3c9a9ef77fc91d9ef1f045a10a5bacb2d3e19688e9b82
+  semantic_sha256: ee610c4a07a925273a608ee8677e2a1165add58cb5df04837e003f7fd60b32b1
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p08.ipynb :: C3-gradient-descent — Practice p08 :: cell 1'
     heading_path:
@@ -25746,7 +26490,7 @@ notebooks:
   - rng.normal
 - path: units/08-C3-gradient-descent/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: f7269adbc5446e970db2d51b6b57da210729ba4d1b82215036e42c8e7911a466
+  semantic_sha256: 8c81f58703122f617e4726104638a95c6b823d79bb9e02bd6f2451966ba0aacc
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p09.ipynb :: C3-gradient-descent — Practice p09 :: cell 1'
     heading_path:
@@ -25828,7 +26572,7 @@ notebooks:
   - rng.normal
 - path: units/08-C3-gradient-descent/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 7a239d5311f86a32dab895c1c84edd85e30ace9cf9c60f26624e6c726a50af6f
+  semantic_sha256: a92c533152315d0fd58d4b51aca5d41d2c450f9411342134e6a9586a0e235f9b
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p10.ipynb :: C3-gradient-descent — Practice p10 :: cell 1'
     heading_path:
@@ -26037,7 +26781,7 @@ notebooks:
   - rng.integers
 - path: units/08-C3-gradient-descent/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 4d3a90274bd5d793c25702cb4de7b37f1feda46c23af2b19cec586ed90ea2041
+  semantic_sha256: 7d8c6fe8326200ad9e15cf9aaba3db5fc64c9156b976576d7b46d88c80d7826f
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p13.ipynb :: C3-gradient-descent — Practice p13 :: cell 1'
     heading_path:
@@ -26129,7 +26873,7 @@ notebooks:
   - rng.uniform
 - path: units/08-C3-gradient-descent/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 322a34c9aff9fdb0d70894f9b8f5f2cd1ac93a9eb5728b9b889093f572b4b274
+  semantic_sha256: 91a64214e443b9ac62051048296cc315fae02189f99e509d13e3a2c0257058f9
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p14.ipynb :: C3-gradient-descent — Practice p14 :: cell 1'
     heading_path:
@@ -26214,7 +26958,7 @@ notebooks:
   - rng_batch.integers
 - path: units/08-C3-gradient-descent/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: 190d9fa3b3bd662f118bcb800b347e71c8e07e258ed5f0a15bdd27f4332a7bbd
+  semantic_sha256: 82f08fd8ae21bb0271528c21c9c1ac3296fb28c01437959f34fb089b8cec5dfc
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p15.ipynb :: C3-gradient-descent — Practice p15 :: cell 1'
     heading_path:
@@ -26285,7 +27029,7 @@ notebooks:
   - values.append
 - path: units/08-C3-gradient-descent/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: 3e7fad81ba30e31c67561c0ab24dac4e1d8c2d5d536ad22d89441c7a39e670d3
+  semantic_sha256: 46a12d19d65a71bb9edf10097d809f6fe4719efa5a2ae6c8ed3d59631d8252d1
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p16.ipynb :: C3-gradient-descent — Practice p16 :: cell 1'
     heading_path:
@@ -26362,7 +27106,7 @@ notebooks:
   - rng.normal
 - path: units/08-C3-gradient-descent/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 2a2babb4aa3fbbc4d0f46c8556856dec4ed12ef3d155869b17a8ae0f58ef60a1
+  semantic_sha256: 83aad196ca9fb49a8da59132cefbe4078aaf7b8036953a580ba75c2be7f3166f
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p17.ipynb :: C3-gradient-descent — Practice p17 :: cell 1'
     heading_path:
@@ -26387,7 +27131,7 @@ notebooks:
   - np.array
 - path: units/08-C3-gradient-descent/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: f14448004f72519571e1333b389c26b214147f243710461ad322ca13a7670f7b
+  semantic_sha256: c72da29a15c3f033b511f3b46e2b02a5870653a672693dc94d3d65143f435ac5
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p17_solution.ipynb :: C3-gradient-descent — Practice p17 — Solution ::
       cell 1'
@@ -26431,7 +27175,7 @@ notebooks:
   - np.isclose
 - path: units/08-C3-gradient-descent/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 40228418ba78f231f814a07dd4d8b5ee6123dba6aba384519fafdf14cc3cf71c
+  semantic_sha256: 9db2ea3ef222acbe5828278e6661731bf11878122b99d0ff7fa2b8f55eaa4a68
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p18.ipynb :: C3-gradient-descent — Practice p18 :: cell 1'
     heading_path:
@@ -29487,6 +30231,125 @@ notebooks:
   - tabular-feature-engineering
   declared_problem_ids: []
   api_tokens: []
+- path: units/10-C5-embeddings/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 5bebe6aab8f2d60e5e98d4c12be4e2f551b07e65a9097fc60a18a10f9e69cf9d
+  anchors:
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens :: cell 2'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    cell_ordinal: 2
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read :: cell 2'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    cell_ordinal: 2
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: A very small model :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: A very small model'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: A very small model :: cell 2'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: A very small model'
+    cell_ordinal: 2
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: The square that looks right :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: The square that looks right'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: The square that looks right :: cell 2'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: The square that looks right'
+    cell_ordinal: 2
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: The step that was left out :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: The step that was left out'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: The step that was left out :: cell 2'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: The step that was left out'
+    cell_ordinal: 2
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: Is the feeling mutual? :: cell 1'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: Is the feeling mutual?'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lesson-solutions.ipynb :: C5-embeddings — Lesson solutions > Try it: The clerk who hates
+      hyphens > Try it: Words that nobody can read > Try it: Is the feeling mutual? :: cell 2'
+    heading_path:
+    - C5-embeddings — Lesson solutions
+    - 'Try it: The clerk who hates hyphens'
+    - 'Try it: Words that nobody can read'
+    - 'Try it: Is the feeling mutual?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C5-embeddings
+  declared_concept_ids:
+  - embedding-matrices
+  - gensim-usage
+  - nearest-neighbor-search
+  - similarity-matrices
+  - tokenization
+  - word-embeddings
+  declared_problem_ids: []
+  api_tokens:
+  - gensim.utils.simple_preprocess
+  - names.index
+  - np.arange
+  - np.argsort
+  - np.argwhere
+  - np.array
+  - np.diag
+  - np.sqrt
+  - np.zeros
+  - s.replace
 - path: units/10-C5-embeddings/lesson.ipynb
   kind: notebook
   semantic_sha256: 7c59ee54feb28dba3b5509925e5e69eae325d42f5dcaf084148e9649f48ab118
@@ -29522,7 +30385,7 @@ notebooks:
   api_tokens: []
 - path: units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb
   kind: notebook
-  semantic_sha256: 32e07a02caa2dd4e8989732493f194b6213500f75a009f0fe1bebab4bae99d07
+  semantic_sha256: 63d68acb541d42129705c379017be97a55f1598c406dea22243e355f9e661dfd
   anchors:
   - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
       :: cell 1'
@@ -29553,6 +30416,22 @@ notebooks:
     - 1. From Text to Tokens
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
+      > 1. From Text to Tokens > Checkpoint 1 > Try it: The clerk who hates hyphens :: cell 1'
+    heading_path:
+    - 'C5-embeddings — Session 1: Tokens and Embeddings'
+    - 1. From Text to Tokens
+    - Checkpoint 1
+    - 'Try it: The clerk who hates hyphens'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
+      > 1. From Text to Tokens > Checkpoint 1 > Try it: The clerk who hates hyphens :: cell 2'
+    heading_path:
+    - 'C5-embeddings — Session 1: Tokens and Embeddings'
+    - 1. From Text to Tokens
+    - Checkpoint 1
+    - 'Try it: The clerk who hates hyphens'
+    cell_ordinal: 2
   - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
       > 2. Tokens, Types, and the Set Trap :: cell 1'
     heading_path:
@@ -29591,6 +30470,22 @@ notebooks:
     - '3. Word Embeddings: Learned Dense Vectors'
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
+      > 3. Word Embeddings: Learned Dense Vectors > Checkpoint 3 > Try it: Words that nobody can read :: cell 1'
+    heading_path:
+    - 'C5-embeddings — Session 1: Tokens and Embeddings'
+    - '3. Word Embeddings: Learned Dense Vectors'
+    - Checkpoint 3
+    - 'Try it: Words that nobody can read'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
+      > 3. Word Embeddings: Learned Dense Vectors > Checkpoint 3 > Try it: Words that nobody can read :: cell 2'
+    heading_path:
+    - 'C5-embeddings — Session 1: Tokens and Embeddings'
+    - '3. Word Embeddings: Learned Dense Vectors'
+    - Checkpoint 3
+    - 'Try it: Words that nobody can read'
+    cell_ordinal: 2
   - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
       > 4. Loading GloVe: `gensim` KeyedVectors :: cell 1'
     heading_path:
@@ -29653,6 +30548,22 @@ notebooks:
     - 5. Vocabulary Filtering
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
+      > 5. Vocabulary Filtering > Checkpoint 5 > Try it: A very small model :: cell 1'
+    heading_path:
+    - 'C5-embeddings — Session 1: Tokens and Embeddings'
+    - 5. Vocabulary Filtering
+    - Checkpoint 5
+    - 'Try it: A very small model'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
+      > 5. Vocabulary Filtering > Checkpoint 5 > Try it: A very small model :: cell 2'
+    heading_path:
+    - 'C5-embeddings — Session 1: Tokens and Embeddings'
+    - 5. Vocabulary Filtering
+    - Checkpoint 5
+    - 'Try it: A very small model'
+    cell_ordinal: 2
   - anchor: 'units/10-C5-embeddings/lessons/01-tokens-and-embeddings.ipynb :: C5-embeddings — Session 1: Tokens and Embeddings
       > 6. First Measurements: Norms, Dots, Cosines :: cell 1'
     heading_path:
@@ -29751,7 +30662,7 @@ notebooks:
   - tokens.index
 - path: units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb
   kind: notebook
-  semantic_sha256: ae24762d408d015be4e1118554fe1c8b5a1e3e1413da1842128c62759f1f1b79
+  semantic_sha256: 03489a5eef4390b7bf30d404766562c430b0e3ed76df5daeb6521db64107b7a1
   anchors:
   - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
       and the Similarity Matrix :: cell 1'
@@ -29782,6 +30693,22 @@ notebooks:
     - 1. From Words to a Matrix
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
+      and the Similarity Matrix > 1. From Words to a Matrix > Checkpoint 1 > Try it: The square that looks right :: cell 1'
+    heading_path:
+    - 'C5-embeddings — Session 2: Embedding Matrices and the Similarity Matrix'
+    - 1. From Words to a Matrix
+    - Checkpoint 1
+    - 'Try it: The square that looks right'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
+      and the Similarity Matrix > 1. From Words to a Matrix > Checkpoint 1 > Try it: The square that looks right :: cell 2'
+    heading_path:
+    - 'C5-embeddings — Session 2: Embedding Matrices and the Similarity Matrix'
+    - 1. From Words to a Matrix
+    - Checkpoint 1
+    - 'Try it: The square that looks right'
+    cell_ordinal: 2
   - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
       and the Similarity Matrix > 2. Row Norms in the Broadcasting Register :: cell 1'
     heading_path:
@@ -29864,6 +30791,24 @@ notebooks:
     - 5. The Similarity Matrix $S = W W^{\mathsf T}$
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
+      and the Similarity Matrix > 5. The Similarity Matrix $S = W W^{\mathsf T}$ > Checkpoint 5 > Try it: The step that was
+      left out :: cell 1'
+    heading_path:
+    - 'C5-embeddings — Session 2: Embedding Matrices and the Similarity Matrix'
+    - 5. The Similarity Matrix $S = W W^{\mathsf T}$
+    - Checkpoint 5
+    - 'Try it: The step that was left out'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
+      and the Similarity Matrix > 5. The Similarity Matrix $S = W W^{\mathsf T}$ > Checkpoint 5 > Try it: The step that was
+      left out :: cell 2'
+    heading_path:
+    - 'C5-embeddings — Session 2: Embedding Matrices and the Similarity Matrix'
+    - 5. The Similarity Matrix $S = W W^{\mathsf T}$
+    - Checkpoint 5
+    - 'Try it: The step that was left out'
+    cell_ordinal: 2
   - anchor: 'units/10-C5-embeddings/lessons/02-matrices-and-similarity.ipynb :: C5-embeddings — Session 2: Embedding Matrices
       and the Similarity Matrix > 6. Reading $S$ as a Picture :: cell 1'
     heading_path:
@@ -29988,7 +30933,7 @@ notebooks:
   - rng.normal
 - path: units/10-C5-embeddings/lessons/03-neighbors-and-retrieval.ipynb
   kind: notebook
-  semantic_sha256: 585bcef9d308a363c8bd1dca471d3faec9461c582372caf7719362f8a4449b10
+  semantic_sha256: aa73d2276ac913bf453015bee0e53d4f8ce361f5ce539d676a8ad01310f2d573
   anchors:
   - anchor: 'units/10-C5-embeddings/lessons/03-neighbors-and-retrieval.ipynb :: C5-embeddings — Session 3: Nearest Neighbors
       and Retrieval :: cell 1'
@@ -30044,6 +30989,22 @@ notebooks:
     - 2. Nearest Neighbors in a Similarity Row
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/03-neighbors-and-retrieval.ipynb :: C5-embeddings — Session 3: Nearest Neighbors
+      and Retrieval > 2. Nearest Neighbors in a Similarity Row > Checkpoint 2 > Try it: Is the feeling mutual? :: cell 1'
+    heading_path:
+    - 'C5-embeddings — Session 3: Nearest Neighbors and Retrieval'
+    - 2. Nearest Neighbors in a Similarity Row
+    - Checkpoint 2
+    - 'Try it: Is the feeling mutual?'
+    cell_ordinal: 1
+  - anchor: 'units/10-C5-embeddings/lessons/03-neighbors-and-retrieval.ipynb :: C5-embeddings — Session 3: Nearest Neighbors
+      and Retrieval > 2. Nearest Neighbors in a Similarity Row > Checkpoint 2 > Try it: Is the feeling mutual? :: cell 2'
+    heading_path:
+    - 'C5-embeddings — Session 3: Nearest Neighbors and Retrieval'
+    - 2. Nearest Neighbors in a Similarity Row
+    - Checkpoint 2
+    - 'Try it: Is the feeling mutual?'
+    cell_ordinal: 2
   - anchor: 'units/10-C5-embeddings/lessons/03-neighbors-and-retrieval.ipynb :: C5-embeddings — Session 3: Nearest Neighbors
       and Retrieval > 3. Cross-Checking Against `most_similar` :: cell 1'
     heading_path:
@@ -31640,7 +32601,7 @@ notebooks:
   - pathlib.Path.cwd
 - path: units/10-C5-embeddings/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: 1e0be7a74cedca56efb0e0de8ca0ec48c41fee24aa72c5b2856295b48a5bd99f
+  semantic_sha256: 33a5bc4934700f7be58f74a78f7ddfcb05b786bb8fe95e31e33a30f42d5b3bc1
   anchors:
   - anchor: 'units/10-C5-embeddings/practice/p21.ipynb :: C5-embeddings — Practice p21 :: cell 1'
     heading_path:
@@ -31731,6 +32692,142 @@ notebooks:
   - word-embeddings
   declared_problem_ids: []
   api_tokens: []
+- path: units/11-C6-neural-networks/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 3218eb8a437aa7b2ba48371bb6f204a8e35dd3fd44f023274a1c67ea6fa0c7b2
+  anchors:
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Which activation was it? :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Which activation was it?'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Which activation was it? :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Which activation was it?'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Open at the same time :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Open at the same time'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Open at the same time :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Open at the same time'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: The weights fell on the floor :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: The weights fell on the floor'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: The weights fell on the floor :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: The weights fell on the floor'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Warn the captain earlier :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Warn the captain earlier'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Warn the captain earlier :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Warn the captain earlier'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Layers of different widths :: cell 1'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Layers of different widths'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lesson-solutions.ipynb :: C6-neural-networks — Lesson solutions > Try it: The quietest
+      alarm > Try it: Exactly on the limit > Try it: Layers of different widths :: cell 2'
+    heading_path:
+    - C6-neural-networks — Lesson solutions
+    - 'Try it: The quietest alarm'
+    - 'Try it: Exactly on the limit'
+    - 'Try it: Layers of different widths'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C6-neural-networks
+  declared_concept_ids:
+  - activation-functions
+  - decision-boundaries-geometric
+  - mlp-architecture
+  - perceptron
+  - relu-activation
+  - threshold-activation
+  - weight-init-variance
+  declared_problem_ids: []
+  api_tokens:
+  - fires.sum
+  - np.abs
+  - np.allclose
+  - np.array
+  - np.ones
+  - np.sqrt
+  - np.tanh
+  - np.zeros
+  - sums.min
+  - widths.append
 - path: units/11-C6-neural-networks/lesson.ipynb
   kind: notebook
   semantic_sha256: dcbddcc59a262472ff88e19b4ace0a5b5935ee1ae438582e4ae3268bfb0d6bb3
@@ -31767,7 +32864,7 @@ notebooks:
   api_tokens: []
 - path: units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb
   kind: notebook
-  semantic_sha256: b35bc2cc8be1345ea0d21f788b5b997975f7f47a1ee80317e7faa077a36003d3
+  semantic_sha256: e032495629525d4e243ab3215051b5cf8dbfb3383867d3b17e8c5bc341aabf7b
   anchors:
   - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
       and Activations :: cell 1'
@@ -31799,6 +32896,24 @@ notebooks:
     - Checkpoint 1
     cell_ordinal: 1
   - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 1. From Weighted Sum to Decision: the Perceptron > Checkpoint 1 > Try it: The quietest alarm :: cell
+      1'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - '1. From Weighted Sum to Decision: the Perceptron'
+    - Checkpoint 1
+    - 'Try it: The quietest alarm'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 1. From Weighted Sum to Decision: the Perceptron > Checkpoint 1 > Try it: The quietest alarm :: cell
+      2'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - '1. From Weighted Sum to Decision: the Perceptron'
+    - Checkpoint 1
+    - 'Try it: The quietest alarm'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
       and Activations > 2. The Threshold Activation, as a Function :: cell 1'
     heading_path:
     - 'C6-neural-networks — Session 1: Perceptrons and Activations'
@@ -31829,6 +32944,22 @@ notebooks:
     - 2. The Threshold Activation, as a Function
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 2. The Threshold Activation, as a Function > Checkpoint 2 > Try it: Exactly on the limit :: cell 1'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - 2. The Threshold Activation, as a Function
+    - Checkpoint 2
+    - 'Try it: Exactly on the limit'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 2. The Threshold Activation, as a Function > Checkpoint 2 > Try it: Exactly on the limit :: cell 2'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - 2. The Threshold Activation, as a Function
+    - Checkpoint 2
+    - 'Try it: Exactly on the limit'
+    cell_ordinal: 2
   - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
       and Activations > 3. The Activation Family: Step, tanh, ReLU :: cell 1'
     heading_path:
@@ -31867,6 +32998,42 @@ notebooks:
     - 4. ReLU Combinations Build Piecewise-Linear Shapes
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 4. ReLU Combinations Build Piecewise-Linear Shapes > Checkpoint 4 > Try it: Which activation was it?
+      :: cell 1'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - 4. ReLU Combinations Build Piecewise-Linear Shapes
+    - Checkpoint 4
+    - 'Try it: Which activation was it?'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 4. ReLU Combinations Build Piecewise-Linear Shapes > Checkpoint 4 > Try it: Which activation was it?
+      :: cell 2'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - 4. ReLU Combinations Build Piecewise-Linear Shapes
+    - Checkpoint 4
+    - 'Try it: Which activation was it?'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 4. ReLU Combinations Build Piecewise-Linear Shapes > Checkpoint 4 > Try it: Open at the same time
+      :: cell 1'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - 4. ReLU Combinations Build Piecewise-Linear Shapes
+    - Checkpoint 4
+    - 'Try it: Open at the same time'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
+      and Activations > 4. ReLU Combinations Build Piecewise-Linear Shapes > Checkpoint 4 > Try it: Open at the same time
+      :: cell 2'
+    heading_path:
+    - 'C6-neural-networks — Session 1: Perceptrons and Activations'
+    - 4. ReLU Combinations Build Piecewise-Linear Shapes
+    - Checkpoint 4
+    - 'Try it: Open at the same time'
+    cell_ordinal: 2
   - anchor: 'units/11-C6-neural-networks/lessons/01-perceptrons-and-activations.ipynb :: C6-neural-networks — Session 1: Perceptrons
       and Activations > 5. Why Nonlinearity Matters: a Stack of Linear Maps Is Linear :: cell 1'
     heading_path:
@@ -31989,7 +33156,7 @@ notebooks:
   - rng.uniform
 - path: units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb
   kind: notebook
-  semantic_sha256: f23bdbc5b660c3d85372c725eb15e5ea11be0eaa08a50973403e557b542787be
+  semantic_sha256: 219dd93bf9a0f29bcd35819d71c1c4df34f5939891b260b8d431a7c9722768bd
   anchors:
   - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
       :: cell 1'
@@ -32047,6 +33214,22 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
+      > 3. A Full Forward Pass, by Hand and by NumPy > Checkpoint 3 > Try it: The weights fell on the floor :: cell 1'
+    heading_path:
+    - 'C6-neural-networks — Session 2: MLPs and Geometry'
+    - 3. A Full Forward Pass, by Hand and by NumPy
+    - Checkpoint 3
+    - 'Try it: The weights fell on the floor'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
+      > 3. A Full Forward Pass, by Hand and by NumPy > Checkpoint 3 > Try it: The weights fell on the floor :: cell 2'
+    heading_path:
+    - 'C6-neural-networks — Session 2: MLPs and Geometry'
+    - 3. A Full Forward Pass, by Hand and by NumPy
+    - Checkpoint 3
+    - 'Try it: The weights fell on the floor'
+    cell_ordinal: 2
+  - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
       > 4. One Hidden Unit = One Half-Plane Detector :: cell 1'
     heading_path:
     - 'C6-neural-networks — Session 2: MLPs and Geometry'
@@ -32065,6 +33248,22 @@ notebooks:
     - 4. One Hidden Unit = One Half-Plane Detector
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
+      > 4. One Hidden Unit = One Half-Plane Detector > Checkpoint 4 > Try it: Warn the captain earlier :: cell 1'
+    heading_path:
+    - 'C6-neural-networks — Session 2: MLPs and Geometry'
+    - 4. One Hidden Unit = One Half-Plane Detector
+    - Checkpoint 4
+    - 'Try it: Warn the captain earlier'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
+      > 4. One Hidden Unit = One Half-Plane Detector > Checkpoint 4 > Try it: Warn the captain earlier :: cell 2'
+    heading_path:
+    - 'C6-neural-networks — Session 2: MLPs and Geometry'
+    - 4. One Hidden Unit = One Half-Plane Detector
+    - Checkpoint 4
+    - 'Try it: Warn the captain earlier'
+    cell_ordinal: 2
   - anchor: 'units/11-C6-neural-networks/lessons/02-mlps-and-geometry.ipynb :: C6-neural-networks — Session 2: MLPs and Geometry
       > 5. Logic on Detectors: AND, OR, NOT :: cell 1'
     heading_path:
@@ -32204,7 +33403,7 @@ notebooks:
   - rng.uniform
 - path: units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb
   kind: notebook
-  semantic_sha256: 27226e503670db7f259e0b51aae1d6b6673e9ae0b224f3f071ac6e94e02d0a0b
+  semantic_sha256: 5e52bedf1c12e37d13cfb37d71d4e739b500d418e4c99ba7579732bd995c4723
   anchors:
   - anchor: 'units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb :: C6-neural-networks — Session 3: Initialization
       and Variance :: cell 1'
@@ -32292,6 +33491,22 @@ notebooks:
     - 4. The $1/\sqrt{C}$ Rule
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb :: C6-neural-networks — Session 3: Initialization
+      and Variance > 4. The $1/\sqrt{C}$ Rule > Checkpoint 4 > Try it: Layers of different widths :: cell 1'
+    heading_path:
+    - 'C6-neural-networks — Session 3: Initialization and Variance'
+    - 4. The $1/\sqrt{C}$ Rule
+    - Checkpoint 4
+    - 'Try it: Layers of different widths'
+    cell_ordinal: 1
+  - anchor: 'units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb :: C6-neural-networks — Session 3: Initialization
+      and Variance > 4. The $1/\sqrt{C}$ Rule > Checkpoint 4 > Try it: Layers of different widths :: cell 2'
+    heading_path:
+    - 'C6-neural-networks — Session 3: Initialization and Variance'
+    - 4. The $1/\sqrt{C}$ Rule
+    - Checkpoint 4
+    - 'Try it: Layers of different widths'
+    cell_ordinal: 2
   - anchor: 'units/11-C6-neural-networks/lessons/03-initialization-and-variance.ipynb :: C6-neural-networks — Session 3: Initialization
       and Variance > 5. Worked Exam-Style Example 3: the Init Derivation, Graded Register :: cell 1'
     heading_path:
@@ -32631,7 +33846,7 @@ notebooks:
   - np.isclose
 - path: units/11-C6-neural-networks/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: 3759d4457e7fef0c17fc4eabe393c78c1867c2da0f873634e671ab7ed1bbaaa7
+  semantic_sha256: ade4f79624c239592a83dbe04841688a31e1b355e46d506baa2f7345e67b5418
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p05.ipynb :: C6-neural-networks — Practice p05 :: cell 1'
     heading_path:
@@ -32701,7 +33916,7 @@ notebooks:
   - rng.normal
 - path: units/11-C6-neural-networks/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: c5ad42490b0ac1e35b0ef78676af703866aa4f2c7db5858eae907a04f765ad47
+  semantic_sha256: 7e049ba3c2909c331f6a9de31096441add8f6d63d1c05baf36b55959b37eb5ce
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p06.ipynb :: C6-neural-networks — Practice p06 :: cell 1'
     heading_path:
@@ -32768,7 +33983,7 @@ notebooks:
   - rng.normal
 - path: units/11-C6-neural-networks/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: bff1e54831c93a4a67e4c159982eca88d746cbd17211d7a5d1bb5ebadc8d2e80
+  semantic_sha256: 50356f3ccff326fbdd7eda6ed61eae9d2eab0e5287edfad8cfefdbf0cd45dd27
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p07.ipynb :: C6-neural-networks — Practice p07 :: cell 1'
     heading_path:
@@ -32836,7 +34051,7 @@ notebooks:
   - np.maximum
 - path: units/11-C6-neural-networks/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 06451bab8437074aa2dec68667c4ca8ba798435b590205f6da5bd607a5a7d105
+  semantic_sha256: a6786eae5ab0a2f603a9a546b0399839d3868dcf12621690f4b2e985a14f2c90
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p08.ipynb :: C6-neural-networks — Practice p08 :: cell 1'
     heading_path:
@@ -32900,7 +34115,7 @@ notebooks:
   - np.array
 - path: units/11-C6-neural-networks/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 25716d74339d355ab532c8fdca6323553da6934deb7dbbf311307e22c0d3edfa
+  semantic_sha256: 915db683a068e2c667bdc87d319f53fc6672bb9aaa438481dea4c885c0c122f4
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p09.ipynb :: C6-neural-networks — Practice p09 :: cell 1'
     heading_path:
@@ -32965,7 +34180,7 @@ notebooks:
   - rng.uniform
 - path: units/11-C6-neural-networks/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 3d96e35c15d6c61554a8747d47f3b2afb9133f335ba008ae2834ea18e2e88c4e
+  semantic_sha256: 70e2cda2fc8f78df3550e3a4f51e9ad7b7bb1cc1dba5c3bcdbc515650cce6799
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p10.ipynb :: C6-neural-networks — Practice p10 :: cell 1'
     heading_path:
@@ -33202,7 +34417,7 @@ notebooks:
   - z_samples.var
 - path: units/11-C6-neural-networks/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 56baf0ee4e0e690dd235e81035f8ce45749ff1d03f7f8c9996e03afc350d0b24
+  semantic_sha256: f49ed9fd3fcc224ebae0613d7193e51b503b5e7c96db7fe3c02dbaf842535b14
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p13.ipynb :: C6-neural-networks — Practice p13 :: cell 1'
     heading_path:
@@ -33273,7 +34488,7 @@ notebooks:
   - rng.uniform
 - path: units/11-C6-neural-networks/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 6d5fb5365723f1a7b0c6ba0364d1af6c70dc812c2bfba28c91d25ed65c89655f
+  semantic_sha256: 1328db9c5ccfa7f4df405f03708bd03ff83361f7cb270b6c0b4cf765ba9a8316
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p14.ipynb :: C6-neural-networks — Practice p14 :: cell 1'
     heading_path:
@@ -33419,7 +34634,7 @@ notebooks:
   - np.stack
 - path: units/11-C6-neural-networks/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: a5d3aa9b3a5ceacff3ac0f440adb6a54c31faebb72565cf45c8e747a736dc8f3
+  semantic_sha256: faf0b49c5a10604e442754c1cc2f83caf6b9c8317422a159264cd69f0df032ac
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p16.ipynb :: C6-neural-networks — Practice p16 :: cell 1'
     heading_path:
@@ -33445,7 +34660,7 @@ notebooks:
   api_tokens: []
 - path: units/11-C6-neural-networks/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: c82a9545ce5a28f1a7b8ba0deb2400a5389e9580d34b0d0ad546b1982cea0266
+  semantic_sha256: 08a7df585a9516698dc96c4e3c9ba50d71619656d2d26059252ee0f246020cc3
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p16_solution.ipynb :: C6-neural-networks — Practice p16 — Solution :: cell
       1'
@@ -33495,7 +34710,7 @@ notebooks:
   - spreads.append
 - path: units/11-C6-neural-networks/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: ab1b14f9f340bbd554097073c0c91c965d6956025d4b414e0c7b0d22513ebbbc
+  semantic_sha256: d1066b47064b6ea74161f021a806127d9b1298124eb20e78b179175080177633
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p17.ipynb :: C6-neural-networks — Practice p17 :: cell 1'
     heading_path:
@@ -33569,7 +34784,7 @@ notebooks:
   - verts.mean
 - path: units/11-C6-neural-networks/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 36208e77b8419e7e4c1442b3141f84fa807969a1cdcfc6aa76453246f2a12093
+  semantic_sha256: e8f1b99852edf5da59fa51912dd9ecf984ab3d2bcd6258e4d8692b70c37250fc
   anchors:
   - anchor: 'units/11-C6-neural-networks/practice/p18.ipynb :: C6-neural-networks — Practice p18 :: cell 1'
     heading_path:
@@ -33948,6 +35163,126 @@ notebooks:
   - weight-init-variance
   declared_problem_ids: []
   api_tokens: []
+- path: units/12-F6-svd-spectral/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: cbdc4d5980084c0564f7e0b2dceb3a184ccf84ff59cd673d8b2f5b3feda4fecb
+  anchors:
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix :: cell 2'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    cell_ordinal: 2
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine :: cell 2'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    cell_ordinal: 2
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: U is gone :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: U is gone'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: U is gone :: cell 2'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: U is gone'
+    cell_ordinal: 2
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: Read them off the columns :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: Read them off the columns'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: Read them off the columns :: cell 2'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: Read them off the columns'
+    cell_ordinal: 2
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: A matrix cut into tiles :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: A matrix cut into tiles'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: A matrix cut into tiles :: cell 2'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: A matrix cut into tiles'
+    cell_ordinal: 2
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: The best copy without an SVD :: cell 1'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: The best copy without an SVD'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lesson-solutions.ipynb :: F6-svd-spectral — Lesson solutions > Try it: A hole in the
+      matrix > Try it: One small run of the machine > Try it: The best copy without an SVD :: cell 2'
+    heading_path:
+    - F6-svd-spectral — Lesson solutions
+    - 'Try it: A hole in the matrix'
+    - 'Try it: One small run of the machine'
+    - 'Try it: The best copy without an SVD'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - F6-svd-spectral
+  declared_concept_ids:
+  - eigenvalues-eigenvectors
+  - frobenius-norm
+  - low-rank-approximation
+  - singular-values
+  - spectral-decomposition
+  - svd
+  declared_problem_ids: []
+  api_tokens:
+  - np.abs
+  - np.argsort
+  - np.array
+  - np.diag
+  - np.diff
+  - np.linalg.eigh
+  - np.linalg.norm
+  - np.sort
+  - np.sqrt
+  - tile_squares.sum
+  - worn_matrix.copy
 - path: units/12-F6-svd-spectral/lesson.ipynb
   kind: notebook
   semantic_sha256: fce0baf90d8f1c2dfc6d9c02c1779d227cd3689dbe34f28df38135169887df56
@@ -33983,7 +35318,7 @@ notebooks:
   api_tokens: []
 - path: units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb
   kind: notebook
-  semantic_sha256: dfb82ba6fb69be08c46f32231316202f263db897d9d945b72536ccda2bc8e1b2
+  semantic_sha256: 6d70c0b4cd7f41262eb16c24148febeef5134059d59e61d59bd949871bea007d
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb :: F6-svd-spectral — Session 1: Eigenvalues
       and Eigenvectors :: cell 1'
@@ -34033,6 +35368,22 @@ notebooks:
     - 2. The Eigen Equation $S q = \lambda q$
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb :: F6-svd-spectral — Session 1: Eigenvalues
+      and Eigenvectors > 2. The Eigen Equation $S q = \lambda q$ > Checkpoint 2 > Try it: A hole in the matrix :: cell 1'
+    heading_path:
+    - 'F6-svd-spectral — Session 1: Eigenvalues and Eigenvectors'
+    - 2. The Eigen Equation $S q = \lambda q$
+    - Checkpoint 2
+    - 'Try it: A hole in the matrix'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb :: F6-svd-spectral — Session 1: Eigenvalues
+      and Eigenvectors > 2. The Eigen Equation $S q = \lambda q$ > Checkpoint 2 > Try it: A hole in the matrix :: cell 2'
+    heading_path:
+    - 'F6-svd-spectral — Session 1: Eigenvalues and Eigenvectors'
+    - 2. The Eigen Equation $S q = \lambda q$
+    - Checkpoint 2
+    - 'Try it: A hole in the matrix'
+    cell_ordinal: 2
   - anchor: 'units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb :: F6-svd-spectral — Session 1: Eigenvalues
       and Eigenvectors > 3. Finding Eigenvalues by Hand: the Dependent-Rows Route :: cell 1'
     heading_path:
@@ -34223,7 +35574,7 @@ notebooks:
   - rng.normal
 - path: units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb
   kind: notebook
-  semantic_sha256: 4c99980dde2139c489443e14b9d9e6e8968b7ce09cd67517d5e223a41211ecf8
+  semantic_sha256: 6145004e46ea67fae915782f25358f82f78c218d3aca61ab246021d8dd4d87cd
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb :: F6-svd-spectral — Session 2: The Spectral
       Decomposition :: cell 1'
@@ -34292,6 +35643,24 @@ notebooks:
     - 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb :: F6-svd-spectral — Session 2: The Spectral
+      Decomposition > 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$ > Checkpoint 3 > Try it: One small run of
+      the machine :: cell 1'
+    heading_path:
+    - 'F6-svd-spectral — Session 2: The Spectral Decomposition'
+    - 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$
+    - Checkpoint 3
+    - 'Try it: One small run of the machine'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb :: F6-svd-spectral — Session 2: The Spectral
+      Decomposition > 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$ > Checkpoint 3 > Try it: One small run of
+      the machine :: cell 2'
+    heading_path:
+    - 'F6-svd-spectral — Session 2: The Spectral Decomposition'
+    - 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$
+    - Checkpoint 3
+    - 'Try it: One small run of the machine'
+    cell_ordinal: 2
   - anchor: 'units/12-F6-svd-spectral/lessons/02-spectral-decomposition.ipynb :: F6-svd-spectral — Session 2: The Spectral
       Decomposition > 4. The Atom View: $S = \sum_i \lambda_i\, q_i q_i^{\mathsf T}$ :: cell 1'
     heading_path:
@@ -34434,7 +35803,7 @@ notebooks:
   - vals.min
 - path: units/12-F6-svd-spectral/lessons/03-svd.ipynb
   kind: notebook
-  semantic_sha256: 0f0eabb6075216808751d72b927c0a8d74c5e01b91b40c34219208d170bd9a49
+  semantic_sha256: d9c1eef6fbdb479726aad2a00eb864193f6a32e5891993c03f1a031d52543ba2
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
       :: cell 1'
@@ -34491,6 +35860,40 @@ notebooks:
     - 3. `np.linalg.svd` — and How Tool Legality Works From Here On
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
+      > 3. `np.linalg.svd` — and How Tool Legality Works From Here On > Checkpoint 3 > Try it: U is gone :: cell 1'
+    heading_path:
+    - 'F6-svd-spectral — Session 3: The Singular Value Decomposition'
+    - 3. `np.linalg.svd` — and How Tool Legality Works From Here On
+    - Checkpoint 3
+    - 'Try it: U is gone'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
+      > 3. `np.linalg.svd` — and How Tool Legality Works From Here On > Checkpoint 3 > Try it: U is gone :: cell 2'
+    heading_path:
+    - 'F6-svd-spectral — Session 3: The Singular Value Decomposition'
+    - 3. `np.linalg.svd` — and How Tool Legality Works From Here On
+    - Checkpoint 3
+    - 'Try it: U is gone'
+    cell_ordinal: 2
+  - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
+      > 3. `np.linalg.svd` — and How Tool Legality Works From Here On > Checkpoint 3 > Try it: Read them off the columns ::
+      cell 1'
+    heading_path:
+    - 'F6-svd-spectral — Session 3: The Singular Value Decomposition'
+    - 3. `np.linalg.svd` — and How Tool Legality Works From Here On
+    - Checkpoint 3
+    - 'Try it: Read them off the columns'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
+      > 3. `np.linalg.svd` — and How Tool Legality Works From Here On > Checkpoint 3 > Try it: Read them off the columns ::
+      cell 2'
+    heading_path:
+    - 'F6-svd-spectral — Session 3: The Singular Value Decomposition'
+    - 3. `np.linalg.svd` — and How Tool Legality Works From Here On
+    - Checkpoint 3
+    - 'Try it: Read them off the columns'
+    cell_ordinal: 2
   - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
       > 4. Shapes: Tall vs Wide, Thin vs Full :: cell 1'
     heading_path:
@@ -34621,7 +36024,7 @@ notebooks:
   - rng.normal
 - path: units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb
   kind: notebook
-  semantic_sha256: ffa177a09690544b9b5597922214d7e3d265ecb581cd5d6f10e01a04fce766a3
+  semantic_sha256: 1dd571386afd1f4e1ce52ff6e3e93897af498fcaee5343fb88d19505ccfec691
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
       Norm and Low-Rank :: cell 1'
@@ -34652,6 +36055,24 @@ notebooks:
     - '1. The Frobenius Norm: a Matrix''s Length'
     - Checkpoint 1
     cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
+      Norm and Low-Rank > 1. The Frobenius Norm: a Matrix''s Length > Checkpoint 1 > Try it: A matrix cut into tiles :: cell
+      1'
+    heading_path:
+    - 'F6-svd-spectral — Session 4: The Frobenius Norm and Low-Rank'
+    - '1. The Frobenius Norm: a Matrix''s Length'
+    - Checkpoint 1
+    - 'Try it: A matrix cut into tiles'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
+      Norm and Low-Rank > 1. The Frobenius Norm: a Matrix''s Length > Checkpoint 1 > Try it: A matrix cut into tiles :: cell
+      2'
+    heading_path:
+    - 'F6-svd-spectral — Session 4: The Frobenius Norm and Low-Rank'
+    - '1. The Frobenius Norm: a Matrix''s Length'
+    - Checkpoint 1
+    - 'Try it: A matrix cut into tiles'
+    cell_ordinal: 2
   - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
       Norm and Low-Rank > 2. The Master Identity: $\lVert W \rVert_F^2 = \sum_i \sigma_i^2$ :: cell 1'
     heading_path:
@@ -34728,6 +36149,24 @@ notebooks:
     - '5. Eckart–Young: Truncation Is Unbeatable (Stated)'
     - Checkpoint 5
     cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
+      Norm and Low-Rank > 5. Eckart–Young: Truncation Is Unbeatable (Stated) > Checkpoint 5 > Try it: The best copy without
+      an SVD :: cell 1'
+    heading_path:
+    - 'F6-svd-spectral — Session 4: The Frobenius Norm and Low-Rank'
+    - '5. Eckart–Young: Truncation Is Unbeatable (Stated)'
+    - Checkpoint 5
+    - 'Try it: The best copy without an SVD'
+    cell_ordinal: 1
+  - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
+      Norm and Low-Rank > 5. Eckart–Young: Truncation Is Unbeatable (Stated) > Checkpoint 5 > Try it: The best copy without
+      an SVD :: cell 2'
+    heading_path:
+    - 'F6-svd-spectral — Session 4: The Frobenius Norm and Low-Rank'
+    - '5. Eckart–Young: Truncation Is Unbeatable (Stated)'
+    - Checkpoint 5
+    - 'Try it: The best copy without an SVD'
+    cell_ordinal: 2
   - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
       Norm and Low-Rank > 6. Why Truncate? The Storage Arithmetic > Checkpoint 6 :: cell 1'
     heading_path:

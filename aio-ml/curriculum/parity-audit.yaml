@@ -5977,7 +5977,7 @@ units:
     inputs: {SEED: given, rng: given, 'n, C': given, W_mat: given, X_mat: given}
     names: [var_est, anchor_gap]
   - id: C6-p13
-    fingerprint: 8b62fbc778042380
+    fingerprint: 3c9885afb4a7efbd
     kind: code
     packages: [numpy]
     slots:
@@ -6017,10 +6017,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: 8b62fbc778042380
+    reviewed: 3c9885afb4a7efbd
     review_digest: 38ecf2d3df50585b
   - id: C6-p14
-    fingerprint: 0fa8ab168c302360
+    fingerprint: 9aa64603a12e9800
     kind: code
     packages: [numpy]
     slots:
@@ -6076,7 +6076,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: 0fa8ab168c302360
+    reviewed: 9aa64603a12e9800
     review_digest: f6d3e885e7c534da
   - id: C6-p15
     fingerprint: 36655b91a8b28365

@@ -1,6 +1,6 @@
 # Plan aio-011 — Roll-out 2: scored checks and Try-its for C2, C3, C5 and C6, and the Try-its of C1 and F6
 
-**Status:** plan gate CLOSED on v4 (2026-12-31).
+**Status:** plan gate CLOSED on v4, content gate CLOSED (2026-12-31).
 **Spec:** design 019 v6 D3 to D9 and §3; the audit tables of aio-004; the mechanisms of aio-006 and aio-007; the rules and lessons of aio-008 (its Phase A Condition and Rules bind here, word for word).
 **Repositories:** py4aio, mirrored to py4kids; the browser run, the ledgers and the deployment are py4kids only.
 **Needs first:** aio-008 merged in py4aio. The branch is then rebuilt on `main`, and warnings and counts are listed again.
@@ -148,5 +148,27 @@ Exactly aio-008's Phase D, with these numbers: all 86 practice items of C2, C3, 
 - **[codex] gpt-6.3-astra: APPROVE.** **[opus] Opus 5.6: APPROVE WITH NITS** stands from round 2, its nits folded.
 
 ## Content Review
+
+Every scored item and Try-it was solved blind by both reviewers, in slices, and graded with trial programs from the first round on; all blind values agree with the solutions.
+Before the gate, independent solvers judged the 39 Try-its strictly: 9 of them went back to their authors because a student could answer them without the section.
+
+### Round 1 (C2 and C3 at eee048a, the others up to e3fa532)
+- **[opus] Opus 5.6: APPROVE WITH NITS**, all six units. **[codex] gpt-6.1-terra: APPROVE WITH NITS** for C3's problems and F6's Try-its, **REJECT** for the other slices.
+- All `[FIXED]` unless noted:
+  - Wrong work that passed: a function that ignores an argument (C2 p08) or has the number of rows typed in; almost-whole numbers (C6 p09); a detector just off its boundary (C6 p13); overwritten matrices and one null vector of two (Try-its of C6 and C2); given data read from the student's own, changeable names (C6 p18, p21).
+  - Correct work that failed: a large multiple of a null vector (C2 p24); a set that broke its statement's promise (C2's lasso Try-it); starters without NumPy (three in C1).
+  - Honesty: data that vary where a statement invites hand work (names sentence in ten items); substituted tables that were no fits of their data (C2 p10, p14); hand work that had been worded away (C6 p16) or is not checked (four Try-its); evidence called proof (two Try-its of C1).
+  - Texts that told too much: a bound in `require` (C6 p17), comments on sets.
+  - `[WONTFIX]` [codex] C5 p21's three ticked values: few plausible values are checklist lines by design; the lines now say what the student confirms. A norm scaled by 1e8 (C2 p24) is no case to serve.
+- Each kind of fault was then searched in all items of the six units.
+
+### Round 2 (e3fa532) and round 3 (5ae174b): CONSENSUS
+- **[codex]: APPROVE**, every slice. **[opus]: APPROVE**, every unit but C6, where it found that the new boundary tests refused right detectors scaled by 0.1 or 1/3 (rounding). `[FIXED]`: C6 p13 and p14 ask for the numbers of the constraints as they stand; APPROVE with that sentence.
+
+### Follow-ups, older than this plan (own errata and repair plan)
+- The printed tables of C2 p10 and p14 are no fits of the seeded data at the stated strengths; a repair changes printed answers.
+- Six items of merged units let an ignored argument pass, eight a typed size (F1 to F6); some `require` lines of merged units tell a result.
+- Lessons of C2 and C3 hold code that practice items ask for; C3 p10, p13, p14, p15 and p17 have loose or telling sentences.
+- NumPy in the browser raises no `LinAlgError`.
 
 ## Post-Execution Report
