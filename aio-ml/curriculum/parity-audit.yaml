@@ -7436,51 +7436,53 @@ units:
     cell: f7s1-sec1
     heading: '1. Quadratic forms: an energy audit'
     tryit: program
-    task: Compute the quadratic energies of a list of vectors for several symmetric matrices, and mark each matrix
-      as refuted or still undecided.
+    task: From the quadratic energies of several symmetric matrices at a few given vectors alone, tell which matrices
+      are proved not to be positive semidefinite, and which are proved not to be positive definite.
   - concept: kernel-validity
     notebook: lessons/01-psd-matrices-and-kernels.ipynb
     cell: f7s1-sec5
     heading: 5. The finite-Gram definition of a valid kernel
     tryit: program
-    task: Refute the negative distance between two numbers as a kernel by choosing a short input list and coefficients,
-      building the matrix and showing a negative energy.
+    task: Write a function for the number that the finite-Gram requirement tests, then refute both the distance
+      between two numbers and its negative as kernels, with one input list and two lists of coefficients of one's
+      own choice.
   - concept: convex-sets
     notebook: lessons/03-convex-sets-functions-and-optimality.ipynb
     cell: a64fbc13
     heading: 1. Convex sets contain every segment
     tryit: program
-    task: Write a membership test for a ring-shaped region, then find two of its points and a blend of them that
-      falls outside.
+    task: Write a membership test for a ring, then find two of its points whose midpoint stays inside while another
+      combination falls outside, and two points whose combinations all stay inside.
   - concept: convex-functions
     notebook: lessons/03-convex-sets-functions-and-optimality.ipynb
     cell: 3c6d869a
     heading: 3. Convex functions and Jensen's inequality
     tryit: program
-    task: Find two inputs and a blend weight that refute the convexity of the sine function, and two inputs between
-      which every tested blend fails to refute it.
+    task: Write a test that tells whether the values of a function at three inputs, not equally spaced, refute its
+      convexity; then find three inputs that refute it for the sine, and two between which nothing refutes it.
   - concept: first-order-optimality
     notebook: lessons/03-convex-sets-functions-and-optimality.ipynb
     cell: a587fcee
     heading: 6. From local information to global optimality
     tryit: program
-    task: For a convex parabola on an interval that misses its flat point, apply the gradient condition at both
-      ends against a grid of feasible points, and report the minimizer.
+    task: From the gradient of a secret convex cost at one allowed plan and the corners of the allowed polygon,
+      tell which corners are proved to cost at least as much, and whether the plan is proved to be the cheapest
+      of all.
   - concept: lagrangians
     notebook: lessons/04-lagrangians-duality-and-certificates.ipynb
     cell: 2a7b4cf2
     heading: 1. Fix the minimization sign convention first
     tryit: program
-    task: Rewrite a lower-bound constraint in the standard form, code the Lagrangian, and test at feasible points
-      for which multiplier signs it never exceeds the objective.
+    task: For plans with one 'at most' and one 'at least' limit, compute the Lagrangian of each plan for two given
+      multipliers, and tell for which plans it stays at or below the cost whatever nonnegative multipliers are chosen.
   - concept: optimization-duality
     notebook: lessons/04-lagrangians-duality-and-certificates.ipynb
     cell: 841429c7
     heading: 2. The dual function and weak-duality direction
     tryit: program
-    task: A short list holds every plan that may be chosen, each with a cost and a shortfall that must not be positive;
-      for several multipliers take the least cost plus multiplier times shortfall over the whole list, and report
-      the best of these lower bounds beside the cost of the cheapest allowed plan.
+    task: A short list holds every plan, each with a cost and a constraint value; compute the dual function at several
+      tried numbers, the best lower bound that those of them prove which may serve as multipliers, and the cost
+      of the cheapest allowed plan.
   items:
   - id: F7-p01
     fingerprint: 832acee9201ce4df
