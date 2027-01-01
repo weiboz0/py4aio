@@ -593,12 +593,13 @@ right_square = (row_pred - true_target) ** 2
 mse_fixed = mse_before + (right_square - wrong_square) / n_rows
 mse_dropped = mse_before + (mse_before - wrong_square) / (n_rows - 1)
 ''')],
-    "c2-try-normal-equations": [("opus", '''\
+    "c2-try-normal-equations": [("opus: a clinic's own fit gives back its right-hand side", '''\
+rhs_a = gram_a @ beta_a
+rhs_b = gram_b @ beta_b
 joint_beta = np.linalg.solve(gram_a + gram_b, rhs_a + rhs_b)
-'''), ("opus: the pseudoinverse of the joint Gram matrix", '''\
-joint_gram = np.sum([gram_a, gram_b], axis=0)
-joint_rhs = np.sum([rhs_a, rhs_b], axis=0)
-joint_beta = np.linalg.pinv(joint_gram) @ joint_rhs
+'''), ("opus: clinic A's fit, moved by what clinic B disagrees with", '''\
+pull_of_b = (gram_b * (beta_b - beta_a)).sum(axis=1)
+joint_beta = beta_a + np.linalg.pinv(gram_a + gram_b) @ pull_of_b
 ''')],
     "c2-try-rank-and-pseudoinverse": [("opus: a settled row is its own projection onto the row space", '''\
 P_row = np.linalg.pinv(seen_rows) @ seen_rows
