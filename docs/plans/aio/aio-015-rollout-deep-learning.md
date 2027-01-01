@@ -1,9 +1,9 @@
 # Plan aio-015 — Roll-out 5: the deep-learning book, and the two completeness flags
 
-**Status:** plan gate, v2.
+**Status:** plan gate, v3.
 **Spec:** design 019 v6 D3 to D9 and §3; the mechanisms of aio-006 and aio-007; the Condition and Rules of aio-008, the swept rules and sliced gate of aio-011, and what aio-012 settled bind here.
 **Repository:** py4aio only. By design 020 (approved by the owner on 2026-12-31, merged into py4aio before this plan) no new AI content goes into py4kids, and its step 6 ends the mirroring rule of D-007; the page side comes with the first AI release from the shared website.
-**Needs first:** aio-012 and aio-013 merged, in this order: phase D uses aio-013's harness, and phase E closes both books.
+**Needs first:** design 020 merged into py4aio; aio-012 and aio-013 merged, in this order: phase D uses aio-013's harness, and phase E closes both books.
 **Autopilot** per AGENTS.md.
 
 ## Goal
@@ -21,7 +21,7 @@
 B2-019 p23 changes its statement only.
 
 Torch does not run on the page. Nearly all practice here needs it, so it keeps its self-check, and every new Try-it is a short answer that needs no torch: 26 concepts get one.
-All 7 references passed with trial sets in CPython and in the browser's Python. No package-bound item can be scored without splitting its page; that is a follow-up.
+All 7 references passed with trial sets in CPython and in the browser's Python; B2-019 p06 and B2-021 p24 are tried again in phase B, because their rows changed since. No package-bound item can be scored without splitting its page; that is a follow-up.
 **This plan is public** and says what is done, not what an answer is.
 
 ## Phase A — rows and statements
@@ -29,7 +29,7 @@ All 7 references passed with trial sets in CPython and in the browser's Python. 
 | Item | Trouble | Decision |
 |---|---|---|
 | B2-019 p06 | each kind of invalid input is tried in one role only | wrong type, rank, empty axis and non-finite entries in each of the three arrays; sets in which the faulty role changes |
-| B2-019 p07, p10 | `.T` and loops are only checklist lines, and the statements forbid less than a ban would | both statements say "no loop and no comprehension inside the function", then the ban holds there; p07's `x.T` is banned inside the function only |
+| B2-019 p07, p10 | `.T` and loops are only checklist lines, and the statements forbid less than a ban would | both statements say "no loop and no comprehension inside the function or in a helper that it calls", which is what the ban sees; p07's `x.T` is banned inside the function only |
 | B2-019 p08 | a predicate refuses lists | `np.asarray`; other widths |
 | B2-019 p09 | some rows and columns are never compared; zero is not tried as a length or width; a stated type is not tested; values on rounding boundaries | every entry, by a mixture; zero in each role; the type; 8 decimals |
 | B2-019 p23 | the row varies both arrays already, and no sentence says so | the sentence |
@@ -45,29 +45,30 @@ One case author for the 7 items, one independent solver, as in aio-012.
 
 Statements by two authors (B2-020 with B2-021; B2-022 to B2-024), strict judgment by an independent solver, then solutions.
 
-**New tasks** (each was tried with numbers by a reviewer; the instances are private)
+**New tasks** (proposed or checked by a reviewer, about half with numbers; the private brief has the instances, and the solver tries each with numbers)
 
 | Try-it | Why another | New task |
 |---|---|---|
 | 020 embedding training | near p13 | different IDs in mixed order, gradients of the batch's mean loss: named entries of the table after one step, one of them in a row that was not looked up |
-| 020 learned-token-embedding | Checkpoint 1B; matching rows needs no lesson | a table, an output and four input matrices: which of them is a one-hot lookup that gives this output |
+| 020 learned-token-embedding | Checkpoint 1B; matching rows needs no lesson | a table, an output and four input matrices: which of them is a one-hot lookup that gives this output. One of the others gives it too and is no lookup |
 | 020 language-transformer | Checkpoint 1A, p23, mock | backwards: from the logits' shape and the number of values in the token table to all four sizes |
-| 020 causal-language-modeling | mock 1.8, p18, p23, a Try-it of B2-019 | a long text cut into rows, each shifted as taught: which places of the text are never a target |
-| 020 fine-tuning | one number copied, the other from Book 1 | an encoder, an old head left behind and a new one: values that arrive trained, and values that each of two stages may change |
+| 020 causal-language-modeling | mock 1.8, p18, p23, a Try-it of B2-019 | a long text cut into rows without overlap, each shifted as taught: which places of the text are never a target |
+| 020 fine-tuning | one number copied, the other from Book 1 | an encoder, an old head left behind and a new one: values that arrive trained, and values that may change while the encoder is frozen and while everything is trained |
 | 020 task-design | Checkpoints 1A, 2A, 7A; counting | sentences of different lengths: loss terms for classifying, tagging and next-token generation |
 | 021 vision-transformers | p01, p13 | from one pixel to its token and its place in the flattened patch |
-| 021 unet | Checkpoints 2A, 2B, p15, p23; not yet taught at its place | one convolution without padding: the side of the skip and of the bottleneck |
-| 022 autoencoder | Checkpoint 1A, p04 | sizes of encoder and decoder given: from how many rows on does storing take strictly less room |
+| 021 unet | Checkpoints 2A, 2B, p15, p23; not yet taught at its place | the **first** convolution has lost its padding, the bottleneck's has not: the side of the skip and of the bottleneck |
+| 022 multivariate Gaussian | Checkpoint 4B of B2-024; one sum | several directions of the same length and one covariance matrix: along which one the data spread least |
+| 022 autoencoder | Checkpoint 1A, p04 | sizes of both networks given, and the student decides what must be kept to rebuild the rows: from how many rows on does storing take strictly less room |
 | 022 variational-autoencoder | Checkpoint 4A, p16; the lesson's condition on the encoder | the evidence, the bounds of two encoders and their KL to the prior: each one's reconstruction term and KL to the true posterior |
-| 023 GAN | Checkpoint 1A; arithmetic | four simple generators with the same noise: which have the distribution of the first |
-| 023 DDPM | repeats Checkpoint 1A | noise draws for one chain up to a middle step, and network calls for several new rows |
+| 023 GAN | Checkpoint 1A; arithmetic | four simple generators with the same noise: which have the distribution of the first. At least one has it with another formula |
+| 023 DDPM | repeats Checkpoint 1A | noise draws for one chain that goes step by step to a middle step, and network calls for several new rows that are made one after the other, not in a batch |
 | 023 stable-diffusion | Checkpoint 6A, p05 | the autoencoder's shrink factor, and how often its encoder, the denoiser (one run for each step, no guidance) and its decoder run for one new picture |
 | 024 gpu-colab-l4-workflow | Checkpoints 1A, 1B, p02 | an alias of the input batch kept before the move, a rebound name, a tensor made in `forward`, a registered one: which are on the GPU |
-| 024 experiment-design | p24 (c) | five planned comparisons: which are testable hypotheses in the sense of the section |
+| 024 experiment-design | p24 (c) | five planned comparisons: which are testable hypotheses in the sense of the section. Each faulty one breaks exactly one of its four parts, by a plain fact in the table |
 | 024 evaluation | two means to compare | predicted and true values of several quantities, one of which is not scored: the metric for two models |
 | 024 mixture-parameter-regression | Checkpoint 1A, p11 | four parameter lists: which describe the given function, and which is the canonical vector of this function |
 
-**Clearer form, same idea:** 020 masked language modeling, pretraining objectives; 021 graph; 022 Gaussian (weights that are not 1, unlike Checkpoint 4B of B2-024), KL.
+**Clearer form, same idea:** 020 masked language modeling, pretraining objectives; 021 graph; 022 KL.
 **As planned:** 021 detection; 022 reparameterization; 024 pseudo-labels, inverse problem.
 
 **Rules for short answers, from aio-012's gate:**
@@ -101,3 +102,7 @@ Near a Set B, C or mock problem, so judged first: 020 causal language modeling (
 - **[codex] gpt-6.3-astra: REJECT.** Eight must-fix, four should-fix; all `[FIXED]` in v2. Counts confirmed: 148 practice items, 7 scored, 26 boxes, 186 concepts.
 - **[opus] Opus 5.6: REJECT,** with trials and a concrete instance of every box. Six must-fix, six should-fix, three small; all `[FIXED]` in v2.
 - Found by both: one box equal to a mock problem; bans wider than the words; invalid inputs in one role only; an example against the lesson's own condition; boxes that are arithmetic; the order of the plans.
+
+### Round 2 (fba3703, v2)
+- **[codex] gpt-6.3-astra: REJECT.** Nine of twelve closed; helpers under a loop ban, the Gaussian box and batches in the diffusion box `[FIXED]` in v3.
+- **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; eight points of wording `[FIXED]` in v3.
