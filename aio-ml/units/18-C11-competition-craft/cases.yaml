@@ -1,0 +1,86 @@
+cases_version: 1
+unit: C11-competition-craft
+complete: true
+items:
+  C11-p05:
+    rounding: {digits: 9}
+  C11-p06:
+    rounding: {digits: 9}
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+  C11-p07:
+    require:
+    - np.sum(y_true == "thrives") != np.sum(y_pred == "thrives")
+    - '{("struggles", "struggles"), ("thrives", "thrives")} <= set(zip(y_true.tolist(), y_pred.tolist()))'
+    sets:
+    - y_true: 'np.array(["struggles", "thrives"])[(np.random.default_rng(1).random(37) < 0.7).astype(int)]'
+      y_pred: 'np.array(["struggles", "thrives"])[(np.random.default_rng(51).random(37) < 0.6).astype(int)]'
+    - y_true: 'np.array(["struggles", "thrives"])[(np.random.default_rng(2).random(53) < 0.4).astype(int)]'
+      y_pred: 'np.array(["struggles", "thrives"])[(np.random.default_rng(52).random(53) < 0.6).astype(int)]'
+    - y_true: 'np.array(["struggles", "thrives"])[(np.random.default_rng(3).random(29) < 0.5).astype(int)]'
+      y_pred: 'np.array(["struggles", "thrives"])[(np.random.default_rng(53).random(29) < 0.35).astype(int)]'
+  C11-p08:
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+    - {SEED: '7'}
+    - {SEED: '11'}
+  C11-p09:
+    rounding:
+      X_work, all rows (mixed together): {digits: 10}
+      X_sim, all rows (mixed together): {digits: 10}
+    sets:
+    - {SEED: '16'}
+    - {SEED: '33'}
+    - {SEED: '8'}
+  C11-p10:
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+    - {SEED: '7'}
+  C11-p13:
+    rounding:
+      X, all 600 rows (mixed together): {digits: 9}
+      y, all 600 labels (mixed together): {digits: 9}
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+    - {SEED: '7'}
+  C11-p14:
+    sets:
+    - {SEED: '3'}
+    - {SEED: '9'}
+    - {SEED: '10'}
+  C11-p15: {}
+  C11-p17:
+    sets:
+    - {SEED: '26'}
+    - {SEED: '49'}
+    - {SEED: '1175'}
+    unreachable:
+    - at: '4:14'
+      reason: The given line serves a model that was fitted on arrays. The solution fits tables.
+  C11-p18:
+    sets:
+    - {SEED: '51'}
+    - {SEED: '49'}
+    unreachable:
+    - at: '4:14'
+      reason: The given line serves a model that was fitted on arrays. The solution fits tables.
+    - at: '9:22'
+      reason: The line serves a model that was fitted on arrays. The solution fits tables.
+  C11-p19: {}
+  C11-p20: {}
+  C11-p24:
+    sets:
+    - {scores: 'np.array([1.5, 1.5])'}
+    - {scores: 'np.array([3.0, 1.0, 3.0, 2.0, 2.0])'}
+    - {scores: 'np.array([0.5, -2.5, 0.5, 0.5])'}
+    - {scores: 'np.array([9.5, 4.0, 4.0, 1.25, -3.0, 4.0, 0.0])'}
+    - {scores: 'np.array([-1.0, -1.0, -7.5, -0.5])'}
+    - {scores: 'np.array([6.5, 2.25, 6.5, 2.25, 6.5, 2.25, 8.0])'}
+    - {scores: 'np.array([1e-9, 0.0, 0.0, -1e-9])'}
+    - {scores: 'np.array([7.0, 7.0, 7.0, 7.0, 7.0])'}
+    - {scores: 'np.random.default_rng(4).integers(0, 6, 15) / 4'}
+    - {scores: 'np.random.default_rng(9).integers(-3, 3, 11) * 1.5'}
