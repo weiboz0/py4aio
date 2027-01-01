@@ -2713,7 +2713,7 @@ notebooks:
   api_tokens: []
 - path: units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb
   kind: notebook
-  semantic_sha256: 3d0357047a72b7e7aeadcb5069201e1f992b0ed1e91879e3f58f0e545610fe41
+  semantic_sha256: e8a02c71cbc3d915d9ad0f37802a979058ee85583ba891dc1127eed00678216b
   anchors:
   - anchor: 'units/01-F1-scientific-python/lessons/01-arrays-and-indexing.ipynb :: F1-scientific-python — Session 01: Arrays
       and Indexing :: cell 1'
@@ -11610,7 +11610,7 @@ notebooks:
   - np.sum
 - path: units/02-F2-vectors/review.ipynb
   kind: notebook
-  semantic_sha256: ae895f8263e0ddb657812de736151b0048a143c6baa63b0ad46b52d017246559
+  semantic_sha256: 3cec9e5a18daa86b1c579c699f3c0b43ce1694f5c313a170bca6305ef89861d5
   anchors:
   - anchor: 'units/02-F2-vectors/review.ipynb :: F2-vectors — Review :: cell 1'
     heading_path:
@@ -12047,7 +12047,7 @@ notebooks:
   - rates.max
 - path: units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb
   kind: notebook
-  semantic_sha256: 57a4521e29631e53d650dfaf749e7391bf7e85cbd193c7d57932614c887c44c5
+  semantic_sha256: c4faff1e2eb94befc1aee576251ab46213c5993bc04134fc888317d422ed3790
   anchors:
   - anchor: 'units/03-F3-multivar-calculus/lessons/02-chain-rule-and-sums-of-squares.ipynb :: F3-multivar-calculus — Session
       2: The Chain Rule, tanh, and Sums of Squares :: cell 1'
@@ -15626,7 +15626,7 @@ notebooks:
   - np.array_equal
 - path: units/04-F4-matrices/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: 1a7fcfa7e1b2f3bbd4960ab36764b25db1a2a6a0930e576f7eb9aa28685bd9fb
+  semantic_sha256: 8ab9b52279dbc4c9b5ca859d43226de7aab1f5741968a7a169514194633892b8
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p16.ipynb :: F4-matrices — Practice p16 :: cell 1'
     heading_path:
@@ -15652,7 +15652,7 @@ notebooks:
   - rng.normal
 - path: units/04-F4-matrices/practice/p16_solution.ipynb
   kind: notebook
-  semantic_sha256: d7ac10032a159c6933ce5dcbd7beb9f20fb96e1f8c8ea86a8b3147b766026835
+  semantic_sha256: 94ea5111de5948b7079291372b391d1f30b5b65b960dbdf4bc3102de2aff07bd
   anchors:
   - anchor: 'units/04-F4-matrices/practice/p16_solution.ipynb :: F4-matrices — Practice p16 — Solution :: cell 1'
     heading_path:
@@ -18607,7 +18607,7 @@ notebooks:
   api_tokens: []
 - path: units/05-F5-probability/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 42e67262e7fbae40d91d592c1394520a6e27ed3fe6d71723a15ca97b7478dc68
+  semantic_sha256: d2948493ddaa1f0f6dcd186a804a7a5d3b1385eb40b05e2749ac187bd2b6ca69
   anchors:
   - anchor: 'units/05-F5-probability/practice/p20.ipynb :: F5-probability — Practice p20 :: cell 1'
     heading_path:
@@ -18631,7 +18631,7 @@ notebooks:
   - math.gcd
 - path: units/05-F5-probability/practice/p20_solution.ipynb
   kind: notebook
-  semantic_sha256: 36104f65b0e316b47fc64c52d682e45da6852a9b7a0db2456044e67def4d6b72
+  semantic_sha256: edc8c35fa86496307af87741346978816afeb2fcbdc6de9d4aea076809316d03
   anchors:
   - anchor: 'units/05-F5-probability/practice/p20_solution.ipynb :: F5-probability — Practice p20 — Solution :: cell 1'
     heading_path:
@@ -18665,7 +18665,7 @@ notebooks:
   - math.gcd
 - path: units/05-F5-probability/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: 26da255016df5588cac1c47c77c6d69bad4b335211ed33b03faae7f59e8a3cad
+  semantic_sha256: 3c4e0985c3c93de40a44eb2af9c3613d2b850adc8415298e9c978207a4f70513
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21.ipynb :: F5-probability — Practice p21 :: cell 1'
     heading_path:
@@ -18694,7 +18694,7 @@ notebooks:
   - rain.reshape
 - path: units/05-F5-probability/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: e04ca4fe310f33b145fa49dbaae4c5066c9df227f78bd86be17b259afe9d2e72
+  semantic_sha256: e64930499a3deaed4caff1506c6fe6d5e133ff6c23b7a19f1ca10768da815bb0
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21_solution.ipynb :: F5-probability — Practice p21 — Solution :: cell 1'
     heading_path:
@@ -22684,7 +22684,7 @@ notebooks:
   api_tokens: []
 - path: units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb
   kind: notebook
-  semantic_sha256: 6134fa661e606697a429ba4130767187f683ca736d39c4f140737b0314166aa9
+  semantic_sha256: 534735855b7921752e1774ce8ee83893c9c8c252047da5b8547b105beff190ed
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/01-linear-regression-and-mse.ipynb :: C2-linear-models — Session 1: Linear
       Regression and the MSE Loss :: cell 1'
@@ -23128,7 +23128,7 @@ notebooks:
   - np.zeros
 - path: units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb
   kind: notebook
-  semantic_sha256: 3d7574f788bf209a4024f27218fa990dd8e03793d6f5dc28b4dfb79d4f49642a
+  semantic_sha256: fcaf5d120996c66a73ebcacb82a528929ff93332864017f7bf27285384d51c53
   anchors:
   - anchor: 'units/07-C2-linear-models/lessons/03-regularization-and-sparsity.ipynb :: C2-linear-models — Session 3: Regularization
       and Sparsity :: cell 1'
@@ -24026,7 +24026,7 @@ notebooks:
   - np.sum
 - path: units/07-C2-linear-models/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: af764904348ab67f55a3abe4d88eff24fa2d97c96c758421ccfd5309bb21a818
+  semantic_sha256: ff282df7abde87ff8495d2272ed923d6ee5cdc7523204ba3bc7a67aabbf1d71e
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p10.ipynb :: C2-linear-models — Practice p10 :: cell 1'
     heading_path:
@@ -24050,7 +24050,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p10_solution.ipynb
   kind: notebook
-  semantic_sha256: bd8c78ba06fec5a88ade357f9608ab0d5fd3e13042268a57ab23e126e9d2e993
+  semantic_sha256: da3ceb2fcc5dbdfb595b388905780b8882cd99da563ba4e87ed7cd7f5b4de0ec
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p10_solution.ipynb :: C2-linear-models — Practice p10 — Solution :: cell 1'
     heading_path:
@@ -24088,7 +24088,6 @@ notebooks:
   - np.allclose
   - np.array
   - np.array_equal
-  - np.flatnonzero
   - np.isclose
   - np.mean
   - np.random.default_rng
@@ -24329,7 +24328,7 @@ notebooks:
   - np.sum
 - path: units/07-C2-linear-models/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 60beaaff365125422a4e9013b41be89bab05544d3b62d2de69b6267bce61f431
+  semantic_sha256: c56fc8bf65718dfd21481f7489a1f0f264b578ecd146c14c7b601bbdfa5a9b70
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p14.ipynb :: C2-linear-models — Practice p14 :: cell 1'
     heading_path:
@@ -24358,7 +24357,7 @@ notebooks:
   - rng.normal
 - path: units/07-C2-linear-models/practice/p14_solution.ipynb
   kind: notebook
-  semantic_sha256: 254dec5d0b42e98665778f0cd574459fded155f793cddbd462c1492a417cdd27
+  semantic_sha256: 072b7464cb6e4d3d62520851e1b145c63399d995fec8fa7de6d5f7e3cdc63565
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p14_solution.ipynb :: C2-linear-models — Practice p14 — Solution :: cell 1'
     heading_path:
@@ -24479,7 +24478,7 @@ notebooks:
   - rng.uniform
 - path: units/07-C2-linear-models/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: 6e3cbae61847252e73cf8fa3cb9727c827f467158443d9fe51af9e86d85839de
+  semantic_sha256: 6f06f3c3fe92797a76ab595df224276a9a0c2d32e1f54fa2ede65f15990104b0
   anchors:
   - anchor: 'units/07-C2-linear-models/practice/p16.ipynb :: C2-linear-models — Practice p16 :: cell 1'
     heading_path:
@@ -25386,7 +25385,7 @@ notebooks:
   - np.zeros
 - path: units/08-C3-gradient-descent/lesson.ipynb
   kind: notebook
-  semantic_sha256: 06c148fe1c5dbe491d194f1b445b150eb146c074ec3d7f571b57e07da4e14720
+  semantic_sha256: 7b88695b7349cba920b1ff66a67a232559100125466cd46a040ce2d2c0836005
   anchors:
   - anchor: 'units/08-C3-gradient-descent/lesson.ipynb :: C3-gradient-descent — Optimization by Gradient Descent (Unit Overview)
       > How to study :: cell 1'
@@ -25417,7 +25416,7 @@ notebooks:
   api_tokens: []
 - path: units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb
   kind: notebook
-  semantic_sha256: 524ea6f70440048eaabfcaa4464bfa259c0616155326e044ddd3d1604cac049a
+  semantic_sha256: 698ebd3bdef1b644faed93b6fdf9def9ca12e41d492d393ffe7a1f31c84e89b6
   anchors:
   - anchor: 'units/08-C3-gradient-descent/lessons/01-surfaces-and-descent.ipynb :: C3-gradient-descent — Session 1: Loss Surfaces
       and the Descent Step :: cell 1'
@@ -26578,7 +26577,7 @@ notebooks:
   - rng.normal
 - path: units/08-C3-gradient-descent/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: a92c533152315d0fd58d4b51aca5d41d2c450f9411342134e6a9586a0e235f9b
+  semantic_sha256: 8f3fcc1f0990808e68290275c2ab7df1fa6d3debc6731601fb922d0109ec0202
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p10.ipynb :: C3-gradient-descent — Practice p10 :: cell 1'
     heading_path:
@@ -26602,7 +26601,7 @@ notebooks:
   - np.array
 - path: units/08-C3-gradient-descent/practice/p10_solution.ipynb
   kind: notebook
-  semantic_sha256: 20fc246a62f623d0c05e8c6b060f27d084f6802737794b6ca3e3082dbe52b4c4
+  semantic_sha256: 5a28cfc9a8ff7f88e3327ca2aaa1dc289f178f7fc88abe8334f72217a85b9cce
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p10_solution.ipynb :: C3-gradient-descent — Practice p10 — Solution ::
       cell 1'
@@ -26646,6 +26645,7 @@ notebooks:
   - np.array
   - np.array_equal
   - np.empty
+  - np.isclose
 - path: units/08-C3-gradient-descent/practice/p11.ipynb
   kind: notebook
   semantic_sha256: 076c9f834b984b7730b6730d2fa453e17229005615b7a22bb01a92e7cff7f727
@@ -26787,7 +26787,7 @@ notebooks:
   - rng.integers
 - path: units/08-C3-gradient-descent/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 7d8c6fe8326200ad9e15cf9aaba3db5fc64c9156b976576d7b46d88c80d7826f
+  semantic_sha256: 8dc95b0979a269d02b48c272c3de4d3fcf62670985317ca5448b4c021d396890
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p13.ipynb :: C3-gradient-descent — Practice p13 :: cell 1'
     heading_path:
@@ -26879,7 +26879,7 @@ notebooks:
   - rng.uniform
 - path: units/08-C3-gradient-descent/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: 91a64214e443b9ac62051048296cc315fae02189f99e509d13e3a2c0257058f9
+  semantic_sha256: 407fe6e7f5d2dd2d611acca15bae5ffa0be1fdfafe93c1fb9ac0740f4cabf1cb
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p14.ipynb :: C3-gradient-descent — Practice p14 :: cell 1'
     heading_path:
@@ -26964,7 +26964,7 @@ notebooks:
   - rng_batch.integers
 - path: units/08-C3-gradient-descent/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: 82f08fd8ae21bb0271528c21c9c1ac3296fb28c01437959f34fb089b8cec5dfc
+  semantic_sha256: 65fb4d657b7b7ed8c9081c8c85dac436ba75f66ae35e1041fea2d507f2771e72
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p15.ipynb :: C3-gradient-descent — Practice p15 :: cell 1'
     heading_path:
@@ -26990,7 +26990,7 @@ notebooks:
   api_tokens: []
 - path: units/08-C3-gradient-descent/practice/p15_solution.ipynb
   kind: notebook
-  semantic_sha256: b531bb683ebe31f60b1bb3f79c4c576ece923f834d82fc69c4162671797761cb
+  semantic_sha256: 01333d3042f705997ac38221a4b5a892838edac9ad30c0a9fc20a14bf4c31627
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p15_solution.ipynb :: C3-gradient-descent — Practice p15 — Solution ::
       cell 1'
@@ -27112,7 +27112,7 @@ notebooks:
   - rng.normal
 - path: units/08-C3-gradient-descent/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 83aad196ca9fb49a8da59132cefbe4078aaf7b8036953a580ba75c2be7f3166f
+  semantic_sha256: 4b573b62a9d69f81429279caa7a5f423b9e72fb03b53791c7e0b2895875ddd8b
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p17.ipynb :: C3-gradient-descent — Practice p17 :: cell 1'
     heading_path:
@@ -27137,7 +27137,7 @@ notebooks:
   - np.array
 - path: units/08-C3-gradient-descent/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: c72da29a15c3f033b511f3b46e2b02a5870653a672693dc94d3d65143f435ac5
+  semantic_sha256: 704ceaf2cabaf99d721d8315113eec588e405f4a6ac440c4f6973f37dbad5e86
   anchors:
   - anchor: 'units/08-C3-gradient-descent/practice/p17_solution.ipynb :: C3-gradient-descent — Practice p17 — Solution ::
       cell 1'
@@ -27370,7 +27370,7 @@ notebooks:
   - value.strip
 - path: units/08-C3-gradient-descent/review.ipynb
   kind: notebook
-  semantic_sha256: f6cebe555999be5d64bdcc669c53f5bb3ac6be5a091acaa8c8d2313900dca8ac
+  semantic_sha256: 36bf1bbd3a5347820a26338a7c22373908a706597e793f4d18518ba4cda4b224
   anchors:
   - anchor: 'units/08-C3-gradient-descent/review.ipynb :: C3-gradient-descent — Review :: cell 1'
     heading_path:
@@ -35291,7 +35291,7 @@ notebooks:
   - worn_matrix.copy
 - path: units/12-F6-svd-spectral/lesson.ipynb
   kind: notebook
-  semantic_sha256: fce0baf90d8f1c2dfc6d9c02c1779d227cd3689dbe34f28df38135169887df56
+  semantic_sha256: 346c2d6f4250561e3e7c19baa7eedcc9347e3b468e45993b5ea6840d0c34db42
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lesson.ipynb :: F6-svd-spectral — Eigenvalues, Spectral Decomposition, SVD, and > How
       to study this unit :: cell 1'
@@ -35324,7 +35324,7 @@ notebooks:
   api_tokens: []
 - path: units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb
   kind: notebook
-  semantic_sha256: 6d70c0b4cd7f41262eb16c24148febeef5134059d59e61d59bd949871bea007d
+  semantic_sha256: b2d32564830e19812625b441f9340a0a901d3dd4419c97d228ad6df90f30c061
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/01-eigenvalues-and-eigenvectors.ipynb :: F6-svd-spectral — Session 1: Eigenvalues
       and Eigenvectors :: cell 1'
@@ -35809,7 +35809,7 @@ notebooks:
   - vals.min
 - path: units/12-F6-svd-spectral/lessons/03-svd.ipynb
   kind: notebook
-  semantic_sha256: d9c1eef6fbdb479726aad2a00eb864193f6a32e5891993c03f1a031d52543ba2
+  semantic_sha256: b47fa7ef3868e3aaab037e39800d2f675a12735e8c54073500ea3570fdcefaf7
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/03-svd.ipynb :: F6-svd-spectral — Session 3: The Singular Value Decomposition
       :: cell 1'
@@ -36030,7 +36030,7 @@ notebooks:
   - rng.normal
 - path: units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb
   kind: notebook
-  semantic_sha256: 1dd571386afd1f4e1ce52ff6e3e93897af498fcaee5343fb88d19505ccfec691
+  semantic_sha256: 60bfe90ba2b5b743ce43c74a861a1a050a6f35e433551c1e0f2ad2e0c310c2f0
   anchors:
   - anchor: 'units/12-F6-svd-spectral/lessons/04-frobenius-and-low-rank.ipynb :: F6-svd-spectral — Session 4: The Frobenius
       Norm and Low-Rank :: cell 1'
@@ -37145,7 +37145,7 @@ notebooks:
   - rng.normal
 - path: units/12-F6-svd-spectral/practice/p12.ipynb
   kind: notebook
-  semantic_sha256: 2ac7993374baf4c3eb1fafb3593800c2f171c83e27c2fb0bbe589c9d4a585be7
+  semantic_sha256: 21273355f47a6684044284dbfff022c262a1a784a492449ac00be486cac8d40f
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p12.ipynb :: F6-svd-spectral — Practice p12 :: cell 1'
     heading_path:
@@ -37275,7 +37275,7 @@ notebooks:
   - rng.normal
 - path: units/12-F6-svd-spectral/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: d5008299b49d3bf33d8ac5302309d45db611c0afbaa66b40857b0fc3412121e9
+  semantic_sha256: a45aa9a39a3e05c6b5b4cd112f8557ff9f445a33411fb43451f26addd7f6893c
   anchors:
   - anchor: 'units/12-F6-svd-spectral/practice/p14.ipynb :: F6-svd-spectral — Practice p14 :: cell 1'
     heading_path:
@@ -38199,7 +38199,7 @@ notebooks:
   - rng.integers
 - path: units/12-F6-svd-spectral/review.ipynb
   kind: notebook
-  semantic_sha256: d98f7818c55df47d272d28b06450e7f912c1b38e90646fc9037957d7b6673a01
+  semantic_sha256: 8375414ab4d64f6d4ffa361e04bc29f9552d77b0139a2b7a9eefa642436f759e
   anchors:
   - anchor: 'units/12-F6-svd-spectral/review.ipynb :: F6-svd-spectral — Review :: cell 1'
     heading_path:
@@ -54855,7 +54855,7 @@ notebooks:
   - train_path.exists
 - path: units/18-C11-competition-craft/lessons/01-the-contract.ipynb
   kind: notebook
-  semantic_sha256: 15eb7447b2a3fda00cc19a207e0c26ef77173698ce0b67496fd5f840991d0588
+  semantic_sha256: 25788fd0950119047d87c0fa054479bddbbb72b548d6b5f88821157c35e8dcd6
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: C11-competition-craft — Session 1: The Contract
       :: cell 1'
@@ -55618,7 +55618,7 @@ notebooks:
   - sweep.max
 - path: units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb
   kind: notebook
-  semantic_sha256: aabeef8d3b650fc81750cad7973b03cf78a45e9c1cbd5381b61fddc07f994282
+  semantic_sha256: 2b3ec7dbc8eac3b12934b413cd5cb26190b97af9e782f94f33383f3292621aa0
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy :: cell 1'
@@ -56028,7 +56028,7 @@ notebooks:
   - np.trace
 - path: units/18-C11-competition-craft/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: a8c16b4b5fd26f873651a69199171d759793f81039ae1f6cdf79878efe779c30
+  semantic_sha256: b23061623aa03e0255e118c70b50e4a1cd32e4a7bbf8c0472d9a61f55a955e3e
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p05.ipynb :: C11-competition-craft — Practice p05 :: cell 1'
     heading_path:
@@ -56105,7 +56105,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p06.ipynb
   kind: notebook
-  semantic_sha256: 95af8f3d7790b9a60adbb4fa2c718255f39f39e21e669b0a052f84ab2aab1d33
+  semantic_sha256: 580ca0cb45e8c25ae709f1974edd4dfaa106a8705653ac0bf9f7b98842c0cf5f
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p06.ipynb :: C11-competition-craft — Practice p06 :: cell 1'
     heading_path:
@@ -56252,7 +56252,7 @@ notebooks:
   - np.unique
 - path: units/18-C11-competition-craft/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 6e33ae4bdceb800faba8d777d88f11b3d8aff44c8b6d7aff206bb3c91532c11b
+  semantic_sha256: 2cc689d7e3db752e3d6efc68125c0160883fe684d892dc901a33676923c3ee99
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p08.ipynb :: C11-competition-craft — Practice p08 :: cell 1'
     heading_path:
@@ -56337,7 +56337,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: da3939567aa48da0b1cbf78cc4f7a6a0c39f8f6d560b3882909440d2c5e2e442
+  semantic_sha256: 202ad202aa388580583b8990e7b7dcc25dd690bff3942b5e5e8e60c4b7487a0f
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p09.ipynb :: C11-competition-craft — Practice p09 :: cell 1'
     heading_path:
@@ -56426,7 +56426,7 @@ notebooks:
   - val_f1s.max
 - path: units/18-C11-competition-craft/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 6b767b4a03b4409dc7d092e87992277154ebc3e41619c84ee8d823b4750a3141
+  semantic_sha256: 1e05d84b010f0069efddc74c7161791ce8da28df5529d0ceebf962a97e532847
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p10.ipynb :: C11-competition-craft — Practice p10 :: cell 1'
     heading_path:
@@ -56674,7 +56674,7 @@ notebooks:
   - val_accs.max
 - path: units/18-C11-competition-craft/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 27e2f43484579c800dc3fc012ddb4ef48b2c421e68a7cad700edcdb0d456f562
+  semantic_sha256: 468dd7b425e26c1d4f74380bd9dff7c2da303320c3a9f8873bb98e3d232bbaa4
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p13.ipynb :: C11-competition-craft — Practice p13 :: cell 1'
     heading_path:
@@ -56772,7 +56772,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: d6f67c8530b53c39eb608d97df89c42eb2ad86c8d498fc38c400fe2b07e568da
+  semantic_sha256: 5ca7ba974afb1a82d91e150a1c91a33d5cda28abe176b081dce199a4a374ead4
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p14.ipynb :: C11-competition-craft — Practice p14 :: cell 1'
     heading_path:
@@ -56992,7 +56992,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p16.ipynb
   kind: notebook
-  semantic_sha256: db525d376bcf8d9cede598a2feda140a04e90025ebb8f74d7ce5be58a6ba12b1
+  semantic_sha256: 2f0212cbbb53778a92a514142f91672e7e83d0dfdfc39a9d6d9880fafd48791f
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p16.ipynb :: C11-competition-craft — Practice p16 :: cell 1'
     heading_path:
@@ -57072,7 +57072,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: 609bfb9b945a5b55883bee4aae8f407017c98d0167d5bc8af7bfb3160a4423dd
+  semantic_sha256: c33af0f6a6da039cdf8c7d43a52520451af73786e18a5bac3bdb237122c5c654
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p17.ipynb :: C11-competition-craft — Practice p17 :: cell 1'
     heading_path:
@@ -57165,7 +57165,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: f324cc62595d813a904b02fe7dd99bb604499516ec1ea3e416be556d503ccac8
+  semantic_sha256: 541c6bab9962833ba8e71c930f0602eed2623f4ccc213b1d5a693417eb44a3eb
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p17_solution.ipynb :: C11-competition-craft — Practice p17 — Solution
       :: cell 1'
@@ -57291,7 +57291,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: aed7bac26e5d1940bb17f8614615beb2a0b2063b83b4c6c06066980ae04b376e
+  semantic_sha256: 52df18bfafd45bb7438e912bc5e7ba0262b76beb29b6d018623f678733cfd30d
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p18.ipynb :: Macro F1 = sum F1_k / K > Cell 2 — text > Cell 6 — text
       :: cell 1'
@@ -57389,7 +57389,7 @@ notebooks:
   - str.strip
 - path: units/18-C11-competition-craft/practice/p18_solution.ipynb
   kind: notebook
-  semantic_sha256: 401ad089779431f26bcc6b58c69e8d9b6ad816ea8b4849dbab182025c7376e4f
+  semantic_sha256: d5605439ef69a4ea26cd621bf09be9f63c97025b84c7cda7bdfd0ad94a9220d7
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p18_solution.ipynb :: Macro F1 = sum F1_k / K > Cell 2 — text > Cell
       6 — text :: cell 1'
@@ -59745,7 +59745,7 @@ notebooks:
   - y_p11.astype
 - path: units/19-C12-classical-models/practice/p12.ipynb
   kind: notebook
-  semantic_sha256: 51460018bb3889c7ed6734370b9d4cb643c418ccc15f6b1c438b2532d97aa2cc
+  semantic_sha256: 659f625cee2fb9284b43fa1b290ebff3e63a3637ea8d3640b09a0da943ab75b0
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p12.ipynb :: C12-classical-models — Practice p12 :: cell 1'
     heading_path:
@@ -60250,7 +60250,7 @@ notebooks:
   - svm.fit
 - path: units/19-C12-classical-models/practice/p19.ipynb
   kind: notebook
-  semantic_sha256: 91196dd9a667ae8fd0a23b3fbfefc0eae66c3b0a5c134f79b30ecd96d4c6500a
+  semantic_sha256: 0ef43e6826be0fb44b30468e9582fe9d46405745c958f3f80379a9ae16f37e09
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p19.ipynb :: C12-classical-models — Practice p19 :: cell 1'
     heading_path:
@@ -60273,7 +60273,7 @@ notebooks:
   - rng_p19.normal
 - path: units/19-C12-classical-models/practice/p19_solution.ipynb
   kind: notebook
-  semantic_sha256: c46c37bd230a7e7733b30fa38eaa7dce55262ac85e7f66f2be6b8f2656203a40
+  semantic_sha256: 6f4f62c946c4cbf66fc14d44ebcf9528e986dbeab332d28a4ea89e6c3fe9d662
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p19_solution.ipynb :: C12-classical-models — Practice p19 — Solution ::
       cell 1'
@@ -60333,7 +60333,7 @@ notebooks:
   - tree_variance.mean
 - path: units/19-C12-classical-models/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 72d96a3be10ba1d188adc1085e12c00847bf2b1972bac32de0aaedda20a95abe
+  semantic_sha256: 60a4b7e0ed241c68601bf051ce690f7176e57f785e769b9bce49e975c38a28fa
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p20.ipynb :: C12-classical-models — Practice p20 :: cell 1'
     heading_path:
@@ -60415,7 +60415,7 @@ notebooks:
   - sklearn.cluster.KMeans
 - path: units/19-C12-classical-models/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: da6e62e6bb2020e7feeeed42f39ecc4f63d7cab960c63399a6bc7ad4b78ad1ac
+  semantic_sha256: 3aed677789fe556a391298f74b0d3129b94bc5157d40ac13fafcc0515cfd0ea4
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p21.ipynb :: C12-classical-models — Practice p21 :: cell 1'
     heading_path:
@@ -60457,7 +60457,7 @@ notebooks:
   - y_p21.astype
 - path: units/19-C12-classical-models/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: 8640c6ca11199b0d7383082730ecf442189c708b789f38b13b05402018777915
+  semantic_sha256: f731890213ec473a9c3c3e08d4e1c633f17994e67bfe61476288a88a141ee48e
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p21_solution.ipynb :: C12-classical-models — Practice p21 — Solution ::
       cell 1'
@@ -60864,7 +60864,7 @@ notebooks:
   - y_p26.astype
 - path: units/19-C12-classical-models/practice/p27.ipynb
   kind: notebook
-  semantic_sha256: 3f295d9661cff14c381e72ea425b0ebc877a2d1eb97ad85b2501bb7366a15b0f
+  semantic_sha256: af17a654296470b39e8e1a6879bed12b62b591c012b425547e6394026de17611
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p27.ipynb :: C12-classical-models — Practice p27 :: cell 1'
     heading_path:
@@ -60933,7 +60933,7 @@ notebooks:
   - np.where
 - path: units/19-C12-classical-models/practice/p28.ipynb
   kind: notebook
-  semantic_sha256: ef0d607e6fe6d8e0150864c2eeb7fb13f501dfd6a16389c9fb7c8b2d4ffbe661
+  semantic_sha256: a8c8b8ebe1cf67321e9784f13100d2ba186648a5a4f5286ea67a5f726cdb4ffd
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p28.ipynb :: C12-classical-models — Practice p28 :: cell 1'
     heading_path:
@@ -61002,7 +61002,7 @@ notebooks:
   - traces.append
 - path: units/19-C12-classical-models/practice/p29.ipynb
   kind: notebook
-  semantic_sha256: 1413a469deb2ade277cc520e93d19d8dde02ff14300e84911125872013bbc0c6
+  semantic_sha256: 88686b307b7ff56f0907bc804d67f401f9aaaaefca565357e2a4982b361cb3b7
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p29.ipynb :: C12-classical-models — Practice p29 :: cell 1'
     heading_path:

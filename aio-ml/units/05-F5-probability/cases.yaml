@@ -82,7 +82,6 @@ items:
     require:
     - 'len(rain) == len(alert) == 12'
     - 'rain.any() and alert.any()'
-    - 'np.sum(rain) != np.sum(alert)'
     unreachable:
     - {at: '2:20', reason: 'The two masks of this check have different lengths, so a right function never gets here.'}
     - {at: '2:26', reason: 'The masks of this check are two-dimensional, so a right function never gets here.'}

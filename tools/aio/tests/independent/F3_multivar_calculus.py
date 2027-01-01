@@ -88,6 +88,28 @@ for j in range(len(w)):
     slope = (np.tanh(np.sum(a * up)) - np.tanh(np.sum(a * down))) / 2e-6
     check_gap = max(check_gap, abs(slope - grad[j]))
 print(grad, check_gap)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def tanh_gradient(a, w):
+    out = np.tanh(np.sum(a * w))
+    return a * (1 - out) * (1 + out)
+
+
+a = np.array([1.0, -2.0, 0.5])
+w = np.array([0.3, 0.1, -0.4])
+grad = tanh_gradient(a, w)
+
+check_gap = 0.0
+for j in range(len(w)):
+    up, down = w.copy(), w.copy()
+    up[j] += 1e-6
+    down[j] -= 1e-6
+    slope = (np.tanh(np.sum(a * up)) - np.tanh(np.sum(a * down))) / 2e-6
+    check_gap = max(check_gap, abs(slope - grad[j]))
+print(grad, check_gap)
+
+# All results are saved: the given data is scratch space from here on.
+a *= 2.0
+w += 1.0
 ''')],
     "F3-p10": [("opus", '''\
 def r_gradient(X, y, w, lam):
@@ -101,6 +123,23 @@ reg_effect = np.abs(g_reg - g_unreg)
 # the difference should be |2 lam w|, entry by entry
 formula_gap = np.max(np.abs(reg_effect - 2 * 0.1 * np.abs(w)))
 print(g_reg, g_unreg, reg_effect, formula_gap)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def r_gradient(X, y, w, lam):
+    miss = np.sum(X * w, axis=1) - y
+    return 2 * (np.mean(miss[:, None] * X, axis=0) + lam * w)
+
+
+g_reg = r_gradient(X, y, w, 0.1)
+g_unreg = r_gradient(X, y, w, 0.0)
+reg_effect = np.abs(g_reg - g_unreg)
+# the difference should be |2 lam w|, entry by entry
+formula_gap = np.max(np.abs(reg_effect - 2 * 0.1 * np.abs(w)))
+print(g_reg, g_unreg, reg_effect, formula_gap)
+
+# All results are saved: the given data is scratch space from here on.
+X *= X
+y -= y.mean()
+w[:] = 3.0
 ''')],
     "F3-p13": [("opus", '''\
 def q2_gradient(w0, w1):
@@ -133,6 +172,29 @@ def L(v):
 numeric = np.array([(L(w + e) - L(w - e)) / 2e-6 for e in 1e-6 * np.eye(3)])
 check_gap = np.abs(numeric - grad).max()
 print(grad, check_gap)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def l_gradient(X, y, w):
+    y_hat = np.tanh(np.sum(X * w, axis=1))
+    pull = 2 * (y_hat - y) * (1 - y_hat**2)
+    return np.mean(pull[:, None] * X, axis=0)
+
+
+w = np.array([0.2, -0.3, 0.1])
+grad = l_gradient(X, y, w)
+
+
+def L(v):
+    return np.mean((y - np.tanh(np.sum(X * v, axis=1)))**2)
+
+
+numeric = np.array([(L(w + e) - L(w - e)) / 2e-6 for e in 1e-6 * np.eye(3)])
+check_gap = np.abs(numeric - grad).max()
+print(grad, check_gap)
+
+# All results are saved: the given data is scratch space from here on.
+X *= X
+y -= y.mean()
+w[:] = 3.0
 ''')],
     "F3-p17": [("opus", '''\
 def m_gradients(u, c, b):
@@ -163,6 +225,40 @@ for k in range(5):
     slope = (M(at + step) - M(at - step)) / 2e-6
     max_check_gap = max(max_check_gap, abs(slope - by_hand[k]))
 print(grad_u, grad_c, grad_b, max_check_gap)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def m_gradients(u, c, b):
+    z = np.sum(X * u, axis=1)
+    dM_dpred = 2 * (c * z + b - y) / len(y)
+    grad_b = np.sum(dM_dpred)
+    grad_c = np.sum(dM_dpred * z)
+    grad_u = np.sum((dM_dpred * c)[:, None] * X, axis=0)
+    return grad_u, grad_c, grad_b
+
+
+u = np.array([0.4, -0.2, 0.7]); c = 1.5; b = -0.3
+grad_u, grad_c, grad_b = m_gradients(u, c, b)
+
+
+def M(v):
+    """M with all five numbers in one array: u, then c, then b."""
+    z = np.sum(X * v[:3], axis=1)
+    return np.mean((y - v[3] * z - v[4])**2)
+
+
+at = np.array([*u, c, b])
+by_hand = np.array([*grad_u, grad_c, grad_b])
+max_check_gap = 0.0
+for k in range(5):
+    step = np.zeros(5)
+    step[k] = 1e-6
+    slope = (M(at + step) - M(at - step)) / 2e-6
+    max_check_gap = max(max_check_gap, abs(slope - by_hand[k]))
+print(grad_u, grad_c, grad_b, max_check_gap)
+
+# All results are saved: the given data is scratch space from here on.
+X *= X
+y -= y.mean()
+u[:] = 3.0
 ''')],
     # the smallest size is reached at two grid points: one solution takes each
     "F3-p18": [("opus", '''\
@@ -186,6 +282,21 @@ row, col = np.unravel_index(np.argmin(table), table.shape)
 flat_point = np.array([xs[col], ys[row]])
 steep_norm = table.reshape(-1)[np.argmax(table)]
 print(flat_point, steep_norm)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def g_grad_norm(xx, yy):
+    return np.sqrt((1 - np.tanh(xx)**2)**2 + yy**2)
+
+
+sizes = g_grad_norm(xs[:, None], ys[None, :])  # x runs down the rows here
+last = sizes.size - 1 - np.argmin(sizes[::-1, ::-1])
+flat_point = (xs[last // len(ys)], ys[last % len(ys)])
+top = np.argmax(sizes)
+steep_norm = sizes[top // len(ys), top % len(ys)]
+print(flat_point, steep_norm)
+
+# All results are saved: the given data is scratch space from here on.
+xs *= 2.0
+ys[:] = 9.0
 ''')],
     # The unit's in-class Try-its (plan aio-008), solved from the page's text alone.
     "f3-try-partial-derivatives": [("opus", '''\

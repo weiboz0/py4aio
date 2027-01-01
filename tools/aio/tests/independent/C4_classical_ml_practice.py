@@ -18,6 +18,15 @@ class_counts = df["species"].value_counts()
 X = df.loc[:, FEATURES].to_numpy()
 y = df["species"].to_numpy()
 assert X.shape == (n_rows, 4) and y.shape == (n_rows,)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+df = pd.read_csv("data/beans.csv")
+n_rows = len(df)
+class_counts = df.species.value_counts()
+X = df[FEATURES].to_numpy(dtype=float)
+y = np.array(df["species"])
+
+# All results are saved: the given data is scratch space from here on.
+FEATURES.append("species")
 ''')],
     "C4-p06": [("opus", '''\
 sensors = pd.read_csv("data/sensors.csv")
@@ -259,6 +268,31 @@ col_stds = X_rest.std(ddof=0)
 scaled_d2 = (((X_rest - q) / col_stds) ** 2).sum(axis=1)
 nn5_scaled_labels = y_rest.loc[scaled_d2.nsmallest(5).index].to_numpy()
 vote_scaled = "faulty" if (nn5_scaled_labels == "faulty").sum() >= 3 else "ok"
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+q = Xs[7].copy()
+X_rest, y_rest = Xs[rest], ys[rest]
+
+
+def nearest5(train, query):
+    dist = np.sqrt(((train - query) ** 2).sum(axis=1))
+    return y_rest[dist.argsort()[:5]]
+
+
+def majority(labels):
+    names, counts = np.unique(labels, return_counts=True)
+    return names[counts.argmax()]
+
+
+nn5_raw_labels = nearest5(X_rest, q)
+vote_raw = majority(nn5_raw_labels)
+col_means = X_rest.mean(axis=0)
+col_stds = X_rest.std(axis=0)
+nn5_scaled_labels = nearest5((X_rest - col_means) / col_stds, (q - col_means) / col_stds)
+vote_scaled = majority(nn5_scaled_labels)
+# Pressure's std is in the thousands and the others' are below ten: raw distance is pressure alone.
+
+# All results are saved: the given data is scratch space from here on.
+Xs -= Xs.mean(axis=0)
 ''')],
     "C4-p18": [("opus", '''\
 dA, dB = np.abs(A - q), np.abs(B - q)
@@ -285,6 +319,24 @@ sigma_1 = np.std([A[0], B[0]])
 sigma_2 = np.std([A[1], B[1]])
 sigma_ratio = sigma_2 / sigma_1
 nn_after_standardization = "A" if sigma_ratio > s_flip else "B"
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+dA, dB = np.abs(A - q), np.abs(B - q)
+s_flip = float(np.sqrt((dA[1] ** 2 - dB[1] ** 2) / (dB[0] ** 2 - dA[0] ** 2)))
+s_grid = np.linspace(1, 100, 99001)
+d2_A = dA[0] ** 2 + (dA[1] / s_grid) ** 2
+d2_B = dB[0] ** 2 + (dB[1] / s_grid) ** 2
+s_flip_grid = float(s_grid[np.argmax(d2_A < d2_B)])
+s_flip_manhattan = float((dA[1] - dB[1]) / (dB[0] - dA[0]))
+stds = np.vstack([A, B]).std(axis=0)
+sigma_ratio = float(stds[1] / stds[0])
+gaps = (np.array([A, B]) - q) / stds
+nn_after_standardization = "AB"[int(np.argmin((gaps ** 2).sum(axis=1)))]
+# Standardizing shrinks f2 by sigma_ratio = 31.25, just short of the flip at 33.07: B stays nearest.
+
+# All results are saved: the given data is scratch space from here on.
+A[:] = 3.0
+B[:] = 5.0
+s_grid[:] = 0.0
 ''')],
     "C4-p20": [("opus", '''\
 beans = pd.read_csv("data/beans.csv")
@@ -336,6 +388,22 @@ steps = [("derive", FunctionTransformer(add_interaction, validate=False)),
 pipe = Pipeline(steps).fit(X_tr, y_tr)
 n_features_after = int(pipe.named_steps["derive"].transform(X_tr.iloc[:2]).shape[1])
 val_acc = float(pipe.score(X_val, y_val))
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def add_interaction(frame):
+    return frame.assign(temp_x_moisture=frame["ridge_temp_c"] * frame["soil_moisture_pct"])
+
+
+pipe = Pipeline([
+    ("derive", FunctionTransformer(add_interaction, validate=False)),
+    ("scale", StandardScaler()),
+    ("knn", KNeighborsClassifier(n_neighbors=7)),
+])
+pipe.fit(X_tr, y_tr)
+n_features_after = len(pipe["derive"].transform(X_tr.iloc[:2]).columns)
+val_acc = float((pipe.predict(X_val) == y_val).mean())
+
+# All results are saved: the given data is scratch space from here on.
+X_val.iloc[:, :] = 0.0
 ''')],
     "C4-p22": [("opus", '''\
 pipe = Pipeline([

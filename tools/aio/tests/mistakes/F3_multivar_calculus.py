@@ -40,6 +40,8 @@ MISTAKES = {
         ("the outer derivative is the tanh itself", "(1.0 - np.tanh(z)**2)", "np.tanh(z)"),
         ("the derivative is taken at each product, not at their sum", "z = (a * w).sum()", "z = a * w"),
         ("the gradient with respect to a, not w", "(1.0 - np.tanh(z)**2) * a", "(1.0 - np.tanh(z)**2) * w"),
+        ("`a` is changed before it is used", "grad = tanh_gradient(a, w)", "a[:] = 0\ngrad = tanh_gradient(a, w)"),
+        ("`w` is changed before it is used", "grad = tanh_gradient(a, w)", "w[:] = 0\ngrad = tanh_gradient(a, w)"),
     ],
     "F3-p10": [
         ("the 2 of the penalty is forgotten", "2.0 * lam * w\n", "lam * w\n"),
@@ -51,6 +53,12 @@ MISTAKES = {
         ("the effect keeps its sign", "reg_effect = np.abs(g_reg - g_unreg)", "reg_effect = g_reg - g_unreg"),
         ("the unregularized gradient is a second regularized one", "g_unreg = r_gradient(X, y, w, 0.0)",
          "g_unreg = r_gradient(X, y, w, 0.1)"),
+        ("`X` is changed before it is used", "g_reg = r_gradient(X, y, w, 0.1)",
+         "X[:] = 0\ng_reg = r_gradient(X, y, w, 0.1)"),
+        ("`y` is changed before it is used", "g_reg = r_gradient(X, y, w, 0.1)",
+         "y[:] = 0\ng_reg = r_gradient(X, y, w, 0.1)"),
+        ("`w` is changed before it is used", "g_reg = r_gradient(X, y, w, 0.1)",
+         "w[:] = 0\ng_reg = r_gradient(X, y, w, 0.1)"),
     ],
     "F3-p13": [
         ("the hours are left out of the second partial", "(residual * hours).mean()", "residual.mean()"),
@@ -73,6 +81,9 @@ MISTAKES = {
         ("the inner derivative takes the tanh twice", "(1.0 - prediction**2)", "(1.0 - np.tanh(prediction)**2)"),
         ("the minus sign is lost", "(-2.0 / X.shape[0])", "(2.0 / X.shape[0])"),
         ("the sum is not divided by N", "(-2.0 / X.shape[0])", "-2.0"),
+        ("`X` is changed before it is used", "grad = l_gradient(X, y, w)", "X[:] = 0\ngrad = l_gradient(X, y, w)"),
+        ("`y` is changed before it is used", "grad = l_gradient(X, y, w)", "y[:] = 0\ngrad = l_gradient(X, y, w)"),
+        ("`w` is changed before it is used", "grad = l_gradient(X, y, w)", "w[:] = 0\ngrad = l_gradient(X, y, w)"),
     ],
     "F3-p17": [
         ("the factor c is left out", "(-2.0 * c / X.shape[0])", "(-2.0 / X.shape[0])"),
@@ -98,6 +109,8 @@ MISTAKES = {
          "steep_norm = norms[:, 0].max()"),
         ("the smallest size, not the largest", "int(np.argmax(norms))", "int(np.argmin(-1 * -norms))"),
         ("the position, not the size", "steep_norm = norms[steep_row, steep_column]", "steep_norm = steep_index"),
+        ("`xs` is changed before it is used", "xx = xs[None, :]", "xs[:] = 0\nxx = xs[None, :]"),
+        ("`ys` is changed before it is used", "xx = xs[None, :]", "ys[:] = 0\nxx = xs[None, :]"),
     ],
     "f3-try-partial-derivatives": [
         ("the partial for the lamps is given", "return 80 - 4 * chairs - lamps", "return 50 - 2 * lamps - chairs"),

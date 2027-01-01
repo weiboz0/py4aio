@@ -75,6 +75,8 @@ MISTAKES = {
         ("the rates are sorted first", "enumerate(etas)", "enumerate(np.sort(etas))"),
         ("the minimum is written for every rate that should settle", "converged = np.abs",
          "final_w = np.where(etas < 1 / 3, 2.0, final_w)\nconverged = np.abs"),
+        ("the value at the boundary is written for the seventh rate", "converged = np.abs",
+         "final_w[6] = 0.0\nconverged = np.abs"),
     ],
     "C3-p13": [
         ("rows walk along w", "L_grid = (grid_residuals ** 2).mean(axis=2)",

@@ -99,6 +99,23 @@ col_of_ratios = (P[:, usable] / v[usable])[:, 0]
 row_ratios = np.zeros(P.shape) + col_of_ratios[:, None]
 row_ratios[:, usable] = P[:, usable] / v[usable]
 ratio_gap = np.abs(col_of_ratios - u).max()
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def outer(u, v):
+    return u.reshape(-1, 1) * v
+
+
+u = np.array([1., 2., -1.])
+v = np.array([3., 0., 1., -2.])
+P = outer(u, v)
+# where v is 0 the ratio does not exist: nan
+row_ratios = P / np.where(v == 0, np.nan, v)
+col_of_ratios = row_ratios[:, np.flatnonzero(v)].mean(axis=1)
+ratio_gap = np.abs(col_of_ratios - u).max()
+print(row_ratios, col_of_ratios, ratio_gap)
+
+# All results are saved: the given data is scratch space from here on.
+u[:] = 5.0
+v[:] = 5.0
 ''')],
     "F4-p10": [("opus", '''\
 def gram(W):
@@ -170,6 +187,29 @@ i, j = dependent_pair
 alpha = G[i, j] / G[i, i]
 rest = W[j] - alpha * W[i]
 dependence_gap = np.sqrt(np.sum(rest * rest))
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def gram(W):
+    return np.sum(W[:, None, :] * W[None, :, :], axis=-1)
+
+
+G = gram(W)
+lengths = np.sqrt(np.diagonal(G))
+C = G / (lengths[:, None] * lengths[None, :])
+
+n = len(W)
+I = np.arange(n)[:, None]
+J = np.arange(n)[None, :]
+strength = np.where(I < J, np.abs(C), -1.0)     # only the pairs with i < j
+flat = int(np.argmax(strength))
+dependent_pair = (flat // n, flat % n)
+
+i, j = dependent_pair
+alpha = np.sign(G[i, j]) * lengths[j] / lengths[i]
+dependence_gap = np.sqrt(((W[j] - alpha * W[i]) ** 2).sum())
+print(dependent_pair, alpha, dependence_gap)
+
+# All results are saved: the given data is scratch space from here on.
+W[:] = 1.0
 ''')],
     "F4-p16": [("opus", '''\
 Gc = (D[:, :, None] * D[:, None, :]).sum(axis=0)

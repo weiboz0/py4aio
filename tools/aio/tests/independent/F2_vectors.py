@@ -117,6 +117,31 @@ u1 = np.array([0.6, 0.8])
 
 u2 = np.array([u1[1], -u1[0]])
 print(np.dot(u1, u1), np.dot(u2, u2), np.dot(u1, u2))
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def normalize(v):
+    return v / np.sqrt(np.sum(v**2))
+
+
+u_by_hand = np.array([0.6, 0.8])
+print(np.allclose(normalize(np.array([3.0, 4.0])), u_by_hand))
+print(np.linalg.norm(normalize(np.array([2.0, -1.0, 2.0]))))
+
+a = np.array([2.0, 1.0, -2.0])
+b = np.array([1.0, 2.0, 2.0])
+c = np.array([1.0, 1.0, 0.0])
+d = np.array([1.0, 0.0, 1.0])
+
+orth_ab = bool(a @ b == 0)
+orth_cd = bool(c @ d == 0)
+print(orth_ab, orth_cd)
+
+u1 = np.array([0.6, 0.8])
+
+u2 = np.array([-0.8, 0.6])
+print(u1 @ u1, u2 @ u2, u1 @ u2)
+
+# All results are saved: the given data is scratch space from here on.
+u1[:] = 7.0
 ''')],
     "F2-p05": [("opus", '''\
 proj_by_hand = np.array([3.0, 3.0])
@@ -234,6 +259,22 @@ res_norms = np.sqrt((R**2).sum(axis=1))
 best = int(np.argmin(res_norms))
 worst = int(np.argmax(res_norms))
 print(res_norms, best, worst)
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+u = d / np.sqrt(d @ d)
+print(u)
+
+reach = Y @ u
+P = np.outer(reach, u)
+
+R = Y - P
+res_norms = np.sqrt((R**2).sum(axis=1))
+best = int(np.argmin(res_norms))
+worst = int(np.argmax(res_norms))
+print(res_norms, best, worst)
+
+# All results are saved: the given data is scratch space from here on.
+d[:] = [-2.0, 9.0]
+Y[:] = 0.0
 ''')],
     "F2-p13": [("opus", '''\
 def normalize(v):
@@ -251,6 +292,27 @@ w = np.array([7.0, 1.0])
 
 t1, t2 = np.array([u1, u2]) @ w
 print(t1, t2, np.allclose(t1 * u1 + t2 * u2, w))
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def normalize(v):
+    return v / np.linalg.norm(v)
+
+
+u1 = normalize(v1)
+r = v2 - (v2 @ v1) / (v1 @ v1) * v1
+u2 = normalize(r)
+print(u1, r, u2)
+
+print(np.isclose(u1 @ u1, 1), np.isclose(u2 @ u2, 1), np.isclose(u1 @ u2, 0))
+
+w = np.array([7.0, 1.0])
+
+t1, t2 = np.array([u1, u2]) @ w
+print(t1, t2, np.allclose(t1 * u1 + t2 * u2, w))
+
+# All results are saved: the given data is scratch space from here on.
+v1[:] = [-1.0, 5.0]
+v2[:] = [-1.0, 5.0]
+w[:] = 0.0
 ''')],
     "F2-p16": [("opus", '''\
 def unit_rows(X):
@@ -313,6 +375,35 @@ t1 = w @ u1
 t2 = w @ u2
 t3 = w @ u3
 print(t1, t2, t3, np.allclose(t1 * u1 + t2 * u2 + t3 * u3, w))
+'''), ("the first solution, which then uses the given data as scratch space", '''\
+def normalize(v):
+    return v / np.linalg.norm(v)
+
+
+def residual(a, u):
+    return a - (a @ u) * u
+
+
+u1 = normalize(v1)
+u2 = normalize(residual(v2, u1))
+u3 = normalize(residual(residual(v3, u1), u2))
+print(u1, u2, u3)
+
+axes = np.array([u1, u2, u3])
+print(np.allclose(axes @ axes.T, np.eye(3)))
+
+w = np.array([3.0, 0.0, 6.0])
+
+t1 = w @ u1
+t2 = w @ u2
+t3 = w @ u3
+print(t1, t2, t3, np.allclose(t1 * u1 + t2 * u2 + t3 * u3, w))
+
+# All results are saved: the given data is scratch space from here on.
+v1[:] = [-1.0, 5.0, 2.0]
+v2[:] = [-1.0, 5.0, 2.0]
+v3[:] = [-1.0, -5.0, 2.0]
+w[:] = 0.0
 ''')],
     # The unit's in-class Try-its (plan aio-008), solved from the page's text alone.
     "f2-try-vectors-and-norms": [("opus", '''\
