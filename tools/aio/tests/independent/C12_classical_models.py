@@ -119,7 +119,7 @@ def train_logistic(X, y, learning_rate=0.2, steps=300):
         raise ValueError("X is not finite")
     if not np.all((y == 0) | (y == 1)):
         raise ValueError("labels")
-    if learning_rate <= 0 or steps <= 0:
+    if not isinstance(steps, (int, np.integer)) or learning_rate <= 0 or steps <= 0:
         raise ValueError("hyperparameters")
     A = np.hstack([X, np.ones((N, 1))])
     theta = np.zeros(D + 1)
@@ -399,11 +399,7 @@ def fit_depth_limited_tree(X, y, max_depth=2, min_samples_split=2):
         raise ValueError("no rows")
     if not isinstance(max_depth, (int, np.integer)) or max_depth < 0:
         raise ValueError("max_depth is a whole number from 0")
-    try:
-        positive = bool(min_samples_split > 0)
-    except TypeError as exc:
-        raise ValueError("min_samples_split is a positive number") from exc
-    if not positive:
+    if not isinstance(min_samples_split, (int, np.integer)) or min_samples_split <= 0:
         raise ValueError("min_samples_split is positive")
     return build(X, y, max_depth, min_samples_split)
 

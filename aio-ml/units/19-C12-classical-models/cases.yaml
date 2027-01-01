@@ -78,7 +78,7 @@ items:
       X_nonfinite: np.where(np.arange(36).reshape(9, 4) == 1, -np.inf, 0.5)
       y_invalid: np.where(np.arange(9) == 1, -1.0, 1.0)
       rate_invalid: '0'
-      step_count_invalid: '0'
+      step_count_invalid: '2.5'
     unreachable:
     - at: '2:20'
       reason: The statement does not say what the function does with this input, so no case sends it.
@@ -196,6 +196,12 @@ items:
     - X_new: np.random.default_rng(3).integers(0, 9, (17, 4)) / 2
       y_new: np.random.default_rng(4).integers(0, 4, 17)
       X_unsplittable: np.full((17, 3), -2.5)
+    - X_new: np.array([[1.0, 5.0], [7.0, 0.0], [3.0, 2.0], [4.0, 5.0]])
+      y_new: np.array([2, 0, 0, 2])
+      X_unsplittable: np.array([[3.0, 1.0], [3.0, 6.0], [8.0, 1.0], [8.0, 6.0]])
+    - X_new: np.array([[0.0], [2.0], [4.0], [6.0], [8.0]])
+      y_new: np.array([0, 1, 1, 1, 0])
+      X_unsplittable: np.zeros((5, 4))
     unreachable:
     - at: '2:10'
       reason: The statement does not say what the function does with this input, so no case sends it.
@@ -258,6 +264,20 @@ items:
       row_limit_invalid: '0'
       probes_wrong_type: (np.array([[1.0, 2.0], [0.0, 0.0]])).astype(int)
       probes_nonfinite: np.where(np.array([[1.0, 2.0], [0.0, 0.0]]) == 2.0, np.nan, 1.0)
+    - X_new: np.array([[3.0, 2.0, 0.0], [3.0, 6.0, 0.0], [7.0, 2.0, 0.0], [7.0, 6.0, 0.0], [1.0, 4.0, 9.0], [2.0, 4.0, 9.0], [4.0, 4.0, 9.0], [6.0, 4.0, 9.0], [8.0, 4.0, 9.0]])
+      y_new: np.array([1, 0, 0, 1, 4, 3, 3, 3, 4])
+      depth_limit: '3'
+      row_limit: '1'
+      tree_new: '{"feature": 2, "threshold": 4.75, "left": {"feature": 0, "threshold": 5.0, "left": {"prediction": 7}, "right": {"prediction": 6}}, "right": {"prediction": 8}}'
+      probes: np.array([[5.0, 0.0, 4.75], [5.25, 1.0, 0.0], [0.0, 0.0, 6.5]])
+      X_wrong_type: (np.array([[3.0, 2.0, 0.0], [3.0, 6.0, 0.0], [7.0, 2.0, 0.0], [7.0, 6.0, 0.0], [1.0, 4.0, 9.0], [2.0, 4.0, 9.0], [4.0, 4.0, 9.0], [6.0, 4.0, 9.0], [8.0, 4.0, 9.0]])).astype(np.float32)
+      X_nonfinite: np.where(np.arange(27).reshape(9, 3) == 4, np.nan, np.array([[3.0, 2.0, 0.0], [3.0, 6.0, 0.0], [7.0, 2.0, 0.0], [7.0, 6.0, 0.0], [1.0, 4.0, 9.0], [2.0, 4.0, 9.0], [4.0, 4.0, 9.0], [6.0, 4.0, 9.0], [8.0, 4.0, 9.0]]))
+      y_wrong_type: (np.array([1, 0, 0, 1, 4, 3, 3, 3, 4])).astype(float)
+      y_misshapen: np.arange(10) % 2
+      depth_invalid: '-2'
+      row_limit_invalid: '2.5'
+      probes_wrong_type: (np.array([[5.0, 0.0, 4.75], [5.25, 1.0, 0.0], [0.0, 0.0, 6.5]])).astype(np.float32)
+      probes_nonfinite: np.where(np.array([[5.0, 0.0, 4.75], [5.25, 1.0, 0.0], [0.0, 0.0, 6.5]]) == 6.5, -np.inf, 1.0)
     unreachable:
     - at: '4:28'
       reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
@@ -319,6 +339,24 @@ items:
       cap_invalid: '2.5'
       tol_large: '4.5'
       tol_not_finite: np.nan
+    - X_new: np.array([[1.0], [3.0], [12.0], [14.0]])
+      start: np.array([[2.0], [13.0]])
+      start_misshapen: np.zeros((2, 2))
+      start_wrong_type: np.array([[2], [13]])
+      X_wrong_type: np.array([[1], [3], [12], [14]])
+      one_nonfinite: (np.array([[1.0], [3.0], [-np.inf], [14.0]]), np.array([[2.0], [13.0]]))
+      cap_invalid: '-1'
+      tol_large: '0.0'
+      tol_not_finite: np.inf
+    - X_new: np.array([[0.0], [12.0], [95.0], [96.0], [100.0]])
+      start: np.array([[6.0], [96.0], [500.0], [600.0]])
+      start_misshapen: np.zeros((3, 4))
+      start_wrong_type: np.array([[6], [96], [500], [600]])
+      X_wrong_type: np.array([[0], [12], [95], [96], [100]])
+      one_nonfinite: (np.array([[0.0], [12.0], [95.0], [96.0], [100.0]]), np.array([[6.0], [np.nan]]))
+      cap_invalid: '0'
+      tol_large: '1.0'
+      tol_not_finite: np.nan
     unreachable:
     - at: '4:36'
       reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
@@ -354,6 +392,8 @@ items:
     - X_new: '(lambda half: np.vstack([half * (1 - 1e-9), half * [-1, 1]]))(np.random.default_rng(1).normal(size=(45,
         2)) * 0.5 + np.where(np.arange(45)[:, None] < 23, [4, 1.5], [4, -1.5]))'
   C12-p21:
+    rounding:
+      'split: X_train and X_test, float64 (the first rows)': {decimals: 7}
     require:
     - set([family["selected_index"] for family in benchmark_classical_models(X_new, y_new)["supervised"].values()])
       == {0, 1}
@@ -364,9 +404,9 @@ items:
       [family["selected_index"] for family in benchmark_p21.get("supervised").values()])) >= 2
     sets:
     - X_new: '(lambda a, y, r: np.column_stack([np.where(y == 0, np.cos(a), 1 - np.cos(a)), np.where(y == 0, np.sin(a),
-        0.5 - np.sin(a))]) + 0.35 * r.normal(size=(240, 2)))(np.random.default_rng(37).uniform(0, np.pi, 240), np.random.default_rng(36).permutation(np.arange(240)
-        % 2), np.random.default_rng(38))'
-      y_new: np.random.default_rng(36).permutation(np.arange(240) % 2).astype(np.int64)
+        0.5 - np.sin(a))]) + 0.35 * r.normal(size=(240, 2)))(np.random.default_rng(77).uniform(0, np.pi, 240), np.random.default_rng(76).permutation(np.arange(240)
+        % 2), np.random.default_rng(78))'
+      y_new: np.random.default_rng(76).permutation(np.arange(240) % 2).astype(np.int64)
   C12-p26:
     rounding:
       decimals: 9
@@ -421,6 +461,8 @@ items:
         {"prediction": 2}}}'
       probes: np.array([[2.75, -0.25], [3.0, -0.25], [2.75, 1.0], [9.0, 0.0]])
   C12-p29:
+    rounding:
+      decimals: 9
     sets:
     - t_new: np.array([1, -1, 1, -1])
       h1_new: np.array([1, -1, -1, -1])
@@ -488,7 +530,7 @@ try-its:
     - {plot_rows: 'np.array([[-0.5, 2.0, -0.5], [3.0, 0.0, 1.0], [5.0, -0.5, -5.0], [-2.0, 1.5, 3.0], [-0.5, 0.0, 1.5], [-3.0, 3.5, 2.0]])', plot_signs: 'np.array([-1.0, -1.0, 1.0, -1.0, -1.0, -1.0])', sent_w: 'np.array([-6.0, -5.0, -5.0])', sent_b: '3.25'}
     - {plot_rows: 'np.array([[5.0, 1.5], [-4.0, -5.0], [0.0, -4.5], [-3.5, 0.0], [-3.5, -0.5], [4.0, -4.5], [1.5, 0.0]])', plot_signs: 'np.array([1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0])', sent_w: 'np.array([3.0, 3.0])', sent_b: '-0.5'}
     - {plot_rows: 'np.array([[3.5, -2.0, -4.5, 2.0], [-3.5, 1.0, 4.5, 4.0], [2.0, 3.0, -5.0, 1.5], [-5.0, 2.0, -4.5, 5.0], [4.5, -2.0, -3.5, -3.0]])', plot_signs: 'np.array([1.0, -1.0, 1.0, -1.0, 1.0])', sent_w: 'np.array([0.5, -1.0, -0.75, -0.25])', sent_b: '-0.5'}
-    - {plot_rows: 'np.array([[-4.5, 1.5], [3.0, -3.5], [1.5, 4.5]])', plot_signs: 'np.array([-1.0, 1.0, -1.0])', sent_w: 'np.array([2.0, -3.0])', sent_b: '-3.25'}
+    - {plot_rows: 'np.array([[3.0, -3.5], [-4.5, 1.5], [1.5, 4.5]])', plot_signs: 'np.array([1.0, -1.0, -1.0])', sent_w: 'np.array([2.0, -3.0])', sent_b: '-3.25'}
   c12-try-margin-and-hinge-loss:
     concept: margin-and-hinge-loss
     minutes: 6
