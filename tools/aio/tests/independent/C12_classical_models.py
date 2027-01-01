@@ -1434,4 +1434,206 @@ squared distance. No cluster is empty and no trace rises. Partitions are compare
 because the cluster numbers are arbitrary.
 """
 ''')],
+    "c12-try-logistic-regression": [("opus", '''\
+def after_change(p, weight, change):
+    odds = p / (1 - p) * np.exp(weight * change)
+    return odds / (1 + odds)
+
+print(after_change(old_risks, dose_weight, dose_change))
+'''), ("opus: through the log-odds and the sigmoid, one patient at a time", '''\
+def after_change(p, weight, change):
+    now = []
+    for old in p:
+        z = np.log(old) - np.log(1 - old) + weight * change
+        now.append(1 / (1 + np.exp(-z)))
+    return np.array(now)
+
+print(after_change(old_risks, dose_weight, dose_change))
+''')],
+    "c12-try-svm": [("opus", '''\
+def canonical_line(X, t, w, b):
+    closest = (t * (X @ w + b)).min()
+    w_new = w / closest
+    return w_new, b / closest, 2 / np.linalg.norm(w_new)
+
+print(canonical_line(plot_rows, plot_signs, sent_w, sent_b))
+'''), ("opus: the smallest distance to the line first, then the line from it", '''\
+def canonical_line(X, t, w, b):
+    length = np.sqrt((w ** 2).sum())
+    near = np.abs(X @ w + b).min() / length
+    return w / (length * near), float(b / (length * near)), float(2 * near)
+
+print(canonical_line(plot_rows, plot_signs, sent_w, sent_b))
+''')],
+    "c12-try-margin-and-hinge-loss": [("opus", '''\
+def balance(X, t, line_1, line_2):
+    def terms(line):
+        w, b = line
+        return 0.5 * (w @ w), np.maximum(0.0, 1.0 - t * (X @ w + b)).mean()
+
+    size_1, hinge_1 = terms(line_1)
+    size_2, hinge_2 = terms(line_2)
+    return (size_2 - size_1) / (hinge_1 - hinge_2), (1 if hinge_1 < hinge_2 else 2)
+
+print(balance(field_rows, field_signs, steep_line, flat_line))
+'''), ("opus: J at two prices, and the zero of the straight line between them", '''\
+def balance(X, t, line_1, line_2):
+    def J(line, C):
+        w, b = line
+        slack = [max(0.0, 1.0 - t[i] * (X[i] @ w + b)) for i in range(len(t))]
+        return np.sum(w ** 2) / 2 + C * sum(slack) / len(t)
+
+    at_0 = J(line_1, 0.0) - J(line_2, 0.0)
+    at_1 = J(line_1, 1.0) - J(line_2, 1.0)
+    C_equal = at_0 / (at_0 - at_1)
+    above = 2 * C_equal
+    return float(C_equal), 1 if J(line_1, above) < J(line_2, above) else 2
+
+print(balance(field_rows, field_signs, steep_line, flat_line))
+''')],
+    "c12-try-tree-split-criteria": [("opus", '''\
+def node_impurities(counts):
+    p = counts / counts.sum(axis=1, keepdims=True)
+    logs = np.zeros(p.shape)
+    logs[p > 0] = np.log(p[p > 0]) / np.log(2)
+    return 1 - (p ** 2).sum(axis=1), -(p * logs).sum(axis=1)
+
+print(node_impurities(node_table))
+'''), ("opus: node by node, with the absent classes left out first", '''\
+def node_impurities(counts):
+    ginis, entropies = [], []
+    for row in counts:
+        p = row[row > 0] / row.sum()
+        ginis.append(1.0 - p @ p)
+        entropies.append(np.sum(p * np.log(1 / p)) / np.log(2))
+    return np.array(ginis), np.array(entropies)
+
+print(node_impurities(node_table))
+''')],
+    "c12-try-decision-trees": [("opus", '''\
+def loan_tree(income_limit, savings_limit, debt_limit):
+    savings_test = {"feature": 1, "threshold": savings_limit,
+                    "left": {"prediction": 0}, "right": {"prediction": 1}}
+    low_income = {"feature": 2, "threshold": debt_limit,
+                  "left": savings_test, "right": {"prediction": 0}}
+    high_income = {"feature": 2, "threshold": debt_limit,
+                   "left": {"prediction": 1}, "right": {"prediction": 0}}
+    return {"feature": 0, "threshold": income_limit, "left": low_income, "right": high_income}
+
+print(loan_tree(*bank_limits))
+'''), ("opus: the tree grown from the rule, a test only where the answer still depends on the column", '''\
+def loan_tree(income_limit, savings_limit, debt_limit):
+    limits = [income_limit, savings_limit, debt_limit]
+
+    def answers(known):
+        # every answer that is still possible; known[column] says whether it is above its limit
+        found = set()
+        for income in (False, True):
+            for savings in (False, True):
+                for debt in (False, True):
+                    case = [income, savings, debt]
+                    if all(case[c] == above for c, above in known.items()):
+                        found.add(int(not debt and (income or savings)))
+        return found
+
+    def grow(known):
+        left_over = answers(known)
+        if len(left_over) == 1:
+            return {"prediction": left_over.pop()}
+        for c in (0, 2, 1):
+            if c not in known:
+                return {"feature": c, "threshold": limits[c],
+                        "left": grow({**known, c: False}), "right": grow({**known, c: True})}
+
+    return grow({})
+
+print(loan_tree(*bank_limits))
+''')],
+    "c12-try-ensemble-learning": [("opus", '''\
+def late_member(known):
+    members = known.shape[0] + 1
+    missing = members / 2 - known.sum(axis=0)
+    needed = np.where(missing > 1, -1.0, np.maximum(missing, 0.0))
+    votes = (known >= 0.5).sum(axis=0)
+    with_0 = 2 * votes > members
+    with_1 = 2 * (votes + 1) > members
+    return needed, with_0 != with_1
+
+print(late_member(early_answers))
+'''), ("opus: column by column, and the late member's two votes played through", '''\
+def late_member(known):
+    needed, open_vote = [], []
+    for column in known.T:
+        size = len(column) + 1
+        if (column.sum() + 0.0) / size >= 0.5:
+            needed.append(0.0)
+        elif (column.sum() + 1.0) / size < 0.5:
+            needed.append(-1.0)
+        else:
+            needed.append(0.5 * size - column.sum())
+        winners = []
+        for late in (0, 1):
+            votes = [int(p >= 0.5) for p in column] + [late]
+            winners.append(1 if votes.count(1) > votes.count(0) else 0)
+        open_vote.append(winners[0] != winners[1])
+    return np.array(needed), np.array(open_vote)
+
+print(late_member(early_answers))
+''')],
+    "c12-try-k-means": [("opus", '''\
+def best_groupings(X, labelings):
+    wcss = []
+    for labels in labelings:
+        total = 0.0
+        for j in range(labels.max() + 1):
+            group = X[labels == j]
+            total += ((group - group.mean(axis=0)) ** 2).sum()
+        wcss.append(total)
+    wcss = np.array(wcss)
+    return np.flatnonzero(wcss <= wcss.min() + 1e-9)
+
+print(best_groupings(shop_spots, shop_labelings))
+'''), ("opus: the sum of squares less the part that the centroids explain, and a plain list", '''\
+def best_groupings(X, labelings):
+    k = len(np.unique(labelings))
+    member = (labelings[:, None, :] == np.arange(k)[None, :, None]).astype(float)
+    sums = member @ X
+    sizes = member.sum(axis=2)
+    wcss = (X ** 2).sum() - ((sums ** 2).sum(axis=2) / sizes).sum(axis=1)
+    return [r for r in range(len(wcss)) if wcss[r] - min(wcss) <= 1e-9]
+
+print(best_groupings(shop_spots, shop_labelings))
+''')],
+    "c12-try-lloyd-algorithm": [("opus", '''\
+def largest_moves(X, proposals):
+    moves = []
+    for centroids in proposals:
+        squared = ((X[:, None, :] - centroids[None, :, :]) ** 2).sum(axis=2)
+        labels = np.argmin(squared, axis=1)
+        updated = np.vstack([X[labels == j].mean(axis=0) for j in range(len(centroids))])
+        moves.append(np.linalg.norm(updated - centroids, axis=1).max())
+    return np.array(moves)
+
+print(largest_moves(lamp_spots, lamp_proposals))
+'''), ("opus: point by point, where a later centroid must be strictly nearer", '''\
+def largest_moves(X, proposals):
+    result = np.zeros(len(proposals))
+    for r, centroids in enumerate(proposals):
+        sums = np.zeros(centroids.shape)
+        sizes = np.zeros(len(centroids))
+        for x in X:
+            best, best_distance = 0, np.linalg.norm(x - centroids[0])
+            for j in range(1, len(centroids)):
+                distance = np.linalg.norm(x - centroids[j])
+                if distance < best_distance:
+                    best, best_distance = j, distance
+            sums[best] += x
+            sizes[best] += 1
+        for j in range(len(centroids)):
+            move = np.sqrt(((sums[j] / sizes[j] - centroids[j]) ** 2).sum())
+            result[r] = max(result[r], move)
+    return result
+
+print(largest_moves(lamp_spots, lamp_proposals))
+''')],
 }
