@@ -9578,7 +9578,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-021-cross-modal-transformers-vision/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 823b835c3e9c867ab2a2f1f444da06246a11bcef01209fde5a100bc472d0a040
+  semantic_sha256: aa94fc10204d363f0d110159e61aa07aeb4cf3f2e3429cd9c88c900c417cd9e8
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/practice/p24_solution.ipynb :: Solution to p24 :: cell 1'
     heading_path:
