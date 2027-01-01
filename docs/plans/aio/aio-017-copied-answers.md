@@ -1,6 +1,6 @@
 # aio-017 — Problems whose answer stands in a lesson
 
-**Status:** draft v2.
+**Status:** draft v3.
 **Repository:** py4aio only. Nothing goes to py4kids (design 020, step "The AI copy in py4kids": it takes no new content).
 **Diagnosis:** two independent surveys of both books on main `48c3dbf` (Codex `gpt-6.3-astra`; Opus 5.6): lessons, overviews, reviews and Try-its against all 585 practice problems and both mock tests.
 
@@ -13,8 +13,8 @@ The points of a challenge problem, of a mock question, or of a number to be foun
 ## The rules
 
 - Teaching a method and then practising it is right. **No theorem, method or library call leaves a lesson,** because nothing may be assessed that was not taught.
-- **The copy test.** After the repair: can the deliverable be made by pasting something that the student already has, and renaming? What the student has is the lessons, reviews, Try-its with their keys, **and the solutions of Set A, which the student edition prints,** of this unit and all earlier ones. New numbers pass this test only where a number is the deliverable; where a function or a proof is the deliverable, the demand must change.
-- **Set C and mocks** must pass it, with one exception: **a helper** that a lesson builds may be one step of a larger task, when the points lie in the other steps. Each use of the exception is named below.
+- **The copy test.** After the repair: can the deliverable be made by pasting something that the student already has, and renaming? What the student has is the lessons, overviews, reviews, Try-its with their keys, **the statements of all other problems,** **and the solutions of Set A, which the student edition prints,** of this unit and all earlier ones. New numbers pass this test only where a number is the deliverable; where a function or a proof is the deliverable, the demand must change.
+- **Set C and mocks** must pass it, with one exception: **a helper** that a lesson builds may be one step of a larger task, when the points lie in the other steps. A part that is scored by itself is no helper. Each use of the exception is named below or in the report, with its own reason.
 - **Set B** keeps its many problems that ask for a taught function or proof (about 60): rehearsing the exam's standard tasks is their purpose. Repaired are those where the **asked result** itself is already printed.
 - **Set A** is not touched.
 
@@ -22,11 +22,12 @@ The points of a challenge problem, of a mock question, or of a number to be foun
 
 | Question | The book gives | Repair (problem) |
 |---|---|---|
-| 5.7 (15 points) | C5 02 §5: the whole proof | Same story, one row of length c, not 1, c > 0, the others normalized. Asked: every entry of the new matrix in terms of the old one; which property survives and where exactly the other fails; how c and the old matrix are found from the new one alone. Symmetry by itself gets few points. The matrix is hypothetical: the cell that later parts use stays |
+| 5.7 (15 points) | C5 02 §5 and its Try-it key: the proof, and how lengths are read off a raw matrix | Same story: one row is its unit vector times c, c > 0 and not 1. Asked: every entry of the new matrix in terms of the old one, and where exactly each property holds or fails; **then the diagonal is withheld:** what of c and of the old matrix can still be found from the other entries, with a proof or two cases that look alike. Most points lie there. The matrix is hypothetical: the cell that later parts use stays |
 | 8.1 | C7 02 §2: the same forward pass | The gate returns +1 where its input is at least 0, and -1 otherwise; same rules for the boundary, the type and the number of parameters. 8.2 and 8.3 follow with the new values, 8.4 stays |
-| 5.11 (15 points) | C9 overview and 03 "Exam Connections" print the expression to be derived | There the two lines name the topic and no longer the result. The question stays |
+| 5.11 (15 points) | C9 overview and 03, and the statement of C9 p12: the expression to be derived, with the route | The question gives the identity and asks for a consequence: at the same cut, compare the relative error of the matrix with that of its Gram matrix, and prove which is never larger. Overview, lesson and p12 stay |
+| 5.13 (5 points) | C9 03: the whole selection line, the only blank | The rank must meet two budgets, for the matrix and for its Gram matrix, and the question asks which one decided |
 
-With them: answer keys, rubric, `spec` and provenance in the manifest, the string checks of the solution. Points, time and topics as in the blueprint. 5.5, 5.12, 5.13, 7.1 and problem 9 stay: the lesson's part there is a helper.
+With them: answer keys, rubric, `spec` and provenance in the manifest, the string checks of the solution. Points, time and topics as in the blueprint. 5.5, 5.12 and 7.1 stay: shapes, spectrum and independent copies are work of their own. Problem 9 scores the submission around a given starter.
 
 ## Phase B — Set C
 
@@ -38,31 +39,34 @@ With them: answer keys, rubric, `spec` and provenance in the manifest, the strin
 | C2 p13 (b) | 01 §5, and again 03 §2, §7 and C3 02 | problem: a mean loss with a given weight for each row; (a) stays, (c) uses (b) |
 | C2 p17 (a), (b) | 03 §4, §8: both update lines | problem: both penalties at once, with coefficients that may be 0; (c) and (d) follow. Equality at the threshold and both one-penalty cases are tested |
 | C3 p13 (b) | its own bracket says what the comparison shows | problem: the hint goes, the demand to say which is smaller stays |
-| C8 p16 | 04 §6: the same training function | problem: each step gathers the gradients of two halves of the batch before one update (taught in 04 §3), with the scaling that makes it equal to the full batch, and a check of that |
-| C9 p18, with p08 and p10 (Set B) | 04 §3 to §6: the same ribbon, scores, pairs, stretch and ratio | problems: one curve of their own for all three, and no more "Session 4's ribbon" |
-| C9 p23 | 02 §5: the class | problem: one further method that no lesson has: a model with fewer components made from a fitted one, without a new fit, with its ratios right. The class itself is a helper (also in p22 and p24), and the lesson keeps it: it is the unit's first evidence for that concept |
-| C10 p18 (a), (b) | 01 §8: both functions, and the labelled pair | lesson: the fraction on single maps; `np.diff` along an axis on a small array; roughness as formula and words; stacks built in another way. Checkpoint 8.2 follows |
+| C8 p16 | 04 §6: the same training function | problem: each step gathers the gradients of two parts of the batch before one update (taught in 04 §3). The parts differ in size and in their share of classes, so that each needs its weight and neither can stand for the whole; compared are the gathered gradients before the update with those of the full batch, because Adam hides a wrong factor. The mutation that clears gradients late must still fail |
+| C9 p18, with p08 and p10 (Set B) | 04 §3 to §6: the same ribbon, scores, pairs, stretch and ratio; the metric and both searches as code | problems: one curve of their own for all three, with a parameter that measures length along it, and no more "Session 4's ribbon". p18 besides: its metric also tells lost neighbours from intruders and weighs an intruder by how far away it really is; the search for pairs is a helper |
+| C9 p23 | 02 §5: the class | problem: one further method that no lesson has: a model with fewer components made from a fitted one, without a new fit, with its ratios right. The class itself is a helper (also in p22), and the lesson keeps it: it is the unit's first evidence for that concept |
+| C9 p24 | 02 §5, §6: the class and the projector, and nothing else is asked | problem: decide from two fitted models whether they keep the same subspace, and show with the repeated eigenvalue when that question has no single answer |
+| C10 p18 (a), (b) | 01 §8: both functions, and the labelled pair | lesson: the fraction of active cells stays as the worked mean over two axes, and is a helper in p18; `np.diff` along an axis on a small array; roughness as formula and words; stacks built in another way. Checkpoint 8.2 follows |
 | C10 p20 (a) | 01 §7 example 2 and Checkpoint 7.2: the same number | lesson: other kernels. In (d) `rf` is a helper: the points are the minimal depths and the measured case |
-| C11 p13, p14, p17, p18, with p08 (Set B) | 02 and 03: the same split and its scores | problems: one split of their own, with a seed that no lesson uses; same model, settings and metric as taught, and where p13 and p08 sweep, another list of `n_neighbors`. In p14 only the numbers follow; its audit is its own work. The text says that a campaign keeps one split, so that nobody learns to shop for one |
-| C11 p15, p18, row on the code excerpt | 04 §3: the finished excerpt | lesson: the repair shown on another function |
-| C12 p15 | 02 §2, §3, 03 §1, §2: the derivation in this order | problem: each row has its own penalty, a proposed dual with faults is to be audited, and new witnesses are to be classed. Slack stays linear, and the old bounds are the special case |
-| C12 p29 (1) | 05 §4: the same round with its results | lesson: another number of rows and another error; its Try-it is checked |
+| C11 p13, p14, p17, p18, with p08 (Set B) | 02 and 03: the same split and its scores | problems: one split of their own, with a seed that no lesson uses; same model, settings and metric as taught, and where p13 and p08 sweep, another list of `n_neighbors`. In p14 the flow is a helper; its audit is its own work. p18's raw draft must still look better by accuracy than by macro-F1; the seed is not chosen by any score. The text says that a campaign keeps one split, so that nobody learns to shop for one |
+| C11 p15, p18, rows 3 and 4 | 04 §3: the finished excerpt; 04 and review: the repaired formula with its reading | lesson: the excerpt's repair shown on another function. Problems: the formula to be repaired and explained is another taught metric with other faults |
+| C11 p16, submissions 1 and 2 | 01 §5 and review: the same two functions with their diagnosis | problem: two other breaches of the same contract |
+| C12 p15 | 02 §2, §3, 03 §1, §2: the derivation in this order | problem: each row has its own penalty, above 0. The chain is asked for briefly; the points lie in the audit of a proposed dual, whose faults need different reasons, and in classing new witnesses, one of which a common penalty would class otherwise. Slack stays linear, and the old bounds are the special case |
+| C12 p29 (1) | 05 §4: the same round with its results | lesson: another number of rows and another error, not that of its Try-it either |
 | B2-024 p18 | 04 §7: the complete procedure | lesson: two steps and the naming on a small table in the plane, the rest in words; the unit's rows no longer there. `torch.cdist`, ties and the empty cluster stay taught |
+| B2-019 p17 | 04 §3, §4: the same row of tokens | lesson: another row of tokens, with its probes |
 
-**Left, by the helper exception:** C5 p16 (c); C12 p30 (1), whose solver is also p13's printed solution (own work: counts of repairs, validation, parts 2 to 5); F3 p13 (a); B2-019 p17; B2-023 p17, p18, p19; C12 p27 (1); C11 p16. The remaining near copies of the surveys in Set C are left for the same reason; the report lists every row that a survey calls a copy, with "repaired" or "left, because".
+**Left, by the helper exception:** C5 p16 (c); C12 p30 (1), whose solver is also p13's printed solution (own work: counts of repairs, validation, parts 2 to 5); F3 p13 (a); B2-023 p17, p18, p19; C12 p27 (1). The remaining near copies of the surveys in Set C are left too. The report lists every row of Set C and the mocks that a survey names, with "repaired" or "left, because", each with its own reason.
 
 ## Phase C — Set B, asked result printed already
 
 | Problem | Repair |
 |---|---|
 | F2 p18 (a) | problem: other vectors. The review's numbers are also those of Set A's p05 and stay |
-| F3 p11 (c) | lesson 03: 0.7 leaves its list of points |
+| F3 p11 (c) | lesson 02, the list of points and its checker: 0.7 leaves them |
 | F6 p05 | lesson 04, Checkpoint 4: another spectrum, with a tail that matters |
 | C1 p17 | lesson 01 §3: other values and another context |
 | C2 p11 (c) | lesson 03 §4: both pairs leave the table, the checking cell, the figure and the vector example |
-| C3 p07 (c) | lesson 01, the footnote: another curvature |
-| C4 p09 | problem: another split, none of lesson 03 §4's |
-| C10 p04 | problem: another part of the block is counted; a different width would give the same fraction |
+| C3 p07 (c) | lesson 01, the footnote: another example, in which the other coordinate sets the limit |
+| C4 p09 | problem: another split, neither the running one of lesson 03 nor one of its §4 |
+| C10 p04 | problem: a share that depends on the width and that the table of 02 §5 does not hold, for example with the normalization's parameters |
 | C10 p05 | problem: another stack of layers, with its options |
 
 C9 p08, p10 and C11 p08: phase B. B2-021 p06 and p08, C9 p20, C12 p07: left; the statement itself gives those values, or the lesson prints another result.
@@ -75,7 +79,7 @@ C9 p08, p10 and C11 p08: phase B. B2-021 p06 and p08, C9 p20, C12 p07: left; the
 
 ## Phase D — verification (named)
 
-1. **The copy test, by a person, for each changed part,** by someone who made neither the change nor the survey, with the open book: what must the student supply; what gave it before; what work is left now, after really trying to paste the old answer; does the new version meet another lesson, a Set A solution or a mock. A script that compares code structure, names and numbers proposes candidates; it does not decide. The table goes into the report.
+1. **The copy test, by a person, for each changed part,** by someone who made neither the change nor the survey, with the open book: what must the student supply; what gave it before; what work is left now, after really trying to paste the old answer; does the new version meet another lesson, a Set A solution, another statement or a mock. A script that compares code structure, names and numbers proposes candidates; it does not decide. The table goes into the report.
 2. Each changed statement solved blind by both reviewers of the content gate.
 3. Every number in the prose of a changed notebook compared with a fresh run by someone other than its author.
 4. Mock r1-001: blueprint check, points and time; the whole test solved once by an independent solver; answer key made again.
@@ -94,3 +98,9 @@ Set B's taught functions and proofs; whether a proof that a lesson works out sho
 - **[codex] gpt-6.3-astra: REJECT. [opus] Opus 5.6: REJECT.** Both confirm the diagnosis and refuse repairs that change data where code or a proof is copied.
 
 All `[FIXED]` in v2: the copy test, with the printed Set A solutions; concrete repairs for 5.7 and 8.1; C2 p13, C8 p16, C9 p23 and B2-024 p18 by the demand and not by numbers; C9 p10, C11 p18 and p15, C10 p04 and p20, C12 p29, C3 p07 added; C11 keeps what it sweeps; C12 p15 with a penalty for each row (Codex) in place of the squared slack (Opus found it right; it would have cost the tested teaching of the bounds); C12 p30 left; verification by a person.
+
+### Round 2 (026257f, v2)
+- **[codex] gpt-6.3-astra: REJECT:** five must-fix (5.7 and the Try-it key; 5.11 and the statement of C9 p12; 5.13; C9 p18's metric; C11's formula and p16), three should-fix. All of round 1 closed but two rows.
+- **[opus] Opus 5.6: REJECT:** two must-fix (C8 p16's equal halves; C9 p24), four should-fix, nits. C12 p15 accepted, with conditions.
+
+All `[FIXED]` in v3.
