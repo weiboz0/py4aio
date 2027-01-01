@@ -18665,7 +18665,7 @@ notebooks:
   - math.gcd
 - path: units/05-F5-probability/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: 3c4e0985c3c93de40a44eb2af9c3613d2b850adc8415298e9c978207a4f70513
+  semantic_sha256: 486a083d97e6d012eaeeabf12e836eadc93abddb552a42e20a6ee31a80c81ad7
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21.ipynb :: F5-probability — Practice p21 :: cell 1'
     heading_path:
@@ -18694,7 +18694,7 @@ notebooks:
   - rain.reshape
 - path: units/05-F5-probability/practice/p21_solution.ipynb
   kind: notebook
-  semantic_sha256: e64930499a3deaed4caff1506c6fe6d5e133ff6c23b7a19f1ca10768da815bb0
+  semantic_sha256: 50487c5cb65278b2c81fc8d879f1bd9ec557eab2fd31258be00f2b310a7966c7
   anchors:
   - anchor: 'units/05-F5-probability/practice/p21_solution.ipynb :: F5-probability — Practice p21 — Solution :: cell 1'
     heading_path:

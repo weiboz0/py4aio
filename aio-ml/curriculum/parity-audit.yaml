@@ -2748,7 +2748,7 @@ units:
     reviewed: 94c1167df1d80501
     review_digest: 7c7b790309abe2af
   - id: F5-p21
-    fingerprint: d749451da71fac5f
+    fingerprint: b490bece33326c4b
     kind: code
     packages: [numpy]
     slots:
@@ -2803,7 +2803,7 @@ units:
     - {what: no division by the full sample size, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.mean, np.average, pandas], scope: editor}
-    reviewed: d749451da71fac5f
+    reviewed: b490bece33326c4b
     review_digest: e07893533fb853fa
     vary: [rain, alert]
   - id: F5-p22
