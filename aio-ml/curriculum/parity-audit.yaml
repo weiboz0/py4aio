@@ -7522,29 +7522,40 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p05: later, _invalid_p05: later}
     functions: [psd_report]
     form: expression
+    sets: 4
     note: '`A` takes a definite and two indefinite matrices and a slightly asymmetric one. `A_nonsymmetric` is outside
       the tolerance, twice by little. `A_inside` and `A_outside` lie close to the limits of the two tests, on either
       side.'
-    sets: 4
     answers:
     - {what: '"min_eigenvalue" for a symmetric matrix', place: part, observe: 'psd_report(A)["min_eigenvalue"]',
       under: substituted, scalar: true, strict: float}
     - {what: '"symmetric" and "psd" just inside the tolerance', place: part, observe: 'psd_report(A_inside)["symmetric"]
-        is True and psd_report(A_inside)["psd"] is True', under: substituted, predicate: true}
+        is True and psd_report(A_inside)["psd"] is True', under: substituted, predicate: true, survives: {psd_report.ones: Both
+          entries are true here; other parts reject a report that is true everywhere.}}
     - {what: '"psd" just outside the tolerance', place: part, observe: 'psd_report(A_outside)["psd"] is False and
         psd_report(A_outside)["min_eigenvalue"] < -1e-10', under: substituted, predicate: true}
     - {what: '"min_eigenvalue" is None for a nonsymmetric matrix', place: part, observe: 'psd_report(A_nonsymmetric)["min_eigenvalue"]
-        is None', under: substituted, predicate: true}
+        is None', under: substituted, predicate: true, survives: {psd_report.zeros: The part only looks for the
+          absence of a number; other parts score the number and the flags., psd_report.ones: The part only looks
+          for the absence of a number; other parts score the number and the flags., psd_report.shifted: The part
+          only looks for the absence of a number; other parts score the number and the flags.}}
     - {what: '"symmetric"', place: part, observe: 'psd_report(A)["symmetric"] is True and psd_report(A_nonsymmetric)["symmetric"]
         is False', under: substituted, predicate: true}
     - {what: '"psd" for a symmetric matrix', place: part, observe: 'psd_report(A)["psd"]', under: substituted, enumerable: true,
       scalar: true, strict: bool}
     - {what: '"psd" for a nonsymmetric matrix', place: part, observe: 'psd_report(A_nonsymmetric)["psd"] is False',
-      under: substituted, predicate: true}
+      under: substituted, predicate: true, survives: {psd_report.zeros: The flag is false here; other parts reject
+          a report that is false everywhere.}}
     - {what: exactly the three keys, place: part, observe: 'set(psd_report(A)) == {"symmetric", "min_eigenvalue",
-        "psd"}', under: substituted, predicate: true}
+        "psd"}', under: substituted, predicate: true, survives: {psd_report.zeros: The part only looks at the names
+          of the entries; other parts score the values., psd_report.ones: The part only looks at the names of the
+          entries; other parts score the values., psd_report.shifted: The part only looks at the names of the entries;
+          other parts score the values.}}
     - {what: the input is not mutated, place: part, observe: '(lambda given: psd_report(given) is not None and np.array_equal(given,
-        A))(A.copy())', under: substituted, predicate: true}
+        A))(A.copy())', under: substituted, predicate: true, survives: {psd_report.zeros: The part only looks at
+          the inputs after a call; other parts score the result., psd_report.ones: The part only looks at the inputs
+          after a call; other parts score the result., psd_report.shifted: The part only looks at the inputs after
+          a call; other parts score the result.}}
     - {what: ValueError for an input that is not an array, place: part, observe: psd_report(A_list), under: substituted,
       raises: ValueError}
     - {what: ValueError for an empty or non-square array, place: part, observe: psd_report(A_misshapen), under: substituted,
@@ -7554,7 +7565,7 @@ units:
     - {what: ValueError for complex or text entries, place: part, observe: psd_report(A_not_real), under: substituted,
       raises: ValueError}
     reviewed: 3f8623d27be189e9
-    review_digest: ea0b75215dea9b30
+    review_digest: 78e88726bd7fff33
   - id: F7-p06
     fingerprint: d923aacde8187cc4
     kind: code
@@ -7564,12 +7575,17 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p06: later, _values_p06: later, _invalid_p06: later}
     functions: [poly2_gram]
     form: expression
-    note: Each `X` has at most seven rows.
     sets: 3
+    note: Each `X` has at most seven rows.
     answers:
     - {what: K, place: part, observe: poly2_gram(X), under: substituted, strict: float}
     - {what: the input is not mutated, place: part, observe: '(lambda given: poly2_gram(given) is not None and np.array_equal(given,
-        X))(X.copy())', under: substituted, predicate: true}
+        X))(X.copy())', under: substituted, predicate: true, survives: {poly2_gram.zeros: The part only looks at
+          the inputs after a call; other parts score the result., poly2_gram.ones: The part only looks at the inputs
+          after a call; other parts score the result., poly2_gram.shifted: The part only looks at the inputs after
+          a call; other parts score the result., poly2_gram.reversed: The part only looks at the inputs after a
+          call; other parts score the result., poly2_gram.first-argument: The part only looks at the inputs after
+          a call; other parts score the result.}}
     - {what: ValueError for an input that is not an array, place: part, observe: poly2_gram(X_list), under: substituted,
       raises: ValueError}
     - {what: ValueError for a wrong number of dimensions or an empty array, place: part, observe: poly2_gram(X_misshapen),
@@ -7579,7 +7595,7 @@ units:
     - {what: ValueError for complex or text entries, place: part, observe: poly2_gram(X_not_real), under: substituted,
       raises: ValueError}
     reviewed: d923aacde8187cc4
-    review_digest: ca6d68397abcdd8a
+    review_digest: 27b1695cfe0a457d
   - id: F7-p07
     fingerprint: f49d9da01bb3728a
     kind: code
@@ -7589,9 +7605,9 @@ units:
     inputs: {ATOL: given, RTOL: given, _fixtures_p07: later, _smallest_p07: later, _invalid_p07: later}
     functions: [negative_eigen_witness]
     form: expression
+    sets: 4
     note: The argument sets include a matrix with two different negative eigenvalues. `K_barely` and one of the
       `K_nonnegative` lie close to the limit, on either side.
-    sets: 4
     answers:
     - {what: lam, place: part, observe: 'negative_eigen_witness(K)[0]', under: substituted, scalar: true, strict: float}
     - {what: 'v (a unit eigenvector for lam, of either sign)', place: part, observe: '(lambda lam, v: np.shape(v)
@@ -7601,7 +7617,11 @@ units:
     - {what: lam just below the limit, place: part, observe: 'negative_eigen_witness(K_barely)[0] < -1e-10', under: substituted,
       predicate: true}
     - {what: the input is not mutated, place: part, observe: '(lambda given: negative_eigen_witness(given) is not
-        None and np.array_equal(given, K))(K.copy())', under: substituted, predicate: true}
+        None and np.array_equal(given, K))(K.copy())', under: substituted, predicate: true, survives: {negative_eigen_witness.zeros: The
+          part only looks at the inputs after a call; other parts score the result., negative_eigen_witness.ones: The
+          part only looks at the inputs after a call; other parts score the result., negative_eigen_witness.shifted: The
+          part only looks at the inputs after a call; other parts score the result., negative_eigen_witness.reversed: The
+          part only looks at the inputs after a call; other parts score the result.}}
     - {what: ValueError when no eigenvalue is below `-ATOL`, place: part, observe: negative_eigen_witness(K_nonnegative),
       under: substituted, raises: ValueError}
     - {what: ValueError for a nonsymmetric matrix, place: part, observe: negative_eigen_witness(K_nonsymmetric),
@@ -7615,7 +7635,7 @@ units:
     - {what: ValueError for complex or text entries, place: part, observe: negative_eigen_witness(K_not_real), under: substituted,
       raises: ValueError}
     reviewed: f49d9da01bb3728a
-    review_digest: 6373801f2cc4c9b3
+    review_digest: 93287635dc34bca7
   - id: F7-p08
     fingerprint: 4d6f932b27365738
     kind: code
@@ -7626,16 +7646,20 @@ units:
       _invalid_p08: later}
     functions: [halfspace_combinations]
     form: expression
+    sets: 4
     note: '`theta` takes an endpoint given as an integer, a NumPy scalar and an interior float. In one set a row
       lies on the limit. The bad calls go through the four arrays, one in each set; the wrong shapes include some
       that NumPy broadcasts.'
-    sets: 4
     answers:
     - {what: Z, place: part, observe: 'halfspace_combinations(A, b, X, Y, theta)[0]', under: substituted, strict: float}
     - {what: slack, place: part, observe: 'halfspace_combinations(A, b, X, Y, theta)[1]', under: substituted, strict: float}
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: halfspace_combinations(*given, theta)
         is not None and all(map(np.array_equal, given, (A, b, X, Y))))([item.copy() for item in (A, b, X, Y)])',
-      under: substituted, predicate: true}
+      under: substituted, predicate: true, survives: {halfspace_combinations.zeros: The part only looks at the inputs
+          after a call; other parts score the result., halfspace_combinations.ones: The part only looks at the inputs
+          after a call; other parts score the result., halfspace_combinations.shifted: The part only looks at the
+          inputs after a call; other parts score the result., halfspace_combinations.reversed: The part only looks
+          at the inputs after a call; other parts score the result.}}
     - {what: ValueError for an infeasible row of X, place: part, observe: 'halfspace_combinations(A, b, X_infeasible,
         Y, theta)', under: substituted, raises: ValueError}
     - {what: ValueError for an infeasible row of Y, place: part, observe: 'halfspace_combinations(A, b, X, Y_infeasible,
@@ -7657,7 +7681,7 @@ units:
     - {what: ValueError for an array input with complex entries, place: part, observe: halfspace_combinations(*args_complex),
       under: substituted, raises: ValueError}
     reviewed: 4d6f932b27365738
-    review_digest: 9b7a8aa3fddf151b
+    review_digest: 661f3c4a5756a9c8
   - id: F7-p09
     fingerprint: 11ac118085b9a913
     kind: code
@@ -7670,24 +7694,33 @@ units:
     derived: [_mut_gaps_p09]
     functions: [jensen_gaps]
     form: expression
+    sets: 4
     note: '`theta` is an interior number and `theta_end` an endpoint, given as an integer or a NumPy scalar. `f`
       is convex in some sets and not in others. The bad inputs differ between the sets.'
-    sets: 4
     answers:
     - {what: the array of Jensen gaps, place: part, observe: 'jensen_gaps(f, X, Y, theta)', under: substituted,
       strict: float}
     - {what: the gaps at an endpoint given as an integer or a NumPy scalar, place: part, observe: 'np.shape(jensen_gaps(f,
         X, Y, theta_end)) == np.shape(X) and np.all(np.abs(jensen_gaps(f, X, Y, theta_end)) <= 1e-10)', under: substituted,
-      predicate: true}
+      predicate: true, survives: {jensen_gaps.zeros: The part only bounds roundoff at an endpoint; other parts score
+          the gaps inside the interval., jensen_gaps.reversed: The part only bounds roundoff at an endpoint; other
+          parts score the gaps inside the interval.}}
     - {what: the gaps when `f` mutates the array it receives, place: part, observe: 'jensen_gaps(f_mutating, X,
         Y, theta)', under: substituted, strict: float}
     - {what: '`X` and `Y` are not mutated, even by such an `f`', place: part, observe: '(lambda given: jensen_gaps(f_mutating,
         *given, theta) is not None and all(map(np.array_equal, given, (X, Y))))([item.copy() for item in (X, Y)])',
-      under: substituted, predicate: true}
+      under: substituted, predicate: true, survives: {jensen_gaps.zeros: The part only looks at the inputs after
+          a call; other parts score the result., jensen_gaps.ones: The part only looks at the inputs after a call;
+          other parts score the result., jensen_gaps.shifted: The part only looks at the inputs after a call; other
+          parts score the result., jensen_gaps.reversed: The part only looks at the inputs after a call; other parts
+          score the result.}}
     - {what: each of the three calls of `f` gets its own copy, place: part, observe: '(lambda seen: jensen_gaps(lambda
         given: seen.append(given) or f(given), X, Y, theta) is not None and len(seen) == 3 and not any(np.shares_memory(one,
         other) for place, one in enumerate(seen) for other in (X, Y, *seen[:place])))([])', under: substituted,
-      predicate: true}
+      predicate: true, survives: {jensen_gaps.zeros: The part only looks at what `f` receives; other parts score
+          the result., jensen_gaps.ones: The part only looks at what `f` receives; other parts score the result.,
+        jensen_gaps.shifted: The part only looks at what `f` receives; other parts score the result., jensen_gaps.reversed: The
+          part only looks at what `f` receives; other parts score the result.}}
     - {what: ValueError for `X` or `Y` that is empty or of another shape, place: part, observe: 'jensen_gaps(f,
         X_misshapen, Y, theta)', under: substituted, raises: ValueError}
     - {what: 'ValueError for an `X` that is not an array, not finite or not real', place: part, observe: 'jensen_gaps(f,
@@ -7707,7 +7740,7 @@ units:
     - {what: ValueError for an `f` whose result is not a finite real array of the input shape, place: part, observe: 'jensen_gaps(f_bad_result,
         X, Y, theta)', under: substituted, raises: ValueError}
     reviewed: 11ac118085b9a913
-    review_digest: 9e218b88999dd4e9
+    review_digest: 5eaab3c6d1ca7825
   - id: F7-p10
     fingerprint: 91e8704f2b0596f2
     kind: code
@@ -7718,10 +7751,10 @@ units:
       _invalid_p10: later, _overflow_p10: later}
     functions: [kkt_residuals]
     form: expression
+    sets: 7
     note: The sets include a case without inequalities and a case without equalities, and tuples that break each
       condition. One set holds small integer dtypes whose products overflow unless the computation is in float64.
       The bad calls go through the seven arrays, one in each set; the wrong shapes include some that NumPy broadcasts.
-    sets: 7
     answers:
     - {what: primal_inequality, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
         lam, nu)["primal_inequality"]', under: substituted, scalar: true, strict: float}
@@ -7734,20 +7767,28 @@ units:
     - {what: complementarity, place: part, observe: 'kkt_residuals(grad_f, g_values, g_grads, h_values, h_grads,
         lam, nu)["complementarity"]', under: substituted, scalar: true, strict: float}
     - {what: exactly the five keys, place: part, observe: 'len(kkt_residuals(grad_f, g_values, g_grads, h_values,
-        h_grads, lam, nu)) == 5', under: substituted, predicate: true}
+        h_grads, lam, nu)) == 5', under: substituted, predicate: true, survives: {kkt_residuals.zeros: The part
+          only looks at the names of the entries; other parts score the values., kkt_residuals.ones: The part only
+          looks at the names of the entries; other parts score the values., kkt_residuals.shifted: The part only
+          looks at the names of the entries; other parts score the values.}}
     - {what: the inputs are not mutated, place: part, observe: '(lambda given: kkt_residuals(*given) is not None
         and all(map(np.array_equal, given, (grad_f, g_values, g_grads, h_values, h_grads, lam, nu))))([item.copy()
-        for item in (grad_f, g_values, g_grads, h_values, h_grads, lam, nu)])', under: substituted, predicate: true}
+        for item in (grad_f, g_values, g_grads, h_values, h_grads, lam, nu)])', under: substituted, predicate: true,
+      survives: {kkt_residuals.zeros: The part only looks at the inputs after a call; other parts score the result.,
+        kkt_residuals.ones: The part only looks at the inputs after a call; other parts score the result., kkt_residuals.shifted: The
+          part only looks at the inputs after a call; other parts score the result.}}
     - {what: ValueError for shapes that do not match, place: part, observe: kkt_residuals(*args_misshapen), under: substituted,
       raises: ValueError}
     - {what: ValueError for an input that is not an array, place: part, observe: kkt_residuals(*args_list), under: substituted,
       raises: ValueError}
+    - {what: ValueError for an input with a non-finite entry, place: part, observe: kkt_residuals(*args_nonfinite),
+      under: substituted, raises: ValueError}
     - {what: ValueError for an input with complex entries, place: part, observe: kkt_residuals(*args_complex), under: substituted,
       raises: ValueError}
     - {what: ValueError when finite inputs overflow, place: part, observe: kkt_residuals(*finite_but_overflowing),
       under: substituted, raises: ValueError}
     reviewed: 91e8704f2b0596f2
-    review_digest: f94cf1f66de82636
+    review_digest: ee21d52a5f30399f
   - id: F7-p11
     fingerprint: da5a887766c9d991
     kind: proof
@@ -7781,15 +7822,16 @@ units:
     inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: later}
     names: [K_p13, Phi_p13, feature_gap_p13, K_bad_p13, bad_energy_p13]
     form: program
-    note: The statement asks for code that uses the names, so a case may replace the inputs. The coefficient vector
-      stays, and so does the sign that the text states for the energy of part C.
     vary: [x_p13]
     sets: 3
+    note: The statement asks for code that uses the names, so a case may replace the inputs. The coefficient vector
+      stays, and so does the sign that the text states for the energy of part C.
     answers:
     - {what: K_p13, place: part, observe: K_p13, under: substituted}
     - {what: Phi_p13, place: part, observe: Phi_p13, under: substituted}
     - {what: feature_gap_p13, place: part, observe: type(feature_gap_p13) is float and 0 <= feature_gap_p13 <= 1e-10,
-      under: substituted, predicate: true, scalar: true}
+      under: substituted, predicate: true, scalar: true, survives: {feature_gap_p13.zeros: 'The part only bounds
+          roundoff, and an exact zero is allowed.'}}
     - {what: K_bad_p13, place: part, observe: K_bad_p13, under: substituted}
     - {what: bad_energy_p13, place: part, observe: bad_energy_p13, under: substituted, scalar: true, strict: float}
     - {what: 'Part B: the feature-map identity for arbitrary inputs', place: checklist}
@@ -7800,7 +7842,7 @@ units:
       place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
     reviewed: f139721cb9fa60da
-    review_digest: 1fa3118dd6d52405
+    review_digest: dc3354e801b06c0a
   - id: F7-p14
     fingerprint: 64caf11c0426bd77
     kind: code
@@ -7835,7 +7877,8 @@ units:
       property: 'The given check says the same: a lower bound, and no gap.'}
     - {what: 'slater_x_p14, any strictly feasible point', place: part, observe: 2 - slater_x_p14 < -1e-10, under: printed,
       predicate: true, invariant: true, scalar: true, property: 'Many points have this property, which the text
-        prints.'}
+        prints.', survives: {slater_x_p14.shifted: 'Any strictly feasible point is right, so a point further inside
+          is right too.'}}
     - {what: 'Part A: the proof that the feasible set is convex', place: checklist}
     - {what: 'Part A: the proof that the objective is convex, without a Hessian', place: checklist}
     - {what: 'Part B: the derivation of the four KKT conditions', place: checklist}
@@ -7846,7 +7889,7 @@ units:
     - {what: '`residuals_p14` and `dual_value_p14` are computed from `x_star_p14` and `lambda_star_p14`, not typed
         in', place: checklist}
     reviewed: 64caf11c0426bd77
-    review_digest: 2726c1c178d9527e
+    review_digest: 1695f3d771c7a4f9
   - id: F7-p15
     fingerprint: b959fd7b91548129
     kind: code
@@ -7920,16 +7963,17 @@ units:
     inputs: {ATOL: given, RTOL: given, X_p17: given}
     names: [K_p17, Phi_p17, feature_gap_p17]
     form: program
-    note: The statement asks for code that uses the name, so a case may replace the three points.
     vary: [X_p17]
     sets: 4
+    note: The statement asks for code that uses the name, so a case may replace the three points.
     answers:
     - {what: K_p17, place: part, observe: K_p17, under: substituted, strict: float}
     - {what: Phi_p17 (feature order and signs are free), place: part, observe: 'np.issubdtype(np.asarray(Phi_p17).dtype,
         np.floating) and np.shape(Phi_p17) == (3, 7) and np.allclose(np.dot(Phi_p17, np.transpose(Phi_p17)), K_p17,
         atol=1e-10, rtol=0)', under: substituted, predicate: true, invariant: true}
     - {what: feature_gap_p17, place: part, observe: type(feature_gap_p17) is float and 0 <= feature_gap_p17 <= 1e-10,
-      under: substituted, predicate: true, scalar: true}
+      under: substituted, predicate: true, scalar: true, survives: {feature_gap_p17.zeros: 'The part only bounds
+          roundoff, and an exact zero is allowed.'}}
     - {what: 'the closure proof, with every rule and nonnegative coefficient named', place: checklist}
     - {what: the explicit feature map with all scale factors, place: checklist}
     - {what: the proof of symmetry, place: checklist}
@@ -7938,7 +7982,7 @@ units:
     - {what: why repeated inputs do not justify strict positive definiteness, place: checklist}
     - {what: '`feature_gap_p17` is computed from `K_p17` and `Phi_p17`, not typed in', place: checklist}
     reviewed: 46bf545b966b656b
-    review_digest: c70143cc3073cb7e
+    review_digest: 5fb82415ac41b090
   - id: F7-p18
     fingerprint: 84c331dc29d282c2
     kind: code
@@ -7973,7 +8017,8 @@ units:
         given check says the same about every right solution.}
     - {what: 'slater_point_p18, any strictly feasible point', place: part, observe: 'np.shape(slater_point_p18)
         == (2,) and 2 - np.sum(slater_point_p18) < -1e-10', under: printed, predicate: true, invariant: true, property: 'Many
-        points have this property, which the text prints.'}
+        points have this property, which the text prints.', survives: {slater_point_p18.shifted: 'Any strictly feasible
+          point is right, so a point further inside is right too.'}}
     - {what: '1: the derivation of the dual function', place: checklist}
     - {what: '1: the domain of the dual function', place: checklist}
     - {what: '2: the solution of the primal and dual problems', place: checklist}
@@ -7982,7 +8027,7 @@ units:
     - {what: '4: the assumptions that justify a zero gap', place: checklist}
     - {what: '`kkt_residuals_p18` and `dual_value_p18` are computed from the candidate pair, not typed in', place: checklist}
     reviewed: 84c331dc29d282c2
-    review_digest: 81ec9839bf9e22f4
+    review_digest: 8ba1f1575cf417e6
   - id: F7-p19
     fingerprint: d811720df482b84b
     kind: code
