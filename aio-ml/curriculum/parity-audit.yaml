@@ -8622,19 +8622,21 @@ units:
     - {what: 'Xc, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
         150)), Xc)', under: substituted}
     - {what: col_gap, place: part, observe: 'isinstance(col_gap, float) and 0 <= col_gap < 1e-10', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {col_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: var_cols, place: part, observe: var_cols, under: substituted}
     - {what: total_var, place: part, observe: total_var, under: substituted, scalar: true, strict: float}
     - {what: total_var_svd, place: part, observe: total_var_svd, under: substituted, scalar: true, strict: float}
     - {what: route_gap, place: part, observe: 'isinstance(route_gap, float) and 0 <= route_gap < 1e-9', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {route_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: the assert on route_gap; col_gap and route_gap computed from the arrays and not typed in; total_var_svd
         computed from the singular values and not copied from total_var, place: checklist}
     - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 2cab1b8f4790dd90
-    review_digest: 7cfd99f3d4c68b55
+    review_digest: 71c29338c74b1a14
   - id: C9-p06
     fingerprint: d066ff3bce5a98b8
     kind: code
@@ -8659,9 +8661,11 @@ units:
     - {what: 'U, s and Vt belong together', place: part, observe: 'np.allclose(np.dot(np.asarray(U) * np.asarray(s),
         Vt), A, rtol=0, atol=1e-9)', under: substituted, predicate: true}
     - {what: recon_gap, place: part, observe: 'isinstance(recon_gap, float) and 0 <= recon_gap < 1e-12', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {recon_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: fro_gap, place: part, observe: 'isinstance(fro_gap, float) and 0 <= fro_gap < 1e-9', under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {fro_gap.zeros: 'The part only bounds a gap that is rounding error,
+          and an exact zero is allowed.'}}
     - {what: shapes_ok, place: part, observe: shapes_ok, under: printed, enumerable: true, scalar: true}
     - {what: desc_ok, place: part, observe: desc_ok, under: printed, enumerable: true, scalar: true}
     - {what: 'the asserts on recon_gap and fro_gap, both computed from the arrays and not typed in', place: checklist}
@@ -8669,7 +8673,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: d066ff3bce5a98b8
-    review_digest: 851eab156470aa4f
+    review_digest: 613c300a469baf8c
   - id: C9-p07
     fingerprint: 466a8f0b9acaab6e
     kind: package-bound
@@ -8958,13 +8962,15 @@ units:
     - {what: 'Adj (boolean, symmetric and without self-edges)', place: part, observe: 'np.asarray(Adj).dtype ==
         bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: printed, predicate: true,
       property: The text asks for a boolean adjacency that is symmetric and has no self-edge; many graphs have these
-        properties.}
+        properties., survives: {Adj.zeros: This part tests the type and the form of the table only; the mixture
+          of all pairs tests its entries.}}
     - {what: 'Adj, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
         400)), Adj), np.random.default_rng(6).normal(size=(400, 5)))', under: substituted}
     - {what: 'Adj (boolean, symmetric and without self-edges)', place: part, observe: 'np.asarray(Adj).dtype ==
         bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: substituted, predicate: true,
       property: The text asks for a boolean adjacency that is symmetric and has no self-edge; many graphs have these
-        properties.}
+        properties., survives: {Adj.zeros: This part tests the type and the form of the table only; the mixture
+          of all pairs tests its entries.}}
     - {what: median_nn, place: part, observe: median_nn, under: substituted, scalar: true, strict: float}
     - {what: min_cross, place: part, observe: min_cross, under: substituted, scalar: true, strict: float}
     - {what: 'n_edges, an `int`', place: checklist, presence: {name: n_edges, kind: number}}
@@ -8980,7 +8986,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, networkx, np.einsum, np.tensordot], scope: editor}
     reviewed: 050f1398a31eb7a4
-    review_digest: c522d029a8034566
+    review_digest: d91b51fd0116c758
   - id: C9-p18
     fingerprint: 595986c9e1299826
     kind: code
@@ -9172,9 +9178,10 @@ units:
     form: expression
     note: Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
       and no kept direction has a zero first entry. The bad inputs differ between cases. `X_dependent` is one whose
-      covariance has a slightly negative eigenvalue in floating point. Every invalid `X` has at least `n_keep` columns
-      and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite, or
-      its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+      covariance has a slightly negative eigenvalue in floating point, or, once, one with equal rows. Every invalid
+      `X` has at least `n_keep` columns and two rows unless its shape is the fault, so that no other error comes
+      first. `X_fails` is not finite, or its covariance is not. `X_before` has another number of rows, and in some
+      cases of columns.
     sets: 6
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
@@ -9236,7 +9243,7 @@ units:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA]}}
     reviewed: f6adea73e8554d8c
-    review_digest: c75c61b93c46a14c
+    review_digest: cca4f4ef332d6e5c
   - id: C9-p24
     fingerprint: 9d0059bad05e6cfc
     kind: code
