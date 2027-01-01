@@ -1,6 +1,6 @@
 # Design 020 — Full separation: one base, two book repositories, two websites
 
-**Status:** draft v1, for the py4kids session, then the 2-way design review.
+**Status:** draft v2, with the py4kids session's reading of the map; then the 2-way design review.
 **Decided by the owner, 2026-12-31:** full separation; only base code is shared; the AI books leave py4kids and get their own website.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016 (a pinned import of these books into py4kids).
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`. What was only inferred is marked and has a test in the step that depends on it.
@@ -23,6 +23,7 @@
 
 **D1. `base/` is a git submodule pinned to a released tag.**
 Site, runner, deploy scripts and Python tools import each other by relative path and the TypeScript runs uncompiled, so they form one tree. Packages would need an API and a build step first. A subtree can be edited in place, which is the drift that we have now.
+Its address in `.gitmodules` is relative (`../py4base.git`), so this machine's SSH alias and a public HTTPS clone both work.
 If submodules prove a burden, a script that checks out the commit named in a lock file gives the same layout.
 
 **D2. One code for both sites, no forked pages.** A feature that one side uses inside shared pages or the runner (turtle, judge cases, program checks, packages, mathematics) stays in the base behind a flag of the book's registry entry.
@@ -58,7 +59,14 @@ If submodules prove a burden, a script that checks out the commit named in a loc
 
 - **Contract suite:** the browser tests that hold for every site (journey, accessibility, headers, offline, phone width, leaks, build audit) read the list of books from the project. They run on the demo site in the base and on the real site in each book repository.
 - Sorting loses no test: the number before equals the sum after, by name.
-- **Five places fail silently with a submodule** and are changed first: both change-scope tools see only the path `base` and would skip; the exporter's cache key reads folders that are no longer there; `--root` defaults to the folder above the package; the browser-run record does not cover the harness, so py4aio repeats the whole run after every new base; CI checks that `base/` is clean, at its pin, and that the pin is on the base's main branch.
+- **Six places fail silently with a submodule** and are changed first:
+  1. Both change-scope tools see only the path `base` and would skip: `base` means "everything changed".
+  2. The exporter's cache key reads folders that are no longer there: it uses the pin.
+  3. Paths taken from the package's own place (`parents[1]` and the like). Each gets its own decision, "the base" or "the book repository": the `--root` default, `judge.py`, `notebooks.py`, `fake_turtle.py`, `guard.py`, `patterns_doc.py`, `publish_output.py`, `variants/check.py`; `cases.py` rightly means the base.
+  4. The browser-run record does not cover the harness: py4aio repeats the whole run after every new base.
+  5. `base/` must be clean, at its pin, and the pin on the base's main branch: a CI check.
+  6. **The merge guard.** It runs main's version of itself, not the branch's. If that script moves, the lookup is empty and it falls back to the branch's own guard with only a note; and a fresh worktree of main has an empty `base/`. So a thin trusted script stays in each book repository. It reads the pin from `origin/main`'s tree, never from the pull request, checks the base out at that commit and runs that guard. The fallback is deleted: no guard, no merge. A pull request that moves the pin is thus judged by the old pin.
+- `tools/variants/view.py` makes the clean copy in which a generator author works without seeing answers. Its rules are tested in a repository with `base/` inside.
 
 ## 5. Students
 
@@ -84,7 +92,7 @@ Both sites work after every step.
 | # | Where | Step | Verification | Undo |
 |---|---|---|---|---|
 | 0 | both | Comparison script; build py4kids twice as it is | the two builds differ only in release fields and known clock outputs | nothing changed |
-| 1 | py4kids | Make shared code configurable: `project.yaml`, book data out of `tools/`, D3's two changes, separate roots for code and books, the five silent places | **same bundles and site** (below) for six books; `ci-local.sh --all-books` | revert |
+| 1 | py4kids | Make shared code configurable: `project.yaml`, book data out of `tools/`, D3's two changes, separate roots for code and books, the six silent places | **same bundles and site** (below) for six books; `ci-local.sh --all-books` | revert |
 | 2 | py4kids | Demo book; contract suite as data; tests sorted | mechanism tests pass in a clone without the book folders; no test lost | revert |
 | 3 | new | Create py4base from that commit. **Freeze** of shared code in the old places | secret scan of contents and commit messages; fixtures read for past-paper text; base CI | delete it |
 | 4 | py4kids | Take `base/`, delete the copies; the AI books are still in | same bundles and site for six books; update of a book saved with the old build | revert one PR |
@@ -97,7 +105,7 @@ Both sites work after every step.
 
 **Same bundles and site:** same book commit, release tag and book list on both sides; bundles byte for byte except release fields and a raised schema version; equal content hash; `site/ids`, `mastery.json` and every check file byte for byte; same files in both build folders except `release.json`, after mapping generated names if a source path changed; a saved book from the old build updates; message versions 2 to 5 are answered.
 
-**Who:** steps 0 to 3, 5, 6, 7: the py4aio session; where they change py4kids' shared code (1, 2), as pull requests that the py4kids session reviews. Steps 4, 8, 9, 10: the py4kids session, by its own plan and gates.
+**Who:** the py4kids session writes step 0's comparison script and noise check, so that the check is not written by whoever moves the code; it sorts its books' tests in step 2 and does steps 4, 8, 9 and 10 by its own plan and gates. The py4aio session does steps 1, 3, 5, 6 and 7, and the demo book and contract suite of step 2. Its changes to py4kids' shared code are pull requests that the py4kids session reviews.
 The freeze lasts from 3 to 5 and is kept short: both sessions prepare 4 and 5 before 3 begins.
 
 ## 8. For the owner
@@ -108,8 +116,9 @@ The freeze lasts from 3 to 5 and is kept short: both sessions prepare 4 and 5 be
 | 2 | Name of the base repository; public or private | `py4base`, public like the other two (a private one would complicate every checkout) |
 | 3 | Visible name of the AI site | "AI Olympiad Prep"; the About text speaks to high-school students |
 | 4 | Progress | export and import with clear instructions, no automatic transfer |
-| 5 | How long learn keeps its AI copy | until the new site has run without trouble for 4 weeks |
-| 6 | Governance files | on approval of this design: D-007's mirroring rule is replaced in py4aio's `AGENTS.md` and `decisions.md`; py4kids' files follow in step 9 |
+| 5 | How long both sites serve the AI books | until the new site has run without trouble for 4 weeks |
+| 6 | Redirect of old links | 302, and 301 only after some quiet weeks |
+| 7 | Governance files | on approval of this design: D-007's mirroring rule is replaced in py4aio's `AGENTS.md` and `decisions.md`; py4kids' files follow in step 9 |
 
 New hosting projects, the address and the first deploy of the AI site happen only with the owner's yes at step 7.
 
@@ -120,3 +129,6 @@ New hosting projects, the address and the first deploy of the AI site happen onl
 - **Not known:** whether generated file names survive the move below `base/` (step 4 maps them if not); file count of each site against the host's limit (step 0); Safari with two sites on one domain (step 7).
 
 ## Design Review
+
+### The py4kids session on the map, folded in v2
+The merge guard (sixth silent place); the list of package-relative paths; the relative submodule address; the clean view for generator authors; who does what; redirect and overlap as questions for the owner. Its list of tests to look at one by one (`test_variants_*`, `test_tryits.py`, `test_tryit_export.py`, the ACSL helpers) goes into step 2's plan.
