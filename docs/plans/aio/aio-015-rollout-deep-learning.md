@@ -1,6 +1,6 @@
 # Plan aio-015 — Roll-out 5: the deep-learning book, and the two completeness flags
 
-**Status:** plan gate, v3.
+**Status:** plan gate, v4.
 **Spec:** design 019 v6 D3 to D9 and §3; the mechanisms of aio-006 and aio-007; the Condition and Rules of aio-008, the swept rules and sliced gate of aio-011, and what aio-012 settled bind here.
 **Repository:** py4aio only. By design 020 (approved by the owner on 2026-12-31, merged into py4aio before this plan) no new AI content goes into py4kids, and its step 6 ends the mirroring rule of D-007; the page side comes with the first AI release from the shared website.
 **Needs first:** design 020 merged into py4aio; aio-012 and aio-013 merged, in this order: phase D uses aio-013's harness, and phase E closes both books.
@@ -29,7 +29,7 @@ All 7 references passed with trial sets in CPython and in the browser's Python; 
 | Item | Trouble | Decision |
 |---|---|---|
 | B2-019 p06 | each kind of invalid input is tried in one role only | wrong type, rank, empty axis and non-finite entries in each of the three arrays; sets in which the faulty role changes |
-| B2-019 p07, p10 | `.T` and loops are only checklist lines, and the statements forbid less than a ban would | both statements say "no loop and no comprehension inside the function or in a helper that it calls", which is what the ban sees; p07's `x.T` is banned inside the function only |
+| B2-019 p07, p10 | `.T` and loops are only checklist lines, and the statements forbid less than a ban would | both statements say "no loop and no comprehension inside the function, or anywhere in a function or class of your own that it uses", which is what the ban sees; p07's `x.T` is banned inside the function only |
 | B2-019 p08 | a predicate refuses lists | `np.asarray`; other widths |
 | B2-019 p09 | some rows and columns are never compared; zero is not tried as a length or width; a stated type is not tested; values on rounding boundaries | every entry, by a mixture; zero in each role; the type; 8 decimals |
 | B2-019 p23 | the row varies both arrays already, and no sentence says so | the sentence |
@@ -106,3 +106,6 @@ Near a Set B, C or mock problem, so judged first: 020 causal language modeling (
 ### Round 2 (fba3703, v2)
 - **[codex] gpt-6.3-astra: REJECT.** Nine of twelve closed; helpers under a loop ban, the Gaussian box and batches in the diffusion box `[FIXED]` in v3.
 - **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; eight points of wording `[FIXED]` in v3.
+
+### Round 3 (adc1a5c, v3)
+- **[codex] gpt-6.3-astra: REJECT** for one clause, `[FIXED]` in v4: the ban also sees unused methods of a class that the function uses, so the statements say so.
