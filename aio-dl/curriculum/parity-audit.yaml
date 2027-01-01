@@ -176,7 +176,7 @@ units:
     reviewed: 2ffc16a2326a4fb9
     review_digest: 269e785ec4388955
   - id: B2-019-p07
-    fingerprint: b832fe9d92d3ed72
+    fingerprint: cb36dba84b31151d
     kind: code
     packages: [numpy]
     slots:
@@ -204,12 +204,13 @@ units:
     - {what: the fixed probe, place: checklist}
     - {what: the asserts of the dtype and of every shape, place: checklist}
     - {what: the requested derivation or justification, place: checklist}
+    - {what: 'no `map` in place of a loop, which the ban does not see', place: checklist}
     - {what: 'the transpose is `x.swapaxes(-1,-2)`', place: checklist}
     forbid:
     - {banned: [scipy, torch, np.einsum], scope: editor}
     - {banned: [for, while, comprehension, transpose], scope: {functions: [batched_self_attention_np]}}
-    reviewed: b832fe9d92d3ed72
-    review_digest: d1db6259e031768d
+    reviewed: cb36dba84b31151d
+    review_digest: fdf439ee98199eec
   - id: B2-019-p08
     fingerprint: 8998deb4daf7ae1d
     kind: code
@@ -292,7 +293,7 @@ units:
     reviewed: c20c7cf33e4c0b77
     review_digest: b88e4c4db46d76df
   - id: B2-019-p10
-    fingerprint: 03338b62cf980b65
+    fingerprint: af3f0973a322feda
     kind: code
     packages: [numpy]
     slots:
@@ -313,7 +314,7 @@ units:
     forbid:
     - {banned: [np.split, np.array_split, np.concatenate, torch], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [split_heads, concat_heads]}}
-    reviewed: 03338b62cf980b65
+    reviewed: af3f0973a322feda
     review_digest: 538f1f416f4c2b36
   - id: B2-019-p11
     fingerprint: c42346a6c7374cc5
