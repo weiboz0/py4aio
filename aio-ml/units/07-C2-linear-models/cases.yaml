@@ -181,3 +181,116 @@ items:
     sets:
     - t_grid: 'np.array([-2.0, 0.0, 1.5, 3.0, -0.5])'
     - t_grid: 'np.array([0.75, -4.0, 2.5, 5.0, 1.0, 0.0, -1.25, 6.0])'
+try-its-complete: true
+try-its:
+  c2-try-linear-regression:
+    concept: linear-regression
+    minutes: 5
+    form: program
+    answers:
+    - {what: new_w, place: part, observe: new_w, under: substituted, container: array}
+    - {what: new_b, place: part, observe: new_b, under: substituted, scalar: true}
+    sets:
+    - {old_w: 'np.array([2.5, -1.3])', old_b: '4.7', unit_scale: 'np.array([0.45, -2.0])', unit_shift: 'np.array([1.5, 30.0])'}
+    - {old_w: 'np.array([-0.65, 3.2, 1.15])', old_b: '-2.4', unit_scale: 'np.array([2.54, 1.8, 0.3])', unit_shift: 'np.array([0.0, 32.0, -4.5])'}
+    - {old_w: 'np.array([7.1, -0.25])', old_b: '0.9', unit_scale: 'np.array([-1.6, 5.5])', unit_shift: 'np.array([12.5, -40.0])'}
+    - {old_w: 'np.array([1.4, -2.75, 0.85, -3.3])', old_b: '15.5', unit_scale: 'np.array([0.1, 3.6, -0.7, 2.2])', unit_shift: 'np.array([-7.0, 2.5, 6.0, -1.25])'}
+    - {old_w: 'np.array([-5.2, 0.35, 2.9])', old_b: '-8.25', unit_scale: 'np.array([1.25, -0.4, 4.5])', unit_shift: 'np.array([-3.5, 9.0, 0.75])'}
+  c2-try-mse-loss:
+    concept: mse-loss
+    minutes: 4
+    form: program
+    answers:
+    - {what: mse_fixed, place: part, observe: mse_fixed, under: substituted, scalar: true}
+    - {what: mse_dropped, place: part, observe: mse_dropped, under: substituted, scalar: true}
+    discloses:
+      'literal 2': Two rows, the smallest number of examples that the statement allows.
+    require:
+    - 'n_rows >= 2'
+    sets:
+    - {mse_before: '3.7', n_rows: '12', row_pred: '4.5', typed_target: '9.0', true_target: '3.25'}
+    - {mse_before: '14.2', n_rows: '5', row_pred: '-2.5', typed_target: '4.5', true_target: '1.5'}
+    - {mse_before: '0.85', n_rows: '30', row_pred: '7.2', typed_target: '4.1', true_target: '7.9'}
+    - {mse_before: '6.3', n_rows: '2', row_pred: '1.4', typed_target: '-1.7', true_target: '3.6'}
+    - {mse_before: '22.5', n_rows: '9', row_pred: '15.0', typed_target: '3.5', true_target: '24.5'}
+  c2-try-normal-equations:
+    concept: linear-regression-estimator-derivation
+    minutes: 6
+    form: program
+    answers:
+    - {what: joint_beta, place: part, observe: joint_beta, under: substituted, container: array}
+    sets:
+    - {gram_a: 'np.array([[4.0, -1.0], [-1.0, 53.0]])', beta_a: 'np.array([-1.1, 1.9])', gram_b: 'np.array([[1.0, 3.0], [3.0, 9.0]])', beta_b: 'np.array([-3.6, -3.4])'}
+    - {gram_a: 'np.array([[1.0, 3.0], [3.0, 9.0]])', beta_a: 'np.array([2.8, 0.4])', gram_b: 'np.array([[1.0, 1.0], [1.0, 1.0]])', beta_b: 'np.array([-1.2, -3.5])'}
+    - {gram_a: 'np.array([[5.0, 6.0], [6.0, 38.0]])', beta_a: 'np.array([3.5, 0.3])', gram_b: 'np.array([[3.0, 6.0], [6.0, 30.0]])', beta_b: 'np.array([-0.2, -2.1])'}
+    - {gram_a: 'np.array([[5.0, 3.0, 2.0], [3.0, 49.0, -7.0], [2.0, -7.0, 30.0]])', beta_a: 'np.array([-3.2, 1.1, 1.4])', gram_b: 'np.array([[2.0, 1.0, 4.0], [1.0, 5.0, -1.0], [4.0, -1.0, 10.0]])', beta_b: 'np.array([2.1, -1.1, 0.3])'}
+    - {gram_a: 'np.array([[2.0, 10.0, 2.0], [10.0, 50.0, 10.0], [2.0, 10.0, 34.0]])', beta_a: 'np.array([-2.3, 1.1, 3.0])', gram_b: 'np.array([[4.0, 9.0, 12.0], [9.0, 47.0, 30.0], [12.0, 30.0, 72.0]])', beta_b: 'np.array([2.0, 1.0, -2.6])'}
+    - {gram_a: 'np.array([[2.0, 3.0, 6.0], [3.0, 29.0, 9.0], [6.0, 9.0, 18.0]])', beta_a: 'np.array([-3.2, 0.9, 1.7])', gram_b: 'np.array([[1.0, 6.0, 0.0], [6.0, 36.0, 0.0], [0.0, 0.0, 0.0]])', beta_b: 'np.array([-2.9, 2.5, 3.8])'}
+    - {gram_a: 'np.array([[6.0, 8.0, 17.0], [8.0, 50.0, 27.0], [17.0, 27.0, 87.0]])', beta_a: 'np.array([-1.7, 0.2, 1.8])', gram_b: 'np.array([[4.0, 11.0, 9.0], [11.0, 35.0, 23.0], [9.0, 23.0, 41.0]])', beta_b: 'np.array([3.7, 1.4, -4.0])'}
+    - {gram_a: 'np.array([[6.0, 12.0, 14.0, 0.0], [12.0, 62.0, 52.0, 6.0], [14.0, 52.0, 108.0, 13.0], [0.0, 6.0, 13.0, 40.0]])', beta_a: 'np.array([-1.9, 0.4, -0.2, -0.9])', gram_b: 'np.array([[3.0, 10.0, 10.0, 4.0], [10.0, 44.0, 40.0, 24.0], [10.0, 40.0, 42.0, 14.0], [4.0, 24.0, 14.0, 24.0]])', beta_b: 'np.array([3.6, -2.0, 1.9, -2.7])'}
+    - {gram_a: 'np.array([[2.0, 2.0, -3.0, 10.0], [2.0, 4.0, 0.0, 12.0], [-3.0, 0.0, 9.0, -12.0], [10.0, 12.0, -12.0, 52.0]])', beta_a: 'np.array([2.8, -0.2, -0.3, 0.8])', gram_b: 'np.array([[2.0, 4.0, 8.0, 3.0], [4.0, 8.0, 16.0, 6.0], [8.0, 16.0, 40.0, 22.0], [3.0, 6.0, 22.0, 17.0]])', beta_b: 'np.array([-0.4, 1.0, -2.5, -3.6])'}
+    - {gram_a: 'np.array([[3.0, 3.0, 8.0, 5.0], [3.0, 17.0, 1.0, 26.0], [8.0, 1.0, 26.0, 4.0], [5.0, 26.0, 4.0, 41.0]])', beta_a: 'np.array([-2.3, 2.1, 2.5, 3.0])', gram_b: 'np.array([[7.0, 5.0, 14.0, 15.0], [5.0, 63.0, -11.0, 3.0], [14.0, -11.0, 90.0, 37.0], [15.0, 3.0, 37.0, 59.0]])', beta_b: 'np.array([2.1, -2.5, 1.1, 2.3])'}
+  c2-try-rank-and-pseudoinverse:
+    concept: ols-rank-identifiability-and-pseudoinverse
+    minutes: 6
+    form: program
+    answers:
+    - {what: settled, place: part, observe: settled, under: substituted, enumerable: true, container: array}
+    sets:
+    - {seen_rows: 'np.array([[1.0, 1.0, 2.0], [1.0, 2.0, 4.0], [1.0, 4.0, 8.0]])', fresh_rows: 'np.array([[1.0, 3.0, 6.0], [1.0, 3.0, 7.0], [1.0, 10.0, 20.0], [1.0, 0.0, 1.0]])'}
+    - {seen_rows: 'np.array([[1.0, 2.0, 0.0], [1.0, 5.0, 3.0], [1.0, 3.0, 7.0], [1.0, 6.0, 1.0]])', fresh_rows: 'np.array([[1.0, 9.0, -4.0], [1.0, 0.0, 0.0], [1.0, 4.0, 2.0]])'}
+    - {seen_rows: 'np.array([[1.0, 2.0, 3.0, 5.0], [1.0, 0.0, 4.0, 4.0], [1.0, 6.0, 1.0, 7.0], [1.0, 3.0, 3.0, 6.0], [1.0, 5.0, 0.0, 5.0]])', fresh_rows: 'np.array([[1.0, 1.0, 1.0, 2.0], [1.0, 1.0, 1.0, 3.0], [1.0, 8.0, -3.0, 5.0], [1.0, 4.0, 4.0, 7.0], [1.0, 2.0, 3.0, 5.0]])'}
+    - {seen_rows: 'np.array([[1.0, 2.0, -1.0, 4.0], [1.0, 0.0, 3.0, 2.0]])', fresh_rows: 'np.array([[1.0, 1.0, 1.0, 3.0], [1.0, 1.0, 1.0, 2.0], [1.0, 4.0, -5.0, 6.0], [1.0, 2.0, 3.0, 4.0], [1.0, -1.0, 5.0, 1.0]])'}
+    - {seen_rows: 'np.array([[1.0, 3.0, 3.0], [1.0, 7.0, 7.0], [1.0, 5.0, 5.0], [1.0, 1.0, 1.0]])', fresh_rows: 'np.array([[1.0, 4.0, 5.0], [1.0, 6.0, 6.0], [1.0, -2.0, -2.0], [1.0, 2.0, 1.0], [1.0, 3.0, 7.0]])'}
+    - {seen_rows: 'np.array([[1.0, 4.0, 2.0]])', fresh_rows: 'np.array([[2.0, 8.0, 4.0], [1.0, 4.0, 3.0], [1.0, 2.0, 1.0], [3.0, 12.0, 6.0], [1.0, 5.0, 2.0]])'}
+    - {seen_rows: 'np.array([[1.0, 0.0, 1.0, 1.0], [1.0, 1.0, 0.0, 1.0], [1.0, 1.0, 0.0, 1.0], [1.0, 0.0, 1.0, 1.0]])', fresh_rows: 'np.array([[1.0, 1.0, 0.0, 1.0], [1.0, 1.0, 1.0, 1.0], [2.0, 1.0, 1.0, 2.0], [1.0, 0.0, 0.0, 1.0], [1.0, 0.0, 1.0, 0.0]])'}
+    - {seen_rows: 'np.array([[1.0, 2.0, 5.0, 8.0], [1.0, 4.0, 1.0, 2.0], [1.0, 0.0, 3.0, 9.0], [1.0, 7.0, 2.0, 4.0], [1.0, 3.0, 6.0, 1.0]])', fresh_rows: 'np.array([[1.0, -5.0, 20.0, 3.0], [1.0, 0.0, 0.0, 0.0], [1.0, 9.0, 9.0, 9.0], [1.0, 2.0, 4.0, 6.0]])'}
+    - {seen_rows: 'np.array([[1.0, 1.0, 0.0, 2.0, 3.0], [1.0, 0.0, 1.0, 1.0, 3.0], [1.0, 2.0, 2.0, 1.0, 6.0], [1.0, 3.0, 1.0, 0.0, 4.0]])', fresh_rows: 'np.array([[1.0, 4.0, 0.0, 1.0, 4.0], [1.0, 1.0, 1.0, 0.0, 3.0], [1.0, -1.0, -1.0, 2.0, 0.0], [1.0, 3.0, 2.0, 2.0, 7.0], [1.0, 2.0, 3.0, 3.0, 8.0]])'}
+    - {seen_rows: 'np.array([[1.0, 5.0, 10.0, 6.0], [1.0, 2.0, 4.0, 3.0], [1.0, 8.0, 16.0, 9.0]])', fresh_rows: 'np.array([[1.0, 4.0, 8.0, 5.0], [1.0, 4.0, 8.0, 6.0], [1.0, 4.0, 9.0, 5.0], [1.0, 0.0, 0.0, 1.0], [1.0, -1.0, -2.0, 1.0]])'}
+  c2-try-l2-regularization:
+    concept: l2-regularization
+    minutes: 4
+    form: program
+    answers:
+    - {what: switch_lam, place: part, observe: switch_lam, under: substituted, scalar: true}
+    sets:
+    - {mse_rule1: '3.2', w_rule1: 'np.array([1.6, -1.3])', mse_rule2: '5.23', w_rule2: 'np.array([0.7, -1.3])'}
+    - {mse_rule1: '1.18', w_rule1: 'np.array([3.8, 2.6, 1.9])', mse_rule2: '1.63', w_rule2: 'np.array([1.0, -0.5, -2.5])'}
+    - {mse_rule1: '3.66', w_rule1: 'np.array([2.6, -0.5])', mse_rule2: '6.97', w_rule2: 'np.array([1.3, -0.7])'}
+    - {mse_rule1: '4.91', w_rule1: 'np.array([-0.3, -0.9, 3.8, -1.6])', mse_rule2: '6.5', w_rule2: 'np.array([-2.0, -1.2, 2.5, -1.6])'}
+    - {mse_rule1: '4.74', w_rule1: 'np.array([3.1, 0.7, 0.9])', mse_rule2: '6.98', w_rule2: 'np.array([1.7, -0.9, 0.7])'}
+    - {mse_rule1: '1.59', w_rule1: 'np.array([3.4, -2.1, -3.9, 2.9, 1.9])', mse_rule2: '4.58', w_rule2: 'np.array([-2.1, -1.2, -2.5, 2.9, 2.0])'}
+    - {mse_rule1: '3.78', w_rule1: 'np.array([3.0, -1.9])', mse_rule2: '7.4', w_rule2: 'np.array([2.7, -0.4])'}
+    - {mse_rule1: '4.73', w_rule1: 'np.array([2.4, -0.6, -3.4, -1.8])', mse_rule2: '7.09', w_rule2: 'np.array([-0.8, 0.4, -2.9, 1.4])'}
+    - {mse_rule1: '0.82', w_rule1: 'np.array([4.0, -1.5, -2.2, 0.8, -2.8, -3.4])', mse_rule2: '4.17', w_rule2: 'np.array([1.0, -0.3, -1.4, 2.6, 2.3, 2.2])'}
+    - {mse_rule1: '1.16', w_rule1: 'np.array([-2.8, -2.5, -1.5])', mse_rule2: '3.73', w_rule2: 'np.array([-2.4, -0.4, 0.8])'}
+  c2-try-l1-regularization:
+    concept: l1-regularization
+    minutes: 5
+    form: program
+    answers:
+    - {what: right_slopes, place: part, observe: right_slopes, under: substituted, container: array}
+    - {what: left_slopes, place: part, observe: left_slopes, under: substituted, container: array}
+    sets:
+    - {lasso_w: 'np.array([0.0, -1.7, 2.4])', mse_slopes: 'np.array([1.3, 0.6, -0.9])', lasso_lam: '0.45'}
+    - {lasso_w: 'np.array([-0.3, 0.0, 0.8, 0.0, -2.2])', mse_slopes: 'np.array([-1.1, -0.35, 0.7, 2.6, 1.9])', lasso_lam: '1.25'}
+    - {lasso_w: 'np.array([0.0, 0.0])', mse_slopes: 'np.array([0.15, -3.4])', lasso_lam: '2.1'}
+    - {lasso_w: 'np.array([3.5, -0.05, 0.0, 1.2])', mse_slopes: 'np.array([-2.3, 1.6, -0.2, 0.0])', lasso_lam: '0.7'}
+    - {lasso_w: 'np.array([-1.4, 0.6, 0.0, -0.9, 0.02, 0.0])', mse_slopes: 'np.array([0.4, -1.5, 3.1, -2.7, 0.95, -0.6])', lasso_lam: '1.85'}
+  c2-try-sparsity:
+    concept: sparsity
+    minutes: 5
+    form: program
+    answers:
+    - {what: needed_lam, place: part, observe: needed_lam, under: substituted, scalar: true}
+    sets:
+    - {feature_pulls: 'np.array([-1.3, 0.7, 2.2, -3.4])', n_keep: '1'}
+    - {feature_pulls: 'np.array([0.55, -1.9, 1.2])', n_keep: '0'}
+    - {feature_pulls: 'np.array([2.8, -0.35, -1.6, 0.95, -4.1, 1.45])', n_keep: '3'}
+    - {feature_pulls: 'np.array([-0.8, 1.15])', n_keep: '1'}
+    - {feature_pulls: 'np.array([-2.7, -1.05, 0.65, 3.3, 1.85, -0.2, 0.45])', n_keep: '2'}
+    - {feature_pulls: 'np.array([1.75, -2.45, 3.9, -0.6])', n_keep: '3'}
+    - {feature_pulls: 'np.array([-5.2, 0.3, -1.1, 2.05, 4.4])', n_keep: '4'}
+    - {feature_pulls: 'np.array([0.25, -0.9, -3.15])', n_keep: '1'}
+    - {feature_pulls: 'np.array([1.55, -0.65, -2.35, 0.75])', n_keep: '0'}
+    - {feature_pulls: 'np.array([3.6, -2.95, 0.85, -1.35, 2.3, -4.7, 0.15, 1.9])', n_keep: '5'}
