@@ -384,7 +384,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 8ae5903a8e399f5b1618154d945769c50b1000c3542491e8232d8139f6431ef2
+  semantic_sha256: 663261426585a7cd5bbfe7c1d520ebbe214d7fb0a50807d76793dcdf949c38d6
 manifests:
 - path: mocktests/r2-001/manifest.yaml
   kind: yaml
