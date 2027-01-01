@@ -3524,14 +3524,15 @@ units:
     vary: [X, w, b]
     sets: 4
     answers:
-    - {what: predict, place: part, observe: 'predict(X[:5], w, b)', under: substituted}
+    - {what: 'predict, for other points and another bias', place: part, observe: 'predict(1 - X, w, -b)', under: substituted}
     - {what: preds, place: part, observe: preds, under: substituted}
     - {what: pred_first, place: part, observe: pred_first, under: substituted, scalar: true, strict: float}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'elementwise multiplication, broadcasting and axis sums only', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
     reviewed: d0bb30e8c3362001
-    review_digest: d71a4ee5c3d7cd34
+    review_digest: 3074dc84c356912e
   - id: C2-p06
     fingerprint: 704dbb0b03c2a842
     kind: code
@@ -3551,12 +3552,12 @@ units:
     - {what: mse, place: part, observe: 'mse(X, y, X[0], y[0])', under: substituted, scalar: true}
     - {what: mse_a, place: part, observe: mse_a, under: substituted, scalar: true}
     - {what: mse_b, place: part, observe: mse_b, under: substituted, scalar: true}
-    - {what: better, place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: better, place: checklist, presence: {name: better, kind: text}}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
     reviewed: 704dbb0b03c2a842
-    review_digest: 75f71b9bfbbf8d5c
+    review_digest: 21c24396d37c324c
   - id: C2-p07
     fingerprint: 2453ca32498661eb
     kind: code
@@ -3583,14 +3584,14 @@ units:
     - {what: grad_w, place: part, observe: grad_w, under: substituted}
     - {what: grad_b, place: part, observe: grad_b, under: substituted, scalar: true}
     - {what: 'check_gap, near zero when the partials are right', place: part, observe: 0 <= check_gap < 1e-5, under: substituted,
-      predicate: true, scalar: true}
-    - {what: 'no use of `@` or `.T` inside the three functions, where they are banned', place: checklist}
+      predicate: true, scalar: true, survives: {check_gap.zeros: 'The part only bounds the difference, and an exact
+          zero is allowed.'}}
     - {what: '`check_gap` is measured against central differences of `ridge_loss`, not typed in', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: {
-        functions: [ridge_loss, ridge_grad_w, ridge_grad_b]}}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [ridge_loss, ridge_grad_w, ridge_grad_b]}}
     reviewed: 2453ca32498661eb
-    review_digest: a435b0df979a8a56
+    review_digest: 6e0a3c5985b05b8a
   - id: C2-p08
     fingerprint: 8b3e10c17491d667
     kind: code
@@ -3617,19 +3618,20 @@ units:
     - {what: loss_a, place: part, observe: loss_a, under: substituted, scalar: true}
     - {what: loss_b, place: part, observe: loss_b, under: substituted, scalar: true}
     - {what: loss_c, place: part, observe: loss_c, under: substituted, scalar: true}
-    - {what: pen_a, place: checklist}
-    - {what: pen_b, place: checklist}
-    - {what: pen_c, place: checklist}
-    - {what: lowest, place: checklist}
-    - {what: slope_right, place: checklist}
-    - {what: slope_left, place: checklist}
-    - {what: kink_jump, place: checklist}
-    - {what: 'no use of `@` or `.T` inside the function, where they are banned', place: checklist}
+    - {what: pen_a, place: checklist, presence: {name: pen_a, kind: number}}
+    - {what: pen_b, place: checklist, presence: {name: pen_b, kind: number}}
+    - {what: pen_c, place: checklist, presence: {name: pen_c, kind: number}}
+    - {what: lowest, place: checklist, presence: {name: lowest, kind: text}}
+    - {what: slope_right, place: checklist, presence: {name: slope_right, kind: number}}
+    - {what: slope_left, place: checklist, presence: {name: slope_left, kind: number}}
+    - {what: kink_jump, place: checklist, presence: {name: kink_jump, kind: number}}
+    - {what: 'part 2: the slopes are worked out as the two difference quotients with $h = 10^{-6}$, not typed in',
+      place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: {
-        functions: [lasso_loss]}}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [lasso_loss]}}
     reviewed: 8b3e10c17491d667
-    review_digest: 81ba2b1c9df3c5a7
+    review_digest: 09d78c4272596693
   - id: C2-p09
     fingerprint: c9ae91131b842cf9
     kind: code
@@ -3650,11 +3652,13 @@ units:
     - {what: resid, place: part, observe: resid, under: substituted}
     - {what: mse_val, place: part, observe: mse_val, under: substituted, scalar: true}
     - {what: worst_i, place: part, observe: worst_i, under: substituted, scalar: true, enumerable: true, strict: integer}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'each result is computed from the one before it, and `worst_i` with `np.argmax`', place: checklist}
+    - {what: every number is worked out by hand before the code runs, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
     reviewed: c9ae91131b842cf9
-    review_digest: 4c621dcaa0c06784
+    review_digest: a90141889fedf9fa
   - id: C2-p10
     fingerprint: ae873df5fcdd1b53
     kind: code
@@ -3673,14 +3677,14 @@ units:
     answers:
     - {what: mse_l1, place: part, observe: mse_l1, under: substituted}
     - {what: mse_l2, place: part, observe: mse_l2, under: substituted}
-    - {what: 'zeros_l1, an integer array', place: checklist}
-    - {what: 'zeros_l2, an integer array', place: checklist}
-    - {what: 'first_all_zero_lam, a `float`', place: checklist}
-    - {what: 'no use of `@` or `.T`, which are banned', place: checklist}
+    - {what: 'zeros_l1, an integer array', place: checklist, presence: {name: zeros_l1, kind: array}}
+    - {what: 'zeros_l2, an integer array', place: checklist, presence: {name: zeros_l2, kind: array}}
+    - {what: 'first_all_zero_lam, a `float`', place: checklist, presence: {name: first_all_zero_lam, kind: number}}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
     reviewed: ae873df5fcdd1b53
-    review_digest: 621b0a51bb0497cd
+    review_digest: 4331ec9e72556a85
   - id: C2-p11
     fingerprint: b971d0b8f5d97b93
     kind: proof
@@ -3728,24 +3732,24 @@ units:
     - {what: mse_grad_w, place: part, observe: 'mse_grad_w(X_new, y_new, w_new, b_new)', under: substituted}
     - {what: mse_grad_b, place: part, observe: 'mse_grad_b(X_new, y_new, w_new, b_new)', under: substituted, scalar: true}
     - {what: '(a) the predictions, residuals and MSE worked by hand', place: checklist}
-    - {what: preds, place: checklist}
-    - {what: resid, place: checklist}
-    - {what: mse_hand, place: checklist}
-    - {what: grad_w, place: checklist}
-    - {what: grad_b, place: checklist}
-    - {what: check_gap, place: checklist}
+    - {what: preds, place: checklist, presence: {name: preds, kind: values}}
+    - {what: resid, place: checklist, presence: {name: resid, kind: values}}
+    - {what: mse_hand, place: checklist, presence: {name: mse_hand, kind: number}}
+    - {what: grad_w, place: checklist, presence: {name: grad_w, kind: values}}
+    - {what: grad_b, place: checklist, presence: {name: grad_b, kind: number}}
+    - {what: 'check_gap, against central differences of the MSE', place: checklist, presence: {name: check_gap,
+        kind: number}}
     - {what: the cross-check of grad_w against a hand computation, place: checklist}
-    - {what: ridge_grad, place: checklist}
-    - {what: diff_vec, place: checklist}
-    - {what: formula_gap, place: checklist}
+    - {what: ridge_grad, place: checklist, presence: {name: ridge_grad, kind: values}}
+    - {what: diff_vec, place: checklist, presence: {name: diff_vec, kind: values}}
+    - {what: formula_gap, place: checklist, presence: {name: formula_gap, kind: number}}
     - {what: (c) the sentence that compares the penalty pulls felt by the two features, place: checklist}
     - {what: (c) the sentence that explains why they come out the way they do, place: checklist}
-    - {what: 'no use of `@` or `.T` inside the two functions, where they are banned', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg], scope: {
-        functions: [mse_grad_w, mse_grad_b]}}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [mse_grad_w, mse_grad_b]}}
     reviewed: 00c27741ad630c13
-    review_digest: cce7940c1416cc52
+    review_digest: 761d08e290e49741
   - id: C2-p14
     fingerprint: 3e026f9d03073172
     kind: code
@@ -3768,16 +3772,18 @@ units:
     answers:
     - {what: mse_train, place: part, observe: mse_train, under: substituted}
     - {what: mse_test, place: part, observe: mse_test, under: substituted}
-    - {what: 'zeros_per_row, an integer array', place: checklist}
-    - {what: best_idx, place: checklist}
-    - {what: best_lam, place: checklist}
-    - {what: 'kept_features, integer indices', place: checklist}
+    - {what: 'zeros_per_row, an integer array', place: checklist, presence: {name: zeros_per_row, kind: array}}
+    - {what: best_idx, place: checklist, presence: {name: best_idx, kind: number}}
+    - {what: best_lam, place: checklist, presence: {name: best_lam, kind: number}}
+    - {what: 'kept_features, integer indices', place: checklist, presence: {name: kept_features, kind: array}}
     - {what: (d) the two trends in mse_train and mse_test, place: checklist}
     - {what: (d) why the test column dips at an intermediate strength, place: checklist}
     - {what: '(d) whether kept_features matches the true support, and what that illustrates about L1', place: checklist}
-    - {what: 'part (a) uses no loop, `@`, `.T` or other banned call (the ban covers that part only)', place: checklist}
+    - {what: 'part (a) broadcasts all seven rows at once, with no loop, `@`, `.T` or other banned call (the ban
+        covers that part only)', place: checklist}
+    - {what: part (c) uses `np.argmin` and `np.nonzero`, place: checklist}
     reviewed: 3e026f9d03073172
-    review_digest: 6074772c725f330b
+    review_digest: 00617dabe1e538b5
   - id: C2-p15
     fingerprint: b544c425eab2ff8c
     kind: code
@@ -3814,18 +3820,17 @@ units:
     inputs: {SEED: given, rng: given, X_test: given, y_test: given, w_S: given, b_S: given, w_B: given, b_B: given}
     names: [mse_S, mse_B, better_model]
     form: program
-    note: Substituted test sets keep the same model better.
     vary: [rng]
     sets: 5
     answers:
     - {what: mse_S, place: part, observe: mse_S, under: substituted, scalar: true}
     - {what: mse_B, place: part, observe: mse_B, under: substituted, scalar: true}
-    - {what: better_model, place: checklist}
+    - {what: better_model, place: checklist, presence: {name: better_model, kind: text}}
     - {what: (c) the two scoreboards that the teammate conflates, place: checklist}
     - {what: (c) why penalized totals at different strengths are not comparable, place: checklist}
     - {what: '(c) the fair comparison, citing the numbers from (a)', place: checklist}
     reviewed: d81e495f25f2070e
-    review_digest: f8e3d7571c241f53
+    review_digest: 5d5cac57df31981a
   - id: C2-p17
     fingerprint: 6b96dbe74c372d56
     kind: code
@@ -3848,18 +3853,19 @@ units:
     - {what: w_l1, place: part, observe: w_l1, under: substituted}
     - {what: w_l2, place: part, observe: w_l2, under: substituted}
     - {what: 'max_anchor_gap, within the stated bound', place: part, observe: 0 <= max_anchor_gap <= 1e-5, under: substituted,
-      predicate: true, scalar: true}
+      predicate: true, scalar: true, survives: {max_anchor_gap.zeros: 'The part only bounds the difference, and
+          an exact zero is allowed.'}}
     - {what: 'shrink_check, zero up to rounding', place: part, observe: abs(shrink_check) < 1e-9, under: substituted,
       predicate: true, scalar: true}
     - {what: w_l1 is one vectorized expression, place: checklist}
-    - {what: zeros_l1, place: checklist}
-    - {what: zeros_l2, place: checklist}
+    - {what: zeros_l1, place: checklist, presence: {name: zeros_l1, kind: number}}
+    - {what: zeros_l2, place: checklist, presence: {name: zeros_l2, kind: number}}
     - {what: 'the sentence: which coordinates L1 killed', place: checklist}
     - {what: 'the sentence: the single inequality that predicted each kill', place: checklist}
     - {what: 'parts (a) and (b) use no loop, `@`, `.T` or other banned call (the checker in (c) may loop)', place: checklist}
     - {what: '`max_anchor_gap` and `shrink_check` are computed as described, not typed in', place: checklist}
     reviewed: 6b96dbe74c372d56
-    review_digest: ccc220eee9380089
+    review_digest: 0631fb5fb6a70912
   - id: C2-p18
     fingerprint: bc1e0e36bafffea3
     kind: code
@@ -3876,19 +3882,23 @@ units:
     vary: [rng]
     sets: 3
     answers:
-    - {what: mse_vals, place: part, observe: 'mse_vals[::10]', under: substituted}
+    - {what: 'mse_vals, all 121 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        121)), mse_vals)', under: substituted}
     - {what: mse_best, place: part, observe: mse_best, under: substituted, scalar: true}
-    - {what: second_diffs, place: part, observe: 'second_diffs[::10]', under: substituted}
-    - {what: 'parabola_gap, zero up to rounding', place: part, observe: 'isinstance(parabola_gap, float) and parabola_gap
-        == second_diffs.max() - second_diffs.min() and parabola_gap < 1e-9', under: substituted, predicate: true,
-      scalar: true}
-    - {what: t_best, place: checklist}
+    - {what: 'second_diffs, all 119 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        119)), second_diffs)', under: substituted}
+    - {what: 'parabola_gap, a `float` that is zero up to rounding', place: part, observe: 'isinstance(parabola_gap,
+        float) and 0 <= parabola_gap < 1e-9', under: substituted, predicate: true, scalar: true, survives: {parabola_gap.zeros: 'The
+          part only bounds a rounding error, and an exact zero is allowed.'}}
+    - {what: t_best, place: checklist, presence: {name: t_best, kind: number}}
     - {what: (d) why the MSE along any line in weight space is a quadratic with nonnegative leading coefficient,
       place: checklist}
     - {what: (d) what this promises about the landscape a downhill walker would see, place: checklist}
     - {what: 'part (a) uses no loop, `@`, `.T` or other banned call (the ban covers that part only)', place: checklist}
+    - {what: '`parabola_gap` is computed from `second_diffs`, not typed in', place: checklist}
+    - {what: part (a) builds the whole weight family with broadcasting, place: checklist}
     reviewed: bc1e0e36bafffea3
-    review_digest: 981bc8b8a1c88fe4
+    review_digest: f853238f76f0486c
   - id: C2-p19
     fingerprint: f709015834673337
     kind: proof
@@ -3918,6 +3928,7 @@ units:
     derived: [_pending_functions_p20, _flow_beta_p20]
     functions: [ols_full_rank]
     form: expression
+    note: Each rank-deficient argument holds small whole numbers, so that its rank is clear in any runtime.
     sets: 3
     answers:
     - {what: beta for valid data, place: part, observe: 'ols_full_rank(X_new, y_new)', under: substituted, strict: float}
@@ -3927,8 +3938,8 @@ units:
       raises: ValueError}
     - {what: ValueError for rank-deficient input, place: part, observe: 'ols_full_rank(X_dependent, y_dependent)',
       under: substituted, raises: ValueError}
-    - {what: ValueError when the computed Gram matrix is numerically singular, place: part, observe: 'ols_full_rank(X_near,
-        y_near)', under: substituted, raises: ValueError}
+    - {what: '`ValueError` when the computed Gram matrix is numerically singular: an `np.linalg.LinAlgError` is
+        converted, and a result that is not finite is refused too', place: checklist}
     - {what: 'part A: the gradient', place: checklist}
     - {what: 'part A: the normal equations', place: checklist}
     - {what: 'part A: why full column rank makes the Gram matrix positive definite and invertible, and the solution
@@ -3943,7 +3954,7 @@ units:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.pinv, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_full_rank]}}
     reviewed: e789e0e0529c5a45
-    review_digest: 4a7d2e70eae76183
+    review_digest: 7473c6c96ad5c77f
   - id: C2-p21
     fingerprint: 369038e0b88880a6
     kind: code
@@ -3971,46 +3982,44 @@ units:
       pred_p21, resid_p21, mse_p21, orthogonality_gap_p21, fraction_is_reduced_p21, gram_check_p21, rhs_check_p21,
       beta_check_p21, orthogonality_check_p21]
     form: program
-    single_set: The text prints X and y, and the hand elimination and the integer answers belong to those numbers.
+    note: The statement asks for code that uses the names `X` and `y`, so a case may replace their values. Every
+      substituted `X` keeps four rows and three columns, has full rank, and is well conditioned. The hand work belongs
+      to the printed data and is ticked.
+    vary: [X, y]
+    sets: 2
     answers:
-    - {what: gram_hand_p21, place: part, observe: 'np.issubdtype(np.asarray(gram_hand_p21).dtype, np.integer) and
-        np.allclose(gram_hand_p21, gram_p21, atol=ATOL, rtol=RTOL) and np.array_equal(gram_hand_p21, np.round(gram_hand_p21))',
-      under: printed, predicate: true}
-    - {what: rhs_hand_p21, place: part, observe: 'np.issubdtype(np.asarray(rhs_hand_p21).dtype, np.integer) and
-        np.allclose(rhs_hand_p21, rhs_p21, atol=ATOL, rtol=RTOL) and np.array_equal(rhs_hand_p21, np.round(rhs_hand_p21))',
-      under: printed, predicate: true}
-    - {what: beta_num_p21 and beta_den_p21, place: part, observe: 'np.issubdtype(np.asarray(beta_num_p21).dtype,
-        np.integer) and np.allclose(beta_num_p21 / beta_den_p21, beta_solve_p21, atol=ATOL, rtol=RTOL) and np.array_equal(beta_num_p21,
-        np.round(beta_num_p21)) and beta_den_p21 > 0 and isinstance(beta_den_p21, (int, np.integer))', under: printed,
-      predicate: true}
-    - {what: gram_p21, place: part, observe: 'np.allclose(gram_p21, np.einsum(''ij,ik->jk'', X, X), atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: rhs_p21, place: part, observe: 'np.allclose(rhs_p21, np.einsum(''ij,i->j'', X, y), atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: beta_solve_p21, place: part, observe: 'np.allclose(gram_p21 @ beta_solve_p21, rhs_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: beta_exact_p21, place: part, observe: 'np.allclose(beta_exact_p21, beta_solve_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: pred_p21, place: part, observe: 'np.allclose(pred_p21, X @ beta_exact_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true}
-    - {what: resid_p21, place: part, observe: 'np.allclose(resid_p21 + y, pred_p21, atol=ATOL, rtol=RTOL)', under: printed,
-      predicate: true}
-    - {what: mse_p21, place: part, observe: 'np.isclose(mse_p21 * len(y), resid_p21 @ resid_p21, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true, scalar: true}
-    - {what: orthogonality_gap_p21, place: part, observe: 0 <= orthogonality_gap_p21 <= ATOL, under: printed, predicate: true,
-      scalar: true}
-    - {what: fraction_is_reduced_p21, place: checklist}
-    - {what: gram_check_p21, place: checklist}
-    - {what: rhs_check_p21, place: checklist}
-    - {what: beta_check_p21, place: checklist}
-    - {what: orthogonality_check_p21, place: checklist}
+    - {what: gram_p21, place: part, observe: gram_p21, under: substituted}
+    - {what: rhs_p21, place: part, observe: rhs_p21, under: substituted}
+    - {what: beta_solve_p21, place: part, observe: beta_solve_p21, under: substituted}
+    - {what: pred_p21, place: part, observe: pred_p21, under: substituted}
+    - {what: resid_p21, place: part, observe: resid_p21, under: substituted}
+    - {what: mse_p21, place: part, observe: mse_p21, under: substituted, scalar: true}
+    - {what: orthogonality_gap_p21, place: part, observe: 0 <= orthogonality_gap_p21 <= ATOL, under: substituted,
+      predicate: true, scalar: true, survives: {orthogonality_gap_p21.zeros: 'The part only bounds a rounding error,
+          and an exact zero is allowed.'}}
+    - {what: 'gram_hand_p21, an integer array, for the printed data', place: checklist, presence: {name: gram_hand_p21,
+        kind: array}}
+    - {what: 'rhs_hand_p21, an integer array, for the printed data', place: checklist, presence: {name: rhs_hand_p21,
+        kind: array}}
+    - {what: 'beta_num_p21, an integer array, for the printed data', place: checklist, presence: {name: beta_num_p21,
+        kind: array}}
+    - {what: 'beta_den_p21, a positive integer, for the printed data', place: checklist, presence: {name: beta_den_p21,
+        kind: number}}
+    - {what: 'beta_exact_p21, for the printed data', place: checklist, presence: {name: beta_exact_p21, kind: values}}
+    - {what: 'fraction_is_reduced_p21, for the printed data', place: checklist, presence: {name: fraction_is_reduced_p21,
+        kind: bool}}
+    - {what: 'gram_check_p21, for the printed data', place: checklist, presence: {name: gram_check_p21, kind: bool}}
+    - {what: 'rhs_check_p21, for the printed data', place: checklist, presence: {name: rhs_check_p21, kind: bool}}
+    - {what: 'beta_check_p21, for the printed data', place: checklist, presence: {name: beta_check_p21, kind: bool}}
+    - {what: orthogonality_check_p21, place: checklist, presence: {name: orthogonality_check_p21, kind: bool}}
     - {what: (a) the derivation of the gradient and the normal equations, place: checklist}
     - {what: (a) G and c multiplied out by hand as exact integers, place: checklist}
     - {what: '(b) the elimination, and the coefficients as reduced fractions', place: checklist}
     - {what: (d) why a nonzero residual does not invalidate the normal equations, place: checklist}
     - {what: '`orthogonality_gap_p21` is computed from `X` and `resid_p21`, not typed in', place: checklist}
+    - {what: '`beta_solve_p21` comes from `np.linalg.solve`', place: checklist}
     reviewed: 369038e0b88880a6
-    review_digest: 14b6d8862065d985
+    review_digest: 71943f05881e03fc
   - id: C2-p22
     fingerprint: 1946a0426e9deb2e
     kind: proof
@@ -4046,6 +4055,7 @@ units:
     derived: [_pending_functions_p23, _flow_beta_p23]
     functions: [ols_pinv]
     form: expression
+    note: Each rank-deficient argument holds small whole numbers, so that its rank is clear in any runtime.
     sets: 3
     answers:
     - {what: beta for full-rank data, place: part, observe: 'ols_pinv(X_full, y_full)', under: substituted, strict: float}
@@ -4064,7 +4074,7 @@ units:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.solve, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_pinv]}}
     reviewed: 1f6220a8ee543aa5
-    review_digest: 45cf74e665244dd6
+    review_digest: 52946ea351db6e7a
   - id: C2-p24
     fingerprint: bd379070e07b7c2d
     kind: code
@@ -4087,33 +4097,37 @@ units:
     names: [z_p24, beta_plus_p24, beta_family_p24, pred_family_p24, resid_family_p24, norms_p24, row_null_dot_p24,
       normal_gaps_p24, null_check_p24, pred_check_p24, normal_check_p24, orthogonal_check_p24, minimum_index_p24]
     form: program
-    note: z may have any nonzero integer scale, so the family is observed through tests. Substituted grids keep
-      the value 0.
+    note: A right `z_p24` may have any nonzero integer scale, so the family is tested against the student's own
+      names. Substituted grids have other lengths, at most ten entries, and keep the value 0.
     vary: [t_grid]
     sets: 2
     answers:
     - {what: 'z_p24, a nonzero integer null vector', place: part, observe: 'bool(np.any(z_p24)) and np.allclose(z_p24,
-        np.round(z_p24), atol=ATOL, rtol=RTOL) and np.allclose(np.sum(X * z_p24, axis=1), 0, atol=ATOL, rtol=RTOL)',
-      under: printed, predicate: true, invariant: true}
-    - {what: beta_plus_p24, place: part, observe: 'np.allclose(beta_plus_p24, np.linalg.pinv(X) @ y, atol=ATOL,
-        rtol=RTOL)', under: printed, predicate: true}
+        np.round(z_p24), atol=ATOL, rtol=RTOL) and np.allclose(np.sum(X * np.asarray(z_p24), axis=1), 0, atol=ATOL,
+        rtol=RTOL)', under: printed, predicate: true, invariant: true, property: 'The part states what the statement
+        asks of the vector: whole numbers, not all zero, that `X` sends to zero. Finding one is the work of the
+        problem, and any scale is right.'}
+    - {what: beta_plus_p24, place: part, observe: 'bool(np.any(z_p24)) and np.shape(beta_plus_p24) == (3,) and np.allclose((np.sum(X
+        * np.asarray(beta_plus_p24), axis=1) - y) @ X, 0, atol=1e-9) and abs(np.sum(np.asarray(beta_plus_p24) *
+        z_p24)) < 1e-9', under: printed, predicate: true, property: 'The part states two relations that the statement
+        prints: the coefficient solves the normal equations, and it is orthogonal to the null vector.'}
     - {what: row_null_dot_p24, place: part, observe: abs(row_null_dot_p24) < 1e-9, under: printed, predicate: true,
-      scalar: true}
-    - {what: beta_family_p24, place: part, observe: 'np.allclose(beta_family_p24 - beta_plus_p24, np.outer(t_grid,
-        z_p24), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: pred_family_p24, place: part, observe: 'np.allclose(pred_family_p24, np.einsum(''ti,ni->tn'', beta_family_p24,
-        X), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: resid_family_p24, place: part, observe: 'np.allclose(resid_family_p24 + y, pred_family_p24, atol=ATOL,
-        rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: norms_p24, place: part, observe: 'norms_p24.shape == t_grid.shape and np.allclose(norms_p24 ** 2, np.sum(beta_family_p24
-        ** 2, axis=1), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true}
-    - {what: normal_gaps_p24, place: part, observe: 'normal_gaps_p24.shape == t_grid.shape and np.allclose(normal_gaps_p24,
-        0, atol=1e-9)', under: substituted, predicate: true, invariant: true}
-    - {what: null_check_p24, place: checklist}
-    - {what: pred_check_p24, place: checklist}
-    - {what: normal_check_p24, place: checklist}
-    - {what: orthogonal_check_p24, place: checklist}
-    - {what: 'minimum_index_p24, an integer', place: checklist}
+      scalar: true, survives: {row_null_dot_p24.zeros: 'The part only bounds a rounding error, and an exact zero
+          is allowed.'}}
+    - {what: beta_family_p24, place: part, observe: 'np.allclose(np.asarray(beta_family_p24) - beta_plus_p24, np.outer(t_grid,
+        z_p24), atol=ATOL, rtol=RTOL)', under: substituted, predicate: true, invariant: true, property: 'The statement
+        prints this family. The part tests it for the student''s own null vector and coefficient, which other parts
+        test.'}
+    - {what: pred_family_p24, place: part, observe: pred_family_p24, under: substituted}
+    - {what: 'resid_family_p24, predictions minus targets', place: part, observe: resid_family_p24, under: substituted}
+    - {what: normal_gaps_p24, place: part, observe: 'np.shape(normal_gaps_p24) == t_grid.shape and np.allclose(normal_gaps_p24,
+        0, atol=1e-9)', under: substituted, predicate: true}
+    - {what: 'norms_p24, one for each entry of `t_grid`', place: checklist, presence: {name: norms_p24, kind: array}}
+    - {what: null_check_p24, place: checklist, presence: {name: null_check_p24, kind: bool}}
+    - {what: pred_check_p24, place: checklist, presence: {name: pred_check_p24, kind: bool}}
+    - {what: normal_check_p24, place: checklist, presence: {name: normal_check_p24, kind: bool}}
+    - {what: orthogonal_check_p24, place: checklist, presence: {name: orthogonal_check_p24, kind: bool}}
+    - {what: 'minimum_index_p24, an integer', place: checklist, presence: {name: minimum_index_p24, kind: number}}
     - {what: (a) the exact column relation, place: checklist}
     - {what: (a) the proof that the rank is 2, place: checklist}
     - {what: (b) the proof that every family member has the same predictions and residual and solves the normal
@@ -4123,8 +4137,9 @@ units:
     - {what: (c) the expansion of the squared norm and the proof of its unique minimum, place: checklist}
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
     - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
+    - {what: '`beta_plus_p24` is computed with `np.linalg.pinv`, not typed in', place: checklist}
     reviewed: bd379070e07b7c2d
-    review_digest: 4ed9fe5c908d735b
+    review_digest: 258379e430148ac1
 - unit: C3-gradient-descent
   concepts:
   - concept: loss-surfaces
