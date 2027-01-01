@@ -11558,7 +11558,7 @@ units:
         1e-6) for model in audit["models"]))(kmeans_stability_audit(X_new))', under: substituted, predicate: true}
     - {what: 'co_clustering, every pair of rows (mixed together)', place: part, observe: 'np.dot(np.reshape(kmeans_stability_audit(X_new)["co_clustering"],
         (8, 8100)), np.cos(np.reshape(np.arange(24300), (8100, 3)) ** 2))', under: substituted, invariant: true}
-    - {what: 'labels, int64 (every fourth row)', place: part, observe: 'np.asarray(kmeans_stability_audit(X_new)["labels"])[:,
+    - {what: 'labels, int64 (every fourth row)', place: part, observe: 'kmeans_stability_audit(X_new)["labels"][:,
         ::4]', under: substituted, enumerable: true, strict: int64}
     - {what: 'seeds and iterations, int64', place: part, observe: '(lambda audit: [audit["seeds"], audit["iterations"]])(kmeans_stability_audit(X_new))',
       under: substituted, enumerable: true, strict: int64}
@@ -11571,7 +11571,7 @@ units:
     - {what: 'no cluster sorted or relabeled with the hidden groups, and no raw cluster number compared across runs',
       place: checklist}
     reviewed: 4e519be5cdab409e
-    review_digest: c4e4fc0619fac30d
+    review_digest: a2d155b41cba896e
   - id: C12-p21
     fingerprint: 412355344b6a210d
     kind: code
@@ -11647,8 +11647,8 @@ units:
         float64 (the first rows)', place: part, observe: '(lambda km: [km["inertia"], km["agreements_to_primary"],
         km["train_distances"][:10], km["test_distances"][:10]])(benchmark_classical_models(X_new, y_new)["kmeans"])',
       under: substituted, strict: float}
-    - {what: 'kmeans: labels, int64 (every third row)', place: part, observe: '(lambda km: np.asarray(km["labels"])[:,
-        ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: int64, enumerable: true}
+    - {what: 'kmeans: labels, int64 (every third row)', place: part, observe: '(lambda km: km["labels"][:, ::3])(benchmark_classical_models(X_new,
+        y_new)["kmeans"])', under: substituted, strict: int64, enumerable: true}
     - {what: 'kmeans: co_clustering, bool (one row against some others)', place: part, observe: '(lambda km: np.asarray(km["co_clustering"])[:,
         0, ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: bool, enumerable: true,
       survives: {benchmark_classical_models.reversed: The first and the last of the three matrices are the same
@@ -11681,7 +11681,7 @@ units:
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
     reviewed: 412355344b6a210d
-    review_digest: 43f4f6372b87f8c9
+    review_digest: 252e38bda8e961c7
   - id: C12-p22
     fingerprint: 13614d27433a317d
     kind: prose
