@@ -3509,7 +3509,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C2-p05
-    fingerprint: d0bb30e8c3362001
+    fingerprint: 2426bc909d33e6bb
     kind: code
     packages: [numpy]
     slots:
@@ -3531,10 +3531,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: d0bb30e8c3362001
+    reviewed: 2426bc909d33e6bb
     review_digest: 3074dc84c356912e
   - id: C2-p06
-    fingerprint: 704dbb0b03c2a842
+    fingerprint: a1a805219f6bf168
     kind: code
     packages: [numpy]
     slots:
@@ -3556,10 +3556,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: 704dbb0b03c2a842
+    reviewed: a1a805219f6bf168
     review_digest: 21c24396d37c324c
   - id: C2-p07
-    fingerprint: 2453ca32498661eb
+    fingerprint: b9c6b00793edf138
     kind: code
     packages: [numpy]
     slots:
@@ -3590,10 +3590,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [ridge_loss, ridge_grad_w, ridge_grad_b]}}
-    reviewed: 2453ca32498661eb
+    reviewed: b9c6b00793edf138
     review_digest: 6e0a3c5985b05b8a
   - id: C2-p08
-    fingerprint: 8b3e10c17491d667
+    fingerprint: 693cbd22bfe8a0f9
     kind: code
     packages: [numpy]
     slots:
@@ -3630,10 +3630,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [lasso_loss]}}
-    reviewed: 8b3e10c17491d667
+    reviewed: 693cbd22bfe8a0f9
     review_digest: 09d78c4272596693
   - id: C2-p09
-    fingerprint: c9ae91131b842cf9
+    fingerprint: 0587315f7a90f3b3
     kind: code
     packages: [numpy]
     slots:
@@ -3657,10 +3657,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: c9ae91131b842cf9
+    reviewed: 0587315f7a90f3b3
     review_digest: a90141889fedf9fa
   - id: C2-p10
-    fingerprint: ae873df5fcdd1b53
+    fingerprint: 6d0fd16f36f36a60
     kind: code
     packages: [numpy]
     slots:
@@ -3683,7 +3683,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: ae873df5fcdd1b53
+    reviewed: 6d0fd16f36f36a60
     review_digest: 4331ec9e72556a85
   - id: C2-p11
     fingerprint: b971d0b8f5d97b93
@@ -3707,7 +3707,7 @@ units:
     - {cell: 2, style: ellipsis, name: anchor_gap}
     names: [w_star_hand, w_star_grid, grid, anchor_gap]
   - id: C2-p13
-    fingerprint: 00c27741ad630c13
+    fingerprint: acbe9a057d0044f3
     kind: code
     packages: [numpy]
     slots:
@@ -3748,7 +3748,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [mse_grad_w, mse_grad_b]}}
-    reviewed: 00c27741ad630c13
+    reviewed: acbe9a057d0044f3
     review_digest: 761d08e290e49741
   - id: C2-p14
     fingerprint: 3e026f9d03073172
@@ -3913,7 +3913,7 @@ units:
     inputs: {ATOL: given, RTOL: given, X: given, y: given}
     names: [gram_p19, rhs_p19, beta_p19, resid_p19, orthogonality_gap_p19, normal_check_p19]
   - id: C2-p20
-    fingerprint: e789e0e0529c5a45
+    fingerprint: 279f84517cdc3196
     kind: code
     packages: [numpy]
     slots:
@@ -3953,10 +3953,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.pinv, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_full_rank]}}
-    reviewed: e789e0e0529c5a45
+    reviewed: 279f84517cdc3196
     review_digest: 7473c6c96ad5c77f
   - id: C2-p21
-    fingerprint: 369038e0b88880a6
+    fingerprint: 3e4048494b656801
     kind: code
     packages: [numpy]
     slots:
@@ -3978,7 +3978,7 @@ units:
     - {cell: 2, style: ellipsis, name: beta_check_p21}
     - {cell: 2, style: ellipsis, name: orthogonality_check_p21}
     inputs: {ATOL: given, RTOL: given, X: given, y: given}
-    names: [beta_num_p21, beta_den_p21, gram_p21, rhs_p21, gram_hand_p21, rhs_hand_p21, beta_solve_p21, beta_exact_p21,
+    names: [beta_num_p21, beta_den_p21, gram_p21, rhs_p21, beta_solve_p21, gram_hand_p21, rhs_hand_p21, beta_exact_p21,
       pred_p21, resid_p21, mse_p21, orthogonality_gap_p21, fraction_is_reduced_p21, gram_check_p21, rhs_check_p21,
       beta_check_p21, orthogonality_check_p21]
     form: program
@@ -4018,7 +4018,7 @@ units:
     - {what: (d) why a nonzero residual does not invalidate the normal equations, place: checklist}
     - {what: '`orthogonality_gap_p21` is computed from `X` and `resid_p21`, not typed in', place: checklist}
     - {what: '`beta_solve_p21` comes from `np.linalg.solve`', place: checklist}
-    reviewed: 369038e0b88880a6
+    reviewed: 3e4048494b656801
     review_digest: 71943f05881e03fc
   - id: C2-p22
     fingerprint: 1946a0426e9deb2e
@@ -4076,7 +4076,7 @@ units:
     reviewed: 1f6220a8ee543aa5
     review_digest: 52946ea351db6e7a
   - id: C2-p24
-    fingerprint: bd379070e07b7c2d
+    fingerprint: ae0066f583ab568d
     kind: code
     packages: [numpy]
     slots:
@@ -4138,7 +4138,7 @@ units:
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
     - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
     - {what: '`beta_plus_p24` is computed with `np.linalg.pinv`, not typed in', place: checklist}
-    reviewed: bd379070e07b7c2d
+    reviewed: ae0066f583ab568d
     review_digest: 258379e430148ac1
 - unit: C3-gradient-descent
   concepts:
@@ -4204,7 +4204,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C3-p05
-    fingerprint: d9a443fdd1ab7167
+    fingerprint: b42ae615d4243fbb
     kind: code
     packages: [numpy]
     slots:
@@ -4232,10 +4232,10 @@ units:
       place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: d9a443fdd1ab7167
+    reviewed: b42ae615d4243fbb
     review_digest: 7c588d8629867f2d
   - id: C3-p06
-    fingerprint: 69a1d9f0d2fed6d1
+    fingerprint: 9aa4ae6051175b03
     kind: code
     packages: [numpy]
     slots:
@@ -4258,10 +4258,10 @@ units:
     - {what: the whole grid is built by broadcasting and one axis-mean, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 69a1d9f0d2fed6d1
+    reviewed: 9aa4ae6051175b03
     review_digest: 0fac4cb8bee34284
   - id: C3-p07
-    fingerprint: 704bc2eac889502d
+    fingerprint: d43985854f505877
     kind: code
     packages: [numpy]
     slots:
@@ -4289,10 +4289,10 @@ units:
     - {what: the only loop is the one over descent steps, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 704bc2eac889502d
+    reviewed: d43985854f505877
     review_digest: c74dbf8d562ed9fb
   - id: C3-p08
-    fingerprint: f54ad248635acc43
+    fingerprint: aae3267511ff2295
     kind: code
     packages: [numpy]
     slots:
@@ -4323,10 +4323,10 @@ units:
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [mse_gradients]}}
-    reviewed: f54ad248635acc43
+    reviewed: aae3267511ff2295
     review_digest: 7110433dfd5acc32
   - id: C3-p09
-    fingerprint: 07cdd298d8f0a260
+    fingerprint: 65fb693b5c08f6f5
     kind: code
     packages: [numpy]
     slots:
@@ -4358,10 +4358,10 @@ units:
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
     - {banned: [for, while, comprehension], scope: {functions: [mse_loss, mse_gradients]}}
-    reviewed: 07cdd298d8f0a260
+    reviewed: 65fb693b5c08f6f5
     review_digest: 5cc29e9b36ad8243
   - id: C3-p10
-    fingerprint: 8014bb87b78d9680
+    fingerprint: 6b1a2343dff0df08
     kind: code
     packages: [numpy]
     slots:
@@ -4388,7 +4388,7 @@ units:
     - {what: each final iterate comes from a run of 200 descent steps, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 8014bb87b78d9680
+    reviewed: 6b1a2343dff0df08
     review_digest: 3d6ea0dbbbb2674f
   - id: C3-p11
     fingerprint: 6432a57e6d12cd2e
@@ -4415,7 +4415,7 @@ units:
     inputs: {x: given, y: given, w: given, SEED: given, rng: given, draws: given}
     names: [full_grad, avg_batch_grad, anchor_gap, sample_grad, sample_gap]
   - id: C3-p13
-    fingerprint: bb5bc6b5c03d1b1a
+    fingerprint: 8a7f75f7a020d8c2
     kind: code
     packages: [numpy]
     slots:
@@ -4459,10 +4459,10 @@ units:
         and sums only', place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: bb5bc6b5c03d1b1a
+    reviewed: 8a7f75f7a020d8c2
     review_digest: 57183953911526c0
   - id: C3-p14
-    fingerprint: f34c61b4cf807ad4
+    fingerprint: 4d65a77d3f8e8efc
     kind: code
     packages: [numpy]
     slots:
@@ -4505,10 +4505,10 @@ units:
     - {what: the only loops are over descent steps, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: f34c61b4cf807ad4
+    reviewed: 4d65a77d3f8e8efc
     review_digest: c2f401a1ff259b79
   - id: C3-p15
-    fingerprint: 4dd0cb47961ae4a9
+    fingerprint: 83b34e9482420882
     kind: code
     packages: [numpy]
     slots:
@@ -4540,10 +4540,10 @@ units:
         values are', place: checklist}
     - {what: 'each trace is simulated step by step, and `trace_fixed` is a run on the sum loss with `eta_fixed`,
         not a copy of `trace_mean`', place: checklist}
-    reviewed: 4dd0cb47961ae4a9
+    reviewed: 83b34e9482420882
     review_digest: 9588b7fd53207888
   - id: C3-p16
-    fingerprint: 97f72de66ace702d
+    fingerprint: b56e21096a22d45a
     kind: code
     packages: [numpy]
     slots:
@@ -4578,10 +4578,10 @@ units:
     - {what: (d) what the teammate should look at instead, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 97f72de66ace702d
+    reviewed: b56e21096a22d45a
     review_digest: 67d56c3484692f89
   - id: C3-p17
-    fingerprint: e20cf9fa0a73044c
+    fingerprint: 2ff61edc4a07c3d9
     kind: code
     packages: [numpy]
     slots:
@@ -4591,29 +4591,34 @@ units:
     - {cell: 1, style: ellipsis, name: settled_02}
     - {cell: 1, style: ellipsis, name: settled_03}
     - {cell: 1, style: ellipsis, name: first6_03}
-    inputs: {starts: given}
+    inputs: {starts: given, start_c: given, rates_c: given}
     names: [finals, settled_02, w60_at_02, settled_03, w60_at_03, first6_03]
-    form: self
-    fallback: The statement fixes the start and the rates of (c) in its text, so no case can change them, and the
-      other answers are labels, truth values or written work.
+    form: program
+    note: The statement asks for code that uses the names `start_c` and `rates_c`, so a case may replace their values.
+      Every substituted start and rate keeps the first six iterates below 3 in size. `finals` tells which minimum
+      each start finds, so it is ticked.
+    vary: [start_c, rates_c]
+    sets: 10
     answers:
-    - {what: 'first6_03, the first six iterates at the second rate', place: self}
-    - {what: 'finals: the minimum that each start reaches, in order', place: self}
-    - {what: (a) the three critical points, place: self}
-    - {what: (a) the classification of each with the second derivative, place: self}
-    - {what: (a) the loss value at each, place: self}
-    - {what: '(b) which minimum each run finds, and the single property of the start that decides it', place: self}
-    - {what: (c) the derivation of the local convergence condition, place: self}
-    - {what: 'settled_02, a `bool`', place: self}
-    - {what: 'settled_03, a `bool`', place: self}
-    - {what: (c) the check that the two outcomes match the condition, place: self}
-    - {what: (d) what descent converges to now depends on where it starts, place: self}
-    - {what: (d) the usable learning rate is governed by the local curvature, place: self}
-    - {what: the only loops are over descent steps and over the four starts, place: self}
-    reviewed: e20cf9fa0a73044c
-    review_digest: 011021bc76583eab
+    - {what: 'first6_03, the first six iterates at the second rate', place: part, observe: first6_03, under: substituted}
+    - {what: 'finals, in the order of `starts`', place: checklist, presence: {name: finals, kind: array}}
+    - {what: 'settled_02, a `bool`', place: checklist, presence: {name: settled_02, kind: bool}}
+    - {what: 'settled_03, a `bool`', place: checklist, presence: {name: settled_03, kind: bool}}
+    - {what: (a) the three critical points, place: checklist}
+    - {what: (a) the classification of each with the second derivative, place: checklist}
+    - {what: (a) the loss value at each, place: checklist}
+    - {what: '(b) which minimum each run finds, and the single property of the start that decides it', place: checklist}
+    - {what: (c) the derivation of the local convergence condition, place: checklist}
+    - {what: (c) the check that the two outcomes match the condition, place: checklist}
+    - {what: (d) what descent converges to now depends on where it starts, place: checklist}
+    - {what: (d) the usable learning rate is governed by the local curvature, place: checklist}
+    - {what: the only loops are over descent steps and over the four starts, place: checklist}
+    forbid:
+    - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
+    reviewed: 2ff61edc4a07c3d9
+    review_digest: 2018750778f245b4
   - id: C3-p18
-    fingerprint: 1e8fc006e1bfc563
+    fingerprint: 0805c5541331b871
     kind: code
     packages: [numpy]
     slots:
@@ -4640,7 +4645,7 @@ units:
     - {what: the only loops are over descent steps and over the three rates, place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 1e8fc006e1bfc563
+    reviewed: 0805c5541331b871
     review_digest: 85d1b20f7f2cbf73
   - id: C3-p19
     fingerprint: 2051256db49052b2
@@ -5733,7 +5738,7 @@ units:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C6-p05
-    fingerprint: 86585b38048868be
+    fingerprint: 40142a863f0aed8f
     kind: code
     packages: [numpy]
     slots:
@@ -5756,7 +5761,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: 86585b38048868be
+    reviewed: 40142a863f0aed8f
     review_digest: f4b23048d0005c47
   - id: C6-p06
     fingerprint: c753ba89f6089a9d
@@ -5820,7 +5825,7 @@ units:
     reviewed: 0969a92db0e0e1c7
     review_digest: 4767d531eb486084
   - id: C6-p08
-    fingerprint: 118cefbbcc678f59
+    fingerprint: 2a1edd04e2969d62
     kind: code
     packages: [numpy]
     slots:
@@ -5847,10 +5852,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
         'method:dot', transpose], scope: editor}
-    reviewed: 118cefbbcc678f59
+    reviewed: 2a1edd04e2969d62
     review_digest: a2efab46a323bd02
   - id: C6-p09
-    fingerprint: 875072cedb4a56a1
+    fingerprint: 3ed6a035099c918c
     kind: code
     packages: [numpy]
     slots:
@@ -5889,10 +5894,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: 875072cedb4a56a1
+    reviewed: 3ed6a035099c918c
     review_digest: 9b2320bb7a2e7f68
   - id: C6-p10
-    fingerprint: f19a152be214b269
+    fingerprint: 067960c0ce7c94c0
     kind: code
     packages: [numpy]
     slots:
@@ -5923,7 +5928,7 @@ units:
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: f19a152be214b269
+    reviewed: 067960c0ce7c94c0
     review_digest: 594139a211909b86
   - id: C6-p11
     fingerprint: 505de1b25f9936b4
@@ -5946,7 +5951,7 @@ units:
     inputs: {SEED: given, rng: given, 'n, C': given, W_mat: given, X_mat: given}
     names: [var_est, anchor_gap]
   - id: C6-p13
-    fingerprint: ef5395e4273ceb47
+    fingerprint: 8b62fbc778042380
     kind: code
     packages: [numpy]
     slots:
@@ -5983,10 +5988,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: ef5395e4273ceb47
+    reviewed: 8b62fbc778042380
     review_digest: 781f55ac7b0c99ba
   - id: C6-p14
-    fingerprint: 23fdccc244c9f205
+    fingerprint: 0fa8ab168c302360
     kind: code
     packages: [numpy]
     slots:
@@ -6039,7 +6044,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: 23fdccc244c9f205
+    reviewed: 0fa8ab168c302360
     review_digest: c23e47146a46b730
   - id: C6-p15
     fingerprint: 36655b91a8b28365
@@ -6064,7 +6069,7 @@ units:
     reviewed: 36655b91a8b28365
     review_digest: 085e2bd1e95e6c69
   - id: C6-p16
-    fingerprint: d12d9a0a1d9f4991
+    fingerprint: 793c884e01fdf984
     kind: code
     packages: [numpy]
     slots:
@@ -6073,23 +6078,28 @@ units:
     - {cell: 1, style: ellipsis, name: sim_stds}
     - {cell: 1, style: ellipsis, name: sigma_fix}
     - {cell: 1, style: ellipsis, name: fixed_final}
-    inputs: {SEED: given}
+    inputs: {SEED: given, sigma: given, C: given}
     names: [factor, pred_stds, sim_stds, sigma_fix, fixed_final]
-    form: self
-    fallback: The statement fixes the width, the weight scale and the seed in its text, so no case can change them,
-      and each answer follows from these numbers.
+    form: program
+    note: The statement asks for code that uses the names `SEED`, `sigma` and `C`, so a case may replace their values.
+      It fixes the order of the draws.
+    vary: [SEED, sigma, C]
+    sets: 3
     answers:
-    - {what: 'factor, a `float`', place: self}
-    - {what: pred_stds, place: self}
-    - {what: 'sim_stds, the measured spreads', place: self}
-    - {what: 'fixed_final, a `float`', place: self}
-    - {what: 'sigma_fix, a `float`', place: self}
-    - {what: (d) why a constant cannot be copied between widths and why width 4 masked the bug, place: self}
-    - {what: no loop but the one over the layers, place: self}
-    reviewed: d12d9a0a1d9f4991
-    review_digest: 111bb1ed669c0ea6
+    - {what: 'factor, a `float`', place: part, observe: factor, under: substituted, scalar: true, strict: float}
+    - {what: pred_stds, place: part, observe: pred_stds, under: substituted}
+    - {what: 'sim_stds, the measured spreads', place: part, observe: sim_stds, under: substituted}
+    - {what: 'fixed_final, a `float`', place: part, observe: fixed_final, under: substituted, scalar: true, strict: float}
+    - {what: 'sigma_fix, a `float`', place: checklist, presence: {name: sigma_fix, kind: number}}
+    - {what: (d) why a constant cannot be copied between widths and why width 4 masked the bug, place: checklist}
+    - {what: no loop but the one over the layers, place: checklist}
+    forbid:
+    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
+      scope: editor}
+    reviewed: 793c884e01fdf984
+    review_digest: 9dda3583c8825b03
   - id: C6-p17
-    fingerprint: dc1fce1085c365af
+    fingerprint: ca2694b4a8a41dbf
     kind: code
     packages: [numpy]
     slots:
@@ -6136,10 +6146,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: dc1fce1085c365af
+    reviewed: ca2694b4a8a41dbf
     review_digest: 413997ce31f48bf1
   - id: C6-p18
-    fingerprint: 64922293cb1f00be
+    fingerprint: b378d9fca849df59
     kind: code
     packages: [numpy]
     slots:
@@ -6185,7 +6195,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
     - {banned: [np.interp], scope: {functions: [mlp_relu]}}
-    reviewed: 64922293cb1f00be
+    reviewed: b378d9fca849df59
     review_digest: c2e5d16e249d4101
   - id: C6-p19
     fingerprint: db54b9e2e060524c
