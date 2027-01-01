@@ -5748,15 +5748,16 @@ units:
     vary: [X, w, b]
     sets: 4
     answers:
-    - {what: perceptron_forward, place: part, observe: 'perceptron_forward(X[:5], -w, -b)', under: substituted,
-      enumerable: true, strict: float}
+    - {what: 'perceptron_forward, with the opposite weights and bias', place: part, observe: 'perceptron_forward(X,
+        -w, -b)', under: substituted, enumerable: true, strict: float}
     - {what: outputs, place: part, observe: outputs, under: substituted, enumerable: true, strict: float}
     - {what: frac_on, place: part, observe: frac_on, under: substituted, enumerable: true, scalar: true, strict: float}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
+    - {what: broadcasting and axis-aware reductions only, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
     reviewed: 86585b38048868be
-    review_digest: ff5f828cd4993193
+    review_digest: f4b23048d0005c47
   - id: C6-p06
     fingerprint: c753ba89f6089a9d
     kind: code
@@ -5802,21 +5803,22 @@ units:
     names: [g_grid, g_probes, plateau_val]
     functions: [ramp]
     form: program
-    note: Substituted probes and grids have points on every piece of the staircase. They never lie all at or above
-      5, where every value is the plateau that part (c) asks for.
+    note: Substituted probes and grids have points on every piece of the staircase.
     vary: [grid, probes]
     sets: 4
     answers:
     - {what: ramp, place: part, observe: 'ramp(probes, -1.5, 3.5)', under: substituted}
-    - {what: g_grid, place: part, observe: 'g_grid[::25]', under: substituted}
+    - {what: 'g_grid, all 501 entries (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        501)), g_grid)', under: substituted}
     - {what: g_probes, place: part, observe: g_probes, under: substituted}
-    - {what: 'plateau_val, a `float`', place: checklist}
+    - {what: 'plateau_val, a `float`', place: checklist, presence: {name: plateau_val, kind: number}}
     - {what: (d) the locations of all kinks of g, place: checklist}
     - {what: (d) the slope of g on each piece, place: checklist}
+    - {what: '`ramp` composes ReLUs, with `relu` built from `np.maximum`', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.where, np.select, np.piecewise, np.clip, np.interp], scope: editor}
     reviewed: 0969a92db0e0e1c7
-    review_digest: 396ebaee789985dd
+    review_digest: 4767d531eb486084
   - id: C6-p08
     fingerprint: 118cefbbcc678f59
     kind: code
@@ -5831,23 +5833,22 @@ units:
     names: [z1, h1, y]
     functions: [affine_layer, step_activation]
     form: program
+    note: A substituted `X` holds a zero, and one substituted hidden pre-activation is exactly zero. The hidden
+      activations take two values only, so they are ticked, and `y` shows whether they are right.
     vary: [X, W1, b1, W2, b2]
     sets: 4
     answers:
     - {what: affine_layer, place: part, observe: 'affine_layer(W1, X, X[:, 0])', under: substituted}
     - {what: z1, place: part, observe: z1, under: substituted}
-    - {what: step_activation fires at zero and returns floats, place: part, observe: 'step_activation(X).dtype ==
-        float and np.array_equal(step_activation(X), X >= 0)', under: substituted, predicate: true}
-    - {what: h1, place: part, observe: 'np.array_equal(h1, z1 >= 0)', under: substituted, predicate: true}
-    - {what: 'y, the affine output of the hidden activations', place: part, observe: 'np.shape(y) == (len(X), 1)
-        and np.allclose(y[:, 0] - b2[0], (W2[0] * h1).sum(axis=1))', under: substituted, predicate: true}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
+    - {what: step_activation fires at zero and returns floats, place: part, observe: 'np.asarray(step_activation(X)).dtype
+        == float and np.array_equal(step_activation(X), X >= 0)', under: substituted, predicate: true}
+    - {what: 'h1, the hidden activations', place: checklist, presence: {name: h1, kind: array}}
+    - {what: 'y, the affine output of the hidden activations', place: part, observe: y, under: substituted}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
-    note: One substituted hidden pre-activation is exactly zero. The hidden activations take two values, so they
-      and the output are observed through tests only.
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul,
+        'method:dot', transpose], scope: editor}
     reviewed: 118cefbbcc678f59
-    review_digest: a5aa844cfebe9da3
+    review_digest: a2efab46a323bd02
   - id: C6-p09
     fingerprint: 875072cedb4a56a1
     kind: code
@@ -5862,22 +5863,34 @@ units:
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
     form: program
-    single_set: The statement prints the two boundary points and the point on the firing side, and one normalized
-      answer fits them.
+    note: The line belongs to the printed points, so it is tested by what the statement says of it. The statement
+      asks for code that uses the name `pts`, so a case may draw other points.
+    vary: [rng]
+    sets: 8
     answers:
-    - {what: w_vec and b_val (the line and its firing side), place: part, observe: 'np.allclose((test_points[:2]
-        * w_vec).sum(axis=1) + b_val, 0, rtol=0, atol=1e-9) and (test_points[2] * w_vec).sum() + b_val > 0', under: printed,
-      predicate: true}
+    - {what: w_vec and b_val (the line and its firing side), place: part, observe: 'np.allclose(np.sum(test_points[:2]
+        * np.asarray(w_vec), axis=1) + b_val, 0, rtol=0, atol=1e-9) and np.sum(test_points[2] * np.asarray(w_vec))
+        + b_val > 0', under: printed, predicate: true, property: The part states the two printed points on the line
+        and the printed point on the firing side. Any multiple of a right answer passes it.}
     - {what: w_vec and b_val (the normalization), place: part, observe: 'isinstance(b_val, float) and np.issubdtype(np.asarray(w_vec).dtype,
         np.floating) and np.shape(w_vec) == (2,) and w_vec[0] > 0 and np.allclose([*w_vec, b_val], np.round([*w_vec,
-        b_val])) and np.gcd.reduce(np.round([*w_vec, b_val]).astype(int)) == 1', under: printed, predicate: true}
-    - {what: 'test_labels, a float array', place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
+        b_val])) and np.gcd.reduce(np.round([*w_vec, b_val]).astype(int)) == 1', under: printed, predicate: true,
+      property: 'The part states the printed normalization only: whole numbers without a common divisor, the first
+        weight positive, all stored as floats.', survives: {b_val.ones: The part only looks at the normalization.
+          The part on the line rejects it., b_val.shifted: The part only looks at the normalization. The part on
+          the line rejects it., b_val.zeros: The part only looks at the normalization. The part on the line rejects
+          it., w_vec.ones: The part only looks at the normalization. The part on the line rejects it., w_vec.reversed: The
+          part only looks at the normalization. The part on the line rejects it., w_vec.shifted: The part only looks
+          at the normalization. The part on the line rejects it.}}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'test_labels, a float array from the given helpers', place: checklist, presence: {name: test_labels,
+        kind: array}}
+    - {what: (a) the weights and the bias are found by hand, place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
     reviewed: 875072cedb4a56a1
-    review_digest: ea4360e4f84e69a6
+    review_digest: 9b2320bb7a2e7f68
   - id: C6-p10
     fingerprint: f19a152be214b269
     kind: code
@@ -5904,13 +5917,14 @@ units:
     - {what: 'final_a, final_b and final_c', place: part, observe: 'all(isinstance(final, float) and list(stds).index(final)
         + 1 == len(stds) for stds, final in ((stds_a, final_a), (stds_b, final_b), (stds_c, final_c)))', under: printed,
       predicate: true}
-    - {what: which_stable, place: checklist}
+    - {what: which_stable, place: checklist, presence: {name: which_stable, kind: text}}
     - {what: (c) the justification by the per-layer factor for all three scalings, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`, and no loop but the one over the layers', place: checklist}
+    - {what: no loop but the one over the layers, place: checklist}
     forbid:
-    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
+    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
+      scope: editor}
     reviewed: f19a152be214b269
-    review_digest: 43c51e321a313b28
+    review_digest: 594139a211909b86
   - id: C6-p11
     fingerprint: 505de1b25f9936b4
     kind: proof
@@ -5946,24 +5960,31 @@ units:
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
     form: program
-    single_set: The statement prints the three constraints that define the region and the four points to classify.
+    note: The constraints are printed, so the detectors are tested by them. The statement asks for code that uses
+      the name `pts`, so a case may draw other points.
+    vary: [rng]
+    sets: 8
     answers:
-    - {what: W1 and b1 (each detector fires where its constraint holds), place: part, observe: 'np.array_equal(affine_layer(pts[:500],
-        W1, b1) >= 0, np.stack([pts[:500, 0] >= 1, pts[:500, 0] <= 4, pts[:500, 1] >= pts[:500, 0] - 2], axis=1))',
-      under: printed, predicate: true}
+    - {what: 'W1 and b1 (each detector fires where its constraint holds, at all 4,000 points)', place: part, observe: 'np.shape(W1)
+        == (3, 2) and np.array_equal(affine_layer(pts, np.asarray(W1), np.asarray(b1)) >= 0, np.stack([pts[:4000,
+        0] >= 1, pts[:4000, 0] <= 4, pts[:4000, 1] >= pts[:4000, 0] - 2], axis=1))', under: printed, predicate: true,
+      property: The part states the printed constraints only. Any positive multiple of a right detector passes.}
     - {what: W1 and b1 (each detector is zero on its boundary), place: part, observe: 'np.allclose(affine_layer(np.array([[1,
-        -1], [4, 2]]), W1, b1)[[0, 1, 0, 1], [0, 1, 2, 2]], 0, rtol=0, atol=1e-9)', under: printed, predicate: true}
-    - {what: labels_hand_pts (reproduces inside_by_hand), place: part, observe: 'np.shape(labels_hand_pts) == (4,)
-        and np.array_equal(labels_hand_pts, inside_by_hand)', under: printed, predicate: true}
-    - {what: 'inside_by_hand, a list', place: checklist}
-    - {what: the output unit that ANDs the three detectors, place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
+        -1], [4, 2]]), np.asarray(W1), np.asarray(b1))[[0, 1, 0, 1], [0, 1, 2, 2]], 0, rtol=0, atol=1e-9)', under: printed,
+      predicate: true, property: The part states the printed constraints only. Any positive multiple of a right
+        detector passes.}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'inside_by_hand, a list', place: checklist, presence: {name: inside_by_hand, kind: list}}
+    - {what: 'labels_hand_pts, read off your own output unit; it must match `inside_by_hand`', place: checklist,
+      presence: {name: labels_hand_pts, kind: array}}
+    - {what: 'the output unit that ANDs the three detectors, with unit weights and the pinned half-integer bias',
+      place: checklist}
     - {what: '(e) which point sits on a boundary, which constraint is tight, and which convention decides', place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
     reviewed: ef5395e4273ceb47
-    review_digest: 9b661735acc0b46d
+    review_digest: 781f55ac7b0c99ba
   - id: C6-p14
     fingerprint: 23fdccc244c9f205
     kind: code
@@ -5983,30 +6004,43 @@ units:
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
     form: program
-    single_set: The statement prints the two rectangles that define the region and the six probes to classify.
+    note: The rectangles are printed, so the units are tested by them. The statement asks for code that uses the
+      name `pts`, so a case may draw other points.
+    vary: [rng]
+    sets: 6
     answers:
-    - {what: W1 and b1 (each detector fires where its constraint holds), place: part, observe: 'np.array_equal(affine_layer(pts[:500],
-        W1, b1) >= 0, np.stack([pts[:500, 0] >= 0, pts[:500, 0] <= 5, pts[:500, 1] >= 0, pts[:500, 1] <= 2, pts[:500,
-        0] >= 1.5, pts[:500, 0] <= 3.5, pts[:500, 1] >= 0, pts[:500, 1] <= 6], axis=1))', under: printed, predicate: true}
+    - {what: 'W1 and b1 (each detector fires where its constraint holds, at all 5,000 points)', place: part, observe: 'np.shape(W1)
+        == (8, 2) and np.array_equal(affine_layer(pts, np.asarray(W1), np.asarray(b1)) >= 0, np.stack([pts[:5000,
+        0] >= 0, pts[:5000, 0] <= 5, pts[:5000, 1] >= 0, pts[:5000, 1] <= 2, pts[:5000, 0] >= 1.5, pts[:5000, 0]
+        <= 3.5, pts[:5000, 1] >= 0, pts[:5000, 1] <= 6], axis=1))', under: printed, predicate: true, property: The
+        part states the printed constraints only. Any positive multiple of a right detector passes.}
     - {what: W1 and b1 (each detector is zero on its edge), place: part, observe: 'np.allclose(affine_layer(np.array([[0,
-        0], [5, 2], [1.5, 0], [3.5, 6]]), W1, b1)[[0, 1, 0, 1, 2, 3, 2, 3], range(8)], 0, rtol=0, atol=1e-9)', under: printed,
-      predicate: true}
-    - {what: 'W2 and b2 (each unit needs all four of its own detectors, and no other)', place: part, observe: '((W2
-        == 0) | (W2 == 1)).all() and np.allclose(2 * b2 % 2, 1) and np.array_equal(step_activation(affine_layer(1
-        - np.eye(8), W2, b2)), np.repeat(1 - np.eye(2), 4, axis=0))', under: printed, predicate: true}
+        0], [5, 2], [1.5, 0], [3.5, 6]]), np.asarray(W1), np.asarray(b1))[[0, 1, 0, 1, 2, 3, 2, 3], range(8)], 0,
+        rtol=0, atol=1e-9)', under: printed, predicate: true, property: The part states the printed constraints
+        only. Any positive multiple of a right detector passes.}
+    - {what: 'W2 and b2 (each unit ANDs exactly its own four detectors, for all on/off patterns of the eight)',
+      place: part, observe: 'np.shape(W2) == (2, 8) and ((np.asarray(W2) == 0) | (np.asarray(W2) == 1)).all() and
+        np.array_equal(step_activation(affine_layer((np.arange(256)[:, None] // 2 ** np.arange(8) % 2), np.asarray(W2),
+        np.asarray(b2))), (np.arange(256)[:, None] // 2 ** np.arange(8) % 2).reshape(-1, 2, 4).min(axis=2))', under: printed,
+      predicate: true, property: 'The part states what the statement asks: weights of one or zero, and a unit that
+        fires when its own four detectors do, whatever the others show.'}
     - {what: W3 and b3 (fires when at least one rectangle does), place: part, observe: 'np.shape(W3) == (1, 2) and
-        step_activation(affine_layer(np.argwhere(np.ones((2, 2))), W3, b3)).ravel().tolist() == [0, 1, 1, 1]', under: printed,
-      predicate: true}
-    - {what: probe_labels (agree with probe_by_hand), place: part, observe: 'np.shape(probe_labels) == (6,) and
-        np.array_equal(probe_labels, probe_by_hand)', under: printed, predicate: true}
-    - {what: 'probe_by_hand, a list', place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
+        step_activation(affine_layer(np.argwhere(np.ones((2, 2))), np.asarray(W3), np.asarray(b3))).ravel().tolist()
+        == [0, 1, 1, 1]', under: printed, predicate: true, property: The part tries the four on/off patterns of
+        two rectangles against the printed rule. Many weights and biases pass it., survives: {W3.shifted: 'The statement
+          does not fix the size of these weights, and with larger ones the unit still fires when at least one rectangle
+          does.'}}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'probe_by_hand, a list', place: checklist, presence: {name: probe_by_hand, kind: list}}
+    - {what: 'probe_labels, read off your own network; it must match `probe_by_hand`', place: checklist, presence: {
+        name: probe_labels, kind: array}}
+    - {what: the AND units have the pinned half-integer biases, place: checklist}
     - {what: (e) why no single AND unit over the eight detectors computes T, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
     reviewed: 23fdccc244c9f205
-    review_digest: e6f96aadb265664d
+    review_digest: c23e47146a46b730
   - id: C6-p15
     fingerprint: 36655b91a8b28365
     kind: code
@@ -6041,26 +6075,19 @@ units:
     - {cell: 1, style: ellipsis, name: fixed_final}
     inputs: {SEED: given}
     names: [factor, pred_stds, sim_stds, sigma_fix, fixed_final]
-    form: program
-    single_set: The statement fixes the width, the depth, the weight scale and the seeded recipe, and describes
-      the results.
+    form: self
+    fallback: The statement fixes the width, the weight scale and the seed in its text, so no case can change them,
+      and each answer follows from these numbers.
     answers:
-    - {what: factor, place: part, observe: 'isinstance(factor, float) and factor > 0 and np.isclose((factor / 0.5)
-        ** 2, 100)', under: printed, predicate: true, scalar: true}
-    - {what: pred_stds, place: part, observe: 'np.shape(pred_stds) == (4,) and np.isclose(pred_stds[0], factor)
-        and np.allclose(np.diff(np.log(pred_stds)), np.log(factor))', under: printed, predicate: true}
-    - {what: sim_stds (measured spreads that track pred_stds), place: part, observe: 'np.shape(sim_stds) == (4,)
-        and not np.array_equal(sim_stds, pred_stds) and np.allclose(sim_stds / pred_stds, 1, rtol=0, atol=0.08)',
-      under: printed, predicate: true}
-    - {what: sim_stds (the exact values of the seeded recipe), place: checklist}
-    - {what: 'sigma_fix, a `float`', place: checklist}
-    - {what: 'fixed_final, a `float`', place: checklist}
-    - {what: (d) why a constant cannot be copied between widths and why width 4 masked the bug, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`, and no loop but the one over the layers', place: checklist}
-    forbid:
-    - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg], scope: editor}
+    - {what: 'factor, a `float`', place: self}
+    - {what: pred_stds, place: self}
+    - {what: 'sim_stds, the measured spreads', place: self}
+    - {what: 'fixed_final, a `float`', place: self}
+    - {what: 'sigma_fix, a `float`', place: self}
+    - {what: (d) why a constant cannot be copied between widths and why width 4 masked the bug, place: self}
+    - {what: no loop but the one over the layers, place: self}
     reviewed: d12d9a0a1d9f4991
-    review_digest: 3b24c41a84d6dc9c
+    review_digest: 111bb1ed669c0ea6
   - id: C6-p17
     fingerprint: dc1fce1085c365af
     kind: code
@@ -6077,28 +6104,40 @@ units:
     functions: [region_indicator]
     notes: ['`affine_layer` is given, but the solution''s copy of it differs', '`step_activation` is given, but
         the solution''s copy of it differs']
-    form: expression
-    sets: 10
+    form: program
+    note: The statement asks for code that uses the names `verts` and `pts`, so a case may replace the vertices
+      and draw other points. Every substituted polygon is convex, keeps five vertices in counter-clockwise order,
+      and leaves some of the points outside.
+    vary: [verts, rng]
+    sets: 2
     answers:
-    - {what: region_indicator, place: part, observe: 'region_indicator(points, W, b)', under: substituted, enumerable: true,
-      strict: float}
-    - {what: W_hull and b_hull (each boundary passes through both ends of its edge), place: part, observe: '(lambda
-        z: np.allclose(np.diag(z), 0) and np.allclose(np.diag(np.roll(z, -1, axis=0)), 0))(affine_layer(verts, W_hull,
-        b_hull))', under: printed, predicate: true}
-    - {what: W_hull and b_hull (each normal points inward and is as long as its edge), place: part, observe: '(affine_layer(np.array([np.mean(verts,
-        axis=0)]), W_hull, b_hull) > 0).all() and np.allclose((W_hull ** 2).sum(axis=1), ((verts - np.roll(verts,
-        -1, axis=0)) ** 2).sum(axis=1))', under: printed, predicate: true}
-    - {what: centroid_label, place: part, observe: 'isinstance(centroid_label, float) and centroid_label == 1',
-      under: printed, predicate: true, scalar: true}
-    - {what: vertex_labels, place: checklist}
+    - {what: W_hull, place: part, observe: W_hull, under: substituted}
+    - {what: b_hull, place: part, observe: b_hull, under: substituted}
+    - {what: 'region_indicator with three of the detectors, all 2,000 points (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        2000)), region_indicator(pts, np.asarray(W_hull)[1:4], np.asarray(b_hull)[1:4]))', under: substituted}
+    - {what: 'region_indicator with all the detectors, all 2,000 points (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
+        2000)), region_indicator(pts[::-1], np.asarray(W_hull), np.asarray(b_hull)))', under: substituted}
+    - {what: region_indicator returns one float for each point, place: part, observe: '(lambda labels: labels.shape
+        == (len(pts),) and labels.dtype == float)(np.asarray(region_indicator(pts, np.ones((2, 2)), np.zeros(2))))',
+      under: substituted, predicate: true, survives: {region_indicator.ones: The part only looks at the shape and
+          the type. The other parts reject it., region_indicator.reversed: The part only looks at the shape and
+          the type. The other parts reject it., region_indicator.shifted: The part only looks at the shape and the
+          type. The other parts reject it., region_indicator.zeros: The part only looks at the shape and the type.
+          The other parts reject it.}}
+    - {what: 'frac_in, a `float`', place: part, observe: frac_in, under: substituted, scalar: true, strict: float}
+    - {what: 'centroid_label, computed with `region_indicator`, not typed in', place: checklist, presence: {name: centroid_label,
+        kind: number}}
+    - {what: 'vertex_labels, computed with `region_indicator`', place: checklist, presence: {name: vertex_labels,
+        kind: array}}
     - {what: (c) on how many detectors a vertex sits at zero and what the convention concludes, place: checklist}
-    - {what: 'frac_in, a `float`', place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
-    - {what: '`centroid_label` is computed with `region_indicator`, not typed in', place: checklist}
+    - {what: '`region_indicator` is built only from the given helpers, with the pinned gate, and reads the number
+        of detectors from the shape of `W`', place: checklist}
+    - {what: '`W_hull` and `b_hull` are built from `verts` with `np.roll`', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
     reviewed: dc1fce1085c365af
-    review_digest: bfa6ae04db0e93a5
+    review_digest: 413997ce31f48bf1
   - id: C6-p18
     fingerprint: 64922293cb1f00be
     kind: code
@@ -6124,24 +6163,30 @@ units:
     sets: 10
     answers:
     - {what: mlp_relu, place: part, observe: 'mlp_relu(x, W1, b1, w2, b2)', under: substituted}
-    - {what: 'W1_f1, b1_f1, w2_f1 and b2_f1', place: part, observe: '[np.shape(part) for part in (W1_f1, b1_f1,
-        w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(mlp_relu(grid[::10, None], W1_f1, b1_f1,
-        w2_f1, b2_f1).ravel(), target1[::10], rtol=0, atol=1e-9)', under: printed, predicate: true}
-    - {what: 'W1_f2, b1_f2, w2_f2 and b2_f2', place: part, observe: '[np.shape(part) for part in (W1_f2, b1_f2,
-        w2_f2, b2_f2)] == [(3, 1), (3,), (1, 3), (1,)] and np.allclose(mlp_relu(grid[::10, None], W1_f2, b1_f2,
-        w2_f2, b2_f2).ravel(), target2[::10], rtol=0, atol=1e-9)', under: printed, predicate: true}
+    - {what: 'W1_f1, b1_f1, w2_f1 and b2_f1, on the whole grid', place: part, observe: '[np.shape(part) for part
+        in (W1_f1, b1_f1, w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(grid,
+        (-1, 1)), np.asarray(W1_f1), np.asarray(b1_f1), np.asarray(w2_f1), np.asarray(b2_f1))), target1, rtol=0,
+        atol=1e-9)', under: printed, predicate: true, property: 'The part compares the student''s own network with
+        the printed target, at every grid point. Any weights that give the target pass.'}
+    - {what: 'W1_f2, b1_f2, w2_f2 and b2_f2, on the whole grid', place: part, observe: '[np.shape(part) for part
+        in (W1_f2, b1_f2, w2_f2, b2_f2)] == [(3, 1), (3,), (1, 3), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(grid,
+        (-1, 1)), np.asarray(W1_f2), np.asarray(b1_f2), np.asarray(w2_f2), np.asarray(b2_f2))), target2, rtol=0,
+        atol=1e-9)', under: printed, predicate: true, property: 'The part compares the student''s own network with
+        the printed target, at every grid point. Any weights that give the target pass.'}
     - {what: gap1, place: part, observe: 0 <= gap1 < 1e-12, under: printed, predicate: true, scalar: true}
-    - {what: gap2, place: part, observe: 0 <= gap2 < 1e-12, under: printed, predicate: true, scalar: true}
+    - {what: gap2, place: part, observe: 0 <= gap2 < 1e-12, under: printed, predicate: true, scalar: true, survives: {
+        gap2.zeros: 'The part only bounds a rounding error, and an exact zero is allowed.'}}
     - {what: '(a) for each target, which hidden unit serves each kink', place: checklist}
     - {what: (a) the output weights derived from the slope changes, place: checklist}
-    - {what: 'the bans that Check cannot see: no `@` and no `.T`', place: checklist}
     - {what: '`gap1` and `gap2` are computed over the whole grid, not typed in', place: checklist}
     - {what: 'the final cell keeps both asserts, on `gap1` and on `gap2`', place: checklist}
+    - {what: '`mlp_relu` uses the given helpers', place: checklist}
     forbid:
-    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot], scope: editor}
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
+      scope: editor}
     - {banned: [np.interp], scope: {functions: [mlp_relu]}}
     reviewed: 64922293cb1f00be
-    review_digest: 2729e52a38774ba2
+    review_digest: c2e5d16e249d4101
   - id: C6-p19
     fingerprint: db54b9e2e060524c
     kind: code
@@ -6209,23 +6254,25 @@ units:
     form: program
     single_set: The statement prints the four points, and one primitive integer answer fits them.
     answers:
-    - {what: w and b (the line through A and B), place: part, observe: 'w[0] * A[0] + w[1] * A[1] + b == 0 and w[0]
-        * B[0] + w[1] * B[1] + b == 0', under: printed, predicate: true}
-    - {what: 'w and b (primitive integers, with P on the firing side)', place: part, observe: 'np.shape(w) == (2,)
-        and np.gcd(w[0], w[1]) == 1 and w[0] * P[0] + w[1] * P[1] + b > 0 and isinstance(b, (int, np.integer))',
-      under: printed, predicate: true}
-    - {what: boundary_scores, place: part, observe: 'np.shape(boundary_scores) == (2,) and not np.any(boundary_scores)',
-      under: printed, predicate: true}
-    - {what: probe_scores, place: part, observe: 'np.shape(probe_scores) == (2,) and probe_scores[0] - probe_scores[1]
-        == ((P - N) * w).sum() and probe_scores[0] - boundary_scores[0] == ((P - A) * w).sum()', under: printed,
-      predicate: true}
-    - {what: probe_outputs, place: checklist}
+    - {what: 'w and b (primitive integers; the line passes through A and B, P fires and N does not)', place: part,
+      observe: 'np.shape(w) == (2,) and isinstance(b, (int, np.integer)) and np.gcd(w[0], w[1]) == 1 and np.dot(w,
+        A) + b == 0 and np.dot(w, B) + b == 0 and np.dot(w, P) + b > 0 and np.dot(w, N) + b < 0', under: printed,
+      predicate: true, property: 'The part states what the statement asks of the answer: whole numbers without a
+        common divisor, a line through the two printed points, and the printed sides. Finding them is the work of
+        the problem.'}
+    - {what: boundary_scores, place: part, observe: 'np.array_equal(boundary_scores, [np.dot(w, A) + b, np.dot(w,
+        B) + b])', under: printed, predicate: true, property: 'The part tests the printed score of a point for the
+        student''s own `w` and `b`, which another part tests.'}
+    - {what: probe_scores, place: part, observe: 'np.array_equal(probe_scores, [np.dot(w, P) + b, np.dot(w, N) +
+        b])', under: printed, predicate: true, property: 'The part tests the printed score of a point for the student''s
+        own `w` and `b`, which another part tests.'}
+    - {what: 'probe_outputs, computed from `probe_scores` with the supplied activation', place: checklist, presence: {
+        name: probe_outputs, kind: array}}
     - {what: 2-3 sentences connecting the direction B-A to the normal vector, place: checklist}
-    - {what: 'the bans that Check cannot see: no training, no search over candidate weights, no geometry or linear-algebra
-        solver, and probe_outputs computed from probe_scores', place: checklist}
+    - {what: 'no training, no search over candidate weights, no geometry or linear-algebra solver', place: checklist}
     - {what: '`boundary_scores` and `probe_scores` are computed from `w` and `b`, not typed in', place: checklist}
     reviewed: dcb8113ce07460e1
-    review_digest: bd151936a634269c
+    review_digest: fd06f764f02def5e
   - id: C6-p22
     fingerprint: 005eed750cb8ad11
     kind: proof
