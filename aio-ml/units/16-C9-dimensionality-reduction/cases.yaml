@@ -1,0 +1,369 @@
+cases_version: 1
+unit: C9-dimensionality-reduction
+complete: true
+items:
+  C9-p05:
+    sets:
+    - {SEED: '3'}
+    - {SEED: '7'}
+  C9-p06:
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+  C9-p08:
+    require: ['abs(frac_pca - frac_unroll) > 0.2']
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+    - {SEED: '7'}
+  C9-p10:
+    rounding:
+      D_orig, all pairs (mixed together): {digits: 9}
+      D_pca, all pairs (mixed together): {digits: 9}
+      D_unr, all pairs (mixed together): {digits: 9}
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+  C9-p13:
+    rounding:
+      worst_shrink: {digits: 6}
+    sets:
+    - {SEED: '13'}
+    - {SEED: '16'}
+  C9-p16:
+    sets:
+    - {evr_top6: 'np.array([0.31, 0.17, 0.12, 0.08, 0.05, 0.02])'}
+    - {evr_top6: 'np.array([0.18, 0.165, 0.11, 0.09, 0.03, 0.01])'}
+    - {evr_top6: 'np.array([0.42, 0.1125, 0.1, 0.06, 0.04, 0.03])'}
+    - {evr_top6: 'np.array([0.27, 0.24, 0.07, 0.05, 0.045, 0.04])'}
+    - {evr_top6: 'np.array([0.155, 0.123, 0.1, 0.08, 0.07, 0.06])'}
+  C9-p17:
+    rounding:
+      median_nn: {digits: 6}
+    sets:
+    - {SEED: '3'}
+    - {SEED: '6'}
+  C9-p18:
+    sets:
+    - {SEED: '3'}
+    - {SEED: '5'}
+  C9-p22:
+    setup: |
+      def after_failed_fit(model, bad):
+          try:
+              with np.errstate(all="ignore"):
+                  model.fit(bad)
+          except ValueError:
+              return model
+          raise AssertionError("fit accepted a matrix that it must refuse with ValueError")
+
+
+      def eigh_calls(model, X):
+          seen, usual = [], np.linalg.eigh
+
+          def counted(*args, **options):
+              seen.append(np.array(args[0] if args else options["a"]))
+              return usual(*args, **options)
+
+          np.linalg.eigh = counted
+          try:
+              with np.errstate(all="ignore"):
+                  model.fit(X)
+          except ValueError:
+              pass
+          finally:
+              np.linalg.eigh = usual
+          return seen
+    sets:
+    - X_fit: 'np.random.default_rng(1).normal(size=(7, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(2).normal(size=(3, 3)) * 2'
+      X_constant: 'np.full((4, 7), 1.5)'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(20).normal(size=(6, 2)))'
+      n_invalid: 'True'
+      X_invalid: 'np.ones(3)'
+      X_more_invalid: 'np.ones(3)'
+      X_before: 'np.random.default_rng(70).normal(size=(5, 3)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(80).normal(size=(4, 3))'
+    - X_fit: 'np.random.default_rng(3).normal(size=(6, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(4).normal(size=(3, 4)) * 2'
+      X_constant: 'np.full((2, 7), 2.5)'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(21).normal(size=(6, 2)))'
+      n_invalid: '0'
+      X_invalid: 'np.ones((1, 4))'
+      X_more_invalid: 'np.empty((0, 4))'
+      X_before: 'np.random.default_rng(71).normal(size=(5, 5)) * 4 - 1'
+      X_fails: 'np.full((3, 4), np.nan)'
+    - X_fit: 'np.random.default_rng(5).normal(size=(9, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(6).normal(size=(1, 4)) * 2'
+      X_constant: 'np.full((4, 7), 3.5)'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(22).normal(size=(6, 2)))'
+      n_invalid: '5'
+      X_invalid: 'np.array([[1.0, np.nan, 2.0, 0.0], [2.0, 3.0, 1.0, 1.0], [0.0, 1.0, 4.0, -2.0]])'
+      X_more_invalid: 'np.array([[1.0, np.inf, 0.0, 2.0]])'
+      X_before: 'np.random.default_rng(72).normal(size=(5, 4)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(82).normal(size=(4, 4))'
+    - X_fit: 'np.random.default_rng(17).normal(size=(8, 5)) @ np.diag(np.linspace(3, 0.5, 5)) + 2.5'
+      n_keep: '4'
+      X_more: 'np.random.default_rng(18).normal(size=(3, 5)) * 2'
+      X_constant: 'np.full((4, 7), 4.5)'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(23).normal(size=(2, 2)))'
+      n_invalid: '2.0'
+      X_invalid: 'np.random.default_rng(1).normal(size=(7, 5)) + 0.5j'
+      X_more_invalid: 'np.full((2, 1), 0.5)'
+      X_before: 'np.random.default_rng(73).normal(size=(5, 6)) * 4 - 1'
+      X_fails: 'np.full((3, 5), np.nan)'
+    - X_fit: 'np.random.default_rng(15).normal(size=(5, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(16).normal(size=(3, 3)) * 2'
+      X_constant: 'np.full((4, 7), 5.5)'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(24).normal(size=(6, 2)))'
+      n_invalid: '-1'
+      X_invalid: 'np.array([["p", "q", "r"], ["s", "t", "u"]])'
+      X_more_invalid: 'np.array([["a", "b", "c"]])'
+      X_before: 'np.random.default_rng(74).normal(size=(5, 3)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(84).normal(size=(4, 3))'
+    - X_fit: 'np.random.default_rng(13).integers(-4, 5, size=(10, 6)) * np.array([6, 1, 2, 9, 4, 3])'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(14).normal(size=(3, 6)) * 2'
+      X_constant: 'np.full((4, 7), 6.5)'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(25).normal(size=(6, 2)))'
+      n_invalid: 'None'
+      X_invalid: 'np.ones((3, 0))'
+      X_more_invalid: 'np.array([[1.0j, 0.0, 0.0, 0.0, 0.0, 0.0]])'
+      X_before: 'np.random.default_rng(75).normal(size=(5, 7)) * 4 - 1'
+      X_fails: 'np.full((3, 6), np.nan)'
+    unreachable:
+    - {at: '1:16', reason: 'Rows of unequal length are not among the cases; they raise inside NumPy as well.'}
+    - {at: '1:45', reason: 'Finite input of these sizes gives finite centered columns; the non-finite covariance has its own line.'}
+    - {at: '1:74', reason: 'The checks above it leave only finite values.'}
+    - {at: '3:33', reason: 'It runs only when the class imports something.'}
+    - {at: '3:37', reason: 'It runs only when the class calls a helper function outside it.'}
+    - {at: '3:229', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:251-252', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:260', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:271', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:277', reason: 'It runs only when the given contract check finds a fault.'}
+  C9-p23:
+    setup: |
+      def after_failed_fit(model, bad):
+          try:
+              with np.errstate(all="ignore"):
+                  model.fit(bad)
+          except ValueError:
+              return model
+          raise AssertionError("fit accepted a matrix that it must refuse with ValueError")
+
+
+      def eigh_calls(model, X):
+          seen, usual = [], np.linalg.eigh
+
+          def counted(*args, **options):
+              seen.append(np.array(args[0] if args else options["a"]))
+              return usual(*args, **options)
+
+          np.linalg.eigh = counted
+          try:
+              with np.errstate(all="ignore"):
+                  model.fit(X)
+          except ValueError:
+              pass
+          finally:
+              np.linalg.eigh = usual
+          return seen
+    sets:
+    - X_fit: 'np.random.default_rng(1).normal(size=(7, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(2).normal(size=(3, 3)) * 2'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(20).normal(size=(6, 2)))'
+      Z_more: 'np.random.default_rng(40).normal(size=(4, 2))'
+      Z_invalid: 'np.ones(2)'
+      n_invalid: 'True'
+      X_invalid: 'np.ones(3)'
+      X_more_invalid: 'np.ones(3)'
+      X_before: 'np.random.default_rng(70).normal(size=(5, 3)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(80).normal(size=(4, 3))'
+    - X_fit: 'np.random.default_rng(3).normal(size=(6, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(4).normal(size=(3, 4)) * 2'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(21).normal(size=(6, 2)))'
+      Z_more: 'np.random.default_rng(41).normal(size=(4, 3))'
+      Z_invalid: 'np.ones((2, 2))'
+      n_invalid: '0'
+      X_invalid: 'np.ones((1, 4))'
+      X_more_invalid: 'np.empty((0, 4))'
+      X_before: 'np.random.default_rng(71).normal(size=(5, 5)) * 4 - 1'
+      X_fails: 'np.full((3, 4), np.nan)'
+    - X_fit: 'np.random.default_rng(5).normal(size=(9, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(6).normal(size=(1, 4)) * 2'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(22).normal(size=(6, 2)))'
+      Z_more: 'np.random.default_rng(42).normal(size=(1, 3))'
+      Z_invalid: 'np.array([[np.nan, 1.0, 2.0]])'
+      n_invalid: '5'
+      X_invalid: 'np.array([[1.0, np.nan, 2.0, 0.0], [2.0, 3.0, 1.0, 1.0], [0.0, 1.0, 4.0, -2.0]])'
+      X_more_invalid: 'np.array([[1.0, np.inf, 0.0, 2.0]])'
+      X_before: 'np.random.default_rng(72).normal(size=(5, 4)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(82).normal(size=(4, 4))'
+    - X_fit: 'np.random.default_rng(17).normal(size=(8, 5)) @ np.diag(np.linspace(3, 0.5, 5)) + 2.5'
+      n_keep: '4'
+      X_more: 'np.random.default_rng(18).normal(size=(3, 5)) * 2'
+      X_dependent: 'np.full((2, 3), -1.5)'
+      Z_more: 'np.random.default_rng(43).normal(size=(4, 4))'
+      Z_invalid: 'np.empty((0, 4))'
+      n_invalid: '2.0'
+      X_invalid: 'np.random.default_rng(1).normal(size=(7, 5)) + 0.5j'
+      X_more_invalid: 'np.full((2, 1), 0.5)'
+      X_before: 'np.random.default_rng(73).normal(size=(5, 6)) * 4 - 1'
+      X_fails: 'np.full((3, 5), np.nan)'
+    - X_fit: 'np.random.default_rng(15).normal(size=(5, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(16).normal(size=(3, 3)) * 2'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(24).normal(size=(6, 2)))'
+      Z_more: 'np.random.default_rng(44).normal(size=(4, 3))'
+      Z_invalid: 'np.ones((2, 2, 3))'
+      n_invalid: '-1'
+      X_invalid: 'np.array([["p", "q", "r"], ["s", "t", "u"]])'
+      X_more_invalid: 'np.array([["a", "b", "c"]])'
+      X_before: 'np.random.default_rng(74).normal(size=(5, 3)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(84).normal(size=(4, 3))'
+    - X_fit: 'np.random.default_rng(13).integers(-4, 5, size=(10, 6)) * np.array([6, 1, 2, 9, 4, 3])'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(14).normal(size=(3, 6)) * 2'
+      X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(25).normal(size=(6, 2)))'
+      Z_more: 'np.random.default_rng(45).normal(size=(4, 2))'
+      Z_invalid: 'np.array([["a", "b"]])'
+      n_invalid: 'None'
+      X_invalid: 'np.ones((3, 0))'
+      X_more_invalid: 'np.array([[1.0j, 0.0, 0.0, 0.0, 0.0, 0.0]])'
+      X_before: 'np.random.default_rng(75).normal(size=(5, 7)) * 4 - 1'
+      X_fails: 'np.full((3, 6), np.nan)'
+    unreachable:
+    - {at: '1:16', reason: 'Rows of unequal length are not among the cases; they raise inside NumPy as well.'}
+    - {at: '1:44', reason: 'Finite input of these sizes gives finite centered columns; the non-finite covariance has its own line.'}
+    - {at: '1:73', reason: 'The checks above it leave only finite values.'}
+    - {at: '5:29', reason: 'It runs only when the class imports something.'}
+    - {at: '5:33', reason: 'It runs only when the class calls a helper function outside it.'}
+    - {at: '5:242', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:268-269', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:277', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:288', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:296', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:302', reason: 'It runs only when the given contract check finds a fault.'}
+  C9-p24:
+    setup: |
+      def after_failed_fit(model, bad):
+          try:
+              with np.errstate(all="ignore"):
+                  model.fit(bad)
+          except ValueError:
+              return model
+          raise AssertionError("fit accepted a matrix that it must refuse with ValueError")
+
+
+      def eigh_calls(model, X):
+          seen, usual = [], np.linalg.eigh
+
+          def counted(*args, **options):
+              seen.append(np.array(args[0] if args else options["a"]))
+              return usual(*args, **options)
+
+          np.linalg.eigh = counted
+          try:
+              with np.errstate(all="ignore"):
+                  model.fit(X)
+          except ValueError:
+              pass
+          finally:
+              np.linalg.eigh = usual
+          return seen
+    sets:
+    - X_fit: 'np.random.default_rng(1).normal(size=(7, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(2).normal(size=(3, 3)) * 2'
+      Z_more: 'np.random.default_rng(40).normal(size=(4, 2))'
+      Z_invalid: 'np.ones(2)'
+      X_flat: 'np.random.default_rng(50).normal(size=(6, 2)) @ np.random.default_rng(60).normal(size=(2, 4)) + 1.5'
+      X_repeated: '(lambda q: np.vstack([q[:2], -q[:2], 0.5 * q[2:], -0.5 * q[2:]]))(np.linalg.qr(np.random.default_rng(90).normal(size=(4, 4)))[0]) * 2'
+      n_invalid: 'True'
+      X_invalid: 'np.ones(3)'
+      X_more_invalid: 'np.ones(3)'
+      X_before: 'np.random.default_rng(70).normal(size=(5, 3)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(80).normal(size=(4, 3))'
+    - X_fit: 'np.random.default_rng(3).normal(size=(6, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(4).normal(size=(3, 4)) * 2'
+      Z_more: 'np.random.default_rng(41).normal(size=(4, 3))'
+      Z_invalid: 'np.ones((2, 2))'
+      X_flat: 'np.random.default_rng(51).normal(size=(3, 2)) @ np.random.default_rng(61).normal(size=(2, 4)) + 1.5'
+      X_repeated: 'np.vstack([np.eye(3)[1:], -np.eye(3)[1:]]) * 2.5 + 2.0'
+      n_invalid: '0'
+      X_invalid: 'np.ones((1, 4))'
+      X_more_invalid: 'np.empty((0, 4))'
+      X_before: 'np.random.default_rng(71).normal(size=(5, 5)) * 4 - 1'
+      X_fails: 'np.full((3, 4), np.nan)'
+    - X_fit: 'np.random.default_rng(5).normal(size=(9, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(6).normal(size=(1, 4)) * 2'
+      Z_more: 'np.random.default_rng(42).normal(size=(1, 3))'
+      Z_invalid: 'np.array([[np.nan, 1.0, 2.0]])'
+      X_flat: 'np.random.default_rng(52).normal(size=(8, 2)) @ np.random.default_rng(62).normal(size=(2, 4)) + 1.5'
+      X_repeated: 'np.vstack([np.eye(5)[:2], -np.eye(5)[:2], 0.25 * np.eye(5)[3:], -0.25 * np.eye(5)[3:]]) * 3.5 - 3.0'
+      n_invalid: '5'
+      X_invalid: 'np.array([[1.0, np.nan, 2.0, 0.0], [2.0, 3.0, 1.0, 1.0], [0.0, 1.0, 4.0, -2.0]])'
+      X_more_invalid: 'np.array([[1.0, np.inf, 0.0, 2.0]])'
+      X_before: 'np.random.default_rng(72).normal(size=(5, 4)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(82).normal(size=(4, 4))'
+    - X_fit: 'np.random.default_rng(17).normal(size=(8, 5)) @ np.diag(np.linspace(3, 0.5, 5)) + 2.5'
+      n_keep: '4'
+      X_more: 'np.random.default_rng(18).normal(size=(3, 5)) * 2'
+      Z_more: 'np.random.default_rng(43).normal(size=(4, 4))'
+      Z_invalid: 'np.empty((0, 4))'
+      X_flat: 'np.random.default_rng(53).normal(size=(9, 2)) @ np.random.default_rng(63).normal(size=(2, 4)) + 1.5'
+      X_repeated: '(lambda q: np.vstack([q[:2], -q[:2], 0.5 * q[2:], -0.5 * q[2:]]))(np.linalg.qr(np.random.default_rng(93).normal(size=(4, 4)))[0]) * 5'
+      n_invalid: '2.0'
+      X_invalid: 'np.random.default_rng(1).normal(size=(7, 5)) + 0.5j'
+      X_more_invalid: 'np.full((2, 1), 0.5)'
+      X_before: 'np.random.default_rng(73).normal(size=(5, 6)) * 4 - 1'
+      X_fails: 'np.full((3, 5), np.nan)'
+    - X_fit: 'np.random.default_rng(15).normal(size=(5, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
+      n_keep: '3'
+      X_more: 'np.random.default_rng(16).normal(size=(3, 3)) * 2'
+      Z_more: 'np.random.default_rng(44).normal(size=(4, 3))'
+      Z_invalid: 'np.ones((2, 2, 3))'
+      X_flat: 'np.random.default_rng(54).normal(size=(10, 2)) @ np.random.default_rng(64).normal(size=(2, 4)) + 1.5'
+      X_repeated: 'np.vstack([np.eye(3)[1:], -np.eye(3)[1:]]) * 5.5 + 2.0'
+      n_invalid: '-1'
+      X_invalid: 'np.array([["p", "q", "r"], ["s", "t", "u"]])'
+      X_more_invalid: 'np.array([["a", "b", "c"]])'
+      X_before: 'np.random.default_rng(74).normal(size=(5, 3)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(84).normal(size=(4, 3))'
+    - X_fit: 'np.random.default_rng(13).integers(-4, 5, size=(10, 6)) * np.array([6, 1, 2, 9, 4, 3])'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(14).normal(size=(3, 6)) * 2'
+      Z_more: 'np.random.default_rng(45).normal(size=(4, 2))'
+      Z_invalid: 'np.array([["a", "b"]])'
+      X_flat: 'np.random.default_rng(55).normal(size=(11, 2)) @ np.random.default_rng(65).normal(size=(2, 4)) + 1.5'
+      X_repeated: 'np.vstack([np.eye(5)[:2], -np.eye(5)[:2], 0.25 * np.eye(5)[3:], -0.25 * np.eye(5)[3:]]) * 6.5 - 3.0'
+      n_invalid: 'None'
+      X_invalid: 'np.ones((3, 0))'
+      X_more_invalid: 'np.array([[1.0j, 0.0, 0.0, 0.0, 0.0, 0.0]])'
+      X_before: 'np.random.default_rng(75).normal(size=(5, 7)) * 4 - 1'
+      X_fails: 'np.full((3, 6), np.nan)'
+    unreachable:
+    - {at: '1:16', reason: 'Rows of unequal length are not among the cases; they raise inside NumPy as well.'}
+    - {at: '1:44', reason: 'Finite input of these sizes gives finite centered columns; the non-finite covariance has its own line.'}
+    - {at: '1:61', reason: 'Only rows that are all equal reach it, and every matrix of the cases has others.'}
+    - {at: '1:73', reason: 'The checks above it leave only finite values.'}
+    - {at: '1:107', reason: 'The checks above it leave only finite values.'}
+    - {at: '3:29', reason: 'It runs only when the class imports something.'}
+    - {at: '3:33', reason: 'It runs only when the class calls a helper function outside it.'}
+    - {at: '3:49', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:60', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:275', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:304-305', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:313', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:327', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '3:336', reason: 'It runs only when the given contract check finds a fault.'}
