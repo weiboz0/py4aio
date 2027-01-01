@@ -497,7 +497,7 @@ try-its:
       survives: {sine_bad.shifted: Another right answer. Many triples refute the claim.}
     - what: sine_quiet has two inputs from 0 to 7 at least 1 apart, and no input between them refutes the claim
       place: part
-      observe: 'len(sine_quiet) == 2 and 0 <= sine_quiet[0] and sine_quiet[1] <= 7 and sine_quiet[1] - sine_quiet[0] >= 1 - 1e-9 and (lambda left, right, turn: all(np.sin(t) <= 1e-12 + np.interp(t, [left, right], np.sin([left, right])) for t in (turn, 2 * np.pi - turn, 2 * np.pi + turn) if left < t < right))(*sine_quiet, np.arccos(np.diff(np.sin(sine_quiet))[0] / np.diff(sine_quiet)[0]))'
+      observe: 'len(sine_quiet) == 2 and 0 <= sine_quiet[0] and sine_quiet[1] <= 7 and sine_quiet[1] - sine_quiet[0] >= 1 - 1e-12 and (lambda left, right, turn: all(np.sin(t) <= 1e-12 + np.interp(t, [left, right], np.sin([left, right])) for t in (turn, 2 * np.pi - turn, 2 * np.pi + turn) if left < t < right))(*sine_quiet, np.arccos(np.diff(np.sin(sine_quiet))[0] / np.diff(sine_quiet)[0]))'
       under: printed
       predicate: true
     discloses:
