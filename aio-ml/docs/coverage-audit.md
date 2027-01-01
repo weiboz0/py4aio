@@ -13,10 +13,10 @@ Assessment ids are reported separately and never satisfy the unit-practice rule.
 
 | Measure | Count |
 |---|---:|
-| Unit notebooks | 1344 |
+| Unit notebooks | 1351 |
 | Mock notebooks | 20 |
 | Unit practices | 585 |
-| Total inventoried notebooks | 1364 |
+| Total inventoried notebooks | 1371 |
 | Requirement: bridge | 12 |
 | Requirement: optional | 0 |
 | Requirement: required | 80 |

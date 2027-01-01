@@ -78,6 +78,8 @@ STATEMENTS = [f"practice/p{number:02}.ipynb" for number in range(1, 25)]
 SOLUTIONS = [f"practice/p{number:02}_solution.ipynb" for number in range(1, 25)]
 NOTEBOOKS = ["lesson.ipynb", "review.ipynb", *LESSONS, *STATEMENTS, *SOLUTIONS]
 EXPECTED_FILES = {
+    "cases.yaml",  # plan aio-015
+    "lesson-solutions.ipynb",
     "manifest.yaml",
     "data/generative_data.py",
     "data/generative_datasets.json",
@@ -163,14 +165,14 @@ def _source(relative: str, *, kind: str | None = None) -> str:
     )
 
 
-def test_exact_60_file_inventory_is_regular_nonsymlink_and_cache_free() -> None:
+def test_exact_62_file_inventory_is_regular_nonsymlink_and_cache_free() -> None:
     actual = {
         path.relative_to(UNIT).as_posix()
         for path in UNIT.rglob("*")
         if path.is_file() or path.is_symlink()
     }
     assert actual == EXPECTED_FILES
-    assert len(actual) == 60
+    assert len(actual) == 62
     assert not any(
         "__pycache__" in path.parts or path.suffix == ".pyc" for path in UNIT.rglob("*")
     )

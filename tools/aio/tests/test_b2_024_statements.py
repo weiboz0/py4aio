@@ -80,6 +80,8 @@ STATEMENTS = [f"practice/p{number:02}.ipynb" for number in range(1, 29)]
 SOLUTIONS = [f"practice/p{number:02}_solution.ipynb" for number in range(1, 29)]
 NOTEBOOKS = ["lesson.ipynb", "review.ipynb", *LESSONS, *STATEMENTS, *SOLUTIONS]
 EXPECTED_FILES = {
+    "cases.yaml",  # plan aio-015
+    "lesson-solutions.ipynb",
     "manifest.yaml",
     "data/capstone_data.py",
     "data/capstone_datasets.json",
@@ -188,14 +190,14 @@ def _policy(relative: str) -> str:
     return LEDGER[int(match.group(1)) - 1][6] if match else "cpu"
 
 
-def test_exact_69_file_inventory_is_regular_nonsymlink_and_cache_free() -> None:
+def test_exact_71_file_inventory_is_regular_nonsymlink_and_cache_free() -> None:
     actual = {
         path.relative_to(UNIT).as_posix()
         for path in UNIT.rglob("*")
         if path.is_file() or path.is_symlink()
     }
     assert actual == EXPECTED_FILES
-    assert len(actual) == 69
+    assert len(actual) == 71
     assert not any(
         "__pycache__" in path.parts or path.suffix == ".pyc" for path in UNIT.rglob("*")
     )

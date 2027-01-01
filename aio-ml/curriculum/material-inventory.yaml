@@ -4,8 +4,8 @@ counts:
   concepts: 149
   unit_practices: 437
   lesson_sessions: 69
-  unit_nonpractice_notebooks: 124
-  unit_notebooks: 998
+  unit_nonpractice_notebooks: 126
+  unit_notebooks: 1000
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 18635
@@ -917,6 +917,7 @@ input_paths:
 - units/17-C10-cnn-transfer/practice/p27.ipynb
 - units/17-C10-cnn-transfer/practice/p27_solution.ipynb
 - units/17-C10-cnn-transfer/review.ipynb
+- units/18-C11-competition-craft/lesson-solutions.ipynb
 - units/18-C11-competition-craft/lesson.ipynb
 - units/18-C11-competition-craft/lessons/01-the-contract.ipynb
 - units/18-C11-competition-craft/lessons/02-metric-driven-iteration.ipynb
@@ -972,6 +973,7 @@ input_paths:
 - units/18-C11-competition-craft/practice/p24.ipynb
 - units/18-C11-competition-craft/practice/p24_solution.ipynb
 - units/18-C11-competition-craft/review.ipynb
+- units/19-C12-classical-models/lesson-solutions.ipynb
 - units/19-C12-classical-models/lesson.ipynb
 - units/19-C12-classical-models/lessons/01-logistic-regression.ipynb
 - units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb
@@ -1044,7 +1046,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 9d987d27fb1ccc2adbf164fd7b103551511e886542f01146869230c19ef5306a
+  semantic_sha256: c1e9e42beabd2a1a5e1338a155be93c292725bd6a2427523905ae144e1960021
 manifests:
 - path: mocktests/r1-001/manifest.yaml
   kind: yaml
@@ -54577,6 +54579,238 @@ notebooks:
   - transfer-learning
   declared_problem_ids: []
   api_tokens: []
+- path: units/18-C11-competition-craft/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 6ff81b476598861c5630df9f1eb330db4b551cc32995b937d37d99c0946d8e9b
+  anchors:
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: A root in the result :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: A root in the result'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: A root in the result :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: A root in the result'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: The first alarm, without a loop :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: The first alarm, without a loop'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: The first alarm, without a loop :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: The first alarm, without a loop'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Which changes did the loop keep? :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Which changes did the loop keep?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Which changes did the loop keep? :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Which changes did the loop keep?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Two runs, side by side :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Two runs, side by side'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Two runs, side by side :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Two runs, side by side'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Grade a stranger''s writeup :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Grade a stranger''s writeup'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Grade a stranger''s writeup :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Grade a stranger''s writeup'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: What is left after Run All? :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: What is left after Run All?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: What is left after Run All? :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: What is left after Run All?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: One fence too many :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: One fence too many'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: One fence too many :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: One fence too many'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: What will the reader see? :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: What will the reader see?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: What will the reader see? :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: What will the reader see?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Ready to hand in? :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Ready to hand in?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Ready to hand in? :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Ready to hand in?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Five teams and their runtimes :: cell 1'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Five teams and their runtimes'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lesson-solutions.ipynb :: C11-competition-craft — Lesson solutions > Try it: Two
+      rules, one function > Try it: What can your report know? > Try it: Five teams and their runtimes :: cell 2'
+    heading_path:
+    - C11-competition-craft — Lesson solutions
+    - 'Try it: Two rules, one function'
+    - 'Try it: What can your report know?'
+    - 'Try it: Five teams and their runtimes'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C11-competition-craft
+  declared_concept_ids:
+  - api-constraint-compliance
+  - colab-coding-submission
+  - colab-markdown-solution-authoring
+  - cpu-and-gpu-round-boundary
+  - hidden-test-protocol
+  - markdown-code-snippets
+  - markdown-math-formulae
+  - metric-driven-iteration
+  - normal-form-answers
+  - notebook-discipline
+  - prediction-function-contract
+  - writeup-quality
+  declared_problem_ids: []
+  api_tokens:
+  - above.any
+  - above.argmax
+  - answers.index.equals
+  - demand.split
+  - line.startswith
+  - made_from.get
+  - math.gcd
+  - math.isclose
+  - math.isqrt
+  - math.sqrt
+  - names.append
+  - np.array
+  - np.array_equal
+  - np.where
+  - pd.DataFrame
+  - pd.Series
+  - prose.count
+  - shown.append
+  - source.split
+  - table.items
+  - writeup.values
 - path: units/18-C11-competition-craft/lesson.ipynb
   kind: notebook
   semantic_sha256: 345097adb93114abd4f79f0c404218a4e93c9f85f02a1b41f28deae61e7ca084
@@ -54621,7 +54855,7 @@ notebooks:
   - train_path.exists
 - path: units/18-C11-competition-craft/lessons/01-the-contract.ipynb
   kind: notebook
-  semantic_sha256: c11927667c269a4d757f52ae213f904cf26fcf06803994a7eef006abdc2af21e
+  semantic_sha256: 15eb7447b2a3fda00cc19a207e0c26ef77173698ce0b67496fd5f840991d0588
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: C11-competition-craft — Session 1: The Contract
       :: cell 1'
@@ -54690,12 +54924,42 @@ notebooks:
     - 3. The Prediction-Function Contract
     - Checkpoint 3
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: C11-competition-craft — Session 1: The Contract
+      > 3. The Prediction-Function Contract > Checkpoint 3 > Try it: Two rules, one function :: cell 1'
+    heading_path:
+    - 'C11-competition-craft — Session 1: The Contract'
+    - 3. The Prediction-Function Contract
+    - Checkpoint 3
+    - 'Try it: Two rules, one function'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: C11-competition-craft — Session 1: The Contract
+      > 3. The Prediction-Function Contract > Checkpoint 3 > Try it: Two rules, one function :: cell 2'
+    heading_path:
+    - 'C11-competition-craft — Session 1: The Contract'
+    - 3. The Prediction-Function Contract
+    - Checkpoint 3
+    - 'Try it: Two rules, one function'
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
       features / labels> > Checkpoint 4 :: cell 1'
     heading_path:
     - X_hidden, y_hidden = <the regenerated held-back features / labels>
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
+      features / labels> > Checkpoint 4 > Try it: What can your report know? :: cell 1'
+    heading_path:
+    - X_hidden, y_hidden = <the regenerated held-back features / labels>
+    - Checkpoint 4
+    - 'Try it: What can your report know?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
+      features / labels> > Checkpoint 4 > Try it: What can your report know? :: cell 2'
+    heading_path:
+    - X_hidden, y_hidden = <the regenerated held-back features / labels>
+    - Checkpoint 4
+    - 'Try it: What can your report know?'
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
       features / labels> > 5. Violations Are Zeros: Three Postmortems :: cell 1'
     heading_path:
@@ -54822,12 +55086,48 @@ notebooks:
     - Checkpoint 9
     cell_ordinal: 1
   - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
+      features / labels> > 9. Normal-Form Answers: Canonicalize, Then Decode > Checkpoint 9 > Try it: A root in the result
+      :: cell 1'
+    heading_path:
+    - X_hidden, y_hidden = <the regenerated held-back features / labels>
+    - '9. Normal-Form Answers: Canonicalize, Then Decode'
+    - Checkpoint 9
+    - 'Try it: A root in the result'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
+      features / labels> > 9. Normal-Form Answers: Canonicalize, Then Decode > Checkpoint 9 > Try it: A root in the result
+      :: cell 2'
+    heading_path:
+    - X_hidden, y_hidden = <the regenerated held-back features / labels>
+    - '9. Normal-Form Answers: Canonicalize, Then Decode'
+    - Checkpoint 9
+    - 'Try it: A root in the result'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
       features / labels> > 10. API Constraint Compliance: Read, Price, Close > Checkpoint 10 :: cell 1'
     heading_path:
     - X_hidden, y_hidden = <the regenerated held-back features / labels>
     - '10. API Constraint Compliance: Read, Price, Close'
     - Checkpoint 10
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
+      features / labels> > 10. API Constraint Compliance: Read, Price, Close > Checkpoint 10 > Try it: The first alarm, without
+      a loop :: cell 1'
+    heading_path:
+    - X_hidden, y_hidden = <the regenerated held-back features / labels>
+    - '10. API Constraint Compliance: Read, Price, Close'
+    - Checkpoint 10
+    - 'Try it: The first alarm, without a loop'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
+      features / labels> > 10. API Constraint Compliance: Read, Price, Close > Checkpoint 10 > Try it: The first alarm, without
+      a loop :: cell 2'
+    heading_path:
+    - X_hidden, y_hidden = <the regenerated held-back features / labels>
+    - '10. API Constraint Compliance: Read, Price, Close'
+    - Checkpoint 10
+    - 'Try it: The first alarm, without a loop'
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/01-the-contract.ipynb :: X_hidden, y_hidden = <the regenerated held-back
       features / labels> > Checkpoint Answers :: cell 1'
     heading_path:
@@ -54859,6 +55159,7 @@ notebooks:
   api_tokens:
   - X.std
   - checks.items
+  - np.array
   - np.unique
   - out.head
   - out.index.equals
@@ -54880,7 +55181,7 @@ notebooks:
   - sub.score
 - path: units/18-C11-competition-craft/lessons/02-metric-driven-iteration.ipynb
   kind: notebook
-  semantic_sha256: 78131b83ad4043c79772271b2762385f03cfc2d5ef1248ce1744ddf9af77d7e1
+  semantic_sha256: 69d886903679c5278edcac9c725f377cf98af0f7e8bcdc054ad5035948d96994
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/02-metric-driven-iteration.ipynb :: C11-competition-craft — Session 2:
       Metric-Driven Iteration :: cell 1'
@@ -55013,6 +55314,24 @@ notebooks:
     - Checkpoint 6
     cell_ordinal: 1
   - anchor: 'units/18-C11-competition-craft/lessons/02-metric-driven-iteration.ipynb :: C11-competition-craft — Session 2:
+      Metric-Driven Iteration > 6. Wearing Out the Validation Split > Checkpoint 6 > Try it: Which changes did the loop keep?
+      :: cell 1'
+    heading_path:
+    - 'C11-competition-craft — Session 2: Metric-Driven Iteration'
+    - 6. Wearing Out the Validation Split
+    - Checkpoint 6
+    - 'Try it: Which changes did the loop keep?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/02-metric-driven-iteration.ipynb :: C11-competition-craft — Session 2:
+      Metric-Driven Iteration > 6. Wearing Out the Validation Split > Checkpoint 6 > Try it: Which changes did the loop keep?
+      :: cell 2'
+    heading_path:
+    - 'C11-competition-craft — Session 2: Metric-Driven Iteration'
+    - 6. Wearing Out the Validation Split
+    - Checkpoint 6
+    - 'Try it: Which changes did the loop keep?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lessons/02-metric-driven-iteration.ipynb :: C11-competition-craft — Session 2:
       Metric-Driven Iteration > 7. Worked Exam-Style Example: Choosing k by the Right Metric :: cell 1'
     heading_path:
     - 'C11-competition-craft — Session 2: Metric-Driven Iteration'
@@ -55093,7 +55412,7 @@ notebooks:
   - val_f1s.round
 - path: units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb
   kind: notebook
-  semantic_sha256: c42fe497ea25fcc42fa092562b9a2b597ab08797fc23635e7298313ec356c49d
+  semantic_sha256: dfdfd306b5a65aa7215dfcb8a64dcbb5c0304c8edd510206ea2856ecc0623df2
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
       Notebook and the Writeup :: cell 1'
@@ -55144,6 +55463,24 @@ notebooks:
     - Checkpoint 2
     cell_ordinal: 1
   - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
+      Notebook and the Writeup > 2. Seeds and the Determinism Audit > Checkpoint 2 > Try it: Two runs, side by side :: cell
+      1'
+    heading_path:
+    - 'C11-competition-craft — Session 3: The Notebook and the Writeup'
+    - 2. Seeds and the Determinism Audit
+    - Checkpoint 2
+    - 'Try it: Two runs, side by side'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
+      Notebook and the Writeup > 2. Seeds and the Determinism Audit > Checkpoint 2 > Try it: Two runs, side by side :: cell
+      2'
+    heading_path:
+    - 'C11-competition-craft — Session 3: The Notebook and the Writeup'
+    - 2. Seeds and the Determinism Audit
+    - Checkpoint 2
+    - 'Try it: Two runs, side by side'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
       Notebook and the Writeup > 3. The Writeup: Approach, Intuition, Alternatives > Checkpoint 3 :: cell 1'
     heading_path:
     - 'C11-competition-craft — Session 3: The Notebook and the Writeup'
@@ -55169,6 +55506,22 @@ notebooks:
     - 4. The Rubric, Applied
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
+      Notebook and the Writeup > 4. The Rubric, Applied > Checkpoint 4 > Try it: Grade a stranger''s writeup :: cell 1'
+    heading_path:
+    - 'C11-competition-craft — Session 3: The Notebook and the Writeup'
+    - 4. The Rubric, Applied
+    - Checkpoint 4
+    - 'Try it: Grade a stranger''s writeup'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
+      Notebook and the Writeup > 4. The Rubric, Applied > Checkpoint 4 > Try it: Grade a stranger''s writeup :: cell 2'
+    heading_path:
+    - 'C11-competition-craft — Session 3: The Notebook and the Writeup'
+    - 4. The Rubric, Applied
+    - Checkpoint 4
+    - 'Try it: Grade a stranger''s writeup'
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/03-notebook-and-writeup.ipynb :: C11-competition-craft — Session 3: The
       Notebook and the Writeup > 5. The Full Worked Mini-Competition :: cell 1'
     heading_path:
@@ -55265,7 +55618,7 @@ notebooks:
   - sweep.max
 - path: units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb
   kind: notebook
-  semantic_sha256: 8a2d872fdc3c0444f97bd445c11e93d42fa320815c9dd8a070e2c5929dbf3771
+  semantic_sha256: aabeef8d3b650fc81750cad7973b03cf78a45e9c1cbd5381b61fddc07f994282
   anchors:
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy :: cell 1'
@@ -55286,6 +55639,16 @@ notebooks:
     - 2. A repeatable Colab authoring workflow
     - Checkpoint 2
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: spread = largest - 2.0 :: cell
+      1'
+    heading_path:
+    - spread = largest - 2.0
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: spread = largest - 2.0 :: cell
+      2'
+    heading_path:
+    - spread = largest - 2.0
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy > 3. Fenced code snippets > Checkpoint 3 :: cell 1'
     heading_path:
@@ -55294,12 +55657,40 @@ notebooks:
     - Checkpoint 3
     cell_ordinal: 1
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
+      04: Colab, Markdown, and Round Policy > 3. Fenced code snippets > Checkpoint 3 > Try it: One fence too many :: cell
+      1'
+    heading_path:
+    - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
+    - 3. Fenced code snippets
+    - Checkpoint 3
+    - 'Try it: One fence too many'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
+      04: Colab, Markdown, and Round Policy > 3. Fenced code snippets > Checkpoint 3 > Try it: One fence too many :: cell
+      2'
+    heading_path:
+    - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
+    - 3. Fenced code snippets
+    - Checkpoint 3
+    - 'Try it: One fence too many'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy > 4. Inline and display mathematics > Checkpoint 4 :: cell 1'
     heading_path:
     - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
     - 4. Inline and display mathematics
     - Checkpoint 4
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: $$ v = \frac{a}{b} $$ :: cell
+      1'
+    heading_path:
+    - $$ v = \frac{a}{b} $$
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: $$ v = \frac{a}{b} $$ :: cell
+      2'
+    heading_path:
+    - $$ v = \frac{a}{b} $$
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy > 5. The mixed-cell submission contract > Checkpoint 5 :: cell 1'
     heading_path:
@@ -55308,12 +55699,48 @@ notebooks:
     - Checkpoint 5
     cell_ordinal: 1
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
+      04: Colab, Markdown, and Round Policy > 5. The mixed-cell submission contract > Checkpoint 5 > Try it: Ready to hand
+      in? :: cell 1'
+    heading_path:
+    - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
+    - 5. The mixed-cell submission contract
+    - Checkpoint 5
+    - 'Try it: Ready to hand in?'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
+      04: Colab, Markdown, and Round Policy > 5. The mixed-cell submission contract > Checkpoint 5 > Try it: Ready to hand
+      in? :: cell 2'
+    heading_path:
+    - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
+    - 5. The mixed-cell submission contract
+    - Checkpoint 5
+    - 'Try it: Ready to hand in?'
+    cell_ordinal: 2
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy > 6. The exact round boundary > Checkpoint 6 :: cell 1'
     heading_path:
     - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
     - 6. The exact round boundary
     - Checkpoint 6
     cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
+      04: Colab, Markdown, and Round Policy > 6. The exact round boundary > Checkpoint 6 > Try it: Five teams and their runtimes
+      :: cell 1'
+    heading_path:
+    - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
+    - 6. The exact round boundary
+    - Checkpoint 6
+    - 'Try it: Five teams and their runtimes'
+    cell_ordinal: 1
+  - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
+      04: Colab, Markdown, and Round Policy > 6. The exact round boundary > Checkpoint 6 > Try it: Five teams and their runtimes
+      :: cell 2'
+    heading_path:
+    - 'C11-competition-craft — Session 04: Colab, Markdown, and Round Policy'
+    - 6. The exact round boundary
+    - Checkpoint 6
+    - 'Try it: Five teams and their runtimes'
+    cell_ordinal: 2
   - anchor: 'units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session
       04: Colab, Markdown, and Round Policy > 7. Full worked audit > Checkpoint 7 :: cell 1'
     heading_path:
@@ -55601,7 +56028,7 @@ notebooks:
   - np.trace
 - path: units/18-C11-competition-craft/practice/p05.ipynb
   kind: notebook
-  semantic_sha256: c6d445b8cec1381789d4ba44ac5a9c738e85b2c3dae0d5f9beadcb981c762c1a
+  semantic_sha256: a8c16b4b5fd26f873651a69199171d759793f81039ae1f6cdf79878efe779c30
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p05.ipynb :: C11-competition-craft — Practice p05 :: cell 1'
     heading_path:
@@ -55751,7 +56178,7 @@ notebooks:
   - val_counts.values
 - path: units/18-C11-competition-craft/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 6eeccc2dfe42ec6100f97168a79820ef537d0df48891ad56f68f0c3c0d94f170
+  semantic_sha256: c6e8f16c0e9ae4c6ded0a6c115c00e95424df7e8ac4fc37b520a060cf06ebed0
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p07.ipynb :: C11-competition-craft — Practice p07 :: cell 1'
     heading_path:
@@ -55825,7 +56252,7 @@ notebooks:
   - np.unique
 - path: units/18-C11-competition-craft/practice/p08.ipynb
   kind: notebook
-  semantic_sha256: 46587476194963be9989bf53f53c55508407ec31a46048610e29ea516f253da4
+  semantic_sha256: 6e33ae4bdceb800faba8d777d88f11b3d8aff44c8b6d7aff206bb3c91532c11b
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p08.ipynb :: C11-competition-craft — Practice p08 :: cell 1'
     heading_path:
@@ -55910,7 +56337,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p09.ipynb
   kind: notebook
-  semantic_sha256: 8ea1701beff94e2529f23b4d5297615451070146ce5198b2881587810718c8f6
+  semantic_sha256: da3939567aa48da0b1cbf78cc4f7a6a0c39f8f6d560b3882909440d2c5e2e442
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p09.ipynb :: C11-competition-craft — Practice p09 :: cell 1'
     heading_path:
@@ -55999,7 +56426,7 @@ notebooks:
   - val_f1s.max
 - path: units/18-C11-competition-craft/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 6ad418260f830c528621b18d12599a919bddcb8ad58eff43a300286227b4804d
+  semantic_sha256: 6b767b4a03b4409dc7d092e87992277154ebc3e41619c84ee8d823b4750a3141
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p10.ipynb :: C11-competition-craft — Practice p10 :: cell 1'
     heading_path:
@@ -56247,7 +56674,7 @@ notebooks:
   - val_accs.max
 - path: units/18-C11-competition-craft/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: bdf15082afe875bce65b480fd28ccb03b153f2d334156e4982ac2ad944f5e820
+  semantic_sha256: 27e2f43484579c800dc3fc012ddb4ef48b2c421e68a7cad700edcdb0d456f562
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p13.ipynb :: C11-competition-craft — Practice p13 :: cell 1'
     heading_path:
@@ -56345,7 +56772,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p14.ipynb
   kind: notebook
-  semantic_sha256: a24e7801f8b367dd93a567738a294a85e48a07f32bc4b07c806a790bdff93292
+  semantic_sha256: d6f67c8530b53c39eb608d97df89c42eb2ad86c8d498fc38c400fe2b07e568da
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p14.ipynb :: C11-competition-craft — Practice p14 :: cell 1'
     heading_path:
@@ -56438,7 +56865,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: 9a14ffadf9871380672586a8fa2cd86d7f36e516799ccf45bc9335acb6abdf37
+  semantic_sha256: e526c07f4ea0dc2369e4cef7c2b53b0e9de414b0a444f150e6f2532033e3f879
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p15.ipynb :: C11-competition-craft — Practice p15 :: cell 1'
     heading_path:
@@ -56492,7 +56919,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p15_solution.ipynb
   kind: notebook
-  semantic_sha256: 9da895054e7cec55bb881a8b8784676b0d5987a19bb62930092755c96952071a
+  semantic_sha256: c064fd3d119a485c1d69974b414e7340df775c53256d89b0ad46c5502c5ecdf6
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p15_solution.ipynb :: C11-competition-craft — Practice p15 — Solution
       :: cell 1'
@@ -56645,7 +57072,7 @@ notebooks:
   - sklearn.preprocessing.StandardScaler
 - path: units/18-C11-competition-craft/practice/p17.ipynb
   kind: notebook
-  semantic_sha256: c6c3addd5ffff38969fb110e0a00130b5ff25b31e58cd11d76e5bbd7a6160cea
+  semantic_sha256: 609bfb9b945a5b55883bee4aae8f407017c98d0167d5bc8af7bfb3160a4423dd
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p17.ipynb :: C11-competition-craft — Practice p17 :: cell 1'
     heading_path:
@@ -56720,6 +57147,7 @@ notebooks:
   - direct_probe_input.to_numpy
   - direct_probe_predictions.tolist
   - final_model.predict
+  - index.equals
   - log_df.index.tolist
   - np.allclose
   - np.array
@@ -56732,11 +57160,12 @@ notebooks:
   - probe.index.tolist
   - probe_predictions.index.equals
   - probe_predictions.to_numpy
+  - probe_predictions.tolist
   - probe_predictions.unique
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p17_solution.ipynb
   kind: notebook
-  semantic_sha256: 2b3c16f59d3e8af9fcef00a907dace18b7df805e543772949309fd2edd0a5603
+  semantic_sha256: f324cc62595d813a904b02fe7dd99bb604499516ec1ea3e416be556d503ccac8
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p17_solution.ipynb :: C11-competition-craft — Practice p17 — Solution
       :: cell 1'
@@ -56835,6 +57264,7 @@ notebooks:
   - direct_probe_predictions.tolist
   - final_model.fit
   - final_model.predict
+  - index.equals
   - log_df.index.tolist
   - log_df.to_csv
   - log_rows.append
@@ -56853,6 +57283,7 @@ notebooks:
   - probe.index.tolist
   - probe_predictions.index.equals
   - probe_predictions.to_numpy
+  - probe_predictions.tolist
   - probe_predictions.unique
   - rebuilt_model.fit
   - rebuilt_model.predict
@@ -56860,7 +57291,7 @@ notebooks:
   - stage_trace.append
 - path: units/18-C11-competition-craft/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: 97687253d7c72ec8842fb2e08de0ee3ccd6a628e05a6d71d0be5ad9d56efaed6
+  semantic_sha256: aed7bac26e5d1940bb17f8614615beb2a0b2063b83b4c6c06066980ae04b376e
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p18.ipynb :: Macro F1 = sum F1_k / K > Cell 2 — text > Cell 6 — text
       :: cell 1'
@@ -56958,7 +57389,7 @@ notebooks:
   - str.strip
 - path: units/18-C11-competition-craft/practice/p18_solution.ipynb
   kind: notebook
-  semantic_sha256: e4b19fd411f9dd58b2e5a55f802d25bfb37c9323f054b8bc07651bc9ce3dc841
+  semantic_sha256: 401ad089779431f26bcc6b58c69e8d9b6ad816ea8b4849dbab182025c7376e4f
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p18_solution.ipynb :: Macro F1 = sum F1_k / K > Cell 2 — text > Cell
       6 — text :: cell 1'
@@ -57388,7 +57819,7 @@ notebooks:
   api_tokens: []
 - path: units/18-C11-competition-craft/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: b7ad02f2d44edd4833b9b63aeffb58bb7c00365af24e6d54e8ba7c979be68609
+  semantic_sha256: 9c779c49e26f00efdad6731a04bf44ccbb97515c003f2ba91312dac84657a05e
   anchors:
   - anchor: 'units/18-C11-competition-craft/practice/p24.ipynb :: C11-competition-craft — Practice p24 :: cell 1'
     heading_path:
@@ -57491,6 +57922,207 @@ notebooks:
   - writeup-quality
   declared_problem_ids: []
   api_tokens: []
+- path: units/19-C12-classical-models/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: c3a4e7477151e6f0cbf6a601421c9a68b4fd43658587bf72aef107e2eaa968c9
+  anchors:
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: At which price does the choice change? ::
+      cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: At which price does the choice change?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: At which price does the choice change? ::
+      cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: At which price does the choice change?'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Five lists between 0 and 1 :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Five lists between 0 and 1'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Five lists between 0 and 1 :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Five lists between 0 and 1'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: How mixed is each node? :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: How mixed is each node?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: How mixed is each node? :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: How mixed is each node?'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: A rule becomes a tree :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: A rule becomes a tree'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: A rule becomes a tree :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: A rule becomes a tree'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: One member has not answered yet :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: One member has not answered yet'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: One member has not answered yet :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: One member has not answered yet'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Whose mistakes were these? :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Whose mistakes were these?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Whose mistakes were these? :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Whose mistakes were these?'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Which groupings win? :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Which groupings win?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Which groupings win? :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Which groupings win?'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Would the centroids stay? :: cell 1'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Would the centroids stay?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lesson-solutions.ipynb :: C12-classical-models — Lesson solutions > Try it: One
+      weight is all you have > Try it: The same line in standard form > Try it: Would the centroids stay? :: cell 2'
+    heading_path:
+    - C12-classical-models — Lesson solutions
+    - 'Try it: One weight is all you have'
+    - 'Try it: The same line in standard form'
+    - 'Try it: Would the centroids stay?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - C12-classical-models
+  declared_concept_ids:
+  - bagging-and-boosting
+  - classical-model-comparison
+  - decision-trees
+  - ensemble-learning
+  - k-means
+  - lloyd-algorithm
+  - logistic-regression
+  - margin-and-hinge-loss
+  - svm
+  - tree-split-criteria
+  declared_problem_ids: []
+  api_tokens:
+  - counts.sum
+  - known.sum
+  - labelings.max
+  - margins.min
+  - members.mean
+  - moves.max
+  - np.allclose
+  - np.argmin
+  - np.array
+  - np.array_equal
+  - np.exp
+  - np.isclose
+  - np.log
+  - np.maximum
+  - np.ptp
+  - np.sqrt
+  - np.where
+  - np.zeros
+  - objectives.append
+  - open_vote.tolist
+  - parts.append
+  - result.append
 - path: units/19-C12-classical-models/lesson.ipynb
   kind: notebook
   semantic_sha256: 2e47805bf369c2b7dc07c18a2ce523dc955fa607f53b492bd6883de2553ca19b
@@ -57531,7 +58163,7 @@ notebooks:
   - np.random.default_rng
 - path: units/19-C12-classical-models/lessons/01-logistic-regression.ipynb
   kind: notebook
-  semantic_sha256: 0d15c20a1c66bb1a7015b58a6753b377f520f75dbfb8c3e0430aca9c4e34174c
+  semantic_sha256: 4ce0b8e9c1984ce57825ec5c5e3409a773434b663c3f2ce9e28940ef9dd4d7ca
   anchors:
   - anchor: 'units/19-C12-classical-models/lessons/01-logistic-regression.ipynb :: C12-classical-models — Session 1: Logistic
       Regression as a Trained Linear Classifier :: cell 1'
@@ -57560,6 +58192,22 @@ notebooks:
     heading_path:
     - 'C12-classical-models — Session 1: Logistic Regression as a Trained Linear Classifier'
     - 2. Sigmoid and stable evaluation
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lessons/01-logistic-regression.ipynb :: C12-classical-models — Session 1: Logistic
+      Regression as a Trained Linear Classifier > 2. Sigmoid and stable evaluation > Try it: One weight is all you have ::
+      cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 1: Logistic Regression as a Trained Linear Classifier'
+    - 2. Sigmoid and stable evaluation
+    - 'Try it: One weight is all you have'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/01-logistic-regression.ipynb :: C12-classical-models — Session 1: Logistic
+      Regression as a Trained Linear Classifier > 2. Sigmoid and stable evaluation > Try it: One weight is all you have ::
+      cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 1: Logistic Regression as a Trained Linear Classifier'
+    - 2. Sigmoid and stable evaluation
+    - 'Try it: One weight is all you have'
     cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/01-logistic-regression.ipynb :: C12-classical-models — Session 1: Logistic
       Regression as a Trained Linear Classifier > 3. Deriving binary cross-entropy from an observed event :: cell 1'
@@ -57660,7 +58308,7 @@ notebooks:
   - y_train.astype
 - path: units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb
   kind: notebook
-  semantic_sha256: 80ac30511c6b7a63ce20a129f35900fd26835e3d9354273cc55d091fa3f9254b
+  semantic_sha256: eae0db20568903aa19a8cac6065456d9267d4bfbff9f167fe998e18209b106b8
   anchors:
   - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
       2: Linear SVM, Margins, and Hinge Loss :: cell 1'
@@ -57685,11 +58333,43 @@ notebooks:
     - 2. Geometric margin, hard constraints, and support vectors
     cell_ordinal: 1
   - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
+      2: Linear SVM, Margins, and Hinge Loss > 2. Geometric margin, hard constraints, and support vectors > Try it: The same
+      line in standard form :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
+    - 2. Geometric margin, hard constraints, and support vectors
+    - 'Try it: The same line in standard form'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
+      2: Linear SVM, Margins, and Hinge Loss > 2. Geometric margin, hard constraints, and support vectors > Try it: The same
+      line in standard form :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
+    - 2. Geometric margin, hard constraints, and support vectors
+    - 'Try it: The same line in standard form'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
       2: Linear SVM, Margins, and Hinge Loss > 3. Soft margin, slack, hinge loss, and `C` :: cell 1'
     heading_path:
     - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
     - 3. Soft margin, slack, hinge loss, and `C`
     cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
+      2: Linear SVM, Margins, and Hinge Loss > 3. Soft margin, slack, hinge loss, and `C` > Try it: At which price does the
+      choice change? :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
+    - 3. Soft margin, slack, hinge loss, and `C`
+    - 'Try it: At which price does the choice change?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
+      2: Linear SVM, Margins, and Hinge Loss > 3. Soft margin, slack, hinge loss, and `C` > Try it: At which price does the
+      choice change? :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
+    - 3. Soft margin, slack, hinge loss, and `C`
+    - 'Try it: At which price does the choice change?'
+    cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
       2: Linear SVM, Margins, and Hinge Loss > 4. Vectorized objective and one valid subgradient step :: cell 1'
     heading_path:
@@ -57720,6 +58400,22 @@ notebooks:
     - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
     - 6. First explicit model-comparison axes
     cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
+      2: Linear SVM, Margins, and Hinge Loss > 6. First explicit model-comparison axes > Try it: Five lists between 0 and
+      1 :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
+    - 6. First explicit model-comparison axes
+    - 'Try it: Five lists between 0 and 1'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
+      2: Linear SVM, Margins, and Hinge Loss > 6. First explicit model-comparison axes > Try it: Five lists between 0 and
+      1 :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 2: Linear SVM, Margins, and Hinge Loss'
+    - 6. First explicit model-comparison axes
+    - 'Try it: Five lists between 0 and 1'
+    cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/02-linear-svm-margin-and-hinge.ipynb :: C12-classical-models — Session
       2: Linear SVM, Margins, and Hinge Loss > 7. Pitfalls, exam connections, and forward link :: cell 1'
     heading_path:
@@ -57853,7 +58549,7 @@ notebooks:
   - np.random.default_rng
 - path: units/19-C12-classical-models/lessons/04-decision-trees.ipynb
   kind: notebook
-  semantic_sha256: cd72eb654070b297f2e3b431beed222ebb1d9d6f0827dc36f8290cf1c63db6b7
+  semantic_sha256: da43472b8b1380ddb3babcfcec63bbd256aed5ee2c14b98bc570a39e42200f1a
   anchors:
   - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
       from Impurity to Prediction :: cell 1'
@@ -57876,6 +58572,22 @@ notebooks:
     heading_path:
     - 'C12-classical-models — Session 4: Decision Trees from Impurity to Prediction'
     - 1. Node distributions, Gini impurity, and entropy
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
+      from Impurity to Prediction > 1. Node distributions, Gini impurity, and entropy > Try it: How mixed is each node? ::
+      cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 4: Decision Trees from Impurity to Prediction'
+    - 1. Node distributions, Gini impurity, and entropy
+    - 'Try it: How mixed is each node?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
+      from Impurity to Prediction > 1. Node distributions, Gini impurity, and entropy > Try it: How mixed is each node? ::
+      cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 4: Decision Trees from Impurity to Prediction'
+    - 1. Node distributions, Gini impurity, and entropy
+    - 'Try it: How mixed is each node?'
     cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
       from Impurity to Prediction > 2. Candidate thresholds and weighted child impurity :: cell 1'
@@ -57912,6 +58624,20 @@ notebooks:
     heading_path:
     - 'C12-classical-models — Session 4: Decision Trees from Impurity to Prediction'
     - 5. Worked tree construction
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
+      from Impurity to Prediction > 5. Worked tree construction > Try it: A rule becomes a tree :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 4: Decision Trees from Impurity to Prediction'
+    - 5. Worked tree construction
+    - 'Try it: A rule becomes a tree'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
+      from Impurity to Prediction > 5. Worked tree construction > Try it: A rule becomes a tree :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 4: Decision Trees from Impurity to Prediction'
+    - 5. Worked tree construction
+    - 'Try it: A rule becomes a tree'
     cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/04-decision-trees.ipynb :: C12-classical-models — Session 4: Decision Trees
       from Impurity to Prediction > 6. Stopping, regularization, and pruning :: cell 1'
@@ -57960,7 +58686,7 @@ notebooks:
   - tree.predict
 - path: units/19-C12-classical-models/lessons/05-ensembles.ipynb
   kind: notebook
-  semantic_sha256: eeafb20375a47f7fa0359a085e2037401dbb4a775767401af10c05a0a0979fd3
+  semantic_sha256: e09500ea3c7f4c7a8f06c782dd484e67751980f38dddd6744756a824c4d172c8
   anchors:
   - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
       Random Forests, and Boosting :: cell 1'
@@ -57978,6 +58704,22 @@ notebooks:
     - 'C12-classical-models — Session 5: Voting, Bagging, Random Forests, and Boosting'
     - 1. Hard voting, soft voting, and additive scores
     cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
+      Random Forests, and Boosting > 1. Hard voting, soft voting, and additive scores > Try it: One member has not answered
+      yet :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 5: Voting, Bagging, Random Forests, and Boosting'
+    - 1. Hard voting, soft voting, and additive scores
+    - 'Try it: One member has not answered yet'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
+      Random Forests, and Boosting > 1. Hard voting, soft voting, and additive scores > Try it: One member has not answered
+      yet :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 5: Voting, Bagging, Random Forests, and Boosting'
+    - 1. Hard voting, soft voting, and additive scores
+    - 'Try it: One member has not answered yet'
+    cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
       Random Forests, and Boosting > 2. Bootstrap aggregation and variance reduction :: cell 1'
     heading_path:
@@ -58027,6 +58769,22 @@ notebooks:
     - 6. Bagging versus boosting through bias and variance
     cell_ordinal: 1
   - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
+      Random Forests, and Boosting > 6. Bagging versus boosting through bias and variance > Try it: Whose mistakes were these?
+      :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 5: Voting, Bagging, Random Forests, and Boosting'
+    - 6. Bagging versus boosting through bias and variance
+    - 'Try it: Whose mistakes were these?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
+      Random Forests, and Boosting > 6. Bagging versus boosting through bias and variance > Try it: Whose mistakes were these?
+      :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 5: Voting, Bagging, Random Forests, and Boosting'
+    - 6. Bagging versus boosting through bias and variance
+    - 'Try it: Whose mistakes were these?'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lessons/05-ensembles.ipynb :: C12-classical-models — Session 5: Voting, Bagging,
       Random Forests, and Boosting > 7. Comparison axes, pitfalls, and exam connections :: cell 1'
     heading_path:
     - 'C12-classical-models — Session 5: Voting, Bagging, Random Forests, and Boosting'
@@ -58072,7 +58830,7 @@ notebooks:
   - rng.integers
 - path: units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb
   kind: notebook
-  semantic_sha256: 1d4090b9f754d3421086d3330a5a1239db26bbf050181fe0df580ccc3e11e975
+  semantic_sha256: becaeace867f1a71322939ec34a2325f828a4c8047fafabb459d1a4636383596
   anchors:
   - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
       6: Lloyd''s k-means and Classical-Model Comparison :: cell 1'
@@ -58091,6 +58849,22 @@ notebooks:
     - 1. Unsupervised objective and geometry
     cell_ordinal: 1
   - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
+      6: Lloyd''s k-means and Classical-Model Comparison > 1. Unsupervised objective and geometry > Try it: Which groupings
+      win? :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 6: Lloyd''s k-means and Classical-Model Comparison'
+    - 1. Unsupervised objective and geometry
+    - 'Try it: Which groupings win?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
+      6: Lloyd''s k-means and Classical-Model Comparison > 1. Unsupervised objective and geometry > Try it: Which groupings
+      win? :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 6: Lloyd''s k-means and Classical-Model Comparison'
+    - 1. Unsupervised objective and geometry
+    - 'Try it: Which groupings win?'
+    cell_ordinal: 2
+  - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
       6: Lloyd''s k-means and Classical-Model Comparison > 2. Lloyd assignment and centroid update :: cell 1'
     heading_path:
     - 'C12-classical-models — Session 6: Lloyd''s k-means and Classical-Model Comparison'
@@ -58108,6 +58882,22 @@ notebooks:
     - 'C12-classical-models — Session 6: Lloyd''s k-means and Classical-Model Comparison'
     - 3. Why each step cannot increase WCSS
     cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
+      6: Lloyd''s k-means and Classical-Model Comparison > 3. Why each step cannot increase WCSS > Try it: Would the centroids
+      stay? :: cell 1'
+    heading_path:
+    - 'C12-classical-models — Session 6: Lloyd''s k-means and Classical-Model Comparison'
+    - 3. Why each step cannot increase WCSS
+    - 'Try it: Would the centroids stay?'
+    cell_ordinal: 1
+  - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
+      6: Lloyd''s k-means and Classical-Model Comparison > 3. Why each step cannot increase WCSS > Try it: Would the centroids
+      stay? :: cell 2'
+    heading_path:
+    - 'C12-classical-models — Session 6: Lloyd''s k-means and Classical-Model Comparison'
+    - 3. Why each step cannot increase WCSS
+    - 'Try it: Would the centroids stay?'
+    cell_ordinal: 2
   - anchor: 'units/19-C12-classical-models/lessons/06-kmeans-and-model-comparison.ipynb :: C12-classical-models — Session
       6: Lloyd''s k-means and Classical-Model Comparison > 4. Initialization, `k-means++`, and empty clusters :: cell 1'
     heading_path:
@@ -58593,7 +59383,7 @@ notebooks:
   - np.maximum
 - path: units/19-C12-classical-models/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 9229bffe713152b858cbb83fbbaffc3fc8f056669e0f41712fd96565955fd106
+  semantic_sha256: 98f75b576dac085b3fcdbf9fac4dcad1d216dc4294087b8f1855d6e7d5010a97
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p07.ipynb :: C12-classical-models — Practice p07 :: cell 1'
     heading_path:
@@ -58815,7 +59605,7 @@ notebooks:
   - y_train_p09.astype
 - path: units/19-C12-classical-models/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: 1300e1c21e4e54a6b98c37165bfa4767098b6ddb625484d3a7fe5f2879e9fc8f
+  semantic_sha256: 38d2f78b8d142761d09e63c404c4f527d0dc368ecf39b6383237437f2daedec8
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p10.ipynb :: C12-classical-models — Practice p10 :: cell 1'
     heading_path:
@@ -58882,7 +59672,7 @@ notebooks:
   - np.unique
 - path: units/19-C12-classical-models/practice/p11.ipynb
   kind: notebook
-  semantic_sha256: 3a4761fcbeb23ce91820bb7500d3fc9beadf4b948f6afb2c6eafd84b5951e276
+  semantic_sha256: 6952e68edc69c7c0da1b552dfcc4a55e9ba457bacfaee8c152bdae439d922653
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p11.ipynb :: C12-classical-models — Practice p11 :: cell 1'
     heading_path:
@@ -59039,7 +59829,7 @@ notebooks:
   - y_train_p12.astype
 - path: units/19-C12-classical-models/practice/p13.ipynb
   kind: notebook
-  semantic_sha256: 3c7f1be392ec3e4d7399ff510b3cbb1f0ce224bcc36e754b3fa489ce334a6ba3
+  semantic_sha256: 45cec6425978d6894a68f11a1cc20d410e6d2b888daffc22d0cc6dd35408c204
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p13.ipynb :: C12-classical-models — Practice p13 :: cell 1'
     heading_path:
@@ -59380,7 +60170,7 @@ notebooks:
   - np.sum
 - path: units/19-C12-classical-models/practice/p18.ipynb
   kind: notebook
-  semantic_sha256: e706d7222ffef4c838b1725c29841c0207047c28fd0058480d1ff681c2fbe7b8
+  semantic_sha256: 1be8736443a645e7b0bbb42a9773905e053f1577c6f623b30022ef1cd909b07b
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p18.ipynb :: C12-classical-models — Practice p18 :: cell 1'
     heading_path:
@@ -59460,7 +60250,7 @@ notebooks:
   - svm.fit
 - path: units/19-C12-classical-models/practice/p19.ipynb
   kind: notebook
-  semantic_sha256: e927691ee20e455bb86a6e180ffe2bf409ecdaea84a1d7377613f08ed368f7a7
+  semantic_sha256: 91196dd9a667ae8fd0a23b3fbfefc0eae66c3b0a5c134f79b30ecd96d4c6500a
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p19.ipynb :: C12-classical-models — Practice p19 :: cell 1'
     heading_path:
@@ -59543,7 +60333,7 @@ notebooks:
   - tree_variance.mean
 - path: units/19-C12-classical-models/practice/p20.ipynb
   kind: notebook
-  semantic_sha256: 0eb14b49e924ae96f952789baf7ebf1b85d9cd80ccac1b7b6ec6131c48842c6b
+  semantic_sha256: 72d96a3be10ba1d188adc1085e12c00847bf2b1972bac32de0aaedda20a95abe
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p20.ipynb :: C12-classical-models — Practice p20 :: cell 1'
     heading_path:
@@ -59625,7 +60415,7 @@ notebooks:
   - sklearn.cluster.KMeans
 - path: units/19-C12-classical-models/practice/p21.ipynb
   kind: notebook
-  semantic_sha256: bea7840fc51cef8e0df315b4126081dbcdd22605a436142e0e50b898f5575549
+  semantic_sha256: da6e62e6bb2020e7feeeed42f39ecc4f63d7cab960c63399a6bc7ad4b78ad1ac
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p21.ipynb :: C12-classical-models — Practice p21 :: cell 1'
     heading_path:
@@ -60001,7 +60791,7 @@ notebooks:
   api_tokens: []
 - path: units/19-C12-classical-models/practice/p26.ipynb
   kind: notebook
-  semantic_sha256: e1f172925658d24a0cecd36c7566b80eb7c2f4a530c05e9939ab821ae0ccf12b
+  semantic_sha256: 2e1f72368acbf05a38a35e92903592dca6152e052889bad8f296857362570a6e
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p26.ipynb :: C12-classical-models — Practice p26 :: cell 1'
     heading_path:
@@ -60074,7 +60864,7 @@ notebooks:
   - y_p26.astype
 - path: units/19-C12-classical-models/practice/p27.ipynb
   kind: notebook
-  semantic_sha256: 3466589cfbf02f08b7bce46568d74d8e0e408a036fad2343c11e6de806e34a0a
+  semantic_sha256: 3f295d9661cff14c381e72ea425b0ebc877a2d1eb97ad85b2501bb7366a15b0f
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p27.ipynb :: C12-classical-models — Practice p27 :: cell 1'
     heading_path:
@@ -60143,7 +60933,7 @@ notebooks:
   - np.where
 - path: units/19-C12-classical-models/practice/p28.ipynb
   kind: notebook
-  semantic_sha256: 31c182c68ba7ccb7bcaa8da8289dbb1e5957d76e0c107c1c478dfc5b9e8ebbbb
+  semantic_sha256: ef0d607e6fe6d8e0150864c2eeb7fb13f501dfd6a16389c9fb7c8b2d4ffbe661
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p28.ipynb :: C12-classical-models — Practice p28 :: cell 1'
     heading_path:
@@ -60212,7 +61002,7 @@ notebooks:
   - traces.append
 - path: units/19-C12-classical-models/practice/p29.ipynb
   kind: notebook
-  semantic_sha256: 173287a0e60f2e953b85ea99facb962d1f2193ff21f07fa89e02bd87fa6b7e89
+  semantic_sha256: 1413a469deb2ade277cc520e93d19d8dde02ff14300e84911125872013bbc0c6
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p29.ipynb :: C12-classical-models — Practice p29 :: cell 1'
     heading_path:
@@ -60289,7 +61079,7 @@ notebooks:
   - value.astype
 - path: units/19-C12-classical-models/practice/p30.ipynb
   kind: notebook
-  semantic_sha256: a551f69ce04cc55266c58f508efc65472384150b97772cdcfa28844e61a64764
+  semantic_sha256: bc1b57f3f14423805015760f6084f162451ab8a8e387703f5a70696445067868
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p30.ipynb :: C12-classical-models — Practice p30 :: cell 1'
     heading_path:

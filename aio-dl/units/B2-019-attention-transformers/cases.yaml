@@ -1,6 +1,172 @@
 cases_version: 1
 unit: B2-019-attention-transformers
-items: {}
+complete: true
+items:
+  B2-019-p06:
+    sets:
+    - q_new: 'np.random.default_rng(3).normal(size=(2, 3))'
+      k_new: 'np.random.default_rng(4).normal(size=(4, 3))'
+      v_new: 'np.random.default_rng(5).normal(size=(4, 5))'
+      qkv_one_not_numeric: '(np.array([["1.5"] * 3] * 2), np.random.default_rng(4).normal(size=(4, 3)), np.random.default_rng(5).normal(size=(4, 5)))'
+      qkv_one_complex: '(np.random.default_rng(3).normal(size=(2, 3)), (np.random.default_rng(4).normal(size=(4, 3))).astype(complex), np.random.default_rng(5).normal(size=(4, 5)))'
+      qkv_one_nonfinite: '(np.abs(np.random.default_rng(3).normal(size=(2, 3))), np.where(np.arange(12).reshape(4, 3) == 1, -np.inf, 0.5), np.random.default_rng(5).normal(size=(4, 5)))'
+      qkv_one_wrong_rank: '(np.random.default_rng(4).normal(size=(3)), np.random.default_rng(5).normal(size=(4, 3)), np.random.default_rng(6).normal(size=(4, 2)))'
+      qkv_one_empty: '(np.empty((0, 3)), np.random.default_rng(5).normal(size=(4, 3)), np.random.default_rng(6).normal(size=(4, 2)))'
+    # whole numbers
+    - q_new: 'np.array([[2, -1], [0, 3], [1, 1], [-2, 2], [3, 0]])'
+      k_new: 'np.array([[1, 2], [3, -1], [0, 1]])'
+      v_new: 'np.array([[4, 0, -3, 7], [1, 5, 2, -6], [-2, 3, 8, 1]])'
+      qkv_one_not_numeric: '(np.random.default_rng(7).normal(size=(5, 2)), np.full((3, 2), 0.5).astype(object), np.random.default_rng(9).normal(size=(3, 4)))'
+      qkv_one_complex: '(np.random.default_rng(7).normal(size=(5, 2)), np.random.default_rng(8).normal(size=(3, 2)), (np.random.default_rng(9).normal(size=(3, 4))).astype(complex))'
+      qkv_one_nonfinite: '(np.abs(np.random.default_rng(7).normal(size=(5, 2))), np.random.default_rng(8).normal(size=(3, 2)), np.where(np.arange(12).reshape(3, 4) == 7, np.nan, 0.5))'
+      qkv_one_wrong_rank: '(np.random.default_rng(8).normal(size=(3, 2)), np.random.default_rng(9).normal(size=(4, 2, 1)), np.random.default_rng(10).normal(size=(4, 3)))'
+      qkv_one_empty: '(np.empty((3, 0)), np.empty((4, 0)), np.random.default_rng(8).normal(size=(4, 2)))'
+    # 32-bit numbers
+    - q_new: '(np.random.default_rng(11).normal(size=(3, 6))).astype(np.float32)'
+      k_new: '(np.random.default_rng(12).normal(size=(4, 6))).astype(np.float32)'
+      v_new: '(np.random.default_rng(13).normal(size=(4, 3))).astype(np.float32)'
+      qkv_one_not_numeric: '(np.random.default_rng(11).normal(size=(3, 6)), np.random.default_rng(12).normal(size=(4, 6)), np.array([["1.5"] * 3] * 4))'
+      qkv_one_complex: '((np.random.default_rng(11).normal(size=(3, 6))).astype(complex), np.random.default_rng(12).normal(size=(4, 6)), np.random.default_rng(13).normal(size=(4, 3)))'
+      qkv_one_nonfinite: '(np.where(np.arange(18).reshape(3, 6) == 10, np.inf, 0.5), np.random.default_rng(12).normal(size=(4, 6)), np.random.default_rng(13).normal(size=(4, 3)))'
+      qkv_one_wrong_rank: '(np.random.default_rng(12).normal(size=(3, 2)), np.random.default_rng(13).normal(size=(4, 2)), np.random.default_rng(14).normal(size=(4)))'
+      qkv_one_empty: '(np.random.default_rng(12).normal(size=(2, 3)), np.empty((0, 3)), np.empty((0, 5)))'
+    # scores far from zero
+    - q_new: 'np.array([[40.0], [-40.0]]) + np.random.default_rng(15).normal(size=(2, 4))'
+      k_new: 'np.random.default_rng(16).normal(size=(5, 4)) + 30'
+      v_new: 'np.random.default_rng(17).normal(size=(5, 2))'
+      qkv_one_not_numeric: '(np.random.default_rng(15).normal(size=(2, 4)), np.array([["a"] * 4] * 5), np.random.default_rng(17).normal(size=(5, 2)))'
+      qkv_one_complex: '(np.random.default_rng(15).normal(size=(2, 4)), (np.random.default_rng(16).normal(size=(5, 4))).astype(complex), np.random.default_rng(17).normal(size=(5, 2)))'
+      qkv_one_nonfinite: '(np.abs(np.random.default_rng(15).normal(size=(2, 4))), np.where(np.arange(20).reshape(5, 4) == 13, np.nan, 0.5), np.random.default_rng(17).normal(size=(5, 2)))'
+      qkv_one_wrong_rank: '(np.random.default_rng(16).normal(size=(2, 3, 3)), np.random.default_rng(17).normal(size=(5, 3)), np.random.default_rng(18).normal(size=(5, 2)))'
+      qkv_one_empty: '(np.random.default_rng(16).normal(size=(2, 4)), np.random.default_rng(17).normal(size=(5, 4)), np.empty((5, 0)))'
+    # scores far from zero
+    - q_new: 'np.random.default_rng(19).normal(size=(4, 5)) * 9'
+      k_new: 'np.random.default_rng(20).normal(size=(3, 5)) * 9'
+      v_new: 'np.random.default_rng(21).normal(size=(3, 2))'
+      qkv_one_not_numeric: '(np.array([["a"] * 5] * 4), np.random.default_rng(20).normal(size=(3, 5)), np.random.default_rng(21).normal(size=(3, 2)))'
+      qkv_one_complex: '(np.random.default_rng(19).normal(size=(4, 5)), np.random.default_rng(20).normal(size=(3, 5)), (np.random.default_rng(21).normal(size=(3, 2))).astype(complex))'
+      qkv_one_nonfinite: '(np.abs(np.random.default_rng(19).normal(size=(4, 5))), np.random.default_rng(20).normal(size=(3, 5)), np.where(np.arange(6).reshape(3, 2) == 0, np.inf, 0.5))'
+      qkv_one_wrong_rank: '(np.random.default_rng(20).normal(size=(2, 4)), np.random.default_rng(21).normal(size=(3, 4)), np.random.default_rng(22).normal(size=(3, 3, 2)))'
+      qkv_one_empty: '(np.empty((0, 2)), np.random.default_rng(21).normal(size=(3, 2)), np.random.default_rng(22).normal(size=(3, 4)))'
+    # the invalid rank is one key without its row axis
+    - q_new: 'np.random.default_rng(23).normal(size=(6, 2))'
+      k_new: 'np.random.default_rng(24).normal(size=(4, 2))'
+      v_new: 'np.random.default_rng(25).normal(size=(4, 3))'
+      qkv_one_not_numeric: '(np.random.default_rng(23).normal(size=(6, 2)), np.array([["0.5"] * 2] * 4), np.random.default_rng(25).normal(size=(4, 3)))'
+      qkv_one_complex: '((np.random.default_rng(23).normal(size=(6, 2))).astype(complex), np.random.default_rng(24).normal(size=(4, 2)), np.random.default_rng(25).normal(size=(4, 3)))'
+      qkv_one_nonfinite: '(np.where(np.arange(12).reshape(6, 2) == 11, np.nan, 0.5), np.random.default_rng(24).normal(size=(4, 2)), np.random.default_rng(25).normal(size=(4, 3)))'
+      qkv_one_wrong_rank: '(np.random.default_rng(23).normal(size=(3, 3)), np.random.default_rng(24).normal(size=(3)), np.random.default_rng(25).normal(size=(1, 5)))'
+      qkv_one_empty: '(np.random.default_rng(23).normal(size=(6, 2)), np.empty((0, 2)), np.empty((0, 3)))'
+    unreachable:
+    - {at: '4:25', reason: 'The line stands in the check of the solution and runs only when a wrong input is accepted.'}
+  B2-019-p07:
+    rounding: {digits: 9}
+    sets:
+    - {x_new: 'np.random.default_rng(1).normal(size=(2, 4, 3))'}
+    - {x_new: 'np.random.default_rng(2).normal(size=(4, 2, 5))'}
+    # very large scores
+    - {x_new: 'np.random.default_rng(3).normal(size=(1, 5, 2)) * 80'}
+    - {x_new: 'np.random.default_rng(4).normal(size=(3, 2, 4))'}
+    unreachable:
+    - {at: '2:8', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+    - {at: '2:10', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+    - {at: '2:12', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+  B2-019-p08:
+    sets:
+    - q_new: 'np.random.default_rng(1).normal(size=(4, 3))'
+      k_new: 'np.random.default_rng(2).normal(size=(4, 3))'
+      v_new: 'np.random.default_rng(3).normal(size=(4, 2))'
+    - q_new: 'np.random.default_rng(5).normal(size=(2, 5))'
+      k_new: 'np.random.default_rng(6).normal(size=(2, 5))'
+      v_new: 'np.random.default_rng(7).normal(size=(2, 3))'
+    - q_new: 'np.random.default_rng(9).normal(size=(6, 2))'
+      k_new: 'np.random.default_rng(10).normal(size=(6, 2))'
+      v_new: 'np.random.default_rng(11).normal(size=(6, 4))'
+    # very large scores
+    - q_new: 'np.random.default_rng(13).normal(size=(5, 4)) * 60'
+      k_new: 'np.random.default_rng(14).normal(size=(5, 4)) * 60'
+      v_new: 'np.random.default_rng(15).normal(size=(5, 3))'
+    unreachable:
+    - {at: '2:11', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+    - {at: '2:14', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+    - {at: '2:16', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+  B2-019-p09:
+    rounding: {decimals: 8}
+    sets:
+    # zero sizes
+    - length_new: '6'
+      width_new: '4'
+      row_weights: 'np.random.default_rng(56).normal(size=(2, 6))'
+      length_too_small: '0'
+      width_too_small: '0'
+    # negative sizes
+    - length_new: '9'
+      width_new: '8'
+      row_weights: 'np.random.default_rng(59).normal(size=(2, 9))'
+      length_too_small: '-3'
+      width_too_small: '-8'
+    - length_new: '8'
+      width_new: '10'
+      row_weights: 'np.random.default_rng(58).normal(size=(2, 8))'
+      length_too_small: '0'
+      width_too_small: '0'
+    - length_new: '7'
+      width_new: '14'
+      row_weights: 'np.random.default_rng(57).normal(size=(2, 7))'
+      length_too_small: '-1'
+      width_too_small: '-2'
+    - length_new: '5'
+      width_new: '16'
+      row_weights: 'np.random.default_rng(55).normal(size=(2, 5))'
+      length_too_small: '0'
+      width_too_small: '0'
+    unreachable:
+    - {at: '4:22', reason: 'The line stands in the check of the solution and runs only when a wrong input is accepted.'}
+  B2-019-p10:
+    sets:
+    # heads of width one
+    - x_new: 'np.random.default_rng(1).integers(-90, 90, (2, 4, 3)) / 8'
+      head_count: '3'
+      heads_new: 'np.random.default_rng(2).integers(-90, 90, (1, 2, 3, 4)) / 8'
+    - x_new: 'np.random.default_rng(3).integers(-90, 90, (1, 3, 10)) / 8'
+      head_count: '2'
+      heads_new: 'np.random.default_rng(4).integers(-90, 90, (2, 4, 1, 3)) / 8'
+    - x_new: 'np.random.default_rng(5).integers(-90, 90, (1, 3, 8)) / 8'
+      head_count: '4'
+      heads_new: 'np.random.default_rng(6).integers(-90, 90, (3, 2, 1, 5)) / 8'
+    # one head
+    - x_new: 'np.random.default_rng(7).integers(-90, 90, (2, 5, 4)) / 8'
+      head_count: '1'
+      heads_new: 'np.random.default_rng(8).integers(-90, 90, (1, 5, 2, 3)) / 8'
+    - x_new: 'np.random.default_rng(9).integers(-90, 90, (2, 1, 20)) / 8'
+      head_count: '5'
+      heads_new: 'np.random.default_rng(10).integers(-90, 90, (2, 3, 4, 1)) / 8'
+    unreachable:
+    - {at: '2:8', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+    - {at: '2:11', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+    - {at: '2:16', reason: 'The branch guards against an input that the statement does not ask the function to refuse.'}
+  B2-019-p23:
+    sets:
+    - H0: 'np.random.default_rng(1).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(41).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(2).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(42).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(3).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(43).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(4).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(44).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(5).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(45).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(6).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(46).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(7).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(47).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(8).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(48).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(9).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(49).integers(-60, 60, (3, 2)) / 4'
+    - H0: 'np.random.default_rng(10).integers(-60, 60, (3, 2)) / 4'
+      H1: 'np.random.default_rng(50).integers(-60, 60, (3, 2)) / 4'
 try-its-complete: true
 try-its:
   b2019-try-matrix-transpose:

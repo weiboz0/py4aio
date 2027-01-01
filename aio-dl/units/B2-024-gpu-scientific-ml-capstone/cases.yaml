@@ -1,0 +1,35 @@
+cases_version: 1
+unit: B2-024-gpu-scientific-ml-capstone
+items: {}
+try-its-complete: true
+try-its:
+  b2024-try-gpu-workflow:
+    concept: gpu-colab-l4-workflow
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Six truth values, written (a, b, c, d, e, f)'}
+  b2024-try-experiment-design:
+    concept: open-ended-experiment-design
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five truth values, written (a, b, c, d, e)'}
+  b2024-try-model-evaluation:
+    concept: open-ended-model-evaluation
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two numbers, rounded to two decimals, written (a, b)'}
+  b2024-try-pseudo-labeling:
+    concept: semi-supervised-pseudo-labeling
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'The threshold with two decimals, then four whole numbers, written (a, b, c, d, e)'}
+  b2024-try-inverse-problem:
+    concept: scientific-ml-inverse-problems
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two numbers with one decimal each, written (a, b)'}
+  b2024-try-mixture-regression:
+    concept: mixture-parameter-regression
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four truth values, then a whole number, written (a, b, c, d, e)'}

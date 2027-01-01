@@ -4,8 +4,8 @@ counts:
   concepts: 37
   unit_practices: 148
   lesson_sessions: 37
-  unit_nonpractice_notebooks: 50
-  unit_notebooks: 346
+  unit_nonpractice_notebooks: 55
+  unit_notebooks: 351
   mocktests: 1
   mock_notebooks: 10
   manifested_minutes: 10090
@@ -82,6 +82,7 @@ input_paths:
 - units/B2-019-attention-transformers/practice/p24.ipynb
 - units/B2-019-attention-transformers/practice/p24_solution.ipynb
 - units/B2-019-attention-transformers/review.ipynb
+- units/B2-020-language-transformers/lesson-solutions.ipynb
 - units/B2-020-language-transformers/lesson.ipynb
 - units/B2-020-language-transformers/lessons/00-aio-ml-bridge.ipynb
 - units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb
@@ -139,6 +140,7 @@ input_paths:
 - units/B2-020-language-transformers/practice/p24.ipynb
 - units/B2-020-language-transformers/practice/p24_solution.ipynb
 - units/B2-020-language-transformers/review.ipynb
+- units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb
 - units/B2-021-cross-modal-transformers-vision/lesson.ipynb
 - units/B2-021-cross-modal-transformers-vision/lessons/00-aio-ml-bridge.ipynb
 - units/B2-021-cross-modal-transformers-vision/lessons/01-image-patches-and-vision-transformers.ipynb
@@ -196,6 +198,7 @@ input_paths:
 - units/B2-021-cross-modal-transformers-vision/practice/p24.ipynb
 - units/B2-021-cross-modal-transformers-vision/practice/p24_solution.ipynb
 - units/B2-021-cross-modal-transformers-vision/review.ipynb
+- units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb
 - units/B2-022-probabilistic-latent-models/lesson.ipynb
 - units/B2-022-probabilistic-latent-models/lessons/00-aio-ml-bridge.ipynb
 - units/B2-022-probabilistic-latent-models/lessons/01-multivariate-gaussians.ipynb
@@ -253,6 +256,7 @@ input_paths:
 - units/B2-022-probabilistic-latent-models/practice/p24.ipynb
 - units/B2-022-probabilistic-latent-models/practice/p24_solution.ipynb
 - units/B2-022-probabilistic-latent-models/review.ipynb
+- units/B2-023-generative-models-diffusion/lesson-solutions.ipynb
 - units/B2-023-generative-models-diffusion/lesson.ipynb
 - units/B2-023-generative-models-diffusion/lessons/00-aio-ml-bridge.ipynb
 - units/B2-023-generative-models-diffusion/lessons/01-adversarial-games.ipynb
@@ -310,6 +314,7 @@ input_paths:
 - units/B2-023-generative-models-diffusion/practice/p24.ipynb
 - units/B2-023-generative-models-diffusion/practice/p24_solution.ipynb
 - units/B2-023-generative-models-diffusion/review.ipynb
+- units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb
 - units/B2-024-gpu-scientific-ml-capstone/lesson.ipynb
 - units/B2-024-gpu-scientific-ml-capstone/lessons/00-aio-ml-bridge.ipynb
 - units/B2-024-gpu-scientific-ml-capstone/lessons/01-gpu-workflow-on-colab-l4.ipynb
@@ -379,7 +384,7 @@ input_paths:
 documents:
 - path: docs/course-structure.md
   kind: document
-  semantic_sha256: 8ae5903a8e399f5b1618154d945769c50b1000c3542491e8232d8139f6431ef2
+  semantic_sha256: 663261426585a7cd5bbfe7c1d520ebbe214d7fb0a50807d76793dcdf949c38d6
 manifests:
 - path: mocktests/r2-001/manifest.yaml
   kind: yaml
@@ -2938,7 +2943,7 @@ notebooks:
   - weights.sum
 - path: units/B2-019-attention-transformers/practice/p07.ipynb
   kind: notebook
-  semantic_sha256: 70d7e9ef9029217628fefbe94f38506cf7d33921a85320ae532639890fb57554
+  semantic_sha256: 2ed0907e54e85af80ab96215c738e836b5c477273389ef7490d7536cbb2c3109
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p07.ipynb :: B2-019 — Practice p07 > Task :: cell 1'
     heading_path:
@@ -3187,7 +3192,7 @@ notebooks:
   - np.testing.assert_allclose
 - path: units/B2-019-attention-transformers/practice/p10.ipynb
   kind: notebook
-  semantic_sha256: d70b1295f3dde618b74d25a32ac407c02c2ba3de66fa8237fce28d3facba6ac6
+  semantic_sha256: 0d87695150c94fb3d123ab4c6ae1d837855aea531c960867ef52ea60333b6ed2
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p10.ipynb :: B2-019 — Practice p10 > Task :: cell 1'
     heading_path:
@@ -4237,7 +4242,7 @@ notebooks:
   - np.tril
 - path: units/B2-019-attention-transformers/practice/p23.ipynb
   kind: notebook
-  semantic_sha256: f34c4789ec40d675e8d5b5399708ce1a3655b723b4b6b9e4a366d60765b312bc
+  semantic_sha256: aa78fcfdf5c259d63350ba79ab2a016a2e3e965e51aa4d227dbbc7a11f18d04a
   anchors:
   - anchor: 'units/B2-019-attention-transformers/practice/p23.ipynb :: B2-019 — Practice p23 > Task :: cell 1'
     heading_path:
@@ -4425,6 +4430,158 @@ notebooks:
   - transformer-residual-layernorm
   declared_problem_ids: []
   api_tokens: []
+- path: units/B2-020-language-transformers/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: a0ab0eb437dfd7de60f43a94ad48ab9bc985517d56c4de1fc89bbba2cba499eb
+  anchors:
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: All sizes from two facts :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: All sizes from two facts'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: All sizes from two facts :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: All sizes from two facts'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: Tokens that nobody predicts :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: Tokens that nobody predicts'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: Tokens that nobody predicts :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: Tokens that nobody predicts'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: What can each model read? :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: What can each model read?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: What can each model read? :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: What can each model read?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: Smudged rows :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: Smudged rows'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: Smudged rows :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: Smudged rows'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: Trained, frozen, unfrozen :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: Trained, frozen, unfrozen'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: Trained, frozen, unfrozen :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: Trained, frozen, unfrozen'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: One batch, three tasks :: cell 1'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: One batch, three tasks'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lesson-solutions.ipynb :: B2-020 — Lesson solutions > Try it: Which input
+      was it? > Try it: The table after one step > Try it: One batch, three tasks :: cell 2'
+    heading_path:
+    - B2-020 — Lesson solutions
+    - 'Try it: Which input was it?'
+    - 'Try it: The table after one step'
+    - 'Try it: One batch, three tasks'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - B2-020-language-transformers
+  declared_concept_ids:
+  - causal-language-modeling
+  - embedding-model-training
+  - language-transformer
+  - learned-token-embedding
+  - masked-language-modeling
+  - nlp-fine-tuning-protocol
+  - nlp-pretraining-objectives
+  - transformer-nlp-task-design
+  declared_problem_ids: []
+  api_tokens:
+  - lengths.max
+  - np.arange
+  - np.array
+  - np.array_equal
+  - np.zeros
+  - possible.append
+  - real.sum
+  - rows.append
+  - words.index
 - path: units/B2-020-language-transformers/lesson.ipynb
   kind: notebook
   semantic_sha256: f7c734732766013816a29a5523b516037d238d509033032a4216a97498b906cc
@@ -4532,7 +4689,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb
   kind: notebook
-  semantic_sha256: 442d1ac7614eb7016037f38c103b02dc907537ffc6e8b9d3cc31e40c46b49260
+  semantic_sha256: 293fb4e30012778a28f5c6a590610406361a2dd3f6fe6f5e49c3a3354486a5e2
   anchors:
   - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
       Embeddings :: cell 1'
@@ -4552,6 +4709,20 @@ notebooks:
     - 1. One-hot lookup and shapes
     cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
+      Embeddings > 1. One-hot lookup and shapes > Try it: Which input was it? :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 1: Train Token Embeddings'
+    - 1. One-hot lookup and shapes
+    - 'Try it: Which input was it?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
+      Embeddings > 1. One-hot lookup and shapes > Try it: Which input was it? :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 1: Train Token Embeddings'
+    - 1. One-hot lookup and shapes
+    - 'Try it: Which input was it?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
       Embeddings > 2. A learned table is a model parameter :: cell 1'
     heading_path:
     - 'B2-020 — Session 1: Train Token Embeddings'
@@ -4569,6 +4740,20 @@ notebooks:
     - 'B2-020 — Session 1: Train Token Embeddings'
     - '4. Worked example: one gradient update'
     cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
+      Embeddings > 4. Worked example: one gradient update > Try it: The table after one step :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 1: Train Token Embeddings'
+    - '4. Worked example: one gradient update'
+    - 'Try it: The table after one step'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
+      Embeddings > 4. Worked example: one gradient update > Try it: The table after one step :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 1: Train Token Embeddings'
+    - '4. Worked example: one gradient update'
+    - 'Try it: The table after one step'
+    cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/01-train-token-embeddings.ipynb :: B2-020 — Session 1: Train Token
       Embeddings > 5. Seeded embedding training :: cell 1'
     heading_path:
@@ -4616,7 +4801,7 @@ notebooks:
   - torch.manual_seed
 - path: units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb
   kind: notebook
-  semantic_sha256: f8587bd60dd1302617ad4e5a282834e96c625f8eb0b71bc88cedc3ac781cecb4
+  semantic_sha256: 607080ffeda74e43ce0ad624623da7011bdedfaecd244d20063c67c501d761f5
   anchors:
   - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
       Causal Transformer Language Model :: cell 1'
@@ -4636,6 +4821,22 @@ notebooks:
     - 1. Language Transformer input contract
     cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
+      Causal Transformer Language Model > 1. Language Transformer input contract > Try it: All sizes from two facts :: cell
+      1'
+    heading_path:
+    - 'B2-020 — Session 2: Causal Transformer Language Model'
+    - 1. Language Transformer input contract
+    - 'Try it: All sizes from two facts'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
+      Causal Transformer Language Model > 1. Language Transformer input contract > Try it: All sizes from two facts :: cell
+      2'
+    heading_path:
+    - 'B2-020 — Session 2: Causal Transformer Language Model'
+    - 1. Language Transformer input contract
+    - 'Try it: All sizes from two facts'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
       Causal Transformer Language Model > 2. Reuse the causal and padding masks :: cell 1'
     heading_path:
     - 'B2-020 — Session 2: Causal Transformer Language Model'
@@ -4647,6 +4848,20 @@ notebooks:
     - 'B2-020 — Session 2: Causal Transformer Language Model'
     - 3. Shift-right labels
     cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
+      Causal Transformer Language Model > 3. Shift-right labels > Try it: Tokens that nobody predicts :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 2: Causal Transformer Language Model'
+    - 3. Shift-right labels
+    - 'Try it: Tokens that nobody predicts'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
+      Causal Transformer Language Model > 3. Shift-right labels > Try it: Tokens that nobody predicts :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 2: Causal Transformer Language Model'
+    - 3. Shift-right labels
+    - 'Try it: Tokens that nobody predicts'
+    cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/02-causal-transformer-language-model.ipynb :: B2-020 — Session 2:
       Causal Transformer Language Model > 4. Token loss and padding :: cell 1'
     heading_path:
@@ -4700,7 +4915,7 @@ notebooks:
   - torch.manual_seed
 - path: units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb
   kind: notebook
-  semantic_sha256: 70c1489b44afaadf1d4cfb79fa740726556274e2f9e3d58c211688edc99c6c69
+  semantic_sha256: 9209cc55d5e92cac70e2fc9617dd0374dc8434b61aba690b9f70228cd28a1bc9
   anchors:
   - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
       Objectives :: cell 1'
@@ -4720,11 +4935,39 @@ notebooks:
     - 1. Two pretraining objectives
     cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
+      Objectives > 1. Two pretraining objectives > Try it: What can each model read? :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 3: Pretraining Objectives'
+    - 1. Two pretraining objectives
+    - 'Try it: What can each model read?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
+      Objectives > 1. Two pretraining objectives > Try it: What can each model read? :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 3: Pretraining Objectives'
+    - 1. Two pretraining objectives
+    - 'Try it: What can each model read?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
       Objectives > 2. Masked-token corruption :: cell 1'
     heading_path:
     - 'B2-020 — Session 3: Pretraining Objectives'
     - 2. Masked-token corruption
     cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
+      Objectives > 2. Masked-token corruption > Try it: Smudged rows :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 3: Pretraining Objectives'
+    - 2. Masked-token corruption
+    - 'Try it: Smudged rows'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
+      Objectives > 2. Masked-token corruption > Try it: Smudged rows :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 3: Pretraining Objectives'
+    - 2. Masked-token corruption
+    - 'Try it: Smudged rows'
+    cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/03-pretraining-objectives.ipynb :: B2-020 — Session 3: Pretraining
       Objectives > 3. Leakage counterexample :: cell 1'
     heading_path:
@@ -4800,7 +5043,7 @@ notebooks:
   - z.tolist
 - path: units/B2-020-language-transformers/lessons/04-fine-tune-a-language-transformer.ipynb
   kind: notebook
-  semantic_sha256: f48215286af2b01c7dbb1c5563ff512ec8cae37f88dd464b4d0382919db3e4f6
+  semantic_sha256: 36b045e74ca5514b234176285ef8efa80188b4babdc8e822284fdafb11ed61e9
   anchors:
   - anchor: 'units/B2-020-language-transformers/lessons/04-fine-tune-a-language-transformer.ipynb :: B2-020 — Session 4: Fine-Tune
       a Language Transformer :: cell 1'
@@ -4844,6 +5087,20 @@ notebooks:
     - 5. Unfreeze with a deliberate optimizer
     cell_ordinal: 1
   - anchor: 'units/B2-020-language-transformers/lessons/04-fine-tune-a-language-transformer.ipynb :: B2-020 — Session 4: Fine-Tune
+      a Language Transformer > 5. Unfreeze with a deliberate optimizer > Try it: Trained, frozen, unfrozen :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 4: Fine-Tune a Language Transformer'
+    - 5. Unfreeze with a deliberate optimizer
+    - 'Try it: Trained, frozen, unfrozen'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/04-fine-tune-a-language-transformer.ipynb :: B2-020 — Session 4: Fine-Tune
+      a Language Transformer > 5. Unfreeze with a deliberate optimizer > Try it: Trained, frozen, unfrozen :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 4: Fine-Tune a Language Transformer'
+    - 5. Unfreeze with a deliberate optimizer
+    - 'Try it: Trained, frozen, unfrozen'
+    cell_ordinal: 2
+  - anchor: 'units/B2-020-language-transformers/lessons/04-fine-tune-a-language-transformer.ipynb :: B2-020 — Session 4: Fine-Tune
       a Language Transformer > 6. Held-out evaluation :: cell 1'
     heading_path:
     - 'B2-020 — Session 4: Fine-Tune a Language Transformer'
@@ -4884,7 +5141,7 @@ notebooks:
   - torch.manual_seed
 - path: units/B2-020-language-transformers/lessons/05-language-task-design-and-audit.ipynb
   kind: notebook
-  semantic_sha256: ede8a6c869110070e6471b62d6775a0fdd6af0d90a1fd496c69816c6859d9c26
+  semantic_sha256: 1f6c27efb5b0ef686bc161876a18163201ca5096c713fe23b7d41c9f628ffe8f
   anchors:
   - anchor: 'units/B2-020-language-transformers/lessons/05-language-task-design-and-audit.ipynb :: B2-020 — Session 5: Language
       Task Design and Audit :: cell 1'
@@ -4927,6 +5184,20 @@ notebooks:
     - 'B2-020 — Session 5: Language Task Design and Audit'
     - 5. Architecture, loss, and metric matrix
     cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/05-language-task-design-and-audit.ipynb :: B2-020 — Session 5: Language
+      Task Design and Audit > 5. Architecture, loss, and metric matrix > Try it: One batch, three tasks :: cell 1'
+    heading_path:
+    - 'B2-020 — Session 5: Language Task Design and Audit'
+    - 5. Architecture, loss, and metric matrix
+    - 'Try it: One batch, three tasks'
+    cell_ordinal: 1
+  - anchor: 'units/B2-020-language-transformers/lessons/05-language-task-design-and-audit.ipynb :: B2-020 — Session 5: Language
+      Task Design and Audit > 5. Architecture, loss, and metric matrix > Try it: One batch, three tasks :: cell 2'
+    heading_path:
+    - 'B2-020 — Session 5: Language Task Design and Audit'
+    - 5. Architecture, loss, and metric matrix
+    - 'Try it: One batch, three tasks'
+    cell_ordinal: 2
   - anchor: 'units/B2-020-language-transformers/lessons/05-language-task-design-and-audit.ipynb :: B2-020 — Session 5: Language
       Task Design and Audit > 6. Data-split and leakage audit :: cell 1'
     heading_path:
@@ -7003,6 +7274,89 @@ notebooks:
   - transformer-nlp-task-design
   declared_problem_ids: []
   api_tokens: []
+- path: units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 304b32ac2ee3937abd33a2c51807e8c9a1d27463e1ce7a0bb1055b0d19b2b809
+  anchors:
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions :: cell 1'
+    heading_path:
+    - B2-021 — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? :: cell 1'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? :: cell 2'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? > Try it: From a slice to a box :: cell 1'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    - 'Try it: From a slice to a box'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? > Try it: From a slice to a box :: cell 2'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    - 'Try it: From a slice to a box'
+    cell_ordinal: 2
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? > Try it: From a slice to a box > Try it: One padding is missing :: cell 1'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    - 'Try it: From a slice to a box'
+    - 'Try it: One padding is missing'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? > Try it: From a slice to a box > Try it: One padding is missing :: cell 2'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    - 'Try it: From a slice to a box'
+    - 'Try it: One padding is missing'
+    cell_ordinal: 2
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? > Try it: From a slice to a box > Try it: What does node 1 hear? :: cell 1'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    - 'Try it: From a slice to a box'
+    - 'Try it: What does node 1 hear?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lesson-solutions.ipynb :: B2-021 — Lesson solutions > Try it: Where
+      does this pixel go? > Try it: From a slice to a box > Try it: What does node 1 hear? :: cell 2'
+    heading_path:
+    - B2-021 — Lesson solutions
+    - 'Try it: Where does this pixel go?'
+    - 'Try it: From a slice to a box'
+    - 'Try it: What does node 1 hear?'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - B2-021-cross-modal-transformers-vision
+  declared_concept_ids:
+  - graph-neural-network-transformer-applications
+  - object-detection
+  - unet
+  - vision-transformers
+  declared_problem_ids: []
+  api_tokens:
+  - A.sum
+  - grid.reshape
+  - images.reshape
+  - np.arange
+  - np.array
+  - np.maximum
+  - np.zeros
+  - picture.sum
 - path: units/B2-021-cross-modal-transformers-vision/lesson.ipynb
   kind: notebook
   semantic_sha256: 5c4f6cfe21ff61ef23ada3bf64f3e93f78dcb5bc7a2a2d3ba28a5c8b14abdae6
@@ -7090,7 +7444,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-021-cross-modal-transformers-vision/lessons/01-image-patches-and-vision-transformers.ipynb
   kind: notebook
-  semantic_sha256: b0569a355450bdd091fa4a5f9bafe42f18b507669d9fad1ac60630efce4e6dc5
+  semantic_sha256: ffda0f5062ecb11a5a6818334dc508f38b47c5149cdfc4ce272c83ece2a09588
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/01-image-patches-and-vision-transformers.ipynb :: B2-021
       — Session 1: Image Patches and Vision Transformers :: cell 1'
@@ -7103,6 +7457,22 @@ notebooks:
     - 'B2-021 — Session 1: Image Patches and Vision Transformers'
     - 1. Images become non-overlapping patch tokens
     cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/01-image-patches-and-vision-transformers.ipynb :: B2-021
+      — Session 1: Image Patches and Vision Transformers > 1. Images become non-overlapping patch tokens > Try it: Where does
+      this pixel go? :: cell 1'
+    heading_path:
+    - 'B2-021 — Session 1: Image Patches and Vision Transformers'
+    - 1. Images become non-overlapping patch tokens
+    - 'Try it: Where does this pixel go?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/01-image-patches-and-vision-transformers.ipynb :: B2-021
+      — Session 1: Image Patches and Vision Transformers > 1. Images become non-overlapping patch tokens > Try it: Where does
+      this pixel go? :: cell 2'
+    heading_path:
+    - 'B2-021 — Session 1: Image Patches and Vision Transformers'
+    - 1. Images become non-overlapping patch tokens
+    - 'Try it: Where does this pixel go?'
+    cell_ordinal: 2
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/01-image-patches-and-vision-transformers.ipynb :: B2-021
       — Session 1: Image Patches and Vision Transformers > 2. Linear patch projection :: cell 1'
     heading_path:
@@ -7184,7 +7554,7 @@ notebooks:
   - torch.tensor
 - path: units/B2-021-cross-modal-transformers-vision/lessons/02-detection-grids-and-set-prediction.ipynb
   kind: notebook
-  semantic_sha256: a6e4deb7738ed8e3bc944966af9694a4034bf749bab915d1d9fe4df39917087f
+  semantic_sha256: 9292818028cd24184d5b2e4176a47adfd8b6330da32925640a98803f6bf20575
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/02-detection-grids-and-set-prediction.ipynb :: B2-021 —
       Session 2: Detection Grids and Set Prediction :: cell 1'
@@ -7197,6 +7567,22 @@ notebooks:
     - 'B2-021 — Session 2: Detection Grids and Set Prediction'
     - 1. Box coordinates and valid geometry
     cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/02-detection-grids-and-set-prediction.ipynb :: B2-021 —
+      Session 2: Detection Grids and Set Prediction > 1. Box coordinates and valid geometry > Try it: From a slice to a box
+      :: cell 1'
+    heading_path:
+    - 'B2-021 — Session 2: Detection Grids and Set Prediction'
+    - 1. Box coordinates and valid geometry
+    - 'Try it: From a slice to a box'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/02-detection-grids-and-set-prediction.ipynb :: B2-021 —
+      Session 2: Detection Grids and Set Prediction > 1. Box coordinates and valid geometry > Try it: From a slice to a box
+      :: cell 2'
+    heading_path:
+    - 'B2-021 — Session 2: Detection Grids and Set Prediction'
+    - 1. Box coordinates and valid geometry
+    - 'Try it: From a slice to a box'
+    cell_ordinal: 2
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/02-detection-grids-and-set-prediction.ipynb :: B2-021 —
       Session 2: Detection Grids and Set Prediction > 2. Intersection, union, and IoU derivation :: cell 1'
     heading_path:
@@ -7277,7 +7663,7 @@ notebooks:
   - torch.where
 - path: units/B2-021-cross-modal-transformers-vision/lessons/03-unet-segmentation-and-skip-connections.ipynb
   kind: notebook
-  semantic_sha256: 8aba4a0c98a9252443f76a7c93118c2592f672604b3a3cc34d78ce5125ca9e86
+  semantic_sha256: af21f2d52639c3623cc4801d2f78861d79e8858eb438e26dc50809b0fdf337b0
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/03-unet-segmentation-and-skip-connections.ipynb :: B2-021
       — Session 3: U-Net Segmentation and Skip Connections :: cell 1'
@@ -7296,6 +7682,22 @@ notebooks:
     - 'B2-021 — Session 3: U-Net Segmentation and Skip Connections'
     - 2. Encoder resolution ledger
     cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/03-unet-segmentation-and-skip-connections.ipynb :: B2-021
+      — Session 3: U-Net Segmentation and Skip Connections > 2. Encoder resolution ledger > Try it: One padding is missing
+      :: cell 1'
+    heading_path:
+    - 'B2-021 — Session 3: U-Net Segmentation and Skip Connections'
+    - 2. Encoder resolution ledger
+    - 'Try it: One padding is missing'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/03-unet-segmentation-and-skip-connections.ipynb :: B2-021
+      — Session 3: U-Net Segmentation and Skip Connections > 2. Encoder resolution ledger > Try it: One padding is missing
+      :: cell 2'
+    heading_path:
+    - 'B2-021 — Session 3: U-Net Segmentation and Skip Connections'
+    - 2. Encoder resolution ledger
+    - 'Try it: One padding is missing'
+    cell_ordinal: 2
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/03-unet-segmentation-and-skip-connections.ipynb :: B2-021
       — Session 3: U-Net Segmentation and Skip Connections > 3. Decoder, skip concatenation, and output alignment :: cell
       1'
@@ -7373,7 +7775,7 @@ notebooks:
   - torch.randn
 - path: units/B2-021-cross-modal-transformers-vision/lessons/04-graphs-cross-modal-attention.ipynb
   kind: notebook
-  semantic_sha256: fa0280e723f36128e6c68dd009bd4fab018af8f5b748deab1e3a38490c1eeea9
+  semantic_sha256: b7d8e53b05cf57d4540b9c148dfb7b701deffbe331e896a9871855205466b6c0
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/04-graphs-cross-modal-attention.ipynb :: B2-021 — Session
       4: Graphs and Cross-modal Attention :: cell 1'
@@ -7392,6 +7794,22 @@ notebooks:
     - 'B2-021 — Session 4: Graphs and Cross-modal Attention'
     - 2. Neighbor aggregation with explicit axes
     cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/04-graphs-cross-modal-attention.ipynb :: B2-021 — Session
+      4: Graphs and Cross-modal Attention > 2. Neighbor aggregation with explicit axes > Try it: What does node 1 hear? ::
+      cell 1'
+    heading_path:
+    - 'B2-021 — Session 4: Graphs and Cross-modal Attention'
+    - 2. Neighbor aggregation with explicit axes
+    - 'Try it: What does node 1 hear?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/04-graphs-cross-modal-attention.ipynb :: B2-021 — Session
+      4: Graphs and Cross-modal Attention > 2. Neighbor aggregation with explicit axes > Try it: What does node 1 hear? ::
+      cell 2'
+    heading_path:
+    - 'B2-021 — Session 4: Graphs and Cross-modal Attention'
+    - 2. Neighbor aggregation with explicit axes
+    - 'Try it: What does node 1 hear?'
+    cell_ordinal: 2
   - anchor: 'units/B2-021-cross-modal-transformers-vision/lessons/04-graphs-cross-modal-attention.ipynb :: B2-021 — Session
       4: Graphs and Cross-modal Attention > 3. Permutation equivariance before positions :: cell 1'
     heading_path:
@@ -9125,7 +9543,7 @@ notebooks:
   - train_ids.isdisjoint
 - path: units/B2-021-cross-modal-transformers-vision/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: a5a55c15e233f7b21617809a4dc73e0e5ea639c34edc6b5144f343afc7e40185
+  semantic_sha256: 02584d5933176f113e07558e5a6051066d1df4dc530d7423834196a7f6c5c655
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/practice/p24.ipynb :: B2-021 — Practice p24 > Supplied literals
       and exact probes :: cell 1'
@@ -9160,7 +9578,7 @@ notebooks:
   api_tokens: []
 - path: units/B2-021-cross-modal-transformers-vision/practice/p24_solution.ipynb
   kind: notebook
-  semantic_sha256: 823b835c3e9c867ab2a2f1f444da06246a11bcef01209fde5a100bc472d0a040
+  semantic_sha256: e8bd534818a313e648c83a3b5f927f43aa89b12351db21503adeed387a4e2311
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/practice/p24_solution.ipynb :: Solution to p24 :: cell 1'
     heading_path:
@@ -9217,6 +9635,102 @@ notebooks:
   - vision-transformers
   declared_problem_ids: []
   api_tokens: []
+- path: units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 615f69df524f826f5dae4504f17dc4ce7b37c55dea19ab79c527eb663ae1b2b4
+  anchors:
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions :: cell 1'
+    heading_path:
+    - B2-022 — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction :: cell 1'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction :: cell 2'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    cell_ordinal: 2
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die :: cell 1'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die :: cell 2'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    cell_ordinal: 2
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die > Try it: When does the small table pay off? :: cell 1'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    - 'Try it: When does the small table pay off?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die > Try it: When does the small table pay off? :: cell 2'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    - 'Try it: When does the small table pay off?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die > Try it: Two encoders, one observation :: cell 1'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    - 'Try it: Two encoders, one observation'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die > Try it: Two encoders, one observation :: cell 2'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    - 'Try it: Two encoders, one observation'
+    cell_ordinal: 2
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die > Try it: Same noise, new encoder :: cell 1'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    - 'Try it: Same noise, new encoder'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lesson-solutions.ipynb :: B2-022 — Lesson solutions > Try it: The quietest
+      direction > Try it: Four forecasts for one die > Try it: Same noise, new encoder :: cell 2'
+    heading_path:
+    - B2-022 — Lesson solutions
+    - 'Try it: The quietest direction'
+    - 'Try it: Four forecasts for one die'
+    - 'Try it: Same noise, new encoder'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - B2-022-probabilistic-latent-models
+  declared_concept_ids:
+  - autoencoder
+  - gaussian-reparameterization
+  - kl-divergence
+  - multivariate-gaussian
+  - variational-autoencoder
+  declared_problem_ids: []
+  api_tokens:
+  - math.log
+  - np.array
+  - np.exp
+  - np.log
 - path: units/B2-022-probabilistic-latent-models/lesson.ipynb
   kind: notebook
   semantic_sha256: f952c959cb0fb2f461596b744d8117fe82e120b52d15d98ffe87240f8bc69005
@@ -9359,7 +9873,7 @@ notebooks:
   - torch.ones
 - path: units/B2-022-probabilistic-latent-models/lessons/01-multivariate-gaussians.ipynb
   kind: notebook
-  semantic_sha256: f222ac3b17b54657cb185a3b39fe9cc854fc1097e343dec5daa5fd9d7b336f74
+  semantic_sha256: da7a17d18c345878407d7f3200b22829427f20f5c7ae125c95bb0e4a96034c53
   anchors:
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/01-multivariate-gaussians.ipynb :: B2-022 — Session 1: Multivariate
       Gaussians :: cell 1'
@@ -9372,6 +9886,20 @@ notebooks:
     - 'B2-022 — Session 1: Multivariate Gaussians'
     - 1. Mean vector and covariance matrix
     cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/01-multivariate-gaussians.ipynb :: B2-022 — Session 1: Multivariate
+      Gaussians > 1. Mean vector and covariance matrix > Try it: The quietest direction :: cell 1'
+    heading_path:
+    - 'B2-022 — Session 1: Multivariate Gaussians'
+    - 1. Mean vector and covariance matrix
+    - 'Try it: The quietest direction'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/01-multivariate-gaussians.ipynb :: B2-022 — Session 1: Multivariate
+      Gaussians > 1. Mean vector and covariance matrix > Try it: The quietest direction :: cell 2'
+    heading_path:
+    - 'B2-022 — Session 1: Multivariate Gaussians'
+    - 1. Mean vector and covariance matrix
+    - 'Try it: The quietest direction'
+    cell_ordinal: 2
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/01-multivariate-gaussians.ipynb :: B2-022 — Session 1: Multivariate
       Gaussians > 2. Determinants of SPD matrices and `slogdet` :: cell 1'
     heading_path:
@@ -9484,7 +10012,7 @@ notebooks:
   - torch.tensor
 - path: units/B2-022-probabilistic-latent-models/lessons/02-kl-divergence.ipynb
   kind: notebook
-  semantic_sha256: 98444f5c1863c129343c84daa9973bea8bf295eff7ef838d152f8ec9ec4c6c92
+  semantic_sha256: fefb3b983362355a61f4b7170fb04a9fb5d6d2b7e5ff42c0d90f4a5890bacd33
   anchors:
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/02-kl-divergence.ipynb :: B2-022 — Session 2: KL Divergence
       :: cell 1'
@@ -9497,6 +10025,20 @@ notebooks:
     - 'B2-022 — Session 2: KL Divergence'
     - 1. Discrete KL and the $0\cdot\log 0$ convention
     cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/02-kl-divergence.ipynb :: B2-022 — Session 2: KL Divergence
+      > 1. Discrete KL and the $0\cdot\log 0$ convention > Try it: Four forecasts for one die :: cell 1'
+    heading_path:
+    - 'B2-022 — Session 2: KL Divergence'
+    - 1. Discrete KL and the $0\cdot\log 0$ convention
+    - 'Try it: Four forecasts for one die'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/02-kl-divergence.ipynb :: B2-022 — Session 2: KL Divergence
+      > 1. Discrete KL and the $0\cdot\log 0$ convention > Try it: Four forecasts for one die :: cell 2'
+    heading_path:
+    - 'B2-022 — Session 2: KL Divergence'
+    - 1. Discrete KL and the $0\cdot\log 0$ convention
+    - 'Try it: Four forecasts for one die'
+    cell_ordinal: 2
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/02-kl-divergence.ipynb :: B2-022 — Session 2: KL Divergence
       > 2. The tangent-line lemma and Jensen''s inequality for $\log$ :: cell 1'
     heading_path:
@@ -9592,7 +10134,7 @@ notebooks:
   - value.item
 - path: units/B2-022-probabilistic-latent-models/lessons/03-autoencoders.ipynb
   kind: notebook
-  semantic_sha256: 8791332119a4a9486734ea2e00dccb0f05b89223909d9013f723a6b0927ebe99
+  semantic_sha256: 2db9753874cef8a7595cc03c76bd10307a3ba4acbfbdf63aa7638e2fd90290be
   anchors:
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/03-autoencoders.ipynb :: B2-022 — Session 3: Autoencoders ::
       cell 1'
@@ -9605,6 +10147,20 @@ notebooks:
     - 'B2-022 — Session 3: Autoencoders'
     - 1. Encoder, bottleneck, decoder
     cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/03-autoencoders.ipynb :: B2-022 — Session 3: Autoencoders >
+      1. Encoder, bottleneck, decoder > Try it: When does the small table pay off? :: cell 1'
+    heading_path:
+    - 'B2-022 — Session 3: Autoencoders'
+    - 1. Encoder, bottleneck, decoder
+    - 'Try it: When does the small table pay off?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/03-autoencoders.ipynb :: B2-022 — Session 3: Autoencoders >
+      1. Encoder, bottleneck, decoder > Try it: When does the small table pay off? :: cell 2'
+    heading_path:
+    - 'B2-022 — Session 3: Autoencoders'
+    - 1. Encoder, bottleneck, decoder
+    - 'Try it: When does the small table pay off?'
+    cell_ordinal: 2
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/03-autoencoders.ipynb :: B2-022 — Session 3: Autoencoders >
       2. The MLP shape ledger :: cell 1'
     heading_path:
@@ -9705,7 +10261,7 @@ notebooks:
   - weight.detach
 - path: units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb
   kind: notebook
-  semantic_sha256: b3365476ab453d47379382639da31e11c0b07e1f21bf70fee06097dcf7ca2d03
+  semantic_sha256: f041860faea9b1f6c6d3571a61cff6f0d5650d10bd6e190f1fe61bd5304ff951
   anchors:
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
       4: Reparameterization and the ELBO :: cell 1'
@@ -9743,6 +10299,22 @@ notebooks:
     - 4. The ELBO from Jensen's inequality
     cell_ordinal: 2
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
+      4: Reparameterization and the ELBO > 4. The ELBO from Jensen''s inequality > Try it: Two encoders, one observation ::
+      cell 1'
+    heading_path:
+    - 'B2-022 — Session 4: Reparameterization and the ELBO'
+    - 4. The ELBO from Jensen's inequality
+    - 'Try it: Two encoders, one observation'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
+      4: Reparameterization and the ELBO > 4. The ELBO from Jensen''s inequality > Try it: Two encoders, one observation ::
+      cell 2'
+    heading_path:
+    - 'B2-022 — Session 4: Reparameterization and the ELBO'
+    - 4. The ELBO from Jensen's inequality
+    - 'Try it: Two encoders, one observation'
+    cell_ordinal: 2
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
       4: Reparameterization and the ELBO > 5. Why sampling blocks gradients :: cell 1'
     heading_path:
     - 'B2-022 — Session 4: Reparameterization and the ELBO'
@@ -9761,6 +10333,22 @@ notebooks:
     heading_path:
     - 'B2-022 — Session 4: Reparameterization and the ELBO'
     - 6. Reparameterization $z=\mu+\sigma\odot\varepsilon$ and the log-variance head
+    cell_ordinal: 2
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
+      4: Reparameterization and the ELBO > 6. Reparameterization $z=\mu+\sigma\odot\varepsilon$ and the log-variance head
+      > Try it: Same noise, new encoder :: cell 1'
+    heading_path:
+    - 'B2-022 — Session 4: Reparameterization and the ELBO'
+    - 6. Reparameterization $z=\mu+\sigma\odot\varepsilon$ and the log-variance head
+    - 'Try it: Same noise, new encoder'
+    cell_ordinal: 1
+  - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
+      4: Reparameterization and the ELBO > 6. Reparameterization $z=\mu+\sigma\odot\varepsilon$ and the log-variance head
+      > Try it: Same noise, new encoder :: cell 2'
+    heading_path:
+    - 'B2-022 — Session 4: Reparameterization and the ELBO'
+    - 6. Reparameterization $z=\mu+\sigma\odot\varepsilon$ and the log-variance head
+    - 'Try it: Same noise, new encoder'
     cell_ordinal: 2
   - anchor: 'units/B2-022-probabilistic-latent-models/lessons/04-reparameterization-and-the-elbo.ipynb :: B2-022 — Session
       4: Reparameterization and the ELBO > 7. Worked laboratory: per-example negative ELBO and a gradient-flow check :: cell
@@ -12387,6 +12975,71 @@ notebooks:
   - variational-autoencoder
   declared_problem_ids: []
   api_tokens: []
+- path: units/B2-023-generative-models-diffusion/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 5351dab84bed907d00cb70aeaf2b2f95fee9f5bf105c2bb3d10851a42c52163a
+  anchors:
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions :: cell 1'
+    heading_path:
+    - B2-023 — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions > Try it: Can the
+      fakes be caught? :: cell 1'
+    heading_path:
+    - B2-023 — Lesson solutions
+    - 'Try it: Can the fakes be caught?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions > Try it: Can the
+      fakes be caught? :: cell 2'
+    heading_path:
+    - B2-023 — Lesson solutions
+    - 'Try it: Can the fakes be caught?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions > Try it: Can the
+      fakes be caught? > Try it: Counting the work :: cell 1'
+    heading_path:
+    - B2-023 — Lesson solutions
+    - 'Try it: Can the fakes be caught?'
+    - 'Try it: Counting the work'
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions > Try it: Can the
+      fakes be caught? > Try it: Counting the work :: cell 2'
+    heading_path:
+    - B2-023 — Lesson solutions
+    - 'Try it: Can the fakes be caught?'
+    - 'Try it: Counting the work'
+    cell_ordinal: 2
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions > Try it: Can the
+      fakes be caught? > Try it: Counting the work > Try it: One new picture :: cell 1'
+    heading_path:
+    - B2-023 — Lesson solutions
+    - 'Try it: Can the fakes be caught?'
+    - 'Try it: Counting the work'
+    - 'Try it: One new picture'
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lesson-solutions.ipynb :: B2-023 — Lesson solutions > Try it: Can the
+      fakes be caught? > Try it: Counting the work > Try it: One new picture :: cell 2'
+    heading_path:
+    - B2-023 — Lesson solutions
+    - 'Try it: Can the fakes be caught?'
+    - 'Try it: Counting the work'
+    - 'Try it: One new picture'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - B2-023-generative-models-diffusion
+  declared_concept_ids:
+  - denoising-diffusion-probabilistic-models
+  - generative-adversarial-network
+  - stable-diffusion
+  declared_problem_ids: []
+  api_tokens:
+  - np.abs
+  - np.array
+  - np.mean
+  - np.ones
+  - np.random.default_rng
+  - np.zeros
+  - rng.standard_normal
 - path: units/B2-023-generative-models-diffusion/lesson.ipynb
   kind: notebook
   semantic_sha256: d9f7d1a9dc652f76b86b2c102adada209043adf56b1a370e1c776b5d21a1922a
@@ -12534,7 +13187,7 @@ notebooks:
   - torch.tensor
 - path: units/B2-023-generative-models-diffusion/lessons/01-adversarial-games.ipynb
   kind: notebook
-  semantic_sha256: 4b2ae62e8720d912bcb792c694c4a309a9b2dc16e17a26c833f5ed0f03da07ba
+  semantic_sha256: 9b632bf03327b97d81ed68fcbb871764a430d54f769859e41b2a0c9fdb366c1d
   anchors:
   - anchor: 'units/B2-023-generative-models-diffusion/lessons/01-adversarial-games.ipynb :: B2-023 — Session 1: Adversarial
       Games :: cell 1'
@@ -12547,6 +13200,22 @@ notebooks:
     - 'B2-023 — Session 1: Adversarial Games'
     - '1. Implicit generative models: the generator and the discriminator'
     cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lessons/01-adversarial-games.ipynb :: B2-023 — Session 1: Adversarial
+      Games > 1. Implicit generative models: the generator and the discriminator > Try it: Can the fakes be caught? :: cell
+      1'
+    heading_path:
+    - 'B2-023 — Session 1: Adversarial Games'
+    - '1. Implicit generative models: the generator and the discriminator'
+    - 'Try it: Can the fakes be caught?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lessons/01-adversarial-games.ipynb :: B2-023 — Session 1: Adversarial
+      Games > 1. Implicit generative models: the generator and the discriminator > Try it: Can the fakes be caught? :: cell
+      2'
+    heading_path:
+    - 'B2-023 — Session 1: Adversarial Games'
+    - '1. Implicit generative models: the generator and the discriminator'
+    - 'Try it: Can the fakes be caught?'
+    cell_ordinal: 2
   - anchor: 'units/B2-023-generative-models-diffusion/lessons/01-adversarial-games.ipynb :: B2-023 — Session 1: Adversarial
       Games > 2. The sigmoid and binary cross-entropy with logits :: cell 1'
     heading_path:
@@ -12779,7 +13448,7 @@ notebooks:
   - trace.append
 - path: units/B2-023-generative-models-diffusion/lessons/03-diffusion-forward-process.ipynb
   kind: notebook
-  semantic_sha256: ba8a03345a0791561fbc11bb1245a0a2359a12ad17a8f5f9ab0b9f7fdf9adc2d
+  semantic_sha256: 030d8d43e07fb57b105d454e6ac3ba69dd44c2d2feb503a47e2cbee664d7c874
   anchors:
   - anchor: 'units/B2-023-generative-models-diffusion/lessons/03-diffusion-forward-process.ipynb :: B2-023 — Session 3: The
       Diffusion Forward Process :: cell 1'
@@ -12792,6 +13461,22 @@ notebooks:
     - 'B2-023 — Session 3: The Diffusion Forward Process'
     - '1. Destroying data slowly: the idea of a diffusion model'
     cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lessons/03-diffusion-forward-process.ipynb :: B2-023 — Session 3: The
+      Diffusion Forward Process > 1. Destroying data slowly: the idea of a diffusion model > Try it: Counting the work ::
+      cell 1'
+    heading_path:
+    - 'B2-023 — Session 3: The Diffusion Forward Process'
+    - '1. Destroying data slowly: the idea of a diffusion model'
+    - 'Try it: Counting the work'
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lessons/03-diffusion-forward-process.ipynb :: B2-023 — Session 3: The
+      Diffusion Forward Process > 1. Destroying data slowly: the idea of a diffusion model > Try it: Counting the work ::
+      cell 2'
+    heading_path:
+    - 'B2-023 — Session 3: The Diffusion Forward Process'
+    - '1. Destroying data slowly: the idea of a diffusion model'
+    - 'Try it: Counting the work'
+    cell_ordinal: 2
   - anchor: 'units/B2-023-generative-models-diffusion/lessons/03-diffusion-forward-process.ipynb :: B2-023 — Session 3: The
       Diffusion Forward Process > 2. The variance schedule and its storage convention :: cell 1'
     heading_path:
@@ -13009,7 +13694,7 @@ notebooks:
   - x_prev.tolist
 - path: units/B2-023-generative-models-diffusion/lessons/05-latent-and-conditional-diffusion.ipynb
   kind: notebook
-  semantic_sha256: 4df3e3f7bd81c9ff8820ff23b1a55d2a7cf436d9098f2371a7c7e88f761dda30
+  semantic_sha256: 24eec91ff5147efe1536576d27784022debb56014f68667e766f4883ce032859
   anchors:
   - anchor: 'units/B2-023-generative-models-diffusion/lessons/05-latent-and-conditional-diffusion.ipynb :: B2-023 — Session
       5: Latent and Conditional Diffusion :: cell 1'
@@ -13022,6 +13707,20 @@ notebooks:
     - 'B2-023 — Session 5: Latent and Conditional Diffusion'
     - 1. Why diffuse in a latent space
     cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lessons/05-latent-and-conditional-diffusion.ipynb :: B2-023 — Session
+      5: Latent and Conditional Diffusion > 1. Why diffuse in a latent space > Try it: One new picture :: cell 1'
+    heading_path:
+    - 'B2-023 — Session 5: Latent and Conditional Diffusion'
+    - 1. Why diffuse in a latent space
+    - 'Try it: One new picture'
+    cell_ordinal: 1
+  - anchor: 'units/B2-023-generative-models-diffusion/lessons/05-latent-and-conditional-diffusion.ipynb :: B2-023 — Session
+      5: Latent and Conditional Diffusion > 1. Why diffuse in a latent space > Try it: One new picture :: cell 2'
+    heading_path:
+    - 'B2-023 — Session 5: Latent and Conditional Diffusion'
+    - 1. Why diffuse in a latent space
+    - 'Try it: One new picture'
+    cell_ordinal: 2
   - anchor: 'units/B2-023-generative-models-diffusion/lessons/05-latent-and-conditional-diffusion.ipynb :: B2-023 — Session
       5: Latent and Conditional Diffusion > 2. The latent scaling factor :: cell 1'
     heading_path:
@@ -15969,6 +16668,127 @@ notebooks:
   - stable-diffusion
   declared_problem_ids: []
   api_tokens: []
+- path: units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb
+  kind: notebook
+  semantic_sha256: 37b2c083f1320613d9b7bcda06900fe9a3c5eff3fa06e29fd456b890649c437f
+  anchors:
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? :: cell 2'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall :: cell 2'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    cell_ordinal: 2
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: Two models on the inverse problem :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: Two models on the inverse problem'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: Two models on the inverse problem :: cell 2'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: Two models on the inverse problem'
+    cell_ordinal: 2
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: How strict can you be? :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: How strict can you be?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: How strict can you be? :: cell 2'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: How strict can you be?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: How strong is the source? :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: How strong is the source?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: How strong is the source? :: cell 2'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: How strong is the source?'
+    cell_ordinal: 2
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: Four lists, one function :: cell 1'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: Four lists, one function'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lesson-solutions.ipynb :: B2-024 — Lesson solutions > Try it: Where did
+      they all end up? > Try it: Five plans on the wall > Try it: Four lists, one function :: cell 2'
+    heading_path:
+    - B2-024 — Lesson solutions
+    - 'Try it: Where did they all end up?'
+    - 'Try it: Five plans on the wall'
+    - 'Try it: Four lists, one function'
+    cell_ordinal: 2
+  declared_unit_ids:
+  - B2-024-gpu-scientific-ml-capstone
+  declared_concept_ids:
+  - gpu-colab-l4-workflow
+  - mixture-parameter-regression
+  - open-ended-experiment-design
+  - open-ended-model-evaluation
+  - scientific-ml-inverse-problems
+  - semi-supervised-pseudo-labeling
+  declared_problem_ids: []
+  api_tokens:
+  - batch.to
+  - errors.mean
+  - model.forward
+  - model.to
+  - np.array
+  - np.sqrt
+  - probs.argmax
+  - probs.max
+  - self.center.to
+  - self.weight.to
+  - x.combine
+  - x.new_zeros
 - path: units/B2-024-gpu-scientific-ml-capstone/lesson.ipynb
   kind: notebook
   semantic_sha256: c78c5acf1167f0ea9b291850c05a348254004d5319da73f477c5fcc50c0824f2
@@ -16131,7 +16951,7 @@ notebooks:
   - torch.zeros
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/01-gpu-workflow-on-colab-l4.ipynb
   kind: notebook
-  semantic_sha256: 36bdf951137c45e885ce0682e0368a76a8e9e093ac356174a3f6a456f8dde140
+  semantic_sha256: 04b2000a87a1ddb1ca058b1af991bf1dd4d270f6e2043f2e24560c9343c3d5d7
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/01-gpu-workflow-on-colab-l4.ipynb :: B2-024 — Session 1: The
       GPU Workflow on Colab L4 :: cell 1'
@@ -16149,6 +16969,20 @@ notebooks:
     heading_path:
     - 'B2-024 — Session 1: The GPU Workflow on Colab L4'
     - 1. Devices and device-agnostic code
+    cell_ordinal: 2
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/01-gpu-workflow-on-colab-l4.ipynb :: B2-024 — Session 1: The
+      GPU Workflow on Colab L4 > 1. Devices and device-agnostic code > Try it: Where did they all end up? :: cell 1'
+    heading_path:
+    - 'B2-024 — Session 1: The GPU Workflow on Colab L4'
+    - 1. Devices and device-agnostic code
+    - 'Try it: Where did they all end up?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/01-gpu-workflow-on-colab-l4.ipynb :: B2-024 — Session 1: The
+      GPU Workflow on Colab L4 > 1. Devices and device-agnostic code > Try it: Where did they all end up? :: cell 2'
+    heading_path:
+    - 'B2-024 — Session 1: The GPU Workflow on Colab L4'
+    - 1. Devices and device-agnostic code
+    - 'Try it: Where did they all end up?'
     cell_ordinal: 2
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/01-gpu-workflow-on-colab-l4.ipynb :: B2-024 — Session 1: The
       GPU Workflow on Colab L4 > 2. Reading device-mismatch errors :: cell 1'
@@ -16309,7 +17143,7 @@ notebooks:
   - wrong_next.item
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/02-experiment-design-under-budget.ipynb
   kind: notebook
-  semantic_sha256: 0be35c2fb7b977c93a915db14652487573e93c97b061c70884166714955121bf
+  semantic_sha256: 4388dc588514cd038c4219f3877f5e6c6179057f78d1a353c739c4f6693e7a2c
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/02-experiment-design-under-budget.ipynb :: B2-024 — Session 2:
       Experiment Design Under a Budget :: cell 1'
@@ -16322,6 +17156,22 @@ notebooks:
     - 'B2-024 — Session 2: Experiment Design Under a Budget'
     - 1. From a question to a falsifiable hypothesis
     cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/02-experiment-design-under-budget.ipynb :: B2-024 — Session 2:
+      Experiment Design Under a Budget > 1. From a question to a falsifiable hypothesis > Try it: Five plans on the wall ::
+      cell 1'
+    heading_path:
+    - 'B2-024 — Session 2: Experiment Design Under a Budget'
+    - 1. From a question to a falsifiable hypothesis
+    - 'Try it: Five plans on the wall'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/02-experiment-design-under-budget.ipynb :: B2-024 — Session 2:
+      Experiment Design Under a Budget > 1. From a question to a falsifiable hypothesis > Try it: Five plans on the wall ::
+      cell 2'
+    heading_path:
+    - 'B2-024 — Session 2: Experiment Design Under a Budget'
+    - 1. From a question to a falsifiable hypothesis
+    - 'Try it: Five plans on the wall'
+    cell_ordinal: 2
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/02-experiment-design-under-budget.ipynb :: B2-024 — Session 2:
       Experiment Design Under a Budget > 2. Baselines: the comparison that gives a number meaning :: cell 1'
     heading_path:
@@ -16430,7 +17280,7 @@ notebooks:
   - torch.set_num_threads
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/03-evaluating-open-ended-models.ipynb
   kind: notebook
-  semantic_sha256: 34efedfa2ba1bef272920aa5574cd660a2ecd6e8b94b8669a0fb9a1ffe889441
+  semantic_sha256: 1a68f5eb9259ad1d4c4de8fedf678c835b391ba507f7b0bc07fc41d4791db890
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/03-evaluating-open-ended-models.ipynb :: B2-024 — Session 3:
       Evaluating Open-Ended Models :: cell 1'
@@ -16443,6 +17293,20 @@ notebooks:
     - 'B2-024 — Session 3: Evaluating Open-Ended Models'
     - 1. Choosing the metric
     cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/03-evaluating-open-ended-models.ipynb :: B2-024 — Session 3:
+      Evaluating Open-Ended Models > 1. Choosing the metric > Try it: Two models on the inverse problem :: cell 1'
+    heading_path:
+    - 'B2-024 — Session 3: Evaluating Open-Ended Models'
+    - 1. Choosing the metric
+    - 'Try it: Two models on the inverse problem'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/03-evaluating-open-ended-models.ipynb :: B2-024 — Session 3:
+      Evaluating Open-Ended Models > 1. Choosing the metric > Try it: Two models on the inverse problem :: cell 2'
+    heading_path:
+    - 'B2-024 — Session 3: Evaluating Open-Ended Models'
+    - 1. Choosing the metric
+    - 'Try it: Two models on the inverse problem'
+    cell_ordinal: 2
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/03-evaluating-open-ended-models.ipynb :: B2-024 — Session 3:
       Evaluating Open-Ended Models > 2. The variance of a mean, and why one run is not enough :: cell 1'
     heading_path:
@@ -16565,7 +17429,7 @@ notebooks:
   - torch.tensor
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb
   kind: notebook
-  semantic_sha256: ea95219460734ea4d34251819af4f373467e461882b1ca5c5d93c3d113eacd6b
+  semantic_sha256: 5c1685baa308d152b8fcf61a7b3918f458de603ce9a04ff971bd7dc1da6bcbb6
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb :: B2-024 — Session
       4: Semi-Supervised Learning by Pseudo-Labeling :: cell 1'
@@ -16584,6 +17448,22 @@ notebooks:
     - 'B2-024 — Session 4: Semi-Supervised Learning by Pseudo-Labeling'
     - 2. Confidence-threshold self-training
     cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb :: B2-024 — Session
+      4: Semi-Supervised Learning by Pseudo-Labeling > 2. Confidence-threshold self-training > Try it: How strict can you
+      be? :: cell 1'
+    heading_path:
+    - 'B2-024 — Session 4: Semi-Supervised Learning by Pseudo-Labeling'
+    - 2. Confidence-threshold self-training
+    - 'Try it: How strict can you be?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb :: B2-024 — Session
+      4: Semi-Supervised Learning by Pseudo-Labeling > 2. Confidence-threshold self-training > Try it: How strict can you
+      be? :: cell 2'
+    heading_path:
+    - 'B2-024 — Session 4: Semi-Supervised Learning by Pseudo-Labeling'
+    - 2. Confidence-threshold self-training
+    - 'Try it: How strict can you be?'
+    cell_ordinal: 2
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb :: B2-024 — Session
       4: Semi-Supervised Learning by Pseudo-Labeling > 3. Class balance and deterministic selection :: cell 1'
     heading_path:
@@ -16705,7 +17585,7 @@ notebooks:
   - torch.tensor
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/05-scientific-inverse-problems.ipynb
   kind: notebook
-  semantic_sha256: 1c97bc215b4dc00dcbf8db9a647aefa89f00868a89deca0303ab58029fdaddf3
+  semantic_sha256: ef87ca0cbbe385cda45901b5255de1393390e4b0e13c8f57b3285d29a8619788
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/05-scientific-inverse-problems.ipynb :: B2-024 — Session 5: Scientific
       Inverse Problems :: cell 1'
@@ -16718,6 +17598,20 @@ notebooks:
     - 'B2-024 — Session 5: Scientific Inverse Problems'
     - 1. The forward operator
     cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/05-scientific-inverse-problems.ipynb :: B2-024 — Session 5: Scientific
+      Inverse Problems > 1. The forward operator > Try it: How strong is the source? :: cell 1'
+    heading_path:
+    - 'B2-024 — Session 5: Scientific Inverse Problems'
+    - 1. The forward operator
+    - 'Try it: How strong is the source?'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/05-scientific-inverse-problems.ipynb :: B2-024 — Session 5: Scientific
+      Inverse Problems > 1. The forward operator > Try it: How strong is the source? :: cell 2'
+    heading_path:
+    - 'B2-024 — Session 5: Scientific Inverse Problems'
+    - 1. The forward operator
+    - 'Try it: How strong is the source?'
+    cell_ordinal: 2
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/05-scientific-inverse-problems.ipynb :: B2-024 — Session 5: Scientific
       Inverse Problems > 2. Ill-posedness and noise :: cell 1'
     heading_path:
@@ -16833,7 +17727,7 @@ notebooks:
   - val_x.double
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb
   kind: notebook
-  semantic_sha256: 0a37ec022bd7e5250323d8f51c634572211dbc30dc045229d39532db4a6d2ef8
+  semantic_sha256: 54bce86a38ed3bf316a4b56ad24f6db7dd81f02e317a62095dda49aeea450dda
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb :: B2-024 — Session 6:
       Mixture-Function Parameter Regression :: cell 1'
@@ -16846,6 +17740,20 @@ notebooks:
     - 'B2-024 — Session 6: Mixture-Function Parameter Regression'
     - 1. Mixture functions
     cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb :: B2-024 — Session 6:
+      Mixture-Function Parameter Regression > 1. Mixture functions > Try it: Four lists, one function :: cell 1'
+    heading_path:
+    - 'B2-024 — Session 6: Mixture-Function Parameter Regression'
+    - 1. Mixture functions
+    - 'Try it: Four lists, one function'
+    cell_ordinal: 1
+  - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb :: B2-024 — Session 6:
+      Mixture-Function Parameter Regression > 1. Mixture functions > Try it: Four lists, one function :: cell 2'
+    heading_path:
+    - 'B2-024 — Session 6: Mixture-Function Parameter Regression'
+    - 1. Mixture functions
+    - 'Try it: Four lists, one function'
+    cell_ordinal: 2
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/06-mixture-parameter-regression.ipynb :: B2-024 — Session 6:
       Mixture-Function Parameter Regression > 2. Identifiability, label switching, and canonical order :: cell 1'
     heading_path:

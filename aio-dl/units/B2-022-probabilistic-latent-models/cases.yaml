@@ -1,0 +1,30 @@
+cases_version: 1
+unit: B2-022-probabilistic-latent-models
+items: {}
+try-its-complete: true
+try-its:
+  b2022-try-multivariate-gaussian:
+    concept: multivariate-gaussian
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2022-try-kl-divergence:
+    concept: kl-divergence
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'The numbers of the four forecasts in order, written (a, b, c, d)'}
+  b2022-try-autoencoder:
+    concept: autoencoder
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'One whole number'}
+  b2022-try-variational-autoencoder:
+    concept: variational-autoencoder
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four numbers with two decimals each, written (a, b, c, d)'}
+  b2022-try-gaussian-reparameterization:
+    concept: gaussian-reparameterization
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four numbers with one decimal each, written (a, b, c, d)'}

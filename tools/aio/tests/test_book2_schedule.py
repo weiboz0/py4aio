@@ -22,7 +22,7 @@ BOOK1_ROOT = ROOT / "aio-ml"
 BOOK2_ROOT = ROOT / "aio-dl"
 FIXTURE_ROOT = ROOT / "tools" / "aio" / "tests" / "fixtures" / "two-books-valid"
 BOOK1_SCHEDULE_SHA256 = "d40c894764dbdb49939ddf55412afc3b736b3a8f10f46847caf3be4c34caf8a7"
-BOOK1_STRUCTURE_SHA256 = "9d987d27fb1ccc2adbf164fd7b103551511e886542f01146869230c19ef5306a"
+BOOK1_STRUCTURE_SHA256 = "c1e9e42beabd2a1a5e1338a155be93c292725bd6a2427523905ae144e1960021"
 BOOK2_SCHEDULE_SHA256 = "fef51a85cbd652de279d60429c0a5559ba2e6a6ac6e767f2dd5293c22bf65e56"
 # usaaio a20128f pinned d9b6c0c5...; the D3 renames (qualified ids, the bridge file name)
 # are the only byte changes.

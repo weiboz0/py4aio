@@ -1,0 +1,43 @@
+cases_version: 1
+unit: B2-021-cross-modal-transformers-vision
+complete: true
+items:
+  B2-021-p24:
+    sets:
+    # valid
+    - trace_new: "{'adjacency': ((0, 0, 0, 0, 0), (0, 1, 1, 0, 0), (0, 1, 1, 1, 0), (0, 0, 1, 1, 1), (0, 0, 0, 1, 1)), 'valid_nodes': (False, True, True, True, True), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-train-00', 'graph-train-02'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 0, 0, 0, 0), (0, 0, 0, 0, 0), (0, 0, 1, 0, 1), (1, 0, 0, 0, 0), (0, 0, 1, 0, 1)), 'valid_nodes': (True, False, True, False, True), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-train-02', 'graph-train-00', 'graph-train-01'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 1, 0), (1, 1, 0), (0, 0, 0)), 'valid_nodes': (True, True, False), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-heldout-01', 'graph-train-00', 'graph-train-02'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 0, 1), (0, 1, 0), (1, 0, 1)), 'valid_nodes': (True, True, True), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-train-01', 'graph-train-00'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'image_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 0, 1, 0, 0), (0, 1, 0, 0, 0), (0, 0, 0, 0, 0), (0, 0, 0, 1, 1), (0, 0, 0, 1, 1)), 'valid_nodes': (True, True, False, True, True), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-train-00',), 'task': 'update image tokens from graph facts', 'q_source': 'graph_tokens', 'k_source': 'image_tokens', 'v_source': 'image_tokens', 'score_shape': ('B', 'N_graph', 'N_image'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 1, 0), (0, 0, 0, 1, 1, 0), (0, 0, 0, 0, 0, 0)), 'valid_nodes': (True, True, False, True, True, False), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02', 'graph-heldout-00'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 0, 0, 1, 0), (0, 0, 0, 0, 0), (0, 0, 1, 1, 0), (1, 0, 1, 1, 0), (0, 1, 0, 0, 1)), 'valid_nodes': (True, False, True, True, True), 'train_ids': ('graph-train-00', 'graph-train-01', 'graph-train-02'), 'heldout_ids': ('graph-heldout-00', 'graph-heldout-01'), 'optimizer_ids': ('graph-train-00', 'graph-heldout-01', 'graph-train-02'), 'task': 'update image tokens from graph facts', 'q_source': 'graph_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    # valid, with other names
+    - trace_new: "{'adjacency': ((1, 1), (1, 1)), 'valid_nodes': (True, True), 'train_ids': ('moss', 'fern', 'reed', 'ivy'), 'heldout_ids': ('oak', 'elm'), 'optimizer_ids': ('reed',), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((0, 0, 0, 0, 1), (0, 1, 0, 0, 1), (0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 1, 0, 0, 1)), 'valid_nodes': (False, True, False, True, True), 'train_ids': ('moss', 'fern', 'reed', 'ivy'), 'heldout_ids': ('oak', 'elm'), 'optimizer_ids': ('fern', 'moss'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_graph', 'N_image'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 1, 0, 0, 1), (1, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 0), (1, 0, 0, 0, 1)), 'valid_nodes': (True, True, False, False, True), 'train_ids': ('moss', 'fern', 'reed', 'ivy'), 'heldout_ids': ('oak', 'elm'), 'optimizer_ids': ('elm', 'ivy', 'oak'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'image_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    # one wrong entry, in the first place of the matrix or in the last
+    - trace_new: "{'adjacency': ((1, 0, 0), (0, 1, 1), (0, 1, 1)), 'valid_nodes': (False, True, True), 'train_ids': ('moss', 'fern', 'reed', 'ivy'), 'heldout_ids': ('oak', 'elm'), 'optimizer_ids': ('ivy', 'moss'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+    - trace_new: "{'adjacency': ((1, 0, 0, 1, 0), (0, 0, 0, 0, 0), (0, 0, 1, 0, 0), (1, 0, 0, 1, 0), (0, 0, 0, 0, 1)), 'valid_nodes': (True, False, True, True, False), 'train_ids': ('moss', 'fern', 'reed', 'ivy'), 'heldout_ids': ('oak', 'elm', 'yew'), 'optimizer_ids': ('fern', 'yew'), 'task': 'update image tokens from graph facts', 'q_source': 'image_tokens', 'k_source': 'graph_tokens', 'v_source': 'graph_tokens', 'score_shape': ('B', 'N_image', 'N_graph'), 'target_derived_edges': ()}"
+try-its-complete: true
+try-its:
+  b2021-try-vision-transformers:
+    concept: vision-transformers
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2021-try-object-detection:
+    concept: object-detection
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five whole numbers, written (a, b, c, d, area)'}
+  b2021-try-unet:
+    concept: unet
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2021-try-graph-messages:
+    concept: graph-neural-network-transformer-applications
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
