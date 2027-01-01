@@ -30,12 +30,13 @@ The text said that small errors shrink only under the local condition on the lea
 The condition guarantees it; at its boundary small errors can still shrink, very slowly.
 Question (b) asks about the four given starts, because its answer does not hold for every start.
 
-## Practice p15 and lesson 01: what the mean does
+## Practice p15 and lesson 01: a claim about the mean that went too far
 
 **Corrected:** 2027-01-01 (Plan aio-016)
 
-Taking the mean removes the factor of the number of rows.
-Units and the data themselves still matter when two losses are compared.
+Both said without limits that the mean makes losses comparable.
+The lesson now says what it does and what it does not do, and p15 asks for it.
+No number changed.
 
 ## Practice p10, p13 and p14: the text gave answers away
 

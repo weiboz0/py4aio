@@ -24,7 +24,7 @@ The text says so now, and the names in the code are unchanged.
 
 **Corrected:** 2027-01-01 (Plan aio-016)
 
-No two models of the same training data can have the two printed totals.
+Two ridge models that were fitted to the same training data, with the printed weights and strengths, cannot have the two printed totals.
 Model B's total is 11.5 now.
 No answer changed.
 
@@ -36,9 +36,9 @@ The tables of Section 6 were not fits of the lesson's data.
 With the true fits some sentences changed too: under L2 not every weight shrinks at every step, and a strong L1 penalty also drops a feature that matters.
 Section 8 called a guess the result of a training run.
 
-## Lesson 01: two wrong errors, and what the mean does
+## Lesson 01: two wrong errors, and a claim about the mean that went too far
 
 **Corrected:** 2027-01-01 (Plan aio-016)
 
 Checkpoint 4, answer 1: candidate D has the errors 4.864 and 1.872.
-The mean removes the factor of the number of rows; it does not make every two datasets comparable.
+Section 3 said without limits that the mean makes scores comparable; it now says where that ends.

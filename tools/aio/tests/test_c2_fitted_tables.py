@@ -372,12 +372,26 @@ def _interval(number: str) -> tuple[float, float]:
     return float(number) - half, float(number) + half
 
 
+def _most(s: tuple[float, float], b: tuple[float, float], lam_s: float, lam_b: float) -> float:
+    """The largest (p - q) * (lam_b * q - lam_s * p) for p in s and q in b.
+
+    It is a saddle, so the largest value is on an edge, and along an edge it is a parabola that opens
+    down: its top, or the end of the edge that is nearer to the top.
+    """
+    def near(x: float, ends: tuple[float, float]) -> float:
+        return min(max(x, ends[0]), ends[1])
+
+    both = lam_s + lam_b
+    points = [(near(both * q / (2 * lam_s), s), q) for q in b] + [(p, near(both * p / (2 * lam_b), b)) for p in s]
+    return max((p - q) * (lam_b * q - lam_s * p) for p, q in points)
+
+
 def _totals_can_be(model_s: tuple[str, list[str], str], model_b: tuple[str, list[str], str]) -> bool:
     """total_B - total_S = (lambda_B - lambda_S) * (w_B . w_S), for ridge fits with a free bias.
 
     Weights and totals may be anything that rounds to the print. The strengths are settings that
-    somebody chose, not results, so they are exact. The printed weights must also meet
-    (w_S - w_B) . (lambda_B w_B - lambda_S w_S) >= 0: each model is the best one at its own strength,
+    somebody chose, not results, so they are exact. The weights must also be able
+    to meet (w_S - w_B) . (lambda_B w_B - lambda_S w_S) >= 0: each model is the best one at its own strength,
     which no total can repair.
     """
     (lam_s, w_s, total_s), (lam_b, w_b, total_b) = model_s, model_b
@@ -386,8 +400,7 @@ def _totals_can_be(model_s: tuple[str, list[str], str], model_b: tuple[str, list
     step = float(lam_b) - float(lam_s)
     low, high = step * sum(map(min, corners)), step * sum(map(max, corners))
     (s_low, s_high), (b_low, b_high) = _interval(total_s), _interval(total_b)
-    s, b = ([float(n) for n in w] for w in (w_s, w_b))
-    if sum((p - q) * (float(lam_b) * q - float(lam_s) * p) for p, q in zip(s, b, strict=True)) < 0:
+    if sum(_most(_interval(s), _interval(b), float(lam_s), float(lam_b)) for s, b in zip(w_s, w_b, strict=True)) < 0:
         return False
     return low <= b_high - s_low and b_low - s_high <= high
 
@@ -408,6 +421,17 @@ def test_p16_totals_belong_to_two_fits_of_the_same_data() -> None:
 def test_p16_weights_that_no_data_can_give() -> None:
     """The total fits the equation, but the bigger penalty has the bigger weights."""
     assert not _totals_can_be(_p16()["S"], ("5", ["2.5", "0.7", "0.0", "0.1"], "25.7"))
+
+
+def test_rounded_weights_may_meet_the_inequality_that_their_print_does_not() -> None:
+    """(1.049, 1.049) and (1.051, 1.001) at 1 and 2 are possible; their print (1.0, 1.0), (1.1, 1.0) as such is not."""
+    s, b = ("1.0", "1.0"), ("1.1", "1.0")
+    assert sum((float(p) - float(q)) * (2 * float(q) - float(p)) for p, q in zip(s, b, strict=True)) < 0
+    assert sum(_most(_interval(p), _interval(q), 1.0, 2.0) for p, q in zip(s, b, strict=True)) >= 0
+    grid = [x / 1000 for x in range(-50, 51)]
+    for p, q in ((1.0, 1.1), (-0.3, 0.2), (0.0, 0.1)):
+        brute = max((p + i - q - j) * (2 * (q + j) - (p + i)) for i in grid for j in grid)
+        assert abs(_most((p - 0.05, p + 0.05), (q - 0.05, q + 0.05), 1.0, 2.0) - brute) < 1e-3
 
 
 def test_p16_equation_holds_for_real_ridge_fits() -> None:

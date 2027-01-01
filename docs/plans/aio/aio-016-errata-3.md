@@ -110,4 +110,9 @@ The gates and sweeps of aio-006 to aio-015 left a list of errors in older text a
 - `[FIXED]` [opus nit] The fit test lets p16's weights pass only if each model can be the best at its own strength. Its search for new tables says what it does not see.
 - `[WONTFIX]` [opus nit] The other numbers in the prose of Section 6 have no test: the independent check of numbers (E 2) read them.
 
+### Round 2, texts and solutions (8ae5805)
+- **[codex] gpt-6.1-terra: REJECT;** its four findings of round 1 are closed, three new ones on the repairs:
+- `[FIXED]` [must] Two errata entries told part of a Set C answer.
+- `[FIXED]` The new condition of the fit test was asked of the printed weights, not of all weights that round to them. The entry on C2 p16 says for which models the old totals are impossible.
+
 ## Post-Execution Report
