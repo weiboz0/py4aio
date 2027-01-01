@@ -10217,8 +10217,8 @@ units:
     - {what: 'X_sim, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(4,
         200)), X_sim)', under: substituted}
     - {what: 'y_work and y_sim, all labels (mixed together)', place: part, observe: '[np.dot(np.random.default_rng(5).normal(size=(4,
-        400)), (np.asarray(y_work) == "thrives")), np.dot(np.random.default_rng(5).normal(size=(4, 200)), (np.asarray(y_sim)
-        == "thrives"))]', under: substituted}
+        400)), (np.asarray(y_work) == max(y))), np.dot(np.random.default_rng(5).normal(size=(4, 200)), (np.asarray(y_sim)
+        == max(y)))]', under: substituted}
     - {what: val_f1s, place: part, observe: val_f1s, under: substituted}
     - {what: rehearsal_f1, place: part, observe: rehearsal_f1, under: substituted, scalar: true, strict: float}
     - {what: optimism_gap, place: part, observe: optimism_gap, under: substituted, scalar: true, strict: float}
@@ -10232,7 +10232,7 @@ units:
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: e6ac142f560021b8
-    review_digest: dfd24869db244c00
+    review_digest: 0c489fabb006d949
   - id: C11-p10
     fingerprint: 21cc14a4963347b8
     kind: code
@@ -10739,11 +10739,11 @@ units:
     form: program
     single_set: The statement gives the one direction vector in its text.
     answers:
-    - {what: 'a and b (integers, and the three stated rules)', place: part, observe: '(a | 0) == a and (b | 0) ==
-        b and a > 0 and a * 391 == -299 * b and all(a % d or b % d for d in range(2, a + 1))', under: printed, predicate: true,
-      property: 'These are the three rules that the statement prints, with its own vector. They do not give the
-        pair.'}
-    - {what: decoded, place: part, observe: (decoded | 0) == decoded and decoded == 100 * a + b, under: printed,
+    - {what: 'a and b (integers, and the three stated rules)', place: part, observe: 'all(hasattr(number, "__index__")
+        for number in (a, b)) and a > 0 and a * 391 == -299 * b and all(a % d or b % d for d in range(2, a + 1))',
+      under: printed, predicate: true, property: 'These are the three rules that the statement prints, with its
+        own vector. They do not give the pair.'}
+    - {what: decoded, place: part, observe: 'hasattr(decoded, "__index__") and decoded == 100 * a + b', under: printed,
       predicate: true, scalar: true, property: The statement prints this formula. It is applied to the pair of the
         student.}
     - {what: one sentence on why merely dividing by the gcd is not enough here, place: checklist}
@@ -10752,7 +10752,7 @@ units:
     forbid:
     - {banned: [np.gcd, math.gcd, sympy.gcd, sympy.igcd], scope: editor}
     reviewed: bf77b30f6c54a0bb
-    review_digest: 5bf5f4244ca20e3a
+    review_digest: 8c78096df23ece5e
   - id: C11-p21
     fingerprint: 354531c6457425ac
     kind: mc
@@ -11265,8 +11265,8 @@ units:
     - {what: feature_importances, place: part, observe: 'fit_seeded_forest(X_new, y_new, probes)["feature_importances"]',
       under: substituted}
     - {what: 'model: the exact parameters and the number of fitted members', place: part, observe: '(lambda forest:
-        (forest.n_estimators, forest.max_depth, forest.max_features, forest.bootstrap, forest.random_state, len(forest.estimators_))
-        == (25, 4, "sqrt", True, 20260804, 25))(fit_seeded_forest(X_new, y_new, probes)["model"])', under: substituted,
+        forest.bootstrap and (forest.n_estimators, forest.max_depth, forest.max_features, forest.random_state, len(forest.estimators_))
+        == (25, 4, "sqrt", 20260804, 25))(fit_seeded_forest(X_new, y_new, probes)["model"])', under: substituted,
       predicate: true, survives: {fit_seeded_forest.zeros: The part reads the fitted models. Other parts test the
           arrays and the numbers., fit_seeded_forest.ones: The part reads the fitted models. Other parts test the
           arrays and the numbers., fit_seeded_forest.shifted: The part reads the fitted models. Other parts test
@@ -11304,7 +11304,7 @@ units:
     - {banned: [sklearn.ensemble.AdaBoostClassifier, sklearn.ensemble.GradientBoostingClassifier, sklearn.ensemble.HistGradientBoostingClassifier],
       scope: editor}
     reviewed: f8dffef4a747fef6
-    review_digest: a834d5424be61065
+    review_digest: 9a71fce3a3c6027b
   - id: C12-p13
     fingerprint: 0902ce811362a2d7
     kind: code
@@ -11541,11 +11541,12 @@ units:
       survives: {kmeans_stability_audit.reversed: The part compares the entries of one result with each other. Other
           parts test their values.}}
     - {what: 'exactly the ten named keys, seeds, iterations, and models with the exact parameters', place: part,
-      observe: '(lambda audit: len(audit) == 10 and list(np.asarray(audit["seeds"]) - 20260804) == list(range(8))
-        and type(audit["models"]) is tuple and [model.random_state for model in audit["models"]] == list(audit["seeds"])
-        and [fitted.n_iter_ for fitted in audit["models"]] == list(audit["iterations"]) and all((model.n_clusters,
-        model.init, model.n_init, model.max_iter, model.tol) == (3, "random", 1, 100, 1e-6) for model in audit["models"]))(kmeans_stability_audit(X_new))',
-      under: substituted, predicate: true}
+      observe: '(lambda audit: set(audit) == {"seeds", "models", "inertias", "iterations", "labels", "centers",
+        "co_clustering", "best_index", "best_seed", "agreements_to_best"} and list(np.asarray(audit["seeds"]) -
+        20260804) == list(range(8)) and type(audit["models"]) is tuple and [model.random_state for model in audit["models"]]
+        == list(audit["seeds"]) and [fitted.n_iter_ for fitted in audit["models"]] == list(audit["iterations"])
+        and all((model.n_clusters, model.init, model.n_init, model.max_iter, model.tol) == (3, "random", 1, 100,
+        1e-6) for model in audit["models"]))(kmeans_stability_audit(X_new))', under: substituted, predicate: true}
     - {what: 'co_clustering, every pair of rows (mixed together)', place: part, observe: 'np.dot(np.reshape(kmeans_stability_audit(X_new)["co_clustering"],
         (8, 8100)), np.random.default_rng(5).normal(size=(8100, 3)))', under: substituted, invariant: true}
     - {what: 'labels, int64 (every fourth row)', place: part, observe: 'np.asarray(kmeans_stability_audit(X_new)["labels"])[:,
@@ -11561,7 +11562,7 @@ units:
     - {what: 'no cluster sorted or relabeled with the hidden groups, and no raw cluster number compared across runs',
       place: checklist}
     reviewed: 6fbecdda90ed9353
-    review_digest: 98d4b7855447e560
+    review_digest: b9e7ae20d23ece0e
   - id: C12-p21
     fingerprint: 00f612251f480733
     kind: code
@@ -11591,12 +11592,12 @@ units:
     - {what: 'split: X_train and X_test, float64 (the first rows)', place: part, observe: '(lambda split: [split["X_train"][:12],
         split["X_test"][:12]])(benchmark_classical_models(X_new, y_new)["split"])', under: substituted, strict: float64}
     - {what: 'split: the six named keys, and arrays that are the rows the indices name', place: part, observe: '(lambda
-        split: len(split) == 6 and sorted([*split["train_indices"], *split["test_indices"]]) == list(range(len(X_new)))
-        and all(np.array_equal(split[name], given[np.asarray(split[rows])]) for name, given, rows in (("X_train",
-        X_new, "train_indices"), ("X_test", X_new, "test_indices"), ("y_train", y_new, "train_indices"), ("y_test",
-        y_new, "test_indices"))))(benchmark_classical_models(X_new, y_new)["split"])', under: substituted, predicate: true,
-      survives: {benchmark_classical_models.reversed: The part compares the entries of one result with each other.
-          Other parts test their values.}}
+        split: set(split) == {"train_indices", "test_indices", "X_train", "X_test", "y_train", "y_test"} and sorted([*split["train_indices"],
+        *split["test_indices"]]) == list(range(len(X_new))) and all(np.array_equal(split[name], given[np.asarray(split[rows])])
+        for name, given, rows in (("X_train", X_new, "train_indices"), ("X_test", X_new, "test_indices"), ("y_train",
+        y_new, "train_indices"), ("y_test", y_new, "test_indices"))))(benchmark_classical_models(X_new, y_new)["split"])',
+      under: substituted, predicate: true, survives: {benchmark_classical_models.reversed: The part compares the
+          entries of one result with each other. Other parts test their values.}}
     - {what: 'supervised: fold_scores and mean_scores of the four families, float64', place: part, observe: '(lambda
         families: [(families[name]["fold_scores"], families[name]["mean_scores"]) for name in P21_FAMILY_ORDER])(benchmark_classical_models(X_new,
         y_new)["supervised"])', under: substituted, strict: float64, enumerable: true}
@@ -11620,11 +11621,12 @@ units:
         y_new)["supervised"])', under: substituted, enumerable: true}
     - {what: 'the three top-level keys, the four families, the ten keys of each family, and an estimator that gives
         all the test predictions', place: part, observe: '(lambda bench: set(bench) == {"split", "supervised", "kmeans"}
-        and set(bench["supervised"]) == set(P21_FAMILY_ORDER) and all(len(family) == 10 and type(family["test_accuracy"])
-        is float and np.array_equal(family["estimator"].predict(np.asarray(bench["split"]["X_test"])), family["test_predictions"])
-        for family in bench["supervised"].values()))(benchmark_classical_models(X_new, y_new))', under: substituted,
-      predicate: true, survives: {benchmark_classical_models.reversed: The part tests the keys. Other parts test
-          the entries.}}
+        and set(bench["supervised"]) == set(P21_FAMILY_ORDER) and all(set(family) == {"candidate_names", "fold_scores",
+        "mean_scores", "selected_index", "selected_params", "estimator", "test_predictions", "test_scores", "score_kind",
+        "test_accuracy"} and type(family["test_accuracy"]) is float and np.array_equal(family["estimator"].predict(np.asarray(bench["split"]["X_test"])),
+        family["test_predictions"]) for family in bench["supervised"].values()))(benchmark_classical_models(X_new,
+        y_new))', under: substituted, predicate: true, survives: {benchmark_classical_models.reversed: The part
+          tests the keys. Other parts test the entries.}}
     - {what: 'kmeans: inertia and agreements_to_primary, and train_distances and test_distances in the order of
         the clusters, every row (mixed together)', place: part, observe: '(lambda km: [km["inertia"], km["agreements_to_primary"],
         np.dot(np.random.default_rng(5).normal(size=(10, 180)), km["train_distances"]), np.dot(np.random.default_rng(5).normal(size=(10,
@@ -11640,13 +11642,15 @@ units:
       survives: {benchmark_classical_models.reversed: 'The three matrices are the same here, whatever their order.
           Another part compares each with its labels.'}}
     - {what: 'kmeans: the nine named keys, the scaler fitted on the training rows, and models, stability_seeds,
-        labels and co_clustering that agree', place: part, observe: '(lambda bench, km: len(km) == 9 and type(km["inertia"])
-        is float and np.allclose(km["scaler"].mean_, np.mean(bench["split"]["X_train"], axis=0)) and np.allclose(km["scaler"].scale_,
-        np.std(bench["split"]["X_train"], axis=0)) and type(km["models"]) is tuple and [model.random_state for model
-        in km["models"]] == list(P21_KMEANS_SEEDS) == list(km["stability_seeds"]) and np.shape(km["labels"]) ==
-        (3, 180) and all(np.array_equal(fitted.labels_, row) and np.array_equal(np.equal.outer(row, row), pairs)
-        for fitted, row, pairs in zip(km["models"], km["labels"], km["co_clustering"])))(*(lambda bench: (bench,
-        bench["kmeans"]))(benchmark_classical_models(X_new, y_new)))', under: substituted, predicate: true, invariant: true}
+        labels and co_clustering that agree', place: part, observe: '(lambda bench, km: set(km) == {"scaler", "models",
+        "stability_seeds", "labels", "co_clustering", "agreements_to_primary", "train_distances", "test_distances",
+        "inertia"} and type(km["inertia"]) is float and np.allclose(km["scaler"].mean_, np.mean(bench["split"]["X_train"],
+        axis=0)) and np.allclose(km["scaler"].scale_, np.std(bench["split"]["X_train"], axis=0)) and type(km["models"])
+        is tuple and [model.random_state for model in km["models"]] == list(P21_KMEANS_SEEDS) == list(km["stability_seeds"])
+        and np.shape(km["labels"]) == (3, 180) and all(np.array_equal(fitted.labels_, row) and np.array_equal(np.equal.outer(row,
+        row), pairs) for fitted, row, pairs in zip(km["models"], km["labels"], km["co_clustering"])))(*(lambda bench:
+        (bench, bench["kmeans"]))(benchmark_classical_models(X_new, y_new)))', under: substituted, predicate: true,
+      invariant: true}
     - {what: 'comparison_axes_p21: supervision', place: checklist, presence: {name: comparison_axes_p21, kind: text}}
     - {what: 'comparison_axes_p21: objective', place: checklist}
     - {what: 'comparison_axes_p21: geometry', place: checklist}
@@ -11663,7 +11667,7 @@ units:
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
     reviewed: 00f612251f480733
-    review_digest: 24922fafaeb0782e
+    review_digest: b9ab79791c138cb4
   - id: C12-p22
     fingerprint: 13614d27433a317d
     kind: prose
