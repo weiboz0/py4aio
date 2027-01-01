@@ -601,7 +601,7 @@ MISTAKES = {
          "objectives[r] >= smallest]"),
     ],
     "c12-try-lloyd-algorithm": [
-        ("a tie goes to the larger index", "squared.argmin(axis=1)",
+        ("a tie goes to the larger index", "np.argmin(squared, axis=1)",
          "len(old) - 1 - squared[:, ::-1].argmin(axis=1)"),
         ("the smallest move is kept", "moves.max()",
          "moves.min()"),
@@ -615,7 +615,7 @@ MISTAKES = {
          "((new - old) ** 2).sum(axis=1)"),
         ("the largest change of one coordinate is given", "np.sqrt(((new - old) ** 2).sum(axis=1))",
          "np.abs(new - old).max(axis=1)"),
-        ("points go to the furthest centroid", "squared.argmin(axis=1)",
+        ("points go to the furthest centroid", "np.argmin(squared, axis=1)",
          "squared.argmax(axis=1)"),
         ("each round starts from the result of the one before", "for old in proposals:\n",
          "new = None\n    for old in proposals:\n        old = new if new is not None and new.shape == old.shape else old\n"),
