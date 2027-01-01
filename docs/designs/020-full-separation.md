@@ -1,6 +1,6 @@
 # Design 020 — Full separation behind one website
 
-**Status:** v11, one website; design review round 7.
+**Status:** v11, one website. Design review CLOSED (2026-12-31); waiting for the owner's answers to section 8.
 **Direction, 2026-12-31:** books and code are fully separated and only base code is shared; students keep **one website**, learn.futurespark.cc. Versions 1 to 6 had a second website for the AI books; their review record stands below.
 **Replaces** the mirroring rule of D-007 and the unmerged py4kids draft 016.
 **Evidence:** a map of both repositories, read from git at py4kids `0769661c` and py4aio `d1eda1b`.
@@ -195,3 +195,6 @@ Must fix: code changes need both books' suites on that commit; a search index fo
 
 ### Round 6 (a277da6, v10)
 - **[codex] gpt-6.3-astra: REJECT** for one clause, `[FIXED]` in v11: an old schema goes only after two live releases of every book in the new one. All else closed.
+
+### Round 7 (194192a, v11): CONSENSUS
+- **[codex] gpt-6.3-astra: APPROVE.** No remaining findings. [opus] Opus 5.6 had approved v9; its nits are in v10.
