@@ -10307,29 +10307,46 @@ units:
     names: [X, y, class_counts, val_f1_base, C_val, weaker_class, k, val_f1s, best_k, contract_ok, probe]
     functions: [predict_labels]
     form: program
-    note: Use seeds that do not all choose the same k. The final model depends on the seed only through best_k,
-      so its labels are not observed.
+    note: Use seeds that do not all choose the same k. The labels of the final model are compared with the printed
+      recipe, refitted with the k that the student chose.
     vary: [SEED]
     sets: 3
     answers:
-    - {what: X, place: part, observe: X.tail(4), under: printed}
-    - {what: y, place: checklist}
+    - {what: 'X, all 600 rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), X)', under: printed}
+    - {what: 'y, all 600 labels (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(8,
+        600)), (np.asarray(y) == max(y)))', under: printed}
     - {what: val_f1_base, place: part, observe: val_f1_base, under: substituted, scalar: true, strict: float}
     - {what: val_f1s, place: part, observe: val_f1s, under: substituted}
-    - {what: best_k, place: part, observe: 'type(best_k) is int and val_f1s[list(ks).index(best_k)] == max(val_f1s)
-        and all(val_f1s[ks < best_k] < max(val_f1s))', under: substituted, predicate: true, scalar: true}
     - {what: 'predict_labels (the contract: a Series with the index of the rows and labels from the training vocabulary)',
       place: part, observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
-        and set(predict_labels(X[::-7])) <= set(y)', under: substituted, predicate: true}
-    - {what: predict_labels uses the best_k pipeline refitted on all 600 rows, place: checklist}
-    - {what: 'class_counts, a dict of `int` counts', place: checklist}
-    - {what: C_val, place: checklist}
-    - {what: 'weaker_class, computed from the pieces of C_val and not from a metrics wrapper', place: checklist}
-    - {what: 'contract_ok on the named probe, a `bool`', place: checklist}
-    - {what: 'the bans that Check cannot see: no supervised model but kNN, the held-back split neither read nor
-        printed, and no import but the four named packages', place: checklist}
+        and set(predict_labels(X[::-7])) <= set(y)', under: substituted, predicate: true, survives: {predict_labels.reversed: This
+          part tests the index and the kind of the labels. Another part tests which labels they are., X.zeros: The
+          part sends rows of this table to the function and looks at what comes back. Another part tests the table.,
+        X.ones: The part sends rows of this table to the function and looks at what comes back. Another part tests
+          the table., X.shifted: The part sends rows of this table to the function and looks at what comes back.
+          Another part tests the table., X.reversed: The part sends rows of this table to the function and looks
+          at what comes back. Another part tests the table., y.reversed: The part needs only the two kinds of labels.
+          Another part tests their order.}}
+    - {what: 'predict_labels: the pipeline with your best_k, refitted on all 600 rows', place: part, observe: '(lambda
+        table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start + 30][::-1])
+        for start in range(0, len(X), 30)))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
+        - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
+        prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
+        which k is right.'}
+    - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
+        kind: number}}
+    - {what: 'class_counts, a dict of `int` counts', place: checklist, presence: {name: class_counts, kind: dict}}
+    - {what: C_val, place: checklist, presence: {name: C_val, kind: array}}
+    - {what: 'weaker_class, computed from the pieces of C_val and not from a metrics wrapper', place: checklist,
+      presence: {name: weaker_class, kind: text}}
+    - {what: 'contract_ok on the named probe, a `bool`', place: checklist, presence: {name: contract_ok, kind: bool}}
+    - {what: 'the bans that Check cannot see: no other supervised model of any kind, hand-written ones included,
+        the held-back split neither read nor printed, and no import but the four named packages', place: checklist}
+    forbid:
+    - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: 40752293cbf2409d
-    review_digest: e0abec6b0c05b73c
+    review_digest: e0e540e0a2c22b92
   - id: C11-p14
     fingerprint: 5ea2b15e6efa0c03
     kind: code
@@ -10348,29 +10365,42 @@ units:
     names: [k, val_f1s, best_k, dead_cells, contract_ok, audit_ok]
     functions: [predict_labels, run_submission]
     form: program
-    single_set: The text gives the notebook to rebuild, with its seed, its list of k and its SIGNAL columns.
     answers:
-    - {what: best_k, place: part, observe: 'type(best_k) is int and val_f1s[list(ks).index(best_k)] == max(val_f1s)
-        and all(val_f1s[ks < best_k] < max(val_f1s))', under: printed, predicate: true, scalar: true}
+    - {what: val_f1s, place: part, observe: val_f1s, under: substituted}
     - {what: 'predict_labels (the contract: a Series with the index of the rows and labels from the training vocabulary)',
       place: part, observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
-        and set(predict_labels(X[::-7])) <= set(y)', under: printed, predicate: true}
-    - {what: 'predict_labels (only the SIGNAL columns decide the labels, and they fit the labeled rows far better
-        than one constant label)', place: part, observe: predict_labels(X).equals(predict_labels(X * X.columns.isin(SIGNAL)))
-        and np.mean(predict_labels(X).to_numpy() == y) > 0.75, under: printed, predicate: true}
-    - {what: run_submission, place: part, observe: 'run_submission()[0] == best_k and run_submission()[1] == val_f1s[-1]
-        and np.array_equal(run_submission()[2], predict_labels(probe).to_numpy())', under: printed, predicate: true}
-    - {what: val_f1s, place: checklist}
-    - {what: 'dead_cells, a sorted list of ints', place: checklist}
-    - {what: 'contract_ok, a `bool`', place: checklist}
-    - {what: 'audit_ok, a `bool`, from two calls and exact equality of all three components', place: checklist}
+        and set(predict_labels(X[::-7])) <= set(y)', under: substituted, predicate: true, survives: {predict_labels.reversed: This
+          part tests the index and the kind of the labels. Another part tests which labels they are.}}
+    - {what: 'predict_labels: the pipeline with your best_k on the SIGNAL columns, refitted on all 600 rows', place: part,
+      observe: '(lambda table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start
+        + 30][::-1]) for start in range(0, len(X), 30)))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X.loc[:,
+        SIGNAL] - X.loc[:, SIGNAL].mean()) / X.loc[:, SIGNAL].std(ddof=0)).to_numpy())', under: substituted, predicate: true,
+      property: 'The statement prints this recipe. The part uses the k that the student chose, so a wrong k passes
+        here, and it never says which k is right.'}
+    - {what: 'run_submission: its three results are your best_k, your last score and your predict_labels on the
+        probe rows, in two calls', place: part, observe: 'all(run[0] == best_k and np.isclose(run[1], np.asarray(val_f1s)[-1],
+        rtol=0, atol=1e-12) and np.array_equal(run[2], predict_labels(X.iloc[250:290])) for run in (run_submission(),
+        run_submission()))', under: substituted, predicate: true, property: 'The statement prints what the three
+        results are. They are compared with the results of the student, so a wrong k passes here.'}
+    - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
+        kind: number}}
+    - {what: 'dead_cells, a sorted list of ints', place: checklist, presence: {name: dead_cells, kind: list}}
+    - {what: 'contract_ok, a `bool`', place: checklist, presence: {name: contract_ok, kind: bool}}
+    - {what: 'audit_ok, a `bool`, from two calls and exact equality of all three components', place: checklist,
+      presence: {name: audit_ok, kind: bool}}
     - {what: (d) one line per dead cell on the discipline rule that it breaks, place: checklist}
     - {what: '(d) for each dead cell, what the grader''s fresh run would do there', place: checklist}
-    - {what: 'the final model is refitted on all rows, and run_submission repeats the whole flow from df', place: checklist}
-    - {what: 'the bans that Check cannot see: no supervised model but kNN, the held-back split neither read nor
-        printed, and no import but the four named packages', place: checklist}
+    - {what: 'the bans that Check cannot see: no other supervised model of any kind, hand-written ones included,
+        the held-back split neither read nor printed, and no import but the four named packages', place: checklist}
+    - {what: 'run_submission repeats the whole flow from df: it returns no stored result', place: checklist}
+    forbid:
+    - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
+    vary: [SEED]
+    sets: 3
+    note: Use seeds that do not all choose the same k. The audit of the dead cells is about the transcript, whatever
+      the seed.
     reviewed: 5ea2b15e6efa0c03
-    review_digest: 0fe852a1713ba45f
+    review_digest: 71fba512e38e11e0
   - id: C11-p15
     fingerprint: 0e26d9dd5a7a9b27
     kind: code
@@ -10388,23 +10418,27 @@ units:
     functions: [predict_labels]
     form: program
     single_set: The statement fixes the model, the twelve probe rows and the exact file to write.
-    note: The program writes p15_contract.csv in its own folder and reads it back.
+    note: The program writes p15_contract.csv in its own folder and reads it back into `saved_contract`, a line
+      that the statement gives and asks to keep.
     answers:
     - {what: 'row 5, predict_labels (a Series with the index of the rows, for a table of another length and order)',
       place: part, observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)',
-      under: printed, predicate: true}
-    - {what: 'row 5, predict_labels (the labels of final_model)', place: part, observe: 'np.array_equal(predict_labels(X[::-7]),
-        final_model.predict(X[::-7]))', under: printed, predicate: true}
-    - {what: 'p15_contract.csv, its columns and row_id', place: part, observe: 'list(saved_contract.columns) ==
-        ["row_id", "prediction", "is_training_label"] and saved_contract["row_id"].tolist() == probe.index.tolist()',
-      under: printed, predicate: true}
-    - {what: 'p15_contract.csv, prediction and is_training_label', place: part, observe: 'saved_contract["prediction"].tolist()
-        == direct_probe_predictions.tolist() and saved_contract["is_training_label"].tolist() == [True] * 12', under: printed,
-      predicate: true}
+      under: printed, predicate: true, property: The statement prints this contract. No label is read., survives: {
+        predict_labels.reversed: This part tests the index and the kind of the labels. Another part tests which
+          labels they are.}}
+    - {what: 'row 5, predict_labels (the labels of the printed recipe, for all rows in another order)', place: part,
+      observe: 'np.array_equal(predict_labels(X[::-1]), Pipeline([("scale", StandardScaler()), ("knn", KNeighborsClassifier(n_neighbors=9))]).fit(X,
+        y).predict(X[::-1]))', under: printed, predicate: true, property: The statement prints this recipe with
+        all its settings.}
+    - {what: 'p15_contract.csv: its columns and rows, with truth values (not numbers) in is_training_label', place: part,
+      observe: '(lambda table: list(table.columns) == ["row_id", "prediction", "is_training_label"] and table["row_id"].tolist()
+        == X.iloc[40:52].index.tolist() and table["prediction"].tolist() == predict_labels(X.iloc[40:52]).tolist()
+        and table["is_training_label"].map(type).eq(bool).all() and table["is_training_label"].all())(saved_contract)',
+      under: printed, predicate: true, property: 'The statement prints these columns, these rows and this rule.'}
     - {what: 'the stage trace is exact on a fresh run, and its given lines are unchanged', place: checklist}
     - {what: 'row 1, a rendered paragraph with labeled Approach and Intuition: the scaled 9-NN recipe, why scaling
         matters, and no invented score', place: checklist}
-    - {what: 'row 2, cell_plan', place: checklist}
+    - {what: 'row 2, cell_plan', place: checklist, presence: {name: cell_plan, kind: list}}
     - {what: 'row 2, 3–5 sentences on two wrong-cell-type failures in the draft', place: checklist}
     - {what: 'row 3, the repaired and rendered python fence with the signature and return line', place: checklist}
     - {what: 'row 4, macro-F1 derived from per-class F1 and rendered in display math, with inline math for $K$',
@@ -10413,7 +10447,7 @@ units:
     - {what: 'row 5, the notebook named C11-p15.ipynb, downloaded and run from a fresh runtime', place: checklist}
     - {what: 'row 6, the diagnosis of the Round 1 GPU claim and the exact corrected boundary', place: checklist}
     reviewed: 0e26d9dd5a7a9b27
-    review_digest: c3baac4397bbce1c
+    review_digest: 6b0dc62bb1e5d12b
   - id: C11-p16
     fingerprint: 0e36f230ce8ed988
     kind: code
@@ -10471,65 +10505,91 @@ units:
     names: [final_val_f1, cell_plan, log_df, selected_features, selected_k, final_model]
     functions: [predict_labels, run_submission]
     form: program
-    note: The program writes p17_log.csv and p17_predictions.csv in its own folder and reads them back. Every seed
-      is one for which the reference passes the notebook's given checks.
+    note: The program writes p17_log.csv and p17_predictions.csv in its own folder and reads them back into `saved_log`
+      and `saved_predictions`, lines that the statement gives and asks to keep. Every seed is one for which the
+      reference passes the notebook's given checks.
     vary: [SEED]
     sets: 2
     answers:
-    - {what: 'log_df, val_f1', place: part, observe: 'log_df["val_f1"]', under: substituted}
+    - {what: 'log_df, val_f1', place: part, observe: 'np.asarray(log_df["val_f1"])', under: substituted}
     - {what: 'log_df, its columns, step and change', place: part, observe: 'list(log_df.columns) == ["step", "change",
-        "val_f1", "accepted"] and log_df["step"].tolist() == _steps and log_df["change"].tolist() == _changes',
-      under: substituted, predicate: true}
-    - {what: 'log_df, accepted: the first three rows follow from the scores, and the last agrees with them', place: part,
-      observe: 'log_df["accepted"].dtype == bool and log_df["accepted"].tolist()[:3] == [True, _sweep > _baseline,
-        _signal > _sweep] and (_new_k_again or _repeat == max(_sweep, _signal)) and (_keeps_signal or not _new_k_again)',
-      under: substituted, predicate: true}
-    - {what: final_val_f1, place: part, observe: final_val_f1, under: substituted, scalar: true, strict: float}
-    - {what: 'selected_features and selected_k: the features follow from the scores, and a separately scaled kNN
-        with that k earns final_val_f1 on the pinned carve', place: part, observe: 'list(selected_features) == (SIGNAL
-        if _signal > _sweep else FEATURES) and int(selected_k) in sweep_ks and (lambda fit, check, fit_y, check_y:
-        np.isclose(f1_score(check_y, KNeighborsClassifier(int(selected_k)).fit((fit - fit.mean(axis=0)) / fit.std(axis=0,
-        ddof=0), fit_y).predict((check - fit.mean(axis=0)) / fit.std(axis=0, ddof=0)), average="macro"), final_val_f1,
-        rtol=0, atol=1e-12))(*train_test_split(X.loc[:, list(selected_features)], y, test_size=150, random_state=SEED,
-        stratify=y))', under: substituted, predicate: true}
-    - {what: 'final_model, fitted on all 600 scaled rows of the selected features and on their labels', place: part,
-      observe: 'int(final_scaler.n_samples_seen_) == len(X) and final_knn.n_neighbors == int(selected_k) and np.allclose(final_scaler.mean_,
-        X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) and np.allclose(final_scaler.scale_, X.loc[:,
-        list(selected_features)].to_numpy().std(axis=0)) and np.allclose(final_knn._fit_X, (X.loc[:, list(selected_features)].to_numpy()
-        - X.loc[:, list(selected_features)].to_numpy().mean(axis=0)) / X.loc[:, list(selected_features)].to_numpy().std(axis=0))
-        and np.array_equal(final_knn.classes_[final_knn._y], y) and np.array_equal(final_knn.predict(final_knn._fit_X),
-        KNeighborsClassifier(n_neighbors=final_knn.n_neighbors).fit(final_knn._fit_X, y).predict(final_knn._fit_X))',
-      under: substituted, predicate: true}
-    - {what: predict_labels, place: part, observe: 'predict_labels(probe).index.equals(probe.index) and np.array_equal(predict_labels(probe).to_numpy(),
-        direct_probe_predictions)', under: substituted, predicate: true}
-    - {what: 'run_submission, two equal runs that match the notebook', place: part, observe: 'run_a[0].equals(run_b[0])
-        and run_a[0].equals(log_df) and run_a[1] == run_b[1] == final_val_f1 and run_a[4].equals(run_b[4]) and run_a[4].equals(probe_predictions)
-        and list(run_a[2]) == list(run_b[2]) == list(selected_features) and run_a[3] == run_b[3] == selected_k',
-      under: substituted, predicate: true}
-    - {what: p17_log.csv, place: part, observe: 'list(saved_log.columns) == ["step", "change", "val_f1", "accepted"]
-        and saved_log["step"].tolist() == _steps and saved_log["change"].tolist() == _changes and np.allclose(saved_log["val_f1"],
-        log_df["val_f1"], atol=1e-12, rtol=0) and saved_log["accepted"].tolist() == log_df["accepted"].tolist()',
-      under: substituted, predicate: true}
-    - {what: p17_predictions.csv, place: part, observe: 'list(saved_predictions.columns) == ["row_id", "prediction"]
-        and saved_predictions["row_id"].tolist() == probe.index.tolist() and saved_predictions["prediction"].tolist()
-        == direct_probe_predictions.tolist()', under: substituted, predicate: true}
+        "val_f1", "accepted"] and log_df["step"].tolist() == ["baseline", "iter-1", "iter-2", "iter-3"] and log_df["change"].tolist()
+        == ["scaled 5-NN, all 12 features", "k sweep [5, 7, 9, 11, 15]", "try SIGNAL features", "repeat k sweep
+        [5, 7, 9, 11, 15]"]', under: substituted, predicate: true, property: 'The statement prints the columns,
+        the steps and the change strings.'}
+    - {what: 'log_df, accepted: what the printed rules say of your own scores', place: part, observe: '(lambda score,
+        said: said[0] and said[1] == (score[1] > score[0]) and said[2] == (score[2] > score[1]) and (said[3] or
+        score[3] == max(score[1], score[2])) and (said[2] or not said[3]))(log_df["val_f1"].tolist(), log_df["accepted"].tolist())',
+      under: substituted, predicate: true, property: The statement and its check cell print this rule. It is applied
+        to the log and the choices of the student.}
+    - {what: 'final_val_f1, a `float`: the score in the last row of your log', place: part, observe: 'isinstance(final_val_f1,
+        float) and np.isclose(final_val_f1, log_df["val_f1"].tolist()[-1], rtol=0, atol=1e-12)', under: substituted,
+      predicate: true, scalar: true, property: The statement and its check cell print this rule. It is applied to
+        the log and the choices of the student.}
+    - {what: 'selected_features and selected_k: they agree with your log, and the printed recipe with them earns
+        final_val_f1 on the pinned carve', place: part, observe: 'list(selected_features) in (FEATURES, SIGNAL)
+        and (list(selected_features) == SIGNAL) == log_df["accepted"].tolist()[2] and int(selected_k) in sweep_ks
+        and (lambda fit, check, fit_y, check_y: np.isclose(f1_score(check_y, KNeighborsClassifier(int(selected_k)).fit(((fit
+        - fit.mean()) / fit.std(ddof=0)).to_numpy(), fit_y).predict(((check - fit.mean()) / fit.std(ddof=0)).to_numpy()),
+        average="macro"), final_val_f1, rtol=0, atol=1e-12))(*train_test_split(X.loc[:, list(selected_features)],
+        y, test_size=150, random_state=SEED, stratify=y))', under: substituted, predicate: true, property: The statement
+        prints the recipe and the carve. Features and k are the choices of the student; the part does not say whether
+        they are right.}
+    - {what: 'final_model: the printed recipe with your features and your k, fitted on all 600 rows', place: part,
+      observe: '(lambda table: (lambda plain: final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
+        table.mean()) and np.allclose(final_model.steps[0][1].scale_, table.std(ddof=0)) and np.array_equal(final_model.predict(table
+        if hasattr(final_model, "feature_names_in_") else table.to_numpy()), KNeighborsClassifier(int(selected_k)).fit(plain,
+        y).predict(plain)))(((table - table.mean()) / table.std(ddof=0)).to_numpy()))(X.loc[:, list(selected_features)])',
+      under: substituted, predicate: true, property: 'The statement prints this recipe. The part uses the k that
+        the student chose, so a wrong k passes here, and it never says which k is right.'}
+    - {what: 'predict_labels: a Series with the index of the rows and the labels of the printed recipe', place: part,
+      observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
+        and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start
+        + 30][::-1]) for start in range(0, len(X), 30)))(KNeighborsClassifier(int(selected_k)).fit(table, y).predict(table)))(((X.loc[:,
+        list(selected_features)] - X.loc[:, list(selected_features)].mean()) / X.loc[:, list(selected_features)].std(ddof=0)).to_numpy())',
+      under: substituted, predicate: true, property: 'The statement prints this recipe. The part uses the k that
+        the student chose, so a wrong k passes here, and it never says which k is right.'}
+    - {what: 'run_submission: a rebuild that matches your log, score, recipe and predictions', place: part, observe: '(lambda
+        run: len(run) == 5 and run[0]["step"].tolist() == log_df["step"].tolist() and run[0]["change"].tolist()
+        == log_df["change"].tolist() and run[0]["accepted"].tolist() == log_df["accepted"].tolist() and np.allclose(run[0]["val_f1"],
+        log_df["val_f1"], rtol=0, atol=1e-12) and np.isclose(run[1], final_val_f1, rtol=0, atol=1e-12) and list(run[2])
+        == list(selected_features) and run[3] == selected_k and run[4].index.equals(X.iloc[150:190].index) and run[4].tolist()
+        == predict_labels(X.iloc[150:190]).tolist())(run_submission())', under: substituted, predicate: true, property: The
+        statement and its check cell print this rule. It is applied to the log and the choices of the student.}
+    - {what: p17_log.csv, place: part, observe: '(lambda table: list(table.columns) == ["step", "change", "val_f1",
+        "accepted"] and table["step"].tolist() == log_df["step"].tolist() and table["change"].tolist() == log_df["change"].tolist()
+        and table["accepted"].tolist() == log_df["accepted"].tolist() and np.allclose(table["val_f1"], log_df["val_f1"],
+        rtol=0, atol=1e-12))(saved_log)', under: substituted, predicate: true, property: The statement says that
+        the file holds exactly the log of the student.}
+    - {what: p17_predictions.csv, place: part, observe: '(lambda table: list(table.columns) == ["row_id", "prediction"]
+        and table["row_id"].tolist() == X.iloc[150:190].index.tolist() and table["prediction"].tolist() == predict_labels(X.iloc[150:190]).tolist())(saved_predictions)',
+      under: substituted, predicate: true, property: The statement prints the columns and the rows. The labels are
+        those of the student.}
     - {what: the stage trace, place: part, observe: 'stage_trace == ["setup", "baseline", "iter-1", "iter-2", "iter-3",
         "refit", "package"]', under: substituted, predicate: true}
+    - {what: 'selected_k: the highest macro-F1 in the last sweep, the smallest k on ties', place: checklist, presence: {
+        name: selected_k, kind: number}}
+    - {what: 'run_submission builds everything again, from the carve to the predictions, and two runs are equal',
+      place: checklist}
     - {what: 'log_df, accepted in the last row: whether the repeated sweep changed k', place: checklist}
     - {what: 'row 1, Approach: the selected recipe, the pinned protocol and final_val_f1', place: checklist}
     - {what: 'row 1, Intuition', place: checklist}
     - {what: 'row 1, Alternatives: at least one logged alternative and an honest selection-on-validation limitation',
       place: checklist}
-    - {what: 'row 2, cell_plan and the ordered mixed-cell response', place: checklist}
+    - {what: 'row 2, cell_plan and the ordered mixed-cell response', place: checklist, presence: {name: cell_plan,
+        kind: list}}
     - {what: 'row 3, the rendered python fence that matches the executable predict_labels', place: checklist}
     - {what: 'row 4, the macro-F1 formula in display math, with inline math for $K$ and its symbols defined', place: checklist}
     - {what: 'row 4, why equal class weight fits the 2:1 task', place: checklist}
     - {what: 'row 5, the notebook named C11-p17.ipynb, downloaded and run fresh', place: checklist}
     - {what: 'row 6, the rendered CPU/GPU declaration', place: checklist}
-    - {what: 'the bans that Check cannot see: no supervised model but kNN, only the three pinned moves, the held-back
-        split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
+    - {what: 'the bans that Check cannot see: no other supervised model of any kind, hand-written ones included,
+        only the three pinned moves, the held-back split neither read nor printed, no import but the four named
+        packages, and no Round 1 GPU', place: checklist}
+    forbid:
+    - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: 2a002c798b5917a0
-    review_digest: e0b4a4ea70110c67
+    review_digest: e33556052b521f2e
   - id: C11-p18
     fingerprint: eac3a2d98491e86a
     kind: code
@@ -10562,58 +10622,79 @@ units:
     notes: ['`claimed_score` is given, but the solution writes it differently: it counts as a slot, not an input',
       '`raw_selected_macro_f1` is given, but the solution writes it differently: it counts as a slot, not an input']
     form: program
-    note: The program writes p18_audit.csv and p18_predictions.csv in its own folder and reads them back. A case
-      replaces the seed, so the raw draft and the corrected grid are both run on another carve. Every seed is one
-      for which the reference passes the notebook's given checks.
+    note: The program writes p18_audit.csv and p18_predictions.csv in its own folder and reads them back into `saved_audit`
+      and `saved_predictions`, lines that the statement gives and asks to keep. A case replaces the seed, so the
+      raw draft and the corrected grid are both run on another carve. Every seed is one for which the reference
+      passes the notebook's given checks.
     vary: [SEED]
     sets: 2
     answers:
-    - {what: 'raw_selected_model, fitted on the scaled training rows of the pinned carve and on their labels, with
-        raw_selected_k neighbors', place: part, observe: 'all(map(np.array_equal, (X_train, X_val, y_train, y_val),
-        _carve)) and int(raw_selected_model.steps[0][1].n_samples_seen_) == len(X_train) and raw_selected_model.steps[1][1].n_neighbors
-        == int(raw_selected_k) and np.allclose(raw_selected_model.steps[0][1].mean_, X_train.to_numpy().mean(axis=0))
-        and np.allclose(raw_selected_model.steps[0][1].scale_, X_train.to_numpy().std(axis=0)) and np.allclose(raw_selected_model.steps[1][1]._fit_X,
-        (X_train.to_numpy() - X_train.to_numpy().mean(axis=0)) / X_train.to_numpy().std(axis=0)) and np.array_equal(raw_selected_model.steps[1][1].classes_[raw_selected_model.steps[1][1]._y],
-        y_train) and np.array_equal(raw_selected_model.steps[1][1].predict(raw_selected_model.steps[1][1]._fit_X),
-        KNeighborsClassifier(int(raw_selected_k)).fit(raw_selected_model.steps[1][1]._fit_X, y_train).predict(raw_selected_model.steps[1][1]._fit_X))',
-      under: substituted, predicate: true}
-    - {what: raw_selected_k, place: part, observe: 'max((KNeighborsClassifier(k).fit((X_train - X_train.mean(axis=0))
-        / X_train.std(axis=0, ddof=0), y_train).score((X_val - X_train.mean(axis=0)) / X_train.std(axis=0, ddof=0),
-        y_val), k) for k in range(1, 52, 2))[1] == int(raw_selected_k)', under: substituted, predicate: true, scalar: true}
-    - {what: claimed_score, place: part, observe: claimed_score, under: substituted, scalar: true}
-    - {what: raw_selected_macro_f1, place: part, observe: raw_selected_macro_f1, under: substituted, scalar: true}
-    - {what: 'selection_log, val_f1', place: part, observe: 'selection_log["val_f1"]', under: substituted}
+    - {what: 'raw_selected_model: the printed recipe with your raw_selected_k, fitted on the training part of the
+        pinned carve, which your X_train, X_val, y_train and y_val are', place: part, observe: 'all(map(np.array_equal,
+        (X_train, X_val, y_train, y_val), train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)))
+        and (lambda fit, check, fit_y, check_y: int(raw_selected_k) in range(1, 52, 2) and raw_selected_model.steps[1][1].n_neighbors
+        == int(raw_selected_k) and np.allclose(raw_selected_model.steps[0][1].mean_, fit.mean()) and np.allclose(raw_selected_model.steps[0][1].scale_,
+        fit.std(ddof=0)) and all(np.array_equal(raw_selected_model.predict(rows if hasattr(raw_selected_model, "feature_names_in_")
+        else rows.to_numpy()), KNeighborsClassifier(int(raw_selected_k)).fit(((fit - fit.mean()) / fit.std(ddof=0)).to_numpy(),
+        fit_y).predict(((rows - fit.mean()) / fit.std(ddof=0)).to_numpy())) for rows in (fit, check)))(*train_test_split(X,
+        y, test_size=150, random_state=SEED, stratify=y))', under: substituted, predicate: true, property: 'The
+        statement prints this recipe. The part uses the raw k of the student, so a wrong k passes here, and it never
+        says which k is right.'}
+    - {what: 'claimed_score and raw_selected_macro_f1: what the printed lines compute from your raw_selected_model',
+      place: part, observe: '(lambda rows, truth: np.isclose(claimed_score, raw_selected_model.score((rows if hasattr(raw_selected_model,
+        "feature_names_in_") else rows.to_numpy()), truth), rtol=0, atol=1e-12) and np.isclose(raw_selected_macro_f1,
+        f1_score(truth, raw_selected_model.predict((rows if hasattr(raw_selected_model, "feature_names_in_") else
+        rows.to_numpy())), average="macro"), rtol=0, atol=1e-12))(*train_test_split(X, y, test_size=150, random_state=SEED,
+        stratify=y)[1::2])', under: substituted, predicate: true, property: The statement prints both lines. They
+        are applied to the model of the student.}
+    - {what: 'selection_log, val_f1', place: part, observe: 'np.asarray(selection_log["val_f1"])', under: substituted}
     - {what: 'selection_log, its columns and k', place: part, observe: 'list(selection_log.columns) == ["k", "val_f1",
-        "selected"] and selection_log["k"].tolist() == K_GRID.tolist()', under: substituted, predicate: true}
-    - {what: 'selection_log, selected: one row, the first with the best score', place: part, observe: 'selection_log["selected"].dtype
-        == bool and selection_log["selected"].sum() == 1 and np.argmax(selection_log["selected"]) == np.argmax(selection_log["val_f1"])',
-      under: substituted, predicate: true}
-    - {what: selected_k, place: part, observe: 'int(selected_k) == K_GRID[np.argmax(selection_log["val_f1"])]',
-      under: substituted, predicate: true, scalar: true}
-    - {what: corrected_val_f1, place: part, observe: corrected_val_f1, under: substituted, scalar: true, strict: float}
-    - {what: 'final_model, fitted on all 600 scaled rows and on their labels', place: part, observe: 'int(final_model.steps[0][1].n_samples_seen_)
-        == len(X) and final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
-        X.to_numpy().mean(axis=0)) and np.allclose(final_model.steps[0][1].scale_, X.to_numpy().std(axis=0)) and
-        np.allclose(final_model.steps[1][1]._fit_X, (X.to_numpy() - X.to_numpy().mean(axis=0)) / X.to_numpy().std(axis=0))
-        and np.array_equal(final_model.steps[1][1].classes_[final_model.steps[1][1]._y], y) and np.array_equal(final_model.steps[1][1].predict(final_model.steps[1][1]._fit_X),
-        KNeighborsClassifier(int(selected_k)).fit(final_model.steps[1][1]._fit_X, y).predict(final_model.steps[1][1]._fit_X))',
-      under: substituted, predicate: true}
-    - {what: predict_labels, place: part, observe: 'predict_labels(probe).index.equals(probe.index) and np.array_equal(predict_labels(probe).to_numpy(),
-        direct_probe_predictions)', under: substituted, predicate: true}
-    - {what: 'p18_audit.csv, its schema, row order and submitted types', place: part, observe: 'list(saved_audit.columns)
-        == ["cell_number", "submitted_type", "required_type", "defect", "repair"] and saved_audit["cell_number"].tolist()
-        == [1, 2, 3, 4, 5, 6] and saved_audit["submitted_type"].tolist() == ["code", "text", "code", "text", "code",
-        "text"] and set(saved_audit["required_type"]) <= {"text", "code", "split"}', under: substituted, predicate: true}
-    - {what: p18_predictions.csv, place: part, observe: 'list(saved_predictions.columns) == ["row_id", "prediction"]
-        and saved_predictions["row_id"].tolist() == probe.index.tolist() and saved_predictions["prediction"].tolist()
-        == direct_probe_predictions.tolist()', under: substituted, predicate: true}
+        "selected"] and selection_log["k"].tolist() == K_GRID.tolist()', under: substituted, predicate: true, property: The
+        statement prints the columns and the grid.}
+    - {what: 'selection_log, selected: one row, the first with the best score of your log', place: part, observe: 'selection_log["selected"].tolist().count(True)
+        == 1 and selection_log["selected"].tolist().count(False) == 4 and selection_log["selected"].tolist().index(True)
+        == np.argmax(selection_log["val_f1"])', under: substituted, predicate: true, property: The statement and
+        its check cell print this rule. It is applied to the log and the choices of the student.}
+    - {what: 'selected_k and corrected_val_f1, a `float`: k and score of the row that you selected', place: part,
+      observe: 'int(selected_k) == K_GRID[selection_log["selected"].tolist().index(True)] and isinstance(corrected_val_f1,
+        float) and np.isclose(corrected_val_f1, selection_log["val_f1"].tolist()[selection_log["selected"].tolist().index(True)],
+        rtol=0, atol=1e-12)', under: substituted, predicate: true, property: The statement and its check cell print
+        this rule. It is applied to the log and the choices of the student.}
+    - {what: 'final_model: the printed recipe with your selected_k, fitted on all 600 rows', place: part, observe: '(lambda
+        table: (lambda plain: final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
+        table.mean()) and np.allclose(final_model.steps[0][1].scale_, table.std(ddof=0)) and np.array_equal(final_model.predict(table
+        if hasattr(final_model, "feature_names_in_") else table.to_numpy()), KNeighborsClassifier(int(selected_k)).fit(plain,
+        y).predict(plain)))(((table - table.mean()) / table.std(ddof=0)).to_numpy()))(X)', under: substituted, predicate: true,
+      property: 'The statement prints this recipe. The part uses the k that the student chose, so a wrong k passes
+        here, and it never says which k is right.'}
+    - {what: 'predict_labels: a Series with the index of the rows and the labels of the printed recipe', place: part,
+      observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
+        and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[start:start + 30][::-1]), want[start:start
+        + 30][::-1]) for start in range(0, len(X), 30)))(KNeighborsClassifier(int(selected_k)).fit(table, y).predict(table)))(((X
+        - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
+        prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
+        which k is right.'}
+    - {what: 'p18_audit.csv: its columns, row order and submitted types, and no empty defect or repair', place: part,
+      observe: '(lambda table: list(table.columns) == ["cell_number", "submitted_type", "required_type", "defect",
+        "repair"] and table["cell_number"].tolist() == [1, 2, 3, 4, 5, 6] and table["submitted_type"].tolist() ==
+        ["code", "text", "code", "text", "code", "text"] and set(table["required_type"]) <= {"text", "code", "split"}
+        and table[["defect", "repair"]].notna().all(axis=None) and not table[["defect", "repair"]].map(str.isspace).any(axis=None))(saved_audit)',
+      under: substituted, predicate: true, property: 'The statement and its check cell print these columns, rows
+        and types. Whether a defect is right is not tested.'}
+    - {what: p18_predictions.csv, place: part, observe: '(lambda table: list(table.columns) == ["row_id", "prediction"]
+        and table["row_id"].tolist() == X.iloc[50:90].index.tolist() and table["prediction"].tolist() == predict_labels(X.iloc[50:90]).tolist())(saved_predictions)',
+      under: substituted, predicate: true, property: The statement prints the columns and the rows. The labels are
+        those of the student.}
+    - {what: 'raw_selected_k: every odd k from 1 through 51, ranked by the raw `.score`, with the behavior of the
+        raw `max` on ties', place: checklist, presence: {name: raw_selected_k, kind: number}}
     - {what: 'the stage trace is exact on a fresh run, and its given lines are unchanged', place: checklist}
     - {what: 'row 1, corrected Approach: bounded selection, pinned validation, macro-F1 and full refit', place: checklist}
     - {what: 'row 1, corrected Intuition', place: checklist}
     - {what: 'row 1, corrected Alternatives: one measured alternative and one limitation', place: checklist}
-    - {what: 'row 2, cell_audit: the required type of each source cell', place: checklist}
+    - {what: 'row 2, cell_audit: the required type of each source cell', place: checklist, presence: {name: cell_audit,
+        kind: list}}
     - {what: 'row 2, cell_audit: the complete defect set and the repair of each source cell', place: checklist}
-    - {what: 'row 2, cell_plan', place: checklist}
+    - {what: 'row 2, cell_plan', place: checklist, presence: {name: cell_plan, kind: list}}
     - {what: 'row 3, the repaired predict_labels excerpt in matched python fences', place: checklist}
     - {what: 'row 4, the repaired formula in display math, with $K$ and $F_{1,k}$ defined', place: checklist}
     - {what: 'row 4, the interpretation of equal class weighting', place: checklist}
@@ -10621,10 +10702,13 @@ units:
         and corrected_val_f1 reported separately', place: checklist}
     - {what: 'row 5, the notebook named C11-p18.ipynb, downloaded and run fresh', place: checklist}
     - {what: 'row 6, the diagnosis of the GPU use and the exact round boundary', place: checklist}
-    - {what: 'the bans that Check cannot see: no supervised model but kNN, no undeclared or unbounded search, the
-        held-back split neither read nor printed, no import but the four named packages, and no Round 1 GPU', place: checklist}
+    - {what: 'the bans that Check cannot see: no other supervised model of any kind, hand-written ones included,
+        no undeclared or unbounded search, the held-back split neither read nor printed, no import but the four
+        named packages, and no Round 1 GPU', place: checklist}
+    forbid:
+    - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
     reviewed: eac3a2d98491e86a
-    review_digest: 4badb6a18e9e3c7b
+    review_digest: 227230605a83c21b
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
@@ -10733,15 +10817,16 @@ units:
     answers:
     - {what: competition_ranks, place: part, observe: competition_ranks(scores), under: substituted, enumerable: true,
       strict: integer}
-    - {what: 'ranks, an integer array', place: checklist}
-    - {what: 'tie_ok, a `bool`', place: checklist}
-    - {what: 'the bans that Check cannot see: broadcasting comparisons and an axis sum are used, and no array sort
-        method, pandas ranking or apply, or helper that hides a banned operation', place: checklist}
+    - {what: 'ranks, an integer array', place: checklist, presence: {name: ranks, kind: array}}
+    - {what: 'tie_ok, a `bool`', place: checklist, presence: {name: tie_ok, kind: bool}}
+    - {what: 'the bans that Check cannot see: broadcasting comparisons and an axis sum are used, and no helper that
+        hides a banned operation, such as a ranking method of a library', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sorted, np.sort, np.argsort, np.partition, np.argpartition, np.lexsort,
-        scipy.stats.rankdata, map, filter, np.vectorize], scope: editor}
+        scipy.stats.rankdata, map, filter, np.vectorize, 'method:sort', 'method:argsort', 'method:partition', 'method:argpartition',
+        'method:apply'], scope: editor}
     reviewed: 09141508f8b6a26c
-    review_digest: eff630a105171f16
+    review_digest: 729a09a58b8506a8
 - unit: C12-classical-models
   concepts:
   - concept: logistic-regression
