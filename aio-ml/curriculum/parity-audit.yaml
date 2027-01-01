@@ -8528,21 +8528,22 @@ units:
     sets: 2
     answers:
     - {what: mu, place: part, observe: mu, under: substituted}
-    - {what: Xc, place: part, observe: 'Xc[:10]', under: substituted}
-    - {what: col_gap, place: part, observe: 'isinstance(col_gap, float) and col_gap == np.max(np.abs(Xc.mean(axis=0)))
-        and col_gap < 1e-10', under: substituted, predicate: true, scalar: true}
+    - {what: 'Xc, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        150)), Xc)', under: substituted}
+    - {what: col_gap, place: part, observe: 'isinstance(col_gap, float) and 0 <= col_gap < 1e-10', under: substituted,
+      predicate: true, scalar: true}
     - {what: var_cols, place: part, observe: var_cols, under: substituted}
     - {what: total_var, place: part, observe: total_var, under: substituted, scalar: true, strict: float}
     - {what: total_var_svd, place: part, observe: total_var_svd, under: substituted, scalar: true, strict: float}
-    - {what: route_gap, place: part, observe: 'isinstance(route_gap, float) and route_gap == abs(total_var - total_var_svd)
-        and route_gap < 1e-9', under: substituted, predicate: true, scalar: true}
-    - {what: 'the assert on route_gap, and total_var_svd computed from the singular values and not copied from total_var',
-      place: checklist}
+    - {what: route_gap, place: part, observe: 'isinstance(route_gap, float) and 0 <= route_gap < 1e-9', under: substituted,
+      predicate: true, scalar: true}
+    - {what: the assert on route_gap; col_gap and route_gap computed from the arrays and not typed in; total_var_svd
+        computed from the singular values and not copied from total_var, place: checklist}
     - {what: 'the ban that Check cannot see: no loop or comprehension over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 922df978950a1f46
-    review_digest: b1e6175b233c5d98
+    review_digest: 7cfd99f3d4c68b55
   - id: C9-p06
     fingerprint: 791895def69545ef
     kind: code
@@ -8566,8 +8567,8 @@ units:
     - {what: s, place: part, observe: s, under: substituted}
     - {what: U (up to the sign of each column), place: part, observe: np.abs(U), under: substituted, invariant: true}
     - {what: Vt (up to the sign of each row), place: part, observe: np.abs(Vt), under: substituted, invariant: true}
-    - {what: 'U, s and Vt belong together', place: part, observe: 'np.allclose((U * s) @ Vt, A, rtol=0, atol=1e-9)',
-      under: substituted, predicate: true}
+    - {what: 'U, s and Vt belong together', place: part, observe: 'np.allclose(np.dot(np.asarray(U) * np.asarray(s),
+        Vt), A, rtol=0, atol=1e-9)', under: substituted, predicate: true}
     - {what: recon_gap, place: part, observe: 'isinstance(recon_gap, float) and 0 <= recon_gap < 1e-12', under: substituted,
       predicate: true, scalar: true}
     - {what: fro_gap, place: part, observe: 'isinstance(fro_gap, float) and 0 <= fro_gap < 1e-9', under: substituted,
@@ -8579,7 +8580,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 791895def69545ef
-    review_digest: fe0ddd2123025a87
+    review_digest: 851eab156470aa4f
   - id: C9-p07
     fingerprint: 466a8f0b9acaab6e
     kind: package-bound
@@ -8615,19 +8616,22 @@ units:
     vary: [SEED]
     sets: 3
     answers:
-    - {what: P2 (up to the sign of each column), place: part, observe: 'np.abs(P2[:20])', under: substituted, invariant: true}
-    - {what: UV, place: part, observe: 'UV[:20]', under: substituted}
-    - {what: knn_preservation on other views and another k, place: part, observe: '[knn_preservation(X3, X3[:, 1:],
-        7), knn_preservation(X3, X3[:, :1], 7)]', under: substituted}
+    - {what: 'P2, all rows (mixed together, up to the sign of each column)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P2))', under: substituted, invariant: true}
+    - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), UV)', under: substituted}
+    - {what: 'knn_preservation on other points, of two sizes, with two other values of k', place: part, observe: '(lambda
+        points: [knn_preservation(points[:250], points[:250, 1:], 7), knn_preservation(points[250:, :2], points[250:,
+        :1], 4)])(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted}
     - {what: frac_pca, place: part, observe: frac_pca, under: substituted, scalar: true, strict: float}
     - {what: frac_unroll, place: part, observe: frac_unroll, under: substituted, scalar: true, strict: float}
-    - {what: 'local_winner, computed by comparison', place: checklist}
+    - {what: 'local_winner, computed by comparison', place: checklist, presence: {name: local_winner, kind: text}}
     - {what: 'the bans that Check cannot see: distances by broadcasting, and no loop or comprehension but the one
         over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: a711698e3388e462
-    review_digest: 1c8bb4dd67145f41
+    review_digest: c66d47033817721e
   - id: C9-p09
     fingerprint: e65132a64c5b24ff
     kind: package-bound
@@ -8661,16 +8665,23 @@ units:
     vary: [SEED]
     sets: 2
     answers:
-    - {what: P2 (up to the sign of each column), place: part, observe: 'np.abs(P2[:20])', under: substituted, invariant: true}
-    - {what: UV, place: part, observe: 'UV[:20]', under: substituted}
-    - {what: D_orig, place: part, observe: 'D_orig[:4, 20:30]', under: substituted}
-    - {what: D_pca, place: part, observe: 'D_pca[:4, 20:30]', under: substituted}
-    - {what: D_unr, place: part, observe: 'D_unr[:4, 20:30]', under: substituted}
-    - {what: stretch_pca, place: part, observe: 'isinstance(stretch_pca, float) and abs(stretch_pca - np.max(D_pca[iu]
-        / D_orig[iu])) < 1e-9', under: substituted, predicate: true, scalar: true}
+    - {what: 'P2, all rows (mixed together, up to the sign of each column)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P2))', under: substituted, invariant: true}
+    - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), UV)', under: substituted}
+    - {what: 'D_orig, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), D_orig), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
+    - {what: 'D_pca, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), D_pca), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
+    - {what: 'D_unr, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        600)), D_unr), np.random.default_rng(6).normal(size=(600, 5)))', under: substituted}
+    - {what: stretch_pca, place: part, observe: 'isinstance(stretch_pca, float) and abs(stretch_pca - np.max(np.asarray(D_pca)[np.triu_indices(600,
+        1)] / np.asarray(D_orig)[np.triu_indices(600, 1)])) < 1e-9', under: substituted, predicate: true, scalar: true,
+      property: It is the definition that the text prints.}
     - {what: stretch_unr, place: part, observe: stretch_unr, under: substituted, scalar: true, strict: float}
     - {what: ends_ratio, place: part, observe: ends_ratio, under: substituted, scalar: true, strict: float}
-    - {what: 'proj_never_grows, a `bool`', place: checklist}
+    - {what: 'proj_never_grows, a `bool`', place: checklist, presence: {name: proj_never_grows, kind: bool}}
+    - {what: 'stretch_pca, stretch_unr and ends_ratio computed from the distance matrices, not typed in', place: checklist}
     - {what: 'one sentence on the question that the PCA view answers honestly, citing its computed stretch', place: checklist}
     - {what: 'one sentence on the question that the unrolled view answers honestly, citing its computed stretch',
       place: checklist}
@@ -8681,7 +8692,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 5f7b1d57f958cc09
-    review_digest: 4c8b08666734dd2f
+    review_digest: 9faf796f3dbe670c
   - id: C9-p11
     fingerprint: 7f42d8b8585859f0
     kind: proof
@@ -8733,26 +8744,30 @@ units:
     inputs: {SEED: given, rng: given, centers: given, labels: given, X: given}
     names: [mu, Xc, U, s, Vt, evr, cum, r90, Vfix, T2, d_full, d_proj, worst_shrink, min_gap, crowded_pair]
     form: program
-    note: 'Use seeds that keep the picture of parts (c) and (d): worst_shrink is tiny, and one pair of clusters
-      is separated on PC1 by a small positive gap, clearly the smallest. worst_shrink needs rounding by significant
-      digits.'
+    note: Use seeds that keep what the text says about the results of parts (c) and (d). worst_shrink needs rounding
+      by significant digits.
     vary: [SEED]
     sets: 2
     answers:
     - {what: mu, place: part, observe: mu, under: substituted}
-    - {what: Xc, place: part, observe: 'Xc[:4]', under: substituted}
+    - {what: 'Xc, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(4,
+        150)), Xc)', under: substituted}
     - {what: s, place: part, observe: s, under: substituted}
-    - {what: U and Vt, place: part, observe: 'np.shape(U) == np.shape(X) and np.allclose((U * s) @ Vt, Xc, rtol=0,
-        atol=1e-9)', under: substituted, predicate: true}
+    - {what: 'U and Vt: the thin factors of Xc, of either sign', place: part, observe: 'np.shape(U) == (150, 10)
+        and np.shape(Vt) == (10, 10) and np.allclose(np.dot(np.transpose(U), U), np.eye(10), rtol=0, atol=1e-9)
+        and np.allclose(np.dot(Vt, np.transpose(Vt)), np.eye(10), rtol=0, atol=1e-9) and np.allclose(np.dot(np.asarray(U)
+        * np.asarray(s), Vt), Xc, rtol=0, atol=1e-9)', under: substituted, predicate: true}
     - {what: evr, place: part, observe: evr, under: substituted}
     - {what: cum, place: part, observe: cum, under: substituted}
-    - {what: Vfix, place: part, observe: 'Vfix[:4]', under: substituted}
-    - {what: T2, place: part, observe: 'T2[:20]', under: substituted}
+    - {what: 'Vfix, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(4,
+        10)), Vfix)', under: substituted}
+    - {what: 'T2, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        150)), T2)', under: substituted}
     - {what: worst_shrink, place: part, observe: worst_shrink, under: substituted, scalar: true, strict: float}
     - {what: min_gap, place: part, observe: min_gap, under: substituted, scalar: true, strict: float}
-    - {what: 'r90, an `int`', place: checklist}
-    - {what: 'crowded_pair, a sorted tuple', place: checklist}
-    - {what: d_full and d_proj for the three cluster pairs, place: checklist}
+    - {what: 'r90, an `int`', place: checklist, presence: {name: r90, kind: number}}
+    - {what: 'crowded_pair, a sorted tuple', place: checklist, presence: {name: crowded_pair, kind: tuple}}
+    - {what: 'the two distances, d_full and d_proj, for each of the three cluster pairs', place: checklist}
     - {what: 'each cluster''s PC1 score interval, and the order of the clusters by mean PC1 score', place: checklist}
     - {what: (a) the asserts for the centering self-check and the two-route total variance, place: checklist}
     - {what: (b) the two-sided certificate asserted for r90, place: checklist}
@@ -8763,7 +8778,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: a6a1687b5c102e0e
-    review_digest: 435f692687c0c180
+    review_digest: a1e321b2a6ccea42
   - id: C9-p14
     fingerprint: c396bfb6d88ef621
     kind: package-bound
@@ -8816,19 +8831,20 @@ units:
     inputs: {evr_top6: given}
     names: [choices, kept2, lost2]
     form: program
+    note: The statement asks for code that uses the name, so a case may replace the ratios. Every substituted list
+      has six positive ratios in descending order that sum to less than one. The choices do not depend on them.
     vary: [evr_top6]
     sets: 5
-    note: Every substituted list has six positive ratios in descending order that sum to less than one. The choices
-      do not depend on them.
     answers:
     - {what: kept2, place: part, observe: kept2, under: substituted, scalar: true, strict: float}
     - {what: lost2, place: part, observe: lost2, under: substituted, scalar: true, strict: float}
-    - {what: 'choices, a dict for goals (i), (ii) and (iii), each view used once', place: checklist}
+    - {what: 'choices, a dict for goals (i), (ii) and (iii), each view used once', place: checklist, presence: {
+        name: choices, kind: dict}}
     - {what: (3) one sentence per goal naming the stated fact or guarantee behind the choice, place: checklist}
     - {what: '(3) one sentence on what a window of size kept2 means for reading the scatter, and what could hide
         in lost2', place: checklist}
     reviewed: a5d39a2c3c737a44
-    review_digest: 368ad0c4d685f6b7
+    review_digest: da585143ddf4bb51
   - id: C9-p17
     fingerprint: 050f1398a31eb7a4
     kind: code
@@ -8848,21 +8864,28 @@ units:
       labels: given}
     names: [Adj, n_edges, n_cross, n_components, n_components_k4, median_nn, min_cross]
     form: program
-    note: 'Use seeds that keep the situation of parts (c) and (d): no edge joins the two moons at the first k, each
-      moon is one piece there, and the smaller k breaks a moon.'
+    note: Use seeds at which the questions of (c) and (d) have the same answers as for the printed data.
     vary: [SEED]
-    sets: 4
+    sets: 2
     answers:
-    - {what: 'Adj (its first edges, as pairs of point numbers)', place: part, observe: 'np.argwhere(Adj)[:80]',
-      under: substituted}
+    - {what: 'Adj, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        400)), Adj), np.random.default_rng(6).normal(size=(400, 5)))', under: printed}
     - {what: 'Adj (boolean, symmetric and without self-edges)', place: part, observe: 'np.asarray(Adj).dtype ==
-        bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: substituted, predicate: true}
+        bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: printed, predicate: true,
+      property: The text asks for a boolean adjacency that is symmetric and has no self-edge; many graphs have these
+        properties.}
+    - {what: 'Adj, all pairs (mixed together)', place: part, observe: 'np.dot(np.dot(np.random.default_rng(5).normal(size=(4,
+        400)), Adj), np.random.default_rng(6).normal(size=(400, 5)))', under: substituted}
+    - {what: 'Adj (boolean, symmetric and without self-edges)', place: part, observe: 'np.asarray(Adj).dtype ==
+        bool and np.array_equal(Adj, np.transpose(Adj)) and not np.diag(Adj).any()', under: substituted, predicate: true,
+      property: The text asks for a boolean adjacency that is symmetric and has no self-edge; many graphs have these
+        properties.}
     - {what: median_nn, place: part, observe: median_nn, under: substituted, scalar: true, strict: float}
     - {what: min_cross, place: part, observe: min_cross, under: substituted, scalar: true, strict: float}
-    - {what: 'n_edges, an `int`', place: checklist}
-    - {what: 'n_cross, an `int`', place: checklist}
-    - {what: 'n_components, an `int`', place: checklist}
-    - {what: 'n_components_k4, an `int`', place: checklist}
+    - {what: 'n_edges, an `int`', place: checklist, presence: {name: n_edges, kind: number}}
+    - {what: 'n_cross, an `int`', place: checklist, presence: {name: n_cross, kind: number}}
+    - {what: 'n_components, an `int`', place: checklist, presence: {name: n_components, kind: number}}
+    - {what: 'n_components_k4, an `int`', place: checklist, presence: {name: n_components_k4, kind: number}}
     - {what: '(c) why the graph has its component structure, from median_nn and min_cross', place: checklist}
     - {what: '(c) what a 2-D layout of this graph would show and not show, naming the stated fact', place: checklist}
     - {what: (d) one sentence on what happened at the smaller k and why, place: checklist}
@@ -8872,7 +8895,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, networkx, np.einsum, np.tensordot], scope: editor}
     reviewed: 050f1398a31eb7a4
-    review_digest: b7bdfc3c2a5d075c
+    review_digest: c522d029a8034566
   - id: C9-p18
     fingerprint: 595986c9e1299826
     kind: code
@@ -8896,13 +8919,18 @@ units:
     vary: [SEED]
     sets: 2
     answers:
-    - {what: P2 (up to the sign of each column), place: part, observe: 'np.abs(P2[:20])', under: substituted, invariant: true}
-    - {what: P1 (up to its sign), place: part, observe: 'np.abs(P1[:20])', under: substituted, invariant: true}
-    - {what: UV, place: part, observe: 'UV[:20]', under: substituted}
-    - {what: knn_preservation on other views and another k, place: part, observe: '[knn_preservation(X3, X3[:, 1:],
-        7), knn_preservation(X3, X3[:, :1], 7)]', under: substituted}
+    - {what: 'P2, all rows (mixed together, up to the sign of each column)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P2))', under: substituted, invariant: true}
+    - {what: 'P1, all rows (mixed together, up to its sign)', place: part, observe: 'np.abs(np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), P1))', under: substituted, invariant: true}
+    - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
+        600)), UV)', under: substituted}
+    - {what: 'knn_preservation on other points, of two sizes, with two other values of k', place: part, observe: '(lambda
+        points: [knn_preservation(points[:250], points[:250, 1:], 7), knn_preservation(points[250:, :2], points[250:,
+        :1], 4)])(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted}
     - {what: pres, place: part, observe: '[pres[key] for key in ("p2", "p1", "uv")]', under: substituted, strict: float}
-    - {what: stretch, place: part, observe: '[stretch[key] for key in ("p2", "p1", "uv")]', under: substituted}
+    - {what: stretch, place: part, observe: '[stretch[key] for key in ("p2", "p1", "uv")]', under: substituted,
+      strict: float, combinations: 1000000000000}
     - {what: fn_view_dist, place: part, observe: fn_view_dist, under: substituted, scalar: true, strict: float}
     - {what: fn_true_dist, place: part, observe: fn_true_dist, under: substituted, scalar: true, strict: float}
     - {what: '(d) the row "Are these two points genuine neighbors?": best view, computed numbers and a justifying
@@ -8916,7 +8944,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
     reviewed: 595986c9e1299826
-    review_digest: 76b9ed65f90de08d
+    review_digest: b6060ac3b752bebb
   - id: C9-p19
     fingerprint: cdab50e7ba60c08c
     kind: code
@@ -8984,11 +9012,12 @@ units:
       _scores_before_failed_refit_p22, _zero_model_p22]
     functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.transform]
     form: expression
-    note: 'Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
-      and no kept direction has a zero first entry. The bad inputs differ between cases: booleans, counts out of
-      range, wrong shapes and non-finite, complex or non-numeric entries. `X_dependent` is one whose covariance
-      has a slightly negative eigenvalue in floating point.'
-    sets: 3
+    note: Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
+      and no kept direction has a zero first entry. The bad inputs differ between cases. `X_dependent` is one whose
+      covariance has a slightly negative eigenvalue in floating point. Every invalid `X` has at least `n_keep` columns
+      and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite, or
+      its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+    sets: 6
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
     - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
@@ -9014,18 +9043,27 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when transform receives an invalid matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).transform(X_more_invalid),
       under: substituted, raises: ValueError}
-    - {what: exactly one eigh call on the sample covariance for each successful fit, place: checklist}
-    - {what: ValueError before decomposition when the covariance is non-finite, place: checklist}
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+      under: substituted, invariant: true}
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+        X_fails))', under: substituted, invariant: true}
+    - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
+        X_fails).transform(X_more)', under: substituted, raises: ValueError}
+    - {what: 'one call of np.linalg.eigh for a fit, on the sample covariance', place: part, observe: '(lambda seen:
+        len(seen) == 1 and np.allclose(seen[0], np.cov(np.transpose(X_fit)), rtol=0, atol=1e-10))(eigh_calls(NumpyPCA(n_keep),
+        X_fit))', under: substituted, predicate: true}
+    - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
+        X_fails)) == 0', under: substituted, predicate: true}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
-    - {what: 'fit is atomic: a failed first fit leaves the model unfitted, and a failed refit keeps all four arrays',
-      place: checklist}
     - {what: ratios scaled by the largest eigenvalue so that a huge finite spectrum does not overflow, place: checklist}
     - {what: 'no input is mutated, and the given contract check runs without an error', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn, scipy], scope: {functions: [NumpyPCA]}}
     reviewed: f1012228e4ad3e69
-    review_digest: 9970f49d2f6a88a2
+    review_digest: b278eca03e63eec3
   - id: C9-p23
     fingerprint: a115e9501ef9bd6a
     kind: code
@@ -9047,16 +9085,20 @@ units:
       _ratio_model_p23, _state_before_failed_refit_p23, _scores_before_failed_refit_p23, _hat_before_failed_refit_p23]
     functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.fit_transform, NumpyPCA.inverse_transform, NumpyPCA.transform]
     form: expression
-    note: 'Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
-      and no kept direction has a zero first entry. The bad inputs differ between cases: booleans, counts out of
-      range, wrong shapes or widths, empty rows and non-finite entries.'
-    sets: 3
+    note: Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
+      and no kept direction has a zero first entry. The bad inputs differ between cases. `X_dependent` is one whose
+      covariance has a slightly negative eigenvalue in floating point. Every invalid `X` has at least `n_keep` columns
+      and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite, or
+      its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+    sets: 6
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
     - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
         np.sign(model.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true, strict: float}
     - {what: explained_variance_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_, under: substituted,
       strict: float}
+    - {what: explained_variance_ has no negative entry when the columns of X are dependent, place: part, observe: 'np.all(NumpyPCA(X_dependent.shape[1]).fit(X_dependent).explained_variance_
+        >= 0)', under: substituted, predicate: true}
     - {what: explained_variance_ratio_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_ratio_,
       under: substituted, strict: float}
     - {what: fit returns self, place: part, observe: '(lambda model: model.fit(X_fit) is model)(NumpyPCA(n_keep))',
@@ -9082,11 +9124,21 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when inverse_transform receives an invalid score matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).inverse_transform(Z_invalid),
       under: substituted, raises: ValueError}
-    - {what: 'exactly one eigh call for each successful fit, and one fit for each fit_transform', place: checklist}
-    - {what: ValueError before decomposition when the covariance is non-finite, place: checklist}
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+      under: substituted, invariant: true}
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+        X_fails))', under: substituted, invariant: true}
+    - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
+        X_fails).transform(X_more)', under: substituted, raises: ValueError}
+    - {what: 'one call of np.linalg.eigh for a fit, on the sample covariance', place: part, observe: '(lambda seen:
+        len(seen) == 1 and np.allclose(seen[0], np.cov(np.transpose(X_fit)), rtol=0, atol=1e-10))(eigh_calls(NumpyPCA(n_keep),
+        X_fit))', under: substituted, predicate: true}
+    - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
+        X_fails)) == 0', under: substituted, predicate: true}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
-    - {what: 'fit is atomic: a failed first fit leaves the model unfitted, and a failed refit keeps all four arrays',
-      place: checklist}
+    - {what: one fit for each fit_transform, place: checklist}
     - {what: 'ratios scaled by the largest eigenvalue, and all zero only when that maximum is zero', place: checklist}
     - {what: 'no input is mutated, no public fixture is hard-coded, and the given contract check runs without an
         error', place: checklist}
@@ -9095,8 +9147,11 @@ units:
     - {what: 'Part B why matching sklearn PCA on one fixture does not certify the class, with at least two requirements
         left unchecked', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
+    forbid:
+    - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
+      scope: {functions: [NumpyPCA]}}
     reviewed: a115e9501ef9bd6a
-    review_digest: 8e7662d0abceb982
+    review_digest: c75c61b93c46a14c
   - id: C9-p24
     fingerprint: ef02e09afbe487a4
     kind: code
@@ -9125,8 +9180,10 @@ units:
     form: expression
     note: Each case fits the class with n_keep components on its own X_fit, whose variances clearly differ. X_flat
       has four features and centered rank two; the largest variance of X_repeated is repeated. No kept direction
-      of X_fit has a zero first entry. The bad inputs differ between cases.
-    sets: 3
+      of X_fit has a zero first entry. The bad inputs differ between cases. Every invalid `X` has at least `n_keep`
+      columns and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite,
+      or its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+    sets: 6
     answers:
     - {what: subspace_projector, place: part, observe: subspace_projector(NumpyPCA(n_keep).fit(X_fit)), under: substituted,
       strict: float}
@@ -9138,6 +9195,8 @@ units:
         X_flat, atol=ATOL, rtol=RTOL))(NumpyPCA(2).fit(X_flat))', under: substituted, predicate: true}
     - {what: 'four components of centered rank-two data: the variances, the last two of them zero', place: part,
       observe: NumpyPCA(4).fit(X_flat).explained_variance_, under: substituted, strict: float}
+    - {what: explained_variance_ has no negative entry for centered rank-two data, place: part, observe: np.all(NumpyPCA(4).fit(X_flat).explained_variance_
+        >= 0), under: substituted, predicate: true}
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
     - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
         np.sign(model.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true, strict: float}
@@ -9165,17 +9224,29 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when inverse_transform receives an invalid score matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).inverse_transform(Z_invalid),
       under: substituted, raises: ValueError}
-    - {what: exactly one eigh call for each successful fit, place: checklist}
-    - {what: ValueError before decomposition when the covariance is non-finite, place: checklist}
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+      under: substituted, invariant: true}
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
+        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+        X_fails))', under: substituted, invariant: true}
+    - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
+        X_fails).transform(X_more)', under: substituted, raises: ValueError}
+    - {what: 'one call of np.linalg.eigh for a fit, on the sample covariance', place: part, observe: '(lambda seen:
+        len(seen) == 1 and np.allclose(seen[0], np.cov(np.transpose(X_fit)), rtol=0, atol=1e-10))(eigh_calls(NumpyPCA(n_keep),
+        X_fit))', under: substituted, predicate: true}
+    - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
+        X_fails)) == 0', under: substituted, predicate: true}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
-    - {what: 'fit is atomic: a failed first fit leaves the model unfitted, and a failed refit keeps all four arrays',
-      place: checklist}
     - {what: 'ratios scaled by the largest eigenvalue, and all zero only when that maximum is zero', place: checklist}
     - {what: 'no input is mutated, no repeated component row is sign-fixed or sorted to match an order, and the
         given contract check runs without an error', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
+    forbid:
+    - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
+      scope: {functions: [NumpyPCA, subspace_projector]}}
     reviewed: ef02e09afbe487a4
-    review_digest: 78d6a7e192e15259
+    review_digest: 2e9c6efa4b5e3cc3
 - unit: C10-cnn-transfer
   concepts:
   - concept: convolution
