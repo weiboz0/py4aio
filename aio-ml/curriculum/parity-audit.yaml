@@ -5039,8 +5039,8 @@ units:
     inputs: {SEED: given, 'X, y': given, ks: given}
     names: [X_tr, X_te, y_tr, y_te, k, cv_means, best_k, best_pipe, test_acc]
     form: self
-    fallback: The means, the chosen k and the accuracy are counts of rows or a choice, so none may be scored in
-      Set C. The parts left would score only the split, a line that the statement prints.
+    fallback: The answers are an accuracy, means of accuracies and a chosen k. None of them may be scored in Set
+      C, and the parts left would score only the split, a line that the statement prints.
     answers:
     - {what: 'X_tr, X_te, y_tr and y_te', place: self}
     - {what: 'cv_means, as a NumPy array: each value is the mean 5-fold score that was measured, not typed in',
@@ -5053,7 +5053,7 @@ units:
     - {what: 'the bans that Check cannot see: no candidate scored on the test rows, no scaling outside the pipeline,
         no other model', place: self}
     reviewed: 24a4e0b17ed65133
-    review_digest: 75287a79b2698543
+    review_digest: 56ce13947512ab0d
   - id: C4-p16
     fingerprint: db770096e83c2fcf
     kind: code
@@ -6990,10 +6990,10 @@ units:
     - {what: '(f) the conclusion: the lower bound against the exact zero count', place: checklist}
     - {what: '(f) the conclusion: what the zero-eigenvalue directions mean geometrically', place: checklist}
     - {what: '(f) the conclusion: why the useful ceiling is the revealed rank', place: checklist}
-    - {what: '`symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and `rank4_buys_nothing` are computed from
-        the arrays, not typed in', place: checklist}
+    - {what: 'computed from the arrays, not typed in: `symmetry_ok`, `reconstruction_gap`, `zero_block_energy` and
+        `rank4_buys_nothing`', place: checklist}
     reviewed: 5535fd6afe507715
-    review_digest: 7f6eea5765fd43c7
+    review_digest: 6f8c845740066847
 - unit: C7-pytorch
   concepts:
   - concept: python-inheritance
