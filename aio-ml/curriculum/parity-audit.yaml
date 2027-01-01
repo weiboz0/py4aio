@@ -8093,57 +8093,60 @@ units:
     cell: c11s1003
     heading: 1. Logits, probabilities, and the class axis
     tryit: program
-    task: Find a row of logits whose softmax is a given row of probabilities, stack it with a second row, and show
-      that each row is normalized over its own classes.
+    task: Write a function that finds, for a table of wanted probabilities, rows of logits whose softmax gives them
+      back, with every logit inside a given range of nonnegative numbers; many answers are right.
   - concept: cross-entropy-loss
     notebook: lessons/01-softmax-and-cross-entropy.ipynb
     cell: c11s1007
     heading: 3. Cross-entropy is negative log likelihood
     tryit: program
-    task: Two classifiers make the same right and wrong decisions; from their probabilities and the labels, compute
-      both mean losses and find the example that separates them most.
+    task: Two classifiers make the same decisions; from their probabilities and the labels compute both mean losses,
+      find the example whose two losses differ most, and tell whether the order of the two means changes without
+      it.
   - concept: manual-backpropagation
     notebook: lessons/02-manual-backpropagation.ipynb
     cell: c11s2003
     heading: 1. Computation graphs and local derivatives
     tryit: program
-    task: For a product followed by a shift and a cube, store the forward values, then multiply local derivatives
-      backward to get the slope with respect to each of the three inputs.
+    task: For a weighted sum followed by an exponential and a squared error, compute the forward values, then go
+      backward to the derivative for every entry of `w`, for the shift and for the measured value.
   - concept: autograd-training
     notebook: lessons/04-pytorch-autograd-and-optimizers.ipynb
     cell: c11s4003
     heading: 1. Dynamic graphs, leaves, and `requires_grad`
     tryit: answer
-    task: In a short graph with one tracked leaf, one untracked input and one intermediate result, say which `.grad`
-      is filled after `backward`, compute it, and say whether the leaf has moved.
+    task: In a short graph with used and unused tracked leaves, an untracked input and an intermediate result, count
+      the tensors that hold a gradient after `backward`, and give one gradient and the value of its leaf.
   - concept: torch-optimizers
     notebook: lessons/04-pytorch-autograd-and-optimizers.ipynb
     cell: c11s4009
     heading: 4. Optimizer ordering is a state machine
     tryit: answer
-    task: Given a starting parameter value, a learning rate and the gradient that each of two batches produces,
-      compute the value after both plain gradient steps with clearing and without it.
+    task: For two plain SGD steps whose gradients depend on the parameter, compute the final value with the clearing
+      line at the top of the loop, without it, and at the end of the loop.
   - concept: trained-mlp
     notebook: lessons/03-numpy-mlp-training.ipynb
     cell: c11s3009
     heading: 4. Update ordering and a complete training loop
     tryit: program
-    task: Run the training loop on the small data set once with every gradient complete before any update, and once
-      updating the last layer too early, and compare the two loss records.
+    task: 'With a gradient function given for a small regression network, write one pass over given mini-batches:
+      one step for each batch, each loss logged at the right moment, and the starting parameters left unchanged.'
   - concept: batch-normalization
     notebook: lessons/05-batchnorm-and-dropout.ipynb
     cell: c11s5003
     heading: 1. Batch normalization forward pass
     tryit: program
-    task: Normalize a batch feature by feature, then add a constant to one column of the input and flip the sign
-      of another, and show which normalized columns change and how.
+    task: From a normalized batch whose inputs are lost, give the normalized batch after every column was rescaled
+      and shifted, and tell which entries can change when one reading of the batch is replaced.
   - concept: dropout
     notebook: lessons/05-batchnorm-and-dropout.ipynb
     cell: c11s5009
     heading: 4. Inverted dropout preserves expectation
     tryit: answer
-    task: A colleague masks activations but forgets to rescale them; for a given drop probability, give the average
-      training output and the factor that evaluation would then need.
+    task: A colleague masks the activations twice and never rescales them; for a linear unit with a constant term
+      behind the masks, give the average training output, the output for one given pair of masks once the missing
+      rescaling is put in, and the one factor on its weights that makes evaluation agree with the average of the
+      faulty code.
   items:
   - id: C8-p01
     fingerprint: 7eb67d93f3fb18d9
