@@ -115,4 +115,16 @@ Near a Set B, C or mock problem, so judged first: 020 causal language modeling (
 
 ## Content Review
 
+**Gate CLOSED (2026-12-31).** Codex gpt-6.1-terra in six slices, blind first, then two packets on the repairs and three on kinds, disclosure and neighbors; Opus 5.6 in two halves, blind first. All blind answers of both agree with the solutions: 7 scored items, 26 Try-its. Kinds and forms of all 148 practice items checked by both.
+
+### Round 1 (353f6ff)
+- **[codex] gpt-6.1-terra: REJECT** in five slices, APPROVE WITH NITS for B2-024. **[opus] Opus 5.6: APPROVE WITH NITS** for both halves.
+- `[FIXED]` A program blind to one entry of the adjacency matrix passed (B2-021 p24); calls that do the same as banned ones (B2-019 p10); invalid inputs never tried in one role (B2-019 p06, found by the repair's own sweep).
+- `[FIXED]` A second reading of what is stored (autoencoder box); a question that needed only an earlier unit (GAN box: it now asks about the discriminator); rules of Book 1 named with their place (three boxes); rounded terms that did not add up.
+- `[WONTFIX]` Bans of B2-019 p07 and p10 that are wider than before: decided at the plan gate, and the statements say so. Spaces inside the brackets of a short answer: the same for every short answer of both books; it goes with the plan on variants.
+
+### Round 2 (392d5b4)
+- **[opus] Opus 5.6: APPROVE** for B2-022 to B2-024, **APPROVE WITH NITS** for B2-019 to B2-021 (one test value, `[FIXED]`).
+- **[codex] gpt-6.1-terra: APPROVE** and **APPROVE WITH NITS** on the repairs; **APPROVE** on kinds of all items, on disclosure of the scored items, and on the nearest neighbors of all 26 boxes.
+
 ## Post-Execution Report
