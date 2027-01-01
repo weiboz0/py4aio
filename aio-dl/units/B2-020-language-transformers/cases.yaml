@@ -1,0 +1,45 @@
+cases_version: 1
+unit: B2-020-language-transformers
+items: {}
+try-its-complete: true
+try-its:
+  b2020-try-learned-token-embedding:
+    concept: learned-token-embedding
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four truth values, written (a, b, c, d)'}
+  b2020-try-embedding-training:
+    concept: embedding-model-training
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  b2020-try-language-transformer:
+    concept: language-transformer
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five whole numbers, written (a, b, c, d, e)'}
+  b2020-try-causal-language-modeling:
+    concept: causal-language-modeling
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'A list of whole numbers, written [a, b], as long as you need'}
+  b2020-try-pretraining-objectives:
+    concept: nlp-pretraining-objectives
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  b2020-try-masked-language-modeling:
+    concept: masked-language-modeling
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five integers, written (a, b, c, d, e)'}
+  b2020-try-fine-tuning:
+    concept: nlp-fine-tuning-protocol
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}
+  b2020-try-task-design:
+    concept: transformer-nlp-task-design
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Three whole numbers, written (a, b, c)'}

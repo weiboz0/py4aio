@@ -1,0 +1,25 @@
+cases_version: 1
+unit: B2-021-cross-modal-transformers-vision
+items: {}
+try-its-complete: true
+try-its:
+  b2021-try-vision-transformers:
+    concept: vision-transformers
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2021-try-object-detection:
+    concept: object-detection
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five whole numbers, written (a, b, c, d, area)'}
+  b2021-try-unet:
+    concept: unet
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  b2021-try-graph-messages:
+    concept: graph-neural-network-transformer-applications
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
