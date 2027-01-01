@@ -570,4 +570,82 @@ normal_check_p24 = np.allclose(normal_gaps_p24, np.zeros(len(t_grid)), atol=ATOL
 orthogonal_check_p24 = np.allclose(row_null_dot_p24, 0, atol=ATOL, rtol=RTOL)
 minimum_index_p24 = np.argmin(norms_p24)
 ''')],
+    # The unit's in-class Try-its (plan aio-011), solved from the statements and the lesson text above them.
+    "c2-try-linear-regression": [("opus: old = (new - shift) / scale, put into the old rule", '''\
+new_w = old_w / unit_scale
+new_b = old_b - np.sum(new_w * unit_shift)
+'''), ("opus: a model is known from its predictions at 0 and at the unit rows", '''\
+def old_rule(new_rows):
+    return ((new_rows - unit_shift) / unit_scale * old_w).sum(axis=-1) + old_b
+
+
+new_b = float(old_rule(np.zeros(len(old_w))))
+new_w = old_rule(np.eye(len(old_w))) - new_b
+''')],
+    "c2-try-mse-loss": [("opus", '''\
+total = n_rows * mse_before
+without = total - (row_pred - typed_target) ** 2
+mse_fixed = (without + (row_pred - true_target) ** 2) / n_rows
+mse_dropped = without / (n_rows - 1)
+'''), ("opus: only the change, and the other squares as an average", '''\
+wrong_square = (row_pred - typed_target) ** 2
+right_square = (row_pred - true_target) ** 2
+mse_fixed = mse_before + (right_square - wrong_square) / n_rows
+mse_dropped = mse_before + (mse_before - wrong_square) / (n_rows - 1)
+''')],
+    "c2-try-normal-equations": [("opus", '''\
+joint_beta = np.linalg.solve(gram_a + gram_b, rhs_a + rhs_b)
+'''), ("opus: the pseudoinverse of the joint Gram matrix", '''\
+joint_gram = np.sum([gram_a, gram_b], axis=0)
+joint_rhs = np.sum([rhs_a, rhs_b], axis=0)
+joint_beta = np.linalg.pinv(joint_gram) @ joint_rhs
+''')],
+    "c2-try-rank-and-pseudoinverse": [("opus: a settled row is its own projection onto the row space", '''\
+P_row = np.linalg.pinv(seen_rows) @ seen_rows
+settled = np.abs(fresh_rows @ P_row - fresh_rows).max(axis=1) < 1e-9
+'''), ("opus: a settled row adds nothing to the rank", '''\
+rank_seen = np.linalg.matrix_rank(seen_rows)
+settled = np.array([
+    bool(np.linalg.matrix_rank(np.vstack([seen_rows, row])) == rank_seen) for row in fresh_rows
+])
+'''), ("opus: the null part of each coordinate direction must not move a prediction", '''\
+n_columns = seen_rows.shape[1]
+null_part = np.eye(n_columns) - np.linalg.pinv(seen_rows) @ seen_rows
+settled = []
+for row in fresh_rows:
+    moves = [abs(np.sum(row * null_part[:, j])) for j in range(n_columns)]
+    settled.append(max(moves) < 1e-9)
+settled = np.array(settled)
+''')],
+    "c2-try-l2-regularization": [("opus", '''\
+switch_lam = (mse_rule2 - mse_rule1) / (np.sum(w_rule1 ** 2) - np.sum(w_rule2 ** 2))
+'''), ("opus: the gap between the losses is a line in lambda", '''\
+def gap(lam):
+    ridge1 = mse_rule1 + lam * (w_rule1 ** 2).sum()
+    ridge2 = mse_rule2 + lam * (w_rule2 ** 2).sum()
+    return ridge1 - ridge2
+
+
+switch_lam = -gap(0) / (gap(1) - gap(0))
+''')],
+    "c2-try-l1-regularization": [("opus", '''\
+right_slopes = mse_slopes + np.where(lasso_w >= 0, lasso_lam, -lasso_lam)
+left_slopes = mse_slopes + np.where(lasso_w > 0, lasso_lam, -lasso_lam)
+'''), ("opus: an ordinary pull, and the two sides of the kink", '''\
+pull = lasso_lam * np.sign(lasso_w)
+at_kink = lasso_lam * (lasso_w == 0)
+right_slopes = mse_slopes + pull + at_kink
+left_slopes = mse_slopes + pull - at_kink
+''')],
+    "c2-try-sparsity": [("opus: the largest pull that must go sets the strength", '''\
+sizes = np.sort(np.abs(feature_pulls))[::-1]
+needed_lam = 2 * sizes[n_keep]
+'''), ("opus: only the strengths 2|a| can change the count", '''\
+needed_lam = np.inf
+for size in np.abs(feature_pulls):
+    lam = 2 * size
+    used = np.sum(np.abs(feature_pulls) > lam / 2)
+    if used <= n_keep:
+        needed_lam = min(needed_lam, lam)
+''')],
 }
