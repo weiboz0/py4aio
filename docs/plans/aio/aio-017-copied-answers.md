@@ -1,6 +1,6 @@
 # aio-017 — Problems whose answer stands in a lesson
 
-**Status:** draft v4.
+**Status:** draft v5.
 **Repository:** py4aio only. Nothing goes to py4kids (design 020, step "The AI copy in py4kids": it takes no new content).
 **Diagnosis:** two independent surveys of both books on main `48c3dbf` (Codex `gpt-6.3-astra`; Opus 5.6): lessons, overviews, reviews and Try-its against all 585 practice problems and both mock tests.
 
@@ -14,9 +14,8 @@ The points of a challenge problem, of a mock question, or of a number to be foun
 
 - Teaching a method and then practising it is right. **No theorem, method or library call leaves a lesson,** because nothing may be assessed that was not taught.
 - **The copy test.** After the repair: can the deliverable be made by pasting something that the student already has, and renaming? What the student has is the lessons, overviews, reviews, Try-its with their keys, **the statements of all other problems,** **and the solutions of Set A, which the student edition prints,** of this unit and all earlier ones. New numbers pass this test only where a number is the deliverable; where a function or a proof is the deliverable, the demand must change.
-- **Set C** must pass it in the greater part of its scored parts. The rest may be **helpers:** steps whose code a lesson shows, and whose own check gives partial credit for numbers that are new. **In a mock** every question that has points of its own must pass it.
-- **Rules that must be quoted word for word,** such as the declaration of outside help in C11's write-ups, are no answers and are free of it.
-- Each part that stays a helper is named below or in the report, with its own reason.
+- **What must pass it: each demand that the tables of phases A, B and C change or add.** It is judged on that demand, by a person (phase D 1), not by counting a problem's scored parts: those also hold checks of steps that the lesson builds and the problem uses, and written work that no check sees. Existing checks stay.
+- **What may stay as it is,** in Set C and the mocks: a step that a lesson builds and a larger task uses (a helper, scored or not); a mock question of five points that tests recall or one library call (5.2, 5.6, 5.8); an exact restatement of a rule of the contest, and the finding of a breach of it (the CPU/GPU boundary in C11's write-ups, which the coverage map wants practised). The report names each one that a survey or a review of this plan calls a copy, with its own reason.
 - **Set B** keeps its many problems that ask for a taught function or proof (about 60): rehearsing the exam's standard tasks is their purpose. Repaired are those where the **asked result** itself is already printed.
 - **Set A** is not touched.
 
@@ -45,7 +44,7 @@ With them: answer keys, rubric, `spec` and provenance in the manifest, the strin
 | C9 p18, with p08 and p10 (Set B) | 04 §3 to §6: the same ribbon, scores, pairs, stretch and ratio; the metric and both searches as code | problems: one curve of their own for all three, with a parameter that measures length along it, and no more "Session 4's ribbon". p18 besides: its metric weighs intruders by their true place and lost neighbours by their place in the view, because their bare numbers are equal; the search for pairs and the stretch are helpers |
 | C9 p23 | 02 §5: the class | problem: one further method that no lesson has: a model with fewer components made from a fitted one, without a new fit, with its ratios right. The class itself is a helper (also in p22), and the lesson keeps it: it is the unit's first evidence for that concept |
 | C9 p24 | 02 §5, §6: the class and the projector, and nothing else is asked | problem: the cut goes through a repeated eigenvalue: two right fits may then keep different subspaces, and may not when the whole block is kept. To show on a case of its own, with reasons; comparing two fitted models is a helper, with unequal sizes and unfitted models as named cases |
-| C10 p18 (a), (b) | 01 §8: both functions, and the labelled pair | lesson: the fraction of active cells stays as the worked mean over two axes; `np.diff` along an axis on a small array; roughness as formula and words; stacks built in another way. Checkpoint 8.2 follows. Problem: the share of cells above a given level, for a whole stack |
+| C10 p18 (a), (b) | 01 §8: both functions, and the labelled pair | lesson: the fraction of active cells stays as the worked mean over two axes; `np.diff` along an axis on a small array; roughness as formula and words; stacks built in another way. Checkpoint 8.2 follows. The share itself stays in p18 as a helper; its numbers are new, and the roughness and the judgment are the work |
 | C10 p20 (a) | 01 §7 example 2 and Checkpoint 7.2: the same number | lesson: other kernels. In (d) `rf` is a helper: the points are the minimal depths and the measured case |
 | C11 p13, p14, p17, p18, with p08 (Set B) | 02 and 03: the same split and its scores | problems: one split of their own, with a seed that no lesson uses; same model, settings and metric as taught, and where p13 and p08 sweep, another list of `n_neighbors`. In p14 the flow is a helper; its audit is its own work. p18's raw draft must still look better by accuracy than by macro-F1; the seed is not chosen by any score. The text says that a campaign keeps one split, so that nobody learns to shop for one |
 | C11 p15, p17, p18, rows 3 and 4 | 04 §3, and an option of Set A's p01: the finished excerpt; 04 and review: the formula with its reading | lesson: the excerpt's repair shown on another function. Problems: the excerpt is of a function with a line of the contract that p01's lacks. In p15 and p18 the formula to be repaired is another taught metric, not F1, with other faults; p17 keeps its metric and fills the formula with its own run's values for each class |
@@ -55,7 +54,7 @@ With them: answer keys, rubric, `spec` and provenance in the manifest, the strin
 | B2-024 p18 | 04 §7: the complete procedure | lesson: two steps and the naming on a small table in the plane, the rest in words; the unit's rows no longer there. `torch.cdist`, ties and the empty cluster stay taught |
 | B2-019 p17 | 04 §3, §4: the same row of tokens | lesson: another row of tokens, with its probes |
 
-**Left, by the helper exception:** C5 p16 (c); C12 p30 (1), whose solver is also p13's printed solution (own work: counts of repairs, validation, parts 2 to 5); F3 p13 (a); B2-023 p17, p18, p19; C12 p27 (1). The remaining near copies of the surveys in Set C are left too. The report lists every row of Set C and the mocks that a survey names, with "repaired" or "left, because", each with its own reason.
+**Left, by the helper exception:** C5 p16 (c); C12 p30 (1), whose solver is also p13's printed solution (own work: counts of repairs, validation, parts 2 to 5); F3 p13 (a); B2-023 p17, p18, p19; C12 p27 (1). The remaining near copies of the surveys in Set C are left too.
 
 ## Phase C — Set B, asked result printed already
 
@@ -112,3 +111,8 @@ All `[FIXED]` in v3.
 - **[opus] Opus 5.6: REJECT** for one sentence: on the mock's own matrix the withheld diagonal can be found again, so "not determined" would be a wrong key. With a small case of its own: APPROVE WITH NITS, no further round.
 
 All `[FIXED]` in v4.
+
+### Round 4 (35666d5, v4)
+- **[codex] gpt-6.3-astra: REJECT,** for the three rules as worded (a majority of scored parts, every mock question, quoted declarations) and C10 p18's share of active cells. All changed repairs are found sound.
+
+`[FIXED]` in v5: the copy test is asked of each demand that this plan changes or adds, and what may stay is named by kind. `[WONTFIX]` 5.2, 5.6 and 5.8 change: recall and single calls are what such questions test.
