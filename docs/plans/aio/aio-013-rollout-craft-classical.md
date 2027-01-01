@@ -1,6 +1,6 @@
 # Plan aio-013 — Roll-out 4: scored checks and Try-its for C11 and C12
 
-**Status:** plan gate, v3.
+**Status:** plan gate CLOSED on v3 (2026-12-31).
 **Spec:** design 019 v6 D3 to D9 and §3; the mechanisms of aio-006 and aio-007; the Condition and Rules of aio-008, the swept rules and sliced gate of aio-011, and what aio-012 settled bind here.
 **Repository:** py4aio only. By the owner's decision of 2026-12-31 books and base code are separated (design 020); no new AI content goes into py4kids. The website's own browser run, id ledger, mirror and deployment belong to that separation's plan and are not part of this one.
 **Needs first:** aio-011 and aio-012 merged; the branch is then rebuilt on `main`.
@@ -109,3 +109,10 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 ### Round 2 (96a2871, v2)
 - **[codex] gpt-6.3-astra: REJECT.** Nine of eleven closed; two `[FIXED]` in v3: where the harness gets the runner; the model comparison's missing evidence.
 - **[opus] Opus 5.6: APPROVE WITH NITS.** All closed; five nits `[FIXED]` in v3.
+
+### Round 3 (69c11e2, v3): CONSENSUS
+- **[codex] gpt-6.3-astra: APPROVE.** All eleven findings closed. [opus] Opus 5.6 had approved v2; its nits are in v3.
+
+## Content Review
+
+## Post-Execution Report
