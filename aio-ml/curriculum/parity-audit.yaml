@@ -2907,66 +2907,66 @@ units:
     cell: ca2489ce
     heading: '2. Supervised Learning: Data with Answers Attached'
     tryit: answer
-    task: For a described table of patient records, name the label column if there is one, say whether the task
-      is supervised, and give the fact that decides it.
+    task: 'One table of past pupils and four goals: for each goal, give the number of the label column, or 0 when
+      the table as it is does not make it a supervised task.'
   - concept: clustering-concept
     notebook: lessons/01-learning-and-task-types.ipynb
     cell: 28e81f55
     heading: 3. Unsupervised Learning and Clustering
     tryit: program
-    task: Mark each unlabeled song length with its group by cutting at the widest gap, keeping the songs in their
-      original order.
+    task: Given the cluster numbers that two programs gave to the same songs, decide whether the two programs found
+      the same clusters.
   - concept: train-test-split
     notebook: lessons/02-generalization-train-test-overfitting.ipynb
     cell: 117a84e1
     heading: 1. Why Honest Measurement Needs Held-Out Data
     tryit: program
-    task: Hold out the tail of an already shuffled table as the test set, then score a given rule on the held-out
-      rows alone.
+    task: From shuffled photos of plants, several for each plant, and a rule built on the first ones, mark the test
+      photos that are a fair question for a rule meant for new plants, and score the rule on these alone.
   - concept: overfitting
     notebook: lessons/02-generalization-train-test-overfitting.ipynb
     cell: fda276e4
     heading: 4. The Threshold Rule and the Scoreboard
     tryit: program
-    task: Build a lookup-table rule and a cutoff rule for the same noisy rows, and show by their training and test
-      accuracy which one overfits.
+    task: Given training labels with typing errors, the corrected labels and the answers of several rules, return
+      each rule's training accuracy and the fraction of the errors on which it shows overfitting.
   - concept: bias-variance-intuition
     notebook: lessons/02-generalization-train-test-overfitting.ipynb
     cell: 9b56b72a
     heading: 5. Flexible Rules, Rigid Rules
     tryit: answer
-    task: Given the training and test scores of three rules over several re-deals, place each rule as too rigid,
-      too flexible or in between, and cite the evidence.
+    task: 'Four kinds of rule each learned from five different samples and answered the same question: give a code
+      for too rigid, in between or too flexible for each.'
   - concept: accuracy-precision-recall
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 9e4fcd2d
     heading: 2. Accuracy, Precision, Recall, and F1
     shares_cell_with: f1-score
     tryit: program
-    task: Compute precision and recall from two label arrays, then again with the other class called positive, and
-      say which numbers changed.
+    task: From the number of emails, the number of spam emails, the recall and the precision of a filter, recover
+      its false alarms and its accuracy.
   - concept: f1-score
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 9e4fcd2d
     heading: 2. Accuracy, Precision, Recall, and F1
     shares_cell_with: accuracy-precision-recall
     tryit: program
-    task: For several precision and recall pairs, compute F1 beside the ordinary average and find the pair where
-      the two disagree most.
+    task: Write a function that returns the recall a detector needs for a wanted F1 at a fixed precision, or -1
+      when no recall can give it.
   - concept: f1-macro
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 2bb1d7c9
     heading: 3. Macro-F1 for More Than Two Classes
     tryit: program
-    task: From each class's hits, predicted total and actual total, compute the macro-F1 and find the class that
-      lowers it most.
+    task: From the macro-F1, the F1 of all classes but one, and the actual and predicted totals of that class, recover
+      its F1 and its number of hits.
   - concept: class-imbalance
     notebook: lessons/03-metrics-and-imbalance.ipynb
     cell: 4af6118d
     heading: '4. When Accuracy Lies: Class Imbalance'
     tryit: program
-    task: Make label arrays with an ever rarer positive class, and tabulate the accuracy and the recall of a rule
-      that always predicts negative.
+    task: Find how many easy negatives must be added to a test to lift a detector's accuracy to an advertised value,
+      and the F1 after that.
   items:
   - id: C1-p01
     fingerprint: c0cab52bd4bea340
@@ -5921,9 +5921,9 @@ units:
     - {what: stds_a, place: part, observe: np.log10(stds_a), under: printed}
     - {what: stds_b, place: part, observe: np.log10(stds_b), under: printed}
     - {what: stds_c, place: part, observe: np.log10(stds_c), under: printed}
-    - {what: 'final_a, final_b and final_c', place: part, observe: 'all(isinstance(final, float) and list(stds).index(final)
-        + 1 == len(stds) for stds, final in ((stds_a, final_a), (stds_b, final_b), (stds_c, final_c)))', under: printed,
-      predicate: true}
+    - {what: 'final_a, final_b and final_c', place: part, observe: 'all(isinstance(final, float) and final in list(stds)
+        and list(stds).index(final) + 1 == len(stds) for stds, final in ((stds_a, final_a), (stds_b, final_b), (stds_c,
+        final_c)))', under: printed, predicate: true}
     - {what: which_stable, place: checklist, presence: {name: which_stable, kind: text}}
     - {what: (c) the justification by the per-layer factor for all three scalings, place: checklist}
     - {what: no loop but the one over the layers, place: checklist}
@@ -5931,7 +5931,7 @@ units:
     - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
       scope: editor}
     reviewed: 067960c0ce7c94c0
-    review_digest: 594139a211909b86
+    review_digest: 2d7f858f4fcc9129
   - id: C6-p11
     fingerprint: 505de1b25f9936b4
     kind: proof
@@ -6124,7 +6124,7 @@ units:
     sets: 2
     answers:
     - {what: W_hull, place: part, observe: W_hull, under: substituted}
-    - {what: b_hull, place: part, observe: b_hull, under: substituted}
+    - {what: b_hull, place: part, observe: b_hull, under: substituted, combinations: 1000000000}
     - {what: 'region_indicator with three of the detectors, all 2,000 points (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
         2000)), region_indicator(pts, np.asarray(W_hull)[1:4], np.asarray(b_hull)[1:4]))', under: substituted}
     - {what: 'region_indicator with all the detectors, all 2,000 points (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(3).normal(size=(40,
@@ -6149,7 +6149,7 @@ units:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.tensordot, matmul, 'method:dot', transpose],
       scope: editor}
     reviewed: ca2694b4a8a41dbf
-    review_digest: 413997ce31f48bf1
+    review_digest: f422a5b85baab460
   - id: C6-p18
     fingerprint: b378d9fca849df59
     kind: code
@@ -6174,7 +6174,7 @@ units:
     form: expression
     sets: 10
     answers:
-    - {what: mlp_relu, place: part, observe: 'mlp_relu(x, W1, b1, w2, b2)', under: substituted}
+    - {what: mlp_relu, place: part, observe: 'np.ravel(mlp_relu(x, W1, b1, w2, b2))', under: substituted}
     - {what: 'W1_f1, b1_f1, w2_f1 and b2_f1, on the whole grid', place: part, observe: '[np.shape(part) for part
         in (W1_f1, b1_f1, w2_f1, b2_f1)] == [(2, 1), (2,), (1, 2), (1,)] and np.allclose(np.ravel(mlp_relu(np.reshape(grid,
         (-1, 1)), np.asarray(W1_f1), np.asarray(b1_f1), np.asarray(w2_f1), np.asarray(b2_f1))), target1, rtol=0,
@@ -6198,7 +6198,7 @@ units:
       scope: editor}
     - {banned: [np.interp], scope: {functions: [mlp_relu]}}
     reviewed: b378d9fca849df59
-    review_digest: c2e5d16e249d4101
+    review_digest: 3484dd41030cafaf
   - id: C6-p19
     fingerprint: db54b9e2e060524c
     kind: code
@@ -6296,45 +6296,45 @@ units:
     cell: 1e585744
     heading: 2. The Eigen Equation $S q = \lambda q$
     tryit: program
-    task: For each column of a table of candidate vectors, decide whether a given matrix only stretches it, and
-      return the signed stretch factor or a missing value.
+    task: Given a matrix with one lost entry and one eigenvector of the true matrix, recover the eigenvalue and
+      the lost entry.
   - concept: spectral-decomposition
     notebook: lessons/02-spectral-decomposition.ipynb
     cell: 4917e9a4
     heading: 3. The Spectral Decomposition $S = Q \Lambda Q^{\mathsf T}$
     tryit: program
-    task: Build a symmetric matrix that stretches given perpendicular unit axes by chosen factors, one of them negative,
-      then show that it does so to each axis.
+    task: Given a symmetric matrix with positive eigenvalues that acts like several equal steps in a row, build
+      the symmetric matrix of one step.
   - concept: svd
     notebook: lessons/03-svd.ipynb
     cell: 8ab4c2c4
     heading: 2. Reading $W = U \Sigma V^{\mathsf T}$
     shares_cell_with: singular-values
     tryit: program
-    task: Three arrays are claimed to be the factors of a rectangular matrix; test each clause of the definition
-      and report the clause that fails.
+    task: From the singular values and the right factor alone, with the left factor lost, compute the length of
+      the output for a given input.
   - concept: singular-values
     notebook: lessons/03-svd.ipynb
     cell: 8ab4c2c4
     heading: 2. Reading $W = U \Sigma V^{\mathsf T}$
     shares_cell_with: svd
     tryit: program
-    task: From the entries of a diagonal matrix, some of them negative or zero, build its singular values in the
-      conventional order and read off its rank.
+    task: For a matrix whose columns are perpendicular but not unit vectors, give the singular values in the conventional
+      order and the rank, without any call of np.linalg.
   - concept: low-rank-approximation
     notebook: lessons/04-frobenius-and-low-rank.ipynb
     cell: 7ef5096e
     heading: '3. Truncation: Keep the Top $r$ Atoms'
     tryit: program
-    task: Rebuild a small picture from only its strongest atoms, and show which row of the picture is reproduced
-      worst.
+    task: Build the closest matrix of a given rank to a symmetric matrix with eigenvalues of both signs, from its
+      spectral decomposition.
   - concept: frobenius-norm
     notebook: lessons/04-frobenius-and-low-rank.ipynb
     cell: b06be2f0
     heading: '1. The Frobenius Norm: a Matrix''s Length'
     tryit: program
-    task: Rescale a matrix so that its Frobenius norm equals a given target, working from its entries, and confirm
-      that its transpose has the same norm.
+    task: From the Frobenius norms of the tiles of a cut matrix, compute the norm of the whole, before and after
+      one tile is multiplied by a number.
   items:
   - id: F6-p01
     fingerprint: 9084293d44626763
