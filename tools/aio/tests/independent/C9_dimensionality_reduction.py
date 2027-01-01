@@ -741,4 +741,101 @@ def subspace_projector(model):
         raise ValueError("non-finite projector")
     return projector
 ''')],
+    "c9-try-pca": [("opus", '''\
+def shelf_order(table):
+    centered = table - table.mean(axis=0)
+    Vt = np.linalg.svd(centered, full_matrices=False)[2]
+    place = centered @ Vt[0]
+    if place[0] < 0:
+        place = -place
+    return np.argsort(place)[::-1]
+
+print(shelf_order(melon_table))
+'''), ("opus: the covariance route, and the finished line turned round where needed", '''\
+def shelf_order(table):
+    centered = table - table.mean(axis=0)
+    values, vectors = np.linalg.eigh(centered.T @ centered / (len(table) - 1))
+    place = centered @ vectors[:, np.argmax(values)]
+    order = np.argsort(place)
+    return order if place[0] < 0 else order[::-1]
+
+print(shelf_order(melon_table))
+''')],
+    "c9-try-numpy-pca-class": [("opus", '''\
+def sizes_after(tables, new_row, k):
+    scores = None
+    for table in tables:
+        if len(table) < 2 or not np.isfinite(table).all():
+            continue
+        mean = table.mean(axis=0)
+        centered = table - mean
+        covariance = centered.T @ centered / (len(table) - 1)
+        if not np.isfinite(covariance).all():
+            continue
+        values, vectors = np.linalg.eigh(covariance)
+        if not (np.isfinite(values).all() and np.isfinite(vectors).all()):
+            continue
+        order = np.argsort(values)[::-1][:k]
+        scores = np.abs((new_row - mean) @ vectors[:, order])
+    return scores
+
+print(sizes_after(daily_tables, late_row, 2))
+'''), ("opus: backwards to the last good table, then the centered SVD", '''\
+def sizes_after(tables, new_row, k):
+    for table in reversed(tables):
+        n = table.shape[0]
+        if n < 2:
+            continue
+        mean = table.sum(axis=0) / n
+        centered = table - mean
+        # a nan or inf anywhere in the table also reaches this matrix
+        if np.isfinite(centered.T @ centered / (n - 1)).all():
+            Vt = np.linalg.svd(centered)[2]
+            return np.abs(Vt[:k] @ (new_row - mean))
+
+print(sizes_after(daily_tables, late_row, 3))
+''')],
+    "c9-try-truncated-svd": [("opus", '''\
+def worst_row(table, r):
+    U, s, Vt = np.linalg.svd(table, full_matrices=False)
+    rebuilt = U[:, :r] @ np.diag(s[:r]) @ Vt[:r]
+    damage = np.sqrt(((table - rebuilt) ** 2).sum(axis=1))
+    i = int(np.argmax(damage))
+    return i, float(damage[i])
+
+print(worst_row(stock_table, stock_rank))
+'''), ("opus: only the dropped components, row by row", '''\
+def worst_row(table, r):
+    U, s, _ = np.linalg.svd(table, full_matrices=False)
+    lost = ((U[:, r:] * s[r:]) ** 2).sum(axis=1)
+    return np.argmax(lost), np.sqrt(lost.max())
+
+print(worst_row(stock_table, stock_rank))
+''')],
+    "c9-try-local-structure": [("opus", '''\
+def compare_maps(map_1, map_2, nearest):
+    def score(page):
+        places = []
+        for i in range(len(page)):
+            distance = np.sqrt(((page - page[i]) ** 2).sum(axis=1))
+            order = [j for j in np.argsort(distance) if j != i]
+            places.append(order.index(nearest[i]) + 1)
+        return sum(places) / len(places)
+    score_1, score_2 = score(map_1), score(map_2)
+    return score_1, score_2, 1 if score_1 < score_2 else 2
+
+print(compare_maps(page_1, page_2, true_nearest))
+'''), ("opus: a place is the number of songs that are not farther away, oneself left out", '''\
+def compare_maps(map_1, map_2, nearest):
+    rows = np.arange(len(nearest))
+    scores = []
+    for page in (map_1, map_2):
+        squares = ((page[:, None, :] - page[None, :, :]) ** 2).sum(axis=2)
+        true_one = squares[rows, nearest]
+        places = (squares < true_one[:, None]).sum(axis=1)   # oneself counts here as the 1
+        scores.append(places.mean())
+    return scores[0], scores[1], int(np.argmin(scores)) + 1
+
+print(compare_maps(page_1, page_2, true_nearest))
+''')],
 }

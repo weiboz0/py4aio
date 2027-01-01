@@ -116,4 +116,31 @@ af_late = np.sum(np.where(m_late > 0, 1, 0)).item() / m_late.size
 sparser = "late" if af_late < af_early else "early"
 deep_shape = (1, 2048, 7, 7)
 ''')],
+    "c10-try-convolution": [("opus", '''\
+def find_kernel(signal, seen, bank):
+    width = bank.shape[1]
+    worst = []
+    for kernel in bank:
+        made = np.array([(signal[i:i + width] * kernel).sum() for i in range(len(seen))])
+        worst.append(np.abs(made - seen).max())
+    return int(np.argmin(worst))
+
+print(find_kernel(device_readings, device_output, kernel_bank))
+'''), ("opus: all windows times all kernels at once", '''\
+def find_kernel(signal, seen, bank):
+    starts = np.arange(len(seen))[:, None]
+    windows = signal[starts + np.arange(bank.shape[1])]
+    misses = np.abs(windows @ bank.T - seen[:, None]) > 0.05
+    return np.argmin(misses.sum(axis=0))
+
+print(find_kernel(device_readings, device_output, kernel_bank))
+'''), ("opus: np.convolve flips, so it gets the mirrored kernel", '''\
+def find_kernel(signal, seen, bank):
+    for number, kernel in enumerate(bank):
+        made = np.convolve(signal, kernel[::-1], mode="valid")
+        if np.allclose(made, seen, atol=1e-6):
+            return number
+
+print(find_kernel(device_readings, device_output, kernel_bank))
+''')],
 }
