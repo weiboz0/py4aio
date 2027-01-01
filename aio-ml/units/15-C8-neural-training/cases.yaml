@@ -100,17 +100,32 @@ items:
     sets:
     - logits: np.random.default_rng(1).normal(size=(4, 3)) * 2
       labels: np.array([0, 2, 1, 1])
+      logits_wrong_rank: np.array([0.5, 1.5, -1.0, 2.0])
+      labels_wrong_rank: np.array([[0], [2], [1], [1]])
+      labels_wrong_length: np.array([0, 2, 1])
+      logits_no_classes: np.empty((4, 0))
+      labels_outside: np.array([0, 2, 3, 1])
     - logits: np.array([[10000.0, 9998.6], [-12000.0, -11999.2], [7.0, 7.3], [0.0, -1.1], [20000.0, 20000.3]])
       labels: np.array([1, 0, 0, 1, 1])
+      logits_wrong_rank: np.ones((5, 2, 1))
+      labels_wrong_rank: np.array([[1, 0, 0, 1, 1]])
+      labels_wrong_length: np.array([1])
+      logits_no_classes: np.empty((5, 0))
+      labels_outside: np.array([1, 0, -1, 1, 1])
     - logits: np.random.default_rng(2).normal(size=(3, 5)) * 1 + np.array([[10000.0], [-10000.0], [0.0]])
       labels: np.array([4, 0, 3])
+      logits_wrong_rank: np.float64(2.0)
+      labels_wrong_rank: np.array([[[4]], [[0]], [[3]]])
+      labels_wrong_length: np.array([4, 0, 3, 1])
+      logits_no_classes: np.empty((3, 0))
+      labels_outside: np.array([-5, 0, 3])
     - logits: np.array([[10000.3, 9996.1, 10001.1], [2.0, 2.0, 2.4]])
       labels: np.array([1, 2])
-    unreachable:
-    - at: '3:6'
-      reason: Validation is a checklist line of this item, so no case tests it.
-    - at: '3:8'
-      reason: Validation is a checklist line of this item, so no case tests it.
+      logits_wrong_rank: np.ones(3)
+      labels_wrong_rank: np.array([[1], [2]])
+      labels_wrong_length: np.array([1, 2, 0])
+      logits_no_classes: np.empty((2, 0))
+      labels_outside: np.array([1, 7])
   C8-p15:
     sets:
     - seed: '3'
@@ -154,10 +169,12 @@ try-its:
     answers:
     - what: every row of logits_for gives back the row of wanted through softmax, and every logit lies between 0 and 100
       place: part
-      observe: '(lambda z: z.shape == wanted.shape and z.min() >= -1e-9 and z.max() <= 100 + 1e-9 and np.abs(np.exp(z.T) / np.exp(z.T).sum(axis=0) - wanted.T).max() <= 1e-6)(np.asarray(logits_for(wanted)))'
+      observe: '(lambda z: z.shape == wanted.shape and z.min() >= -1e-12 and z.max() <= 100 + 1e-12 and np.abs(np.exp(z.T) / np.exp(z.T).sum(axis=0) - wanted.T).max() <= 1e-6)(np.asarray(logits_for(wanted)))'
       under: substituted
       predicate: true
       survives: {logits_for.shifted: Another right answer. One number more in every place changes no probability.}
+    discloses:
+      literal 1e-12: Room for rounding at both ends of the range. It says nothing about the logits.
     sets:
     - {wanted: 'np.array([[0.7, 0.2, 0.1], [0.3, 0.3, 0.4]])'}
     # the smallest entry that is allowed, in another place of each row
