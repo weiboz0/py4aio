@@ -451,3 +451,156 @@ items:
       reason: The same function in C12-p13 is tested with centroids that have no second axis.
     - at: '4:44'
       reason: 'A line of the answer check: it runs only when a function accepts an input that it has to refuse.'
+try-its-complete: true
+try-its:
+  c12-try-logistic-regression:
+    concept: logistic-regression
+    minutes: 5
+    form: program
+    answers:
+    - {what: after_change, place: part, observe: 'after_change(old_risks, dose_weight, dose_change)', under: substituted}
+    - {what: after_change for the opposite change, place: part, observe: 'after_change(old_risks, dose_weight, -dose_change)', under: substituted}
+    discloses:
+      'expression `after_change(old_risks, dose_weight, dose_change)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+      'expression `-dose_change`': The change in the other direction, which the statement allows. The function has names of its own.
+    # weights and changes of both signs; one patient alone in the first set
+    sets:
+    - {old_risks: 'np.array([0.61])', dose_weight: '-1.47', dose_change: '1.1'}
+    - {old_risks: 'np.array([0.34, 0.94, 0.33, 0.76])', dose_weight: '1.43', dose_change: '-1.6'}
+    - {old_risks: 'np.array([0.83, 0.3, 0.59, 0.75, 0.69, 0.87])', dose_weight: '-1.42', dose_change: '0.7'}
+    - {old_risks: 'np.array([0.72, 0.17, 0.86])', dose_weight: '-0.59', dose_change: '2.6'}
+    - {old_risks: 'np.array([0.76, 0.65, 0.51, 0.78, 0.54])', dose_weight: '1.58', dose_change: '-1.9'}
+    - {old_risks: 'np.array([0.04, 0.53, 0.14, 0.27, 0.42, 0.45, 0.47])', dose_weight: '-1.51', dose_change: '1.2'}
+  c12-try-svm:
+    concept: svm
+    minutes: 5
+    form: program
+    answers:
+    - {what: canonical_line, place: part, observe: 'canonical_line(plot_rows, plot_signs, sent_w, sent_b)', under: substituted, strict: tuple}
+    - {what: canonical_line with both classes and the line turned round, place: part, observe: 'canonical_line(plot_rows, -plot_signs, -sent_w, -sent_b)', under: substituted, strict: tuple}
+    - {what: 'canonical_line, then the arrays that it was given', place: part, observe: '[canonical_line(plot_rows, plot_signs, sent_w, sent_b), plot_rows, plot_signs, sent_w]', under: substituted}
+    discloses:
+      'expression `canonical_line(plot_rows, plot_signs, sent_w, sent_b)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # smallest margins below and above 1; the closest rows of the two classes never equally far; one to four columns
+    sets:
+    - {plot_rows: 'np.array([[1.0], [4.5], [4.5], [3.0]])', plot_signs: 'np.array([1.0, -1.0, -1.0, 1.0])', sent_w: 'np.array([-1.5])', sent_b: '5.0'}
+    - {plot_rows: 'np.array([[0.0, -5.0], [-1.0, 3.5], [-4.0, 4.0], [-3.0, -0.5], [-3.5, -0.5]])', plot_signs: 'np.array([1.0, -1.0, -1.0, -1.0, -1.0])', sent_w: 'np.array([1.5, -0.5])', sent_b: '0.5'}
+    - {plot_rows: 'np.array([[-0.5, 2.0, -0.5], [3.0, 0.0, 1.0], [5.0, -0.5, -5.0], [-2.0, 1.5, 3.0], [-0.5, 0.0, 1.5], [-3.0, 3.5, 2.0]])', plot_signs: 'np.array([-1.0, -1.0, 1.0, -1.0, -1.0, -1.0])', sent_w: 'np.array([-6.0, -5.0, -5.0])', sent_b: '3.25'}
+    - {plot_rows: 'np.array([[5.0, 1.5], [-4.0, -5.0], [0.0, -4.5], [-3.5, 0.0], [-3.5, -0.5], [4.0, -4.5], [1.5, 0.0]])', plot_signs: 'np.array([1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0])', sent_w: 'np.array([3.0, 3.0])', sent_b: '-0.5'}
+    - {plot_rows: 'np.array([[3.5, -2.0, -4.5, 2.0], [-3.5, 1.0, 4.5, 4.0], [2.0, 3.0, -5.0, 1.5], [-5.0, 2.0, -4.5, 5.0], [4.5, -2.0, -3.5, -3.0]])', plot_signs: 'np.array([1.0, -1.0, 1.0, -1.0, 1.0])', sent_w: 'np.array([0.5, -1.0, -0.75, -0.25])', sent_b: '-0.5'}
+    - {plot_rows: 'np.array([[-4.5, 1.5], [3.0, -3.5], [1.5, 4.5]])', plot_signs: 'np.array([-1.0, 1.0, -1.0])', sent_w: 'np.array([2.0, -3.0])', sent_b: '-3.25'}
+  c12-try-margin-and-hinge-loss:
+    concept: margin-and-hinge-loss
+    minutes: 6
+    form: program
+    answers:
+    - {what: balance, place: part, observe: 'balance(field_rows, field_signs, steep_line, flat_line)', under: substituted, strict: tuple}
+    - {what: balance with the lines in the other order, place: part, observe: 'balance(field_rows, field_signs, flat_line, steep_line)', under: substituted, strict: tuple}
+    discloses:
+      'expression `balance(field_rows, field_signs, steep_line, flat_line)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+      'expression `balance(field_rows, field_signs, flat_line, steep_line)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # each line wins in some sets; in every set some hinge loss is above 1 and some lies between 0 and 1
+    sets:
+    - {field_rows: 'np.array([[1.0], [-1.0], [2.5], [-2.5], [-1.5]])', field_signs: 'np.array([1.0, 1.0, -1.0, 1.0, -1.0])', steep_line: '(np.array([-2.0]), -1.5)', flat_line: '(np.array([1.5]), 0.0)'}
+    - {field_rows: 'np.array([[-2.0, 2.0], [3.0, -1.5], [1.0, -1.0], [-2.5, -1.5], [3.0, -1.0], [1.0, 0.0]])', field_signs: 'np.array([1.0, -1.0, 1.0, 1.0, -1.0, 1.0])', steep_line: '(np.array([-0.5, 1.0]), -0.75)', flat_line: '(np.array([-1.5, 1.5]), 1.75)'}
+    - {field_rows: 'np.array([[2.0, 2.0, -1.0], [-3.0, -2.0, 0.0], [-1.0, 2.5, -3.0], [2.0, 1.0, 2.0], [-3.0, 3.0, -2.0], [-1.5, 0.0, -3.0], [2.0, -2.0, 2.0]])', field_signs: 'np.array([-1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0])', steep_line: '(np.array([-1.5, 2.0, -1.0]), -1.0)', flat_line: '(np.array([-2.0, 0.5, -1.5]), 0.75)'}
+    - {field_rows: 'np.array([[2.5, 1.0], [-1.0, 2.5], [0.5, -0.5], [1.5, -3.0]])', field_signs: 'np.array([-1.0, -1.0, 1.0, -1.0])', steep_line: '(np.array([1.0, 1.0]), 0.0)', flat_line: '(np.array([0.5, -1.5]), -0.5)'}
+    - {field_rows: 'np.array([[-1.5, -1.0], [-1.0, -1.5], [0.5, -3.0], [0.5, 1.5], [2.0, -1.5], [0.0, -1.5], [2.5, -0.5], [-1.0, -2.5]])', field_signs: 'np.array([1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0])', steep_line: '(np.array([-2.0, 0.5]), -1.0)', flat_line: '(np.array([0.5, 1.0]), -2.0)'}
+    - {field_rows: 'np.array([[-3.0, -1.5, 1.5, 1.0], [-2.5, 1.5, -2.5, 0.0], [-1.0, 2.0, 0.5, 1.5], [0.0, 1.5, 2.0, -1.5], [1.0, 1.0, -1.5, -3.0], [-0.5, -1.5, -1.5, -3.0]])', field_signs: 'np.array([1.0, 1.0, -1.0, -1.0, -1.0, 1.0])', steep_line: '(np.array([0.0, 2.0, -0.5, -1.5]), -2.0)', flat_line: '(np.array([-2.0, 0.0, -0.5, -2.0]), -1.75)'}
+  c12-try-classical-model-comparison:
+    concept: classical-model-comparison
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five truth values, written (a, b, c, d, e)'}
+  c12-try-tree-split-criteria:
+    concept: tree-split-criteria
+    minutes: 5
+    form: program
+    answers:
+    - {what: node_impurities, place: part, observe: 'node_impurities(node_table)', under: substituted, strict: tuple}
+    - {what: node_impurities with one more row of each class in every node, place: part, observe: 'node_impurities(node_table + 1)', under: substituted, strict: tuple}
+    discloses:
+      'expression `node_impurities(node_table)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # pure nodes, absent classes, one node alone, and a class that no node has
+    sets:
+    - {node_table: 'np.array([[0, 4, 1], [8, 4, 8], [1, 5, 0], [0, 8, 0]])'}
+    - {node_table: 'np.array([[7, 7, 0, 8]])'}
+    - {node_table: 'np.array([[5, 3], [5, 0], [0, 5], [5, 8], [4, 0]])'}
+    - {node_table: 'np.array([[7, 5, 5, 7, 0], [3, 7, 0, 3, 0], [7, 6, 5, 5, 0]])'}
+    - {node_table: 'np.array([[0, 3, 7], [0, 6, 0], [3, 0, 6], [0, 8, 0], [8, 2, 7], [3, 0, 2]])'}
+    - {node_table: 'np.array([[2, 7, 6, 2], [5, 5, 2, 8], [4, 5, 0, 8], [7, 4, 0, 6]])'}
+  c12-try-decision-trees:
+    concept: decision-trees
+    minutes: 5
+    form: program
+    answers:
+    - {what: loan_tree, place: part, observe: 'loan_tree(*bank_limits)', under: substituted}
+    - {what: loan_tree with the limits in the other order, place: part, observe: 'loan_tree(*bank_limits[::-1])', under: substituted}
+    discloses:
+      'expression `loan_tree(*bank_limits)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # three different limits, in several orders of size
+    sets:
+    - {bank_limits: '(62.5, 40.5, 59.0)'}
+    - {bank_limits: '(56.0, 30.5, 74.5)'}
+    - {bank_limits: '(70.5, 32.5, 17.5)'}
+    - {bank_limits: '(24.5, 43.5, 68.0)'}
+    - {bank_limits: '(44.0, 3.5, 25.5)'}
+    - {bank_limits: '(81.5, 76.0, 28.0)'}
+  c12-try-ensemble-learning:
+    concept: ensemble-learning
+    minutes: 6
+    form: program
+    answers:
+    - {what: late_member, place: part, observe: 'late_member(early_answers)', under: substituted, strict: tuple}
+    - {what: late_member with the chances of the other class, place: part, observe: 'late_member(1 - early_answers)', under: substituted, strict: tuple}
+    discloses:
+      'expression `late_member(early_answers)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # mostly an even number of members with the late one, and columns where the tie decides; one early member in the first set
+    sets:
+    - {early_answers: 'np.array([[0.76, 0.94, 0.21, 0.56]])'}
+    - {early_answers: 'np.array([[0.76, 0.02, 0.02, 0.42, 0.6, 0.14], [0.19, 0.42, 0.05, 0.78, 0.94, 0.56], [0.68, 0.2, 0.82, 0.35, 0.59, 0.33]])'}
+    - {early_answers: 'np.array([[0.24, 0.71, 0.78, 0.02, 0.05, 0.43, 0.2], [0.61, 0.6, 0.75, 0.11, 0.98, 0.36, 0.24], [0.89, 0.3, 0.95, 0.84, 0.2, 0.92, 0.26], [0.88, 0.95, 0.1, 0.45, 0.55, 0.3, 0.31], [0.77, 0.17, 0.97, 0.78, 0.66, 0.42, 0.66]])'}
+    - {early_answers: 'np.array([[0.91, 0.59, 0.98, 0.17, 0.63], [0.36, 0.53, 0.73, 0.81, 0.15], [0.89, 0.19, 0.76, 0.22, 0.08]])'}
+    - {early_answers: 'np.array([[0.53, 0.02, 0.25, 0.82, 0.15, 0.63], [0.61, 0.05, 0.84, 0.7, 0.63, 0.82], [0.12, 0.52, 0.68, 0.78, 0.74, 0.63], [0.79, 0.06, 0.89, 0.91, 0.05, 0.71]])'}
+    - {early_answers: 'np.array([[0.56, 0.8, 0.39, 0.67, 0.76, 0.41, 0.92, 0.98], [0.3, 0.75, 0.21, 0.2, 0.1, 0.06, 0.08, 0.26], [0.04, 0.1, 0.58, 0.94, 0.37, 0.38, 0.85, 0.7], [0.41, 0.26, 0.39, 0.42, 0.93, 0.68, 0.54, 0.84], [0.33, 0.45, 0.02, 0.92, 0.52, 0.35, 0.41, 0.3]])'}
+  c12-try-bagging-and-boosting:
+    concept: bagging-and-boosting
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Six truth values, written (a, b, c, d, e, f)'}
+  c12-try-k-means:
+    concept: k-means
+    minutes: 5
+    form: program
+    answers:
+    - {what: best_groupings, place: part, observe: 'best_groupings(shop_spots, shop_labelings)', under: substituted}
+    - {what: best_groupings with the groupings in the other order, place: part, observe: 'best_groupings(shop_spots, shop_labelings[::-1])', under: substituted}
+    discloses:
+      'expression `best_groupings(shop_spots, shop_labelings)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+      'literal 3': The number of a cluster among four. In the solution it is the number of a row of the starter's table.
+    # every set has the same grouping under other numbers; some also have different groups with equal sums
+    sets:
+    - {shop_spots: 'np.array([[-3.5, 3.5], [2.0, 4.5], [-2.5, -1.5], [-3.5, -3.5], [2.0, -4.5], [-2.5, 1.5]])', shop_labelings: 'np.array([[0, 1, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0], [0, 0, 1, 1, 1, 1], [0, 0, 0, 1, 1, 0], [1, 1, 1, 0, 0, 0]])'}
+    - {shop_spots: 'np.array([[-1.0], [-4.5], [-2.5], [-3.5], [-0.5], [2.5], [3.5]])', shop_labelings: 'np.array([[1, 3, 0, 3, 2, 2, 3], [2, 2, 2, 1, 2, 3, 0], [0, 2, 0, 2, 3, 1, 2], [0, 1, 0, 1, 2, 2, 3], [1, 2, 1, 2, 3, 3, 0], [3, 1, 1, 2, 1, 1, 0]])'}
+    - {shop_spots: 'np.array([[2.5, 6.0, 3.5], [-4.5, 1.5, 3.5], [0.5, 1.0, 0.5], [1.5, -0.5, 1.0], [-3.5, -1.0, -3.5], [4.5, 4.5, -0.5], [-0.5, 4.5, -0.5]])', shop_labelings: 'np.array([[2, 1, 2, 0, 0, 2, 2], [1, 0, 0, 2, 0, 1, 0], [0, 2, 0, 2, 1, 0, 0], [1, 1, 1, 1, 2, 0, 0], [0, 2, 0, 1, 1, 0, 0]])'}
+    - {shop_spots: 'np.array([[-4.5, -4.5], [-1.5, 1.0], [1.5, -6.0], [-4.5, 4.5], [-1.5, -1.0], [1.5, 6.0]])', shop_labelings: 'np.array([[2, 3, 1, 3, 1, 0], [1, 2, 0, 1, 1, 3], [1, 2, 0, 2, 0, 3], [2, 3, 3, 1, 2, 0], [3, 0, 0, 1, 2, 3], [2, 0, 3, 1, 2, 0]])'}
+    - {shop_spots: 'np.array([[-0.5, 3.5], [-1.0, -3.5], [2.5, -1.0], [1.5, -6.0], [-0.5, -3.5], [-1.0, 3.5], [2.5, 1.0], [1.5, 6.0]])', shop_labelings: 'np.array([[1, 0, 0, 0, 0, 0, 0, 1], [0, 0, 1, 1, 1, 0, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 0, 0, 1, 1, 1], [1, 1, 1, 1, 1, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 1], [0, 0, 0, 0, 1, 0, 1, 1]])'}
+    - {shop_spots: 'np.array([[-6.0, 6.0], [-1.5, 0.5], [0.0, 1.0], [4.5, 4.5], [2.0, 1.0], [-1.0, 4.5], [2.5, -3.5], [4.5, -4.5], [-0.5, 2.5]])', shop_labelings: 'np.array([[1, 1, 0, 2, 0, 0, 0, 2, 2], [0, 1, 1, 0, 1, 0, 2, 2, 0], [1, 2, 2, 1, 2, 1, 0, 0, 1], [0, 2, 2, 1, 2, 2, 2, 1, 2], [0, 2, 1, 1, 1, 1, 0, 2, 0], [0, 1, 1, 0, 1, 0, 1, 0, 2]])'}
+  c12-try-lloyd-algorithm:
+    concept: lloyd-algorithm
+    minutes: 6
+    form: program
+    answers:
+    - {what: largest_moves, place: part, observe: 'largest_moves(lamp_spots, lamp_proposals)', under: substituted}
+    - {what: largest_moves with the proposals in the other order, place: part, observe: 'largest_moves(lamp_spots, lamp_proposals[::-1])', under: substituted}
+    - {what: 'largest_moves, then the arrays that it was given', place: part, observe: '[largest_moves(lamp_spots, lamp_proposals), lamp_spots, *lamp_proposals]', under: substituted}
+    discloses:
+      'expression `largest_moves(lamp_spots, lamp_proposals)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # every set has a point exactly between two centroids; proposals at rest stand beside others
+    sets:
+    - {lamp_spots: 'np.array([[0.0, 1.5], [1.0, -1.5], [-3.5, 4.0], [4.0, 1.0], [2.5, -4.0]])', lamp_proposals: '[np.array([[4.0, 1.0], [0.0, 0.0]]), np.array([[4.0, 1.0], [3.5, 3.5]]), np.array([[2.5, -4.0], [1.0, -1.5], [4.0, 1.0]])]'}
+    - {lamp_spots: 'np.array([[-1.5], [-3.0], [-3.5], [0.5], [2.5], [0.0]])', lamp_proposals: '[np.array([[-2.0], [3.0], [-1.0]]), np.array([[0.0], [0.5]]), np.array([[-3.5], [1.5]]), np.array([[-1.5], [2.5]])]'}
+    - {lamp_spots: 'np.array([[0.0, -0.5, 2.0], [1.5, -3.0, -2.5], [1.5, -3.5, 1.5], [-3.5, 0.5, 1.0], [3.5, -2.5, 2.5], [2.0, -0.5, 2.0], [-0.5, -3.0, -1.5]])', lamp_proposals: '[np.array([[1.5, -3.0, 0.0], [-3.5, 0.5, 1.0], [1.0, -0.5, 2.0]]), np.array([[-3.0, -1.5, -0.5], [-4.0, -1.0, 2.0]]), np.array([[3.5, -2.5, 2.5], [1.5, -3.0, -2.5]])]'}
+    - {lamp_spots: 'np.array([[3.5, -2.5], [2.5, -1.5], [0.0, 2.0], [4.0, 0.5], [1.5, 3.0], [2.5, 2.5]])', lamp_proposals: '[np.array([[0.0, -0.5], [3.5, 1.0], [3.0, 1.0], [3.5, 0.0]]), np.array([[3.5, -2.5], [0.0, 2.0]]), np.array([[2.5, -1.0], [2.5, 3.5], [1.0, 2.5]]), np.array([[3.0, -2.0], [2.0, 2.0]])]'}
+    - {lamp_spots: 'np.array([[1.5, -0.5], [0.5, -1.0], [3.0, 2.0], [-4.0, -2.5], [3.0, -1.5], [2.0, -3.0], [0.0, -0.5], [-0.5, 1.0]])', lamp_proposals: '[np.array([[-0.5, 1.0], [0.5, -1.5], [3.0, 2.0]]), np.array([[-4.0, -4.0], [0.5, -3.0], [2.5, 2.0]]), np.array([[-0.5, 1.0], [-4.0, -2.5]]), np.array([[-2.5, 1.0], [-2.0, -3.5], [4.0, 1.0]])]'}
+    - {lamp_spots: 'np.array([[1.5, 2.5], [1.0, 4.0], [-0.5, 4.0], [2.0, -2.5], [-2.5, -4.0]])', lamp_proposals: '[np.array([[3.5, 0.0], [-4.0, 3.5], [2.0, 1.5]]), np.array([[-2.5, -4.0], [1.0, 4.0]]), np.array([[-2.5, -4.0], [1.0, 2.0]])]'}
