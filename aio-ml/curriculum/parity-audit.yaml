@@ -5318,43 +5318,43 @@ units:
     cell: 92972ef8
     heading: 1. From Text to Tokens
     tryit: answer
-    task: Write the exact token list that this course's tokenizer returns for a sentence with capitals, a number,
-      a hyphenated word and a one-letter word.
+    task: For strings with hyphens, tell how the number of tokens that this course's tokenizer returns changes when
+      the hyphens are deleted and the gaps closed before it runs.
   - concept: word-embeddings
     notebook: lessons/01-tokens-and-embeddings.ipynb
     cell: 7148c746
     heading: '3. Word Embeddings: Learned Dense Vectors'
     tryit: answer
-    task: Of two candidate words, one spelled like the given word and one used in the same contexts, name the one
-      whose vector lies nearer and the fact that decides it.
+    task: From a table of short vectors of unreadable words, find for each of two words that are spelled alike the
+      word that is used in the most similar contexts.
   - concept: embedding-matrices
     notebook: lessons/02-matrices-and-similarity.ipynb
     cell: a5e623b0
     heading: 1. From Words to a Matrix
     tryit: answer
-    task: A small table stores one word's vector per column; give its shape in this course's convention and write
-      out the row that belongs to a named word.
+    task: After a word list was sorted and its embedding matrix was not, give the old row numbers in the order that
+      makes the matrix fit the sorted list again.
   - concept: similarity-matrices
     notebook: lessons/02-matrices-and-similarity.ipynb
     cell: 9f0f7ee2
     heading: 5. The Similarity Matrix $S = W W^{\mathsf T}$
     tryit: answer
-    task: From a few unit rows with two coordinates each, work out the entry for one pair of tokens, and give the
-      diagonal entry and the mirrored entry without more arithmetic.
+    task: From the matrix of all dot products of raw rows, whose rows are lost, work out which token is most similar
+      to a given one, and two entries of the right similarity matrix.
   - concept: nearest-neighbor-search
     notebook: lessons/03-neighbors-and-retrieval.ipynb
     cell: 224fda39
     heading: 2. Nearest Neighbors in a Similarity Row
     tryit: program
-    task: From a word list and its similarity matrix, build a dictionary that gives every word its single nearest
-      other word.
+    task: From a word list and its similarity matrix, return the place of each of two words in the neighbor list
+      of the other.
   - concept: gensim-usage
     notebook: lessons/01-tokens-and-embeddings.ipynb
     cell: cd06104b
     heading: '4. Loading GloVe: `gensim` KeyedVectors'
     tryit: answer
-    task: Write the expression that tests whether a word can be looked up in the loaded model, and the one that
-      looks it up in this course's number type.
+    task: Given the vocabulary and the vector size of a tiny loaded model, tell how many raw labels and how many
+      tokens of the same text pass the membership test, and how many numbers the looked-up vectors hold.
   items:
   - id: C5-p01
     fingerprint: a3e3a6fd938bc394
@@ -5662,52 +5662,50 @@ units:
     cell: edd895f8
     heading: '1. From Weighted Sum to Decision: the Perceptron'
     tryit: program
-    task: Write a function that takes one point, the weights and the bias and returns the pre-activation and the
-      decision, with a point on the boundary among the tests.
+    task: Given the weights of a perceptron and the points on which it must fire, return the smallest bias that
+      does it.
   - concept: activation-functions
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 117d30a0
     heading: '3. The Activation Family: Step, tanh, ReLU'
     shares_cell_with: relu-activation
     tryit: program
-    task: Write a function that takes the name of one of the three activations and an array of pre-activations,
-      and returns the activated array.
+    task: From the pre-activations of a unit and its rounded outputs, tell which of the three activations it used.
   - concept: threshold-activation
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 9be8a16d
     heading: 2. The Threshold Activation, as a Function
     tryit: program
-    task: Write a step with a movable level that returns floats and fires exactly when an entry reaches the level,
-      for an array of any shape.
+    task: From a table of sensor readings, a limit for each sensor and a needed number of sensors, return for each
+      row whether enough sensors fire, with the course's boundary convention at both thresholds.
   - concept: relu-activation
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 117d30a0
     heading: '3. The Activation Family: Step, tanh, ReLU'
     shares_cell_with: activation-functions
     tryit: program
-    task: Build the absolute value of every entry of an array by adding two ReLU outputs, without calling an absolute-value
-      function.
+    task: Build the larger and the smaller of two arrays, entry by entry, with one ReLU each and no maximum, minimum
+      or absolute value.
   - concept: mlp-architecture
     notebook: lessons/02-mlps-and-geometry.ipynb
     cell: 473e7cf4
     heading: 1. From One Perceptron to a Network
     tryit: program
-    task: From a list of layer widths, input first and output last, return the shapes of every weight matrix and
-      bias vector of the network.
+    task: From the weight matrices of a network in a shuffled list, recover the widths of its layers, input first.
   - concept: decision-boundaries-geometric
     notebook: lessons/02-mlps-and-geometry.ipynb
     cell: 5c064fb1
     heading: 4. One Hidden Unit = One Half-Plane Detector
     tryit: program
-    task: From the slope and intercept of a line, return the weights and bias of a detector that fires on the line
-      and everywhere below it.
+    task: Change only the bias of a half-plane detector so that it also fires at every point within a given distance
+      of its firing side.
   - concept: weight-init-variance
     notebook: lessons/03-initialization-and-variance.ipynb
     cell: 27fb8fdf
     heading: 4. The $1/\sqrt{C}$ Rule
     tryit: program
-    task: From a layer's width and the variance of its inputs, return the weight standard deviation that gives its
-      pre-activations unit variance.
+    task: From the widths of a network whose layers differ in width and the variance of its inputs, return the weight
+      standard deviation of each layer that gives all its pre-activations unit variance.
   items:
   - id: C6-p01
     fingerprint: eb941426780c4a88
