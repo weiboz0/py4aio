@@ -457,20 +457,19 @@ def smallest_bias(weights, danger):
 print(smallest_bias(alarm_weights, danger_rows))
 ''')],
     "c6-try-threshold-activation": [("opus", '''\
-def horn(readings, limits, need):
-    fired = (readings >= limits).astype(float)
+def horn(readings, limits, sides, need):
+    fired = (sides * (readings - limits) >= 0).astype(float)
     return (fired.sum(axis=1) >= need).astype(float)
 
-print(horn(gas_log, gas_limits, sensors_needed))
-'''), ("opus: two layers of step units", '''\
-def step(z):
-    return (z >= 0).astype(float)
+print(horn(plant_log, plant_limits, plant_sides, sensors_needed))
+'''), ("opus: the two kinds of sensor apart", '''\
+def horn(readings, limits, sides, need):
+    high = (sides == 1) & (readings >= limits)
+    low = (sides == -1) & (readings <= limits)
+    silent = np.sum(high | low, axis=1) < need
+    return 1.0 - silent
 
-def horn(readings, limits, need):
-    sensors = step(readings - limits)
-    return step(sensors.sum(axis=1) - need)
-
-print(horn(gas_log, gas_limits, sensors_needed))
+print(horn(plant_log, plant_limits, plant_sides, sensors_needed))
 ''')],
     "c6-try-activation-functions": [("opus", '''\
 def which_activation(z, out):
@@ -493,21 +492,19 @@ print(which_activation(z_unit_b, out_unit_b))
 print(which_activation(z_unit_c, out_unit_c))
 ''')],
     "c6-try-relu-activation": [("opus", '''\
-def larger(p, q):
-    return q + relu_unit(p - q)
+def hours_together(p_open, p_close, q_open, q_close):
+    start = p_open + relu_unit(q_open - p_open)
+    end = p_close - relu_unit(p_close - q_close)
+    return relu_unit(end - start)
 
-def smaller(p, q):
-    return p - relu_unit(p - q)
+print(hours_together(p_from, p_until, q_from, q_until))
+'''), ("opus: the ramp of shop Q, from P's opening to P's closing", '''\
+def hours_together(p_open, p_close, q_open, q_close):
+    def q_hours_until(t):
+        return relu_unit(t - q_open) - relu_unit(t - q_close)
+    return q_hours_until(p_close) - q_hours_until(p_open)
 
-print(larger(north_temp, south_temp), smaller(north_temp, south_temp))
-'''), ("opus: the difference the other way round, and the smaller from the larger", '''\
-def larger(p, q):
-    return p + relu_unit(q - p)
-
-def smaller(p, q):
-    return p + q - larger(p, q)
-
-print(larger(north_temp, south_temp), smaller(north_temp, south_temp))
+print(hours_together(p_from, p_until, q_from, q_until))
 ''')],
     "c6-try-mlp-architecture": [("opus", '''\
 def find_widths(matrices):
