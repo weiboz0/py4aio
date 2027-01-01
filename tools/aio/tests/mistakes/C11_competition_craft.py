@@ -289,6 +289,10 @@ MISTAKES = {
         ("close values count as ties",
          "(values[None, :] > values[:, None])",
          "((values[None, :] > values[:, None]) & ~np.isclose(values[None, :], values[:, None]))"),
+        ("one rank for the given values is wrong",
+         "ranks = competition_ranks(values)", "ranks = competition_ranks(values)\nranks[0] = 999"),
+        ("the ranks of other values are stored",
+         "ranks = competition_ranks(values)", "ranks = competition_ranks(-values)"),
     ],
     "c11-try-prediction-contract": [
         ("the rows get fresh labels", "pd.Series(labels, index=X_test.index)", "pd.Series(labels)"),
@@ -320,6 +324,7 @@ MISTAKES = {
         ("columns are counted from 1", "first, -1)", "first + 1, -1)"),
         ("the alarms are counted", "first = above.argmax(axis=1)", "first = above.sum(axis=1)"),
         ("the function reads the starter's table", "above = table >", "above = level_table >"),
+        ("only the first five columns are read", "above = table > limits", "above = table[:, :5] > limits"),
     ],
     "c11-try-metric-iteration": [
         ("the carve is not compared", 'entry["carve"] == current["carve"] and ', ""),
@@ -336,5 +341,6 @@ MISTAKES = {
          "            current = entry\n", "            current = entry\n        else:\n            break\n"),
         ("the metric must be macro-F1, whatever the baseline used",
          'entry["metric"] == current["metric"]', 'entry["metric"] == "macro-F1"'),
+        ("only as many entries are read as the starter's log has", "for entry in log[1:]:", "for entry in log[1:7]:"),
     ],
 }
