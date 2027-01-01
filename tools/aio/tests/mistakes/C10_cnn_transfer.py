@@ -37,6 +37,8 @@ MISTAKES = {
          "af_A = act_frac(stack_B)\naf_B = act_frac(stack_A)"),
         ("one stack is measured twice", "rough(stack_B)", "rough(stack_A)"),
         ("only the first map is measured", "act_frac(stack_A)", "act_frac(stack_A[:1])"),
+        ("the first entry is left out of the count", "af_A = act_frac(stack_A)", "af_A = float((stack_A.ravel()[1:] > 0).sum() / stack_A.size)"),
+        ("the last entry is left out of the count", "af_A = act_frac(stack_A)", "af_A = float((stack_A.ravel()[:-1] > 0).sum() / stack_A.size)"),
     ],
     "C10-p22": [
         ("the fraction of the printed map is typed", "float((m_early > 0).mean())", "0.5"),
@@ -58,5 +60,19 @@ MISTAKES = {
         ("the channels shrink", "channels_dir = \"grows\"", "channels_dir = \"shrinks\""),
         ("the early maps are called the sparser ones", "sparser = \"late\"", "sparser = \"early\""),
         ("the early shape is called the deeper one", "(1, 2048, 7, 7)", "(1, 256, 56, 56)"),
+    ],
+    "c10-try-convolution": [
+        ("the kernel is flipped", "kernel = bank[row]", "kernel = bank[row][::-1]"),
+        ("only the first entry is compared", "np.abs(out - seen).max()", "np.abs(out - seen)[0]"),
+        ("only the last entry is compared", "np.abs(out - seen).max()", "np.abs(out - seen)[-1]"),
+        ("one right entry is enough", "np.abs(out - seen).max()", "np.abs(out - seen).min()"),
+        ("the sums of the outputs are compared", "np.abs(out - seen).max()", "abs(out.sum() - seen.sum())"),
+        ("entries are compared exactly, and the last row is the way out",
+         "if np.abs(out - seen).max() < 0.05:\n            return row", "if (out == seen).all():\n            return row\n    return row"),
+        ("rows are counted from 1", "return row", "return row + 1"),
+        ("the first row that does not fit is named", "np.abs(out - seen).max() < 0.05", "np.abs(out - seen).max() > 0.05"),
+        ("the windows do not overlap", "signal[i:i + len(kernel)]", 
+         "np.roll(signal, -2 * i)[:len(kernel)]"),
+        ("the row of the starter is given back", "return row", "return 3"),
     ],
 }

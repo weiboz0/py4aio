@@ -26,11 +26,9 @@ items:
       weights: np.random.default_rng(6).normal(size=11)
   C10-p18:
     sets:
-    - SEED: '3'
-    - SEED: '5'
-    require:
-    - abs(af_A - af_B) > 0.05
-    - abs(rough_A - rough_B) > 0.5
+    # the first and the last entry of both stacks are positive at these seeds
+    - SEED: '72'
+    - SEED: '114'
   C10-p22:
     sets:
     - m_early: np.array([[2., 1., 0.], [0., 5., 1.]])
@@ -43,3 +41,81 @@ items:
       m_late: np.array([[1., 0., 0.], [0., 0., 0.], [0., 0., 2.]])
     - m_early: np.array([[3., 1., 1., 0., 2., 2., 5.]])
       m_late: np.array([[0., 1.], [0., 0.], [3., 0.], [0., 4.]])
+try-its-complete: true
+try-its:
+  c10-try-convolution:
+    concept: convolution
+    minutes: 5
+    form: program
+    answers:
+    - {what: find_kernel, place: part, observe: 'find_kernel(device_readings, device_output, kernel_bank)', under: substituted, scalar: true}
+    - {what: find_kernel from the second reading on and with the bank upside down, place: part, observe: 'find_kernel(device_readings[1:], device_output[1:], kernel_bank[::-1])', under: substituted, scalar: true}
+    discloses:
+      'expression `find_kernel(device_readings, device_output, kernel_bank)`': The call that the statement asks for, with the starter's own names. It says nothing about the body of the function.
+    # the mirror image of the right kernel stands in every bank, and some wrong kernels give the first or the last entry right
+    sets:
+    - device_readings: 'np.array([0.4, 3.6, 2.1, 1.6, 4.8, 2.2, -2.8, 0.7])'
+      device_output: 'np.array([-4.52, -1.29, -1.24, -5.6, -0.94, 4.52, -2.03])'
+      kernel_bank: 'np.array([[-0.5, -1.2], [-1.3, 0.4], [0.4, -1.3], [0.2, -2.1]])'
+    - device_readings: 'np.array([0.7, 1.4, 0.2, -2.2, 0.8, -2.3, -1.5, 2.8, 1.0])'
+      device_output: 'np.array([5.17, 3.58, -0.38, 1.76, -3.42, -9.25])'
+      kernel_bank: 'np.array([[1.5, 1.2, -1.0, -1.2], [-1.2, -1.0, 1.2, 1.5], [2.1, 1.0, -0.6, -1.1], [1.2, -1.0, 1.5, -1.2], [1.9, 1.0, -0.6, -1.7]])'
+    - device_readings: 'np.array([1.2, 1.9, -3.8, 0.6, 1.8, -1.6, 4.7])'
+      device_output: 'np.array([6.55, -2.22, -1.66, 2.82, -9.34])'
+      kernel_bank: 'np.array([[0.3, 0.3, -2.0], [-0.4, 0.7, -1.5], [-1.8, 0.1, -0.4], [-1.8, -0.4, 0.1], [-0.4, 0.1, -1.8], [0.1, -1.8, -0.4]])'
+    - device_readings: 'np.array([-0.1, -1.0, -0.2, -2.3, -1.5, -2.4, 1.5, 4.0, 3.0, -0.1, -1.3, 3.5])'
+      device_output: 'np.array([0.88, 7.57, -0.28, 6.08, 6.76, 0.96, -12.82, -21.86])'
+      kernel_bank: 'np.array([[-1.9, 1.9, -1.6, -1.9, -1.8], [-1.8, -1.9, -1.6, 1.9, -1.9], [-1.5, -2.5, -1.5, 2.4, -2.3]])'
+    - device_readings: 'np.array([0.1, 4.2, -2.0, 2.8, -2.1, -1.4, 4.2, -3.4, 3.3, 0.0])'
+      device_output: 'np.array([-0.06, -9.76, 4.63, -3.99, 1.68, 3.92, -9.69, 5.81])'
+      kernel_bank: 'np.array([[-0.7, -0.3, -2.0], [-1.2, -0.7, -1.5], [-2.0, -0.3, 0.2], [-2.0, -0.3, -0.7], [-0.7, -2.0, -0.3]])'
+  c10-try-feature-maps:
+    concept: feature-maps
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four integers, written (a, b, c, d)'}
+  c10-try-receptive-field:
+    concept: receptive-field
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c10-try-feature-hierarchy:
+    concept: feature-hierarchy
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c10-try-resnet-architecture:
+    concept: resnet-architecture
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c10-try-bottleneck-blocks:
+    concept: bottleneck-blocks
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four whole numbers, written (a, b, c, d)'}
+  c10-try-tensor-shape-tracing:
+    concept: tensor-shape-tracing
+    minutes: 4
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c10-try-model-truncation:
+    concept: model-truncation
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Four whole numbers, written (a, b, c, d)'}
+  c10-try-layer-freezing:
+    concept: layer-freezing
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Two whole numbers, written (a, b)'}
+  c10-try-transfer-learning:
+    concept: transfer-learning
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'Five truth values, written (a, b, c, d, e)'}
+  c10-try-cnn-training:
+    concept: cnn-training
+    minutes: 5
+    check: answer
+    answer_format: {case: insensitive, hint: 'The numbers in rising order, written (a, b, ...)'}

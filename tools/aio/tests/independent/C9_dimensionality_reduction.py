@@ -790,10 +790,22 @@ def sizes_after(tables, new_row, k):
         centered = table - mean
         # a nan or inf anywhere in the table also reaches this matrix
         if np.isfinite(centered.T @ centered / (n - 1)).all():
-            Vt = np.linalg.svd(centered)[2]
-            return np.abs(Vt[:k] @ (new_row - mean))
+            _, s, Vt = np.linalg.svd(centered)
+            if np.isfinite(s ** 2 / (n - 1)).all():  # the eigenvalues of the covariance
+                return np.abs(Vt[:k] @ (new_row - mean))
 
 print(sizes_after(daily_tables, late_row, 3))
+'''), ("opus: the mean from weights, which cannot overflow", '''\
+def sizes_after(tables, new_row, k):
+    for table in tables:
+        if len(table) < 2 or not np.isfinite(table).all():
+            continue
+        center = np.full(len(table), 1 / len(table)) @ table
+        covariance = (table - center).T @ (table - center) / (len(table) - 1)
+        if np.isfinite(covariance).all() and np.isfinite(np.linalg.eigvalsh(covariance)).all():
+            mean, last = center, covariance
+    values, vectors = np.linalg.eigh(last)
+    return np.abs((new_row - mean) @ vectors[:, np.argsort(values)[::-1][:k]])
 ''')],
     "c9-try-truncated-svd": [("opus", '''\
 def worst_row(table, r):

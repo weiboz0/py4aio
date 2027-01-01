@@ -119,4 +119,23 @@ F7 p14 and p18 stay scored (the relations need the mathematical work and do not 
 
 ## Content Review
 
+**Gate CLOSED (2026-12-31).** Codex gpt-6.1-terra in ten slices, blind first, then four unit packets and four packets on kinds and disclosure; Opus 5.6 by unit (F7; C8 with C10; C9), blind first. All blind answers of both agree with the solutions: 35 scored items, 33 Try-its.
+
+### Round 1 (44f4ef3)
+- **[codex] gpt-6.1-terra: REJECT** in all slices. **[opus] Opus 5.6: REJECT** for F7, APPROVE WITH NITS for C8 with C10 and for C9.
+- `[FIXED]` Correct work refused: an exact equality in one set of a Try-it on convex functions; huge constant columns in a Try-it of C9; strict Slater points near the limit (F7 p14, p18).
+- `[FIXED]` Wrong work accepted: a given vector that no set changed (F7 p13); a sampled segment (Try-it on convex sets); missing validation (C8 p14); invalid differences on the statement's own probe (C8 p21); an omitted entry (C10 p18); a worked solution and sets that skipped one test of the lesson's contract (C9's class Try-it); a small negative logit (C8 softmax).
+- `[FIXED]` Shipped texts that told a relation or a bound which the statement does not print: F7 p14 and p18, C8 p21, C9 p08.
+- `[FIXED]` Two answers under a permitted reading: pooling size and batch mean in two Try-its of C10; a margin in the sine box.
+- `[WONTFIX]` F7 p07 accepts a list; a checklist line asks for the array. F7 p09 does not test a function that reuses its result array; the statement now excludes it.
+
+### Round 2 (57a2628)
+- **[opus] Opus 5.6: APPROVE** for C8 with C10 and for C9; **APPROVE WITH NITS** for F7 (rounding room for one witness, `[FIXED]`).
+- **[codex] gpt-6.1-terra: APPROVE** for C8, C9, C10; **APPROVE WITH NITS** for F7. Kinds and disclosure: APPROVE for F7, C9, C10; REJECT for C8 with two points: one note `[FIXED]`, the scored function output of p15 `[WONTFIX]`, decided at the plan gate.
+
+### Round 3 (8c00944)
+- **[codex] gpt-6.1-terra: APPROVE** for C8; both points closed.
+
+**Follow-ups for the errata batch** (older text): lessons that show functions or values which items ask for; two sentences in C9 p05 and p17; stored numbers in the prose of C9 p06.
+
 ## Post-Execution Report
