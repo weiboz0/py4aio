@@ -3775,8 +3775,8 @@ units:
     names: [mse_train, mse_test, zeros_per_row, best_idx, best_lam, kept_features]
     form: program
     note: 'Each substituted table was fitted to the 12 training rows of its own set, with the lasso loss of the
-      lesson, and rounded like the printed table. The sets keep the dip that part (d) describes: the smallest test
-      loss is at an intermediate strength.'
+      lesson, and rounded like the printed table. The sets keep the dip that part (d) describes: the smallest
+      held-out loss is at an intermediate strength.'
     vary: [rng, W, b_path]
     sets: 5
     answers:
@@ -3787,7 +3787,7 @@ units:
     - {what: best_lam, place: checklist, presence: {name: best_lam, kind: number}}
     - {what: 'kept_features, integer indices', place: checklist, presence: {name: kept_features, kind: array}}
     - {what: (d) the two trends in mse_train and mse_test, place: checklist}
-    - {what: (d) why the test column dips at an intermediate strength, place: checklist}
+    - {what: (d) why the held-out column dips at an intermediate strength, place: checklist}
     - {what: '(d) whether kept_features matches the true support, and what that illustrates about L1', place: checklist}
     - {what: 'part (a) broadcasts all seven rows at once, with no loop, `@`, `.T` or other banned call (the ban
         covers that part only)', place: checklist}
@@ -4559,8 +4559,8 @@ units:
     - {what: trace_fixed, place: part, observe: trace_fixed, under: substituted}
     - {what: scale, place: checklist, presence: {name: scale, kind: number}}
     - {what: (c) why the same learning rate diverges on the sum loss, place: checklist}
-    - {what: '(c) why raw sum-loss values are not comparable between datasets of different sizes, while mean-MSE
-        values are', place: checklist}
+    - {what: '(c) why raw sum-loss values cannot be compared directly between datasets of different sizes', place: checklist}
+    - {what: '(c) what taking the mean removes, and what it does not', place: checklist}
     - {what: 'each trace is simulated step by step, and `trace_fixed` is a run on the sum loss with `eta_fixed`,
         not a copy of `trace_mean`', place: checklist}
     reviewed: 423f9040c5e13071
@@ -4629,9 +4629,9 @@ units:
     - {what: (a) the three critical points, place: checklist}
     - {what: (a) the classification of each with the second derivative, place: checklist}
     - {what: (a) the loss value at each, place: checklist}
-    - {what: '(b) which minimum each run finds, and the single property of the start that decides it', place: checklist}
-    - {what: (c) the derivation of the local convergence condition, place: checklist}
-    - {what: (c) the check that the two outcomes match the condition, place: checklist}
+    - {what: '(b) which minimum each run finds, and the single property of these four starts that decides it', place: checklist}
+    - {what: (c) the derivation of the condition that guarantees that small errors shrink, place: checklist}
+    - {what: (c) the comparison of the two outcomes with the condition, place: checklist}
     - {what: (d) what descent converges to now depends on where it starts, place: checklist}
     - {what: (d) the usable learning rate is governed by the local curvature, place: checklist}
     - {what: the only loops are over descent steps and over the four starts, place: checklist}
