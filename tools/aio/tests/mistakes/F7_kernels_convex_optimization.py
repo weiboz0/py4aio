@@ -38,12 +38,13 @@ MISTAKES = {
     "F7-p07": [
         ("the largest size gets a minus sign", "lam = float(eigenvalues[0])", "lam = float(-np.abs(eigenvalues).max())"),
         ("a row of the eigenvector matrix is returned", "np.asarray(eigenvectors[:, 0], dtype=float)",
-         "np.asarray(eigenvectors[0], dtype=float)"),
+         "np.abs(eigenvectors[0]).astype(float)"),  # the signs in a row are the library's choice
         ("the vector belongs to the largest eigenvalue", "np.asarray(eigenvectors[:, 0], dtype=float)",
          "np.asarray(eigenvectors[:, -1], dtype=float)"),
         ("the vector does not have length 1", "np.asarray(eigenvectors[:, 0], dtype=float)",
          "np.asarray(eigenvectors[:, 0] / np.abs(eigenvectors[:, 0]).max(), dtype=float)"),
-        ("an eigenvalue inside the tolerance counts as negative", "if lam >= -ATOL:", "if lam >= 0:"),
+        # an eigenvalue that should be 0 comes out on either side of it
+        ("an eigenvalue inside the tolerance counts as negative", "if lam >= -ATOL:", "if lam > ATOL:"),
         ("an eigenvalue on the limit counts as below it", "if lam >= -ATOL:", "if lam > -ATOL:"),
         ("the relative tolerance of NumPy stays on", "        or not np.allclose(K, K.T, atol=ATOL, rtol=RTOL)\n",
          "        or not np.allclose(K, K.T, atol=ATOL)\n"),
