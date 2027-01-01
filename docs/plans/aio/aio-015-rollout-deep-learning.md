@@ -127,4 +127,19 @@ Near a Set B, C or mock problem, so judged first: 020 causal language modeling (
 - **[opus] Opus 5.6: APPROVE** for B2-022 to B2-024, **APPROVE WITH NITS** for B2-019 to B2-021 (one test value, `[FIXED]`).
 - **[codex] gpt-6.1-terra: APPROVE** and **APPROVE WITH NITS** on the repairs; **APPROVE** on kinds of all items, on disclosure of the scored items, and on the nearest neighbors of all 26 boxes.
 
+### Late repairs, after the gate had closed (192470d, 237683a, a5142f0 to c9b077c): CONSENSUS
+The run in the browser's Python and the full gate asked for small changes; both reviewers read all of them.
+- `[FIXED]` B2-021 p24: the statement allows NumPy, but the site gives an item only what its code imports; the given cell imports it. [codex must] Its worked report said that graph tokens are updated also when only one source is wrong; it names the contract that is not met. Statement, cases and scoring are as before.
+- `[FIXED]` Two tables of B2-024: column widths only.
+- **[codex] gpt-6.1-terra: REJECT,** then REJECT of the first wording, then **APPROVE** (c9b077c). **[opus] Opus 5.6: APPROVE WITH NITS** (its own solver and the worked one agree on 20,000 random traces).
+
 ## Post-Execution Report
+
+**Done (2027-01-01).** `aio-dl`: 7 scored items and 26 Try-its, all solved blind by both reviewers, and the kinds of all 148 practice items checked. `teaching_markers` and `try_its_complete` are on for both books: 149 and 37 concepts, each with a marked section and a Try-it. With aio-013 the roll-out is complete: 222 scored items and 186 Try-its in both books.
+
+- **Full gate, for both plans together (one branch):** `scripts/ci-local.sh --all-books` at `c9b077c`, **ALL GREEN** in 1 h 58 min: 1,276 and 3,322 tests passed, 437 problems in the register, mutation verifiers 5/5 three times, all notebooks and editions of both books. Later commits change only these reports.
+- **Two full runs failed before it.** The first: four tests that list the files of B2-021 to B2-024 did not know the new ones. The second: two tables of B2-024 ran past the margin, by 9 and 6 pt; they have other column widths now.
+- **Browser's Python** (node, in a py4kids worktree): 850 of 850 blocks and solutions and 317 of 317 items with cases in `aio-ml`; 25 of 25 and 13 of 13 in `aio-dl`. B2-021 p24 ran again after its last change. The slowest Check is C11 p17 with 5.7 s of processor time.
+- **PDF:** seven pages of this book read by eye, the two repaired tables among them.
+
+**Not done here:** no page was opened in a browser for these units (phone width, axe, a Check through the page), and nothing is deployed. Design 020: new AI content reaches students with the first AI release from the new setup; its plan holds these page checks.

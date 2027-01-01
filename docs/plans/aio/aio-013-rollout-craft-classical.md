@@ -130,4 +130,18 @@ As aio-012: statements, strict judgment, then solutions. Authors: C11; C12.
 
 **Follow-ups for the errata batch** (older text): lessons that print functions which items ask for (C11 lessons 01 and 03, C12 sessions 1 to 6); when a cell is `split` in C11 p18; "an average of probabilities" in C12 p12; whether `candidates` is a list or a tuple in C12 p28.
 
+### Late repairs, after the gate had closed (192470d, 237683a, a5142f0 to c9b077c): CONSENSUS
+The run in the browser's Python and the full gate asked for small changes; both reviewers read all of them.
+- `[FIXED]` C12 p20 and p21: a list of labels became int32 in the browser and int64 here, so the verdict depended on the platform. The labels are read as they are, and the statement's `int64` array is what passes in both.
+- **[codex] gpt-6.1-terra: REJECT,** then REJECT of the first wording, then **APPROVE** (c9b077c). **[opus] Opus 5.6: APPROVE WITH NITS** (p21 could name the conversion, as p20 does: next errata batch).
+
 ## Post-Execution Report
+
+**Done (2027-01-01).** C11 and C12: 31 scored items and 22 Try-its, all solved blind by both reviewers.
+
+- **Full gate, for both plans together (one branch):** `scripts/ci-local.sh --all-books` at `c9b077c`, **ALL GREEN** in 1 h 58 min: 1,276 and 3,322 tests passed, 437 problems in the register, mutation verifiers 5/5 three times, all notebooks and editions of both books. Later commits change only these reports.
+- **Two full runs failed before it.** The first: four tests that list the files of B2-021 to B2-024 did not know the new ones. The second: two tables of B2-024 ran past the margin, by 9 and 6 pt; they have other column widths now.
+- **Browser's Python** (node, in a py4kids worktree): 850 of 850 blocks and solutions and 317 of 317 items with cases in `aio-ml`; 25 of 25 and 13 of 13 in `aio-dl`. B2-021 p24 ran again after its last change. The slowest Check is C11 p17 with 5.7 s of processor time.
+- **PDF:** five pages of C10 to C12 read by eye, four of them with new boxes of C11 and C12.
+
+**Not done here:** no page was opened in a browser for these units (phone width, axe, a Check through the page), and nothing is deployed. Design 020: new AI content reaches students with the first AI release from the new setup; its plan holds these page checks.
