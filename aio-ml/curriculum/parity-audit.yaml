@@ -5333,8 +5333,9 @@ units:
     cell: a5e623b0
     heading: 1. From Words to a Matrix
     tryit: answer
-    task: After a word list was sorted and its embedding matrix was not, give the old row numbers in the order that
-      makes the matrix fit the sorted list again.
+    task: Two files hold the word vectors of two lists in one unknown layout, and one of them is square. Find out
+      which way the words run, and give the place of one number in the square file and of another in the joined
+      matrix of this course's convention.
   - concept: similarity-matrices
     notebook: lessons/02-matrices-and-similarity.ipynb
     cell: 9f0f7ee2
@@ -5678,15 +5679,16 @@ units:
     heading: 2. The Threshold Activation, as a Function
     tryit: program
     task: From a table of sensor readings, a limit for each sensor and a needed number of sensors, return for each
-      row whether enough sensors fire, with the course's boundary convention at both thresholds.
+      row whether enough sensors fire, where some sensors guard against high readings and others against low ones,
+      and every threshold follows the course's boundary convention.
   - concept: relu-activation
     notebook: lessons/01-perceptrons-and-activations.ipynb
     cell: 117d30a0
     heading: '3. The Activation Family: Step, tanh, ReLU'
     shares_cell_with: activation-functions
     tryit: program
-    task: Build the larger and the smaller of two arrays, entry by entry, with one ReLU each and no maximum, minimum
-      or absolute value.
+    task: From the opening and closing hours of two shops, return for each day the hours in which both are open,
+      built from ReLU, addition and subtraction only.
   - concept: mlp-architecture
     notebook: lessons/02-mlps-and-geometry.ipynb
     cell: 473e7cf4
