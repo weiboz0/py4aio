@@ -3753,7 +3753,7 @@ units:
     reviewed: acbe9a057d0044f3
     review_digest: 761d08e290e49741
   - id: C2-p14
-    fingerprint: 3e026f9d03073172
+    fingerprint: 2e8d23c0f49859fd
     kind: code
     packages: [numpy]
     slots:
@@ -3784,7 +3784,7 @@ units:
     - {what: 'part (a) broadcasts all seven rows at once, with no loop, `@`, `.T` or other banned call (the ban
         covers that part only)', place: checklist}
     - {what: part (c) uses `np.argmin` and `np.nonzero`, place: checklist}
-    reviewed: 3e026f9d03073172
+    reviewed: 2e8d23c0f49859fd
     review_digest: 00617dabe1e538b5
   - id: C2-p15
     fingerprint: b544c425eab2ff8c
@@ -3915,7 +3915,7 @@ units:
     inputs: {ATOL: given, RTOL: given, X: given, y: given}
     names: [gram_p19, rhs_p19, beta_p19, resid_p19, orthogonality_gap_p19, normal_check_p19]
   - id: C2-p20
-    fingerprint: 279f84517cdc3196
+    fingerprint: 6fd117017d4340c2
     kind: code
     packages: [numpy]
     slots:
@@ -3955,7 +3955,7 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.pinv, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_full_rank]}}
-    reviewed: 279f84517cdc3196
+    reviewed: 6fd117017d4340c2
     review_digest: 7473c6c96ad5c77f
   - id: C2-p21
     fingerprint: 3e4048494b656801
@@ -4042,7 +4042,7 @@ units:
     names: [X_counter_p22, v_counter_p22, gram_counter_p22, rank_counter_p22, null_image_p22, quadratic_form_p22,
       smallest_singular_p22, shape_check_p22, nonzero_columns_check_p22, null_check_p22, quadratic_check_p22]
   - id: C2-p23
-    fingerprint: 1f6220a8ee543aa5
+    fingerprint: 22b3eba8296d1ba2
     kind: code
     packages: [numpy]
     slots:
@@ -4075,10 +4075,10 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.linalg.inv, np.linalg.solve, np.linalg.lstsq, getattr, sklearn, statsmodels],
       scope: {functions: [ols_pinv]}}
-    reviewed: 1f6220a8ee543aa5
+    reviewed: 22b3eba8296d1ba2
     review_digest: 52946ea351db6e7a
   - id: C2-p24
-    fingerprint: ae0066f583ab568d
+    fingerprint: de2a55bc23c07346
     kind: code
     packages: [numpy]
     slots:
@@ -4140,7 +4140,7 @@ units:
     - {what: '`row_null_dot_p24` and `normal_gaps_p24` are computed from the coefficients, not typed in', place: checklist}
     - {what: '(d) the family members, predictions, residuals, norms and gaps are built with no loop', place: checklist}
     - {what: '`beta_plus_p24` is computed with `np.linalg.pinv`, not typed in', place: checklist}
-    reviewed: ae0066f583ab568d
+    reviewed: de2a55bc23c07346
     review_digest: 258379e430148ac1
 - unit: C3-gradient-descent
   concepts:
@@ -5626,7 +5626,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [V, shape_ok, dtype_ok, row0_is_dawn, norms, norm_dawn]
   - id: C5-p21
-    fingerprint: 6997a150b77463a0
+    fingerprint: 6419368a7b8525fc
     kind: code
     packages: [numpy]
     slots:
@@ -5653,7 +5653,7 @@ units:
         neighbors from gensim or model APIs, in helpers too', place: checklist}
     forbid:
     - {banned: [for, while, comprehension, sorted, np.argpartition, np.lexsort], scope: editor}
-    reviewed: 6997a150b77463a0
+    reviewed: 6419368a7b8525fc
     review_digest: 7895baee9548d76d
 - unit: C6-neural-networks
   concepts:
@@ -6071,7 +6071,7 @@ units:
     reviewed: 36655b91a8b28365
     review_digest: 085e2bd1e95e6c69
   - id: C6-p16
-    fingerprint: 793c884e01fdf984
+    fingerprint: b8704f7ea5c7abea
     kind: code
     packages: [numpy]
     slots:
@@ -6098,7 +6098,7 @@ units:
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, np.tensordot, np.inner, np.linalg, matmul, 'method:dot', transpose],
       scope: editor}
-    reviewed: 793c884e01fdf984
+    reviewed: b8704f7ea5c7abea
     review_digest: 9dda3583c8825b03
   - id: C6-p17
     fingerprint: ca2694b4a8a41dbf
