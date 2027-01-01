@@ -10982,10 +10982,10 @@ units:
     derived: [result_p07]
     functions: [train_logistic]
     form: expression
-    sets: 3
     note: The argument sets use other rows, rates and numbers of steps, with at least two steps and few enough that
       `losses` stays short. The part with the default arguments leaves the rate and the number of steps out. Every
       invalid input is wrong in one way only, and NumPy computes with it without an error.
+    sets: 3
     answers:
     - {what: w, place: part, observe: 'train_logistic(X_new, y_new, rate, step_count)["w"]', under: substituted}
     - {what: 'b, a float', place: part, observe: 'train_logistic(X_new, y_new, rate, step_count)["b"]', under: substituted,
@@ -11008,8 +11008,8 @@ units:
         y_invalid)', under: substituted, raises: ValueError}
     - {what: ValueError for a nonpositive learning rate, place: part, observe: 'train_logistic(X_new, y_new, rate_invalid)',
       under: substituted, raises: ValueError}
-    - {what: ValueError for a nonpositive number of steps, place: part, observe: 'train_logistic(X_new, y_new, rate,
-        step_count_invalid)', under: substituted, raises: ValueError}
+    - {what: ValueError for a number of steps that is not a positive whole number, place: part, observe: 'train_logistic(X_new,
+        y_new, rate, step_count_invalid)', under: substituted, raises: ValueError}
     - {what: ValueError for labels of another length or with a second axis, place: part, observe: 'train_logistic(X_new,
         y_misshapen)', under: substituted, raises: ValueError}
     - {what: ValueError for an `X` that is not float64, place: part, observe: 'train_logistic(X_wrong_type, y_new)',
@@ -11020,7 +11020,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, torch, np.clip], scope: editor}
     reviewed: e500fc95b3eb634e
-    review_digest: b0577295beebb5ed
+    review_digest: 71b5b31e3262daae
   - id: C12-p08
     fingerprint: b250614f5d3e6f25
     kind: code
@@ -11158,10 +11158,11 @@ units:
     derived: [split_p10]
     functions: [best_gini_split]
     form: expression
-    note: The argument sets include a constant column, more than two classes, and an exact tie. A tie comes from
-      a repeated column, so that every correct formula computes equal floats. The unsplittable sets have constant
-      columns only, because a gain that is zero on paper may round to a small positive number.
-    sets: 3
+    note: 'The argument sets include a constant column, more than two classes, a best split at the last threshold
+      of the last feature, and exact ties: between equal columns, and between the first and the last threshold of
+      one column. In each tie the usual formulas compute equal floats. The unsplittable sets have constant columns,
+      or only splits whose gain is zero in exact floats, because all shares are halves.'
+    sets: 5
     answers:
     - {what: 'feature, an int', place: part, observe: 'best_gini_split(X_new, y_new)["feature"]', under: substituted,
       enumerable: true, scalar: true, strict: int}
@@ -11192,7 +11193,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
     reviewed: 43d76892a016bc62
-    review_digest: 453ccd3b836d03e5
+    review_digest: 3858c4e37020f254
   - id: C12-p11
     fingerprint: 259ba00c308e64e5
     kind: code
@@ -11205,11 +11206,13 @@ units:
     functions: [fit_depth_limited_tree, predict_tree]
     form: expression
     note: 'The argument sets include a leaf with a class tie, a probe on a threshold, a depth of zero, a larger
-      `min_samples_split`, and a node whose rows are all equal while their labels are not. Split ties are exact
-      in every correct formula, and no node has a best gain that is zero on paper. `depth_invalid` is negative or
-      not an integer. Every invalid input is wrong in one way only: a matrix of another type or with a nonfinite
-      entry has as many rows as the labels, and as many columns as the tree asks for.'
-    sets: 3
+      `min_samples_split`, and a node whose rows are all equal while their labels are not. One set has a root that
+      only the last feature splits well, a node where the first and the last threshold of one feature tie, a node
+      where no split has a gain, and a `min_samples_split` of one. In ties and for a gain of zero the usual formulas
+      compute equal floats. `depth_invalid` is negative or not an integer. Every invalid input is wrong in one way
+      only: a matrix of another type or with a nonfinite entry has as many rows as the labels, and as many columns
+      as the tree asks for.'
+    sets: 4
     answers:
     - {what: 'fit_depth_limited_tree, the exact nested dictionary', place: part, observe: 'fit_depth_limited_tree(X_new,
         y_new, depth_limit, row_limit)', under: substituted, enumerable: true}
@@ -11246,7 +11249,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy, pandas], scope: editor}
     reviewed: 259ba00c308e64e5
-    review_digest: 8e127573da2e4d3c
+    review_digest: 684314ce7e2bdd8e
   - id: C12-p12
     fingerprint: f8dffef4a747fef6
     kind: code
@@ -11321,10 +11324,11 @@ units:
     functions: [lloyd_kmeans]
     form: expression
     note: The argument sets include an equal-distance tie, starts that leave one and two clusters empty, a run stopped
-      by the iteration cap, and a run that the unchanged labels stop, whose last update adds an entry. Every start
-      has at least two centroids. Coordinates are small whole numbers, so first-pass ties are exact. Every invalid
-      input is wrong in one way only.
-    sets: 2
+      by the iteration cap, and a run that the unchanged labels stop, whose last update adds an entry. One run starts
+      where no centroid moves and has a `tol` of zero, and one start leaves two clusters empty beside a cluster
+      of two rows that are both far from its centroid. Every start has at least two centroids. Coordinates are whole
+      numbers, so first-pass ties are exact. Every invalid input is wrong in one way only.
+    sets: 4
     answers:
     - {what: 'labels, int64', place: part, observe: 'lloyd_kmeans(X_new, start)[0]', under: substituted, enumerable: true,
       strict: int64}
@@ -11365,7 +11369,7 @@ units:
     forbid:
     - {banned: [sklearn, scipy], scope: editor}
     reviewed: 181ad99c2983d880
-    review_digest: c394287ebb51ceed
+    review_digest: 4aab3530bb1aaa4b
   - id: C12-p14
     fingerprint: ffbd82e5b58fe285
     kind: proof
@@ -11582,9 +11586,10 @@ units:
     form: expression
     note: 'The statement fixes the dataset, so the function is scored on other two-moon data of the same size, whose
       labels stand in another order. There is one such set, because every call fits all the candidates: its data
-      make each candidate position win in some family, ties come only from equal fold scores, and at least two families
-      choose differently from the printed data. To stay under the size limit, the types are read on the first rows,
-      and all rows enter as mixtures or through a comparison.'
+      make each candidate position win in some family, ties come only from equal fold scores, a scaler fitted on
+      all training rows before the folds changes a fold score, and at least two families choose differently from
+      the printed data. To stay under the size limit, the types are read on the first rows, and all rows enter as
+      mixtures or through a comparison.'
     sets: 1
     answers:
     - {what: 'split: train_indices, integers', place: part, observe: '(lambda split: split["train_indices"])(benchmark_classical_models(X_new,
@@ -11624,12 +11629,14 @@ units:
       place: part, observe: '(lambda families: [(families[name]["candidate_names"], sorted(families[name]["selected_params"].items()),
         families[name]["score_kind"], families[name]["test_accuracy"]) for name in P21_FAMILY_ORDER])(benchmark_classical_models(X_new,
         y_new)["supervised"])', under: substituted, enumerable: true}
-    - {what: 'the three top-level keys, the four families, the ten keys of each family, and an estimator that gives
-        all the test predictions', place: part, observe: '(lambda bench: set(bench) == {"split", "supervised", "kmeans"}
-        and set(bench["supervised"]) == set(P21_FAMILY_ORDER) and all(set(family) == {"candidate_names", "fold_scores",
-        "mean_scores", "selected_index", "selected_params", "estimator", "test_predictions", "test_scores", "score_kind",
-        "test_accuracy"} and type(family["test_accuracy"]) is float and np.array_equal(family["estimator"].predict(np.asarray(bench["split"]["X_test"])),
-        family["test_predictions"]) for family in bench["supervised"].values()))(benchmark_classical_models(X_new,
+    - {what: 'the three top-level keys, the four families, the ten keys of each family, a scaler only in the estimators
+        of logistic regression and the SVM, and estimators that give all the test predictions', place: part, observe: '(lambda
+        bench: set(bench) == {"split", "supervised", "kmeans"} and set(bench["supervised"]) == set(P21_FAMILY_ORDER)
+        and all(set(family) == {"candidate_names", "fold_scores", "mean_scores", "selected_index", "selected_params",
+        "estimator", "test_predictions", "test_scores", "score_kind", "test_accuracy"} and type(family["test_accuracy"])
+        is float and np.array_equal(family["estimator"].predict(np.asarray(bench["split"]["X_test"])), family["test_predictions"])
+        for family in bench["supervised"].values()) and [name for name in P21_FAMILY_ORDER if "StandardScaler" in
+        str(bench["supervised"][name]["estimator"])] == ["logistic_regression", "svm"])(benchmark_classical_models(X_new,
         y_new))', under: substituted, predicate: true, survives: {benchmark_classical_models.reversed: The part
           tests the keys. Other parts test the entries.}}
     - {what: 'kmeans: inertia and agreements_to_primary, and train_distances and test_distances in the order of
@@ -11643,7 +11650,9 @@ units:
     - {what: 'kmeans: labels, int64 (every third row)', place: part, observe: '(lambda km: np.asarray(km["labels"])[:,
         ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: int64, enumerable: true}
     - {what: 'kmeans: co_clustering, bool (one row against some others)', place: part, observe: '(lambda km: np.asarray(km["co_clustering"])[:,
-        0, ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: bool, enumerable: true}
+        0, ::3])(benchmark_classical_models(X_new, y_new)["kmeans"])', under: substituted, strict: bool, enumerable: true,
+      survives: {benchmark_classical_models.reversed: The first and the last of the three matrices are the same
+          here. Another part compares each with its labels.}}
     - {what: 'kmeans: the nine named keys, the scaler fitted on the training rows, and models, stability_seeds,
         labels and co_clustering that agree', place: part, observe: '(lambda bench, km: set(km) == {"scaler", "models",
         "stability_seeds", "labels", "co_clustering", "agreements_to_primary", "train_distances", "test_distances",
@@ -11671,7 +11680,7 @@ units:
     forbid:
     - {banned: ['keyword:probability=True'], scope: editor}
     reviewed: 412355344b6a210d
-    review_digest: 0fe880d239eb0e7a
+    review_digest: 1e6fc608c03b304c
   - id: C12-p22
     fingerprint: 13614d27433a317d
     kind: prose
@@ -11835,11 +11844,13 @@ units:
     names: [symbolic_ledger_p29, interpretation_p29]
     functions: [adaboost_two_rounds]
     form: expression
-    sets: 3
     note: The formulas need a weighted error strictly between zero and one half in both rounds, and every argument
-      set keeps it. The results of round 1 then have the same values for every such argument, so they are ticked
-      lines; the scored results of round 2 are wrong when they are wrong.
+      set keeps it. Then `q1`, `error1`, `alpha1` and `Z1` have the same values for every such argument, so they
+      are ticked lines. The weights after round 1 stand in another order in each set.
+    sets: 3
     answers:
+    - {what: 'unnormalized_q2 and q2, float64', observe: '(lambda ledger: [ledger[name] for name in ("unnormalized_q2",
+        "q2")])(adaboost_two_rounds(t_new, h1_new, h2_new))', strict: float64, place: part, under: substituted}
     - {what: 'unnormalized_q3 and q3, float64', place: part, observe: '(lambda ledger: [ledger[name] for name in
         ("unnormalized_q3", "q3")])(adaboost_two_rounds(t_new, h1_new, h2_new))', under: substituted, strict: float64}
     - {what: 'error2, alpha2 and Z2, Python floats, and scores, float64', place: part, observe: '(lambda ledger:
@@ -11853,7 +11864,7 @@ units:
           part tests the keys. Other parts test the entries., adaboost_two_rounds.ones: The part tests the keys.
           Other parts test the entries., adaboost_two_rounds.shifted: The part tests the keys. Other parts test
           the entries., adaboost_two_rounds.reversed: The part tests the keys. Other parts test the entries.}}
-    - {what: 'q1, unnormalized_q2 and q2, float64', place: checklist}
+    - {what: 'q1, float64', place: checklist}
     - {what: 'error1, alpha1 and Z1, Python floats', place: checklist}
     - {what: 1. the exact round-1 ledger, place: checklist}
     - {what: '2. the exact round-2 ledger, from the updated weights', place: checklist}
@@ -11865,7 +11876,7 @@ units:
     forbid:
     - {banned: [sklearn], scope: editor}
     reviewed: c643544789019d48
-    review_digest: 493a033804f4aff5
+    review_digest: 930c353adfccffa6
   - id: C12-p30
     fingerprint: 694bba055f6a5783
     kind: code
@@ -11886,7 +11897,8 @@ units:
       sklearn_centers_p30, center_matching_p30, comparison_p30]
     functions: [robust_lloyd]
     form: program
-    note: The substituted data keep ten rows in two dimensions and three starts of three centers. They include duplicated
+    note: A short table, moved by an entry of the data, has two empty clusters beside a cluster of two rows. The
+      substituted data keep ten rows in two dimensions and three starts of three centers. They include duplicated
       rows, a start with an empty cluster whose two farthest rows differ and lie equally far, a start whose farthest
       row is alone in its cluster, starts that end in different partitions, and runs of more than one update. Coordinates
       are whole numbers below ten, so first-pass ties are exact, and the smallest final objective and the best center
@@ -11923,6 +11935,16 @@ units:
       survives: {robust_lloyd.ones: 'The part counts the updates, and the right count is one. Other parts test other
           counts.', robust_lloyd.reversed: 'The part counts the updates, and the right count is one. Other parts
           test other counts.'}}
+    - {what: 'robust_lloyd: a run that starts from its own final centroids stops at the first update, with a `tol`
+        of zero', observe: '[robust_lloyd(X_p30, np.array(result["centroids"], dtype=np.float64), tol=0.0)["n_iter"]
+        for result in runs_p30] == [1, 1, 1]', predicate: true, survives: {robust_lloyd.ones: 'The part counts the
+          updates, and the right count is one. Other parts test other counts.', robust_lloyd.reversed: 'The part
+          counts the updates, and the right count is one. Other parts test other counts.', runs_p30.reversed: 'Turned
+          around, the final centroids are the same points in another order.'}, place: part, under: substituted}
+    - {what: 'robust_lloyd: centroids and trace on a short table with two empty clusters', observe: '(lambda result:
+        [result["centroids"], result["objective_trace"]])(robust_lloyd(X_p30[8:9, :1] + np.array([[0.0], [10.0],
+        [70.0], [71.0], [75.0]]), X_p30[8:9, :1] + np.array([[5.0], [71.0], [300.0], [400.0]])))', place: part,
+      under: substituted}
     - {what: 'co_clustering_p30: the stated shape, and consistent with the labels', place: part, observe: 'np.shape(co_clustering_p30)
         == (3, 10, 10) and all(np.array_equal(pairs, np.equal.outer(result["labels"], result["labels"])) for pairs,
         result in zip(co_clustering_p30, runs_p30))', under: substituted, predicate: true, property: The statement
@@ -11969,4 +11991,4 @@ units:
     - {what: 'no dropped cluster, no random repair, no update that is not a mean, and no raw cluster id compared
         across runs', place: checklist}
     reviewed: 694bba055f6a5783
-    review_digest: fce8b7c8889c1614
+    review_digest: 5331dab2e8932d30
