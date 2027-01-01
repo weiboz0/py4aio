@@ -1,6 +1,6 @@
 # Plan aio-015 — Roll-out 5: the deep-learning book, and the two completeness flags
 
-**Status:** plan gate, v4.
+**Status:** plan gate CLOSED on v4 (2026-12-31).
 **Spec:** design 019 v6 D3 to D9 and §3; the mechanisms of aio-006 and aio-007; the Condition and Rules of aio-008, the swept rules and sliced gate of aio-011, and what aio-012 settled bind here.
 **Repository:** py4aio only. By design 020 (approved by the owner on 2026-12-31, merged into py4aio before this plan) no new AI content goes into py4kids, and its step 6 ends the mirroring rule of D-007; the page side comes with the first AI release from the shared website.
 **Needs first:** design 020 merged into py4aio; aio-012 and aio-013 merged, in this order: phase D uses aio-013's harness, and phase E closes both books.
@@ -109,3 +109,10 @@ Near a Set B, C or mock problem, so judged first: 020 causal language modeling (
 
 ### Round 3 (adc1a5c, v3)
 - **[codex] gpt-6.3-astra: REJECT** for one clause, `[FIXED]` in v4: the ban also sees unused methods of a class that the function uses, so the statements say so.
+
+### Round 4 (v4): CONSENSUS
+- **[codex] gpt-6.3-astra: APPROVE.** [opus] Opus 5.6 had approved v2; v3 and v4 change only what it or Codex asked for.
+
+## Content Review
+
+## Post-Execution Report
