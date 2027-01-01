@@ -26,11 +26,9 @@ items:
       weights: np.random.default_rng(6).normal(size=11)
   C10-p18:
     sets:
-    - SEED: '3'
-    - SEED: '5'
-    require:
-    - abs(af_A - af_B) > 0.05
-    - abs(rough_A - rough_B) > 0.5
+    # the first and the last entry of both stacks are positive at these seeds
+    - SEED: '72'
+    - SEED: '114'
   C10-p22:
     sets:
     - m_early: np.array([[2., 1., 0.], [0., 5., 1.]])

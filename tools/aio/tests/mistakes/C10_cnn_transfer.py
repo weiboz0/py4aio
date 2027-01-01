@@ -37,6 +37,8 @@ MISTAKES = {
          "af_A = act_frac(stack_B)\naf_B = act_frac(stack_A)"),
         ("one stack is measured twice", "rough(stack_B)", "rough(stack_A)"),
         ("only the first map is measured", "act_frac(stack_A)", "act_frac(stack_A[:1])"),
+        ("the first entry is left out of the count", "af_A = act_frac(stack_A)", "af_A = float((stack_A.ravel()[1:] > 0).sum() / stack_A.size)"),
+        ("the last entry is left out of the count", "af_A = act_frac(stack_A)", "af_A = float((stack_A.ravel()[:-1] > 0).sum() / stack_A.size)"),
     ],
     "C10-p22": [
         ("the fraction of the printed map is typed", "float((m_early > 0).mean())", "0.5"),
