@@ -191,19 +191,15 @@ try-its:
     answers:
     - {what: same_clusters, place: part, observe: same_clusters, under: substituted, scalar: true, enumerable: true}
     sets:
-    # the second program splits a cluster of the first
     - {prog_one: 'np.array([0, 0, 1, 1, 0, 1, 2, 2])', prog_two: 'np.array([0, 0, 1, 1, 3, 1, 2, 2])'}
-    # the first program splits a cluster of the second
     - {prog_one: 'np.array([4, 1, 4, 7, 1, 7, 4, 1, 1])', prog_two: 'np.array([2, 0, 2, 0, 0, 0, 2, 0, 0])'}
     - {prog_one: 'np.array([3, -1, 5, 5, -1, 8, 3, 8, 5, -1])', prog_two: 'np.array([10, 0, -4, -4, 0, 7, 10, 7, -4, 0])'}
-    # equal numbers of songs in the clusters, and other songs
     - {prog_one: 'np.array([0, 1, 2, 0, 1, 2])', prog_two: 'np.array([0, 1, 2, 1, 2, 0])'}
     - {prog_one: 'np.array([2, 2, 0, 1, 0, 1, 3, 3, 0])', prog_two: 'np.array([3, 3, 1, 2, 1, 2, 0, 0, 1])'}
     - {prog_one: 'np.array([1, 0, 0, 2, 1, 2, 0, 1])', prog_two: 'np.array([0, 1, 1, 2, 0, 2, 1, 1])'}
     - {prog_one: 'np.array([0, 0, 1, 0, 1, 1, 0])', prog_two: 'np.array([1, 1, 0, 1, 0, 0, 0])'}
     - {prog_one: 'np.array([6, 2, 2, 9, 6, 9, 2, 4])', prog_two: 'np.array([1, 5, 5, 3, 1, 3, 5, 8])'}
     - {prog_one: 'np.array([0, 1, 2, 3, 3, 2, 1, 0, 1, 2])', prog_two: 'np.array([3, 2, 1, 0, 0, 1, 2, 3, 2, 1])'}
-    # one song has moved
     - {prog_one: 'np.array([5, 5, 8, 8, 5, 3, 3, 8, 5])', prog_two: 'np.array([1, 1, 0, 0, 1, 2, 2, 0, 0])'}
   c1-try-train-test-split:
     concept: train-test-split
