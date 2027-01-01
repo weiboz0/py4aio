@@ -9543,7 +9543,7 @@ notebooks:
   - train_ids.isdisjoint
 - path: units/B2-021-cross-modal-transformers-vision/practice/p24.ipynb
   kind: notebook
-  semantic_sha256: 7c4f44ee990de6288f7365955ee15a86f2d3d92909017e0580e6624fd3b01ce3
+  semantic_sha256: 02584d5933176f113e07558e5a6051066d1df4dc530d7423834196a7f6c5c655
   anchors:
   - anchor: 'units/B2-021-cross-modal-transformers-vision/practice/p24.ipynb :: B2-021 — Practice p24 > Supplied literals
       and exact probes :: cell 1'

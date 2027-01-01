@@ -837,8 +837,9 @@ units:
     packages: [torch]
     names: [eps]
   - id: B2-021-p24
-    fingerprint: 49f1612a4d3d1788
+    fingerprint: 751e80a78f5c2b1b
     kind: code
+    packages: [numpy]
     slots:
     - {cell: 2, style: marker}
     inputs: {trace: given}
@@ -915,7 +916,7 @@ units:
     - {what: 'heldout-optimizer-id: the exact repair', place: checklist}
     - {what: 'reversed-qkv: the affected semantics', place: checklist}
     - {what: 'reversed-qkv: the exact repair', place: checklist}
-    reviewed: 49f1612a4d3d1788
+    reviewed: 751e80a78f5c2b1b
     review_digest: b64a2a15e694e775
 - unit: B2-022-probabilistic-latent-models
   concepts:
