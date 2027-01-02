@@ -9,7 +9,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_PATH = Path(__file__).resolve().parents[2] / "runner" / "py" / "case_program.py"
+_PATH = Path(__file__).resolve().parents[1] / "runner" / "py" / "case_program.py"
 _MODULE = sys.modules.get("case_program")
 if _MODULE is None or Path(getattr(_MODULE, "__file__", None) or "").resolve() != _PATH:
     _SPEC = importlib.util.spec_from_file_location(__name__, _PATH)

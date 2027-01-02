@@ -9,6 +9,7 @@ import pytest
 
 from aio_tools.checks.api_comments import (
     Waiver,
+    _local_modules,
     analyze,
     check_api_comments,
     load_config,
@@ -517,3 +518,7 @@ def test_card_must_open_with_unnumbered_heading(tmp_path):
     errors = run(tmp_path).errors
     assert not any("01-U1" in e and "heading" in e for e in errors)
     assert any("02-U2" in e and "unnumbered '## ' heading" in e for e in errors)
+
+
+def test_the_repositorys_own_packages_are_no_library_api() -> None:
+    assert {"tools", "aio_tools", "scripts"} <= _local_modules([])

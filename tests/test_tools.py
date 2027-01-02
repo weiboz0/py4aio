@@ -1574,7 +1574,7 @@ def test_ci_local_has_exact_six_real_steps():
     assert "export PY4KIDS_CI=1" in text
     commands = [
         'step "1/6 registry + lint"',
-        "uv run ruff check tools/ tests/ scripts/ runner/py",
+        "uv run ruff check tools/ aio_tools/ tests/ scripts/ runner/py",
         'step "2/6 unit tests"',
         "uv run pytest -q\n",
         "uv run --group aio pytest -q aio_tools/tests",
@@ -1604,7 +1604,7 @@ def test_ci_local_has_exact_six_real_steps():
         position = text.index(command, position) + len(command)
     # The py4kids-model, site and runner commands stay out of the reduced gate.
     for removed in ("site-env.sh", "build-site.sh", "pnpm", "bash scripts/build-pdf.sh",
-                    "bash scripts/build-book.sh", "tools.ci_scope", "publish-audit",
+                    "bash scripts/build-book.sh", " tools.ci_scope", "publish-audit",
                     "lesson-outputs-check", "judge-check", "source-policy", "technique-spiral",
                     "acsl-check", "lab-check", "turtle-check",
                     # The aio books have checks of their own by these names (plans aio-006, aio-007).

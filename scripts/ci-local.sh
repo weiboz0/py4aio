@@ -128,7 +128,7 @@ for book in catalog["books"]:
 PY
 )"
 echo "registry: $(cut -d' ' -f1 <<< "$books" | paste -sd' ')"
-uv run ruff check tools/ tests/ scripts/ runner/py
+uv run ruff check tools/ aio_tools/ tests/ scripts/ runner/py
 
 # `dependency_group` is a routing VALUE (design 011 §7), read as a SEPARATE line from the boolean
 # feature flags above: "<id> <group-or-empty>". A book with a group runs its heavy notebook/exec
@@ -215,7 +215,7 @@ aio_id_for_round() {
 }
 # An aio per-book or all-books check (`py4kids-tools aio`, the ported usaaio CLI; exit codes pass
 # through unchanged, 3 = SKIP).
-aio_tools() { uv run --group aio py4kids-tools aio "$@"; }
+aio_check() { uv run --group aio py4kids-tools aio "$@"; }
 
 has_flag() { [[ " $2 " == *" $1 "* ]]; }
 
@@ -278,7 +278,7 @@ for index in "${!AIO_IDS[@]}"; do
   book=${AIO_IDS[$index]}
   book_root=${AIO_ROOTS[$index]}
   echo "running [$book]: hygiene-check"
-  aio_tools --book "$book" hygiene-check || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
+  aio_check --book "$book" hygiene-check || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
   read -r aio_exec_mode aio_exec_rest <<< "${AIO_EXEC[$book]:-full}"
   aio_exec_prefixes=()
   route_kind=
@@ -342,16 +342,16 @@ if ((${#AIO_IDS[@]})); then
   for book in "${AIO_IDS[@]}"; do
     for c in prereq-check coverage-check scope-check schedule-check tolerance-check blueprint-check overlap-scan answerkey-check layer-boundary-check unit-order-check api-comments-check parity-audit teaching-check cases-check; do
       echo "running [$book]: $c"
-      aio_tools --book "$book" "$c" || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
+      aio_check --book "$book" "$c" || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }
     done
     if ((all_books)); then
       echo "running [$book]: overlap-scan --require-corpus"
-      aio_tools --book "$book" overlap-scan --require-corpus
+      aio_check --book "$book" overlap-scan --require-corpus
     fi
   done
   # aio all-books checks (usaaio step 6): no SKIP tolerance.
   for c in prereq-check scope-check schedule-check; do
-    aio_tools --all "$c"
+    aio_check --all "$c"
   done
   # Register verification (usaaio step 4) for the aio_round 1 book; verify-register's own
   # `number != 1` guard reads aio_round through the adapter.

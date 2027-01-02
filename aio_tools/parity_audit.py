@@ -260,8 +260,10 @@ REVIEWED_CONCEPT = ("notebook", "cell", "heading", "shares_cell_with", "tryit", 
 PART_KEYS = ("observe", "under", *PART_FLAGS, "property", "strict", "raises", "container", "combinations", "survives")
 ANSWER_KEYS = ("what", "place", *PART_KEYS, "presence")
 MUTANTS = ("zeros", "ones", "shifted", "reversed", "first-argument")
+# The books' files begin with these lines and are the same in py4aio, so they name the guide's old place
+# (now aio_tools/parity_audit.py) until both repositories change them (plan sep-003).
 HEADER = """\
-# The parity audit (plan aio-004, design 019). Reviewer's guide: aio_tools/parity_audit.py.
+# The parity audit (plan aio-004, design 019). Reviewer's guide: tools/aio/parity_audit.py.
 # Computed fields are rewritten by `py4kids-tools aio --book <id> parity-audit --write`.
 # This file is public: nothing in it may come from running a solution.
 """

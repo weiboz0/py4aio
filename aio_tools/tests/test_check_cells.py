@@ -22,7 +22,7 @@ import yaml
 from aio_tools import parity_audit as pa
 from aio_tools.books import load_book_catalog
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 # The check cells before their correction: at the parent of 03b6db8 for the first eleven problems, at
 # the parent of 9bb8c03 for the other twelve. For B2-019-p11 it is the scaffold cell.
 BEFORE = json.loads((Path(__file__).parent / "fixtures" / "check_cells_before_aio_009.json")

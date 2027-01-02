@@ -43,13 +43,16 @@ from aio_tools import site_cases, site_runnable
 from aio_tools.books import load_book_catalog, unit_dir
 
 _LIBRARY = re.compile(r"^    import (?:numpy as np|pandas as pd)\n", re.MULTILINE)
+# Part of the program text that the browser records are of, so it stays byte for byte, with the package's
+# old name in it (plan sep-003): that name is not read, because `aio_tools.case_program` always answers to
+# the plain one.
 _CHANGE = '''
 
 def __aio_module__():
     import contextlib, copy, math, sys, types
     from collections.abc import Callable, Iterable, Mapping
     from typing import Any
-    cp = sys.modules.get("case_program") or sys.modules["aio_tools.case_program"]
+    cp = sys.modules.get("case_program") or sys.modules["tools.aio.case_program"]
     class pd:  # an item without pandas has a Python without it: nothing is a table there
         Series = DataFrame = Index = type("NoTable", (), {{}})
     with contextlib.suppress(ImportError):
@@ -216,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--book", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    repo_root = Path(__file__).resolve().parents[2]
+    repo_root = Path(__file__).resolve().parents[1]
     out = args.out.resolve()
     if not out.is_relative_to(load_book_catalog(repo_root).by_id(args.book).root / "build"):
         parser.error("the job file holds solutions: write it under the book's build/")

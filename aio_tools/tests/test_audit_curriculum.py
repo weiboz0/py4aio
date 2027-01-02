@@ -15,7 +15,7 @@ from aio_tools import render_curriculum_roadmap as roadmap_renderer
 from aio_tools.checks.schedule import load_validated_schedule
 from aio_tools.model import load_syllabus
 
-REPO_ROOT = Path(__file__).parents[3]
+REPO_ROOT = Path(__file__).parents[2]
 
 
 def _fixture_schedule_loader(root: str | Path):

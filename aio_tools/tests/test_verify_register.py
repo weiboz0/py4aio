@@ -9,7 +9,7 @@ import yaml
 
 from aio_tools.books import unit_dir
 
-SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "aio" / "verify-register.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "aio" / "verify-register.py"
 SPEC = importlib.util.spec_from_file_location("verify_register", SCRIPT)
 verify_register = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None

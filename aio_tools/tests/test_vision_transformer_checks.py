@@ -14,7 +14,7 @@ from conftest import ROOT
 from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError
 
-REFERENCE = ROOT / "tools" / "aio" / "tests" / "fixtures" / "b2_021_reference.py"
+REFERENCE = ROOT / "aio_tools" / "tests" / "fixtures" / "b2_021_reference.py"
 UNIT = ROOT / "aio-dl" / "units" / "B2-021-cross-modal-transformers-vision"
 
 TRAINING = {

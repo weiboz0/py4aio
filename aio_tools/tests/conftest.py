@@ -9,9 +9,9 @@ import aio_tools.checks.schedule
 import aio_tools.model
 
 # The py4kids repository root (design 014: usaaio's tests/ moved to aio_tools/tests/, so the
-# usaaio `Path(__file__).parents[1]` repo root is now parents[3]). Test modules import it
+# usaaio `Path(__file__).parents[1]` repo root is now parents[2]). Test modules import it
 # with `from conftest import ROOT`.
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 
 # The B2-020 deferred solution policy was live only through 2026-09-30.
 # Tests that exercise the live-policy path pin every live-clock read on that

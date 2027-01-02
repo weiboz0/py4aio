@@ -9,7 +9,7 @@ from __future__ import annotations
 from conftest import ROOT
 
 CI_LOCAL = ROOT / "scripts" / "ci-local.sh"
-AIO_SUITE = ROOT / "tools" / "aio" / "tests"
+AIO_SUITE = ROOT / "aio_tools" / "tests"
 AIO_SUITE_COMMAND = "uv run --group aio pytest -q aio_tools/tests"
 # usaaio's per-notebook exec command, with the AIO_BOOK_ROOT rename and the aio group.
 TIMED_EXEC = 'timeout 20s uv run --project .. --group aio jupyter execute "$relative"'

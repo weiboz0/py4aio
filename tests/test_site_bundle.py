@@ -391,36 +391,56 @@ def test_site_check_cache_key_covers_the_case_module(site_root):
     assert cache_key(site_root, "demo") not in (None, first, second)
 
 
-@pytest.mark.parametrize("how", ["committed", "uncommitted", "untracked"])
-@pytest.mark.parametrize("covered", [True, False], ids=["as it is", "without runner/py in the key"])
-def test_a_changed_grader_refuses_the_cached_pass(site_root, monkeypatch, covered, how):
-    """Plan sep-003: `runner/py/case_program.py` left `tools/`, and the key covers it still. The twin
-    takes `runner/py` out of the key: then the old pass answers, and the test would fail."""
+def cached_runs(root: Path, monkeypatch, changed: str, how: str, *, model: str = "aio", without: str = "") -> int:
+    """How often the findings are computed: once, and again when a change of `changed` refuses the cached
+    pass. `without` takes one path out of the key."""
     from tools.export import check
 
-    (site_root / ".gitignore").write_text("build/\n")
-    grader = site_root / "runner" / "py" / "case_program.py"
-    grader.parent.mkdir(parents=True, exist_ok=True)
-    (grader.parent / "case_norm.py").write_text("")
-    if how != "untracked":
-        grader.write_text("# v1\n")
-    (site_root / "uv.lock").write_text("")
-    git(site_root, "add", "-A")
-    git(site_root, "commit", "-q", "-m", "fixture")
-    if not covered:
+    monkeypatch.setattr(check, "content_model", lambda *_args: model)
+    (root / ".gitignore").write_text("build/\n")
+    for name in ("runner/py/case_norm.py", "runner/packages.json", "runner/package.json",
+                 "aio_tools/cases.py", "uv.lock", *([changed] if how != "untracked" else [])):
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text("1\n")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "fixture")
+    if without:
         real = check._git
-        monkeypatch.setattr(check, "_git", lambda root, *args: "" if args[-1] == "HEAD:runner/py" else
-                            real(root, *(arg for arg in args if arg != "runner/py")))
+        monkeypatch.setattr(check, "_git", lambda root, *args: "" if args[-1] == f"HEAD:{without}" else
+                            real(root, *(arg for arg in args if arg != without)))
     runs = []
     monkeypatch.setattr(check, "_compute", lambda *_args: runs.append(1) or [])
-    site_check_findings(site_root, "demo")
-    site_check_findings(site_root, "demo")
+    site_check_findings(root, "demo")
+    site_check_findings(root, "demo")
     assert len(runs) == 1  # the second was a hit
-    grader.write_text("# v2\n")
+    (root / changed).write_text("2\n")
     if how == "committed":
-        git(site_root, "commit", "-qam", "grader")
-    site_check_findings(site_root, "demo")
-    assert len(runs) == (2 if covered else 1)
+        git(root, "commit", "-qam", "change")
+    site_check_findings(root, "demo")
+    return len(runs)
+
+
+@pytest.mark.parametrize("how", ["committed", "uncommitted", "untracked"])
+@pytest.mark.parametrize("changed, line", [
+    ("runner/py/case_program.py", "runner/py"), ("aio_tools/site_export.py", "aio_tools"),
+    ("aio_tools/browser_runs.json", "aio_tools")], ids=["grader", "aio tool", "browser records"])
+def test_a_changed_file_refuses_an_aio_books_cached_pass(site_root, monkeypatch, changed, line, how):
+    """Plan sep-003: the grader and the AI tools left `tools/`, and the key covers them still."""
+    assert cached_runs(site_root, monkeypatch, changed, how) == 2
+
+
+@pytest.mark.parametrize("how", ["committed", "uncommitted", "untracked"])
+@pytest.mark.parametrize("changed, line", [
+    ("runner/py/case_program.py", "runner/py"), ("aio_tools/site_export.py", "aio_tools"),
+    ("aio_tools/browser_runs.json", "aio_tools")], ids=["grader", "aio tool", "browser records"])
+def test_without_its_line_in_the_key_the_old_pass_would_answer(site_root, monkeypatch, changed, line, how):
+    """The twin of the test above: this is what it would miss."""
+    assert cached_runs(site_root, monkeypatch, changed, how, without=line) == 1
+
+
+@pytest.mark.parametrize("changed, runs", [("runner/py/case_program.py", 2), ("aio_tools/site_export.py", 1)])
+def test_a_python_books_pass_depends_on_the_grader_and_not_on_the_ai_tools(site_root, monkeypatch, changed, runs):
+    assert cached_runs(site_root, monkeypatch, changed, "committed", model="py4kids") == runs
 
 
 def test_report_lists_single_token_outputs():

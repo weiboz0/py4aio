@@ -72,7 +72,7 @@ def refresh_output(root: Path, book_id: str, owner: str, sources: list[Path]) ->
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m aio_tools.publish_output")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--book", required=True)
     parser.add_argument("--owner", required=True, choices=OWNERS)
     parser.add_argument("pdfs", nargs="*", type=Path)

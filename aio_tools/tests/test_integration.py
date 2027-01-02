@@ -1614,7 +1614,7 @@ def test_ci_local_wires_both_mutation_runners_and_generated_document_checks():
     # The course-structure check runs for every registered aio root (usaaio: Book 1, then the rest).
     assert lines[lines.index(structure) - 1] == 'for book_root in "${AIO_ROOTS[@]}"; do'
     assert any(
-        line.startswith('aio_tools --book "$book" "$c"') for line in lines
+        line.startswith('aio_check --book "$book" "$c"') for line in lines
     )
     assert any("scope-check" in line for line in lines)
 
@@ -1638,7 +1638,7 @@ def test_ci_executes_book2_schedule_check() -> None:
     checks = next(line for line in lines if line.startswith("for c in prereq-check"))
     assert "schedule-check" in checks
     assert any(
-        line.startswith('aio_tools --book "$book" "$c"') for line in lines
+        line.startswith('aio_check --book "$book" "$c"') for line in lines
     )
 
 
@@ -1713,7 +1713,7 @@ def test_ci_routes_aio_exec_through_the_aio_ci_scope_and_filters_both_loops() ->
     assert 'read -r aio_exec_mode aio_exec_rest <<< "${AIO_EXEC[$book]:-full}"' in lines
     assert lines.count('aio_in_exec_scope "$relative" || continue') == 2
     # Hygiene precedes the route decision, so it always runs.
-    assert lines.index('aio_tools --book "$book" hygiene-check || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }') < (
+    assert lines.index('aio_check --book "$book" hygiene-check || { rc=$?; [[ $rc -eq 3 ]] || exit "$rc"; }') < (
         lines.index('read -r aio_exec_mode aio_exec_rest <<< "${AIO_EXEC[$book]:-full}"')
     )
 

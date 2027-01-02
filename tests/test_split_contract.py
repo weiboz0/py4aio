@@ -10,6 +10,7 @@ import hashlib
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -114,3 +115,25 @@ def test_the_text_that_the_browser_records_are_of_is_unchanged():
     from aio_tools import case_runs
 
     assert hashlib.sha256(case_runs._helpers().encode()).hexdigest()[:16] == "65756242cc878d79"
+
+
+def unlinted(script: str) -> list[str]:
+    """The packages of this repository that ruff does not read in step 1 (plan sep-003)."""
+    command, = re.findall(r"^uv run ruff check (.*)$", script, re.MULTILINE)
+    wheel = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["hatch"]["build"]["targets"]["wheel"]
+    packages = [name for name in wheel["only-include"] if (REPO / name).is_dir()]
+    assert packages == ["tools", "aio_tools"]
+    return [name for name in packages if f"{name}/" not in command.split()]
+
+
+def test_ci_local_step1_lints_every_package():
+    script = (REPO / "scripts/ci-local.sh").read_text(encoding="utf-8")
+    assert unlinted(script) == []
+    assert unlinted(script.replace(" aio_tools/", "", 1)) == ["aio_tools"]
+
+
+def test_ci_local_names_aio_tools_only_as_the_package():
+    """Its shell function had that name; now a line with it is a path or a module of the AI tools."""
+    script = (REPO / "scripts/ci-local.sh").read_text(encoding="utf-8")
+    assert re.findall(r"^.*\baio_tools\b(?![/.]).*$", script, re.MULTILINE) == []
+    assert script.count("aio_check() {") == 1

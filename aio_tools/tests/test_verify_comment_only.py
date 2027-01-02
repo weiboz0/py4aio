@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "aio" / "verify-comment-only.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "aio" / "verify-comment-only.py"
 _spec = importlib.util.spec_from_file_location("verify_comment_only", SCRIPT)
 verify = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(verify)

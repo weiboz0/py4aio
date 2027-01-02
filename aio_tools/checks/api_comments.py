@@ -586,7 +586,7 @@ def _harness_lines(source: str, comments: CellComments) -> set[int]:
 
 
 def _local_modules(book_roots: list[Path]) -> set[str]:
-    local = {"tools", "scripts"}
+    local = {"tools", "aio_tools", "scripts"}
     for root in book_roots:
         local |= {path.stem for path in root.rglob("*.py")}
     return local

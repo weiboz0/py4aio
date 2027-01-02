@@ -1514,3 +1514,9 @@ def test_the_committed_table_is_current(book: str) -> None:
     assert table is not None
     fresh, notes = pa.merged(audit, table)
     assert notes == [] and fresh == table, f"run: py4kids-tools aio --book {book} parity-audit --write"
+
+
+def test_the_first_lines_of_the_tables_are_the_ones_in_both_repositories() -> None:
+    """The books are the same in py4aio, so `--write` may not change a line that names the tools' place."""
+    for book in ("aio-ml", "aio-dl"):
+        assert (ROOT / book / pa.AUDIT_PATH).read_text(encoding="utf-8").startswith(pa.HEADER), book
