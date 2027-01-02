@@ -1,6 +1,6 @@
 # sep-003, phases C and D — The grader moves to the runner, and the AI tools get their own package
 
-**Status:** phase C is built on its branch; its reviews are open.
+**Status:** phase C is built on its branch; its code review is closed.
 Phase D has not started.
 The full plan is [py4kids' `docs/plans/sep/sep-003-aio-tools.md`](https://github.com/weiboz0/py4kids/blob/main/docs/plans/sep/sep-003-aio-tools.md); its plan review is closed there.
 This file is the record of the two phases that happen in this repository.
@@ -45,12 +45,17 @@ Nothing had to change in two places, and both are tested or pinned: `tools/expor
 Two effects are wider or narrower than before.
 A change of any file in `runner/py/`, `harness.py` too, now runs both books' editions and notebooks; py4kids decided the same.
 A change of the moved test data alone no longer runs the notebooks, which never read it; step 2 reads it in every run.
+Nor does it refuse the cached pass of `site-check`, whose export does not read it either.
+
+**Still shared with py4kids.** `AGENTS.md` lists `tools/aio/` as a shared path, and the grader has left that folder.
+Until both repositories take the grader from the shared repository, `runner/py/case_program.py` and `runner/test/fixtures/case_program_vectors.json` stay shared in the sense of D-007: a change goes to both repositories.
+The live site grades with py4kids' copy, so a correction made only here would not reach a student.
 
 ## Phase D — later
 
 `tools/aio/` becomes `aio_tools/`, with this repository's own `ci-local.sh` and the tests that pin its lines.
 The shell function `aio_tools` in `ci-local.sh` gets another name.
-The words in `AGENTS.md` that name the folder are shown to the owner before D merges.
+The words in `AGENTS.md` that name the folder are shown to the owner before D merges, and the two grader files of phase C are named among the shared paths there.
 
 ## Verification (named)
 
@@ -73,5 +78,11 @@ The shared repository itself and the submodule; the exporter chosen by content m
 No unit and no mock test is added or changed, so there is no content verification phase.
 
 ## Content Review
+
+### Round 1 (04dd3cc): CONSENSUS
+- **[codex] gpt-6.1-terra: APPROVE,** no findings, by reading.
+- **[opus] Opus 5.6: APPROVE WITH NITS,** with trials in a clone: six planted faults, each found by the test meant for it.
+- `[FIXED]` [opus should] The grader had left the list of shared paths, and this note did not say that it is still shared.
+- `[FIXED]` [opus nit] The cached pass was missing among the effects of a change of the test data.
 
 ## Post-Execution Report
