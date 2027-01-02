@@ -12,7 +12,8 @@ new text of the few files whose diff matters, it decides per book:
 Global publication inputs route every book to `full` (py4kids plan aio-002 B.2, design 014 D6):
 every path under `tools/aio/` except its tests (`tools/aio/tests/`) and under `scripts/aio/`, where
 the aio publisher, its theme, its imports (`tools/aio/books.py`, `tools/aio/model.py`) and
-`build-book.sh` live (plan aio-001 Phase D path disposition); the shared registry and Python
+`build-book.sh` live (plan aio-001 Phase D path disposition); `runner/py/`, where the grader of
+program answers lies (plan sep-003; `case_program.py`); the shared registry and Python
 environment (`books.yaml`, `pyproject.toml`, `uv.lock`, py4kids `tools/ci_scope.py`'s shared
 files); and the shared gate and toolchain (`scripts/ci-local.sh`, `.python-version`). The rest of
 py4kids `tools/` and `scripts/` routes no aio book: no aio publisher file imports or calls it.
@@ -45,7 +46,7 @@ from tools.aio.books import unit_id_of
 GLOBAL_EXACT = frozenset({
     "books.yaml", "pyproject.toml", "uv.lock", "scripts/ci-local.sh", ".python-version",
 })
-GLOBAL_PREFIXES = ("tools/aio/", "scripts/aio/")
+GLOBAL_PREFIXES = ("tools/aio/", "scripts/aio/", "runner/py/")
 GLOBAL_EXCLUDED_PREFIXES = ("tools/aio/tests/",)
 INFO_UNCHANGED = "INFO build-book: {book} unchanged (change-routed)"
 
@@ -238,12 +239,12 @@ def route_books(books: Iterable[BookInfo], changed: Iterable[str], *, all_books:
 
 # --- aio notebook-execution routing (design 014 D9) -------------------------------------------
 
-# Inputs every aio notebook can depend on: the ported tooling and scripts, the gate itself, the
-# registry and the Python environment. Any change to one executes every aio book in full.
+# Inputs every aio notebook can depend on: the ported tooling and scripts, the grader's folder, the
+# gate itself, the registry and the Python environment. Any change to one executes every aio book in full.
 EXEC_GLOBAL_EXACT = frozenset({
     "scripts/ci-local.sh", "books.yaml", "pyproject.toml", "uv.lock", ".python-version",
 })
-EXEC_GLOBAL_PREFIXES = ("tools/aio/", "scripts/aio/")
+EXEC_GLOBAL_PREFIXES = ("tools/aio/", "scripts/aio/", "runner/py/")
 # Book files that no notebook reads: a review table, checked by `parity-audit` alone, and the units'
 # `cases.yaml`, checked by `cases-check` alone.
 EXEC_IGNORED = frozenset({"curriculum/parity-audit.yaml"})

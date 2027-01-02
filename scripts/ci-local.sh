@@ -379,9 +379,10 @@ fi
 
 step "5/6 PDF build"
 # An aio publication book's editions (design 014 D6) are routed by tools/aio/ci_scope.py:
-# full when the change touches tools/aio/ (not its tests), scripts/aio/, books.yaml, pyproject.toml,
-# uv.lock, scripts/ci-local.sh or .python-version, or with --all-books; scoped to the changed units
-# and mock tests, glossary-only, or none (printed as INFO) for a change under the book's own paths.
+# full when the change touches tools/aio/ (not its tests), scripts/aio/, runner/py/ (the grader),
+# books.yaml, pyproject.toml, uv.lock, scripts/ci-local.sh or .python-version, or with --all-books;
+# scoped to the changed units and mock tests, glossary-only, or none (printed as INFO) for a change
+# under the book's own paths.
 rendered=()
 skipped=()
 # The aio edition routes (usaaio a20128f step 8, ported verbatim apart from paths, the aio group,

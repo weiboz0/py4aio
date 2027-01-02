@@ -20,9 +20,10 @@ from conftest import ROOT
 
 from tools.aio import case_program as cp
 from tools.aio import parity_audit as pa
+from tools.aio.cases import PRELOAD
 
 VECTORS = json.loads(
-    (Path(__file__).parent / "fixtures/case_program_vectors.json").read_text(encoding="utf-8"))
+    (ROOT / "runner/test/fixtures/case_program_vectors.json").read_text(encoding="utf-8"))
 VALUES = {"np": np, "pd": pd, "Fraction": Fraction}
 
 
@@ -70,6 +71,72 @@ def test_the_module_needs_the_standard_library_only(tmp_path: Path) -> None:
         "print(list(cp.evaluate(cp.Submission('', 'x = [1, 2.0]'), [case]))[0][1].text)\n")
     done = subprocess.run([sys.executable, "-c", script], cwd=tmp_path, capture_output=True,
                           text=True, check=True, env={"PATH": os.environ["PATH"]})
+    assert done.stdout.strip() == "number[2] [1, 2]"
+
+
+def test_it_lies_in_the_runner_and_has_two_names() -> None:
+    """tools/aio/case_program.py only loads it (plan sep-003); whichever module is asked for first."""
+    assert Path(cp.__file__) == ROOT / "runner/py/case_program.py"
+    script = ("import sys\nimport {first}\nfrom tools.aio import case_program as cp, parity_audit\nimport case_program\n"
+              "assert case_program is cp is parity_audit.case_program is sys.modules['tools.aio.case_program']\n"
+              "assert cp.Submission.__module__ == cp.__name__ == 'tools.aio.case_program'\n")
+    for first in ("tools.aio.case_program", "tools.aio.cases"):
+        subprocess.run([sys.executable, "-c", script.format(first=first)], cwd=ROOT, check=True)
+
+
+@pytest.mark.parametrize("first, second", [
+    ("import case_program as a", "from tools.aio import case_program as b"),
+    ("from tools.aio import case_program as b", "import case_program as a")], ids=["plain first", "package first"])
+def test_it_is_one_module_in_either_order_with_the_runner_on_the_path(first: str, second: str) -> None:
+    script = (f"import sys\nsys.path.insert(0, {str(ROOT / 'runner/py')!r})\n{first}\n{second}\n"
+              "assert a is b and a.Case is b.Case and sys.modules['case_program'] is sys.modules['tools.aio.case_program']\n"
+              "from tools.aio import cases, parity_audit\nassert cases.cp is parity_audit.case_program is a\n")
+    subprocess.run([sys.executable, "-c", script], cwd=ROOT, check=True)
+
+
+@pytest.mark.parametrize("broken", [None, "HALF = 1\nraise RuntimeError('half')\n"], ids=["missing", "failing"])
+@pytest.mark.parametrize("other", [False, True], ids=["no other", "another of that name"])
+def test_a_failed_load_leaves_nothing_and_can_be_tried_again(tmp_path: Path, broken: str | None, other: bool) -> None:
+    for name in ("tools/__init__.py", "tools/aio/__init__.py"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("")
+    (tmp_path / "tools/aio/case_program.py").write_text((ROOT / "tools/aio/case_program.py").read_text())
+    grader = tmp_path / "runner/py/case_program.py"
+    grader.parent.mkdir(parents=True)
+    if broken:
+        grader.write_text(broken)
+    script = f"""
+import sys, types
+sys.path.insert(0, {str(tmp_path)!r})
+before = sys.modules["case_program"] = types.ModuleType("case_program") if {other} else None
+if before is None:
+    del sys.modules["case_program"]
+for _ in range(2):  # the second try fails as the first did
+    try:
+        from tools.aio import case_program
+    except (FileNotFoundError, RuntimeError):
+        pass
+    else:
+        raise SystemExit("a half module was given")
+    assert sys.modules.get("case_program") is before and "tools.aio.case_program" not in sys.modules
+open({str(grader)!r}, "w").write("WHOLE = True  # now it is right\\n")
+from tools.aio import case_program
+assert case_program.WHOLE and sys.modules["case_program"] is case_program
+"""
+    subprocess.run([sys.executable, "-I", "-c", script], cwd=tmp_path, check=True)
+
+
+def test_a_worker_process_has_it_from_the_preloaded_module() -> None:
+    """As `cases.supervise` starts one, with its list. A failed preload is silent in Python, and `exec` imports nothing
+    itself, so what the worker finds here came with the preload."""
+    work = ("import sys\ncp = sys.modules['case_program']\nassert cp is sys.modules['tools.aio.case_program']\n"
+            "case = {'set': 1, 'parts': [{'index': 0, 'observe': 'x'}]}\n"
+            "print(list(cp.evaluate(cp.Submission('', 'x = [1, 2.0]'), [case]))[0][1].text, flush=True)\n")
+    script = ("import multiprocessing, sys\ncontext = multiprocessing.get_context('forkserver')\n"
+              f"context.set_forkserver_preload({list(PRELOAD)!r})\n"
+              "worker = context.Process(target=exec, args=(sys.argv[1],))\nworker.start()\nworker.join()\n"
+              "sys.exit(worker.exitcode)\n")
+    done = subprocess.run([sys.executable, "-c", script, work], cwd=ROOT, capture_output=True, text=True, check=True)
     assert done.stdout.strip() == "number[2] [1, 2]"
 
 
