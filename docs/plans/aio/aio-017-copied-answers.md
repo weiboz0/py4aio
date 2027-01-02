@@ -184,5 +184,6 @@ Old sources were pasted, renamed and, where code is asked, run. "After repair" m
 - **Time of one whole Check,** CPU seconds: C11 p17 about 11, C11 p18 7, C9 p24 6.6, the others under 5. p17 is above the 10 s at which the runner's script warns; its third set of data stays, because two sets let a planted mistake pass.
 - **PDFs:** both books built and audited by hand; six changed pages read.
 - **The first full run** stopped in the unit tests with one failure. C12 p15 has named parts now, so the site shows them as its checklist and no longer one general line; the pinned count of such problems follows (176 and 217).
+- **Full gate:** `scripts/ci-local.sh --all-books` ALL GREEN at 62e96b3 (2027-01-01, 21:43 to 23:34): 1,276 and 3,370 tests passed (160 skipped in the second group), all notebooks, 437 of 437 registers, both books' PDFs, guard. Only this line was added afterwards.
 
 **Not live.** Students get this with the first release of this repository's own bundles (design 020, step 8).
