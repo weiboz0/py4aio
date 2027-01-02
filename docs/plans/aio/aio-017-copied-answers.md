@@ -148,3 +148,35 @@ All `[FIXED]` in v4.
 - **[codex] gpt-6.1-terra: APPROVE;** the `[WONTFIX]` is accepted. [opus] Opus 5.6 had asked for no further round.
 
 ## Post-Execution Report
+
+**Done (2027-01-01):** phases A to C as planned. The mock keeps its points, parts and topics.
+
+### The copy test (phase D 1), by row
+
+Old sources were pasted, renamed and, where code is asked, run. "After repair" means that the first version failed the test and the present one was made from its finding; the repair was checked by its author and both gates, not by the tester again.
+
+| Row | Result |
+|---|---|
+| Mock 5.7, 5.11, 5.13 with 5.14, 8.1 | pass |
+| Mock 8.3 | after repair |
+| F2 p11; C2 p13 (b), p17; C3 p13 (b); C8 p16 | pass |
+| F7 p13 | after repair |
+| F7 p15 | pass; one question reworded |
+| C9 p18 with p08, p10; C9 p23, p24 | pass; p24's answer became a function afterwards |
+| C10 p18, p20 (a) | pass |
+| C11 p08, p13, p14, p17, p18 (new split); p16 | pass |
+| C11 p15 and p18, rows 3 and 4 | after repair |
+| C12 p15, p29 (1); B2-024 p18 | pass |
+| B2-019 p17 | **fails, left:** the lesson's model and loop can still be used with other numbers; see below |
+| F2 p18, F3 p11, F6 p05, C1 p17, C2 p11, C3 p07, C4 p09, C10 p04, p05 | pass |
+
+### What a survey or a review names and this plan leaves (Set C and the mock)
+
+- **Steps of a larger task:** C12 p30 (1); F3 p13 (a); F4 p14 (b); F6 p18 (b), p22 (1); C3 p14, p16 (c); C5 p13; C9 p14 (b); C10 p18's share of active cells and p20 (d)'s `rf`; C11 p17's function; mock 5.5, 5.12, 7.1, 9.
+- **The statement itself prints the structure:** B2-022 p19, p20, p24; B2-023 p17; B2-024 p19, p20.
+- **Own numbers or own work beside it:** C2 p16, p24; C8 p14; B2-024 p17.
+- **Recall or one call, five points:** mock 5.2, 5.6, 5.8.
+- **Left although the reason is weak;** the next plan of this kind should begin here: B2-019 p17; C5 p16 (c), a whole function that nothing later uses; C12 p27 (1); and near copies whose lesson could take another example: F3 p15, F5 p15, C3 p15, C4 p15, p17, p19, C8 p15, F6 p20, B2-023 p18, p19, p20.
+
+### Checks
+
