@@ -1,6 +1,6 @@
 # sep-002, phase C — The trusted merge guard for py4aio
 
-**Status:** built and tested; waits for the owner's yes to the words in `docs/development-workflow.md`. Tooling only.
+**Status:** built and tested. The owner said yes to the exact words in `docs/development-workflow.md` on 2027-01-01. Tooling only.
 The plan is py4kids' `docs/plans/sep/sep-002-guard.md` (five review rounds, consensus there); this file is the record of its phase C, which happens in this repository.
 
 ## Why
@@ -82,7 +82,7 @@ The base repository and the submodule; the rename of `tools/aio` (sep-003). No u
 
 ## Post-Execution Report
 
-**Done:** everything under "What changes" except the paragraph in `docs/development-workflow.md`.
+**Done:** everything under "What changes", the paragraph in `docs/development-workflow.md` included.
 
 - **Full gate:** `scripts/ci-local.sh --all-books` at `eae7296`, **ALL GREEN** at the first run: 1,499 and 3,357 tests (160 skipped, they need the code runner, which is in py4kids), register 437/437, the three mutation verifiers, all editions of both books, guard. Later commits change only text.
 - **The double judgment:** both passed on `9f992c4`. They run again on the pushed head, and that output counts.
