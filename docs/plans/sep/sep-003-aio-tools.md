@@ -1,0 +1,77 @@
+# sep-003, phases C and D — The grader moves to the runner, and the AI tools get their own package
+
+**Status:** phase C is built on its branch; its reviews are open.
+Phase D has not started.
+The full plan is [py4kids' `docs/plans/sep/sep-003-aio-tools.md`](https://github.com/weiboz0/py4kids/blob/main/docs/plans/sep/sep-003-aio-tools.md); its plan review is closed there.
+This file is the record of the two phases that happen in this repository.
+**Design:** 020, D4.
+**Kind:** moves and renames.
+No book changes, and a student sees no difference.
+
+## Why
+
+`tools` will come from a shared repository later, and a folder `tools/aio/` beside it could then no longer be imported.
+So the AI tools become the package `aio_tools` (phase D).
+One file of them, `case_program.py`, grades program answers and is part of the code runner.
+It goes to the runner first (phase C).
+
+## Phase C — what it does here
+
+It is phase A, as merged in py4kids (`7ed7c61d`), without the files of the web page.
+
+- `tools/aio/case_program.py` becomes `runner/py/case_program.py`, byte for byte.
+- At the old place a small file loads it, so every import stays as it is.
+- The test data that the grader shares with the page moves to `runner/test/fixtures/case_program_vectors.json`.
+- `tools/aio/ci_scope.py` has `runner/py/` among its global folders.
+  A change of the grader alone runs all editions and all notebooks of both books, as before.
+- `tools/ci_scope.py` names the grader too.
+  No step of this repository's gate calls that tool; it is kept like py4kids' because it will be shared.
+- The wheel holds the grader where the loading file looks for it.
+- `output/README.md` and a comment in `scripts/ci-local.sh` name the new place.
+
+Nothing had to change in two places, and both are tested or pinned: `tools/export/check.py` has `runner/py` in the key of its cached pass already, and step 1 lints `runner/py` already.
+
+## Differences from phase A
+
+| Phase A in py4kids | Here |
+|---|---|
+| The page's worker, the harness, `program_runs.py`, the request schema and the browser tests change | This repository does not have them, or its copy does not name the grader |
+| The mirror check narrows to the two book folders | The check exists in py4kids only |
+| `compare_runner_move` compares two builds of the site | No site and no runner is built here |
+| Step 2 names fifteen test files of the AI tools | Step 2 runs the whole folder `tools/aio/tests` already |
+| The table of stages has the two-runtime run | There is no such stage here |
+| The hash of the generated program text is tested in `test_case_runs.py` | That file skips here, because there is no runner; `tests/test_split_contract.py` tests the hash too |
+
+Two effects are wider or narrower than before.
+A change of any file in `runner/py/`, `harness.py` too, now runs both books' editions and notebooks; py4kids decided the same.
+A change of the moved test data alone no longer runs the notebooks, which never read it; step 2 reads it in every run.
+
+## Phase D — later
+
+`tools/aio/` becomes `aio_tools/`, with this repository's own `ci-local.sh` and the tests that pin its lines.
+The shell function `aio_tools` in `ci-local.sh` gets another name.
+The words in `AGENTS.md` that name the folder are shown to the owner before D merges.
+
+## Verification (named)
+
+- The grader and the test data are compared byte for byte with what stood here before and with py4kids' files.
+- The stages are tested for a committed, an uncommitted and an untracked change, and for each line that routes the grader a twin without that line must fail (`tests/test_grader_scope.py`).
+- The cached pass is refused after a change of the grader, with the same three changes and a twin (`tests/test_site_bundle.py`).
+- A wheel is built, unpacked outside the checkout, and grades one program (`tests/test_wheel.py`); it holds no tests, and `uv.lock` does not change.
+- The hash of the generated program text stays `65756242cc878d79`.
+- The names of all tests are compared before and after.
+- `scripts/ci-local.sh --all-books` before the merge, for C and for D.
+  For D also the bundles of both books before and after.
+
+## Way back
+
+D, then C, each by a revert.
+
+## Out of scope
+
+The shared repository itself and the submodule; the exporter chosen by content model (sep-004); any change of a book.
+No unit and no mock test is added or changed, so there is no content verification phase.
+
+## Content Review
+
+## Post-Execution Report
