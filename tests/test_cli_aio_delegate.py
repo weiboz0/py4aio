@@ -9,7 +9,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def test_importing_tools_cli_does_not_load_the_aio_package():
-    probe = "import sys, tools.cli; print(any(m.startswith('tools.aio') for m in sys.modules))"
+    probe = "import sys, tools.cli; print(any(m.startswith('aio_tools') for m in sys.modules))"
     result = subprocess.run(
         [sys.executable, "-c", probe], cwd=REPO, capture_output=True, text=True, check=True
     )
@@ -20,14 +20,14 @@ def test_aio_prefix_is_intercepted_before_argparse_and_passes_exit_codes(monkeyp
     from tools import cli
 
     calls = []
-    fake = types.ModuleType("tools.aio.cli")
+    fake = types.ModuleType("aio_tools.cli")
 
     def fake_main(argv):
         calls.append(argv)
         return 3
 
     fake.main = fake_main
-    monkeypatch.setitem(sys.modules, "tools.aio.cli", fake)
+    monkeypatch.setitem(sys.modules, "aio_tools.cli", fake)
 
     # No --book, which the py4kids parser would require: the delegate runs first.
     assert cli.main(["aio", "--book", "aio-x", "overlap-scan"]) == 3
@@ -38,9 +38,9 @@ def test_aio_delegate_reads_sys_argv_when_argv_is_none(monkeypatch):
     from tools import cli
 
     calls = []
-    fake = types.ModuleType("tools.aio.cli")
+    fake = types.ModuleType("aio_tools.cli")
     fake.main = lambda argv: calls.append(argv) or 0
-    monkeypatch.setitem(sys.modules, "tools.aio.cli", fake)
+    monkeypatch.setitem(sys.modules, "aio_tools.cli", fake)
     monkeypatch.setattr(sys, "argv", ["py4kids-tools", "aio", "--all", "prereq-check"])
 
     assert cli.main() == 0

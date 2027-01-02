@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from tools.aio.books import (
+from aio_tools.books import (
     load_book_catalog,
     resolve_contained_path,
     unit_dir,

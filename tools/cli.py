@@ -59,9 +59,9 @@ def main(argv=None):
     if argv[:1] == ["aio"]:
         # Design 014 D4 / plan aio-001 Phase D: `py4kids-tools aio …` delegates, before the
         # py4kids parser (which requires --book), to the ported usaaio CLI with its own
-        # --book/--all grammar. Imported lazily: the group-free run never loads tools.aio.
+        # --book/--all grammar. Imported lazily: the group-free run never loads aio_tools.
         # Exit codes pass through unchanged (3 = SKIP).
-        from tools.aio.cli import main as aio_main
+        from aio_tools.cli import main as aio_main
 
         return aio_main(list(argv[1:]))
     try:

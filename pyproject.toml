@@ -58,11 +58,12 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-# With the grader, which lies in the code runner: tools/aio/case_program.py loads it from there, and
-# in the wheel it has the same place beside `tools` (plan sep-003).
-only-include = ["tools", "runner/py/case_program.py"]
+# With the grader, which lies in the code runner: aio_tools/case_program.py loads it from there, and
+# in the wheel it has the same place beside the packages (plan sep-003).
+only-include = ["tools", "aio_tools", "runner/py/case_program.py"]
 # The imported aio test suite (design 014 D4) is repo-only; it never ships in the wheel.
-exclude = ["tools/aio/tests"]
+# Nor does what an old worktree still has of the package's former folder (plan sep-003).
+exclude = ["aio_tools/tests", "/tools/aio/"]
 
 [tool.ruff]
 target-version = "py312"

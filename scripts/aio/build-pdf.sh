@@ -32,4 +32,4 @@ else
 fi
 args=(--root "$repo_root" --book "$book_id")
 ((list_inputs)) && args+=(--list-inputs)
-PYTHONPATH="$script_repo_root${PYTHONPATH:+:$PYTHONPATH}" "${python_cmd[@]}" -m tools.aio.publish_pdf "${args[@]}"
+PYTHONPATH="$script_repo_root${PYTHONPATH:+:$PYTHONPATH}" "${python_cmd[@]}" -m aio_tools.publish_pdf "${args[@]}"

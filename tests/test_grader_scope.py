@@ -1,13 +1,14 @@
-"""Plan sep-003 C: the grader moved to runner/py/ and keeps its routing. From py4kids'
+"""Plan sep-003: the grader moved to runner/py/ (phase C) and the AI tools to aio_tools/ (phase D), and both
+keep their routing. From py4kids'
 tests/test_ci_scope.py, without the stages that this repository does not have.
-Under a name of its own: tools/aio/tests has a test_ci_scope.py, and one pytest run cannot take both."""
+Under a name of its own: aio_tools/tests has a test_ci_scope.py, and one pytest run cannot take both."""
 
 import subprocess
 
 import pytest
 
+from aio_tools import ci_scope as aio_scope
 from tools import ci_scope
-from tools.aio import ci_scope as aio_scope
 
 
 def _git(repo, *args):
@@ -16,14 +17,15 @@ def _git(repo, *args):
                         'GIT_COMMITTER_EMAIL': 't@t', 'HOME': str(repo), 'PATH': '/usr/bin:/bin'})
 
 
-# One changed file -> what it asks for. By tools/aio/ci_scope.py, which ci-local.sh runs: the AI books'
+# One changed file -> what it asks for. By aio_tools/ci_scope.py, which ci-local.sh runs: the AI books'
 # editions (step 5) and their notebooks (step 3). By tools/ci_scope.py, the shared tool that no step of
 # this repository's gate calls: a Python book's editions and the site.
 STAGES = {
     'runner/py/case_program.py': ('full', 'full', True, True),
-    'tools/aio/case_program.py': ('full', 'full', True, True),  # its place before, now the loading file
-    'tools/aio/parity_audit.py': ('full', 'full', True, True),
-    'tools/aio/tests/test_case_program.py': ('none', 'full', True, True),
+    'aio_tools/case_program.py': ('full', 'full', True, True),  # the loading file
+    'aio_tools/parity_audit.py': ('full', 'full', True, True),
+    'aio_tools/browser_runs.json': ('full', 'full', True, True),
+    'aio_tools/tests/test_case_program.py': ('none', 'full', True, True),
     'runner/test/fixtures/case_program_vectors.json': ('none', 'none', False, True),  # step 2 always reads it
     'runner/py/harness.py': ('full', 'full', False, True),
     'docs/d.md': ('none', 'none', False, False),
@@ -79,18 +81,25 @@ def test_one_changed_file_asks_for_its_stages(staged_repo, path, how):
 
 
 @pytest.mark.parametrize('how', HOW)
-@pytest.mark.parametrize('module, name, line, stage', [
-    (aio_scope, 'GLOBAL_PREFIXES', 'runner/py/', 0),
-    (aio_scope, 'EXEC_GLOBAL_PREFIXES', 'runner/py/', 1),
-    (ci_scope, 'SHARED_FILES', 'runner/py/case_program.py', 2),
-    (ci_scope, 'SITE_DIRS', 'runner/', 3),
-], ids=['aio editions', 'aio notebooks', 'editions', 'site'])
-def test_without_its_line_the_graders_stage_is_missed(staged_repo, monkeypatch, module, name, line, stage, how):
+@pytest.mark.parametrize('path, module, name, line, stage', [
+    (path, module, name, line, stage)
+    for path, lines in (
+        ('runner/py/case_program.py', ((aio_scope, 'GLOBAL_PREFIXES', 'runner/py/'),
+                                       (aio_scope, 'EXEC_GLOBAL_PREFIXES', 'runner/py/'),
+                                       (ci_scope, 'SHARED_FILES', 'runner/py/case_program.py'),
+                                       (ci_scope, 'SITE_DIRS', 'runner/'))),
+        *((path, ((aio_scope, 'GLOBAL_PREFIXES', 'aio_tools/'), (aio_scope, 'EXEC_GLOBAL_PREFIXES', 'aio_tools/'),
+                  (ci_scope, 'SHARED_DIRS', 'aio_tools/'), (ci_scope, 'SITE_DIRS', 'aio_tools/')))
+          for path in ('aio_tools/parity_audit.py', 'aio_tools/browser_runs.json')))
+    for stage, (module, name, line) in enumerate(lines)
+], ids=[f'{path}-{stage}' for path in ('grader', 'aio tool', 'browser records')
+        for stage in ('aio editions', 'aio notebooks', 'editions', 'site')])
+def test_without_its_line_a_stage_is_missed(staged_repo, monkeypatch, path, module, name, line, stage, how):
     """Each line is what routes its stage: the table above fails at that place without it."""
-    change(staged_repo, 'runner/py/case_program.py', how)
+    change(staged_repo, path, how)
     lines = getattr(module, name)
     assert line in lines
     monkeypatch.setattr(module, name, tuple(one for one in lines if one != line))
     wrong = [number for number, (found, wanted) in enumerate(
-        zip(stages(staged_repo), STAGES['runner/py/case_program.py'], strict=True)) if found != wanted]
+        zip(stages(staged_repo), STAGES[path], strict=True)) if found != wanted]
     assert wrong == [stage]

@@ -4,9 +4,9 @@ This folder collects every PDF the repository builds.
 The PDFs are built artifacts: git ignores them (`output/**/*.pdf` in `.gitignore`), and only this README is committed.
 Rebuild them with the scripts below; `scripts/ci-local.sh` runs both.
 `build-pdf.sh` runs for every book on every CI run.
-A book's editions (`build-book.sh`, then `publish-audit`) render only when the change touches that book, `tools/`, `scripts/`, `books.yaml`, `pyproject.toml`, `uv.lock` or `runner/py/case_program.py`; otherwise CI prints `SKIP` for them.
-An `aio` book's editions (`scripts/aio/build-book.sh`, then `python -m tools.aio.publish_audit`, both under `uv run --group aio`; design 014 D6) are routed by `tools/aio/ci_scope.py` instead.
-They render in full when the change touches `tools/aio/` (not `tools/aio/tests/`), `scripts/aio/`, `runner/py/`, `books.yaml`, `pyproject.toml`, `uv.lock`, `scripts/ci-local.sh` or `.python-version`, or the book's `publication.yaml`, `front-matter/` or `back-matter/`.
+A book's editions (`build-book.sh`, then `publish-audit`) render only when the change touches that book, `tools/`, `aio_tools/`, `scripts/`, `books.yaml`, `pyproject.toml`, `uv.lock` or `runner/py/case_program.py`; otherwise CI prints `SKIP` for them.
+An `aio` book's editions (`scripts/aio/build-book.sh`, then `python -m aio_tools.publish_audit`, both under `uv run --group aio`; design 014 D6) are routed by `aio_tools/ci_scope.py` instead.
+They render in full when the change touches `aio_tools/` (not `aio_tools/tests/`), `scripts/aio/`, `runner/py/`, `books.yaml`, `pyproject.toml`, `uv.lock`, `scripts/ci-local.sh` or `.python-version`, or the book's `publication.yaml`, `front-matter/` or `back-matter/`.
 A change to one unit or mock test renders a scoped check of just that unit or test into `<id>/build/publish-check/` and leaves these PDFs alone; an unchanged book prints `INFO build-book: <id> unchanged (change-routed)`.
 `scripts/ci-local.sh --all-books` renders every book's editions.
 

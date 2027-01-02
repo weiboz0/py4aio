@@ -1,5 +1,6 @@
 import copy
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -1574,10 +1575,10 @@ def test_ci_local_has_exact_six_real_steps():
     assert "export PY4KIDS_CI=1" in text
     commands = [
         'step "1/6 registry + lint"',
-        "uv run ruff check tools/ tests/ scripts/ runner/py",
+        "uv run ruff check tools/ aio_tools/ tests/ scripts/ runner/py",
         'step "2/6 unit tests"',
         "uv run pytest -q\n",
-        "uv run --group aio pytest -q tools/aio/tests",
+        "uv run --group aio pytest -q aio_tools/tests",
         'step "3/6 notebook structure + execution"',
         "hygiene-check",
         "jupyter execute",
@@ -1587,11 +1588,11 @@ def test_ci_local_has_exact_six_real_steps():
         "parity-audit teaching-check cases-check; do",
         "overlap-scan --require-corpus",
         "scripts/aio/verify-register.py",
-        "tools.aio.audit_curriculum",
-        "tools.aio.verify_attention_mutations",
+        "aio_tools.audit_curriculum",
+        "aio_tools.verify_attention_mutations",
         'step "5/6 PDF build"',
         "scripts/aio/build-book.sh",
-        "tools.aio.publish_audit",
+        "aio_tools.publish_audit",
         "scripts/aio/build-pdf.sh",
         'aio_edition_routes "${aio_publication_books[@]}"',
         'step "6/6 pre-merge guard"',
@@ -1604,13 +1605,26 @@ def test_ci_local_has_exact_six_real_steps():
         position = text.index(command, position) + len(command)
     # The py4kids-model, site and runner commands stay out of the reduced gate.
     for removed in ("site-env.sh", "build-site.sh", "pnpm", "bash scripts/build-pdf.sh",
-                    "bash scripts/build-book.sh", "tools.ci_scope", "publish-audit",
+                    "bash scripts/build-book.sh", "publish-audit",
                     "lesson-outputs-check", "judge-check", "source-policy", "technique-spiral",
                     "acsl-check", "lab-check", "turtle-check",
                     # The aio books have checks of their own by these names (plans aio-006, aio-007).
                     'book_run "$book" teaching-check', 'book_run "$book" cases-check',
                     "exec-solutions", "exec-lessons", "glove_integrity", "recsys", "roar"):
         assert removed not in text, removed
+    assert not SHARED_SCOPE_TOOL.search(text)
+
+
+# The shared scope tool by its whole name: `aio_tools.ci_scope`, which the gate runs, holds the same letters.
+SHARED_SCOPE_TOOL = re.compile(r"(?<![\w.])tools[./]ci_scope\b")
+
+
+@pytest.mark.parametrize("command, found", [
+    ("python -m tools.ci_scope --site", True), ('python -m "tools.ci_scope" --site', True),
+    ("module=tools.ci_scope", True), ("python tools/ci_scope.py", True),
+    ("python -m aio_tools.ci_scope --exec", False), ("aio_tools/ci_scope.py", False)])
+def test_the_shared_scope_tool_is_told_from_the_aio_one(command, found):
+    assert bool(SHARED_SCOPE_TOOL.search(command)) is found
 
 
 def test_ci_local_reads_books_from_registry():
