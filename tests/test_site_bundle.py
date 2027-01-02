@@ -391,6 +391,38 @@ def test_site_check_cache_key_covers_the_case_module(site_root):
     assert cache_key(site_root, "demo") not in (None, first, second)
 
 
+@pytest.mark.parametrize("how", ["committed", "uncommitted", "untracked"])
+@pytest.mark.parametrize("covered", [True, False], ids=["as it is", "without runner/py in the key"])
+def test_a_changed_grader_refuses_the_cached_pass(site_root, monkeypatch, covered, how):
+    """Plan sep-003: `runner/py/case_program.py` left `tools/`, and the key covers it still. The twin
+    takes `runner/py` out of the key: then the old pass answers, and the test would fail."""
+    from tools.export import check
+
+    (site_root / ".gitignore").write_text("build/\n")
+    grader = site_root / "runner" / "py" / "case_program.py"
+    grader.parent.mkdir(parents=True, exist_ok=True)
+    (grader.parent / "case_norm.py").write_text("")
+    if how != "untracked":
+        grader.write_text("# v1\n")
+    (site_root / "uv.lock").write_text("")
+    git(site_root, "add", "-A")
+    git(site_root, "commit", "-q", "-m", "fixture")
+    if not covered:
+        real = check._git
+        monkeypatch.setattr(check, "_git", lambda root, *args: "" if args[-1] == "HEAD:runner/py" else
+                            real(root, *(arg for arg in args if arg != "runner/py")))
+    runs = []
+    monkeypatch.setattr(check, "_compute", lambda *_args: runs.append(1) or [])
+    site_check_findings(site_root, "demo")
+    site_check_findings(site_root, "demo")
+    assert len(runs) == 1  # the second was a hit
+    grader.write_text("# v2\n")
+    if how == "committed":
+        git(site_root, "commit", "-qam", "grader")
+    site_check_findings(site_root, "demo")
+    assert len(runs) == (2 if covered else 1)
+
+
 def test_report_lists_single_token_outputs():
     """[fable] 3 (content review 2): the report's `single_token_outputs` list collects the items
     whose `expected-output` canonical is one numeric token, for a content plan to confirm."""

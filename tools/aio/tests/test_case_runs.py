@@ -3,6 +3,7 @@ verdicts that they get in CPython. The run itself is runner/scripts/case-runs.ts
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -94,6 +95,12 @@ def test_a_change_that_does_not_happen_is_an_error(book: Book, monkeypatch: pyte
 def test_a_program_that_cannot_be_used_is_an_error(book: Book, change: dict, said: str) -> None:
     items, errors = _jobs(book, **change)
     assert "p03" not in items and len(errors) == 1 and said in errors[0]
+
+
+def test_the_generated_text_is_the_one_that_the_browser_records_are_of() -> None:
+    """Each item's row in browser_runs.json is of programs that carry this text, and no other check
+    notices that it changed. After a change that is meant: `scripts/browser-runs.sh --write`."""
+    assert hashlib.sha256(case_runs._helpers().encode()).hexdigest()[:16] == "65756242cc878d79"
 
 
 def test_a_changed_program_changes_the_digest(book: Book) -> None:

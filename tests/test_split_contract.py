@@ -6,6 +6,7 @@ prerequisite contract is copied here. The reduced ci-local runs only the aio com
 step 1 must refuse any book or flag whose checks it does not run.
 """
 
+import hashlib
 import re
 import subprocess
 import sys
@@ -104,3 +105,12 @@ def test_an_aio_books_cases_go_to_the_aio_check():
 
     finding, = cases_findings(REPO, "aio-ml")
     assert "py4kids-tools aio --book aio-ml cases-check" in finding
+
+
+def test_the_text_that_the_browser_records_are_of_is_unchanged():
+    """`case_runs` puts this text into each program of the browser records, which py4kids makes and both
+    repositories hold. Its own test of it, in tools/aio/tests/test_case_runs.py, skips here with that
+    whole file, because this repository has no browser runner."""
+    from tools.aio import case_runs
+
+    assert hashlib.sha256(case_runs._helpers().encode()).hexdigest()[:16] == "65756242cc878d79"

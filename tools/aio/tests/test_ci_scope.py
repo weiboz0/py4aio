@@ -58,6 +58,7 @@ def test_unrelated_changes_are_unchanged_and_print_info() -> None:
 def test_aio_tooling_and_shared_ci_files_route_every_book_full() -> None:
     for path in ("tools/aio/model.py", "tools/aio/checks/scope.py", "tools/aio/cli.py",
                  "scripts/aio/build-pdf.sh", "scripts/ci-local.sh", ".python-version",
+                 "runner/py/case_program.py",
                  "uv.lock", "books.yaml", "pyproject.toml"):
         assert _route([path]) == {"aio-ml": "full aio-ml", "aio-dl": "full aio-dl"}, path
 
@@ -234,6 +235,7 @@ def test_exec_a_units_cases_touch_no_notebook() -> None:
 def test_exec_global_inputs_run_every_aio_book_in_full() -> None:
     for path in ("tools/aio/checks/scope.py", "tools/aio/tests/test_cli.py",
                  "scripts/aio/build-pdf.sh", "scripts/ci-local.sh", "books.yaml",
+                 "runner/py/case_program.py",
                  "pyproject.toml", "uv.lock", ".python-version"):
         assert _exec([path]) == {"aio-ml": "full aio-ml", "aio-dl": "full aio-dl"}, path
 

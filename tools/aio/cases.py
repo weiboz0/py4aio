@@ -1608,6 +1608,10 @@ def default_jobs() -> int:
         return min(MAXIMUM_JOBS, max(1, (os.cpu_count() or 2) // 2))
 
 
+# What the forkserver imports once for every worker. Python is silent when one of these cannot be imported.
+PRELOAD = ("numpy", "pandas", "tools.aio.cases")
+
+
 def supervise(tasks: list[Task], work: Work, jobs: int, timeout: float = TIMEOUT) -> list[Any]:
     """`work` on each item in a process of its own, `jobs` at a time, each with `timeout` seconds; a
     `Failed` stands for an answer that never came. `work` is a module's own function.
@@ -1623,7 +1627,7 @@ def supervise(tasks: list[Task], work: Work, jobs: int, timeout: float = TIMEOUT
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     context = multiprocessing.get_context("forkserver")
-    context.set_forkserver_preload(["numpy", "pandas", "tools.aio.cases"])
+    context.set_forkserver_preload(list(PRELOAD))
     waiting, running, answers = list(enumerate(tasks)), {}, {}
     try:
         while waiting or running:
