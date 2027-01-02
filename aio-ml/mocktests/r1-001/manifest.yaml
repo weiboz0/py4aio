@@ -369,10 +369,14 @@ problems:
   type: theory
   answer_form: proof
   provenance: adapted
-  spec: '15-pt advanced reasoning-required: express S entrywise from W, prove symmetry and the unit diagonal.
-    [Register note: deepened — short-answer source adapted into a full reasoning-required proof.]'
+  spec: '15-pt advanced reasoning-required: one row of W is rescaled by an unknown factor; (a) express the
+    new matrix by S, and say where symmetry and the unit diagonal hold; (b) three tokens with the diagonal
+    withheld: what is certain, a relation and a bound, with short proofs, and two cases that
+    show what is not certain. [Register note: deepened
+    — short-answer source adapted into a full reasoning-required proof.]'
   adapted-from: r1-2026-p05-6
-  answer_key: S is symmetric and every diagonal entry is 1
+  answer_key: 'certain: S23 = 0, c*S12 = 1.2, c*S13 = -0.6 (so S12 = -2*S13, c >= 1.2;
+    best bound c >= 3/sqrt(5)); not certain: the values of c, S12, S13'
   files:
   - problems/p05.ipynb
 - id: r1-001-p05-8
@@ -442,11 +446,11 @@ problems:
   type: theory
   answer_form: proof
   provenance: adapted
-  spec: '15-pt advanced reasoning-required: derive the rank-r relative squared Frobenius error of S_r
-    in terms of the sigma. [Register note: deepened — construction source adapted into a full derivation
-    proof.]'
+  spec: '15-pt advanced reasoning-required: both rank-r relative squared Frobenius errors, of W and of
+    S, are given in terms of the sigma; prove which of the two is never larger. [Register note: deepened
+    — construction source adapted into a full proof about its error.]'
   adapted-from: r1-2026-p05-14
-  answer_key: sum(sigma[r:]**4) / sum(sigma**4)
+  answer_key: E_S(r) <= E_W(r) for every r
   files:
   - problems/p05.ipynb
 - id: r1-001-p05-12
@@ -480,8 +484,9 @@ problems:
   type: programming
   answer_form: code
   provenance: original
-  spec: '5-pt core code: budget-to-r-star with the two-sided certificate asserts.'
-  answer_key: 3
+  spec: '5-pt core code: the smallest rank that meets two budgets, for W and for S, with the certificate
+    asserts, and which budget decides it.'
+  answer_key: 24
   files:
   - problems/p05.ipynb
 - id: r1-001-p05-14
@@ -499,7 +504,7 @@ problems:
   provenance: original
   spec: '5-pt core short-answer: floats stored by the rank-r factorization vs N^2; the crossover argument.
     [Key context: stored-scalar-count invariant; dense S stores 48400]'
-  answer_key: 663
+  answer_key: 5304
   files:
   - problems/p05.ipynb
 - id: r1-001-p06-1
@@ -680,9 +685,9 @@ problems:
   type: programming
   answer_form: code
   provenance: original
-  spec: '5-pt intro code: step-activation module firing at exactly zero; dtype-preserving contract. [Key
-    context: sum of inclusive-step probe outputs invariant]'
-  answer_key: 2.0
+  spec: '5-pt intro code: two-valued gate module, +1 from exactly zero on and -1 below; dtype-preserving contract. [Key
+    context: inclusive-step probe outputs weighted 1, 2, 4 in order, summed]'
+  answer_key: 5.0
   files:
   - problems/p08.ipynb
 - id: r1-001-p08-2
@@ -718,9 +723,10 @@ problems:
   type: programming
   answer_form: code
   provenance: original
-  spec: '5-pt advanced code: compose the inference MLP from the two prior modules; region membership asserted
-    on probes. [Key context: sum of region-membership probe outputs invariant]'
-  answer_key: 2.0
+  spec: '5-pt advanced code: compose the inference MLP from the two prior modules; +1 when at least one
+    of the two +1/-1 decisions is +1; region membership on probes. [Key
+    context: region-membership probe outputs weighted 1, 2, 4, 8 in row order, summed]'
+  answer_key: -1.0
   files:
   - problems/p08.ipynb
 - id: r1-001-p08-4

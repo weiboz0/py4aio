@@ -169,3 +169,49 @@ def test_p16_prediction_uses_evaluation_mode_without_gradient_tracking() -> None
     source = _code("p16", solution=True)
 
     assert "model.eval()\n    with torch.no_grad():\n        predictions =" in source
+
+
+P16_SHARE = "share = X_part.shape[0] / X_full.shape[0]"
+P16_LOOP = "        for X_part, y_part in PARTS:\n"
+P16_CLEAR = (
+    "        optimizer.zero_grad(set_to_none=True)  # PLAN017_MUTATION_TARGET: C8-p16-zero-grad\n"
+)
+
+
+@pytest.mark.parametrize(
+    "replacements",
+    [
+        ((P16_SHARE, "share = 1.0"),),
+        ((P16_SHARE, "share = 1 / len(PARTS)"),),
+        ((P16_SHARE, "share = 1 - X_part.shape[0] / X_full.shape[0]"),),
+        ((P16_LOOP, "        for X_part, y_part in PARTS[:1]:\n"),),
+        ((P16_LOOP, "        for X_part, y_part in PARTS[1:]:\n"),),
+        ((P16_LOOP, P16_LOOP + "            optimizer.zero_grad(set_to_none=True)\n"),),
+        ((P16_CLEAR, ""),),
+        (("last_parameters = [p.detach().clone()", "last_parameters = [p.detach()"),),
+        (("            all_grads = all(", "            optimizer.step()\n            all_grads = all("),),
+    ],
+    ids=(
+        "plain-sum",
+        "equal-shares",
+        "shares-swapped",
+        "first-part-alone",
+        "last-part-alone",
+        "cleared-between-the-parts",
+        "never-cleared",
+        "parameters-not-copied",
+        "one-step-too-many",
+    ),
+)
+def test_p16_actual_answer_check_rejects_wrong_gradient_gathering(
+    replacements: tuple[tuple[str, str], ...],
+) -> None:
+    # The tensors are tiny: one thread is faster, and a busy machine cannot slow the run down.
+    threads, deterministic = torch.get_num_threads(), torch.are_deterministic_algorithms_enabled()
+    torch.set_num_threads(1)
+    try:
+        with pytest.raises(AssertionError):
+            _execute_solution("p16", replacements)
+    finally:
+        torch.set_num_threads(threads)
+        torch.use_deterministic_algorithms(deterministic)

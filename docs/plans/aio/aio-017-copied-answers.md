@@ -122,4 +122,18 @@ All `[FIXED]` in v4.
 
 ## Content Review
 
+### Phase D 1 and D 3, before the gate
+- **Copy test,** by someone who made neither the surveys nor the changes, with the old sources pasted and run: 28 of 32 rows passed. `[FIXED]` mock 8.3 (the lesson's old readout still passed: now "at least one" decision), F7 p13 (one question more), C11 p15 and p18 (the excerpt of one was the answer of the other). `[WONTFIX]` B2-019 p17: the lesson's model and loop stay close; new are the row of tokens and its probes. It is a helper case, and its points lie in putting taught parts together.
+- **Numbers:** no wrong number, no wrong key, no gap in a proof; three stale sentences and eight wordings `[FIXED]`.
+- **Mock r1-001 solved whole and blind:** 39 of 39 closed parts agree. 5.7 was too long and is shorter now.
+
+### Round 1, texts and solutions (uncommitted state of 16:00)
+- **[opus] Opus 5.6, two reviewers: APPROVE WITH NITS** twice. All blind answers agree.
+- **[codex] gpt-6.1-terra, two parts: REJECT** twice. Its blind answers agree where it finished them; the computed values of C8, C9 and C11 it did not work out.
+- `[FIXED]` [codex must] C9 p24: nearly equal variances made two conditions contradict. Other tables are described now, and the answer is a function that is graded on six tables; before, the answer `[1]` passed.
+- `[FIXED]` [opus should] Mock 5.7 and C11 p16 named a part of their own answer; C12 p15 was longer than its 45 minutes.
+- `[FIXED]` [codex should] Mock 8.1's input type; the fixed sign in the check cells of F7 p13 and p15.
+- `[FIXED]` Nits of both: carried errors in the rubric, a starter line in F2 p11, C9 p23's citation, provenance of C9 p18, C12's review question 10, and wordings.
+- `[FIXED]` Found by the owner of the checks: pinned values inside loops ran on other data (C9 p18, F7 p15); mock 8.1's key did not tell a strict gate from the right one.
+
 ## Post-Execution Report

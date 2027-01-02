@@ -36,7 +36,7 @@ GIVEN_AWAY = {
     "F7-p12": "2.0 * B_p12.T @ (B_p12 @ x_p12 - c_p12)",
     "F7-p13": "(1.0 + x_p13[:, None] * x_p13[None, :]) ** 2",
     "F7-p14": "3.0 * lambda_star_p14 - 0.25 * lambda_star_p14 ** 2",
-    "F7-p15": "1.0 - x_p15[:, None] * x_p15[None, :]",
+    "F7-p15": "x_p15[:, None]",
     "F7-p16": "4.0 * s_stationary_p16 ** 3 - 2.0 * s_stationary_p16",
     "F7-p17": "X_p17[:, 0] - X_p17[:, 1]",
     "F7-p18": "2.0 * lambda_star_p18 - 0.5 * lambda_star_p18 ** 2",
@@ -45,7 +45,7 @@ GIVEN_AWAY = {
     "C9-p21": "np.linalg.svd(Xc_p21, full_matrices=False)",
     "F5-p24": "2.0 * np.exp(-2.0 * N * EPSILON ** 2)",
     "F5-p25": "2.0 * np.exp(-2.0 * N * EPSILON ** 2)",
-    "C11-p17": "train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)",
+    "C11-p17": "score == best_score",
 }
 # The same for the cells where the comparison finds nothing decisive, because the check uses its own names
 # or another route: text that reading found, which must be gone from the whole statement.
@@ -55,9 +55,13 @@ READ = {
     "F5-p23": ["Fraction(2 * 12 ** 2, 4 * _expected_squared_width_sum)", "[1] * 6 + [2] * 6"],
     "F7-p06": ["(1.0 + _X_p06 @ _X_p06.T) ** 2"],
     "F7-p07": ["np.linalg.eigvalsh(_S_p07)[0]"],
+    # plan aio-017: two other candidates, so the solution no longer writes the formulas of the old cell
+    "F7-p15": ["_K_B_ref_p15 = x_p15[:,None] - x_p15[None,:]", "_K_C_ref_p15 = 1.0 - x_p15[:,None] * x_p15[None,:]"],
     "F7-p10": ["def _reference_p10", "primal_ineq = 0.0 if g_values.size == 0"],
     "C3-p19": ["def fault_signatures", "hits.add"],
-    "C11-p17": ["_grader_sweep", "_grader_accepted"],
+    # plan aio-017: the models are now fitted on codes, so the solution no longer writes the old split
+    "C11-p17": ["_grader_sweep", "_grader_accepted",
+                "train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)"],
     "C11-p18": ["_grader_raw_records", "_grader_grid_scores"],
     "B2-019-p11": ["np.where(allowed_np, scores_np, -np.inf)", "np.swapaxes(k_np, -1, -2)"],
 }
@@ -77,7 +81,8 @@ REVIEWED = {
     },
     "F7-p15": {
         "np.max(np.abs(K_B_p15 - K_B_p15.T))": "the scaffold spells out the gap",
-        "K_B_p15.T": "the text calls the candidate antisymmetric",
+        "float(a_B_p15 @ K_B_p15 @ a_B_p15)": "the text prints the quadratic value, and the scaffold asks for a plain float",
+        "float(a_bad_p15 @ K_C_p15 @ a_bad_p15)": "the same quadratic value, for the other matrix",
     },
     "F7-p16": dict.fromkeys(
         ["f_p16(s_nearby_p16)", "f_p16(s_stationary_p16)", "g_p16(t_star_p16)", "g_p16(probe_p16)",
@@ -111,6 +116,8 @@ REVIEWED = {
     },
     "C11-p18": {
         "probe_predictions.to_numpy()": "the student's own answer, compared with the given direct prediction",
+        "train_test_split(X, y_code, test_size=150, random_state=SEED, stratify=y_code)":
+            "the transcript prints this call, with `y` as the name of the codes, and the stub names `X` and `y_code`",
         "['k', 'val_f1', 'selected']": "the text prints the columns",
         "['cell_number', 'submitted_type', 'required_type', 'defect', 'repair']": "the text prints the columns",
     },

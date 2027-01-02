@@ -54,18 +54,39 @@ MUTATIONS = [
         search=(
             "        optimizer.zero_grad(set_to_none=True)  "
             "# PLAN017_MUTATION_TARGET: C8-p16-zero-grad\n"
-            "        logits = model(X)\n"
-            "        loss = criterion(logits, y)\n"
-            "        losses[epoch] = loss.detach()\n"
-            "        loss.backward()"
+            "        for X_part, y_part in PARTS:\n"
+            "            share = X_part.shape[0] / X_full.shape[0]  # 32/96, then 64/96\n"
+            "            part_loss = share * criterion(model(X_part), y_part)\n"
+            "            losses[epoch] += part_loss.detach()\n"
+            "            part_loss.backward()  # adds to what .grad already holds"
         ),
         replacement=(
-            "        logits = model(X)\n"
-            "        loss = criterion(logits, y)\n"
-            "        losses[epoch] = loss.detach()\n"
-            "        loss.backward()\n"
+            "        for X_part, y_part in PARTS:\n"
+            "            share = X_part.shape[0] / X_full.shape[0]  # 32/96, then 64/96\n"
+            "            part_loss = share * criterion(model(X_part), y_part)\n"
+            "            losses[epoch] += part_loss.detach()\n"
+            "            part_loss.backward()  # adds to what .grad already holds\n"
             "        optimizer.zero_grad(set_to_none=True)  "
             "# PLAN017_MUTATION_TARGET: C8-p16-zero-grad"
+        ),
+        expected_failure_marker="PLAN017_ANSWER_CHECK: C8-p16-training",
+    ),
+    MutationSpec(
+        id="c8-p16-equal-part-weights",
+        notebook="units/15-C8-neural-training/practice/p16_solution.ipynb",
+        mutation_kind="weight-unequal-batch-parts-equally",
+        target_marker="PLAN017_MUTATION_TARGET: C8-p16-zero-grad",
+        search=(
+            "        optimizer.zero_grad(set_to_none=True)  "
+            "# PLAN017_MUTATION_TARGET: C8-p16-zero-grad\n"
+            "        for X_part, y_part in PARTS:\n"
+            "            share = X_part.shape[0] / X_full.shape[0]  # 32/96, then 64/96"
+        ),
+        replacement=(
+            "        optimizer.zero_grad(set_to_none=True)  "
+            "# PLAN017_MUTATION_TARGET: C8-p16-zero-grad\n"
+            "        for X_part, y_part in PARTS:\n"
+            "            share = 1 / len(PARTS)"
         ),
         expected_failure_marker="PLAN017_ANSWER_CHECK: C8-p16-training",
     ),

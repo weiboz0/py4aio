@@ -259,6 +259,32 @@ res_norms = np.sqrt((R**2).sum(axis=1))
 best = int(np.argmin(res_norms))
 worst = int(np.argmax(res_norms))
 print(res_norms, best, worst)
+
+# across the line: turn the unit vector by a right angle, and read each point's signed distance
+across = Y @ np.array([-u[1], u[0]])
+off_line = np.abs(across) >= 1e-9
+same_side = off_line & (np.sign(across) == np.sign(across[worst]))
+print(same_side)
+'''), ("opus: the cosine of each residual with the worst one; the points of the line are set apart first", '''\
+u = d / np.linalg.norm(d)
+reach = (Y * u).sum(axis=1)
+P = reach[:, None] * u
+R = Y - P
+res_norms = np.linalg.norm(R, axis=1)
+best, worst = int(res_norms.argmin()), int(res_norms.argmax())
+lengths = np.where(res_norms < 1e-9, np.inf, res_norms)
+same_side = np.isclose(R @ R[worst] / (lengths * res_norms[worst]), 1.0)
+'''), ("opus: a point on the same side is nearer to the worst residual than to its mirror image", '''\
+u = d / 25
+reach = Y.dot(u)
+P = np.array([r * u for r in reach])
+R = Y - P
+res_norms = np.hypot(R[:, 0], R[:, 1])
+best = int(np.argmin(res_norms))
+worst = int(np.argmax(res_norms))
+to_worst = np.hypot(*(R - R[worst]).T)
+to_mirror = np.hypot(*(R + R[worst]).T)
+same_side = to_mirror - to_worst > 1e-9
 '''), ("the first solution, which then uses the given data as scratch space", '''\
 u = d / np.sqrt(d @ d)
 print(u)
@@ -271,6 +297,7 @@ res_norms = np.sqrt((R**2).sum(axis=1))
 best = int(np.argmin(res_norms))
 worst = int(np.argmax(res_norms))
 print(res_norms, best, worst)
+same_side = (R @ R[worst] > 0) & (res_norms >= 1e-9)
 
 # All results are saved: the given data is scratch space from here on.
 d[:] = [-2.0, 9.0]

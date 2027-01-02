@@ -319,17 +319,18 @@
 - r1-001-p05-5: answer: 220
   (Invariant: unit-row-count invariant)
 - r1-001-p05-6: answer: [-1, 1]; -1 for opposite unit rows, 1 for identical unit rows
-- r1-001-p05-7: answer: S is symmetric and every diagonal entry is 1
+- r1-001-p05-7: answer: certain: S23 = 0, c*S12 = 1.2, c*S13 = -0.6 (so S12 = -2*S13, c >= 1.2; best bound c >= 3/sqrt(5)); not certain: the values of c, S12, S13
 - r1-001-p05-8: answer: 100
   (Invariant: singular-value-count invariant)
 - r1-001-p05-9: answer: thin: (220,100),(100,),(100,100); full: (220,220),(100,),(100,100); S adds 120 zeros
 - r1-001-p05-10: answer: 220.0
   (Invariant: sum-of-full-eigenvalues invariant)
-- r1-001-p05-11: answer: sum(sigma[r:]**4) / sum(sigma**4)
+- r1-001-p05-11: answer: E_S(r) <= E_W(r) for every r
 - r1-001-p05-12: answer: 100
   (Invariant: relative-error-vector-length invariant)
-- r1-001-p05-13: answer: 3
-- r1-001-p05-14: answer: 663
+- r1-001-p05-13: answer: 24
+  (Invariant: smallest rank that meets both budgets; the W budget decides, the S budget alone needs 17)
+- r1-001-p05-14: answer: 5304
   (Invariant: stored-scalar-count invariant; dense S stores 48400)
 - r1-001-p06-1: answer: 20.0
   (Invariant: standardized-array squared-energy invariant)
@@ -347,77 +348,100 @@
   (Invariant: output-channel-count invariant; shape is (1,1024,10,10))
 - r1-001-p07-5: answer: 4074560
   (Invariant: frozen-scalar-count invariant; trainable count is 11275)
-- r1-001-p08-1: answer: 2.0
-  (Invariant: sum of inclusive-step probe outputs invariant)
+- r1-001-p08-1: answer: 5.0
+  (Invariant: inclusive-step probe outputs, weighted 1, 2, 4 in order and summed)
 - r1-001-p08-2: answer: -5.0
   (Invariant: sum of all plane weights and biases invariant)
-- r1-001-p08-3: answer: 2.0
-  (Invariant: sum of region-membership probe outputs invariant)
+- r1-001-p08-3: answer: -1.0
+  (Invariant: region-membership probe outputs, weighted 1, 2, 4, 8 in row order and summed)
 - r1-001-p08-4: answer: 9
 
 ## Full proof for Part 5.7
 
-Let row $i$ of $W$ be $w_i=(w_{i1},\ldots,w_{i,100})$. By the entrywise
-definition of matrix multiplication,
+**(a)** Write row $i$ of $W$ as $w_i=(w_{i1},\ldots,w_{i,100})$. Matrix multiplication gives
 
-$$
-S_{ij}=(WW^T)_{ij}
-=\sum_{k=1}^{100}W_{ik}(W^T)_{kj}
-=\sum_{k=1}^{100}w_{ik}w_{jk}.
-$$
+$$S_{ij}=\sum_{k=1}^{100}w_{ik}w_{jk}=w_i\cdot w_j, \qquad
+\widetilde S_{ij}=\sum_{k=1}^{100}\widetilde w_{ik}\widetilde w_{jk}.$$
 
-For symmetry, real scalar multiplication commutes, so
+Row $m$ of $\widetilde W$ has the entries $c\,w_{mk}$, and every other row is unchanged.
+A factor $c$ that stands in every term of a sum can be taken out of the sum, once for each
+index that equals $m$:
 
-$$
-S_{ji}=\sum_{k=1}^{100}w_{jk}w_{ik}
-=\sum_{k=1}^{100}w_{ik}w_{jk}=S_{ij}.
-$$
+$$\widetilde S_{ij}=\begin{cases}
+S_{ij} & i\ne m \text{ and } j\ne m,\\
+c\,S_{ij} & \text{exactly one of } i,j \text{ equals } m,\\
+c^2\,S_{mm} & i=j=m.
+\end{cases}$$
 
-Thus $S=S^T$. This step uses that both entries are formed from the same real rows
-of $W$. For a diagonal entry,
+*Symmetry* holds everywhere, for every pair $(i,j)$: real multiplication commutes, so
+$\widetilde S_{ji}=\sum_k \widetilde w_{jk}\widetilde w_{ik}
+=\sum_k \widetilde w_{ik}\widetilde w_{jk}=\widetilde S_{ij}$.
+This never uses the lengths of the rows, so the fault cannot break it: it changes row $m$ and
+column $m$ of the matrix in the same way.
 
-$$
-S_{ii}=\sum_{k=1}^{100}w_{ik}^2=w_i\cdot w_i=\lVert w_i\rVert_2^2=1.
-$$
+*Diagonal:* the rows of $W$ are unit rows, so $S_{ii}=\lVert w_i\rVert_2^2=1$ for every $i$.
+Hence $\widetilde S_{ii}=1$ for every $i\ne m$, and $\widetilde S_{mm}=c^2$.
+Since $c>0$ and $c\ne1$, $c^2\ne1$. So exactly one diagonal entry is wrong, the one at $(m,m)$.
 
-The last equality uses Part 5.5's row-normalization property: every row of $W$ is
-a unit vector. Therefore $S$ is symmetric and every diagonal entry is exactly one.
+**(b) 1.** Here $m=1$. By part (a) the three numbers say
+
+$$c\,S_{12}=1.2,\qquad c\,S_{13}=-0.6,\qquad S_{23}=\widetilde S_{23}=0.$$
+
+- **Certain:** only $S_{23}=0$, because the entry $(2,3)$ does not touch row 1.
+- **The relation without $c$:** $S_{12}=1.2/c$ and $S_{13}=-0.6/c$, so $S_{12}=-2\,S_{13}$ in every possible
+  case. As $c>0$, also $S_{12}>0$ and $S_{13}<0$.
+- **A bound for $c$:** the dot product of two unit vectors is at most $1$, so $1.2/c=S_{12}\le1$ and $c\ge1.2$.
+- **The best bound** (more than the question needs): $w_2$ and $w_3$ are orthogonal unit vectors, because
+  $S_{23}=0$. Take from $w_1$ its projections onto both and expand the squared length of the rest:
+  $$0\le\lVert w_1-S_{12}w_2-S_{13}w_3\rVert^2=1-S_{12}^2-S_{13}^2=1-\frac{1.44+0.36}{c^2}.$$
+  So $c^2\ge1.8$, that is $c\ge 3/\sqrt5\approx1.342$. Then $0<S_{12}\le 2/\sqrt5$ and
+  $-1/\sqrt5\le S_{13}<0$.
+
+**(b) 2.** The values of $c$, $S_{12}$ and $S_{13}$ are not certain. In both cases take $w_2=(1,0,0)$ and $w_3=(0,1,0)$. Then $S_{12}$ and $S_{13}$ are the first two
+coordinates of $w_1$, and the third one fills $w_1$ up to length $1$.
+
+| | $c$ | $w_1$ | $S_{12}$ | $S_{13}$ |
+|---|---|---|---|---|
+| Case A | $1.8$ | $(\tfrac23,-\tfrac13,\tfrac23)$ | $\tfrac23$ | $-\tfrac13$ |
+| Case B | $1.4$ | $(\tfrac67,-\tfrac37,\tfrac27)$ | $\tfrac67$ | $-\tfrac37$ |
+
+Both first rows are unit vectors: $\frac{4+1+4}{9}=1$ and $\frac{36+9+4}{49}=1$.
+Both cases send the same numbers: $1.8\cdot\frac23=1.4\cdot\frac67=1.2$,
+$-1.8\cdot\frac13=-1.4\cdot\frac37=-0.6$, and $w_2\cdot w_3=0$.
+They differ in $c$, in $S_{12}$ and in $S_{13}$, so this one pair of cases shows it for all three.
+Only the withheld entry $\widetilde S_{11}=c^2$ would tell them apart: $3.24$ or $1.96$. $\square$
 
 ## Full proof for Part 5.11
 
-Part 5.10 gives the orthogonal spectral decomposition
-$S=U\operatorname{diag}(\lambda_1,\ldots,\lambda_N)U^T$. If
-$q=\min(N,100)$, then $\lambda_k=\sigma_k^2$ for $1\le k\le q$ and
-$\lambda_k=0$ for $k>q$. Retaining the first $r$ eigenpairs leaves
+**$E_S(r)\le E_W(r)$:** at the same rank, the error of $S$ is never larger than that of $W$.
 
-$$
-S-S_r=\sum_{k=r+1}^{N}\lambda_k u_k u_k^T.
-$$
+Write $\lambda_k=\sigma_k^2$, so that $\lambda_1\ge\dots\ge\lambda_q\ge0$, and split both spectra at the cut:
 
-The rank-one matrices $u_k u_k^T$ are orthonormal in the Frobenius inner
-product, since
-$\langle u_i u_i^T,u_j u_j^T\rangle_F=(u_i^T u_j)^2$, which is one for
-$i=j$ and zero otherwise. Pythagoras therefore yields
+$$A=\sum_{k\le r}\lambda_k,\quad B=\sum_{k>r}\lambda_k,\qquad
+A_2=\sum_{k\le r}\lambda_k^2,\quad B_2=\sum_{k>r}\lambda_k^2.$$
 
-$$
-\lVert S-S_r\rVert_F^2
-=\sum_{k=r+1}^{N}\lambda_k^2
-=\sum_{k=r+1}^{q}(\sigma_k^2)^2
-=\sum_{k=r+1}^{q}\sigma_k^4.
-$$
+Then $E_W(r)=\dfrac{B}{A+B}$ and $E_S(r)=\dfrac{B_2}{A_2+B_2}$.
+The singular values are not all zero, so $\sigma_1>0$ and both denominators are positive. Multiplying by both denominators,
 
-Likewise, $\lVert S\rVert_F^2=\sum_{k=1}^{q}\sigma_k^4$. Fourth powers
-appear because $S=WW^T$ first squares each singular value of $W$ to obtain an
-eigenvalue of $S$, and the squared Frobenius norm then squares that eigenvalue.
-Consequently,
+$$E_S(r)\le E_W(r)
+\iff B_2(A+B)\le B(A_2+B_2)
+\iff B_2\,A\le B\,A_2,$$
 
-$$
-\frac{\lVert S-S_r\rVert_F^2}{\lVert S\rVert_F^2}
-=\frac{\sum_{k=r+1}^{q}\sigma_k^4}{\sum_{k=1}^{q}\sigma_k^4}.
-$$
+because the term $B_2B$ stands on both sides. It remains to prove $B_2A\le BA_2$.
 
-The numerator is precisely the tail spectral energy omitted after the first
-$r$ eigenpairs.
+Use the value $\lambda_r$ at the cut as a divider.
+
+- In the tail, $0\le\lambda_k\le\lambda_r$ for $k>r$, so $\lambda_k^2\le\lambda_r\lambda_k$. The sum gives $B_2\le\lambda_r B$.
+- In the head, $\lambda_k\ge\lambda_r\ge0$ for $k\le r$, so $\lambda_k^2\ge\lambda_r\lambda_k$. The sum gives $A_2\ge\lambda_r A$.
+
+Since $A\ge0$ and $B\ge0$, these two lines give
+
+$$B_2\,A\;\le\;\lambda_r\,B\,A\;\le\;B\,A_2. \qquad\square$$
+
+Nothing was divided by $\lambda_r$ or by $B$, so equal and zero singular values are included. If the whole tail is zero,
+both errors are $0$. If all singular values are equal, both errors are $(q-r)/q$, so "never larger" cannot be sharpened to
+"always smaller". The reason in words: squaring the $\lambda_k$ once more favors the large ones, so the head
+gains a greater share of the sum and the tail loses.
 
 ---
 

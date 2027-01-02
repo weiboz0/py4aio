@@ -1031,13 +1031,13 @@ units:
     reviewed: ce857b4e9d0501ad
     review_digest: 33732d23b01a8a83
   - id: F2-p18
-    fingerprint: 77659fc19703a1a2
+    fingerprint: 62d63cf1959108ec
     kind: proof
     packages: [numpy]
     slots:
     - {cell: 7, style: marker}
   - id: F2-p11
-    fingerprint: ae538c952d55b60d
+    fingerprint: d31db6f412e3c384
     kind: code
     packages: [numpy]
     slots:
@@ -1047,23 +1047,33 @@ units:
     - {cell: 7, style: ellipsis, name: reach}
     - {cell: 7, style: ellipsis, name: P}
     - {cell: 9, style: marker}
+    - {cell: 9, style: ellipsis, name: R}
     - {cell: 9, style: ellipsis, name: res_norms}
     - {cell: 9, style: ellipsis, name: best}
     - {cell: 9, style: ellipsis, name: worst}
+    - {cell: 9, style: ellipsis, name: same_side}
     inputs: {d: given, Y: given}
-    names: [u, reach, P, R, res_norms, best, worst]
+    names: [u, reach, P, R, res_norms, best, worst, same_side]
     form: program
     vary: [Y]
     sets: 3
     answers:
-    - {what: u, place: part, observe: 'abs(np.dot(u, u) - 1) < 1e-9 and abs(u[0] * 4.0 - u[1] * 3.0) < 1e-9 and
-        np.dot(u, np.array([3.0, 4.0])) > 0', under: printed, predicate: true}
+    - {what: u, place: part, observe: 'abs(np.dot(u, u) - 1) < 1e-9 and abs(u[0] * 24 + u[1] * 7) < 1e-9 and np.dot(u,
+        np.array([-7.0, 24.0])) > 0', under: printed, predicate: true}
     - {what: reach, place: part, observe: reach, under: substituted}
     - {what: P, place: part, observe: P, under: substituted}
     - {what: R, place: part, observe: R, under: substituted}
     - {what: res_norms, place: part, observe: res_norms, under: substituted}
     - {what: 'best, an `int`', place: checklist, presence: {name: best, kind: number}}
     - {what: 'worst, an `int`', place: checklist, presence: {name: worst, kind: number}}
+    - {what: 'same_side, truth values for the five points, tested by the distances from the line', place: part,
+      observe: 'np.shape(same_side) == (5,) and np.asarray(same_side).dtype == bool and same_side[worst] and not
+        np.any(np.less(res_norms, 1e-9) & same_side) and all(abs(np.sqrt(np.sum(np.dot(marks, R) ** 2)) - np.dot(marks,
+        res_norms)) < 1e-9 for marks in (same_side, np.logical_not(same_side)))', under: substituted, predicate: true,
+      property: 'The part tests the two rules that the statement prints for point `worst` and for a point on the
+        line, and that within each group no point stands across the line from another. It computes no mark, and
+        the points are not the printed ones.'}
+    - {what: 'same_side is found without a loop, from arrays that the problem already has', place: checklist}
     - {what: what a residual norm of exactly 0 means geometrically, place: checklist}
     reviewed: ae538c952d55b60d
     review_digest: 84e5be9a2a6a27a5
@@ -3739,37 +3749,40 @@ units:
     - {cell: 2, style: ellipsis, name: anchor_gap}
     names: [w_star_hand, w_star_grid, grid, anchor_gap]
   - id: C2-p13
-    fingerprint: acbe9a057d0044f3
+    fingerprint: c8f802db7d614741
     kind: code
     packages: [numpy]
     slots:
     - {cell: 1, style: ellipsis, name: preds}
     - {cell: 1, style: ellipsis, name: resid}
     - {cell: 1, style: ellipsis, name: mse_hand}
-    - {cell: 1, style: ellipsis, name: mse_grad_w}
-    - {cell: 1, style: ellipsis, name: mse_grad_b}
+    - {cell: 1, style: ellipsis, name: weighted_grad_w}
+    - {cell: 1, style: ellipsis, name: weighted_grad_b}
     - {cell: 1, style: ellipsis, name: grad_w}
     - {cell: 1, style: ellipsis, name: grad_b}
     - {cell: 1, style: ellipsis, name: check_gap}
     - {cell: 1, style: ellipsis, name: ridge_grad}
     - {cell: 1, style: ellipsis, name: diff_vec}
     - {cell: 1, style: ellipsis, name: formula_gap}
-    inputs: {X: given, y: given, w: given, b: given, lam: given}
+    inputs: {X: given, y: given, w: given, b: given, s: given, lam: given}
     names: [preds, resid, mse_hand, grad_w, grad_b, check_gap, ridge_grad, diff_vec, formula_gap]
-    functions: [mse_grad_w, mse_grad_b]
+    functions: [weighted_grad_w, weighted_grad_b]
     form: expression
-    note: The text fixes the data for hand work, so only the two functions are scored, on other data.
+    note: The text fixes the data for hand work, so only the two functions are scored, on other data with other
+      weights. The weights of a set are positive, unlike one another, and their sum is not the number of rows.
     sets: 5
     answers:
-    - {what: mse_grad_w, place: part, observe: 'mse_grad_w(X_new, y_new, w_new, b_new)', under: substituted}
-    - {what: mse_grad_b, place: part, observe: 'mse_grad_b(X_new, y_new, w_new, b_new)', under: substituted, scalar: true}
+    - {what: weighted_grad_w, place: part, observe: 'weighted_grad_w(X_other, y_other, w_other, b_other, s_other)',
+      under: substituted}
+    - {what: weighted_grad_b, place: part, observe: 'weighted_grad_b(X_other, y_other, w_other, b_other, s_other)',
+      under: substituted, scalar: true}
     - {what: '(a) the predictions, residuals and MSE worked by hand', place: checklist}
     - {what: preds, place: checklist, presence: {name: preds, kind: values}}
     - {what: resid, place: checklist, presence: {name: resid, kind: values}}
     - {what: mse_hand, place: checklist, presence: {name: mse_hand, kind: number}}
     - {what: grad_w, place: checklist, presence: {name: grad_w, kind: values}}
     - {what: grad_b, place: checklist, presence: {name: grad_b, kind: number}}
-    - {what: 'check_gap, against central differences of the MSE', place: checklist, presence: {name: check_gap,
+    - {what: 'check_gap, against central differences of the weighted loss', place: checklist, presence: {name: check_gap,
         kind: number}}
     - {what: the cross-check of grad_w against a hand computation, place: checklist}
     - {what: ridge_grad, place: checklist, presence: {name: ridge_grad, kind: values}}
@@ -3779,7 +3792,7 @@ units:
     - {what: (c) the sentence that explains why they come out the way they do, place: checklist}
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
-        'method:dot', transpose], scope: {functions: [mse_grad_w, mse_grad_b]}}
+        'method:dot', transpose], scope: {functions: [weighted_grad_w, weighted_grad_b]}}
     reviewed: acbe9a057d0044f3
     review_digest: 761d08e290e49741
   - id: C2-p14
@@ -3865,24 +3878,32 @@ units:
     reviewed: 0cc5daad26d796af
     review_digest: 5d5cac57df31981a
   - id: C2-p17
-    fingerprint: 85205fdeeee743a5
+    fingerprint: 7a47151c7c2f5322
     kind: code
     packages: [numpy]
     slots:
+    - {cell: 1, style: ellipsis, name: both_argmin}
+    - {cell: 1, style: ellipsis, name: w_both}
     - {cell: 1, style: ellipsis, name: w_l1}
     - {cell: 1, style: ellipsis, name: w_l2}
     - {cell: 1, style: ellipsis, name: max_anchor_gap}
+    - {cell: 1, style: ellipsis, name: zeros_both}
     - {cell: 1, style: ellipsis, name: zeros_l1}
     - {cell: 1, style: ellipsis, name: zeros_l2}
     - {cell: 1, style: ellipsis, name: shrink_check}
-    inputs: {a: given, lam: given}
-    names: [w_l1, w_l2, grid, max_anchor_gap, zeros_l1, zeros_l2, shrink_check]
+    inputs: {a: given, lam1: given, lam2: given}
+    names: [w_both, w_l1, w_l2, max_anchor_gap, zeros_both, zeros_l1, zeros_l2, shrink_check]
+    functions: [both_argmin]
     form: program
-    note: Substituted vectors keep five entries inside the range of the grid. No entry sits at the point where the
-      L1 answer becomes zero.
-    vary: [a]
-    sets: 3
+    note: Substituted vectors stay inside the range of the grid, and both substituted strengths are above 0. A part
+      of its own calls the function with other pulls, with a pull of 0, and with strengths of 0.
+    vary: [a, lam1, lam2]
+    sets: 4
     answers:
+    - {what: w_both, place: part, observe: w_both, under: substituted}
+    - {what: 'both_argmin, with other pulls and with strengths that may be 0', place: part, observe: 'np.array([both_argmin(np.append(a[1:]
+        / 2, [0.0, lam1]), lam1, lam2), both_argmin(np.append(-a[1:], [0.0, lam2]), lam2, 0), both_argmin(np.append(a[:4],
+        [0.0, lam1]), 0, lam1), both_argmin(np.append(-a[:4], [0.0, lam2]), 0, 0)])', under: substituted}
     - {what: w_l1, place: part, observe: w_l1, under: substituted}
     - {what: w_l2, place: part, observe: w_l2, under: substituted}
     - {what: 'max_anchor_gap, within the stated bound', place: part, observe: 0 <= max_anchor_gap <= 1e-5, under: substituted,
@@ -3890,13 +3911,18 @@ units:
           an exact zero is allowed.'}}
     - {what: 'shrink_check, zero up to rounding', place: part, observe: abs(shrink_check) < 1e-9, under: substituted,
       predicate: true, scalar: true}
-    - {what: w_l1 is one vectorized expression, place: checklist}
+    - {what: (a) the case analysis that leads to the expression, place: checklist}
+    - {what: the body of both_argmin is one vectorized expression, place: checklist}
+    - {what: zeros_both, place: checklist, presence: {name: zeros_both, kind: number}}
     - {what: zeros_l1, place: checklist, presence: {name: zeros_l1, kind: number}}
     - {what: zeros_l2, place: checklist, presence: {name: zeros_l2, kind: number}}
-    - {what: 'the sentence: which coordinates L1 killed', place: checklist}
-    - {what: 'the sentence: the single inequality that predicted each kill', place: checklist}
-    - {what: 'parts (a) and (b) use no loop, `@`, `.T` or other banned call (the checker in (c) may loop)', place: checklist}
+    - {what: 'the sentences: which coordinates of w_both are exactly zero', place: checklist}
+    - {what: 'the sentences: the single inequality that predicts each of them', place: checklist}
+    - {what: 'the sentences: how the one-sided slopes at 0 prove it', place: checklist}
     - {what: '`max_anchor_gap` and `shrink_check` are computed as described, not typed in', place: checklist}
+    forbid:
+    - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
+        'method:dot', transpose], scope: {functions: [both_argmin]}}
     reviewed: 85205fdeeee743a5
     review_digest: 0631fb5fb6a70912
   - id: C2-p18
@@ -4461,7 +4487,7 @@ units:
     inputs: {x: given, y: given, w: given, SEED: given, rng: given, draws: given}
     names: [full_grad, avg_batch_grad, anchor_gap, sample_grad, sample_gap]
   - id: C3-p13
-    fingerprint: 35f37cf988834673
+    fingerprint: 12ebd2a7e77248db
     kind: code
     packages: [numpy]
     slots:
@@ -4926,7 +4952,7 @@ units:
     reviewed: 6ef458664e8681ab
     review_digest: e4cd865634e85336
   - id: C4-p09
-    fingerprint: 241ac66dea7a2b19
+    fingerprint: 1274e2aa3c77e64d
     kind: code
     packages: [numpy, sklearn]
     slots:
@@ -7871,7 +7897,7 @@ units:
       _h_p12: later, _slope_p12: later, _jensen_ref_p12: later, _support_ref_p12: later}
     names: [gradient_p12, jensen_gap_p12, support_gap_p12]
   - id: F7-p13
-    fingerprint: ab36830d0aa1cbd2
+    fingerprint: 615c033314948fa4
     kind: code
     packages: [numpy]
     slots:
@@ -7880,7 +7906,7 @@ units:
     - {cell: 2, style: ellipsis, name: feature_gap_p13}
     - {cell: 2, style: ellipsis, name: K_bad_p13}
     - {cell: 2, style: ellipsis, name: bad_energy_p13}
-    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: given}
+    inputs: {ATOL: given, RTOL: given, x_p13: given, a_p13: given, _given_witness_p13: later}
     names: [K_p13, Phi_p13, feature_gap_p13, K_bad_p13, bad_energy_p13]
     form: program
     note: The statement asks for code that uses the names, so a case may replace the inputs and the coefficients.
@@ -7901,6 +7927,8 @@ units:
       place: checklist}
     - {what: 'Part C: why the negative result refutes the perturbed candidate although the original kernel is valid',
       place: checklist}
+    - {what: 'Part C: the real numbers s for which the candidate k(x,z) - s is valid on all real inputs, with a
+        proof of both directions', place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
     reviewed: ab36830d0aa1cbd2
     review_digest: aab5af82d45b9ddf
@@ -7953,35 +7981,40 @@ units:
     reviewed: bbae2f6de025d2aa
     review_digest: ca540543423cc72a
   - id: F7-p15
-    fingerprint: 590b1989a526eb58
+    fingerprint: 8893e058e592b956
     kind: code
     packages: [numpy]
     slots:
     - {cell: 2, style: ellipsis, name: K_B_p15}
     - {cell: 2, style: ellipsis, name: symmetry_gap_p15}
-    - {cell: 2, style: ellipsis, name: skew_energy_p15}
+    - {cell: 2, style: ellipsis, name: energy_B_p15}
     - {cell: 2, style: ellipsis, name: K_C_p15}
     - {cell: 2, style: ellipsis, name: bad_energy_p15}
-    inputs: {ATOL: given, RTOL: given, x_p15: given, a_skew_p15: given, a_bad_p15: given, '_first_p15, _second_p15': later}
-    names: [K_B_p15, symmetry_gap_p15, skew_energy_p15, K_C_p15, bad_energy_p15]
+    inputs: {ATOL: given, RTOL: given, x_p15: given, a_B_p15: given, a_bad_p15: given, '_first_p15, _second_p15': later,
+      _product_p15: later, _given_witness_p15: later}
+    names: [K_B_p15, symmetry_gap_p15, energy_B_p15, K_C_p15, bad_energy_p15]
     form: program
     note: The statement asks for code that uses the names, so a case may replace the vectors. Every substituted
       triple keeps what the check says about the two energies.
-    vary: [x_p15, a_skew_p15, a_bad_p15]
+    vary: [x_p15, a_B_p15, a_bad_p15]
     sets: 3
     answers:
     - {what: K_B_p15, place: part, observe: K_B_p15, under: substituted}
     - {what: symmetry_gap_p15, place: part, observe: symmetry_gap_p15, under: substituted, scalar: true, strict: float}
-    - {what: skew_energy_p15, place: part, observe: type(skew_energy_p15) is float and abs(skew_energy_p15) <= 1e-10,
-      under: substituted, predicate: true, scalar: true}
+    - {what: energy_B_p15, place: part, observe: energy_B_p15, under: substituted, scalar: true, strict: float}
     - {what: K_C_p15, place: part, observe: K_C_p15, under: substituted}
     - {what: bad_energy_p15, place: part, observe: bad_energy_p15, under: substituted, scalar: true, strict: float}
     - {what: 'Candidate A: what the passing tests establish, and why they do not prove validity', place: checklist}
     - {what: 'Candidate A: the feature-map or closure proof', place: checklist}
-    - {what: 'Candidate B: the symmetry audit, and why zero quadratic forms do not rescue it', place: checklist}
-    - {what: 'Candidate C: the finite certificate, and why one witness is decisive', place: checklist}
+    - {what: 'Candidate B: the symmetry audit', place: checklist}
+    - {what: 'Candidate B: the proof that its quadratic values are never negative, for every list and every a',
+      place: checklist}
+    - {what: 'Candidate B: why this does not rescue it', place: checklist}
+    - {what: 'Candidate C: the finite certificate, and why one witness is decisive although every shorter list passed',
+      place: checklist}
+    - {what: 'Candidate C: the negative value split into the contributions of the three terms, and what the three
+        coefficients were chosen for', place: checklist}
     - {what: 'Repeated inputs: why they require PSD rather than strict PD', place: checklist}
-    - {what: '`skew_energy_p15` is computed from `K_B_p15` and `a_skew_p15`, not typed in', place: checklist}
     reviewed: 590b1989a526eb58
     review_digest: c109ccaa46a43e6d
   - id: F7-p16
@@ -8493,13 +8526,15 @@ units:
     reviewed: 1aebc7b0621bdc9a
     review_digest: 6ee791f7d7749b6c
   - id: C8-p16
-    fingerprint: 4b1b63be7882c0e9
+    fingerprint: 9010add52bf3305b
     kind: package-bound
     unsupported: [torch]
     packages: [torch]
     slots:
     - {cell: 2, style: not-implemented, name: train_torch_xor}
+    inputs: {CENTERS: given, CENTER_LABELS: given, rows: given, 'X_full, y_full': given, PARTS: given}
     derived: [result_p16]
+    names: [seed, epochs]
     functions: [train_torch_xor]
   - id: C8-p17
     fingerprint: aa42abdf0eca477a
@@ -8565,7 +8600,7 @@ units:
     fingerprint: 56e1f97252fd17d8
     kind: prose
   - id: C8-p23
-    fingerprint: 57400102ae1717b1
+    fingerprint: b47b195e7076a348
     kind: package-bound
     unsupported: [torch]
     packages: [torch]
@@ -8749,7 +8784,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given}
     names: [W, fro2, s, W4, U, Vt, err_direct, err_tail, id_gap, rel_err2]
   - id: C9-p08
-    fingerprint: 50514e772b70ddf8
+    fingerprint: 1c0b67c91123d69d
     kind: code
     packages: [numpy]
     slots:
@@ -8759,7 +8794,7 @@ units:
     - {cell: 1, style: ellipsis, name: frac_pca}
     - {cell: 1, style: ellipsis, name: frac_unroll}
     - {cell: 1, style: ellipsis, name: local_winner}
-    inputs: {SEED: given, rng: given, n: given, t: given, y: given, X3: given}
+    inputs: {SEED: given, rng: given, n: given, t: given, y: given, turn: given, X3: given}
     names: [P2, UV, frac_pca, frac_unroll, local_winner]
     functions: [knn_preservation]
     form: program
@@ -8797,7 +8832,7 @@ units:
     inputs: {_env_root: given, kv: given, WORDS: given, BUDGETS: given}
     names: [W, s, rel_err2, r_star]
   - id: C9-p10
-    fingerprint: 5f7b1d57f958cc09
+    fingerprint: e4558e7ed9525ca6
     kind: code
     packages: [numpy]
     slots:
@@ -8810,7 +8845,7 @@ units:
     - {cell: 1, style: ellipsis, name: stretch_pca}
     - {cell: 1, style: ellipsis, name: stretch_unr}
     - {cell: 1, style: ellipsis, name: ends_ratio}
-    inputs: {SEED: given, rng: given, n: given, t: given, y: given, X3: given, iu: later}
+    inputs: {SEED: given, rng: given, n: given, t: given, y: given, turn: given, X3: given, iu: later}
     names: [P2, UV, D_orig, D_pca, D_unr, proj_never_grows, stretch_pca, stretch_unr, ends_ratio]
     form: program
     vary: [SEED]
@@ -9046,7 +9081,7 @@ units:
     reviewed: abb8cac870dfad83
     review_digest: d91b51fd0116c758
   - id: C9-p18
-    fingerprint: e392ed15a63ba59a
+    fingerprint: 46736a7e5b160ec9
     kind: code
     packages: [numpy]
     slots:
@@ -9055,15 +9090,15 @@ units:
     - {cell: 1, style: ellipsis, name: P1}
     - {cell: 1, style: ellipsis, name: UV}
     - {cell: 1, style: marker}
-    - {cell: 1, style: ellipsis, name: knn_preservation}
-    - {cell: 1, style: ellipsis, name: pres}
+    - {cell: 1, style: ellipsis, name: place_faults}
+    - {cell: 1, style: ellipsis, name: faults}
     - {cell: 1, style: marker}
     - {cell: 1, style: ellipsis, name: stretch}
     - {cell: 1, style: ellipsis, name: fn_view_dist}
     - {cell: 1, style: ellipsis, name: fn_true_dist}
-    inputs: {SEED: given, rng: given, n: given, t: given, y: given, X3: given}
-    names: [P2, P1, UV, pres, stretch, fn_view_dist, fn_true_dist]
-    functions: [knn_preservation]
+    inputs: {SEED: given, rng: given, n: given, t: given, y: given, turn: given, X3: given}
+    names: [P2, P1, UV, faults, stretch, fn_view_dist, fn_true_dist]
+    functions: [place_faults]
     form: program
     vary: [SEED]
     sets: 2
@@ -9074,20 +9109,24 @@ units:
         600)), P1))', under: substituted, invariant: true}
     - {what: 'UV, all rows (mixed together)', place: part, observe: 'np.dot(np.random.default_rng(5).normal(size=(10,
         600)), UV)', under: substituted}
-    - {what: 'knn_preservation on other points, of two sizes, with two other values of k', place: part, observe: '(lambda
-        points: [knn_preservation(points[:250], points[:250, 1:], 7), knn_preservation(points[250:, :2], points[250:,
-        :1], 4)])(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted}
-    - {what: pres, place: part, observe: '[pres[key] for key in ("p2", "p1", "uv")]', under: substituted, strict: float}
-    - {what: stretch, place: part, observe: '[stretch[key] for key in ("p2", "p1", "uv")]', under: substituted,
+    - {what: place_faults on 250 other points with another k, place: part, observe: '(lambda points: place_faults(points[:250],
+        points[:250, 1:], 7))(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted, strict: tuple}
+    - {what: place_faults on 150 other points with a third k, place: part, observe: '(lambda points: place_faults(points[250:,
+        :2], points[250:, :1], 4))(np.random.default_rng(SEED).normal(size=(400, 3)))', under: substituted, strict: tuple}
+    - {what: faults, place: part, observe: '[faults[key] for key in ("uv", "p1", "p2")]', under: substituted, strict: float}
+    - {what: stretch, place: part, observe: '[stretch[key] for key in ("uv", "p1", "p2")]', under: substituted,
       strict: float, combinations: 1000000000000}
     - {what: fn_view_dist, place: part, observe: fn_view_dist, under: substituted, scalar: true, strict: float}
     - {what: fn_true_dist, place: part, observe: fn_true_dist, under: substituted, scalar: true, strict: float}
-    - {what: '(d) the row "Are these two points genuine neighbors?": best view, computed numbers and a justifying
-        clause', place: checklist}
+    - {what: '(d) the row "Two points lie side by side on the page. Are they neighbors in the data?": best view,
+        computed numbers and a justifying clause', place: checklist}
+    - {what: '(d) the row "Two points are neighbors in the data. On the page, does each still rank among the nearest
+        points of the other?": best view, computed numbers and a justifying clause', place: checklist}
     - {what: '(d) the row "How far apart are these two regions, really?": best view, computed numbers and a justifying
         clause', place: checklist}
-    - {what: '(d) the row "Is a 1-D summary of this dataset usable for either question?": verdict, computed numbers
-        and a justifying clause', place: checklist}
+    - {what: '(d) the row "Is a 1-D summary of this dataset usable for any of these questions?": verdict, computed
+        numbers and a justifying clause', place: checklist}
+    - {what: '(d) two or three sentences: why the two costs of P2 differ so much', place: checklist}
     - {what: 'the bans that Check cannot see: the two named distance routes, and no loop or comprehension over array
         elements but the one over points', place: checklist}
     forbid:
@@ -9214,7 +9253,7 @@ units:
     reviewed: ddba1298320835e0
     review_digest: b278eca03e63eec3
   - id: C9-p23
-    fingerprint: 2d36a904bd8cd775
+    fingerprint: 4e994cdd9f2be98c
     kind: code
     packages: [numpy]
     slots:
@@ -9222,6 +9261,7 @@ units:
     - {cell: 1, style: ellipsis, name: NumpyPCA.fit}
     - {cell: 1, style: ellipsis, name: NumpyPCA.fit_transform}
     - {cell: 1, style: ellipsis, name: NumpyPCA.inverse_transform}
+    - {cell: 1, style: ellipsis, name: NumpyPCA.reduced}
     - {cell: 1, style: ellipsis, name: NumpyPCA.transform}
     inputs: {ATOL: given, RTOL: given, _ORIGINAL_EIGH_P23: later, _X_p23: later, _X_before_p23: later, _eigh_calls_p23: later,
       _mean_ref_p23: later, _Xc_ref_p23: later, _C_ref_p23: later, _order_ref_p23: later, '_, _s_ref_p23, _Vt_ref_p23': later,
@@ -9231,36 +9271,40 @@ units:
       _probe_X_p23: later, _probe_X_before_p23: later, _X_ratio_p23: later, _X_ratio_before_p23: later, _Xc_ratio_p23: later,
       _C_ratio_p23: later, _huge_values_p23: later, _ratio_calls_p23: later, _nonfinite_returns_p23: later, _invalid_fit_p23: later}
     derived: [_P_model_p23, _Xhat_p23, _Xhat_ref_p23, _error2_p23, _probe_Z_p23, _probe_Z_before_p23, _probe_hat_p23,
-      _ratio_model_p23, _state_before_failed_refit_p23, _scores_before_failed_refit_p23, _hat_before_failed_refit_p23]
-    functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.fit_transform, NumpyPCA.inverse_transform, NumpyPCA.transform]
+      _ratio_model_p23, _state_before_failed_refit_p23, _scores_before_failed_refit_p23, _hat_before_failed_refit_p23,
+      _wide_p23, _wide_before_p23, _fresh_p23]
+    functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.fit_transform, NumpyPCA.inverse_transform, NumpyPCA.reduced,
+      NumpyPCA.transform]
     form: expression
     note: Each case fits the class with n_keep components on its own X_fit. Every X_fit has clearly different variances,
       and no kept direction has a zero first entry. The bad inputs differ between cases. `X_dependent` is one whose
       covariance has a slightly negative eigenvalue in floating point, or, once, one with equal rows. Every invalid
       `X` has at least `n_keep` columns and two rows unless its shape is the fault, so that no other error comes
       first. `X_fails` is not finite, or its covariance is not. `X_before` has another number of rows, and in some
-      cases of columns.
+      cases of columns. `m_keep` is a number of components for `reduced`, once all that are kept, and each `m_invalid`
+      breaks one rule.
     sets: 6
     answers:
     - {what: mean_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).mean_, under: substituted, strict: float}
-    - {what: components_ (up to the sign of each row), place: part, observe: '(lambda model: model.components_ *
-        np.sign(model.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true, strict: float}
+    - {what: components_ (up to the sign of each row), place: part, observe: '(lambda fitted: fitted.components_
+        * np.sign(fitted.components_[:, :1]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true,
+      strict: float}
     - {what: explained_variance_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_, under: substituted,
       strict: float}
     - {what: explained_variance_ has no negative entry when the columns of X are dependent, place: part, observe: 'np.all(NumpyPCA(X_dependent.shape[1]).fit(X_dependent).explained_variance_
         >= 0)', under: substituted, predicate: true}
     - {what: explained_variance_ratio_, place: part, observe: NumpyPCA(n_keep).fit(X_fit).explained_variance_ratio_,
       under: substituted, strict: float}
-    - {what: fit returns self, place: part, observe: '(lambda model: model.fit(X_fit) is model)(NumpyPCA(n_keep))',
+    - {what: fit returns self, place: part, observe: '(lambda fitted: fitted.fit(X_fit) is fitted)(NumpyPCA(n_keep))',
       under: substituted, predicate: true}
-    - {what: transform on new rows (up to the sign of each column), place: part, observe: '(lambda model: model.transform(X_more)
-        * np.sign(model.components_[:, 0]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true}
-    - {what: fit_transform (up to the sign of each column), place: part, observe: '(lambda model: model.fit_transform(X_fit)
-        * np.sign(model.components_[:, 0]))(NumpyPCA(n_keep))', under: substituted, invariant: true}
-    - {what: inverse_transform of transformed new rows, place: part, observe: '(lambda model: model.inverse_transform(model.transform(X_more)))(NumpyPCA(n_keep).fit(X_fit))',
+    - {what: transform on new rows (up to the sign of each column), place: part, observe: '(lambda fitted: fitted.transform(X_more)
+        * np.sign(fitted.components_[:, 0]))(NumpyPCA(n_keep).fit(X_fit))', under: substituted, invariant: true}
+    - {what: fit_transform (up to the sign of each column), place: part, observe: '(lambda fitted: fitted.fit_transform(X_fit)
+        * np.sign(fitted.components_[:, 0]))(NumpyPCA(n_keep))', under: substituted, invariant: true}
+    - {what: inverse_transform of transformed new rows, place: part, observe: '(lambda fitted: fitted.inverse_transform(fitted.transform(X_more)))(NumpyPCA(n_keep).fit(X_fit))',
       under: substituted}
     - {what: inverse_transform of other scores (up to the sign of each component), place: part, observe: '(lambda
-        model: model.inverse_transform(Z_more * np.sign(model.components_[:, 0])))(NumpyPCA(n_keep).fit(X_fit))',
+        fitted: fitted.inverse_transform(Z_more * np.sign(fitted.components_[:, 0])))(NumpyPCA(n_keep).fit(X_fit))',
       under: substituted, invariant: true}
     - {what: ValueError for an invalid n_components, place: part, observe: NumpyPCA(n_invalid).fit(X_fit), under: substituted,
       raises: ValueError}
@@ -9274,11 +9318,11 @@ units:
       under: substituted, raises: ValueError}
     - {what: ValueError when inverse_transform receives an invalid score matrix, place: part, observe: NumpyPCA(n_keep).fit(X_fit).inverse_transform(Z_invalid),
       under: substituted, raises: ValueError}
-    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
-        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
+    - {what: a second fit replaces all four arrays, place: part, observe: '(lambda fitted: [fitted.mean_, fitted.explained_variance_,
+        fitted.explained_variance_ratio_, fitted.components_ * np.sign(fitted.components_[:, :1])])(NumpyPCA(n_keep).fit(X_before).fit(X_fit))',
       under: substituted, invariant: true}
-    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda model: [model.mean_, model.explained_variance_,
-        model.explained_variance_ratio_, model.components_ * np.sign(model.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
+    - {what: a failed refit keeps all four arrays, place: part, observe: '(lambda fitted: [fitted.mean_, fitted.explained_variance_,
+        fitted.explained_variance_ratio_, fitted.components_ * np.sign(fitted.components_[:, :1])])(after_failed_fit(NumpyPCA(n_keep).fit(X_before),
         X_fails))', under: substituted, invariant: true}
     - {what: ValueError when transform is used after a failed first fit, place: part, observe: 'after_failed_fit(NumpyPCA(n_keep),
         X_fails).transform(X_more)', under: substituted, raises: ValueError}
@@ -9287,6 +9331,27 @@ units:
         X_fit))', under: substituted, predicate: true}
     - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
         X_fails)) == 0', under: substituted, predicate: true}
+    - {what: 'reduced: the four arrays of the smaller model (up to the sign of each row)', place: part, observe: '(lambda
+        small: [small.mean_, small.explained_variance_, small.explained_variance_ratio_, small.components_ * np.sign(small.components_[:,
+        :1])])(NumpyPCA(n_keep).fit(X_fit).reduced(m_keep))', under: substituted, invariant: true}
+    - {what: reduced calls neither fit nor np.linalg.eigh, place: part, observe: 'reduced_from_stored(NumpyPCA(n_keep).fit(X_fit),
+        m_keep)', under: substituted, predicate: true}
+    - {what: 'reduced: components_ has one row for each component that is kept', place: part, observe: 'np.shape(NumpyPCA(n_keep).fit(X_fit).reduced(m_keep).components_)
+        == (m_keep, np.shape(X_fit)[1])', under: substituted, predicate: true}
+    - {what: 'reduced: transform on new rows (up to the sign of each column)', place: part, observe: '(lambda small:
+        small.transform(X_more) * np.sign(small.components_[:, 0]))(NumpyPCA(n_keep).fit(X_fit).reduced(m_keep))',
+      under: substituted, invariant: true}
+    - {what: 'reduced: inverse_transform of transformed new rows', place: part, observe: '(lambda small: small.inverse_transform(small.transform(X_more)))(NumpyPCA(n_keep).fit(X_fit).reduced(m_keep))',
+      under: substituted}
+    - {what: 'reduced: a later fit of the smaller model, all four arrays', place: part, observe: '(lambda small:
+        [small.mean_, small.explained_variance_, small.explained_variance_ratio_, small.components_ * np.sign(small.components_[:,
+        :1])])(NumpyPCA(n_keep).fit(X_fit).reduced(m_keep).fit(X_before))', under: substituted, invariant: true}
+    - {what: 'reduced: the two models share nothing', place: part, observe: 'share_nothing(NumpyPCA(n_keep).fit(X_fit),
+        m_keep, X_before)', under: substituted, predicate: true}
+    - {what: ValueError when reduced receives an invalid m, place: part, observe: NumpyPCA(n_keep).fit(X_fit).reduced(m_invalid),
+      under: substituted, raises: ValueError}
+    - {what: ValueError when reduced is used before fit, place: part, observe: NumpyPCA(n_keep).reduced(m_keep),
+      under: substituted, raises: ValueError}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
     - {what: one fit for each fit_transform, place: checklist}
     - {what: 'ratios scaled by the largest eigenvalue, and all zero only when that maximum is zero', place: checklist}
@@ -9296,6 +9361,9 @@ units:
     - {what: Part B the retained-subspace projector, place: checklist}
     - {what: 'Part B why matching sklearn PCA on one fixture does not certify the class, with at least two requirements
         left unchecked', place: checklist}
+    - {what: Part B how the scores of the smaller model follow from those of the large one, place: checklist}
+    - {what: 'Part B by how much the squared reconstruction error grows, expressed by the stored variances and n,
+        with a proof', place: checklist}
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
@@ -9303,7 +9371,7 @@ units:
     reviewed: 2d36a904bd8cd775
     review_digest: cca4f4ef332d6e5c
   - id: C9-p24
-    fingerprint: 690dc5c7a95635a3
+    fingerprint: b4456f6e1ebce64a
     kind: code
     packages: [numpy]
     slots:
@@ -9313,6 +9381,8 @@ units:
     - {cell: 1, style: ellipsis, name: NumpyPCA.inverse_transform}
     - {cell: 1, style: ellipsis, name: NumpyPCA.transform}
     - {cell: 1, style: ellipsis, name: subspace_projector}
+    - {cell: 1, style: ellipsis, name: same_subspace}
+    - {cell: 5, style: ellipsis, name: cut_answers}
     inputs: {ATOL: given, RTOL: given, _ORIGINAL_EIGH_P24: later, _latent_p24: later, _mix_p24: later, _X_rank_p24: later,
       _X_rank_before_p24: later, _eigh_calls_p24: later, _fit_calls_p24: later, _C_rank_p24: later, _order_rank_p24: later,
       _Q_rank_ref_p24: later, _P_rank_ref_p24: later, _X_repeat_p24: later, _X_repeat_before_p24: later, _Xc_repeat_p24: later,
@@ -9321,18 +9391,22 @@ units:
       _X_refit_before_p24: later, _sentinel_order_p24: later, _expected_values_p24: later, _expected_scaled_p24: later,
       _expected_components_p24: later, _probe_X_p24: later, _probe_before_p24: later, _X_ratio_p24: later, _X_ratio_before_p24: later,
       _Xc_ratio_p24: later, _C_ratio_p24: later, _huge_values_p24: later, _ratio_calls_p24: later, _nonfinite_returns_p24: later,
-      _theta_p24: later, _R_p24: later, _invalid_fit_p24: later}
+      _theta_p24: later, _R_p24: later, _invalid_fit_p24: later, X_cut: later, _Xc_cut_p24: later, _C_cut_p24: later}
     derived: [_rank_model_p24, _original_rank_fit_p24, _Z_rank_p24, _Xhat_rank_p24, _P_rank_p24, _rank_full_p24,
       _repeat_model_p24, _P_repeat_p24, _repeat_hat_p24, _probe_Z_p24, _probe_Z_before_p24, _probe_hat_p24, _ratio_model_p24,
-      _state_before_failed_refit_p24, _scores_before_failed_refit_p24, _hat_before_failed_refit_p24, _rotated_basis_p24]
+      _state_before_failed_refit_p24, _scores_before_failed_refit_p24, _hat_before_failed_refit_p24, _rotated_basis_p24,
+      'must_agree, rows_1, rows_2', _one_p24, _two_p24, _narrow_p24, _k_cut_p24, _top_cut_p24]
+    names: [k]
     functions: [NumpyPCA.__init__, NumpyPCA.fit, NumpyPCA.fit_transform, NumpyPCA.inverse_transform, NumpyPCA.transform,
-      subspace_projector]
+      subspace_projector, same_subspace, cut_answers]
     form: expression
     note: Each case fits the class with n_keep components on its own X_fit, whose variances clearly differ. X_flat
       has four features and centered rank two; the largest variance of X_repeated is repeated. No kept direction
       of X_fit has a zero first entry. The bad inputs differ between cases. Every invalid `X` has at least `n_keep`
       columns and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite,
-      or its covariance is not. `X_before` has another number of rows, and in some cases of columns.
+      or its covariance is not. `X_before` has another number of rows, and in some cases of columns. `turn` and
+      `tilt` are angles. The first turns two rows within their plane, the second tilts one row out of it. The tables
+      of Part B hold a pair, two pairs, a block of three and four equal variances.
     sets: 6
     answers:
     - {what: subspace_projector, place: part, observe: subspace_projector(NumpyPCA(n_keep).fit(X_fit)), under: substituted,
@@ -9387,6 +9461,38 @@ units:
         X_fit))', under: substituted, predicate: true}
     - {what: no call of np.linalg.eigh when the covariance is not finite, place: part, observe: 'len(eigh_calls(NumpyPCA(n_keep),
         X_fails)) == 0', under: substituted, predicate: true}
+    - {what: 'same_subspace: True after the table is scaled and moved', place: part, observe: 'same_subspace(NumpyPCA(n_keep).fit(X_fit),
+        NumpyPCA(n_keep).fit(np.multiply(X_fit, 2.5) - 4)) is True', under: substituted, predicate: true}
+    - {what: 'same_subspace: True for two bases of one plane', place: part, observe: 'same_subspace(NumpyPCA(2).fit(X_repeated),
+        with_rows(NumpyPCA(2).fit(X_repeated), lambda rows: turned(rows, turn))) is True', under: substituted, predicate: true}
+    - {what: 'same_subspace: True when the projectors differ by less than `ATOL`', place: part, observe: 'same_subspace(NumpyPCA(2).fit(X_repeated),
+        with_rows(NumpyPCA(2).fit(X_repeated), lambda rows: tilted(rows, 2e-11))) is True', under: substituted,
+      predicate: true}
+    - {what: 'same_subspace: False when one direction is tilted a little', place: part, observe: 'same_subspace(NumpyPCA(2).fit(X_repeated),
+        with_rows(NumpyPCA(2).fit(X_repeated), lambda rows: tilted(rows, tilt))) is False', under: substituted,
+      predicate: true}
+    - {what: 'same_subspace: False for different numbers of components', place: part, observe: '(lambda small, large:
+        same_subspace(small, large) is False and same_subspace(large, small) is False)(NumpyPCA(1).fit(X_fit), NumpyPCA(2).fit(X_fit))',
+      under: substituted, predicate: true}
+    - {what: 'same_subspace: False for different numbers of features', place: part, observe: '(lambda narrow, wide:
+        same_subspace(narrow, wide) is False and same_subspace(wide, narrow) is False)(NumpyPCA(2).fit(X_flat[:,
+        :3]), NumpyPCA(2).fit(X_flat))', under: substituted, predicate: true}
+    - {what: ValueError when the first model of same_subspace is unfitted, place: part, observe: 'same_subspace(NumpyPCA(n_keep),
+        NumpyPCA(n_keep).fit(X_fit))', under: substituted, raises: ValueError}
+    - {what: ValueError when the second model of same_subspace is unfitted, place: part, observe: 'same_subspace(NumpyPCA(n_keep).fit(X_fit),
+        NumpyPCA(n_keep))', under: substituted, raises: ValueError}
+    - {what: 'cut_answers: must_agree, for other tables', place: part, observe: 'cut_answers(X_table)[0]', under: substituted,
+      enumerable: true, strict: int}
+    - {what: 'cut_answers: both arrays are right answers for the smallest missing k, for other tables', place: part,
+      observe: '(lambda answer, spread: all([np.shape(rows) == (min([k for k in (1, 2, 3, 4) if k not in answer[0]]),
+        4) and np.allclose(np.dot(rows, np.transpose(rows)), np.eye(len(rows)), rtol=0, atol=1e-9) and np.allclose(np.dot(rows,
+        spread), np.transpose(np.sort(np.linalg.eigvalsh(spread))[::-1][:len(rows)] * np.transpose(rows)), rtol=0,
+        atol=1e-8) for rows in answer[1:]]) and np.abs(np.dot(np.transpose(answer[1]), answer[1]) - np.dot(np.transpose(answer[2]),
+        answer[2])).max() >= 0.1)(cut_answers(X_table), np.cov(np.transpose(X_table)))', under: substituted, predicate: true,
+      invariant: true}
+    - {what: 'Part B, reason 1: why no right program can keep another subspace for a k in must_agree', place: checklist}
+    - {what: 'Part B, reason 2: why both answers are right for a k outside it, and how many such subspaces there
+        are', place: checklist}
     - {what: ValueError when eigh returns non-finite values, place: checklist}
     - {what: 'ratios scaled by the largest eigenvalue, and all zero only when that maximum is zero', place: checklist}
     - {what: 'no input is mutated, no repeated component row is sign-fixed or sorted to match an order, and the
@@ -9394,7 +9500,7 @@ units:
     - {what: 'no sklearn or scipy PCA, in helpers too', place: checklist}
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
-      scope: {functions: [NumpyPCA, subspace_projector]}}
+      scope: {functions: [NumpyPCA, subspace_projector, same_subspace, cut_answers]}}
     reviewed: 690dc5c7a95635a3
     review_digest: 2e9c6efa4b5e3cc3
 - unit: C10-cnn-transfer
@@ -9498,13 +9604,13 @@ units:
     - {cell: 1, style: differs, name: answer_p03}
     names: [answer_p03]
   - id: C10-p04
-    fingerprint: 943760dc09882c5a
+    fingerprint: a108050d0a8afc55
     kind: mc
     slots:
     - {cell: 1, style: differs, name: answer_p04}
     names: [answer_p04]
   - id: C10-p05
-    fingerprint: ef3dac5eb69b2501
+    fingerprint: b40547004091fb38
     kind: mc
     slots:
     - {cell: 1, style: differs, name: answer_p05}
@@ -10212,7 +10318,7 @@ units:
     reviewed: 9be0d362905daec4
     review_digest: 30770794d7df36ef
   - id: C11-p08
-    fingerprint: 37a79067e6d95e79
+    fingerprint: ac458fa90e747a4a
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10226,8 +10332,8 @@ units:
     names: [k, val_f1s, best_k, contract_ok]
     functions: [predict_labels]
     form: program
-    note: Use seeds that do not all choose the same k. The labels of the final model are compared with the printed
-      recipe, refitted with the k that the student chose.
+    note: Use seeds that do not all choose the same k, and some on which two or three k share the best score. The
+      labels of the final model are compared with the printed recipe, refitted with the k that the student chose.
     vary: [SEED]
     sets: 4
     answers:
@@ -10242,6 +10348,11 @@ units:
         - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
+    - {what: 'best_k: the tie rule, applied to your own val_f1s', place: part, observe: 'int(best_k) == min(k for
+        k, score in zip(ks.tolist(), np.asarray(val_f1s).tolist()) if np.isclose(score, max(val_f1s), rtol=0, atol=1e-12))',
+      under: substituted, predicate: true, property: 'The statement prints this rule. It is applied to the scores
+        of the student, so it does not say whether they are right.', survives: {val_f1s.shifted: This part tests
+          the choice among your own scores. Another part tests the scores.}}
     - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
         kind: number}}
     - {what: 'contract_ok, a `bool`', place: checklist, presence: {name: contract_ok, kind: bool}}
@@ -10346,7 +10457,7 @@ units:
     inputs: {SEED: given, rng: given, flips: given, val_accs: given, fresh: later}
     names: [mean_selected, mean_fresh]
   - id: C11-p13
-    fingerprint: 841bc85d32267bdb
+    fingerprint: 2ce415055b7eb167
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10388,7 +10499,7 @@ units:
           Another part tests their order.}}
     - {what: 'predict_labels: the pipeline with your best_k, refitted on all 600 rows', place: part, observe: '(lambda
         table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1]) for
-        first, last in ((0, 600), (40, 80), (430, 470))))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
+        first, last in ((0, 600), (40, 90), (430, 470))))(KNeighborsClassifier(int(best_k)).fit(table, y).predict(table)))(((X
         - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
@@ -10406,7 +10517,7 @@ units:
     reviewed: 841bc85d32267bdb
     review_digest: 7fe0de155ccdd6a5
   - id: C11-p14
-    fingerprint: 393a4ad2131285f1
+    fingerprint: db698ea2856c9c6e
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10460,7 +10571,7 @@ units:
     reviewed: 393a4ad2131285f1
     review_digest: 1cda4c1ffbe06429
   - id: C11-p15
-    fingerprint: 76fae338b3dd690e
+    fingerprint: e483899125150059
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10469,9 +10580,9 @@ units:
     - {cell: 2, style: ellipsis, name: predict_labels}
     - {cell: 3, style: marker}
     - {cell: 3, style: ellipsis}
-    inputs: {df: given, FEATURES: given, X: given, y: given, final_model: given, probe: given, stage_trace: given,
-      direct_probe_predictions: later, expected_training_label: later}
-    derived: [probe_predictions, contract_checks, saved_contract]
+    inputs: {df: given, FEATURES: given, X: given, y: given, y_code: given, final_model: given, probe: given, stage_trace: given,
+      direct_probe_codes: later}
+    derived: [probe_predictions, contract_checks, saved_contract, expected_training_label]
     names: [cell_plan]
     functions: [predict_labels]
     form: program
@@ -10485,9 +10596,9 @@ units:
         predict_labels.reversed: This part tests the index and the kind of the labels. Another part tests which
           labels they are.}}
     - {what: 'row 5, predict_labels (the labels of the printed recipe, for all rows in another order)', place: part,
-      observe: 'np.array_equal(predict_labels(X[::-1]), Pipeline([("scale", StandardScaler()), ("knn", KNeighborsClassifier(n_neighbors=9))]).fit(X,
-        y).predict(X[::-1]))', under: printed, predicate: true, property: The statement prints this recipe with
-        all its settings.}
+      observe: '(lambda table: np.array_equal(predict_labels(X[::-1]), KNeighborsClassifier(9).fit(table, y).predict(table[::-1])))(((X
+        - X.mean()) / X.std(ddof=0)).to_numpy())', under: printed, predicate: true, property: The statement prints
+        this recipe with all its settings.}
     - {what: 'p15_contract.csv: its columns and rows, with truth values (not numbers) in is_training_label', place: part,
       observe: '(lambda table: list(table.columns) == ["row_id", "prediction", "is_training_label"] and table["row_id"].tolist()
         == X.iloc[40:52].index.tolist() and table["prediction"].tolist() == predict_labels(X.iloc[40:52]).tolist()
@@ -10498,16 +10609,23 @@ units:
         matters, and no invented score', place: checklist}
     - {what: 'row 2, cell_plan', place: checklist, presence: {name: cell_plan, kind: list}}
     - {what: 'row 2, 3–5 sentences on two wrong-cell-type failures in the draft', place: checklist}
-    - {what: 'row 3, the repaired and rendered python fence with the signature and return line', place: checklist}
-    - {what: 'row 4, macro-F1 derived from per-class F1 and rendered in display math, with inline math for $K$',
+    - {what: 'row 3, the repaired and rendered python fence: the complete predict_labels, line by line the same
+        as the executable function', place: checklist}
+    - {what: 'row 3, the short comment at the end of each line that keeps clause R4 or R5, which names the clause,
+        identical in both versions', place: checklist}
+    - {what: 'row 3, the audit of the draft''s version, run under another name on the probe: which of the four contract_checks
+        it passes and which it fails', place: checklist}
+    - {what: 'row 3, twelve rows of X on which it would pass one check more, and why', place: checklist}
+    - {what: 'row 4, the repaired accuracy formula in display math, with inline math for $K$ and every other symbol',
       place: checklist}
-    - {what: 'row 4, the explanation that classes receive equal weight', place: checklist}
+    - {what: 'row 4, in display math, how the accuracy follows from the recalls of the classes', place: checklist}
+    - {what: 'row 4, the explanation of the weight that each class receives', place: checklist}
     - {what: 'row 5, the notebook named C11-p15.ipynb, downloaded and run from a fresh runtime', place: checklist}
     - {what: 'row 6, the diagnosis of the Round 1 GPU claim and the exact corrected boundary', place: checklist}
     reviewed: 76fae338b3dd690e
     review_digest: 6b0dc62bb1e5d12b
   - id: C11-p16
-    fingerprint: 1a8dcd12dbc60659
+    fingerprint: 60d1ec1397af25f8
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10516,7 +10634,7 @@ units:
     - {cell: 1, style: ellipsis, name: fail_1}
     - {cell: 1, style: ellipsis, name: fail_2}
     - {cell: 1, style: ellipsis, name: passes_on_head}
-    inputs: {SEED: given, df: given, FEATURES: given, X: given, y: given, pipe: given, probe: given}
+    inputs: {SEED: given, df: given, FEATURES: given, X: given, y: given, pipe: given, pipe_21: given, probe: given}
     names: [fail_1, fail_2, passes_on_head]
     form: self
     fallback: The code answers are two check names and one truth value, and the rest is written.
@@ -10529,6 +10647,8 @@ units:
       place: self}
     - {what: '(b) Submission 2: the violated clause, why the grader''s outcome followed, and the one-line fix',
       place: self}
+    - {what: '(b) Submission 2: for which numbers of rows its checks pass, and what exactly comes back for the grader''s
+        200 rows', place: self}
     - {what: '(b) Submission 3: the violated protocol rule, why the grader''s outcome followed, and the one-line
         fix', place: self}
     - {what: '(b) Submission 4: the leak, why the grader''s outcome followed, and what an honest estimate would
@@ -10538,7 +10658,7 @@ units:
     reviewed: 1a8dcd12dbc60659
     review_digest: 31e2613ffa97dbe8
   - id: C11-p17
-    fingerprint: 4834f8e71d88bdd2
+    fingerprint: f52cd55858e33cd7
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10555,19 +10675,20 @@ units:
     - {cell: 5, style: ellipsis, name: cell_plan}
     - {cell: 6, style: marker}
     - {cell: 6, style: ellipsis}
-    inputs: {SEED: given, SIGNAL: given, sweep_ks: given, df: given, FEATURES: given, X: given, y: given, stage_trace: given,
-      probe: later, _steps: later, _changes: later}
-    derived: [probe_predictions, direct_probe_predictions, contract_checks, final_scaler, final_knn, contract_ok,
-      _in_rows, '_baseline, _sweep, _signal, _repeat', '_is_baseline, _new_k, _keeps_signal, _new_k_again', _before_repeat,
+    inputs: {SEED: given, SIGNAL: given, sweep_ks: given, df: given, FEATURES: given, X: given, y: given, y_code: given,
+      stage_trace: given, probe: later, _steps: later, _changes: later}
+    derived: [probe_predictions, direct_probe_codes, contract_checks, final_scaler, final_knn, contract_ok, _in_rows,
+      '_baseline, _sweep, _signal, _repeat', '_is_baseline, _new_k, _keeps_signal, _new_k_again', _before_repeat,
       run_a, run_b, saved_log, saved_predictions]
     names: [final_val_f1, cell_plan, log_df, selected_features, selected_k, final_model]
     functions: [predict_labels, run_submission]
     form: program
     note: The program writes p17_log.csv and p17_predictions.csv in its own folder and reads them back into `saved_log`
       and `saved_predictions`, lines that the statement gives and asks to keep. Every seed is one for which the
-      reference passes the notebook's given checks.
+      reference passes the notebook's given checks. Of the three seeds, one gives the SIGNAL features a higher score,
+      one the same score and one a lower score.
     vary: [SEED]
-    sets: 2
+    sets: 3
     answers:
     - {what: 'log_df, val_f1', place: part, observe: 'np.asarray(log_df["val_f1"])', under: substituted}
     - {what: 'log_df, its columns, step and change', place: part, observe: 'list(log_df.columns) == ["step", "change",
@@ -10590,16 +10711,17 @@ units:
         and (lambda fit, check, fit_y, check_y: np.isclose(f1_score(check_y, KNeighborsClassifier(int(selected_k)).fit(((fit
         - fit.mean()) / fit.std(ddof=0)).to_numpy(), fit_y).predict(((check - fit.mean()) / fit.std(ddof=0)).to_numpy()),
         average="macro"), final_val_f1, rtol=0, atol=1e-12))(*train_test_split(X.loc[:, list(selected_features)],
-        y, test_size=150, random_state=SEED, stratify=y))', under: substituted, predicate: true, property: The statement
-        prints the recipe and the carve. Features and k are the choices of the student; the part does not say whether
-        they are right.}
-    - {what: 'final_model: the printed recipe with your features and your k, fitted on all 600 rows', place: part,
-      observe: '(lambda table: (lambda plain: final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
-        table.mean()) and np.allclose(final_model.steps[0][1].scale_, table.std(ddof=0)) and np.array_equal(final_model.predict(table
-        if hasattr(final_model, "feature_names_in_") else table.to_numpy()), KNeighborsClassifier(int(selected_k)).fit(plain,
-        y).predict(plain)))(((table - table.mean()) / table.std(ddof=0)).to_numpy()))(X.loc[:, list(selected_features)])',
-      under: substituted, predicate: true, property: 'The statement prints this recipe. The part uses the k that
-        the student chose, so a wrong k passes here, and it never says which k is right.'}
+        y_code, test_size=150, random_state=SEED, stratify=y_code))', under: substituted, predicate: true, property: The
+        statement prints the recipe and the carve. Features and k are the choices of the student; the part does
+        not say whether they are right.}
+    - {what: 'final_model: the printed recipe with your features and your k, fitted on y_code and all 600 rows',
+      place: part, observe: '(lambda table: (lambda plain: final_model.steps[1][1].n_neighbors == int(selected_k)
+        and np.allclose(final_model.steps[0][1].mean_, table.mean()) and np.allclose(final_model.steps[0][1].scale_,
+        table.std(ddof=0)) and np.array_equal(final_model.predict(table if hasattr(final_model, "feature_names_in_")
+        else table.to_numpy()), KNeighborsClassifier(int(selected_k)).fit(plain, y_code).predict(plain)))(((table
+        - table.mean()) / table.std(ddof=0)).to_numpy()))(X.loc[:, list(selected_features)])', under: substituted,
+      predicate: true, property: 'The statement prints this recipe. The part uses the k that the student chose,
+        so a wrong k passes here, and it never says which k is right.'}
     - {what: 'predict_labels: a Series with the index of the rows and the labels of the printed recipe', place: part,
       observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
         and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1])
@@ -10640,7 +10762,9 @@ units:
         kind: list}}
     - {what: 'row 3, the rendered python fence that matches the executable predict_labels', place: checklist}
     - {what: 'row 4, the macro-F1 formula in display math, with inline math for $K$ and its symbols defined', place: checklist}
-    - {what: 'row 4, why equal class weight fits the 2:1 task', place: checklist}
+    - {what: 'row 4, a second display line with the F1 of each class for the final recipe on the validation rows,
+        as a code cell prints them, and their mean, final_val_f1', place: checklist}
+    - {what: 'row 4, the class that holds the score down, and why equal class weight fits the 2:1 task', place: checklist}
     - {what: 'row 5, the notebook named C11-p17.ipynb, downloaded and run fresh', place: checklist}
     - {what: 'row 6, the rendered CPU/GPU declaration', place: checklist}
     - {what: 'the bans that Check cannot see: no other supervised model of any kind, hand-written ones included,
@@ -10651,7 +10775,7 @@ units:
     reviewed: 4834f8e71d88bdd2
     review_digest: 86ebb8dcc00eb880
   - id: C11-p18
-    fingerprint: b910f60b26dc4121
+    fingerprint: c262adc6d1c4e427
     kind: code
     packages: [numpy, pandas, sklearn]
     files: [units/18-C11-competition-craft/data/train.csv]
@@ -10672,12 +10796,12 @@ units:
     - {cell: 4, style: ellipsis, name: predict_labels}
     - {cell: 5, style: marker}
     - {cell: 5, style: ellipsis}
-    inputs: {SEED: given, K_GRID: given, df: given, FEATURES: given, X: given, y: given, stage_trace: given, probe: later,
-      _carve: later}
-    derived: [probe_predictions, direct_probe_predictions, contract_checks, contract_ok, _raw_input, _logged, _position,
+    inputs: {SEED: given, K_GRID: given, df: given, FEATURES: given, X: given, y: given, y_code: given, stage_trace: given,
+      probe: later, _carve: later}
+    derived: [probe_predictions, direct_probe_codes, contract_checks, contract_ok, _raw_input, _logged, _position,
       saved_audit, saved_predictions]
-    names: [final_model, cell_audit, cell_plan, k, raw_selected_model, raw_selected_k, claimed_score, raw_selected_macro_f1,
-      selection_log, val_f1, selected_k, corrected_val_f1]
+    names: [final_model, cell_audit, cell_plan, raw_selected_model, k, raw_selected_k, claimed_score, raw_selected_macro_f1,
+      y_train, y_val, selection_log, val_f1, selected_k, corrected_val_f1]
     functions: [predict_labels]
     notes: ['`claimed_score` is given, but the solution writes it differently: it counts as a slot, not an input',
       '`raw_selected_macro_f1` is given, but the solution writes it differently: it counts as a slot, not an input']
@@ -10690,23 +10814,23 @@ units:
     sets: 2
     answers:
     - {what: 'raw_selected_model: the printed recipe with your raw_selected_k, fitted on the training part of the
-        pinned carve, which your X_train, X_val, y_train and y_val are', place: part, observe: 'all(map(np.array_equal,
-        (X_train, X_val, y_train, y_val), train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)))
+        pinned carve of X and y_code, which your X_train, X_val, y_train and y_val are', place: part, observe: 'all(map(np.array_equal,
+        (X_train, X_val, y_train, y_val), train_test_split(X, y_code, test_size=150, random_state=SEED, stratify=y_code)))
         and (lambda fit, check, fit_y, check_y: int(raw_selected_k) in range(1, 52, 2) and raw_selected_model.steps[1][1].n_neighbors
         == int(raw_selected_k) and np.allclose(raw_selected_model.steps[0][1].mean_, fit.mean()) and np.allclose(raw_selected_model.steps[0][1].scale_,
         fit.std(ddof=0)) and all(np.array_equal(raw_selected_model.predict(rows if hasattr(raw_selected_model, "feature_names_in_")
         else rows.to_numpy()), KNeighborsClassifier(int(raw_selected_k)).fit(((fit - fit.mean()) / fit.std(ddof=0)).to_numpy(),
         fit_y).predict(((rows - fit.mean()) / fit.std(ddof=0)).to_numpy())) for rows in (fit, check)))(*train_test_split(X,
-        y, test_size=150, random_state=SEED, stratify=y))', under: substituted, predicate: true, property: 'The
+        y_code, test_size=150, random_state=SEED, stratify=y_code))', under: substituted, predicate: true, property: 'The
         statement prints this recipe. The part uses the raw k of the student, so a wrong k passes here, and it never
         says which k is right.'}
     - {what: 'claimed_score and raw_selected_macro_f1: what the printed lines compute from your raw_selected_model',
       place: part, observe: '(lambda rows, truth: np.isclose(claimed_score, raw_selected_model.score((rows if hasattr(raw_selected_model,
         "feature_names_in_") else rows.to_numpy()), truth), rtol=0, atol=1e-12) and np.isclose(raw_selected_macro_f1,
         f1_score(truth, raw_selected_model.predict((rows if hasattr(raw_selected_model, "feature_names_in_") else
-        rows.to_numpy())), average="macro"), rtol=0, atol=1e-12))(*train_test_split(X, y, test_size=150, random_state=SEED,
-        stratify=y)[1::2])', under: substituted, predicate: true, property: The statement prints both lines. They
-        are applied to the model of the student.}
+        rows.to_numpy())), average="macro"), rtol=0, atol=1e-12))(*train_test_split(X, y_code, test_size=150, random_state=SEED,
+        stratify=y_code)[1::2])', under: substituted, predicate: true, property: The statement prints both lines.
+        They are applied to the model of the student.}
     - {what: 'raw_selected_macro_f1, by value', place: part, observe: float(raw_selected_macro_f1), under: substituted,
       scalar: true}
     - {what: 'selection_log, val_f1', place: part, observe: 'np.asarray(selection_log["val_f1"])', under: substituted}
@@ -10722,13 +10846,13 @@ units:
         float) and np.isclose(corrected_val_f1, selection_log["val_f1"].tolist()[selection_log["selected"].tolist().index(True)],
         rtol=0, atol=1e-12)', under: substituted, predicate: true, property: The statement and its check cell print
         this rule. It is applied to the log and the choices of the student.}
-    - {what: 'final_model: the printed recipe with your selected_k, fitted on all 600 rows', place: part, observe: '(lambda
-        table: (lambda plain: final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
+    - {what: 'final_model: the printed recipe with your selected_k, fitted on y_code and all 600 rows', place: part,
+      observe: '(lambda table: (lambda plain: final_model.steps[1][1].n_neighbors == int(selected_k) and np.allclose(final_model.steps[0][1].mean_,
         table.mean()) and np.allclose(final_model.steps[0][1].scale_, table.std(ddof=0)) and np.array_equal(final_model.predict(table
         if hasattr(final_model, "feature_names_in_") else table.to_numpy()), KNeighborsClassifier(int(selected_k)).fit(plain,
-        y).predict(plain)))(((table - table.mean()) / table.std(ddof=0)).to_numpy()))(X)', under: substituted, predicate: true,
-      property: 'The statement prints this recipe. The part uses the k that the student chose, so a wrong k passes
-        here, and it never says which k is right.'}
+        y_code).predict(plain)))(((table - table.mean()) / table.std(ddof=0)).to_numpy()))(X)', under: substituted,
+      predicate: true, property: 'The statement prints this recipe. The part uses the k that the student chose,
+        so a wrong k passes here, and it never says which k is right.'}
     - {what: 'predict_labels: a Series with the index of the rows and the labels of the printed recipe', place: part,
       observe: 'isinstance(predict_labels(X[::-7]), pd.Series) and predict_labels(X[::-7]).index.equals(X[::-7].index)
         and (lambda table: (lambda want: all(np.array_equal(predict_labels(X[first:last][::-1]), want[first:last][::-1])
@@ -10756,9 +10880,14 @@ units:
     - {what: 'row 2, cell_audit: the required type of each source cell', place: checklist}
     - {what: 'row 2, cell_audit: the complete defect set and the repair of each source cell', place: checklist}
     - {what: 'row 2, cell_plan', place: checklist, presence: {name: cell_plan, kind: list}}
-    - {what: 'row 3, the repaired predict_labels excerpt in matched python fences', place: checklist}
-    - {what: 'row 4, the repaired formula in display math, with $K$ and $F_{1,k}$ defined', place: checklist}
-    - {what: 'row 4, the interpretation of equal class weighting', place: checklist}
+    - {what: 'row 3, the repaired excerpt in matched python fences, which shows the complete repaired predict_labels',
+      place: checklist}
+    - {what: 'row 4, the metric that the words of cell 4 describe, in display math, with every symbol defined for
+        the class of which the words speak', place: checklist}
+    - {what: 'row 4, this metric filled with the counts of raw_selected_model on the validation rows, as a code
+        cell prints them', place: checklist}
+    - {what: 'row 4, the printed formula written as its author meant it, and one sentence on the share that it stands
+        for', place: checklist}
     - {what: 'the metric audit: what claimed_score computed, what the draft mislabeled, how it compares with raw_selected_macro_f1,
         and corrected_val_f1 reported separately', place: checklist}
     - {what: 'row 5, the notebook named C11-p18.ipynb, downloaded and run fresh', place: checklist}
@@ -11435,7 +11564,7 @@ units:
     kind: proof
     packages: [numpy]
   - id: C12-p15
-    fingerprint: 9f379cf3785c550a
+    fingerprint: ba02ac13e031d2d4
     kind: proof
     packages: [numpy]
   - id: C12-p16

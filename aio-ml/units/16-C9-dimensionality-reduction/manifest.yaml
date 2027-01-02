@@ -142,6 +142,9 @@ practice:
   concepts: [local-vs-global-structure, svd, distance-metrics, nearest-neighbor-search, broadcasting, aggregation-axis]
   path: practice/p18.ipynb
   solution_path: practice/p18_solution.ipynb
+  provenance: original
+  provenance_note: The two costs of part (b) are an unscaled form of the rank measures "trustworthiness"
+    and "continuity" of Venna and Kaski; the problem and its text are original.
 - id: C9-p19
   set: C
   type: scenario

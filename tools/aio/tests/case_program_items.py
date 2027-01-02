@@ -105,7 +105,7 @@ ITEMS = {
           '("knn", KNeighborsClassifier(n_neighbors=3))', {2})],
         [("X_tr, X_te, y_tr, y_te = ... ",
           ("X_tr, X_te, y_tr, y_te = train_test_split("
-           "X, y, test_size=0.25, random_state=SEED, stratify=y) "))], {0, 1}),
+           "X, y, test_size=0.3, random_state=SEED, stratify=y) "))], {0, 1}),
     "C4-p14": Item(
         C4 + "p14.ipynb",
         [{"SEED": "3"}, {"SEED": "14"}],

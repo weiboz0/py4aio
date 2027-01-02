@@ -105,7 +105,7 @@ z_test_first = (X_test[0] - mu) / sd
 from sklearn.metrics import accuracy_score
 
 X_tr, X_te, y_tr, y_te = train_test_split(
-    X, y, test_size=0.25, random_state=SEED, stratify=y)
+    X, y, test_size=0.3, random_state=SEED, stratify=y)
 pipe = Pipeline(steps=[("scaler", StandardScaler()),
                        ("knn", KNeighborsClassifier(n_neighbors=5))])
 pipe.fit(X_tr, y_tr)
@@ -115,7 +115,7 @@ bare.fit(X_tr, y_tr)
 bare_acc = accuracy_score(y_te, bare.predict(X_te))
 # Proline has a spread in the hundreds, so it alone decides the raw distances.
 '''), ("opus", '''\
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=SEED, stratify=y)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=SEED, stratify=y)
 pipe = Pipeline([("scaler", StandardScaler()), ("knn", KNeighborsClassifier())]).fit(X_tr, y_tr)
 test_acc = float((pipe.predict(X_te) == y_te).mean())
 bare_acc = KNeighborsClassifier().fit(X_tr, y_tr).score(X_te, y_te)

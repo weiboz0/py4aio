@@ -38,6 +38,11 @@ MISTAKES = {
     "C4-p09": [
         ("the split is not stratified", ", stratify=y", ""),
         ("the pipeline is fitted on all rows", "pipe.fit(X_tr, y_tr)", "pipe.fit(X, y)"),
+        ("the lesson's split is pasted", "test_size=0.3, random_state=SEED", "test_size=0.25, random_state=20260804"),
+        ("the lesson's share of test rows is pasted", "test_size=0.3", "test_size=0.25"),
+        ("the seed of the notebook is typed in", "random_state=SEED", "random_state=41"),
+        ("another number of neighbors in the pipeline",
+         '("knn", KNeighborsClassifier(n_neighbors=5))', '("knn", KNeighborsClassifier(n_neighbors=3))'),
     ],
     "C4-p11": [
         ("the first split is not stratified", ", stratify=y\n", "\n"),
