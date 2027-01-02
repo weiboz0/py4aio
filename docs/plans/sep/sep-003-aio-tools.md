@@ -68,6 +68,7 @@ It is phase B, as built in py4kids (`93363009`), with this repository's own gate
 **The note:** since phase D, `tools/aio/` in `AGENTS.md`, in `docs/architecture/decisions.md` (D-006), in the designs and in older plans means the folder `aio_tools/`.
 The records of the past keep the old words.
 The words in `AGENTS.md` that name the folder are shown to the owner before D merges, and the two grader files of phase C are named among the shared paths there.
+The commit that changes them also takes the `AGENTS.md` entry out of the list in `tests/test_aio_tools_mentions.py`, and corrects three sentences here: the note above, the row on that list below, and the one of phase C on what `AGENTS.md` lists.
 
 **Differences from phase B**
 
@@ -107,7 +108,7 @@ No unit and no mock test is added or changed, so there is no content verificatio
 Phase D, 2027-01-02:
 
 1. **The new name contains an old one.** `tools.ci_scope` is a part of `aio_tools.ci_scope`, so the test that keeps the shared scope tool out of this gate failed.
-   It asks for the whole word now.
+   It looks for the whole name now, quoted or not, and a test has examples of both names.
    The other tests that look for a path or module of `tools` in a text were read; none of them can pass or fail by this.
 2. **Every book here is an AI book,** but the new folder is in the key of the cached pass only for AI books, as in py4kids, because that file will be shared.
 3. **Not repaired:** the key of the cached pass has no `uv.lock` and no package lists of the runner, which py4kids added later.
@@ -126,7 +127,12 @@ Phase D, 2027-01-02:
 
 ### Phase D
 
-Not reviewed yet.
+#### Round 1 (cc986af): CONSENSUS
+- **[codex] gpt-6.1-terra: APPROVE WITH NITS,** by reading.
+- **[opus] Opus 5.6: APPROVE WITH NITS,** with trials in a clone: six planted faults, each found by a test meant for it.
+- `[FIXED]` [codex should, opus nit] The test that keeps the shared scope tool out of the gate wanted a space before the name, so a quoted name passed. `test_the_shared_scope_tool_is_told_from_the_aio_one`.
+- `[FIXED]` [opus should] What must change together with the words in `AGENTS.md` stands under phase D now.
+- For the owner [opus nit]: `AGENTS.md` still asks for every change of the tools and the books in both repositories, and no check holds that any more. It is part of the words that the owner is shown.
 
 ## Post-Execution Report
 
