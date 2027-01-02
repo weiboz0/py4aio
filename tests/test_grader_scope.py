@@ -1,13 +1,13 @@
 """Plan sep-003 C: the grader moved to runner/py/ and keeps its routing. From py4kids'
 tests/test_ci_scope.py, without the stages that this repository does not have.
-Under a name of its own: tools/aio/tests has a test_ci_scope.py, and one pytest run cannot take both."""
+Under a name of its own: aio_tools/tests has a test_ci_scope.py, and one pytest run cannot take both."""
 
 import subprocess
 
 import pytest
 
 from tools import ci_scope
-from tools.aio import ci_scope as aio_scope
+from aio_tools import ci_scope as aio_scope
 
 
 def _git(repo, *args):
@@ -16,14 +16,14 @@ def _git(repo, *args):
                         'GIT_COMMITTER_EMAIL': 't@t', 'HOME': str(repo), 'PATH': '/usr/bin:/bin'})
 
 
-# One changed file -> what it asks for. By tools/aio/ci_scope.py, which ci-local.sh runs: the AI books'
+# One changed file -> what it asks for. By aio_tools/ci_scope.py, which ci-local.sh runs: the AI books'
 # editions (step 5) and their notebooks (step 3). By tools/ci_scope.py, the shared tool that no step of
 # this repository's gate calls: a Python book's editions and the site.
 STAGES = {
     'runner/py/case_program.py': ('full', 'full', True, True),
-    'tools/aio/case_program.py': ('full', 'full', True, True),  # its place before, now the loading file
-    'tools/aio/parity_audit.py': ('full', 'full', True, True),
-    'tools/aio/tests/test_case_program.py': ('none', 'full', True, True),
+    'aio_tools/case_program.py': ('full', 'full', True, True),  # its place before, now the loading file
+    'aio_tools/parity_audit.py': ('full', 'full', True, True),
+    'aio_tools/tests/test_case_program.py': ('none', 'full', True, True),
     'runner/test/fixtures/case_program_vectors.json': ('none', 'none', False, True),  # step 2 always reads it
     'runner/py/harness.py': ('full', 'full', False, True),
     'docs/d.md': ('none', 'none', False, False),

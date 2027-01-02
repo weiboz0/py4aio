@@ -8,7 +8,7 @@ when the change touches it:
   toolchain's dependencies), renders every publication book
   (the publisher imports `tools/books.py`, the turtle modules and other tools);
   `runner/py/case_program.py`, the grader of program answers, keeps the routing that it had under
-  `tools/aio/` (plan sep-003);
+  `aio_tools/` (plan sep-003);
 - `--all-books` renders every publication book (required before a release);
 - when the change set cannot be computed (no `origin/main`, not a git checkout), every book renders.
 

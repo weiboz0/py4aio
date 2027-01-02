@@ -248,7 +248,7 @@ def book_flag(root: Path, book: str, flag: str) -> bool:
     ``labs`` (real-simulator labs: manifest ``lab:`` key, curriculum/labs.yaml, lab-check).
     ``teaching_markers`` (lesson ``teaches:`` cell markers and teaching-check; design 015 D4).
     ``test_cases`` (a unit's ``cases.yaml`` and cases-check; design 015 D1-D3; on an ``aio`` book,
-    design 019 D3-D5 and the check in ``tools/aio/cases.py``; in a ``judge``
+    design 019 D3-D5 and the check in ``aio_tools/cases.py``; in a ``judge``
     book, the ``curriculum/fixture-cases.yaml`` opt-in list of units whose fixtures are the ten
     cases, plan acsl-cases-001).
     ``try_its_complete`` (book-wide Try-it completeness: every unit's every introduced concept has
@@ -458,7 +458,7 @@ def _parse_publication_config(root: Path, book: str) -> tuple[PublicationConfig 
     path = base / PUBLICATION_CONFIG
     where = f"{book}/{PUBLICATION_CONFIG}"
     if content_model(root, book) != "py4kids":
-        # An aio book's publication.yaml is usaaio's schema, published by tools/aio (design 014).
+        # An aio book's publication.yaml is usaaio's schema, published by aio_tools (design 014).
         model = content_model(root, book)
         return None, [f"{where}: a content_model {model} book is not py4kids-published (design 014)"]
     if not path.is_file():

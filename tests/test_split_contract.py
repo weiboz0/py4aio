@@ -109,8 +109,8 @@ def test_an_aio_books_cases_go_to_the_aio_check():
 
 def test_the_text_that_the_browser_records_are_of_is_unchanged():
     """`case_runs` puts this text into each program of the browser records, which py4kids makes and both
-    repositories hold. Its own test of it, in tools/aio/tests/test_case_runs.py, skips here with that
+    repositories hold. Its own test of it, in aio_tools/tests/test_case_runs.py, skips here with that
     whole file, because this repository has no browser runner."""
-    from tools.aio import case_runs
+    from aio_tools import case_runs
 
     assert hashlib.sha256(case_runs._helpers().encode()).hexdigest()[:16] == "65756242cc878d79"

@@ -8,7 +8,7 @@ books_version: 2
 # never on book ids:
 #   publication: the book-publication pipeline (publish, publish-audit, the
 #                edition PDFs and the per-book cover/front matter).
-#                An `aio` book is published by tools/aio/ from its usaaio-schema
+#                An `aio` book is published by aio_tools/ from its usaaio-schema
 #                publication.yaml (design 014 D6), never by the py4kids publisher.
 #   judge:       stdin `.py` solvers and the subprocess judge (the contest
 #                source policy and the solution-notebook judge harness).
@@ -18,17 +18,17 @@ books_version: 2
 #   acsl:        the ACSL season structure (design 009): the `acsl:` manifest block,
 #                curriculum/season.yaml and the acsl-check.
 #   site:        the learning-website export (design 012): export, classify and site-check.
-#                An `aio` book is exported by tools/aio/site_export.py (design 014 D7).
+#                An `aio` book is exported by aio_tools/site_export.py (design 014 D7).
 #   labs:        real-simulator labs (design 013 §7.2): the `lab:` manifest key, a unit's
 #                labs/real-sim.ipynb, curriculum/labs.yaml and the lab-check.
 #   teaching_markers: lesson.ipynb `teaches: [concept-id, ...]` cell markers (design 015 D4):
 #                each `introduces:` id is marked once on its teaching section's heading cell,
 #                enforced by teaching-check. On an `aio` book each `concepts_taught` id is marked in
 #                the ordered lesson, where the audit table says (`py4kids-tools aio teaching-check`,
-#                tools/aio/teaching.py; design 019 D7).
+#                aio_tools/teaching.py; design 019 D7).
 #   test_cases:  ten test cases per exercise (design 015 D1-D3), enforced by cases-check.
 #                An `aio` book's cases follow design 019 D3-D5 and are checked by
-#                `py4kids-tools aio cases-check` (tools/aio/cases.py). In a py4kids book without `judge`, a unit's cases.yaml
+#                `py4kids-tools aio cases-check` (aio_tools/cases.py). In a py4kids book without `judge`, a unit's cases.yaml
 #                holds them: the reference solution must pass the eight case rules and
 #                completeness. In a `judge` book, the judge fixtures are the only case store
 #                (a cases.yaml fails): a unit listed in curriculum/fixture-cases.yaml has
@@ -51,13 +51,13 @@ books_version: 2
 #
 # `content_model` (string, not a boolean flag; design 014 D1): `py4kids` (the default when
 # absent) or `aio`. An `aio` book is an imported usaaio olympiad book (design 014): it follows
-# the aio-book law and runs the `tools/aio/` checks, and every py4kids tool that walks all
+# the aio-book law and runs the `aio_tools/` checks, and every py4kids tool that walks all
 # registered books filters to `content_model: py4kids`. The `judge`, `patterns`, `acsl` and
 # `labs` flags are rejected on an `aio` book. It is read in ci-local step 1 as a SEPARATE line,
 # like `dependency_group`.
 #
 # `aio_round` (integer; design 014 D1): the olympiad round an `aio` book serves (1 or 2). It is
-# required on every `aio` book and rejected on any other; the `tools/aio/` catalog adapter maps
+# required on every `aio` book and rejected on any other; the `aio_tools/` catalog adapter maps
 # usaaio's book `number` onto it (py4kids `number` stays a series ordinal).
 #
 # `peers` (design 008 D3 / 009 D5): books that may each introduce the same concept id, with

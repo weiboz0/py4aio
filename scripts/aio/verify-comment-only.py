@@ -37,8 +37,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.aio.books import load_book_catalog
-from tools.aio.checks.api_comments import (
+from aio_tools.books import load_book_catalog
+from aio_tools.checks.api_comments import (
     _CARD_HEADING,
     CARD_MARKER,
     cell_comments,

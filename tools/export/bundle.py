@@ -29,7 +29,7 @@ formats, fixture notes, one-token numeric `expected-output` outputs to confirm
 (`single_token_outputs`), distractor fallbacks, the statement-tie `FAIL:`s (`metadata_findings`)) goes to `build/site-report/<book>.json`, never into
 the bundle; `site-check` turns it into findings.
 
-A `content_model: aio` book branches right after the `site` gate to `tools/aio/site_export.py`
+A `content_model: aio` book branches right after the `site` gate to `aio_tools/site_export.py`
 (design 014 D7; plan aio-003 D), before any py4kids-only reader, and shares only the tail
 (`_finish`): the content hash, schema validation, duplicate keys, the D.10 leak guard, the write.
 """
@@ -425,9 +425,9 @@ def export_book(root: Path, book: str, out_dir: Path, release: str = UNRELEASED,
 
 
 def _export_aio(root: Path, book: str, out_dir: Path, release: str) -> ExportResult:
-    """An aio book (design 014 D7; plan aio-003 D): `tools/aio/site_export.py` builds the entries and
+    """An aio book (design 014 D7; plan aio-003 D): `aio_tools/site_export.py` builds the entries and
     book fields; the tail is shared. The D.10 leak guard runs on the final contents before the write."""
-    from tools.aio.site_export import AioExportError, export_aio
+    from aio_tools.site_export import AioExportError, export_aio
 
     try:
         made = export_aio(root, book)

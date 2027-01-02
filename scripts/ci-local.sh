@@ -67,14 +67,14 @@ fi
 cd "$script_repo_root"
 repo_root=$(pwd -P)
 
-# The aio catalog adapter (tools/aio/books.py, design 014 D1/D4): the content_model: aio books in
+# The aio catalog adapter (aio_tools/books.py, design 014 D1/D4): the content_model: aio books in
 # dependency order, one "<id>\t<aio_round>\t<absolute root>" line each (BookSpec.number := aio_round).
 aio_registry_records() {
   PYTHONPATH="$script_repo_root${PYTHONPATH:+:$PYTHONPATH}" \
     uv run --project "$script_repo_root" --group aio python - "$1" <<'PY'
 import sys
 
-from tools.aio.books import load_book_catalog
+from aio_tools.books import load_book_catalog
 
 for book in load_book_catalog(sys.argv[1]).books:
     print(f"{book.id}\t{book.number}\t{book.root}")
@@ -189,7 +189,7 @@ if ((${#aio_expected[@]})); then
     echo "FAIL: the aio catalog adapter books (${AIO_IDS[*]}) differ from books.yaml (${aio_expected[*]})" >&2; exit 1
   fi
   PYTHONPATH="$script_repo_root${PYTHONPATH:+:$PYTHONPATH}" uv run --group aio python - <<'PY'
-from tools.aio.books import load_book_catalog, validate_book_root
+from aio_tools.books import load_book_catalog, validate_book_root
 
 catalog = load_book_catalog(".")
 errors = [error for book in catalog.books for error in validate_book_root(book)]
@@ -241,7 +241,7 @@ uv run pytest -q
 # generative, capstone, vision transformer, r2-001), so they are not repeated below.
 if ((${#AIO_IDS[@]})); then
   echo "routed suite: aio content model (uv run --group aio)"
-  uv run --group aio pytest -q tools/aio/tests
+  uv run --group aio pytest -q aio_tools/tests
 fi
 
 step "3/6 notebook structure + execution"
@@ -249,13 +249,13 @@ step "3/6 notebook structure + execution"
 # solution, practice-solution and mock-test-solution notebook, then every lesson, executed
 # top to bottom from the book root (run_solution_notebook, above).
 # CI budget (design 014 D9): the full aio run measured over 60 CI-minutes (plan aio-001 Phase E),
-# so on an ordinary branch tools/aio/ci_scope.py --exec routes each aio book to `full`, `scoped`
+# so on an ordinary branch aio_tools/ci_scope.py --exec routes each aio book to `full`, `scoped`
 # (only the changed unit and mock-test folders) or `none`; --all-books, a missing merge-base, and
 # any change to the aio tooling, the gate or the environment run everything. A book with no route
 # line runs in full (fail-safe). Hygiene always runs.
 declare -A AIO_EXEC
 if ((${#AIO_IDS[@]})); then
-  aio_exec_routes=$(uv run --group aio python -m tools.aio.ci_scope --exec "${scope_args[@]}")
+  aio_exec_routes=$(uv run --group aio python -m aio_tools.ci_scope --exec "${scope_args[@]}")
   while read -r route_mode route_book route_rest; do
     [[ -n ${route_mode:-} ]] || continue
     AIO_EXEC["$route_book"]="$route_mode ${route_rest:-}"
@@ -319,7 +319,7 @@ for index in "${!AIO_IDS[@]}"; do
     echo "executing [$book]: $relative"
     if grep -q '"try-it"' "$notebook"; then
       # A lesson runs without its Try-it starters, and each starter runs alone (plan aio-007).
-      AIO_BOOK_ROOT="$book_root" uv run --group aio python -m tools.aio.tryits run-lesson "$notebook"
+      AIO_BOOK_ROOT="$book_root" uv run --group aio python -m aio_tools.tryits run-lesson "$notebook"
       continue
     fi
     (cd "$book_root" && AIO_BOOK_ROOT="$book_root" uv run --project .. --group aio jupyter execute "$relative")
@@ -366,20 +366,20 @@ if ((${#AIO_IDS[@]})); then
   aio_round1_root=$(aio_root_for_round 1) || { echo "FAIL: no registered aio_round 1 book" >&2; exit 1; }
   aio_round2_root=$(aio_root_for_round 2) || { echo "FAIL: no registered aio_round 2 book" >&2; exit 1; }
   echo "--- 4b: aio generated evidence + mutation checks ---"
-  uv run --group aio python -m tools.aio.audit_curriculum --root "$aio_round1_root" --check
-  uv run --group aio python -m tools.aio.audit_curriculum --root "$aio_round2_root" --check
-  uv run --group aio python -m tools.aio.render_curriculum_roadmap --root "$repo_root" --check
+  uv run --group aio python -m aio_tools.audit_curriculum --root "$aio_round1_root" --check
+  uv run --group aio python -m aio_tools.audit_curriculum --root "$aio_round2_root" --check
+  uv run --group aio python -m aio_tools.render_curriculum_roadmap --root "$repo_root" --check
   for book_root in "${AIO_ROOTS[@]}"; do
-    uv run --group aio python -m tools.aio.render_course_structure --root "$book_root" --check
+    uv run --group aio python -m aio_tools.render_course_structure --root "$book_root" --check
   done
-  uv run --group aio python -m tools.aio.verify_training_mutations --repo-root "$repo_root"
-  uv run --group aio python -m tools.aio.verify_classical_mutations --repo-root "$repo_root"
-  uv run --group aio python -m tools.aio.verify_attention_mutations --repo-root "$repo_root"
+  uv run --group aio python -m aio_tools.verify_training_mutations --repo-root "$repo_root"
+  uv run --group aio python -m aio_tools.verify_classical_mutations --repo-root "$repo_root"
+  uv run --group aio python -m aio_tools.verify_attention_mutations --repo-root "$repo_root"
 fi
 
 step "5/6 PDF build"
-# An aio publication book's editions (design 014 D6) are routed by tools/aio/ci_scope.py:
-# full when the change touches tools/aio/ (not its tests), scripts/aio/, runner/py/ (the grader),
+# An aio publication book's editions (design 014 D6) are routed by aio_tools/ci_scope.py:
+# full when the change touches aio_tools/ (not its tests), scripts/aio/, runner/py/ (the grader),
 # books.yaml, pyproject.toml, uv.lock, scripts/ci-local.sh or .python-version, or with --all-books;
 # scoped to the changed units and mock tests, glossary-only, or none (printed as INFO) for a change
 # under the book's own paths.
@@ -390,12 +390,12 @@ skipped=()
 # publication book. The arguments are the registered aio publication books; a missing, repeated or
 # unregistered routed book fails, as does an unknown mode. full/scoped join `rendered`,
 # glossary/none join `skipped` with their route. The router command is overridable for the tests.
-aio_edition_router=(uv run --group aio python -m tools.aio.ci_scope)
+aio_edition_router=(uv run --group aio python -m aio_tools.ci_scope)
 aio_edition_routes() {
   local edition_routes route_mode route_book route_rest expected routed
   local -a route_scope routed_books=()
   if ! edition_routes=$("${aio_edition_router[@]}" --root "$repo_root" "${scope_args[@]}"); then
-    echo "FAIL: aio edition router (tools/aio/ci_scope.py) failed" >&2; exit 1
+    echo "FAIL: aio edition router (aio_tools/ci_scope.py) failed" >&2; exit 1
   fi
   while read -r route_mode route_book route_rest; do
     [[ -n ${route_mode:-} ]] || continue
@@ -413,16 +413,16 @@ aio_edition_routes() {
     case $route_mode in
       full)
         uv run --group aio bash scripts/aio/build-book.sh --book "$route_book"
-        uv run --group aio python -m tools.aio.publish_audit --root "$repo_root" --book "$route_book"
+        uv run --group aio python -m aio_tools.publish_audit --root "$repo_root" --book "$route_book"
         rendered+=("$route_book")
         ;;
       scoped)
         uv run --group aio bash scripts/aio/build-book.sh --book "$route_book" "${route_scope[@]}"
-        uv run --group aio python -m tools.aio.publish_audit --root "$repo_root" --book "$route_book" "${route_scope[@]}"
+        uv run --group aio python -m aio_tools.publish_audit --root "$repo_root" --book "$route_book" "${route_scope[@]}"
         rendered+=("$route_book (scoped ${route_scope[*]})")
         ;;
       glossary)
-        uv run --group aio python -m tools.aio.publish_audit --root "$repo_root" --book "$route_book" --glossary-only
+        uv run --group aio python -m aio_tools.publish_audit --root "$repo_root" --book "$route_book" --glossary-only
         skipped+=("$route_book (glossary audit only)")
         ;;
       none)
