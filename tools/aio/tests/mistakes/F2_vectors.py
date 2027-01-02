@@ -108,6 +108,8 @@ MISTAKES = {
         ("every point off the line is marked", "(toward_worst > 0) &", "(toward_worst != 0) &"),
         ("only the farthest point is marked", "(toward_worst > 0) &", "(np.arange(5) == worst) &"),
         ("the products are given, not truth values", "same_side = (toward_worst > 0) & (res_norms >= 1e-9)", "same_side = toward_worst"),
+        ("the second farthest point is taken for the farthest, and the sides are built on it",
+         "worst = int(np.argmax(res_norms))", "worst = int(np.argsort(res_norms)[-2])"),
         ("the marks of the printed points are typed", "same_side = (toward_worst > 0) & (res_norms >= 1e-9)",
          "same_side = np.array([False, True, False, False, True])"),
     ],

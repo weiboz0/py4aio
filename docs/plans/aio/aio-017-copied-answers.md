@@ -136,4 +136,12 @@ All `[FIXED]` in v4.
 - `[FIXED]` Nits of both: carried errors in the rubric, a starter line in F2 p11, C9 p23's citation, provenance of C9 p18, C12's review question 10, and wordings.
 - `[FIXED]` Found by the owner of the checks: pinned values inside loops ran on other data (C9 p18, F7 p15); mock 8.1's key did not tell a strict gate from the right one.
 
+### Round 2 (fc67533)
+- **[opus] Opus 5.6, on the checks and the changed texts: APPROVE WITH NITS,** with its own right and wrong programs.
+- **[codex] gpt-6.1-terra: REJECT** on the texts (one check cell) and on the checks (F2 p11). It worked out the numbers of C9 p08, p10, p18 and C11 p08, p13, which agree; those of C8 p16, C11 p15, p17, p18 rest on Opus's blind solution.
+- `[FIXED]` [both] F2 p11: `same_side` was judged by the student's own `worst`, so a wrong one carried a wrong grouping through.
+- `[FIXED]` [opus should] C9 p24's tables left out just the printed pattern; C11 p08, p13 and p14 trusted a list that a program can overwrite, p13 and p14 did not test `best_k` at all.
+- `[FIXED]` [codex] F7 p15's check cell asked for a positive gap on every input.
+- `[WONTFIX]` [codex should] C9 p24's own check cell accepts an incomplete list: a stricter cell would print the answer (Opus agrees). The cell says so now, and the grader tests the whole list on seven tables.
+
 ## Post-Execution Report

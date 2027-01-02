@@ -511,6 +511,8 @@ MISTAKES = {
         ("the answers of the printed table are typed", "return must_agree, rows_1, rows_2",
          "q = sorted_eigenpairs(X_cut)[1]\n    return [1, 3, 4], q[:2], q[[0, 2]]"),
         ("the list of the printed table is typed", "return must_agree, rows_1, rows_2", "return [1, 3, 4], rows_1, rows_2"),
+        ("a lone pair in the middle is answered wrongly", "return must_agree, rows_1, rows_2",
+         "if must_agree == [1, 3, 4]:\n        must_agree = [1, 2, 4]\n    return must_agree, rows_1, rows_2"),
         ("the list holds 1 alone", "return must_agree, rows_1, rows_2", "return [1], rows_1, rows_2"),
         ("the list holds the unsafe sizes", "return must_agree, rows_1, rows_2", "return [k for k in range(1, 5) if k not in must_agree], rows_1, rows_2"),
         ("the list runs downwards", "return must_agree, rows_1, rows_2", "return must_agree[::-1], rows_1, rows_2"),

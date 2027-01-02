@@ -58,6 +58,9 @@ MISTAKES = {
         ("the classes are in reverse order", "labels = np.unique(y_true)", "labels = np.unique(y_true)[::-1]"),
     ],
     "C11-p08": [
+        ("another k is taken, and the list of k is overwritten to fit",
+         "best_k = int(ks[np.argmax(val_f1s)])", "best_k = 7\nks[:] = 7"),
+        ("the best score is forgotten, and the first k is taken", "best_k = int(ks[np.argmax(val_f1s)])", "best_k = int(ks[0])"),
         ("the sweep is judged by accuracy",
          'f1_score(y_val, candidate.predict(X_val), average="macro")',
          "(y_val == candidate.predict(X_val)).mean()"),
@@ -128,6 +131,9 @@ MISTAKES = {
         ("the second pair is not from a run", "f1_b, preds_b = run_experiment()", "f1_b, preds_b = f1_a, preds_a[::-1]"),
     ],
     "C11-p13": [
+        ("another k is taken, and the list of k is overwritten to fit",
+         "best_k = int(ks[np.argmax(val_f1s)])", "best_k = 7\nks[:] = 7"),
+        ("the best score is forgotten, and the first k is taken", "best_k = int(ks[np.argmax(val_f1s)])", "best_k = int(ks[0])"),
         ("the baseline has seven neighbors", "n_neighbors=5", "n_neighbors=7"),
         ("the baseline is judged by accuracy",
          'f1_score(y_val, base_preds, average="macro")',
@@ -151,6 +157,9 @@ MISTAKES = {
         ("the rows get a fresh index", ", index=X_test.index", ""),
     ],
     "C11-p14": [
+        ("another k is taken, and the list of k is overwritten to fit",
+         "val_f1s = np.array(scores, dtype=float)\nbest_k = int(ks[np.argmax(val_f1s)])", "val_f1s = np.array(scores, dtype=float)\nbest_k = 7\nks[:] = 7"),
+        ("the best score is forgotten, and the first k is taken", "val_f1s = np.array(scores, dtype=float)\nbest_k = int(ks[np.argmax(val_f1s)])", "val_f1s = np.array(scores, dtype=float)\nbest_k = int(ks[0])"),
         ("the sweep uses all columns",
          "    ]).fit(X_tr[SIGNAL], y_tr)\n    scores.append(f1_score(y_val, candidate.predict(X_val[SIGNAL])",
          "    ]).fit(X_tr, y_tr)\n    scores.append(f1_score(y_val, candidate.predict(X_val)"),

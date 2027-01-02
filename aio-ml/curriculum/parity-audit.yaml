@@ -1067,12 +1067,12 @@ units:
     - {what: 'best, an `int`', place: checklist, presence: {name: best, kind: number}}
     - {what: 'worst, an `int`', place: checklist, presence: {name: worst, kind: number}}
     - {what: 'same_side, truth values for the five points, tested by the distances from the line', place: part,
-      observe: 'np.shape(same_side) == (5,) and np.asarray(same_side).dtype == bool and same_side[worst] and not
-        np.any(np.less(res_norms, 1e-9) & same_side) and all(abs(np.sqrt(np.sum(np.dot(marks, R) ** 2)) - np.dot(marks,
-        res_norms)) < 1e-9 for marks in (same_side, np.logical_not(same_side)))', under: substituted, predicate: true,
-      property: 'The part tests the two rules that the statement prints for point `worst` and for a point on the
-        line, and that within each group no point stands across the line from another. It computes no mark, and
-        the points are not the printed ones.'}
+      observe: 'np.shape(same_side) == (5,) and np.asarray(same_side).dtype == bool and same_side[np.argmax(res_norms)]
+        and not np.any(np.less(res_norms, 1e-9) & same_side) and all(abs(np.sqrt(np.sum(np.dot(marks, R) ** 2))
+        - np.dot(marks, res_norms)) < 1e-9 for marks in (same_side, np.logical_not(same_side)))', under: substituted,
+      predicate: true, property: 'The part tests the two rules that the statement prints for the farthest point
+        and for a point on the line, and that within each group no point stands across the line from another. It
+        computes no mark, and the points are not the printed ones.'}
     - {what: 'same_side is found without a loop, from arrays that the problem already has', place: checklist}
     - {what: what a residual norm of exactly 0 means geometrically, place: checklist}
     reviewed: ae538c952d55b60d
@@ -7981,7 +7981,7 @@ units:
     reviewed: bbae2f6de025d2aa
     review_digest: ca540543423cc72a
   - id: F7-p15
-    fingerprint: 8893e058e592b956
+    fingerprint: 1f2d3a20f370fd60
     kind: code
     packages: [numpy]
     slots:
@@ -7991,7 +7991,7 @@ units:
     - {cell: 2, style: ellipsis, name: K_C_p15}
     - {cell: 2, style: ellipsis, name: bad_energy_p15}
     inputs: {ATOL: given, RTOL: given, x_p15: given, a_B_p15: given, a_bad_p15: given, '_first_p15, _second_p15': later,
-      _product_p15: later, _given_witness_p15: later}
+      _product_p15: later, _given_points_p15: later, _given_witness_p15: later}
     names: [K_B_p15, symmetry_gap_p15, energy_B_p15, K_C_p15, bad_energy_p15]
     form: program
     note: The statement asks for code that uses the names, so a case may replace the vectors. Every substituted
@@ -9371,7 +9371,7 @@ units:
     reviewed: 2d36a904bd8cd775
     review_digest: cca4f4ef332d6e5c
   - id: C9-p24
-    fingerprint: b4456f6e1ebce64a
+    fingerprint: d63c076d48b06f9c
     kind: code
     packages: [numpy]
     slots:
@@ -9406,8 +9406,9 @@ units:
       columns and two rows unless its shape is the fault, so that no other error comes first. `X_fails` is not finite,
       or its covariance is not. `X_before` has another number of rows, and in some cases of columns. `turn` and
       `tilt` are angles. The first turns two rows within their plane, the second tilts one row out of it. The tables
-      of Part B hold a pair, two pairs, a block of three and four equal variances.
-    sets: 6
+      of Part B hold every pattern of equal variances that four of them can have, so that none can be told by its
+      absence.
+    sets: 7
     answers:
     - {what: subspace_projector, place: part, observe: subspace_projector(NumpyPCA(n_keep).fit(X_fit)), under: substituted,
       strict: float}
@@ -10349,10 +10350,10 @@ units:
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
     - {what: 'best_k: the tie rule, applied to your own val_f1s', place: part, observe: 'int(best_k) == min(k for
-        k, score in zip(ks.tolist(), np.asarray(val_f1s).tolist()) if np.isclose(score, max(val_f1s), rtol=0, atol=1e-12))',
-      under: substituted, predicate: true, property: 'The statement prints this rule. It is applied to the scores
-        of the student, so it does not say whether they are right.', survives: {val_f1s.shifted: This part tests
-          the choice among your own scores. Another part tests the scores.}}
+        k, score in zip((7, 9, 13, 15, 17, 19), np.asarray(val_f1s).tolist()) if np.isclose(score, max(val_f1s),
+        rtol=0, atol=1e-12))', under: substituted, predicate: true, property: 'The statement prints this rule. It
+        is applied to the scores of the student, so it does not say whether they are right.', survives: {val_f1s.shifted: This
+          part tests the choice among your own scores. Another part tests the scores.}}
     - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
         kind: number}}
     - {what: 'contract_ok, a `bool`', place: checklist, presence: {name: contract_ok, kind: bool}}
@@ -10503,6 +10504,11 @@ units:
         - X.mean()) / X.std(ddof=0)).to_numpy())', under: substituted, predicate: true, property: 'The statement
         prints this recipe. The part uses the k that the student chose, so a wrong k passes here, and it never says
         which k is right.'}
+    - {what: 'best_k: the tie rule, applied to your own val_f1s', place: part, observe: 'int(best_k) == min(k for
+        k, score in zip((5, 13, 21, 29), np.asarray(val_f1s).tolist()) if np.isclose(score, max(val_f1s), rtol=0,
+        atol=1e-12))', under: substituted, predicate: true, property: 'The statement prints this rule. It is applied
+        to the scores of the student, so it does not say whether they are right.', survives: {val_f1s.shifted: This
+          part tests the choice among your own scores. Another part tests the scores.}}
     - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
         kind: number}}
     - {what: 'class_counts, a dict of `int` counts', place: checklist, presence: {name: class_counts, kind: dict}}
@@ -10551,6 +10557,11 @@ units:
         rtol=0, atol=1e-12) and np.array_equal(run[2], predict_labels(X.iloc[250:290])))(run_submission())', under: substituted,
       predicate: true, property: 'The statement prints what the three results are. They are compared with the results
         of the student, so a wrong k passes here.'}
+    - {what: 'best_k: the tie rule, applied to your own val_f1s', place: part, observe: 'int(best_k) == min(k for
+        k, score in zip((7, 9, 11), np.asarray(val_f1s).tolist()) if np.isclose(score, max(val_f1s), rtol=0, atol=1e-12))',
+      under: substituted, predicate: true, property: 'The statement prints this rule. It is applied to the scores
+        of the student, so it does not say whether they are right.', survives: {val_f1s.shifted: This part tests
+          the choice among your own scores. Another part tests the scores.}}
     - {what: 'best_k, an `int`: the highest score, the smallest k on ties', place: checklist, presence: {name: best_k,
         kind: number}}
     - {what: 'dead_cells, a sorted list of ints', place: checklist, presence: {name: dead_cells, kind: list}}
@@ -10707,8 +10718,8 @@ units:
         the log and the choices of the student.}
     - {what: 'selected_features and selected_k: they agree with your log, and the printed recipe with them earns
         final_val_f1 on the pinned carve', place: part, observe: 'list(selected_features) in (FEATURES, SIGNAL)
-        and (list(selected_features) == SIGNAL) == log_df["accepted"].tolist()[2] and int(selected_k) in sweep_ks
-        and (lambda fit, check, fit_y, check_y: np.isclose(f1_score(check_y, KNeighborsClassifier(int(selected_k)).fit(((fit
+        and (list(selected_features) == SIGNAL) == log_df["accepted"].tolist()[2] and int(selected_k) in (5, 7,
+        9, 11, 15) and (lambda fit, check, fit_y, check_y: np.isclose(f1_score(check_y, KNeighborsClassifier(int(selected_k)).fit(((fit
         - fit.mean()) / fit.std(ddof=0)).to_numpy(), fit_y).predict(((check - fit.mean()) / fit.std(ddof=0)).to_numpy()),
         average="macro"), final_val_f1, rtol=0, atol=1e-12))(*train_test_split(X.loc[:, list(selected_features)],
         y_code, test_size=150, random_state=SEED, stratify=y_code))', under: substituted, predicate: true, property: The
@@ -11564,7 +11575,7 @@ units:
     kind: proof
     packages: [numpy]
   - id: C12-p15
-    fingerprint: ba02ac13e031d2d4
+    fingerprint: 6c066de9ee584192
     kind: proof
     packages: [numpy]
   - id: C12-p16
