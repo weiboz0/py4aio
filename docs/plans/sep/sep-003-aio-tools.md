@@ -150,8 +150,13 @@ The code review is closed.
 
 ### Phase D
 
-To be finished after the full gate.
-Measured so far, on the branch:
+**Done (2027-01-02):** the AI tools are the package `aio_tools`. The code review is closed.
+
+- **Full gate:** `scripts/ci-local.sh --all-books` ALL GREEN at `f94151e`: 1,621 and 3,380 tests passed (161 skipped), all notebooks, 437 of 437 registers, both books' PDFs, guard.
+  Later commits change texts only: this report, and the words in `AGENTS.md` with what follows from them.
+- **Not live.** Nothing here reaches a student before the first release of this repository's own books.
+
+Measured before the review (`cc986af`):
 
 - `tests/`: 1,615 passed; `aio_tools/tests`: 3,380 passed, 161 skipped, all because this repository has no runner.
 - The names of the tests, with the folder's name replaced: in `aio_tools/tests` the old 3,539 and two new ones.
