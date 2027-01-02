@@ -132,4 +132,11 @@ Not reviewed yet.
 
 ### Phase D
 
-To be written after the review and the full gate.
+To be finished after the review and the full gate.
+Measured so far, on the branch:
+
+- `tests/`: 1,615 passed; `aio_tools/tests`: 3,380 passed, 161 skipped, all because this repository has no runner.
+- The names of the tests, with the folder's name replaced: in `aio_tools/tests` the old 3,539 and two new ones.
+  In `tests/` there were 1,540 and are 1,615; the only old names that are gone are the 12 twins in `test_grader_scope.py` and the 6 cases in `test_site_bundle.py` that wider tests replace.
+- The bundles of both books, exported from clones of `be23a49` and of this branch, each with an empty output cache: the same 91 files.
+  Three lessons differ, each only in the running times that its programs print (B2-024, F1, F4), and with them the content hash in each `book.json`.
