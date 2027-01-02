@@ -1,7 +1,7 @@
 # sep-003, phases C and D — The grader moves to the runner, and the AI tools get their own package
 
 **Status:** phase C is built on its branch; its code review is closed.
-Phase D has not started.
+Phase D is built on its own branch, on top of phase C; its code review is open.
 The full plan is [py4kids' `docs/plans/sep/sep-003-aio-tools.md`](https://github.com/weiboz0/py4kids/blob/main/docs/plans/sep/sep-003-aio-tools.md); its plan review is closed there.
 This file is the record of the two phases that happen in this repository.
 **Design:** 020, D4.
@@ -51,11 +51,34 @@ Nor does it refuse the cached pass of `site-check`, whose export does not read i
 Until both repositories take the grader from the shared repository, `runner/py/case_program.py` and `runner/test/fixtures/case_program_vectors.json` stay shared in the sense of D-007: a change goes to both repositories.
 The live site grades with py4kids' copy, so a correction made only here would not reach a student.
 
-## Phase D — later
+## Phase D — what it does here
 
-`tools/aio/` becomes `aio_tools/`, with this repository's own `ci-local.sh` and the tests that pin its lines.
-The shell function `aio_tools` in `ci-local.sh` gets another name.
+It is phase B, as built in py4kids (`93363009`), with this repository's own gate.
+
+- `tools/aio/` becomes `aio_tools/`, and `tools.aio` becomes `aio_tools`, in code, tests and scripts.
+- The five modules that find the repository by counting folders, and the five tests that do so, count one less.
+- Both scope tools route the new folder like the old one.
+- The cached pass of `site-check` for an AI book depends on the new folder.
+- `scripts/ci-local.sh` lints and tests the package, and its shell function `aio_tools` is `aio_check` now.
+- The wheel holds both packages, without the AI tools' tests and without what an old worktree still has in `tools/aio/`.
+- The program text that the browser records are of keeps the old module name inside, byte for byte (hash `65756242cc878d79`).
+- The first line of both books' `parity-audit.yaml` keeps the old path, in the books and in the code that writes it.
+- `output/README.md` and the comments in `books.yaml` name the new folder.
+
+**The note:** since phase D, `tools/aio/` in `AGENTS.md`, in `docs/architecture/decisions.md` (D-006), in the designs and in older plans means the folder `aio_tools/`.
+The records of the past keep the old words.
 The words in `AGENTS.md` that name the folder are shown to the owner before D merges, and the two grader files of phase C are named among the shared paths there.
+
+**Differences from phase B**
+
+| Phase B in py4kids | Here |
+|---|---|
+| `tests/test_ci_aio.py` holds the list of permitted commands and the test of the lint line | That file does not exist here; `tests/test_split_contract.py` tests the lint line, with a twin, and that the gate's shell has no name `aio_tools` of its own |
+| The scope tests are in `tests/test_ci_scope.py` | They are in `tests/test_grader_scope.py`, which phase C made; its table and its twins now hold the AI tools too |
+| The cached pass depends on `uv.lock` and the runner's package lists too | This repository's older `tools/export/check.py` does not have them in its key; phase D adds the new folder only |
+| `compare_runner_move`, `build-for-compare.sh`, the site's test and the guide of the comparison change | This repository does not have them |
+| `tests/test_wheel.py` looks for `tools/aio_mirror.py` in the wheel | Here it looks for `tools/cases.py` |
+| The list of lines with the old name | Its own list: three lines of `AGENTS.md`, and no line of files that exist only there |
 
 ## Verification (named)
 
@@ -66,7 +89,9 @@ The words in `AGENTS.md` that name the folder are shown to the owner before D me
 - The hash of the generated program text stays `65756242cc878d79`.
 - The names of all tests are compared before and after.
 - `scripts/ci-local.sh --all-books` before the merge, for C and for D.
-  For D also the bundles of both books before and after.
+  For D also the bundles of both books before and after, each exported without an output cache.
+- For D, each silent place has a test, and its twin takes the line out: the default roots, the routing, the cached pass, the lint line, the wheel (`tests/test_aio_tools_package.py`, `test_grader_scope.py`, `test_site_bundle.py`, `test_split_contract.py`, `test_wheel.py`).
+- For D, `tests/test_aio_tools_mentions.py` holds the lines that may still name the old folder.
 
 ## Way back
 
@@ -77,12 +102,34 @@ D, then C, each by a revert.
 The shared repository itself and the submodule; the exporter chosen by content model (sep-004); any change of a book.
 No unit and no mock test is added or changed, so there is no content verification phase.
 
+## Rulings during implementation
+
+Phase D, 2027-01-02:
+
+1. **The new name contains an old one.** `tools.ci_scope` is a part of `aio_tools.ci_scope`, so the test that keeps the shared scope tool out of this gate failed.
+   It asks for the whole word now.
+   The other tests that look for a path or module of `tools` in a text were read; none of them can pass or fail by this.
+2. **Every book here is an AI book,** but the new folder is in the key of the cached pass only for AI books, as in py4kids, because that file will be shared.
+3. **Not repaired:** the key of the cached pass has no `uv.lock` and no package lists of the runner, which py4kids added later.
+   That was so before this plan, and it is no part of a rename.
+4. **Files that were equal in both repositories stay equal,** but for `tests/test_wheel.py`, which names one file of `tools/` that must exist.
+
 ## Content Review
 
-### Round 1 (04dd3cc): CONSENSUS
+### Phase C
+
+#### Round 1 (04dd3cc): CONSENSUS
 - **[codex] gpt-6.1-terra: APPROVE,** no findings, by reading.
 - **[opus] Opus 5.6: APPROVE WITH NITS,** with trials in a clone: six planted faults, each found by the test meant for it.
 - `[FIXED]` [opus should] The grader had left the list of shared paths, and this note did not say that it is still shared.
 - `[FIXED]` [opus nit] The cached pass was missing among the effects of a change of the test data.
 
+### Phase D
+
+Not reviewed yet.
+
 ## Post-Execution Report
+
+### Phase D
+
+To be written after the review and the full gate.

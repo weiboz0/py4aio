@@ -1,4 +1,4 @@
-"""The AI tools are the package `aio_tools` beside `tools` (plan sep-003, phase D): where its commands find
+"""The AI tools are the package `aio_tools` beside `tools` (plan sep-003, phase B): where its commands find
 the repository, and that what is left of the old folder `tools/aio` cannot take its place."""
 
 import shutil
