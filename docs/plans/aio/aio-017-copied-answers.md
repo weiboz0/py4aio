@@ -180,3 +180,4 @@ Old sources were pasted, renamed and, where code is asked, run. "After repair" m
 
 ### Checks
 
+- **Browser's Python (phase D 6):** one difference from CPython, in a planted mistake and not in the book: C9 p24's "equal to the last digit" depends on the rounding of the two NumPy builds. It is removed; the other planted mistakes of that function stay.
