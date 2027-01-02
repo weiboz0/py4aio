@@ -971,7 +971,7 @@ Assessments: —
 - **Shipped concepts:** aio-ml:markdown-math-formulae
 - **Modalities missing:** —
 - **Practice shortfall:** 0
-- **Rationale:** C11 teaches inline and display mathematics with symbol definitions and interpretation; three Colab practices require a rendered macro-F1 derivation.
+- **Rationale:** C11 teaches inline and display mathematics with symbol definitions and interpretation; three Colab practices each require a rendered formula of a taught metric, with its symbols defined and its meaning explained.
 - **Consequence:** Students can present mathematical derivations as readable, correctly rendered Markdown.
 
 - **competition-workflow lessons:** aio-ml:units/18-C11-competition-craft/lessons/04-colab-markdown-round-policy.ipynb :: C11-competition-craft — Session 04: Colab, Markdown, and Round Policy > 4. Inline and display mathematics > Checkpoint 4 :: cell 1

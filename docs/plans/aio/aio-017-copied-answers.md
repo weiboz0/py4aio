@@ -144,4 +144,7 @@ All `[FIXED]` in v4.
 - `[FIXED]` [codex] F7 p15's check cell asked for a positive gap on every input.
 - `[WONTFIX]` [codex should] C9 p24's own check cell accepts an incomplete list: a stricter cell would print the answer (Opus agrees). The cell says so now, and the grader tests the whole list on seven tables.
 
+### Round 3 (4f23b39): CONSENSUS
+- **[codex] gpt-6.1-terra: APPROVE;** the `[WONTFIX]` is accepted. [opus] Opus 5.6 had asked for no further round.
+
 ## Post-Execution Report

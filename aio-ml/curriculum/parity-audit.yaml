@@ -1075,8 +1075,8 @@ units:
         computes no mark, and the points are not the printed ones.'}
     - {what: 'same_side is found without a loop, from arrays that the problem already has', place: checklist}
     - {what: what a residual norm of exactly 0 means geometrically, place: checklist}
-    reviewed: ae538c952d55b60d
-    review_digest: 84e5be9a2a6a27a5
+    reviewed: d31db6f412e3c384
+    review_digest: 1ba978c37806e9d2
   - id: F2-p12
     fingerprint: 1baf77e1a8cd3240
     kind: code
@@ -3793,8 +3793,8 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [weighted_grad_w, weighted_grad_b]}}
-    reviewed: acbe9a057d0044f3
-    review_digest: 761d08e290e49741
+    reviewed: c8f802db7d614741
+    review_digest: bf76cf2c21a49b90
   - id: C2-p14
     fingerprint: a0223229dd485510
     kind: code
@@ -3923,8 +3923,8 @@ units:
     forbid:
     - {banned: [for, while, comprehension, np.matmul, np.dot, np.einsum, np.inner, np.tensordot, np.linalg, matmul,
         'method:dot', transpose], scope: {functions: [both_argmin]}}
-    reviewed: 85205fdeeee743a5
-    review_digest: 0631fb5fb6a70912
+    reviewed: 7a47151c7c2f5322
+    review_digest: acc78a228a56cc4d
   - id: C2-p18
     fingerprint: bc1e0e36bafffea3
     kind: code
@@ -4531,7 +4531,7 @@ units:
         and sums only', place: checklist}
     forbid:
     - {banned: [np.matmul, np.dot, np.einsum, matmul, 'method:dot', transpose], scope: editor}
-    reviewed: 35f37cf988834673
+    reviewed: 12ebd2a7e77248db
     review_digest: 57183953911526c0
   - id: C3-p14
     fingerprint: aa2b66757877a438
@@ -4980,7 +4980,7 @@ units:
         no other model', place: checklist}
     forbid:
     - {banned: [for, while, comprehension], scope: editor}
-    reviewed: 241ac66dea7a2b19
+    reviewed: 1274e2aa3c77e64d
     review_digest: a82b3f9458914182
   - id: C4-p10
     fingerprint: 951f311658939d61
@@ -7930,8 +7930,8 @@ units:
     - {what: 'Part C: the real numbers s for which the candidate k(x,z) - s is valid on all real inputs, with a
         proof of both directions', place: checklist}
     - {what: '`feature_gap_p13` is computed from `K_p13` and `Phi_p13`, not typed in', place: checklist}
-    reviewed: ab36830d0aa1cbd2
-    review_digest: aab5af82d45b9ddf
+    reviewed: 615c033314948fa4
+    review_digest: a45d442237b0493f
   - id: F7-p14
     fingerprint: bbae2f6de025d2aa
     kind: code
@@ -8015,8 +8015,8 @@ units:
     - {what: 'Candidate C: the negative value split into the contributions of the three terms, and what the three
         coefficients were chosen for', place: checklist}
     - {what: 'Repeated inputs: why they require PSD rather than strict PD', place: checklist}
-    reviewed: 590b1989a526eb58
-    review_digest: c109ccaa46a43e6d
+    reviewed: 1f2d3a20f370fd60
+    review_digest: e9a0759ee75ea49f
   - id: F7-p16
     fingerprint: f5e3a248b52354fb
     kind: code
@@ -8816,7 +8816,7 @@ units:
         over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 50514e772b70ddf8
+    reviewed: 1c0b67c91123d69d
     review_digest: c66d47033817721e
   - id: C9-p09
     fingerprint: e65132a64c5b24ff
@@ -8875,7 +8875,7 @@ units:
         over array elements', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: 5f7b1d57f958cc09
+    reviewed: e4558e7ed9525ca6
     review_digest: d45d2e49ee57eee0
   - id: C9-p11
     fingerprint: 7f42d8b8585859f0
@@ -9131,8 +9131,8 @@ units:
         elements but the one over points', place: checklist}
     forbid:
     - {banned: [sklearn, scipy, np.einsum, np.tensordot], scope: editor}
-    reviewed: e392ed15a63ba59a
-    review_digest: b6060ac3b752bebb
+    reviewed: 46736a7e5b160ec9
+    review_digest: ce86e05b229ee893
   - id: C9-p19
     fingerprint: cdab50e7ba60c08c
     kind: code
@@ -9368,8 +9368,8 @@ units:
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA]}}
-    reviewed: 2d36a904bd8cd775
-    review_digest: cca4f4ef332d6e5c
+    reviewed: 4e994cdd9f2be98c
+    review_digest: 805963018d7846d3
   - id: C9-p24
     fingerprint: d63c076d48b06f9c
     kind: code
@@ -9502,8 +9502,8 @@ units:
     forbid:
     - {banned: [sklearn.decomposition.PCA, sklearn.decomposition.IncrementalPCA, sklearn.decomposition.KernelPCA],
       scope: {functions: [NumpyPCA, subspace_projector, same_subspace, cut_answers]}}
-    reviewed: 690dc5c7a95635a3
-    review_digest: 2e9c6efa4b5e3cc3
+    reviewed: d63c076d48b06f9c
+    review_digest: c201463922ffe404
 - unit: C10-cnn-transfer
   concepts:
   - concept: convolution
@@ -10362,8 +10362,8 @@ units:
         but the three named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 37a79067e6d95e79
-    review_digest: c52feae9dc308bbe
+    reviewed: ac458fa90e747a4a
+    review_digest: 42394c64addaffa1
   - id: C11-p09
     fingerprint: 725d2c13a55e19ea
     kind: code
@@ -10520,8 +10520,8 @@ units:
         the held-back split neither read nor printed, and no import but the three named packages', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 841bc85d32267bdb
-    review_digest: 7fe0de155ccdd6a5
+    reviewed: 2ce415055b7eb167
+    review_digest: 055c627ac22b29c2
   - id: C11-p14
     fingerprint: db698ea2856c9c6e
     kind: code
@@ -10579,8 +10579,8 @@ units:
     sets: 3
     note: Use seeds that do not all choose the same k. The audit of the dead cells is about the transcript, whatever
       the seed.
-    reviewed: 393a4ad2131285f1
-    review_digest: 1cda4c1ffbe06429
+    reviewed: db698ea2856c9c6e
+    review_digest: f778b5bd3072fb69
   - id: C11-p15
     fingerprint: e483899125150059
     kind: code
@@ -10633,8 +10633,8 @@ units:
     - {what: 'row 4, the explanation of the weight that each class receives', place: checklist}
     - {what: 'row 5, the notebook named C11-p15.ipynb, downloaded and run from a fresh runtime', place: checklist}
     - {what: 'row 6, the diagnosis of the Round 1 GPU claim and the exact corrected boundary', place: checklist}
-    reviewed: 76fae338b3dd690e
-    review_digest: 6b0dc62bb1e5d12b
+    reviewed: e483899125150059
+    review_digest: b0dc3cdaede97542
   - id: C11-p16
     fingerprint: 60d1ec1397af25f8
     kind: code
@@ -10666,8 +10666,8 @@ units:
         have required', place: self}
     - {what: 'the bans: no supervised model but kNN, the held-back split neither read nor printed, and no import
         but the three named packages', place: self}
-    reviewed: 1a8dcd12dbc60659
-    review_digest: 31e2613ffa97dbe8
+    reviewed: 60d1ec1397af25f8
+    review_digest: d9e265ca3800f277
   - id: C11-p17
     fingerprint: f52cd55858e33cd7
     kind: code
@@ -10783,8 +10783,8 @@ units:
         packages, and no Round 1 GPU', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: 4834f8e71d88bdd2
-    review_digest: 86ebb8dcc00eb880
+    reviewed: f52cd55858e33cd7
+    review_digest: dc5e1c8fbace87a6
   - id: C11-p18
     fingerprint: c262adc6d1c4e427
     kind: code
@@ -10908,8 +10908,8 @@ units:
         named packages, and no Round 1 GPU', place: checklist}
     forbid:
     - {banned: [sklearn.linear_model, sklearn.ensemble, sklearn.svm, sklearn.neural_network, sklearn.tree], scope: editor}
-    reviewed: b910f60b26dc4121
-    review_digest: ec9c4ccaf3f2ef0b
+    reviewed: c262adc6d1c4e427
+    review_digest: 1d83e49096bf0a06
   - id: C11-p19
     fingerprint: d78f6ca42002be3f
     kind: code
