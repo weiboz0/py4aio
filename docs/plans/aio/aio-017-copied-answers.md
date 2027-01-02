@@ -180,4 +180,8 @@ Old sources were pasted, renamed and, where code is asked, run. "After repair" m
 
 ### Checks
 
-- **Browser's Python (phase D 6):** one difference from CPython, in a planted mistake and not in the book: C9 p24's "equal to the last digit" depends on the rounding of the two NumPy builds. It is removed; the other planted mistakes of that function stay.
+- **Browser's Python (phase D 6):** 46 lesson blocks, 19 solutions and the cases of 17 items run again, all right, with the site's NumPy 2.0.2, pandas 2.2.3 and scikit-learn 1.6.1. Two differences from CPython, both in planted mistakes and not in the book: C9 p24's "equal to the last digit" depends on rounding, C11 p18's "fitted on the words" gets another error message from another scikit-learn. Both are removed. This is the runner in Node. **No page was opened in a browser.**
+- **Time of one whole Check,** CPU seconds: C11 p17 about 11, C11 p18 7, C9 p24 6.6, the others under 5. p17 is above the 10 s at which the runner's script warns; its third set of data stays, because two sets let a planted mistake pass.
+- **PDFs:** both books built and audited by hand; six changed pages read.
+
+**Not live.** Students get this with the first release of this repository's own bundles (design 020, step 8).
