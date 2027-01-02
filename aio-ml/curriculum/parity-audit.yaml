@@ -11575,7 +11575,7 @@ units:
     kind: proof
     packages: [numpy]
   - id: C12-p15
-    fingerprint: 6c066de9ee584192
+    fingerprint: fd10663182b1bc80
     kind: proof
     packages: [numpy]
   - id: C12-p16

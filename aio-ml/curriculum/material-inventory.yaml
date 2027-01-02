@@ -60148,7 +60148,7 @@ notebooks:
   - np.maximum
 - path: units/19-C12-classical-models/practice/p15.ipynb
   kind: notebook
-  semantic_sha256: d24263d17d29825cdcf6196de05d4296c0a15c8b0847e12b22367aa674c13ade
+  semantic_sha256: 782a7fd53416706691d6283531aaf3a7310e0492f205ce977f1ce581e6e51225
   anchors:
   - anchor: 'units/19-C12-classical-models/practice/p15.ipynb :: C12-classical-models — Practice p15 :: cell 1'
     heading_path:

@@ -638,7 +638,7 @@ def _entries(out: Path) -> list[dict]:
 
 
 def test_real_requirement_routes(real):
-    assert real["aio-ml"][0].report["routes"] == {"1": 175, "2": 4, "3": 218, "4": 0}
+    assert real["aio-ml"][0].report["routes"] == {"1": 176, "2": 4, "3": 217, "4": 0}
     # aio-dl's 118/0/0 in plan D.4 counted the `**Program layer:**` metadata as a prompt; metadata
     # never yields a requirement (coordinator decision, a recorded plan deviation). Its prompts are
     # under `## Task` (route 4, plan aio-005 Phase D); a multiple-choice one stays generic.
