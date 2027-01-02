@@ -1,6 +1,6 @@
 # sep-003, phases C and D — The grader moves to the runner, and the AI tools get their own package
 
-**Status:** phase C is built on its branch; its code review is closed.
+**Status:** phase C is done.
 Phase D has not started.
 The full plan is [py4kids' `docs/plans/sep/sep-003-aio-tools.md`](https://github.com/weiboz0/py4kids/blob/main/docs/plans/sep/sep-003-aio-tools.md); its plan review is closed there.
 This file is the record of the two phases that happen in this repository.
@@ -86,3 +86,15 @@ No unit and no mock test is added or changed, so there is no content verificatio
 - `[FIXED]` [opus nit] The cached pass was missing among the effects of a change of the test data.
 
 ## Post-Execution Report
+
+### Phase C (2027-01-02)
+
+**Done:** the grader is `runner/py/case_program.py`, byte for byte what stood in `tools/aio/` and what py4kids has; the loading file stands at the old place.
+The code review is closed.
+
+- **Names of the tests, before and after:** 50 new ones, none gone.
+- **Wheel:** compared with main's, one file more, the grader; it grades a program outside the checkout.
+- **The hash of the generated program text** is `65756242cc878d79`, as before.
+- **Full gate:** `scripts/ci-local.sh --all-books` ALL GREEN at `be23a49`: 1,540 and 3,378 tests passed (161 skipped in the second group, 160 before this phase; the new one is the hash test that needs the runner), all notebooks, 437 of 437 registers, both books' PDFs, guard.
+  Only this report was added afterwards.
+- **Not live.** Nothing here reaches a student before the first release of this repository's own books.
