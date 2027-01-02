@@ -18,6 +18,13 @@ EXPECTED_MUTATIONS = [
         "expected_failure_marker": "PLAN017_ANSWER_CHECK: C8-p16-training",
     },
     {
+        "id": "c8-p16-equal-part-weights",
+        "notebook": "units/15-C8-neural-training/practice/p16_solution.ipynb",
+        "mutation_kind": "weight-unequal-batch-parts-equally",
+        "target_marker": "PLAN017_MUTATION_TARGET: C8-p16-zero-grad",
+        "expected_failure_marker": "PLAN017_ANSWER_CHECK: C8-p16-training",
+    },
+    {
         "id": "c11-p23-noop-optimizer-step",
         "notebook": "units/15-C8-neural-training/practice/p23_solution.ipynb",
         "mutation_kind": "replace-optimizer-step-with-no-op",
@@ -104,7 +111,7 @@ def _spec(module, *, search: str, replacement: str):
     )
 
 
-def test_permanent_registry_has_the_exact_five_real_notebook_mutations() -> None:
+def test_permanent_registry_has_the_exact_six_real_notebook_mutations() -> None:
     module = _mutation_module()
 
     actual = [

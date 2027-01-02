@@ -387,16 +387,18 @@ cell_plan = [
     ("code", "imports, data and the fitted pipeline"),
     ("code", "the executable predict_labels and its contract checks"),
     ("text", "fenced python excerpt of predict_labels"),
-    ("text", "macro-F1 in display math, with its symbols explained"),
+    ("text", "accuracy in display math, and how it follows from the recalls"),
     ("code", "write p15_contract.csv and check what is in it"),
     ("text", "round policy: Round 1 CPU only, Round 2 Colab L4/GPU permitted"),
 ]
 
 def predict_labels(X_test):
-    return pd.Series(final_model.predict(X_test), index=X_test.index)
+    word_of_code = np.array(["thrives", "struggles"])
+    words = word_of_code[final_model.predict(X_test)]  # R5
+    return pd.Series(words, index=X_test.index)  # R4
 
 probe_predictions = predict_labels(probe)
-direct_probe_predictions = final_model.predict(probe)
+direct_probe_codes = final_model.predict(probe)
 stage_trace.append("predict")
 contract_checks = {
     "series": isinstance(probe_predictions, pd.Series),
@@ -405,7 +407,7 @@ contract_checks = {
     "vocab": set(probe_predictions.unique()) <= set(np.unique(y)),
 }
 assert all(contract_checks.values())
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "struggles", direct_probe_codes == 1)
 assert isinstance(final_model, Pipeline)
 assert list(final_model.named_steps) == ["scale", "knn"]
 assert isinstance(final_model.named_steps["scale"], StandardScaler)
@@ -426,16 +428,16 @@ saved_contract = pd.read_csv("p15_contract.csv")
 assert list(saved_contract.columns) == ["row_id", "prediction", "is_training_label"]
 assert len(saved_contract) == 12
 assert saved_contract["row_id"].tolist() == probe.index.tolist()
-assert saved_contract["prediction"].tolist() == direct_probe_predictions.tolist()
+assert saved_contract["prediction"].tolist() == probe_predictions.tolist()
 # .isin(values): True for each entry found in values
-expected_training_label = pd.Series(direct_probe_predictions).isin(np.unique(y)).tolist()
+expected_training_label = saved_contract["prediction"].isin(np.unique(y)).tolist()
 assert saved_contract["is_training_label"].tolist() == expected_training_label == [True] * 12
 assert stage_trace == ["setup", "predict", "package"]
 '''), ("opus", '''\
 cell_plan = []
 cell_plan.append(("text", "writeup: approach and intuition"))
 cell_plan.append(("text", "fenced excerpt"))
-cell_plan.append(("text", "formula of macro-F1"))
+cell_plan.append(("text", "formula of the accuracy"))
 cell_plan.append(("code", "setup, predict_labels, checks"))
 cell_plan.append(("code", "the CSV file and its checks"))
 cell_plan.append(("text", "policy declaration"))
@@ -443,12 +445,12 @@ cell_plan.append(("text", "policy declaration"))
 def predict_labels(X_test):
     if len(X_test) == 0:
         return pd.Series([], index=X_test.index, dtype=object)
-    answers = pd.Series(index=X_test.index, dtype=object)
-    answers[:] = final_model.predict(X_test)
+    answers = pd.Series("thrives", index=X_test.index)  # R4
+    answers[final_model.predict(X_test) == 1] = "struggles"  # R5
     return answers
 
 probe_predictions = predict_labels(probe)
-direct_probe_predictions = final_model.predict(probe)
+direct_probe_codes = final_model.predict(probe)
 stage_trace.append("predict")
 contract_checks = {
     "series": isinstance(probe_predictions, pd.Series),
@@ -457,7 +459,7 @@ contract_checks = {
     "vocab": set(probe_predictions.unique()) <= set(np.unique(y)),
 }
 assert all(contract_checks.values())
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "struggles", direct_probe_codes == 1)
 assert isinstance(final_model, Pipeline)
 assert list(final_model.named_steps) == ["scale", "knn"]
 assert isinstance(final_model.named_steps["scale"], StandardScaler)
@@ -475,14 +477,15 @@ saved_contract = pd.read_csv("p15_contract.csv")
 assert list(saved_contract.columns) == ["row_id", "prediction", "is_training_label"]
 assert len(saved_contract) == 12
 assert saved_contract["row_id"].tolist() == probe.index.tolist()
-assert saved_contract["prediction"].tolist() == direct_probe_predictions.tolist()
+assert saved_contract["prediction"].tolist() == probe_predictions.tolist()
 # .isin(values): True for each entry found in values
-expected_training_label = pd.Series(direct_probe_predictions).isin(np.unique(y)).tolist()
+expected_training_label = saved_contract["prediction"].isin(np.unique(y)).tolist()
 assert saved_contract["is_training_label"].tolist() == expected_training_label == [True] * 12
 assert stage_trace == ["setup", "predict", "package"]
 ''')],
     "C11-p17": [("opus", '''\
-X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)
+X_tr, X_val, y_tr, y_val = train_test_split(X, y_code, test_size=150, random_state=SEED, stratify=y_code)
+WORDS = np.array(["struggles", "thrives"])  # the word of each code
 
 
 def scaled_knn(k):
@@ -525,10 +528,14 @@ stage_trace.append("iter-3")
 
 log_df = pd.DataFrame(rows, columns=["step", "change", "val_f1", "accepted"])
 
-final_model = scaled_knn(selected_k).fit(X[selected_features], y)
+# row 4: one F1 for each class, in the order of WORDS
+guess = scaled_knn(selected_k).fit(X_tr[selected_features], y_tr).predict(X_val[selected_features])
+print(dict(zip(WORDS, f1_score(y_val, guess, average=None))), final_val_f1)
+
+final_model = scaled_knn(selected_k).fit(X[selected_features], y_code)
 
 def predict_labels(X_test):
-    return pd.Series(final_model.predict(X_test[selected_features]), index=X_test.index)
+    return pd.Series(WORDS[final_model.predict(X_test[selected_features])], index=X_test.index)
 
 stage_trace.append("refit")
 probe = X.iloc[150:190]
@@ -537,7 +544,7 @@ direct_probe_input = probe[list(selected_features)]
 # hasattr: does the object have that attribute
 if not hasattr(final_model, "feature_names_in_"):
     direct_probe_input = direct_probe_input.to_numpy()
-direct_probe_predictions = final_model.predict(direct_probe_input)
+direct_probe_codes = final_model.predict(direct_probe_input)
 contract_checks = {
     "series": isinstance(probe_predictions, pd.Series),
     "length": len(probe_predictions) == len(probe),
@@ -545,7 +552,7 @@ contract_checks = {
     "vocab": set(probe_predictions.unique()) <= set(np.unique(y)),
 }
 assert all(contract_checks.values())
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "thrives", direct_probe_codes == 1)
 assert isinstance(final_model, Pipeline) and len(final_model.steps) == 2
 final_scaler = final_model.steps[0][1]
 final_knn = final_model.steps[1][1]
@@ -560,7 +567,7 @@ assert final_knn._fit_X.shape == (len(X), len(selected_features))
 contract_ok = all(contract_checks.values())
 
 def run_submission():
-    table, labels = df[FEATURES], df["outcome"].to_numpy()
+    table, labels = df[FEATURES], (df["outcome"] == "thrives").astype(int).to_numpy()
     fit_rows, val_rows, fit_labels, val_labels = train_test_split(
         table, labels, test_size=150, random_state=SEED, stratify=labels)
 
@@ -580,7 +587,7 @@ def run_submission():
     log.append(["iter-3", "repeat k sweep [5, 7, 9, 11, 15]", last, k_last != k_now])
     model = scaled_knn(k_last).fit(table[columns], labels)
     rows_asked = table.iloc[150:190]
-    guess = pd.Series(model.predict(rows_asked[columns]), index=rows_asked.index)
+    guess = pd.Series(WORDS[model.predict(rows_asked[columns])], index=rows_asked.index)
     return (pd.DataFrame(log, columns=["step", "change", "val_f1", "accepted"]), last, list(columns),
             k_last, guess)
 
@@ -633,7 +640,7 @@ for rebuilt in (run_a, run_b):
     assert rebuilt[1] == final_val_f1
     assert list(rebuilt[2]) == list(selected_features)
     assert int(rebuilt[3]) == int(selected_k)
-    assert rebuilt[4].equals(probe_predictions)
+    assert rebuilt[4].index.equals(probe_predictions.index) and rebuilt[4].tolist() == probe_predictions.tolist()
 cell_plan = [
     ("text", "Approach, Intuition and Alternatives"),
     ("code", "setup"),
@@ -662,12 +669,12 @@ assert saved_log["accepted"].tolist() == log_df["accepted"].tolist()
 assert list(saved_predictions.columns) == ["row_id", "prediction"]
 assert len(saved_predictions) == 40
 assert saved_predictions["row_id"].tolist() == probe.index.tolist()
-assert saved_predictions["prediction"].tolist() == direct_probe_predictions.tolist()
+assert saved_predictions["prediction"].tolist() == probe_predictions.tolist()
 assert stage_trace == ["setup", "baseline", "iter-1", "iter-2", "iter-3", "refit", "package"]
 '''), ("opus", '''\
 def select():
     """The carve, the baseline and the three moves. Every score is found once and kept in a table."""
-    everything, labels = df[FEATURES], df["outcome"].to_numpy()
+    everything, labels = df[FEATURES], y_code
     parts = train_test_split(everything, labels, test_size=150, random_state=SEED, stratify=labels)
     known = {}
 
@@ -698,16 +705,20 @@ def select():
     return log, score(names, k3), list(names), k3
 
 
+def words(codes, index):
+    return pd.Series(codes, index=index).map({1: "thrives", 0: "struggles"})
+
+
 log_df, final_val_f1, selected_features, selected_k = select()
 stage_trace += ["baseline", "iter-1", "iter-2", "iter-3"]
 
 final_model = Pipeline([("scale", StandardScaler()), ("near", KNeighborsClassifier(selected_k))])
-final_model.fit(X[selected_features].to_numpy(), y)
+final_model.fit(X[selected_features].to_numpy(), y_code)
 
 def predict_labels(X_test):
     if len(X_test) == 0:
         return pd.Series([], index=X_test.index, dtype=object)
-    return pd.Series(final_model.predict(X_test[selected_features].to_numpy()), index=X_test.index)
+    return words(final_model.predict(X_test[selected_features].to_numpy()), X_test.index)
 
 stage_trace.append("refit")
 probe = X.iloc[150:190]
@@ -716,7 +727,7 @@ direct_probe_input = probe[list(selected_features)]
 # hasattr: does the object have that attribute
 if not hasattr(final_model, "feature_names_in_"):
     direct_probe_input = direct_probe_input.to_numpy()
-direct_probe_predictions = final_model.predict(direct_probe_input)
+direct_probe_codes = final_model.predict(direct_probe_input)
 contract_checks = {
     "series": isinstance(probe_predictions, pd.Series),
     "length": len(probe_predictions) == len(probe),
@@ -724,7 +735,7 @@ contract_checks = {
     "vocab": set(probe_predictions.unique()) <= set(np.unique(y)),
 }
 assert all(contract_checks.values())
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "thrives", direct_probe_codes == 1)
 assert isinstance(final_model, Pipeline) and len(final_model.steps) == 2
 final_scaler = final_model.steps[0][1]
 final_knn = final_model.steps[1][1]
@@ -741,9 +752,9 @@ contract_ok = all(contract_checks.values())
 def run_submission():
     log, score, names, k = select()
     model = Pipeline([("scale", StandardScaler()), ("near", KNeighborsClassifier(k))])
-    model.fit(df[names].to_numpy(), df["outcome"].to_numpy())
+    model.fit(df[names].to_numpy(), y_code)
     asked = df.iloc[150:190]
-    return log, score, names, k, pd.Series(model.predict(asked[names].to_numpy()), index=asked.index)
+    return log, score, names, k, words(model.predict(asked[names].to_numpy()), asked.index)
 
 # The asserts below apply the printed rules to your own log, recipe and two rebuilds.
 # They do not repeat the sweeps: the solution confirms the scores and the selected recipe.
@@ -794,7 +805,7 @@ for rebuilt in (run_a, run_b):
     assert rebuilt[1] == final_val_f1
     assert list(rebuilt[2]) == list(selected_features)
     assert int(rebuilt[3]) == int(selected_k)
-    assert rebuilt[4].equals(probe_predictions)
+    assert rebuilt[4].index.equals(probe_predictions.index) and rebuilt[4].tolist() == probe_predictions.tolist()
 cell_plan = [
     ("text", "Approach, Intuition and Alternatives"),
     ("code", "setup"),
@@ -823,7 +834,7 @@ assert saved_log["accepted"].tolist() == log_df["accepted"].tolist()
 assert list(saved_predictions.columns) == ["row_id", "prediction"]
 assert len(saved_predictions) == 40
 assert saved_predictions["row_id"].tolist() == probe.index.tolist()
-assert saved_predictions["prediction"].tolist() == direct_probe_predictions.tolist()
+assert saved_predictions["prediction"].tolist() == probe_predictions.tolist()
 assert stage_trace == ["setup", "baseline", "iter-1", "iter-2", "iter-3", "refit", "package"]
 ''')],
     "C11-p18": [("opus", '''\
@@ -832,17 +843,17 @@ cell_audit = [
      "defect": "prose typed as comments; vague claims; formula not rendered; GPU claimed in Round 1",
      "repair": "text cell with the writeup; display math; drop RUNTIME and declare Round 1 CPU only"},
     {"cell_number": 2, "submitted_type": "text", "required_type": "text",
-     "defect": "the python fence is never closed; the return value is an array, not a Series",
-     "repair": "close the fence; show the definition that returns a Series with the index of X_test"},
+     "defect": "the python fence is never closed; the return value is an array of codes, not a Series of words",
+     "repair": "close the fence; show the definition that returns the words with the index of X_test"},
     {"cell_number": 3, "submitted_type": "code", "required_type": "code",
      "defect": "accuracy printed as macro-F1; 26 candidates; ties go to the largest k; no refit on all rows",
      "repair": "f1_score with average macro; the grid of five; smallest k on ties; refit on 600 rows"},
     {"cell_number": 4, "submitted_type": "text", "required_type": "text",
-     "defect": "formula without math and parentheses, and for one class only; fence on one line, not closed",
-     "repair": "macro-F1 in display math with its symbols; a fence of its own lines"},
+     "defect": "the words mean another metric than the formula; no math, no parentheses; fence on one line, not closed",
+     "repair": "the metric of the words in display math with its symbols; a fence of its own lines"},
     {"cell_number": 5, "submitted_type": "code", "required_type": "code",
-     "defect": "function named predict_label; labels capitalized; file name, row_id and index wrong; no checks",
-     "repair": "predict_labels with the training labels; p18_predictions.csv with index=False; checks"},
+     "defect": "function named predict_label; only one of the two codes gets its word; file name, row_id and index wrong; no checks",
+     "repair": "predict_labels with a training label for each code; p18_predictions.csv with index=False; checks"},
     {"cell_number": 6, "submitted_type": "text", "required_type": "text",
      "defect": "no recipe, metric or protocol; no alternative; Round 1 GPU",
      "repair": "give recipe, carve, score, one measured alternative and a limit; Round 1 CPU only"},
@@ -853,13 +864,13 @@ cell_plan = [
     ("code", "audit of the raw search, then the bounded grid"),
     ("code", "final fit, predict_labels and its checks"),
     ("text", "fenced excerpt"),
-    ("text", "macro-F1 in display math"),
+    ("text", "the metric of cell 4 in display math, with its counts"),
     ("code", "the two CSV files"),
     ("text", "round policy"),
 ]
 
 X_train, X_val, y_train, y_val = train_test_split(
-    X, y, test_size=150, random_state=SEED, stratify=y)
+    X, y_code, test_size=150, random_state=SEED, stratify=y_code)
 trials = []
 for k in range(1, 52, 2):
     trial = Pipeline([("scale", StandardScaler()),
@@ -874,6 +885,11 @@ claimed_score = raw_selected_model.score(raw_validation_input, y_val)
 raw_selected_macro_f1 = f1_score(
     y_val, raw_selected_model.predict(raw_validation_input), average="macro")
 
+# row 4: the counts of the raw model, true classes in the rows
+raw_counts = np.zeros((2, 2), dtype=int)
+np.add.at(raw_counts, (y_val, raw_selected_model.predict(raw_validation_input)), 1)
+print(raw_counts)
+
 scores = []
 for k in K_GRID:
     candidate = Pipeline([("scale", StandardScaler()),
@@ -886,10 +902,10 @@ corrected_val_f1 = float(scores[winner])
 stage_trace.append("select")
 
 final_model = Pipeline([("scale", StandardScaler()),
-                        ("knn", KNeighborsClassifier(n_neighbors=selected_k))]).fit(X, y)
+                        ("knn", KNeighborsClassifier(n_neighbors=selected_k))]).fit(X, y_code)
 
 def predict_labels(X_test):
-    return pd.Series(final_model.predict(X_test), index=X_test.index)
+    return pd.Series(np.array(["struggles", "thrives"])[final_model.predict(X_test)], index=X_test.index)
 
 stage_trace.append("refit")
 probe = X.iloc[50:90]
@@ -897,7 +913,7 @@ probe_predictions = predict_labels(probe)
 direct_probe_input = probe
 if not hasattr(final_model, "feature_names_in_"):
     direct_probe_input = direct_probe_input.to_numpy()
-direct_probe_predictions = final_model.predict(direct_probe_input)
+direct_probe_codes = final_model.predict(direct_probe_input)
 contract_checks = {
     "series": isinstance(probe_predictions, pd.Series),
     "length": len(probe_predictions) == len(probe),
@@ -905,7 +921,7 @@ contract_checks = {
     "vocab": set(probe_predictions.unique()) <= set(np.unique(y)),
 }
 assert all(contract_checks.values())
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "thrives", direct_probe_codes == 1)
 contract_ok = all(contract_checks.values())
 
 pd.DataFrame(cell_audit).to_csv("p18_audit.csv", index=False)
@@ -915,7 +931,7 @@ stage_trace.append("package")
 
 # The asserts below check your carve, models, log and files against the printed protocol and each other.
 # They do not repeat either search: the solution confirms the raw winner and the grid scores.
-_carve = train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)
+_carve = train_test_split(X, y_code, test_size=150, random_state=SEED, stratify=y_code)
 for _yours, _pinned in zip((X_train, X_val, y_train, y_val), _carve):
     assert np.array_equal(np.asarray(_yours), np.asarray(_pinned))
 
@@ -957,7 +973,7 @@ assert isinstance(corrected_val_f1, float) and corrected_val_f1 == _logged[_posi
 for _k, _score in zip(K_GRID, _logged):
     assert _k != int(raw_selected_k) or np.isclose(_score, raw_selected_macro_f1, atol=1e-12, rtol=0)
 _parts(final_model, len(X), int(selected_k))
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "thrives", direct_probe_codes == 1)
 
 saved_audit = pd.read_csv("p18_audit.csv")
 saved_predictions = pd.read_csv("p18_predictions.csv")
@@ -971,19 +987,19 @@ assert saved_audit["repair"].str.strip().ne("").all()
 assert list(saved_predictions.columns) == ["row_id", "prediction"]
 assert len(saved_predictions) == 40
 assert saved_predictions["row_id"].tolist() == probe.index.tolist()
-assert saved_predictions["prediction"].tolist() == direct_probe_predictions.tolist()
+assert saved_predictions["prediction"].tolist() == probe_predictions.tolist()
 assert stage_trace == ["setup", "select", "refit", "package"]
 '''), ("opus", '''\
 cell_audit = pd.DataFrame(
     [(1, "code", "split", "comments instead of prose; unrendered formula; RUNTIME claims a GPU",
       "move the prose and the formula to text; keep only CPU setup in code"),
-     (2, "text", "text", "fence not closed; no Series", "matched fences around the repaired function"),
+     (2, "text", "text", "fence not closed; no Series; codes, not words", "matched fences around the repaired function"),
      (3, "code", "code", "accuracy called macro-F1; unbounded list of k; max takes the larger k; no full fit",
       "true macro-F1; K_GRID; smallest k; fit on all 600 rows"),
-     (4, "text", "text", "2PR/P+R is ambiguous and not the macro mean; one-line fence without an end",
-      "display math for the mean over K classes; a proper block"),
-     (5, "code", "code", "wrong function name; capitals leave the vocabulary; wrong file and columns",
-      "predict_labels with unchanged labels; the named file with row_id and prediction"),
+     (4, "text", "text", "words and formula name two metrics; no parentheses; one-line fence without an end",
+      "display math for the metric of the words, with its counts; a proper block"),
+     (5, "code", "code", "wrong function name; code 0 stays a number, written as text; wrong file and columns",
+      "predict_labels with a word for both codes; the named file with row_id and prediction"),
      (6, "text", "text", "no numbers, no alternative, illegal GPU statement",
       "numbers from the log, one alternative, one limitation, CPU only in Round 1")],
     columns=["cell_number", "submitted_type", "required_type", "defect", "repair"])
@@ -991,7 +1007,7 @@ cell_plan = [("text", "writeup"), ("code", "setup and selection"), ("code", "fin
              ("text", "fence"), ("text", "formula"), ("code", "files"), ("text", "round policy")]
 
 X_train, X_val, y_train, y_val = train_test_split(
-    X, y, test_size=150, random_state=SEED, stratify=y)
+    X, y_code, test_size=150, random_state=SEED, stratify=y_code)
 
 
 def fit_knn(k, rows, labels):
@@ -1024,12 +1040,13 @@ selection_log["selected"] = selection_log["k"] == selected_k
 corrected_val_f1 = float(best["val_f1"])
 stage_trace.append("select")
 
-final_model = fit_knn(selected_k, X, y)
+final_model = fit_knn(selected_k, X, y_code)
 
 def predict_labels(X_test):
     if len(X_test) == 0:
         return pd.Series([], index=X_test.index, dtype=object)
-    return pd.Series(final_model.predict(X_test.to_numpy()), index=X_test.index)
+    return pd.Series(["thrives" if code else "struggles" for code in final_model.predict(X_test.to_numpy())],
+                     index=X_test.index)
 
 stage_trace.append("refit")
 probe = X.iloc[50:90]
@@ -1037,7 +1054,7 @@ probe_predictions = predict_labels(probe)
 direct_probe_input = probe
 if not hasattr(final_model, "feature_names_in_"):
     direct_probe_input = direct_probe_input.to_numpy()
-direct_probe_predictions = final_model.predict(direct_probe_input)
+direct_probe_codes = final_model.predict(direct_probe_input)
 contract_checks = {
     "series": isinstance(probe_predictions, pd.Series),
     "length": len(probe_predictions) == len(probe),
@@ -1045,7 +1062,7 @@ contract_checks = {
     "vocab": set(probe_predictions.unique()) <= set(np.unique(y)),
 }
 assert all(contract_checks.values())
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "thrives", direct_probe_codes == 1)
 contract_ok = all(contract_checks.values())
 
 cell_audit.to_csv("p18_audit.csv", index=False)
@@ -1055,7 +1072,7 @@ stage_trace.append("package")
 
 # The asserts below check your carve, models, log and files against the printed protocol and each other.
 # They do not repeat either search: the solution confirms the raw winner and the grid scores.
-_carve = train_test_split(X, y, test_size=150, random_state=SEED, stratify=y)
+_carve = train_test_split(X, y_code, test_size=150, random_state=SEED, stratify=y_code)
 for _yours, _pinned in zip((X_train, X_val, y_train, y_val), _carve):
     assert np.array_equal(np.asarray(_yours), np.asarray(_pinned))
 
@@ -1097,7 +1114,7 @@ assert isinstance(corrected_val_f1, float) and corrected_val_f1 == _logged[_posi
 for _k, _score in zip(K_GRID, _logged):
     assert _k != int(raw_selected_k) or np.isclose(_score, raw_selected_macro_f1, atol=1e-12, rtol=0)
 _parts(final_model, len(X), int(selected_k))
-assert np.array_equal(probe_predictions.to_numpy(), direct_probe_predictions)
+assert np.array_equal(probe_predictions.to_numpy() == "thrives", direct_probe_codes == 1)
 
 saved_audit = pd.read_csv("p18_audit.csv")
 saved_predictions = pd.read_csv("p18_predictions.csv")
@@ -1111,7 +1128,7 @@ assert saved_audit["repair"].str.strip().ne("").all()
 assert list(saved_predictions.columns) == ["row_id", "prediction"]
 assert len(saved_predictions) == 40
 assert saved_predictions["row_id"].tolist() == probe.index.tolist()
-assert saved_predictions["prediction"].tolist() == direct_probe_predictions.tolist()
+assert saved_predictions["prediction"].tolist() == probe_predictions.tolist()
 assert stage_trace == ["setup", "select", "refit", "package"]
 ''')],
     "C11-p19": [("opus", '''\

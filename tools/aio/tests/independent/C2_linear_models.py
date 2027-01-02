@@ -207,28 +207,30 @@ resid = preds - y
 mse_hand = np.mean(resid ** 2)
 
 
-# (b)
-def mse_grad_w(X, y, w, b):
+# (b) the loss is an average in which row i has the share s_i / sum(s)
+def weighted_grad_w(X, y, w, b, s):
+    share = s / s.sum()
     r = np.sum(X * w, axis=1) + b - y
-    return 2 * np.mean(r[:, None] * X, axis=0)
+    return (2 * share[:, None] * r[:, None] * X).sum(axis=0)
 
 
-def mse_grad_b(X, y, w, b):
-    return 2 * np.mean(np.sum(X * w, axis=1) + b - y)
+def weighted_grad_b(X, y, w, b, s):
+    share = s / s.sum()
+    return (2 * share * (np.sum(X * w, axis=1) + b - y)).sum()
 
 
-def mse(X, y, w, b):
-    return np.mean((np.sum(X * w, axis=1) + b - y) ** 2)
+def weighted_mse(X, y, w, b, s):
+    return np.sum(s * (np.sum(X * w, axis=1) + b - y) ** 2) / np.sum(s)
 
 
-grad_w = mse_grad_w(X, y, w, b)
-grad_b = mse_grad_b(X, y, w, b)
+grad_w = weighted_grad_w(X, y, w, b, s)
+grad_b = weighted_grad_b(X, y, w, b, s)
 h = 1e-6
-check_gap = abs((mse(X, y, w, b + h) - mse(X, y, w, b - h)) / (2 * h) - grad_b)
+check_gap = abs((weighted_mse(X, y, w, b + h, s) - weighted_mse(X, y, w, b - h, s)) / (2 * h) - grad_b)
 for k in range(2):
     e = np.zeros(2)
     e[k] = h
-    numeric = (mse(X, y, w + e, b) - mse(X, y, w - e, b)) / (2 * h)
+    numeric = (weighted_mse(X, y, w + e, b, s) - weighted_mse(X, y, w - e, b, s)) / (2 * h)
     check_gap = max(check_gap, abs(numeric - grad_w[k]))
 
 # (c)
@@ -243,19 +245,19 @@ resid = np.array([-1.0, 1.0, 1.0, 0.0])
 mse_hand = 3 / 4
 
 
-# (b)
-def mse_grad_w(X, y, w, b):
+# (b) np.average divides by the sum of its weights
+def weighted_grad_w(X, y, w, b, s):
     r = (X * w).sum(axis=1) + b - y
-    return 2 / len(y) * (X * r.reshape(-1, 1)).sum(axis=0)
+    return np.average(2 * X * r.reshape(-1, 1), axis=0, weights=s)
 
 
-def mse_grad_b(X, y, w, b):
+def weighted_grad_b(X, y, w, b, s):
     r = (X * w).sum(axis=1) + b - y
-    return 2 / len(y) * r.sum()
+    return np.average(2 * r, weights=s).item()
 
 
-grad_w = mse_grad_w(X, y, w, b)
-grad_b = mse_grad_b(X, y, w, b)
+grad_w = weighted_grad_w(X, y, w, b, s)
+grad_b = weighted_grad_b(X, y, w, b, s)
 
 # the checker may use @: the bans hold inside the two functions
 X1 = np.column_stack([X, np.ones(len(y))])
@@ -263,7 +265,7 @@ beta = np.append(w, b)
 
 
 def loss(beta):
-    return ((X1 @ beta - y) ** 2).mean()
+    return s @ (X1 @ beta - y) ** 2 / s.sum()
 
 
 h = 1e-6
@@ -274,6 +276,43 @@ check_gap = np.abs(numeric - np.append(grad_w, grad_b)).max()
 ridge_grad = grad_w + 2 * lam * w
 diff_vec = ridge_grad - grad_w
 formula_gap = np.abs(diff_vec - 2 * lam * w).max()
+'''), ("opus, each row scaled by the root of its weight", '''\
+preds = np.sum(X * w, axis=1) + b
+resid = preds - y
+mse_hand = float(np.mean(resid * resid))
+
+
+def weighted_grad_w(X, y, w, b, s):
+    # the weighted loss is a plain sum of squares of scaled rows
+    root = np.sqrt(s / np.sum(s))[:, None]
+    rows = root * X
+    gaps = np.sum(rows * w, axis=1, keepdims=True) + root * (b - y)[:, None]
+    return 2 * np.sum(rows * gaps, axis=0)
+
+
+def weighted_grad_b(X, y, w, b, s):
+    # w and the means alone: the mean prediction less the mean target
+    total = np.sum(s)
+    mean_row = np.sum(s[:, None] * X, axis=0) / total
+    return 2 * (np.sum(mean_row * w) + b - np.sum(s * y) / total)
+
+
+grad_w = weighted_grad_w(X, y, w, b, s)
+grad_b = weighted_grad_b(X, y, w, b, s)
+
+
+def loss_at(w, b):
+    return np.sum(s * (np.sum(X * w, axis=1) + b - y) ** 2) / np.sum(s)
+
+
+h = 1e-6
+slopes = [(loss_at(w + np.array([h, 0]), b) - loss_at(w - np.array([h, 0]), b)) / (2 * h),
+          (loss_at(w + np.array([0, h]), b) - loss_at(w - np.array([0, h]), b)) / (2 * h),
+          (loss_at(w, b + h) - loss_at(w, b - h)) / (2 * h)]
+check_gap = float(np.max(np.abs(np.array(slopes) - np.array([*grad_w, grad_b]))))
+ridge_grad = grad_w + 2 * lam * w
+diff_vec = ridge_grad - grad_w
+formula_gap = float(np.max(np.abs(diff_vec - 2 * lam * w)))
 ''')],
     "C2-p14": [("opus", '''\
 # (a)
@@ -327,43 +366,69 @@ better_model = min([(mse_S, "S"), (mse_B, "B")])[1]
 ''')],
     "C2-p17": [("opus", '''\
 # (a)
-w_l1 = np.where(np.abs(a) > lam / 2, a - np.sign(a) * lam / 2, 0.0)
+def both_argmin(a, lam1, lam2):
+    return np.sign(a) * np.maximum(np.abs(a) - lam1 / 2, 0) / (1 + lam2)
+
+
+w_both = both_argmin(a, lam1, lam2)
 
 # (b)
-w_l2 = a / (1 + lam)
+w_l1 = both_argmin(a, lam1, 0)
+w_l2 = both_argmin(a, 0, lam2)
 
 # (c)
 grid = np.linspace(-5, 5, 1000001)
 max_anchor_gap = 0.0
 for k in range(len(a)):
-    costs = (grid - a[k]) ** 2 + lam * np.abs(grid)
-    max_anchor_gap = max(max_anchor_gap, abs(w_l1[k] - grid[np.argmin(costs)]))
+    costs = (grid - a[k]) ** 2 + lam1 * np.abs(grid) + lam2 * grid ** 2
+    max_anchor_gap = max(max_anchor_gap, abs(w_both[k] - grid[np.argmin(costs)]))
 
 # (d)
+zeros_both = int(np.sum(w_both == 0))
 zeros_l1 = int(np.sum(w_l1 == 0))
 zeros_l2 = int(np.sum(w_l2 == 0))
-shrink_check = np.max(np.abs(w_l2 - a / 3.5))
-print(w_l1, w_l2, max_anchor_gap, zeros_l1, zeros_l2, shrink_check)
-'''), ("opus", '''\
+shrink_check = np.max(np.abs(w_l2 - a / (1 + lam2)))
+print(w_both, w_l1, w_l2, max_anchor_gap, zeros_both, zeros_l1, zeros_l2, shrink_check)
+'''), ("opus, the three cases one by one", '''\
 # (a)
-w_l1 = np.sign(a) * np.maximum(np.abs(a) - lam / 2, 0)
+def both_argmin(a, lam1, lam2):
+    return np.select([2 * a > lam1, 2 * a < -lam1],
+                     [(2 * a - lam1) / (2 + 2 * lam2), (2 * a + lam1) / (2 + 2 * lam2)], default=0.0)
 
-# (b)
-w_l2 = a / (1 + lam)
+
+w_both, w_l1, w_l2 = (both_argmin(a, *pair) for pair in [(lam1, lam2), (lam1, 0.0), (0.0, lam2)])
 
 
 # (c) the grid stays inside the checker
 def grid_argmin(pull):
     grid = np.linspace(-5, 5, 1000001)
-    return grid[((grid - pull) ** 2 + lam * np.abs(grid)).argmin()]
+    return grid[((grid - pull) ** 2 + lam1 * np.abs(grid) + lam2 * grid * grid).argmin()]
 
 
-max_anchor_gap = np.linalg.norm(w_l1 - np.array([grid_argmin(pull) for pull in a]), ord=np.inf)
+max_anchor_gap = np.linalg.norm(w_both - np.array([grid_argmin(pull) for pull in a]), ord=np.inf)
 
 # (d)
-zeros_l1 = len(a) - np.count_nonzero(w_l1)
-zeros_l2 = len(a) - np.count_nonzero(w_l2)
-shrink_check = float(np.abs(w_l2 - a / (1 + lam)).max())
+zeros_both, zeros_l1, zeros_l2 = (len(a) - np.count_nonzero(answer) for answer in (w_both, w_l1, w_l2))
+shrink_check = float(np.abs(w_l2 - a / (1 + lam2)).max())
+'''), ("opus, the pull less its clipped part", '''\
+def both_argmin(a, lam1, lam2):
+    return (a - np.clip(a, -lam1 / 2, lam1 / 2)) / (1 + lam2)
+
+
+w_both = both_argmin(a, lam1, lam2)
+w_l1 = both_argmin(a, lam1, 0)
+w_l2 = both_argmin(a, 0, lam2)
+
+grid = np.linspace(-5, 5, 1000001)
+anchors = []
+for pull in a:
+    anchors.append(grid[np.argmin((grid - pull) ** 2 + lam1 * np.abs(grid) + lam2 * grid ** 2)])
+max_anchor_gap = float(np.max(np.abs(w_both - anchors)))
+
+zeros_both = np.count_nonzero(w_both == 0)
+zeros_l1 = np.count_nonzero(w_l1 == 0)
+zeros_l2 = np.count_nonzero(w_l2 == 0)
+shrink_check = float(np.max(np.abs(w_l2 - a / (1 + lam2))))
 ''')],
     "C2-p18": [("opus", '''\
 # (a)

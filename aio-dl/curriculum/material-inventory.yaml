@@ -2240,7 +2240,7 @@ notebooks:
   - np.zeros
 - path: units/B2-019-attention-transformers/lessons/04-attention-module-and-tiny-training.ipynb
   kind: notebook
-  semantic_sha256: 3dc1609889e9d80c2a659e46408903d129e40666a6638e9ee87acf31d65610f7
+  semantic_sha256: ed2b02565a26874f592ac3a8d5b44b52e589a76e8ac7daf8f7aefc35a72e220a
   anchors:
   - anchor: 'units/B2-019-attention-transformers/lessons/04-attention-module-and-tiny-training.ipynb :: B2-019 — Session 4:
       Attention Module and Tiny Training :: cell 1'
@@ -17429,7 +17429,7 @@ notebooks:
   - torch.tensor
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb
   kind: notebook
-  semantic_sha256: 5c1685baa308d152b8fcf61a7b3918f458de603ce9a04ff971bd7dc1da6bcbb6
+  semantic_sha256: c76d60d1477cb0a0bbd1a113550008fc661e479eb7b5ee78464c544bf25a9e71
   anchors:
   - anchor: 'units/B2-024-gpu-scientific-ml-capstone/lessons/04-semi-supervised-pseudo-labeling.ipynb :: B2-024 — Session
       4: Semi-Supervised Learning by Pseudo-Labeling :: cell 1'
@@ -17545,27 +17545,28 @@ notebooks:
   api_tokens:
   - F.cross_entropy
   - F.softmax
-  - baseline.conv1
+  - assign.tolist
   - cand.sort
   - capstone_data.ShapeCNN
   - capstone_data.train_rows
   - capstone_data.unlabelled_rows
   - capstone_data.val_rows
+  - final.tolist
   - importlib.util.module_from_spec
   - importlib.util.spec_from_file_location
-  - init.clone
   - k.tolist
   - loader_spec.loader.exec_module
   - model.eval
   - model.parameters
-  - names.append
-  - names.tolist
+  - moved.clone
+  - moved.tolist
   - optimizer.step
   - optimizer.zero_grad
   - path.is_file
   - pathlib.Path
   - power.max
   - probs.max
+  - start.clone
   - torch.arange
   - torch.bincount
   - torch.cat
@@ -17583,6 +17584,8 @@ notebooks:
   - torch.sqrt
   - torch.stack
   - torch.tensor
+  - votes.argmax
+  - votes.tolist
 - path: units/B2-024-gpu-scientific-ml-capstone/lessons/05-scientific-inverse-problems.ipynb
   kind: notebook
   semantic_sha256: ef87ca0cbbe385cda45901b5255de1393390e4b0e13c8f57b3285d29a8619788

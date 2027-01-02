@@ -320,21 +320,37 @@ dual_value_p14 = L(lowest_x, lambda_star_p14)
 slater_x_p14 = 2.0 + 5e-11
 ''')],
     "F7-p15": [("opus", '''\
-K_B_p15 = x_p15[:, None] - x_p15[None, :]
-symmetry_gap_p15 = float(np.max(np.abs(K_B_p15 - K_B_p15.T)))
-skew_energy_p15 = float(a_skew_p15 @ K_B_p15 @ a_skew_p15)
-K_C_p15 = 1.0 - x_p15[:, None] * x_p15[None, :]
+xz = np.outer(x_p15, x_p15)
+K_B_p15 = 1.0 + xz + 3.0 * np.subtract.outer(x_p15, x_p15)
+symmetry_gap_p15 = float(np.abs(K_B_p15 - K_B_p15.T).max())
+energy_B_p15 = float(a_B_p15 @ K_B_p15 @ a_B_p15)
+K_C_p15 = 1.0 + xz * (1.0 - xz)
 bad_energy_p15 = float(a_bad_p15 @ K_C_p15 @ a_bad_p15)
-'''), ("opus: loops, and sums over pairs", '''\
-n = len(x_p15)
-K_B_p15, K_C_p15 = np.zeros((n, n)), np.zeros((n, n))
-for i in range(n):
-    for j in range(n):
-        K_B_p15[i, j] = x_p15[i] - x_p15[j]
-        K_C_p15[i, j] = 1.0 - x_p15[i] * x_p15[j]
-symmetry_gap_p15 = float(2.0 * np.abs(K_B_p15).max())
-skew_energy_p15 = float(np.sum(np.outer(a_skew_p15, a_skew_p15) * K_B_p15))
-bad_energy_p15 = float(np.sum(np.outer(a_bad_p15, a_bad_p15) * K_C_p15))
+'''), ("opus: one function for each candidate, loops, and sums over pairs", '''\
+def k_B(x, z):
+    return 1 + x * z + 3 * x - 3 * z
+
+
+def k_C(x, z):
+    return 1 + x * z - x ** 2 * z ** 2
+
+
+def energy(K, a):
+    return float(sum(a[i] * a[j] * K[i, j] for i in range(len(a)) for j in range(len(a))))
+
+
+K_B_p15 = np.array([[k_B(x, z) for z in x_p15] for x in x_p15], dtype=float)
+K_C_p15 = np.array([[k_C(x, z) for z in x_p15] for x in x_p15], dtype=float)
+symmetry_gap_p15 = float(max(abs(k_B(x, z) - k_B(z, x)) for x in x_p15 for z in x_p15))
+energy_B_p15 = energy(K_B_p15, a_B_p15)
+bad_energy_p15 = energy(K_C_p15, a_bad_p15)
+'''), ("opus: the numbers from the algebra of the memo: the range of the points, and sums of squares", '''\
+x = x_p15[:, None]
+K_B_p15 = (1.0 + 3.0 * x) + (x - 3.0) * x.T
+K_C_p15 = np.ones((3, 3)) + x @ x.T - (x ** 2) @ (x ** 2).T
+symmetry_gap_p15 = float(6.0 * np.ptp(x_p15))
+energy_B_p15 = float(a_B_p15.sum() ** 2 + (a_B_p15 @ x_p15) ** 2)
+bad_energy_p15 = float(a_bad_p15.sum() ** 2 + (a_bad_p15 @ x_p15) ** 2 - (a_bad_p15 @ x_p15 ** 2) ** 2)
 ''')],
     "F7-p16": [("opus", '''\
 grad_g_p16 = float(2.0 * (t_star_p16 - 2.0))

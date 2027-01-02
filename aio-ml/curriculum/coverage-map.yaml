@@ -156,7 +156,7 @@ knowledge_points:
   destination: C11-competition-craft
   deficits:
     modalities_missing: []
-  rationale: C11 teaches inline and display mathematics with symbol definitions and interpretation; three Colab practices require a rendered macro-F1 derivation.
+  rationale: C11 teaches inline and display mathematics with symbol definitions and interpretation; three Colab practices each require a rendered formula of a taught metric, with its symbols defined and its meaning explained.
   consequence: Students can present mathematical derivations as readable, correctly rendered Markdown.
 - id: colab-coding-submission
   layer: shared-foundation

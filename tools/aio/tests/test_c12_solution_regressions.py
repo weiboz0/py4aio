@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import ast
 import json
+import re
+from fractions import Fraction
 
 import numpy as np
 import pytest
@@ -544,6 +546,65 @@ def test_p15_answer_check_pins_all_three_kkt_box_regimes() -> None:
         "saturated-inside",
         "saturated-misclassified",
     )
+
+
+def _p15_printed_rows() -> dict[str, tuple[float, float, float]]:
+    """The statement's table of witnesses: name -> (penalty, multiplier, margin)."""
+    text = "\n".join(_source(cell) for cell in _notebook("p15", solution=False)["cells"])
+    rows = re.findall(r"^\| ([A-Z]) \| ([-.\d]+) \| ([-.\d]+) \| ([-.\d]+) \|$", text, re.MULTILINE)
+    return {name: (float(c), float(alpha), float(margin)) for name, c, alpha, margin in rows}
+
+
+def test_p15_solution_uses_the_rows_that_the_statement_prints() -> None:
+    namespace = _execute_solution("p15")
+    printed = _p15_printed_rows()
+
+    assert "".join(printed) == namespace["rows_p15"] == "PQRSTUVW"
+    solved = zip(namespace["c_p15"], namespace["alpha_p15"], namespace["margin_p15"], strict=True)
+    assert [tuple(map(float, row)) for row in solved] == list(printed.values())
+
+
+def test_p15_rows_keep_all_six_regimes_and_add_impossible_rows() -> None:
+    """Each row is classed here from the conditions alone, with exact numbers."""
+    namespace = _execute_solution("p15")
+    regimes: dict[str, str] = {}
+    for name, numbers in _p15_printed_rows().items():
+        c, alpha, margin = map(Fraction, numbers)
+        beta, xi = c - alpha, max(Fraction(0), 1 - margin)
+        at = namespace["rows_p15"].index(name)
+        assert c > 0 and alpha >= 0 and beta >= 0
+        assert Fraction(float(namespace["beta_p15"][at])) == beta
+        assert Fraction(float(namespace["xi_p15"][at])) == xi
+        possible = alpha * (1 - xi - margin) == 0 and beta * xi == 0
+        assert bool(namespace["possible_p15"][at]) is possible
+        if not possible:
+            regimes[name] = "impossible"
+        elif alpha == 0:
+            regimes[name] = "zero-equality" if margin == 1 else "zero-outside"
+        elif alpha < c:
+            regimes[name] = "middle-margin"
+        elif xi == 0:
+            regimes[name] = "saturated-margin"
+        else:
+            regimes[name] = "saturated-misclassified" if margin < 0 else "saturated-inside"
+
+    assert regimes == {
+        "P": "middle-margin", "Q": "saturated-inside", "R": "impossible", "S": "zero-equality",
+        "T": "saturated-misclassified", "U": "impossible", "V": "saturated-margin", "W": "zero-outside",
+    }
+    assert set(regimes.values()) == {*namespace["kkt_regimes_p15"], "impossible"}
+
+
+def test_p15_common_penalty_classes_one_row_otherwise() -> None:
+    namespace = _execute_solution("p15")
+    c, alpha, margin = map(Fraction, _p15_printed_rows()["R"])
+    xi = 1 - margin
+
+    assert xi > 0 and alpha * (1 - xi - margin) == 0
+    assert (c - alpha) * xi != 0  # its own penalty
+    assert (1 - alpha) * xi == 0  # the common penalty C = 1
+    row = namespace["rows_p15"].index("R")
+    assert not namespace["possible_p15"][row] and namespace["possible_common_p15"][row]
 
 
 def test_p17_repair_witness_pins_combined_nonincrease() -> None:

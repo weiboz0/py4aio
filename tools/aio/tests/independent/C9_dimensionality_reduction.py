@@ -280,28 +280,28 @@ P1 = Xc @ Vt[:1].T
 UV = np.column_stack([t, y])
 
 
-def knn_preservation(A_orig, A_view, k):
-    def nearest(A):
-        sq = (A ** 2).sum(axis=1)
-        D2 = np.maximum(sq[:, None] + sq[None, :] - 2 * A @ A.T, 0.0)
-        np.fill_diagonal(D2, np.inf)
-        return np.argsort(D2, axis=1)[:, :k]
-
-    near_orig, near_view = nearest(A_orig), nearest(A_view)
-    shared = 0
-    for i in range(len(A_orig)):
-        shared += len(np.intersect1d(near_orig[i], near_view[i]))
-    return shared / (k * len(A_orig))
-
-
-pres = {"p2": float(knn_preservation(X3, P2, 10)),
-        "p1": float(knn_preservation(X3, P1, 10)),
-        "uv": float(knn_preservation(X3, UV, 10))}
-
-
 def dists(A):
     return np.sqrt(((A[:, None, :] - A[None, :, :]) ** 2).sum(axis=2))
 
+
+def places(A):
+    # row i, column j: the place of point j among the neighbors of point i; i itself has place 0
+    D = dists(A)
+    np.fill_diagonal(D, -1.0)
+    return np.argsort(np.argsort(D, axis=1), axis=1)
+
+
+def place_faults(A_orig, A_view, k):
+    true_place, page_place = places(A_orig), places(A_view)
+    intruders = (page_place <= k) & (true_place > k)
+    lost = (true_place <= k) & (page_place > k)
+    scale = len(A_orig) * k
+    return (float((true_place - k)[intruders].sum() / scale),
+            float((page_place - k)[lost].sum() / scale))
+
+
+views = {"p2": P2, "p1": P1, "uv": UV}
+faults = {key: place_faults(X3, views[key], 10) for key in views}
 
 D_true, D_p2 = dists(X3), dists(P2)
 iu = np.triu_indices(n, 1)
@@ -314,8 +314,8 @@ masked = np.where(far, D_p2, np.inf)
 i, j = np.unravel_index(np.argmin(masked), masked.shape)
 fn_view_dist = float(D_p2[i, j])
 fn_true_dist = float(D_true[i, j])
-print(pres, stretch, fn_view_dist, fn_true_dist)
-'''), ("opus: signs pinned as in Session 1, no loop over points, the false neighbors from a list of pairs", '''\
+print(faults, stretch, fn_view_dist, fn_true_dist)
+'''), ("opus: one list per point with set differences, the false neighbors from a list of pairs", '''\
 U, s, Vt = np.linalg.svd(X3 - X3.mean(axis=0), full_matrices=False)
 Vt = Vt * np.sign(Vt[np.arange(3), np.argmax(np.abs(Vt), axis=1)])[:, None]
 scores = (X3 - X3.mean(axis=0)) @ Vt.T
@@ -323,15 +323,23 @@ P2, P1 = scores[:, :2], scores[:, :1]
 UV = np.column_stack([t, y])
 
 
-def knn_preservation(A_orig, A_view, k):
-    count = len(A_orig)
-    votes = np.zeros((count, count), dtype=int)
-    for A in (A_orig, A_view):
-        sq = np.sum(A * A, axis=1)
-        D2 = sq[:, None] + sq[None, :] - 2 * A @ A.T
-        np.fill_diagonal(D2, np.inf)
-        votes[np.arange(count)[:, None], np.argsort(D2, axis=1)[:, :k]] += 1
-    return np.mean(np.sum(votes == 2, axis=1) / k)
+def neighbor_lists(A):
+    sq = np.sum(A * A, axis=1)
+    D2 = np.maximum(sq[:, None] + sq[None, :] - 2 * A @ A.T, 0.0)
+    np.fill_diagonal(D2, np.inf)
+    return np.argsort(D2, axis=1)[:, :-1]
+
+
+def place_faults(A_orig, A_view, k):
+    near_orig, near_view = neighbor_lists(A_orig), neighbor_lists(A_view)
+    intruder_cost = lost_cost = 0.0
+    for mine, page in zip(near_orig, near_view):
+        # the lists are 0-based: entry number k is place k + 1
+        intruder_at = np.nonzero(np.isin(mine, page[:k]))[0]
+        lost_at = np.nonzero(np.isin(page, mine[:k]))[0]
+        intruder_cost += np.maximum(intruder_at + 1 - k, 0).sum()
+        lost_cost += np.maximum(lost_at + 1 - k, 0).sum()
+    return float(intruder_cost / (k * len(near_orig))), float(lost_cost / (k * len(near_orig)))
 
 
 one, two = np.triu_indices(600, 1)
@@ -342,16 +350,16 @@ def pair_dists(A):
 
 
 true = pair_dists(X3)
-pres, stretch = {}, {}
+faults, stretch = {}, {}
 for key, view in (("uv", UV), ("p1", P1), ("p2", P2)):
-    pres[key] = float(knn_preservation(X3, view, 10))
+    faults[key] = place_faults(X3, view, 10)
     stretch[key] = float(np.max(pair_dists(view) / true))
 
 far = np.abs(t[one] - t[two]) > 2
 worst = np.argmin(pair_dists(P2)[far])
 fn_view_dist = float(pair_dists(P2)[far][worst])
 fn_true_dist = float(true[far][worst])
-print(pres, stretch, fn_view_dist, fn_true_dist)
+print(faults, stretch, fn_view_dist, fn_true_dist)
 ''')],
     "C9-p22": [("opus", '''\
 class NumpyPCA:
@@ -525,6 +533,16 @@ class NumpyPCA:
         if Z.shape[1] != self.components_.shape[0]:
             raise ValueError("wrong number of scores")
         return Z @ self.components_ + self.mean_
+
+    def reduced(self, m):
+        self._need_fit()
+        if isinstance(m, bool) or not isinstance(m, (int, np.integer)) or m < 1 or m > len(self.components_):
+            raise ValueError("m must be an integer from 1 to the number of kept components")
+        small = NumpyPCA(m)
+        small.mean_ = np.array(self.mean_)
+        for name in ("components_", "explained_variance_", "explained_variance_ratio_"):
+            setattr(small, name, np.array(getattr(self, name)[:m]))
+        return small
 '''), ("opus: only the words: the constructor refuses what is never valid, each fault has its own test", '''\
 class NumpyPCA:
     def __init__(self, n_components):
@@ -600,6 +618,20 @@ class NumpyPCA:
         if Z.shape[1] != self.n_components:
             raise ValueError("wrong number of scores")
         return Z @ self.components_ + self.mean_
+
+    def reduced(self, m):
+        import copy
+        if not self.fitted:
+            raise ValueError("not fitted yet")
+        small = NumpyPCA(m)                  # the constructor refuses what is no positive integer
+        if m > self.n_components:
+            raise ValueError("more components than the fitted model keeps")
+        small.__dict__.update(copy.deepcopy(self.__dict__), n_components=int(m))
+        keep = np.arange(self.n_components) < m
+        small.components_ = small.components_[keep]
+        small.explained_variance_ = small.explained_variance_[keep]
+        small.explained_variance_ratio_ = small.explained_variance_ratio_[keep]
+        return small
 ''')],
     "C9-p24": [("opus", '''\
 class NumpyPCA:
@@ -664,6 +696,40 @@ def subspace_projector(model):
     if not hasattr(model, "components_"):
         raise ValueError("fit must come first")
     return model.components_.T @ model.components_
+
+
+def same_subspace(model_a, model_b):
+    first, second = subspace_projector(model_a), subspace_projector(model_b)
+    if model_a.components_.shape != model_b.components_.shape:
+        return False
+    return bool((np.abs(first - second) <= ATOL).all())
+
+
+X_cut = np.array([
+    [6.0, 3.0, -4.0, 1.0],
+    [5.0, 0.0, -3.0, 4.0],
+    [1.0, -2.0, -5.0, 0.0],
+    [2.0, -1.0, 0.0, 5.0],
+    [7.0, 4.0, 1.0, 6.0],
+    [6.0, -1.0, 0.0, 1.0],
+    [3.0, 2.0, -1.0, 2.0],
+    [2.0, 3.0, -4.0, 5.0],
+])
+
+
+def cut_answers(X):
+    _, sizes, directions = np.linalg.svd(X - X.mean(axis=0), full_matrices=False)
+    variance = sizes ** 2 / (len(X) - 1)
+    gap_after = np.append(variance[:-1] - variance[1:], np.inf)
+    must_agree = [int(k) for k in np.flatnonzero(gap_after >= 1e-9) + 1]
+    k = next(k for k in range(1, 5) if k not in must_agree)
+    rows_1 = directions[:k]
+    mixed = np.cos(1.0) * directions[k - 1] + np.sin(1.0) * directions[k]
+    rows_2 = np.vstack([directions[:k - 1], mixed])
+    return must_agree, rows_1, rows_2
+
+
+must_agree, rows_1, rows_2 = cut_answers(X_cut)
 '''), ("opus: only the words: ascending eigenpairs read from the back, `None` until fit succeeds", '''\
 def check_matrix(M):
     M = np.asarray(M)
@@ -740,6 +806,51 @@ def subspace_projector(model):
     if not np.all(np.isfinite(projector)):
         raise ValueError("non-finite projector")
     return projector
+
+
+def same_subspace(model_a, model_b):
+    check_fitted(model_a)
+    check_fitted(model_b)
+    if model_a.components_.shape[0] != model_b.components_.shape[0]:
+        return False
+    if model_a.components_.shape[1] != model_b.components_.shape[1]:
+        return False
+    difference = subspace_projector(model_a) - subspace_projector(model_b)
+    return float(np.abs(difference).max()) <= ATOL
+
+
+X_cut = np.array([
+    [6.0, 3.0, -4.0, 1.0],
+    [5.0, 0.0, -3.0, 4.0],
+    [1.0, -2.0, -5.0, 0.0],
+    [2.0, -1.0, 0.0, 5.0],
+    [7.0, 4.0, 1.0, 6.0],
+    [6.0, -1.0, 0.0, 1.0],
+    [3.0, 2.0, -1.0, 2.0],
+    [2.0, 3.0, -4.0, 5.0],
+])
+
+
+def cut_answers(X):
+    spread = np.cov(X, rowvar=False)
+    w, Q = np.linalg.eigh(spread)
+    w, Q = w[::-1], Q[:, ::-1]
+    must_agree, cuts = [], []
+    for k in range(1, 5):
+        if k < 4 and abs(w[k - 1] - w[k]) < 1e-9:
+            cuts.append(k)
+        else:
+            must_agree.append(k)
+    k = cuts[0]
+    tied = np.flatnonzero(np.abs(w - w[k - 1]) < 1e-9)
+    before = [Q[:, j] for j in range(tied[0])]
+    inside = k - len(before)             # how many of the equal variances are kept
+    rows_1 = np.array(before + [Q[:, j] for j in tied[:inside]])
+    rows_2 = np.array(before + [Q[:, j] for j in tied[::-1][:inside]])
+    return must_agree, rows_1, rows_2
+
+
+must_agree, rows_1, rows_2 = cut_answers(X_cut)
 ''')],
     "c9-try-pca": [("opus", '''\
 def shelf_order(table):

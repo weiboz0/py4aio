@@ -22,9 +22,9 @@ items:
       y_pred: 'np.array(["struggles", "thrives"])[(np.random.default_rng(53).random(29) < 0.35).astype(int)]'
   C11-p08:
     sets:
-    - {SEED: '3'}
+    - {SEED: '0'}
     - {SEED: '5'}
-    - {SEED: '7'}
+    - {SEED: '18'}
     - {SEED: '11'}
   C11-p09:
     rounding:
@@ -45,8 +45,8 @@ items:
       y, all 600 labels (mixed together): {digits: 9}
     sets:
     - {SEED: '3'}
-    - {SEED: '5'}
-    - {SEED: '7'}
+    - {SEED: '25'}
+    - {SEED: '71'}
   C11-p14:
     sets:
     - {SEED: '3'}
@@ -56,16 +56,17 @@ items:
   C11-p17:
     sets:
     - {SEED: '26'}
+    - {SEED: '1175'}
     - {SEED: '49'}
     unreachable:
-    - at: '4:14'
+    - at: '4:16'
       reason: The given line serves a model that was fitted on arrays. The solution fits tables.
   C11-p18:
     sets:
     - {SEED: '51'}
     - {SEED: '49'}
     unreachable:
-    - at: '4:14'
+    - at: '4:15'
       reason: The given line serves a model that was fitted on arrays. The solution fits tables.
     - at: '9:22'
       reason: The line serves a model that was fitted on arrays. The solution fits tables.

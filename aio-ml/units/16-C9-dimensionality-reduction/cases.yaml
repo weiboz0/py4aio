@@ -21,7 +21,7 @@ items:
       D_pca, all pairs (mixed together): {digits: 9}
       D_unr, all pairs (mixed together): {digits: 9}
     sets:
-    - {SEED: '3'}
+    - {SEED: '11'}
     - {SEED: '5'}
   C9-p13:
     rounding:
@@ -172,6 +172,41 @@ items:
           finally:
               np.linalg.eigh = usual
           return seen
+
+
+      STORED = ("mean_", "components_", "explained_variance_", "explained_variance_ratio_")
+
+
+      def reduced_from_stored(model, m):
+          calls, usual, fit = [], np.linalg.eigh, NumpyPCA.fit
+
+          def noted(function):
+              def call(*args, **options):
+                  calls.append(1)
+                  return function(*args, **options)
+              return call
+
+          np.linalg.eigh, NumpyPCA.fit = noted(usual), noted(fit)
+          try:
+              model.reduced(m)
+          finally:
+              np.linalg.eigh, NumpyPCA.fit = usual, fit
+          return not calls
+
+
+      def share_nothing(model, m, other_rows):
+          def keeps(one, change):
+              before = [np.array(getattr(one, name)) for name in STORED]
+              change()
+              return all([np.array_equal(getattr(one, name), old) for name, old in zip(STORED, before)])
+
+          def fill(one, number):
+              for name in STORED:
+                  getattr(one, name)[...] = number
+
+          small, twin = model.reduced(m), model.reduced(m)
+          return (keeps(model, lambda: fill(small, 7.0)) and keeps(twin, lambda: fill(model, -3.0))
+                  and keeps(model, lambda: small.fit(other_rows)) and keeps(twin, lambda: model.fit(other_rows)))
     sets:
     - X_fit: 'np.random.default_rng(1).normal(size=(7, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
       n_keep: '2'
@@ -179,6 +214,8 @@ items:
       X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(20).normal(size=(6, 2)))'
       Z_more: 'np.random.default_rng(40).normal(size=(4, 2))'
       Z_invalid: 'np.ones(2)'
+      m_keep: '1'
+      m_invalid: 'True'
       n_invalid: 'True'
       X_invalid: 'np.ones(3)'
       X_more_invalid: 'np.ones(3)'
@@ -190,6 +227,8 @@ items:
       X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(21).normal(size=(6, 2)))'
       Z_more: 'np.random.default_rng(41).normal(size=(4, 3))'
       Z_invalid: 'np.ones((2, 2))'
+      m_keep: '2'
+      m_invalid: '0'
       n_invalid: '0'
       X_invalid: 'np.ones((1, 4))'
       X_more_invalid: 'np.empty((0, 4))'
@@ -201,6 +240,8 @@ items:
       X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(22).normal(size=(6, 2)))'
       Z_more: 'np.random.default_rng(42).normal(size=(1, 3))'
       Z_invalid: 'np.array([[np.nan, 1.0, 2.0]])'
+      m_keep: '3'
+      m_invalid: '4'
       n_invalid: '5'
       X_invalid: 'np.array([[1.0, np.nan, 2.0, 0.0], [2.0, 3.0, 1.0, 1.0], [0.0, 1.0, 4.0, -2.0]])'
       X_more_invalid: 'np.array([[1.0, np.inf, 0.0, 2.0]])'
@@ -212,6 +253,8 @@ items:
       X_dependent: 'np.full((2, 3), -1.5)'
       Z_more: 'np.random.default_rng(43).normal(size=(4, 4))'
       Z_invalid: 'np.empty((0, 4))'
+      m_keep: '2'
+      m_invalid: '2.0'
       n_invalid: '2.0'
       X_invalid: 'np.random.default_rng(1).normal(size=(7, 5)) + 0.5j'
       X_more_invalid: 'np.full((2, 1), 0.5)'
@@ -223,6 +266,8 @@ items:
       X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(24).normal(size=(6, 2)))'
       Z_more: 'np.random.default_rng(44).normal(size=(4, 3))'
       Z_invalid: 'np.ones((2, 2, 3))'
+      m_keep: '1'
+      m_invalid: '-1'
       n_invalid: '-1'
       X_invalid: 'np.array([["p", "q", "r"], ["s", "t", "u"]])'
       X_more_invalid: 'np.array([["a", "b", "c"]])'
@@ -234,6 +279,8 @@ items:
       X_dependent: '(lambda a: np.column_stack([a, a[:, 0] + a[:, 1], a[:, 0] - a[:, 1]]))(np.random.default_rng(25).normal(size=(6, 2)))'
       Z_more: 'np.random.default_rng(45).normal(size=(4, 2))'
       Z_invalid: 'np.array([["a", "b"]])'
+      m_keep: '1'
+      m_invalid: 'None'
       n_invalid: 'None'
       X_invalid: 'np.ones((3, 0))'
       X_more_invalid: 'np.array([[1.0j, 0.0, 0.0, 0.0, 0.0, 0.0]])'
@@ -251,6 +298,8 @@ items:
     - {at: '5:288', reason: 'It runs only when the given contract check finds a fault.'}
     - {at: '5:296', reason: 'It runs only when the given contract check finds a fault.'}
     - {at: '5:302', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:309', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '5:341', reason: 'It runs only when the given contract check finds a fault.'}
   C9-p24:
     setup: |
       def after_failed_fit(model, bad):
@@ -278,6 +327,24 @@ items:
           finally:
               np.linalg.eigh = usual
           return seen
+
+
+      def with_rows(model, change):
+          model.components_ = change(np.array(model.components_))
+          return model
+
+
+      def turned(rows, angle):
+          first, last = rows[0].copy(), rows[1].copy()
+          rows[0] = np.cos(angle) * first + np.sin(angle) * last
+          rows[1] = np.cos(angle) * last - np.sin(angle) * first
+          return rows
+
+
+      def tilted(rows, angle):
+          outside = np.linalg.svd(rows)[2][-1]
+          rows[-1] = np.cos(angle) * rows[-1] + np.sin(angle) * outside
+          return rows
     sets:
     - X_fit: 'np.random.default_rng(1).normal(size=(7, 3)) @ np.diag(np.linspace(3, 0.5, 3)) + 2.5'
       n_keep: '2'
@@ -286,6 +353,9 @@ items:
       Z_invalid: 'np.ones(2)'
       X_flat: 'np.random.default_rng(50).normal(size=(6, 2)) @ np.random.default_rng(60).normal(size=(2, 4)) + 1.5'
       X_repeated: '(lambda q: np.vstack([q[:2], -q[:2], 0.5 * q[2:], -0.5 * q[2:]]))(np.linalg.qr(np.random.default_rng(90).normal(size=(4, 4)))[0]) * 2'
+      turn: '0.7'
+      tilt: '1e-6'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(101).normal(size=(4, 4)))[0] * np.sqrt((5, 5, 2, 1))[:, None])'
       n_invalid: 'True'
       X_invalid: 'np.ones(3)'
       X_more_invalid: 'np.ones(3)'
@@ -298,6 +368,9 @@ items:
       Z_invalid: 'np.ones((2, 2))'
       X_flat: 'np.random.default_rng(51).normal(size=(3, 2)) @ np.random.default_rng(61).normal(size=(2, 4)) + 1.5'
       X_repeated: 'np.vstack([np.eye(3)[1:], -np.eye(3)[1:]]) * 2.5 + 2.0'
+      turn: '-1.1'
+      tilt: '-3e-7'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(102).normal(size=(4, 4)))[0] * np.sqrt((6, 3, 3, 3))[:, None])'
       n_invalid: '0'
       X_invalid: 'np.ones((1, 4))'
       X_more_invalid: 'np.empty((0, 4))'
@@ -310,6 +383,9 @@ items:
       Z_invalid: 'np.array([[np.nan, 1.0, 2.0]])'
       X_flat: 'np.random.default_rng(52).normal(size=(8, 2)) @ np.random.default_rng(62).normal(size=(2, 4)) + 1.5'
       X_repeated: 'np.vstack([np.eye(5)[:2], -np.eye(5)[:2], 0.25 * np.eye(5)[3:], -0.25 * np.eye(5)[3:]]) * 3.5 - 3.0'
+      turn: '2.4'
+      tilt: '2e-5'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(103).normal(size=(4, 4)))[0] * np.sqrt((5, 5, 2, 2))[:, None])'
       n_invalid: '5'
       X_invalid: 'np.array([[1.0, np.nan, 2.0, 0.0], [2.0, 3.0, 1.0, 1.0], [0.0, 1.0, 4.0, -2.0]])'
       X_more_invalid: 'np.array([[1.0, np.inf, 0.0, 2.0]])'
@@ -322,6 +398,9 @@ items:
       Z_invalid: 'np.empty((0, 4))'
       X_flat: 'np.random.default_rng(53).normal(size=(9, 2)) @ np.random.default_rng(63).normal(size=(2, 4)) + 1.5'
       X_repeated: '(lambda q: np.vstack([q[:2], -q[:2], 0.5 * q[2:], -0.5 * q[2:]]))(np.linalg.qr(np.random.default_rng(93).normal(size=(4, 4)))[0]) * 5'
+      turn: '0.35'
+      tilt: '-1e-8'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(104).normal(size=(4, 4)))[0] * np.sqrt((6, 3, 1, 1))[:, None])'
       n_invalid: '2.0'
       X_invalid: 'np.random.default_rng(1).normal(size=(7, 5)) + 0.5j'
       X_more_invalid: 'np.full((2, 1), 0.5)'
@@ -334,6 +413,9 @@ items:
       Z_invalid: 'np.ones((2, 2, 3))'
       X_flat: 'np.random.default_rng(54).normal(size=(10, 2)) @ np.random.default_rng(64).normal(size=(2, 4)) + 1.5'
       X_repeated: 'np.vstack([np.eye(3)[1:], -np.eye(3)[1:]]) * 5.5 + 2.0'
+      turn: '1.6'
+      tilt: '4e-9'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(105).normal(size=(4, 4)))[0] * np.sqrt((4, 4, 4, 1))[:, None])'
       n_invalid: '-1'
       X_invalid: 'np.array([["p", "q", "r"], ["s", "t", "u"]])'
       X_more_invalid: 'np.array([["a", "b", "c"]])'
@@ -346,11 +428,29 @@ items:
       Z_invalid: 'np.array([["a", "b"]])'
       X_flat: 'np.random.default_rng(55).normal(size=(11, 2)) @ np.random.default_rng(65).normal(size=(2, 4)) + 1.5'
       X_repeated: 'np.vstack([np.eye(5)[:2], -np.eye(5)[:2], 0.25 * np.eye(5)[3:], -0.25 * np.eye(5)[3:]]) * 6.5 - 3.0'
+      turn: '-0.9'
+      tilt: '0.02'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(106).normal(size=(4, 4)))[0] * np.sqrt((3, 3, 3, 3))[:, None])'
       n_invalid: 'None'
       X_invalid: 'np.ones((3, 0))'
       X_more_invalid: 'np.array([[1.0j, 0.0, 0.0, 0.0, 0.0, 0.0]])'
       X_before: 'np.random.default_rng(75).normal(size=(5, 7)) * 4 - 1'
       X_fails: 'np.full((3, 6), np.nan)'
+    - X_fit: 'np.random.default_rng(27).normal(size=(8, 4)) @ np.diag(np.linspace(3, 0.5, 4)) + 2.5'
+      n_keep: '2'
+      X_more: 'np.random.default_rng(28).normal(size=(2, 4)) * 2'
+      Z_more: 'np.random.default_rng(46).normal(size=(3, 2))'
+      Z_invalid: 'np.array([[np.inf, 1.0]])'
+      X_flat: 'np.random.default_rng(56).normal(size=(7, 2)) @ np.random.default_rng(66).normal(size=(2, 4)) + 1.5'
+      X_repeated: 'np.vstack([np.eye(3)[1:], -np.eye(3)[1:]]) * 4.5 + 2.0'
+      turn: '-2.6'
+      tilt: '-5e-7'
+      X_table: '(lambda q: np.vstack([q, -q]) + 1.5)(np.linalg.qr(np.random.default_rng(107).normal(size=(4, 4)))[0] * np.sqrt((6, 3, 3, 1))[:, None])'
+      n_invalid: '6'
+      X_invalid: 'np.ones((3, 4, 1))'
+      X_more_invalid: 'np.ones((2, 5))'
+      X_before: 'np.random.default_rng(76).normal(size=(6, 5)) * 4 - 1'
+      X_fails: '1e200 * np.random.default_rng(86).normal(size=(5, 4))'
     unreachable:
     - {at: '1:16', reason: 'Rows of unequal length are not among the cases; they raise inside NumPy as well.'}
     - {at: '1:44', reason: 'Finite input of these sizes gives finite centered columns; the non-finite covariance has its own line.'}
@@ -358,7 +458,6 @@ items:
     - {at: '1:73', reason: 'The checks above it leave only finite values.'}
     - {at: '1:107', reason: 'The checks above it leave only finite values.'}
     - {at: '3:29', reason: 'It runs only when the class imports something.'}
-    - {at: '3:33', reason: 'It runs only when the class calls a helper function outside it.'}
     - {at: '3:49', reason: 'It runs only when the given contract check finds a fault.'}
     - {at: '3:60', reason: 'It runs only when the given contract check finds a fault.'}
     - {at: '3:275', reason: 'It runs only when the given contract check finds a fault.'}
@@ -366,6 +465,7 @@ items:
     - {at: '3:313', reason: 'It runs only when the given contract check finds a fault.'}
     - {at: '3:327', reason: 'It runs only when the given contract check finds a fault.'}
     - {at: '3:336', reason: 'It runs only when the given contract check finds a fault.'}
+    - {at: '7:15', reason: 'It runs only when the given contract check finds a fault.'}
 try-its-complete: true
 try-its:
   c9-try-pca:
