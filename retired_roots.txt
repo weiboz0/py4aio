@@ -1,0 +1,5 @@
+# Retired book roots (py4kids designs 016 D6 and 020; plan sep-002, phase C).
+# A book that moves out of this repository adds its root folder here when it is removed.
+# No tracked path may sit under a retired root: tests/test_retired_roots.py checks this repository,
+# and main's `tools/guard.py` checks each proposed merge.
+# One root per line: a single path segment, no slashes. None so far.

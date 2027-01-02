@@ -96,21 +96,19 @@ def test_guard_failures_key_aio_rules_on_content_model(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     paths = {
-        "WORKTREE": {
-            "olymp/units/03-C1-a/manifest.yaml",
-            "olymp/units/03-C2-b/manifest.yaml",
-            "plain/units/03-C1-a/manifest.yaml",
-            "plain/units/03-C2-b/manifest.yaml",
-        }
+        "olymp/units/03-C1-a/manifest.yaml",
+        "olymp/units/03-C2-b/manifest.yaml",
+        "plain/units/03-C1-a/manifest.yaml",
+        "plain/units/03-C2-b/manifest.yaml",
     }
     tracked = ["olymp/reference/r1-2026/paper.pdf", "plain/reference/r1-2026/paper.pdf"]
-    monkeypatch.setattr(guard, "_paths", lambda _root, ref: paths[ref])
-    monkeypatch.setattr(guard, "_git_lines", lambda _root, *args: tracked)
+    monkeypatch.setattr(guard, "_paths", lambda _root: paths)
+    monkeypatch.setattr(guard, "_git_names", lambda _root, *args: tracked)
     monkeypatch.setattr(
         guard, "_git", lambda _root, *args: subprocess.CompletedProcess(args, 1, "", "")
     )
 
-    assert guard.guard_failures(Path(tmp_path), ["WORKTREE"]) == [
+    assert guard.guard_failures(Path(tmp_path)) == [
         "duplicate olymp/units order number(s): 03",
         "tracked local-only aio reference file: olymp/reference/r1-2026/paper.pdf",
     ]

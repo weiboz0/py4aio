@@ -51,8 +51,14 @@ Evaluate findings rigorously — push back with reasoning rather than agreeing p
 2. If the plan made an architecture decision, append it to `decisions.md`: that file is governance,
    so this needs the author's explicit approval (`AGENTS.md`, hard safeguards). Follow-ups stay in the post-execution report.
 3. Final `scripts/ci-local.sh` run — must be green.
-4. Push; `GH_TOKEN=$(cat .gh-token) gh pr create`; `bash scripts/pre-merge-guard.sh --pr`;
-   squash-merge.
+4. Push; `GH_TOKEN=$(cat .gh-token) gh pr create`; `bash scripts/pre-merge-guard.sh --pr`; squash-merge.
+   The guard that counts is **main's**, not the branch's: a branch cannot weaken the rule that judges it.
+   `pre-merge-guard.sh --pr` hands over to `origin/main`'s `scripts/pre-merge-guard-from-main.sh`,
+   which notes the commit of main first, checks the merge result, and prints `head` and `base`.
+   If the branch changes that wrapper, or is older than it, run the command in the header of main's script instead.
+   Merge exactly what was checked, one merge at a time:
+   `git fetch origin main && test "$(git rev-parse origin/main)" = <base> && GH_TOKEN=$(cat .gh-token) gh pr merge --squash --match-head-commit <head>`.
+   If `main` has moved, run the guard again.
 5. If a shared path changed, open the mirror PR in py4kids (`AGENTS.md`, D-007); the work is finished when both are merged.
 
 ## Session Handoff
